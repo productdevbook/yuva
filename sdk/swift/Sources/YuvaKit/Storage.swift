@@ -8,6 +8,10 @@ struct StoredSession: Codable, Sendable {
     var visitorId: String?
     var pendingRevoke: [String]?
     var pushDeviceId: String?
+
+    func isAnotherUser(_ subject: String?) -> Bool {
+        self.subject != nil && self.subject != subject
+    }
 }
 
 protocol SessionStorage: Sendable {

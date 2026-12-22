@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Ulæst</string>
     <string name="yuva_error_attachment_mismatch">Et skærmbillede kunne ikke læses som et billede. Vælg et andet.</string>
     <string name="yuva_error_attachment_too_large">Et skærmbillede er for stort. Fjern det, eller vælg et mindre.</string>
-    <string name="yuva_error_attachment_type">Denne filtype kan ikke sendes. Vælg et foto eller et skærmbillede.</string>
+    <string name="yuva_error_attachment_type">Denne filtype kan ikke sendes.</string>
     <string name="yuva_error_generic">Noget gik galt.</string>
     <string name="yuva_error_network">Ingen forbindelse. Tjek dit internet, og prøv igen.</string>
     <string name="yuva_error_retry">Prøv igen</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Denne version af appen understøttes ikke længere. Opdater den for at fortsætte.</string>
     <string name="yuva_update_action">Opdater</string>
     <string name="yuva_update_later">Senere</string>
+    <string name="yuva_email_ask">Der er ingen tilgængelige lige nu. Skriv din e-mail, så sender vi også svaret dertil.</string>
+    <string name="yuva_email_label">E-mailadresse</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Gem</string>
+    <string name="yuva_email_cancel">Annuller</string>
+    <string name="yuva_email_sent_title">Tjek din indbakke</string>
+    <string name="yuva_email_sent">Vi har sendt et link til %1$s. Åbn det, så svar også når dig på mail.</string>
+    <string name="yuva_email_change">Skift adresse</string>
+    <string name="yuva_email_resend">Send igen</string>
+    <string name="yuva_email_resent">Vi har sendt det igen.</string>
+    <string name="yuva_email_limited">Vi kunne ikke sende bekræftelsen lige nu. Prøv igen senere.</string>
+    <string name="yuva_email_undeliverable_title">Vi kunne ikke nå %1$s</string>
+    <string name="yuva_email_undeliverable">Adressen modtager ikke mail. Tjek for tastefejl.</string>
+    <string name="yuva_email_confirmed">Svar når også %1$s</string>
+    <string name="yuva_email_saved">Tak! Når du har bekræftet %1$s, sender vi dig en e-mail, hvis du er gået, når vi svarer.</string>
+    <string name="yuva_email_invalid">Indtast en gyldig e-mailadresse.</string>
+    <string name="yuva_email_too_many">For mange forsøg. Vent et øjeblik, og prøv igen.</string>
+    <string name="yuva_email_failed">Din e-mailadresse kunne ikke gemmes. Prøv igen.</string>
+    <string name="yuva_thread_attach_files">Vedhæft filer</string>
+    <string name="yuva_attach_photos">Fotos</string>
+    <string name="yuva_attach_files">Filer</string>
+    <string name="yuva_attachment_remove">Fjern %1$s</string>
+    <string name="yuva_attachment_too_many">Du kan vedhæfte op til %1$d filer.</string>
+    <string name="yuva_feedback_attachment">Vedhæftet fil</string>
 </resources>

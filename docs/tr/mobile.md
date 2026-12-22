@@ -179,9 +179,22 @@ Bilmeniz gerekenler:
 |---|---|
 | `YuvaConversationsView` | Kullanıcının konuşmaları; akışları açar ve yenisini başlatır. |
 | `YuvaThreadView` (iOS) | Tek bir konuşma akışı. |
-| `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
+| `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ya da dosyalar ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
 
 Gelen kutusu değerlendirme istiyorsa kapalı konuşmalarda bir değerlendirme kartı görünür.
+
+Konuşmadaki + düğmesi ve geri bildirim formundaki ekleme düğmesi Fotoğraflar ve Dosyalar'ı sunar; dosya seçici
+yalnızca uygulama kanalının izin verdiği türleri gösterir, yalnızca görsellere izin varsa düğme doğrudan
+fotoğrafları açar. Bir mesaja en fazla 10 dosya eklenir. Çok büyük ya da izin verilmeyen türdeki bir dosya
+yüklenmeden önce reddedilir. Ekibinizin gönderdiği dosyalar Quick Look'ta (iOS, paylaşma ile) ya da telefonun
+kendi görüntüleyicisinde (Android) açılır. Açılan dosyalar ve görseller, cihaz yedeklerinin dışında, uygulamanın
+geçici alanında kalır; `signOut()` ve başka bir kullanıcı için oturum başlatan `identify()` bunları siler.
+
+Müsait kimse yoksa konuşma ekranı, anonim kullanıcıdan ilk mesajından sonra bir e-posta adresi ister. Yuva bu
+adrese bir onay bağlantısı gönderir; adres onaylanınca kullanıcının okumadığı yanıtlar ona e-postayla da ulaşır.
+Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da onaylandığını gösterir; kullanıcı adresi
+değiştirebilir veya bağlantıyı tekrar gönderebilir. Kimlik token'ı olan kullanıcılara hiç sorulmaz: onların
+`email` değerini [token'a](identity.md) koyun.
 
 Bir üyenin kaldırdığı mesaj, konuşmada ve liste önizlemesinde "Bu mesaj kaldırıldı" olarak görünür. `redacted`
 değeri true, metin boştur; `events()` `YuvaEvent.messageRedacted(message)` gönderir (Kotlin
@@ -214,6 +227,25 @@ Yuva.disableShakeToFeedback()
   temanızı kullanmak için `theme` verin (içeriği saran bir composable, örneğin uygulama temanız).
 - `signOut()` sonrasında ya da istemciyi değiştirdiğinizde yeni istemciyle tekrar çağırın.
 
+### App Store gizliliği
+
+`YuvaKit`, Xcode'un uygulamanızın gizlilik raporuna kattığı bir gizlilik manifestosu
+(`PrivacyInfo.xcprivacy`) içerir. Manifesto izleme olmadığını ve SDK'nın ihtiyaç duyduğu `UserDefaults`
+erişimini `CA92.1` nedeniyle bildirir. App Store Connect'te izleme için **No**, aşağıdakiler için
+**App Functionality** amacıyla **Data Linked to You** yanıtını verin:
+
+| Veri türü | Ne olduğu |
+|---|---|
+| Email Address | Kimlik token'ınızdaki ya da kullanıcının bıraktığı adres |
+| Customer Support, Other User Content | Mesajlar, geri bildirimler ve eklenen dosyalar |
+| Photos or Videos | Eklenen resimler ve ekran görüntüleri |
+| User ID | Kimlik token'ındaki kullanıcı kimliği |
+| Device ID | Rastgele kurulum ve ziyaretçi kimlikleri ile push token'ı |
+| Other Diagnostic Data | Uygulama sürümü, işletim sistemi ve cihaz modeli |
+
+Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve yanıtlarına **Name** ekleyin.
+`YuvaAnalytics`'in [kendi manifestosu](analytics-apps.md#app-store) vardır.
+
 ### Yuva istemcisi
 
 | Üye | Anlamı |
@@ -225,8 +257,10 @@ Yuva.disableShakeToFeedback()
 | `start()`, `identify()`, `signOut()` | Oturum. |
 | `conversations()`, `messages(...)` | Sayfalı okuma. |
 | `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. |
+| `upload(contentsOf: url)` (Android `upload(uri)`) | Kullanıcının seçtiği bir dosyadan ek (`YuvaUpload`) oluşturur. Önce türüne ve boyutuna bakar; uygun değilse dosyayı yüklemeden sunucunun `413 attachment_too_large` ya da `415 attachment_type_not_allowed` hatasını fırlatır. |
 | `sendFeedback(YuvaFeedback(...))` | Geri bildirim. |
 | `rate(conversationId, rating, comment)` | `canRate` true olduğunda. |
+| `setContactEmail(email)` | Yanıtlar için bir adres bırakır ve onay bağlantısını gönderir; kendi ekranlarınız içindir: `YuvaInbox.askEmailOffline` true ise sorun. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) bağlantının durumunu, `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) bu durumun değiştiğini bildirir. Hatalar: geçersiz adreste `400`, kanal adres istemiyorsa `403`, çok fazla denemede `429`. |
 | `events()` | Canlı güncellemeler (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Oturum açmış kullanıcının bülten abonelikleri. |
 

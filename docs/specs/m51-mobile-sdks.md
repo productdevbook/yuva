@@ -19,7 +19,7 @@ code and used as is.
 3. **[Change]** `ask_email_offline` becomes a setting of `app` channels. Reason: it is stored for them, always
    `true`, and no API, MCP tool or panel control can turn it off. Harmless while no app screen asked; not once
    the SDKs ask.
-4. **[New]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
+4. **[Exists]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
    also asks identified users who have none; in an app the host signed the user in and owns that address.
 5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
    There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
@@ -121,6 +121,10 @@ simply hides the feature.
 (`email`, `state`: `sent | undeliverable | confirmed | limited`, `expiresAt`); `YuvaMessage.cards`;
 `YuvaEvent.contactUpdated(contact)`. Unknown enum values decode to a safe default, not an error.
 
+**[Exists]** `askEmailOffline`, `emailConfirmation` and `contactUpdated`. As built: a confirmation whose
+`state` the SDK does not know decodes as no confirmation. The client keeps `session.contact` current from
+`setContactEmail` and `contact.updated`.
+
 ### Unread [New]
 
 - iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
@@ -137,15 +141,19 @@ simply hides the feature.
 
 ### E-mail capture
 
-`setContactEmail` **[Exists]**; the thread screen **[New]** uses it. Errors: `400 validation_failed`
+`setContactEmail` **[Exists]**; the thread screen **[Exists]** uses it. Errors: `400 validation_failed`
 `email is not a valid address`, `403 forbidden` `this channel does not ask for an e-mail address`,
 `429 rate_limited`.
 
 ### Files
 
-`YuvaUpload` **[Exists]** takes any type. **[New]** an upload from a file URL or content URI that reads the
+`YuvaUpload` **[Exists]** takes any type. **[Exists]** an upload from a file URL or content URI that reads the
 size first and refuses with the existing `413 attachment_too_large` / `415 attachment_type_not_allowed`
 before loading the file. At most 10 files per message **[Exists]**.
+
+As built: `client.upload(contentsOf:)` (iOS) and `client.upload(uri)` (Android). The limit is the smaller of
+`maxAttachmentSize` and the channel's. Android providers may report no size, so there reading stops just past
+the limit.
 
 ### Help, What's new, roadmap [New]
 
@@ -196,7 +204,7 @@ unsent message shows as the preview, marked "Waiting to send" or "Not sent".
 Each screen also opens on its own: `YuvaHelpView(client, article:, query:)`,
 `YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
 
-### Thread: e-mail card [New]
+### Thread: e-mail card [Exists]
 
 Shown after at least one sent or waiting message, when the user is anonymous, has no verified address and
 `ask_email_offline` is on. "Nobody available" is `open_now` false, or mode `async`, or presence not available.
@@ -211,18 +219,38 @@ Shown after at least one sent or waiting message, when the user is anonymous, ha
 | saved | saved, no confirmation returned | "Thanks! Once you confirm {address}, we'll e-mail you if you're gone when we reply." |
 | editing | Change address | field with the address, Save, Cancel |
 
-`contact.updated` moves the card live; an expired `sent` goes back to ask. Save is disabled while sending and
-for an empty field; an invalid address shows its message under the field. `403` hides the card.
+`contact.updated` moves the card live, and `resync_required` reads the contact again; an expired `sent` goes
+back to ask. Save is disabled while sending and for an empty field; an invalid address shows its message under
+the field. `403` hides the card.
 
-### Composer: files [New]
+As built:
+
+- Only ask needs "nobody available"; the other states stay when someone comes online. An expired `sent` is
+  treated as no confirmation, so it asks again only while nobody is available.
+- Confirmed is the one state with a verified address: the server moves the address to `email` when it is
+  confirmed.
+- The messages are the widget's: "Enter a valid e-mail address." (`400`), "Too many attempts. Wait a moment and
+  try again." (`429`), "Could not save your e-mail address. Try again."; without a network the SDKs' own "No
+  connection. Check your internet and try again.". Send again answers "We sent it again.".
+
+### Composer: files [Exists]
 
 The attach button opens a menu: **Photos** (when images are allowed) and **Files** (when a type that is not
 `image/*` is allowed); with one choice it opens it directly, with none it is hidden. iOS uses
 `fileImporter`, Android `OpenMultipleDocuments`, both restricted to the channel's types (`*/*` is any file).
 Chosen files show as chips with name, size and remove. Refusals use the existing messages. The Android
-text "This kind of file can't be sent. Choose a photo or screenshot." **[Change]** becomes "This kind of file
+text "This kind of file can't be sent. Choose a photo or screenshot." **[Exists]** became "This kind of file
 can't be sent." because files are now offered. The feedback form takes files the same way. A sent file
 opens in Quick Look (iOS, with share) or the system viewer (Android **[Exists]**).
+
+As built:
+
+- The same text changed on iOS, which had it too.
+- Chosen pictures keep their thumbnail with remove; other files are chips with name, size and remove.
+- Photos are converted to JPEG, so Photos shows when `image/jpeg` is allowed and the size checked is the
+  converted one. A picture chosen under Files is sent as it is.
+- Before the inbox's limits are known, and for a server that does not send them, only Photos is offered.
+- An eleventh file is not added and shows "You can attach up to 10 files.".
 
 ### Thread: waiting messages [New]
 
@@ -282,12 +310,19 @@ section is.
 ## Device data and privacy
 
 - Attachments are downloaded to one directory per channel (`tmp` on iOS, `cacheDir` on Android).
-  **[Change]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: today
-  the files stay for the next user of the device.
-- **[New]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
+  **[Exists]** `signOut()` and `identify()` as another user delete it and the in-memory images. Reason: the
+  files stayed for the next user of the device.
+  As built: `yuva/<channel key>` in there. A user is another one when the `sub` of the identity token changes or
+  the token goes away; an anonymous user who signs in keeps the files. A download still running at that moment
+  is dropped, not stored.
+  Up to 0.8.0 files were saved in `yuva/<attachment id>` on Android and `tmp/<attachment id>` on iOS. Android
+  deletes the old directories when a client is created. iOS leaves them to the system's cleanup of `tmp`: they
+  cannot be told apart from the host app's own directories there.
+- **[Exists]** `YuvaKit` ships `PrivacyInfo.xcprivacy`: no tracking; `UserDefaults` reason `CA92.1`; e-mail
   address, customer support, other user content, photos or videos, user ID, device ID and diagnostics,
-  linked, for app functionality. Reason: the package reads `UserDefaults` and only `YuvaAnalytics` has a
-  manifest.
+  linked, for app functionality. Reason: the package reads `UserDefaults`, as `YuvaAnalytics` does.
+  As built: diagnostics is Apple's "other diagnostic data" type. A name reaches the server only when the
+  host puts it in the identity token, so the host declares Name; the README and `docs/mobile.md` say so.
 - Server retention and deletion are unchanged: nothing new is stored.
 
 ## Tests

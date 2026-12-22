@@ -2010,8 +2010,10 @@ inline thread inside a product's own panel.
 ### In-app messaging (mobile)
 
 - `sdk/swift` (Swift package `YuvaKit`): a headless client plus SwiftUI screens (conversation list,
-  thread, composer, attachments, feedback form, the rating card and the status line), mailing list
-  subscriptions, opt-in shake to send feedback, and analytics (`YuvaAnalytics`).
+  thread, composer, attachments, feedback form, the rating card, the e-mail card and the status line), mailing list
+  subscriptions, opt-in shake to send feedback, and analytics (`YuvaAnalytics`). Both SDKs keep downloaded
+  attachments in one temporary directory per channel and delete it, with the images in memory, at `signOut()`
+  and when `identify()` starts a session for another user.
 - `sdk/kotlin`: the same for Android, Compose UI.
 - The apps talk to `/client/v1` with the public key of an `app` channel: like a chat key it starts
   contact sessions and can be rotated, anonymous use is off unless the channel allows it, and the

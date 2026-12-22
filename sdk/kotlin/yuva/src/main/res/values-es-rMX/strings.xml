@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">Sin leer</string>
     <string name="yuva_error_attachment_mismatch">No se pudo leer una captura de pantalla como imagen. Elige otra.</string>
     <string name="yuva_error_attachment_too_large">Una captura de pantalla es demasiado grande. Quítala o elige una más pequeña.</string>
-    <string name="yuva_error_attachment_type">Este tipo de archivo no se puede enviar. Elige una foto o una captura de pantalla.</string>
+    <string name="yuva_error_attachment_type">Este tipo de archivo no se puede enviar.</string>
     <string name="yuva_error_generic">Algo salió mal.</string>
     <string name="yuva_error_network">Sin conexión. Revisa tu internet e inténtalo de nuevo.</string>
     <string name="yuva_error_retry">Reintentar</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">Esta versión de la app ya no es compatible. Actualízala para continuar.</string>
     <string name="yuva_update_action">Actualizar</string>
     <string name="yuva_update_later">Más tarde</string>
+    <string name="yuva_email_ask">Ahora mismo no hay nadie disponible. Deja tu correo y también te enviaremos la respuesta allí.</string>
+    <string name="yuva_email_label">Correo electrónico</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">Guardar</string>
+    <string name="yuva_email_cancel">Cancelar</string>
+    <string name="yuva_email_sent_title">Revisa tu bandeja de entrada</string>
+    <string name="yuva_email_sent">Enviamos un enlace a %1$s. Ábrelo para que las respuestas también te lleguen por correo.</string>
+    <string name="yuva_email_change">Cambiar dirección</string>
+    <string name="yuva_email_resend">Enviar de nuevo</string>
+    <string name="yuva_email_resent">Lo enviamos de nuevo.</string>
+    <string name="yuva_email_limited">No pudimos enviar la confirmación ahora. Inténtalo de nuevo más tarde.</string>
+    <string name="yuva_email_undeliverable_title">No pudimos comunicarnos con %1$s</string>
+    <string name="yuva_email_undeliverable">Esta dirección no acepta correo. Revisa que no tenga errores.</string>
+    <string name="yuva_email_confirmed">Las respuestas también llegarán a %1$s</string>
+    <string name="yuva_email_saved">¡Gracias! Cuando confirmes %1$s, te enviaremos un correo si ya no estás cuando respondamos.</string>
+    <string name="yuva_email_invalid">Ingresa un correo electrónico válido.</string>
+    <string name="yuva_email_too_many">Demasiados intentos. Espera un momento e inténtalo de nuevo.</string>
+    <string name="yuva_email_failed">No se pudo guardar tu correo electrónico. Inténtalo de nuevo.</string>
+    <string name="yuva_thread_attach_files">Adjuntar archivos</string>
+    <string name="yuva_attach_photos">Fotos</string>
+    <string name="yuva_attach_files">Archivos</string>
+    <string name="yuva_attachment_remove">Quitar %1$s</string>
+    <string name="yuva_attachment_too_many">Puedes adjuntar hasta %1$d archivos.</string>
+    <string name="yuva_feedback_attachment">Adjunto</string>
 </resources>

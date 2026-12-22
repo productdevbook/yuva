@@ -13,7 +13,7 @@ let package = Package(
         .target(
             name: "YuvaKit",
             path: "sdk/swift/Sources/YuvaKit",
-            resources: [.process("Resources")]
+            resources: [.process("Resources"), .copy("PrivacyInfo.xcprivacy")]
         ),
         .target(
             name: "YuvaAnalytics",

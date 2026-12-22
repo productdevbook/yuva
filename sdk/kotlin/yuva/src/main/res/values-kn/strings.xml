@@ -8,7 +8,7 @@
     <string name="yuva_conversations_unread">ಓದದಿರುವುದು</string>
     <string name="yuva_error_attachment_mismatch">ಒಂದು ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಚಿತ್ರವಾಗಿ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಬೇರೆಯದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
     <string name="yuva_error_attachment_too_large">ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. ಅದನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಚಿಕ್ಕದನ್ನು ಆಯ್ಕೆಮಾಡಿ.</string>
-    <string name="yuva_error_attachment_type">ಈ ರೀತಿಯ ಫೈಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ಫೋಟೋ ಅಥವಾ ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="yuva_error_attachment_type">ಈ ರೀತಿಯ ಫೈಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string name="yuva_error_generic">ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string name="yuva_error_network">ಸಂಪರ್ಕವಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="yuva_error_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
@@ -99,4 +99,28 @@
     <string name="yuva_update_required_message">ಆ್ಯಪ್‌ನ ಈ ಆವೃತ್ತಿಗೆ ಇನ್ನು ಬೆಂಬಲವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.</string>
     <string name="yuva_update_action">ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
     <string name="yuva_update_later">ನಂತರ</string>
+    <string name="yuva_email_ask">ಈಗ ಯಾರೂ ಲಭ್ಯರಿಲ್ಲ. ನಿಮ್ಮ ಇಮೇಲ್ ಬಿಡಿ, ಉತ್ತರವನ್ನು ಅಲ್ಲಿಗೂ ಕಳುಹಿಸುತ್ತೇವೆ.</string>
+    <string name="yuva_email_label">ಇಮೇಲ್ ವಿಳಾಸ</string>
+    <string name="yuva_email_placeholder">you@example.com</string>
+    <string name="yuva_email_save">ಉಳಿಸಿ</string>
+    <string name="yuva_email_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="yuva_email_sent_title">ನಿಮ್ಮ ಇನ್‌ಬಾಕ್ಸ್ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="yuva_email_sent">ನಾವು %1$s ಗೆ ಲಿಂಕ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಉತ್ತರಗಳು ಇಮೇಲ್‌ನಲ್ಲೂ ಬರಲು ಅದನ್ನು ತೆರೆಯಿರಿ.</string>
+    <string name="yuva_email_change">ವಿಳಾಸ ಬದಲಿಸಿ</string>
+    <string name="yuva_email_resend">ಮತ್ತೆ ಕಳುಹಿಸಿ</string>
+    <string name="yuva_email_resent">ಮತ್ತೆ ಕಳುಹಿಸಿದ್ದೇವೆ.</string>
+    <string name="yuva_email_limited">ಈಗ ದೃಢೀಕರಣವನ್ನು ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_email_undeliverable_title">ನಾವು %1$s ತಲುಪಲಾಗಲಿಲ್ಲ</string>
+    <string name="yuva_email_undeliverable">ಈ ವಿಳಾಸ ಮೇಲ್ ಸ್ವೀಕರಿಸುವುದಿಲ್ಲ. ಕಾಗುಣಿತ ತಪ್ಪಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="yuva_email_confirmed">ಉತ್ತರಗಳು %1$s ವಿಳಾಸಕ್ಕೂ ತಲುಪುತ್ತವೆ</string>
+    <string name="yuva_email_saved">ಧನ್ಯವಾದಗಳು! ನೀವು %1$s ಅನ್ನು ದೃಢೀಕರಿಸಿದ ನಂತರ, ನಾವು ಉತ್ತರಿಸುವಾಗ ನೀವು ಇಲ್ಲದಿದ್ದರೆ ನಿಮಗೆ ಇಮೇಲ್ ಕಳುಹಿಸುತ್ತೇವೆ.</string>
+    <string name="yuva_email_invalid">ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="yuva_email_too_many">ತುಂಬಾ ಪ್ರಯತ್ನಗಳು. ಸ್ವಲ್ಪ ಕಾಯಿರಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_email_failed">ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_thread_attach_files">ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಿ</string>
+    <string name="yuva_attach_photos">ಫೋಟೋಗಳು</string>
+    <string name="yuva_attach_files">ಫೈಲ್‌ಗಳು</string>
+    <string name="yuva_attachment_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="yuva_attachment_too_many">ನೀವು ಗರಿಷ್ಠ %1$d ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಬಹುದು.</string>
+    <string name="yuva_feedback_attachment">ಲಗತ್ತು</string>
 </resources>

@@ -178,9 +178,22 @@ Good to know:
 |---|---|
 | `YuvaConversationsView` | The user's conversations; opens and starts threads. Messages and Feedback as tabs, or one of them alone with `section` (`.messages` / `.feedback`, Kotlin `YuvaConversationsSection.MESSAGES` / `FEEDBACK`); the Feedback section's + opens the feedback form. |
 | `YuvaThreadView` (iOS) | One thread. |
-| `YuvaFeedbackView` | Feedback with a category, optional screenshots and device details. Takes `screen` and `onDone`. |
+| `YuvaFeedbackView` | Feedback with a category, optional screenshots or files and device details. Takes `screen` and `onDone`. |
 
 Closed conversations show a rating card when the inbox asks for ratings.
+
+The + button of the thread and the attach button of the feedback form offer Photos and Files; the file picker
+shows only the types the app channel allows, and with images alone allowed the button opens the photos
+directly. Up to 10 files go with one message. A file that is too large or of another type is refused before it
+is loaded. Files your team sends open in Quick Look (iOS, with sharing) or in the phone's own viewer (Android).
+Opened files and pictures stay in the app's temporary storage, outside device backups, until `signOut()` or
+until `identify()` starts a session for another user; both delete them.
+
+When nobody is available, the thread asks an anonymous user for an e-mail address after their first message.
+Yuva mails a confirmation link to it, and once the address is confirmed, replies the user has not read reach
+them by e-mail too. The card then shows whether the link was sent, could not be delivered or was confirmed,
+and lets them change the address or send the link again. Users with an identity token are never asked: put
+their `email` in the [token](identity.md).
 
 A message a member removed shows as "This message was removed" in the thread and in the list preview. Its
 `redacted` is true with an empty text, and `events()` sends `YuvaEvent.messageRedacted(message)` (Kotlin
@@ -213,6 +226,24 @@ Yuva.disableShakeToFeedback()
   Material theme there.
 - Call it again with a new client after `signOut()` or when you replace the client.
 
+### App Store privacy
+
+`YuvaKit` bundles a privacy manifest (`PrivacyInfo.xcprivacy`) that Xcode includes in your app's privacy
+report. It declares no tracking and the `UserDefaults` access the SDK needs, with reason `CA92.1`. In App
+Store Connect, answer **No** to tracking and **Data Linked to You**, purpose **App Functionality**, for:
+
+| Data type | What it is |
+|---|---|
+| Email Address | The address in your identity token or the one the user leaves |
+| Customer Support, Other User Content | Messages, feedback and attached files |
+| Photos or Videos | Attached pictures and screenshots |
+| User ID | Your user's id from the identity token |
+| Device ID | The random installation and visitor ids, and the push token |
+| Other Diagnostic Data | App version, OS and device model |
+
+If your identity token carries `name`, add **Name** to your app's own manifest and answers.
+`YuvaAnalytics` has [its own manifest](analytics-apps.md#app-store).
+
 ### Client
 
 | Member | Meaning |
@@ -224,8 +255,10 @@ Yuva.disableShakeToFeedback()
 | `start()`, `identify()`, `signOut()` | Session. |
 | `conversations()`, `messages(...)` | Read, paged. |
 | `startConversation(...)`, `sendMessage(...)` | Write, with optional attachments. |
+| `upload(contentsOf: url)` (Android `upload(uri)`) | Makes an attachment (`YuvaUpload`) from a file the user picked. Checks its type and size first and throws the server's `413 attachment_too_large` or `415 attachment_type_not_allowed` without loading it. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | When `canRate` is true. |
+| `setContactEmail(email)` | Leaves an address for replies and mails the confirmation link, for your own screens: ask when `YuvaInbox.askEmailOffline` is true. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) says where the link stands, and `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) when that changes. Errors: `400` for an invalid address, `403` when the channel does not ask, `429` for too many attempts. |
 | `events()` | Live updates (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter subscriptions of the signed-in user. |
 

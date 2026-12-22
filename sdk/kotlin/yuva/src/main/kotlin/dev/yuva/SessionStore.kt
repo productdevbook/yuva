@@ -21,7 +21,9 @@ internal data class StoredSession(
     val visitorId: String? = null,
     val pendingRevoke: List<String> = emptyList(),
     val pushDeviceId: String? = null,
-)
+) {
+    fun isAnotherUser(subject: String?): Boolean = this.subject != null && this.subject != subject
+}
 
 internal interface SessionStorage {
     fun load(): StoredSession
