@@ -17,14 +17,8 @@ import { useStillMoving } from "@/features/settings/ai/Knowledge"
 import { QuestionDialog } from "@/features/settings/ai/QuestionDialog"
 import { isOff } from "@/features/settings/ai/savedQuestions"
 import { useAiQuestionMutations, useAiQuestions, useQuestionRun } from "@/features/settings/ai/queries"
-import {
-  textLink,
-  useAiError,
-  useExpectText,
-  useMoney,
-  useOutcomeText,
-  useReasonText,
-} from "@/features/settings/ai/text"
+import { textLink, useAiError, useExpectText, useMoney, useOutcomeText } from "@/features/settings/ai/text"
+import { useReasonText } from "@/features/settings/ai/reasons"
 import { Loaded } from "@/features/settings/Loaded"
 import { ApiError, type AiQuestion, type AiQuestionRunError, type AiRunSource, type AiVerdict } from "@/lib/api"
 import { formatDateTime } from "@/lib/format"

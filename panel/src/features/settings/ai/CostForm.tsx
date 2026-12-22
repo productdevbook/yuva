@@ -3,8 +3,8 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { KeyValues } from "@/components/SettingsBlocks"
 import { LinkForm } from "@/features/linking/LinkForm"
 import type { ReadingCost } from "@/features/settings/ai/changes"
-import { useAi } from "@/features/settings/ai/queries"
 import { PROVIDERS, useMoney } from "@/features/settings/ai/text"
+import { useAi } from "@/features/settings/ai/useAi"
 
 export function CostForm({
   filename,

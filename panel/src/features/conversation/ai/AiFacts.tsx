@@ -164,10 +164,11 @@ export function AiOrigin({ m }: { m: Message }) {
   const { ai } = useCurrent()
   if (m.draft || !(m.ai_draft || m.author.ai)) return null
   const run = ai.runOf(m)
+  if (!run && !m.ai_draft) return null
   return (
     <div className="flex w-full flex-col gap-2">
       <div className="flex items-center gap-1 px-3 text-xs text-muted-foreground">
-        {m.ai_draft ? <Trans>From an AI draft</Trans> : <Trans>AI</Trans>}
+        {m.ai_draft && <Trans>From an AI draft</Trans>}
         {run && <WhyButton id={m.id} />}
       </div>
       <Why id={m.id} run={run} />

@@ -1,5 +1,14 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BotIcon, FlagIcon, MegaphoneIcon, PaperclipIcon, PinIcon, StarIcon, UserRoundIcon } from "lucide-react"
+import {
+  BotIcon,
+  FlagIcon,
+  MegaphoneIcon,
+  PaperclipIcon,
+  PinIcon,
+  SparklesIcon,
+  StarIcon,
+  UserRoundIcon,
+} from "lucide-react"
 import { Suspense } from "react"
 
 import { useIsPhone } from "@/app/frame"
@@ -14,6 +23,7 @@ import { firstName } from "@/features/conversation/firstName"
 import { useWatchers } from "@/features/conversation/header/useWatchers"
 import { useTrashFacts } from "@/features/conversation/trashFacts"
 import { Dot, MessageCount, Row, RowNumber, RowProduct, RowTime, type RowPick } from "@/features/inbox/Row"
+import { useReasonText } from "@/features/settings/ai/reasons"
 import type { ConversationListItem } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
 import { useDensity } from "@/lib/density"
@@ -28,7 +38,34 @@ import { memberName, useChannelMap, useLabels, useMemberMap } from "@/lib/worksp
 
 const SwipeRow = lazy(() => import("@/features/inbox/SwipeRow").then((m) => ({ default: m.SwipeRow })))
 
-function Snippet({ c, current, title }: { c: ConversationListItem; current: boolean; title: boolean }) {
+function useHandover(c: ConversationListItem) {
+  const { t } = useLingui()
+  const reasonText = useReasonText()
+  if (c.ai?.state !== "handed_over" || c.status !== "open" || c.trashed_at) return undefined
+  return reasonText(c.ai.reason) ?? t`Handed over to the team`
+}
+
+function Handover({ reason }: { reason: string }) {
+  const { t } = useLingui()
+  return (
+    <span className="flex min-w-0 items-center gap-1 text-xs font-medium text-primary" title={reason}>
+      <SparklesIcon role="img" aria-label={t`AI agent`} className="size-3 shrink-0" />
+      <span className="truncate">{reason}</span>
+    </span>
+  )
+}
+
+function Snippet({
+  c,
+  current,
+  title,
+  handover,
+}: {
+  c: ConversationListItem
+  current: boolean
+  title: boolean
+  handover?: string
+}) {
   const { t } = useLingui()
   const previewText = usePreviewText()
   const trashFacts = useTrashFacts()
@@ -42,6 +79,7 @@ function Snippet({ c, current, title }: { c: ConversationListItem; current: bool
         <Trans>typing…</Trans>
       </span>
     )
+  if (handover) return <Handover reason={handover} />
   if (draft && !current)
     return (
       <span className="truncate">
@@ -148,6 +186,10 @@ export function ConversationRow({
   const time = waiting && c.waiting_since ? <Wait since={c.waiting_since} /> : <RowTime at={c.last_activity_at} />
   const mark = "size-3 shrink-0 text-muted-foreground"
   const snippet = <Snippet c={c} current={current} title={!subject} />
+  const handover = useHandover(c)
+  const answering = c.ai?.state === "handling" && !c.trashed_at && (
+    <SparklesIcon role="img" className="size-3 shrink-0 text-primary" aria-label={t`The AI agent is answering`} />
+  )
   const row = (
     <Row
       id={c.id}
@@ -159,6 +201,8 @@ export function ConversationRow({
         <>
           {c.pinned_at && <PinIcon className={mark} aria-label={t`Pinned`} />}
           {c.starred && <StarIcon className={mark} aria-label={t`Starred`} />}
+          {answering}
+          {handover && <Handover reason={handover} />}
           {c.snooze_returned_at && <ReturnedMark />}
           {c.broadcast_id && <MegaphoneIcon className={mark} aria-label={t`Reply to a broadcast`} />}
           {c.labels.map((id) => {
@@ -225,10 +269,13 @@ export function ConversationRow({
       }
       phoneSub={
         <>
+          {answering}
           {c.snooze_returned_at && <ReturnedMark icon />}
           {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
           <RowNumber n={c.number} />
-          <span className="min-w-0 flex-1 truncate">{snippet}</span>
+          <span className="min-w-0 flex-1 truncate">
+            <Snippet c={c} current={current} title={!subject} handover={handover} />
+          </span>
           <Assignee c={c} />
         </>
       }

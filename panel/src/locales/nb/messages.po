@@ -641,6 +641,10 @@ msgstr "{author} på vegne av {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, sendt av {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} for 1000 samtaler, målt på {answers} svar her"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent er i ingen team og ser ingen postboks.} other {# agenter er i ingen team og ser ingen postboks.}}"
@@ -3633,11 +3637,14 @@ msgstr "Samtykket den"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/viewNames.ts
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -4349,6 +4356,12 @@ msgstr "Svar (valgfritt)"
 msgid "Answer cleared"
 msgstr "Svar fjernet"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Svar også på andre språk"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
 msgstr "Svar leserne der de står fast"
@@ -4664,6 +4677,10 @@ msgstr "Som en egendefinert kobling i claude.ai og Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Som en egendefinert MCP-server i ChatGPT på nettet"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Som forventet: {right} av {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5843,6 +5860,10 @@ msgstr "Endre"
 msgid "Change address"
 msgstr "Endre adresse"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Endre språk"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Endre tempo"
@@ -6669,6 +6690,7 @@ msgstr "Koble til en assistent"
 msgid "Connect Claude or OpenAI"
 msgstr "Koble til Claude eller OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/FileDialog.tsx
@@ -7070,6 +7092,10 @@ msgstr "Kostnad"
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Kostnaden er anslått for tre svar per samtale, ut fra mengden kunnskap i denne postboksen og språket dens."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Kostnaden gjelder tre svar per samtale. Uten et målt gjennomsnitt er den anslått ut fra mengden kunnskap i denne postboksen og språket dens."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Kunne ikke sendes"
@@ -7372,6 +7398,10 @@ msgstr "Kunde"
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Kunder"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Kundene blir først bedt om å samtykke."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -10338,7 +10368,9 @@ msgstr "Gi til automatisk tildeling"
 msgid "Handed over"
 msgstr "Overlatt"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
+#: src/features/inbox/ConversationRow.tsx
 #: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Overlatt til teamet"
@@ -10776,6 +10808,10 @@ msgstr "Jeg vil ha e-poster om {listName} fra {inboxName}. Jeg kan melde meg av 
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Jeg svarer"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Jeg er AI-agenten for {name}. Du kan når som helst be om å snakke med en person."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -11583,7 +11619,7 @@ msgstr "Den må ende i nettleseren til medlemmet som startet den. Start den på 
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Den krever en offentlig liste som ikke er arkivert, og en kanal som kan sende."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Det trengs en konto, en avgjørelse eller en handling."
 
@@ -11614,6 +11650,10 @@ msgstr "Den stopper for godt. Det som er importert blir værende, og Yuvas token
 #: src/features/settings/you/PushDevices.tsx
 msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
 msgstr "Den får ingen varsler før appen åpnes igjen. For å stoppe dem helt, logg ut appen under Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Den stopper når du tar over eller sender et svar."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -12010,8 +12050,14 @@ msgstr "Språkversjoner"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Språk"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Språk for automatiske svar"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -14410,6 +14456,7 @@ msgid "No conversations"
 msgstr "Ingen samtaler"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Ingen samtaler her."
@@ -14596,6 +14643,10 @@ msgstr "Ingen etiketter ennå"
 #: src/features/conversation/PickDialog.tsx
 msgid "No labels yet. Add them in settings."
 msgstr "Ingen etiketter ennå. Legg dem til i innstillingene."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Ingen språk har bestått testen vår med {id} ennå. Hvis du ikke tillater andre språk, skriver agenten et utkast og overlater hver samtale til teamet."
 
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
@@ -15521,7 +15572,7 @@ msgstr "Ingenting sendt ennå."
 msgid "Nothing snoozed"
 msgstr "Ingenting utsatt"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ingenting av det agenten vet, svarer på dette."
 
@@ -15828,6 +15879,10 @@ msgstr "På Mac, bruk Command i stedet for Ctrl"
 #: src/features/settings/team/TeamPage.tsx
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Ved likhet får medlemmet som har ventet lengst den."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "På automatisk svarer den selv og overlater samtalen til teamet når den er usikker eller kunden ber om en person."
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
@@ -16927,6 +16982,10 @@ msgstr "Brukte avsnitt"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Bestått"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Bestått i testen vår med {id}: {passed}. På andre språk skriver agenten et utkast og overlater samtalen til teamet."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -19701,6 +19760,7 @@ msgstr "Lørdag"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
@@ -19805,6 +19865,7 @@ msgid "Saved"
 msgstr "Lagret"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/Questions.tsx
 msgid "Saved questions"
 msgstr "Lagrede spørsmål"
@@ -21945,6 +22006,10 @@ msgstr "Noen deler av filen kom ikke fram. Velg samme fil igjen for å sende dem
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Noen tekster er ikke oversatt, så teksten på {base} vises: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Noen andre har endret denne kanalen. Se over den og prøv igjen."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Noen har allerede meldt seg av denne e-postlisten herfra."
@@ -22715,6 +22780,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Ta ut {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Ta over"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -23065,7 +23135,7 @@ msgstr "Adressene {first} kan velge i Fra-feltet."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agenten svarer kunder bare ut fra det som her er oppført som «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agenten svarer ikke av seg selv på dette språket."
 
@@ -23089,7 +23159,11 @@ msgstr "Agenten slutter å bruke den med en gang."
 msgid "The agent stops using the old text at once."
 msgstr "Agenten slutter å bruke den gamle teksten med en gang."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Agenten svarer deretter kundene selv, uten at et medlem leser teksten først."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agenten ble slått av."
 
@@ -23114,6 +23188,11 @@ msgstr "AI-agenten har stoppet. Gi nøkkelen tilgang hos {name} og test den, ell
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI-agenten har stoppet. Bytt nøkkelen, eller test den igjen hvis du har rettet den hos {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+msgid "The AI agent is answering"
+msgstr "AI-agenten svarer"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI-agenten skriver et utkast…"
@@ -23130,7 +23209,7 @@ msgstr "AI-agenten stopper i alle postbokser. Du kan koble til en nøkkel igjen 
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI-agenten bruker din egen nøkkel. Leverandøren fakturerer deg direkte."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Svaret besto ikke kontrollen eller kunne ikke brukes."
 
@@ -23230,7 +23309,7 @@ msgstr "Nettleserne og enhetene du er logget inn på, gyldige i alle arbeidsomr�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Nettleserne og enhetene du er logget inn på. Logg ut av resten hvis du ikke kjenner igjen en."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Budsjettet tok slutt underveis."
 
@@ -23414,7 +23493,7 @@ msgstr "Samtalene blir værende. Bare den lagrede visningen forsvinner."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Den nåværende adressen slutter å fungere med en gang. Oppdater alt som kaller den."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Kunden ba om å få snakke med et menneske."
 
@@ -23435,7 +23514,7 @@ msgstr "Kunden sa bare takk."
 msgid "The customer reads"
 msgstr "Kunden leser"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Kunden sendte bare filer."
 
@@ -23698,6 +23777,10 @@ msgstr "Filene er for store. Eksporter uten vedlegg."
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Filene i de videresendte meldingene er til sammen større enn 20 MiB. Videresend uten vedlegg."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Det første svaret begynner med denne setningen. Når agenten er usikker eller kunden ber om en person, overlater den samtalen og teamet får beskjed."
 
 #: src/features/reports/sla/SlaAside.tsx
 msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
@@ -24309,7 +24392,7 @@ msgid "The provider declined to answer"
 msgstr "Leverandøren avslo å svare"
 
 #: src/features/settings/ai/DocumentState.tsx
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Leverandøren svarte ikke eller melder om et problem med nøkkelen eller kontoen."
 
@@ -24691,8 +24774,8 @@ msgid "The text is right"
 msgstr "Teksten er riktig"
 
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Teksten i samtalen går til leverandøren du har koblet til, og hvert utkast koster penger på kontoen din der."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Teksten i samtalen går til leverandøren du har koblet til, og hvert utkast eller svar koster penger på kontoen din der."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24913,7 +24996,7 @@ msgstr "Det finnes ikke noe slikt produkt, eller det er ikke åpent for deg"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Det er ingenting å svare ut fra ennå. Publiser en artikkel, eller legg til en tekst som kan fortelles til kunder."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Det var for mange meldinger eller svar."
 
@@ -24924,6 +25007,10 @@ msgstr "Disse gjelder hvert produkt som ikke har et eget mål for tallet."
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Disse samtalene venter på svar fra kunden."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Disse besto ikke og går alltid til teamet: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -25169,6 +25256,10 @@ msgstr "Denne kanalen sender via Amazon SES i en annen konto eller region, så Y
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Utsendelsene til denne kanalen går via Amazon SES, som signerer e-posten din med domenet ditt gjennom Easy DKIM. Yuva DKIM er for andre reléer; sett heller opp Easy DKIM for domenet ditt i SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Valget gjelder for alle automatiske kanaler i denne postboksen."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -26112,6 +26203,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Prøv igjen; hvis det fortsetter, si fra til operatøren av denne Yuva-serveren."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -26177,6 +26269,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Slå av når logoen allerede inneholder navnet."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Slå på"
@@ -26184,6 +26277,10 @@ msgstr "Slå på"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Slå på tostegsverifisering for Google-kontoen, hvis den ikke er på ennå."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Slå på automatiske svar i {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -27398,6 +27495,10 @@ msgstr "var: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Vi sender deg en engangskode på e-post. Ikke noe passord å huske."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Vi har ikke testet hvor godt denne modellen svarer på dem."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Vi sendte en 6-sifret kode til denne adressen. Den er gyldig i 10 minutter."
@@ -27528,6 +27629,10 @@ msgstr "Hva kundene ser i chatvinduet og kategoriene de velger når de sender ti
 #: src/features/settings/products/ChatTab.tsx
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Hva kundene ser når de åpner en samtale i chatvinduet eller appen."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Dette ser kundene"
 
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
@@ -28192,6 +28297,10 @@ msgstr "Uten en bekreftelse kan hvem som helst skrive inn andres adresse i skjem
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Uten eget emne får disse emnet på {base}: {languages}."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Ennå uten svar: {rest}"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Uten anonyme besøkende kan bare brukere som er logget inn med et identitetstoken, skrive."
@@ -28640,6 +28749,10 @@ msgstr "Du har ingen utkast. E-poster du begynner å skrive, lagres her."
 msgid "You have not connected any apps."
 msgstr "Du har ikke koblet til noen apper."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Du har ikke testet denne agenten."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Du har ikke skrevet i noen diskusjon ennå."
@@ -28816,7 +28929,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Det står i instruksjonene dine."
 
