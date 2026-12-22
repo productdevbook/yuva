@@ -2089,6 +2089,10 @@ inline thread inside a product's own panel.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- With `pre_chat` the widget asks an anonymous visitor for the name and address the contact does not have yet, on a card
+  above the composer (the values go with `PUT /client/v1/contact` just before the first message, so an abandoned form
+  creates no contact) or at the end of the thread after the first message, where a missing required field holds
+  further messages. `403 forbidden` means the setting was turned off: the card goes and the message is sent.
 - The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
   conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
   `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.

@@ -5,6 +5,7 @@ interface Run {
   visitor: string
   stored: { visitor_id?: string; session?: { token: string } }
   first: { body: string; client_id: string }
+  contact: { name: string; typed_email: string }
   sessions: number
   token: string
   requests: { method: string; path: string; headers: Record<string, string>; body: string }[]
@@ -43,11 +44,17 @@ test("createYuvaClient opens a session and sends messages without a DOM", () => 
   expect(result.token).toBe("t2")
   expect(result.stored.session?.token).toBe("t2")
 
-  const uploads = result.requests.slice(5)
+  const uploads = result.requests.slice(5, 7)
   expect(uploads).toHaveLength(2)
   expect(uploads[0]?.headers["content-type"]).toStartWith("multipart/form-data; boundary=")
   expect(uploads[0]?.headers["idempotency-key"]).toBe("client-3")
   expect(uploads[0]?.body).toContain('filename="shot.png"')
   expect(uploads[1]?.body).toBe(uploads[0]?.body ?? "")
   expect(uploads[1]?.headers["content-type"]).toBe(uploads[0]?.headers["content-type"] ?? "")
+
+  const [update, ...rest] = result.requests.slice(7)
+  expect(rest).toHaveLength(0)
+  expect(`${update?.method} ${update?.path} ${update?.headers.authorization}`).toBe("PUT /client/v1/contact Bearer t2")
+  expect(JSON.parse(update?.body ?? "{}")).toEqual({ name: "Ada", email: "ada@example.com" })
+  expect(result.contact).toMatchObject({ name: "Ada", typed_email: "ada@example.com" })
 })

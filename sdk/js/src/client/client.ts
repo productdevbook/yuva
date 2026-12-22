@@ -11,6 +11,7 @@ import {
   type ClientSubscriptionPut,
   type ClientSubscriptionStatus,
   type ClientContact,
+  type ClientContactUpdate,
   type ClientConversation,
   type ClientConversationCreated,
   type ClientConversationPage,
@@ -473,6 +474,10 @@ export class YuvaClient {
 
   setEmail(email: string): Promise<ClientContact> {
     return this.#authed("/client/v1/contact/email", { method: "PUT", json: { email } })
+  }
+
+  updateContact(input: ClientContactUpdate): Promise<ClientContact> {
+    return this.#authed("/client/v1/contact", { method: "PUT", json: input })
   }
 
   attachment(id: string): Promise<Blob> {

@@ -119,6 +119,10 @@ msgstr "Konverzácia bola uzavretá"
 msgid "Could not load this. Try again."
 msgstr "Nepodarilo sa načítať. Skúste to znova."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "Vaše údaje sa nepodarilo uložiť. Skúste to znova."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Váš e-mail sa nepodarilo uložiť. Skúste to znova."
@@ -141,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Presuňte sem súbory a pripojte ich"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "E-mailová adresa"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "E-mailová adresa (nepovinné)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Zadajte platnú e-mailovú adresu."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Zadajte svoje meno."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -290,6 +304,7 @@ msgid "Roadmap"
 msgstr "Plán vývoja"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Uložiť"
 
@@ -338,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Prihláste sa a napíšte nám."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Preskočiť"
 
@@ -399,6 +415,7 @@ msgid "to send"
 msgstr "na odoslanie"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Príliš veľa pokusov. Chvíľu počkajte a skúste to znova."
 
@@ -470,6 +487,14 @@ msgstr "Vy:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Vaše meno"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Vaše meno (nepovinné)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

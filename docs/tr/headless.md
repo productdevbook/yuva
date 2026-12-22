@@ -116,6 +116,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
 
+`createYuvaClient()` ile bu `yuva.updateContact({ name, email })` çağrısıdır.
+
 - Yanıt kişidir. Ad yalnızca kişinin adı yokken ya da hâlâ ziyaretçinin daha önce yazdığı adken kullanılır:
   ekibinizin verdiği ad kalır ve yanıtta o görünür.
 - `403 forbidden`: kanal o alanı istemiyordur ya da oturum açmış bir kişi ad göndermiştir (onu

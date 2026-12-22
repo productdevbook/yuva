@@ -119,6 +119,10 @@ msgstr "உரையாடல் மூடப்பட்டது"
 msgid "Could not load this. Try again."
 msgstr "ஏற்ற முடியவில்லை. மீண்டும் முயலவும்."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "உங்கள் விவரங்களைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "உங்கள் மின்னஞ்சல் முகவரியைச் சேமிக்க முடியவில்லை. மீண்டும் முயலுங்கள்."
@@ -141,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "இணைக்க கோப்புகளை இங்கே விடவும்"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "மின்னஞ்சல் முகவரி"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "மின்னஞ்சல் முகவரி (விருப்பம்)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "உங்கள் பெயரை உள்ளிடுங்கள்."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -290,6 +304,7 @@ msgid "Roadmap"
 msgstr "வழித்தடம்"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "சேமி"
 
@@ -338,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "எங்களுடன் அரட்டையடிக்க உள்நுழையுங்கள்."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "தவிர்"
 
@@ -399,6 +415,7 @@ msgid "to send"
 msgstr "அனுப்ப"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "மிக அதிக முயற்சிகள். சிறிது காத்திருந்து மீண்டும் முயலுங்கள்."
 
@@ -470,6 +487,14 @@ msgstr "நீங்கள்:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "உங்கள் பெயர்"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "உங்கள் பெயர் (விருப்பம்)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

@@ -32,6 +32,7 @@ import {
 import { createYuvaClient, randomId, type YuvaClient } from "../client/client"
 import { jwtSubject } from "../client/subject"
 import { addStyles } from "../styles"
+import { askFor, Details, type Ask } from "./details"
 import { focusKeeper, type FocusKeeper } from "./focus"
 import {
   authorKey,
@@ -176,6 +177,8 @@ export class Chat implements PanelController {
   #suggestTimer: ReturnType<typeof setTimeout> | undefined
   #suggestOff = false
   #suggest = el("div", "suggest")
+  #details: Details
+  #preChatOff = false
   #missed = 0
   #loaded = ""
   ready: Promise<void>
@@ -309,6 +312,16 @@ export class Chat implements PanelController {
     this.#fileNote.setAttribute("role", "alert")
     this.#suggest.setAttribute("role", "group")
     box.append(this.#chips, this.#textarea, tools)
+    this.#details = new Details({
+      t: (descriptor) => this.#t(descriptor),
+      typed: () => this.#syncSend(),
+      submit: () => this.#submitDetails(),
+      skip: () => {
+        this.#preChatOff = true
+        this.#save()
+        this.#render()
+      },
+    })
     this.#composer.append(this.#jump, this.#suggest, this.#fileNote, box)
 
     this.#emailInput.type = "email"
@@ -478,6 +491,7 @@ export class Chat implements PanelController {
     this.#drafts = tab.drafts
     this.#prefill = tab.prefill ?? ""
     this.#suggestOff = tab.suggest_off ?? false
+    this.#preChatOff = tab.pre_chat_off ?? false
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
 
@@ -491,6 +505,8 @@ export class Chat implements PanelController {
     this.#drafts = {}
     this.#helpArticle = null
     this.#suggestOff = false
+    this.#preChatOff = false
+    this.#details.clear()
     this.#textarea.value = ""
     this.#files = []
     this.#fileNote.hidden = true
@@ -518,6 +534,7 @@ export class Chat implements PanelController {
       drafts: this.#unsent(),
       prefill: this.#prefill && this.#drafts.new === this.#prefill ? this.#prefill : undefined,
       suggest_off: this.#suggestOff || undefined,
+      pre_chat_off: this.#preChatOff || undefined,
     }
     writeTab(this.#client.channel, this.#tab)
   }
@@ -1119,7 +1136,9 @@ export class Chat implements PanelController {
   }
 
   #syncSend(): void {
-    this.#sendButton.disabled = this.#textarea.value.trim() === "" && this.#files.length === 0
+    const ask = this.#ask()
+    const held = this.#details.busy || (ask && (ask.before ? !this.#details.complete(ask) : ask.required))
+    this.#sendButton.disabled = !!held || (this.#textarea.value.trim() === "" && this.#files.length === 0)
   }
 
   #typingInput(): void {
@@ -1226,26 +1245,29 @@ export class Chat implements PanelController {
   }
 
   async #send(): Promise<void> {
-    if (this.#phase !== "ready" || this.#view?.kind !== "thread") return
+    if (this.#phase !== "ready" || this.#view?.kind !== "thread" || this.#details.busy) return
+    const { id } = this.#view
     const body = this.#textarea.value.trim()
     const files = this.#files
     if (!body && files.length === 0) return
-    if (this.#view.id === null && this.#pending.some((p) => p.conversation === null)) return
+    if (id === null && this.#pending.some((p) => p.conversation === null)) return
     this.#stopTyping()
+    const article = id === null ? this.#helpArticle : null
+    const ask = this.#ask()
+    if (ask && (ask.before || ask.required) && !(await this.#saveDetails(ask))) return
     this.#dropSuggestions()
     this.#fileNote.hidden = true
-    this.#textarea.value = ""
-    this.#files = []
+    this.#files = this.#files.filter((file) => !files.includes(file))
+    if (id === null) this.#helpArticle = null
+    const pending: Pending = { client_id: randomId(), conversation: id, body, files, state: "sending" }
+    if (article) pending.help_article_id = article
+    this.#pending.push(pending)
+    delete this.#drafts[draftKey(id)]
+    if (this.#view?.kind === "thread" && this.#view.id === id) this.#textarea.value = ""
     this.#autosize()
     this.#renderChips()
     this.#syncSend()
-    const pending: Pending = { client_id: randomId(), conversation: this.#view.id, body, files, state: "sending" }
-    if (this.#view.id === null && this.#helpArticle) {
-      pending.help_article_id = this.#helpArticle
-      this.#helpArticle = null
-    }
-    this.#pending.push(pending)
-    this.#keepDraft()
+    this.#save()
     this.#render()
     this.#scrollToEnd()
     await this.#deliver(pending)
@@ -1336,6 +1358,65 @@ export class Chat implements PanelController {
       if (error instanceof ApiError && error.status === 409) return
       draft.state = "failed"
       this.#render()
+    }
+  }
+
+  #ask(): Ask | null {
+    const view = this.#view
+    if (this.#phase !== "ready" || view?.kind !== "thread") return null
+    const ask = askFor(this.#inbox?.chat.pre_chat, this.#contact)
+    if (!ask) return null
+    const { id } = view
+    const pending = this.#pending.some((p) => p.conversation === id)
+    if (ask.before) return id === null && !pending ? ask : null
+    if (this.#preChatOff && !ask.required) return null
+    if (id === null || pending) return pending ? ask : null
+    if (this.#conversations.get(id)?.kind === "feedback") return null
+    return this.#threads.get(id)?.messages.some((m) => m.author.type === "contact") ? ask : null
+  }
+
+  #submitDetails(): void {
+    const ask = this.#ask()
+    if (!ask || this.#details.busy) return
+    if (!ask.before) void this.#saveDetails(ask)
+    else if (this.#textarea.value.trim() || this.#files.length > 0) void this.#send()
+    else this.#textarea.focus()
+  }
+
+  async #saveDetails(ask: Ask): Promise<boolean> {
+    const run = this.#run
+    const input = this.#details.read(ask)
+    if (!input) {
+      this.#render()
+      this.#details.focusInvalid()
+      return false
+    }
+    if (!input.name && !input.email) return true
+    this.#details.busy = true
+    this.#render()
+    try {
+      const contact = await this.#client.updateContact(input)
+      if (run !== this.#run) return false
+      this.#contact = contact
+      if (input.email) this.#emailSaved = true
+      this.#details.clear()
+      if (!ask.before) {
+        this.#preChatOff = true
+        this.#save(false)
+      }
+      return true
+    } catch (error) {
+      if (run !== this.#run) return false
+      if (error instanceof ApiError && error.code === "forbidden") {
+        if (this.#inbox) this.#inbox = { ...this.#inbox, chat: { ...this.#inbox.chat, pre_chat: undefined } }
+        return true
+      }
+      this.#details.fail(error, input)
+      return false
+    } finally {
+      this.#details.busy = false
+      this.#render()
+      if (run === this.#run) this.#details.focusInvalid()
     }
   }
 
@@ -1943,6 +2024,14 @@ export class Chat implements PanelController {
     const rate = conversation ? this.#renderRating(conversation) : null
     if (rate) nodes.push(rate)
 
+    const ask = this.#ask()
+    this.#details.draw(ask)
+    if (!ask) this.#details.element.remove()
+    else if (!ask.before) nodes.push(this.#details.element)
+    else if (this.#details.element.parentNode !== this.#composer) this.#suggest.before(this.#details.element)
+    this.#textarea.readOnly = this.#details.busy
+    this.#syncSend()
+
     this.#renderEmail()
     if (!this.#email.hidden) nodes.push(this.#email)
 
@@ -2161,8 +2250,8 @@ export class Chat implements PanelController {
     const verified = !!contact?.email
     if (this.#emailEditing || (confirmation?.state === "sent" && !verified)) return "ask"
     if (this.#emailSaved && (verified || contact?.typed_email)) return "saved"
-    if (this.#inbox?.chat.ask_email_offline && this.#nobodyAvailable() && !verified) return "ask"
-    return null
+    if (verified || contact?.typed_email || this.#ask()?.email) return null
+    return this.#inbox?.chat.ask_email_offline && this.#nobodyAvailable() ? "ask" : null
   }
 
   #renderEmail(): void {

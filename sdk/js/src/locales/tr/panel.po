@@ -119,6 +119,10 @@ msgstr "Konuşma kapatıldı"
 msgid "Could not load this. Try again."
 msgstr "Yüklenemedi. Tekrar deneyin."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "Bilgileriniz kaydedilemedi. Tekrar deneyin."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "E-posta adresiniz kaydedilemedi. Tekrar deneyin."
@@ -141,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Eklemek için dosyaları bırakın"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "E-posta adresi"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "E-posta adresi (isteğe bağlı)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Geçerli bir e-posta adresi girin."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Adınızı girin."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -290,6 +304,7 @@ msgid "Roadmap"
 msgstr "Yol haritası"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Kaydet"
 
@@ -338,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Bizimle sohbet etmek için giriş yapın."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Geç"
 
@@ -399,6 +415,7 @@ msgid "to send"
 msgstr "göndermek için"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Çok fazla deneme. Biraz bekleyip tekrar deneyin."
 
@@ -470,6 +487,14 @@ msgstr "Siz:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "siz@ornek.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Adınız"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Adınız (isteğe bağlı)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

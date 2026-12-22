@@ -119,6 +119,10 @@ msgstr "会話は終了しました"
 msgid "Could not load this. Try again."
 msgstr "読み込めませんでした。もう一度お試しください。"
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "お客様の情報を保存できませんでした。もう一度お試しください。"
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "メールアドレスを保存できませんでした。もう一度お試しください。"
@@ -141,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "ファイルをドロップして添付"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "メールアドレス"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "メールアドレス(任意)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "有効なメールアドレスを入力してください。"
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "お名前を入力してください。"
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -290,6 +304,7 @@ msgid "Roadmap"
 msgstr "ロードマップ"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "保存"
 
@@ -338,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "チャットを利用するにはサインインしてください。"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "スキップ"
 
@@ -399,6 +415,7 @@ msgid "to send"
 msgstr "で送信"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "試行回数が多すぎます。しばらく待ってから、もう一度お試しください。"
 
@@ -470,6 +487,14 @@ msgstr "あなた:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "お名前"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "お名前(任意)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

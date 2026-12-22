@@ -134,9 +134,21 @@ center nothing is searched.
 A message a member removed shows as "This message was removed", in the conversation and in its preview on
 the conversations list, and changes live while the panel is open.
 
-When nobody is available and the channel asks for an e-mail address, the thread asks for one. After
+When the [pre-chat form](#channel-settings) is on, the widget asks anonymous visitors for their name, e-mail address
+or both:
+
+- **Before the first message**, above the message field of a new conversation. Sending waits until the required fields
+  are filled in. The details are saved just before the message, so a visitor who leaves without writing creates no contact.
+- **After the first message**, at the end of the conversation, with Save, and Skip when nothing is required. A
+  required field holds further messages until it is saved.
+
+It never asks signed-in users or for something the contact already has. When the details cannot be saved, the message
+stays in its field with the reason.
+
+When nobody is available and the channel asks for an e-mail address, the thread asks for one, unless the visitor
+already gave one. After
 the visitor saves it, the thread says a confirmation link went out (with Change address and Send
-again), asks again when the address bounced or the link ran out after 24 hours, and shows a quiet
+again), asks again when the address bounced or the link ran out (after 24 hours) while the page was open, and shows a quiet
 line once it is confirmed. The panel follows `prefers-color-scheme` unless you set
 [`theme`](#5-theme-and-position), uses the channel's launcher colour as its accent and the page's Geist font
 when it has one, else the system font.
@@ -194,7 +206,7 @@ to your page's origin.
 | Key | Holds |
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed, whether the pre-chat form was saved or skipped (never what was typed in it) and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
 | `yuva:<channel>:replies` | The time of the last reply previewed, dismissed or read for up to 50 conversations, the time of the last reply that played a sound, and whether the visitor muted it. No message text. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
@@ -288,7 +300,7 @@ for that one on the element.
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Reply preview (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |
 | Reply sound (`reply_sound`) | Off by default. Plays a short [sound](#replies-while-the-chat-is-closed) for a new reply, which the visitor can mute. |
-| Pre-chat form (`pre_chat`) | Off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. The server never refuses a message without these details. The widget reads the setting but does not show the form yet. |
+| Pre-chat form (`pre_chat`) | Off by default. `name` and `email` are each `off`, `optional` or `required`; `timing` is `before_first_message` or `after_first_message`. Asks anonymous visitors only. The server never refuses a message without these details. See [what visitors see](#what-visitors-see). |
 
 Over the API: `POST /v1/inboxes/{inboxId}/channels` with `kind: "chat"` and a `chat` object, as an
 owner or admin.

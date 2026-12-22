@@ -68,7 +68,7 @@ Conversations and messages:
 
 - `listConversations({ cursor, limit })`, `getConversation(id)`, `startConversation({ body, subject, files, client_id })`.
 - `listMessages(id, { order, cursor, limit })`, `sendMessage(id, { body, files, client_id })`. `client_id` (generated when absent) makes a retry safe: the server returns the stored message for a repeated `client_id`, and with `idempotencyKeys` the request also carries it as `Idempotency-Key`.
-- `markRead(id, messageId?)`, `setTyping(id, typing)`, `setEmail(email)`, `attachment(id)` (a `Blob`).
+- `markRead(id, messageId?)`, `setTyping(id, typing)`, `setEmail(email)`, `updateContact({ name, email })` (what a pre-chat form asked for, one or both), `attachment(id)` (a `Blob`).
 
 Realtime:
 

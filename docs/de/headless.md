@@ -119,6 +119,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
 
+Mit `createYuvaClient()` ist das `yuva.updateContact({ name, email })`.
+
 - Die Antwort ist der Kontakt. Der Name gilt nur, solange der Kontakt keinen hat oder noch den, den der Besucher
   zuvor eingegeben hat: Ein von Ihrem Team vergebener Name bleibt und steht in der Antwort.
 - `403 forbidden`: Der Kanal fragt nicht nach diesem Feld, oder ein angemeldeter Kontakt hat einen Namen gesendet

@@ -113,6 +113,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
 
+With `createYuvaClient()` that is `yuva.updateContact({ name, email })`.
+
 - It answers the contact. The name is used only while the contact has none or still has the one the visitor typed
   before: a name your team gave stays, and the answer shows it.
 - `403 forbidden`: the channel does not ask for that field, or a signed-in contact sent a name (the

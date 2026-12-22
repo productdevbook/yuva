@@ -137,9 +137,20 @@ bir yardım merkezi yoksa hiçbir şey aranmaz.
 Bir üyenin kaldırdığı mesaj, konuşmada ve konuşma listesindeki önizlemesinde "Bu mesaj kaldırıldı" olarak görünür;
 panel açıkken canlı güncellenir.
 
-Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma bir adres ister. Ziyaretçi adresi
+[Sohbet öncesi form](#kanal-ayarları) açıksa widget anonim ziyaretçilere adlarını, e-posta adreslerini ya da ikisini
+sorar:
+
+- **İlk mesajdan önce**, yeni konuşmanın mesaj alanının üstünde. Zorunlu alanlar doldurulana kadar mesaj gönderilemez.
+  Bilgiler mesajdan hemen önce kaydedilir; yazmadan ayrılan ziyaretçi için kişi oluşturulmaz.
+- **İlk mesajdan sonra**, konuşmanın sonunda; Kaydet ile, zorunlu alan yoksa Geç ile. Zorunlu bir alan kaydedilene
+  kadar yeni mesajlar bekler.
+
+Oturum açmış kullanıcılara ve kişide zaten olan bilgiler için hiç sorulmaz. Bilgiler kaydedilemezse mesaj, nedeniyle
+birlikte alanında kalır.
+
+Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma, ziyaretçi daha önce vermediyse bir adres ister. Ziyaretçi adresi
 kaydedince konuşma onay bağlantısının gönderildiğini söyler (Adresi değiştir ve Tekrar gönder ile),
-adres geri döndüğünde ya da bağlantı 24 saat sonra geçersiz olduğunda yeniden adres ister, onaylanınca
+adres geri döndüğünde ya da sayfa açıkken bağlantının 24 saatlik süresi dolduğunda yeniden adres ister, onaylanınca
 sessiz bir satır gösterir. Panel, [`theme`](#5-tema-ve-konum) vermediyseniz
 `prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
 başlatıcı rengini kullanır; sayfada Geist yazı tipi varsa onu, yoksa sistem yazı tipini kullanır.
@@ -199,7 +210,7 @@ tutar. Her şey sayfanızın origin'ine bağlıdır.
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı, sohbet öncesi formun kaydedilip kaydedilmediği ya da geçilip geçilmediği (forma yazılanlar asla) ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
 | `yuva:<channel>:replies` | En fazla 50 konuşma için önizlenen, kapatılan ya da okunan son yanıtın zamanı, ses çalan son yanıtın zamanı ve ziyaretçinin sesi kapatıp kapatmadığı. Mesaj metni yoktur. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
@@ -295,7 +306,7 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |
 | Yanıt sesi (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta ziyaretçinin kapatabildiği kısa bir [ses](#sohbet-kapalıyken-gelen-yanıtlar) çalar. |
-| Sohbet öncesi form (`pre_chat`) | Varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Widget ayarı alır ama formu henüz göstermez. |
+| Sohbet öncesi form (`pre_chat`) | Varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Bkz. [ziyaretçi neler görür](#ziyaretçi-neler-görür). |
 
 API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesnesiyle
 `POST /v1/inboxes/{inboxId}/channels`.

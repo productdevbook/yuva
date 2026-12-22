@@ -141,10 +141,23 @@ nicht gezählt. Ohne veröffentlichtes Hilfecenter wird nichts gesucht.
 Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht wurde entfernt“, in der Unterhaltung
 und in ihrer Vorschau in der Unterhaltungsliste, und ändert sich live, solange das Panel offen ist.
 
-Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die Unterhaltung darum.
+Ist das [Formular vor dem Chat](#kanaleinstellungen) an, fragt das Widget anonyme Besucher nach Name, E-Mail-Adresse
+oder beidem:
+
+- **Vor der ersten Nachricht**, über dem Nachrichtenfeld einer neuen Unterhaltung. Senden geht erst, wenn die
+  Pflichtfelder ausgefüllt sind. Die Angaben werden direkt vor der Nachricht gespeichert; wer geht, ohne zu schreiben,
+  legt keinen Kontakt an.
+- **Nach der ersten Nachricht**, am Ende der Unterhaltung, mit Speichern und, wenn nichts Pflicht ist, Überspringen.
+  Ein Pflichtfeld hält weitere Nachrichten zurück, bis es gespeichert ist.
+
+Angemeldete Nutzer und bereits bekannte Angaben fragt es nie ab. Lassen sich die Angaben nicht speichern, bleibt die
+Nachricht mit dem Grund in ihrem Feld.
+
+Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die Unterhaltung darum, sofern der
+Besucher noch keine angegeben hat.
 Nach dem Speichern sagt sie, dass ein Bestätigungslink verschickt wurde (mit Adresse ändern und
-Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link nach 24 Stunden
-ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
+Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link bei offener Seite
+nach 24 Stunden ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
 `prefers-color-scheme`, sofern Sie kein [`theme`](#5-design-und-position) setzen, nutzt die Launcher-Farbe des
 Kanals als Akzent und die Geist-Schrift der Seite, falls vorhanden, sonst die Systemschrift.
 
@@ -206,7 +219,7 @@ Alles gehört zum Origin Ihrer Seite.
 | Schlüssel | Inhalt |
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, ob das Formular vor dem Chat gespeichert oder übersprungen wurde (nie das darin Eingegebene), und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
 | `yuva:<channel>:replies` | Für bis zu 50 Unterhaltungen die Zeit der letzten gezeigten, geschlossenen oder gelesenen Antwort, die Zeit der letzten Antwort mit Ton und ob der Besucher den Ton stummgeschaltet hat. Kein Nachrichtentext. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
@@ -305,7 +318,7 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Antwortvorschau (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |
 | Antwortton (`reply_sound`) | Standardmäßig aus. Spielt bei einer neuen Antwort einen kurzen [Ton](#antworten-bei-geschlossenem-chat), den der Besucher stummschalten kann. |
-| Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Das Widget erhält die Einstellung, zeigt das Formular aber noch nicht. |
+| Formular vor dem Chat (`pre_chat`) | Standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Siehe [was Besucher sehen](#was-besucher-sehen). |
 
 Über die API: `POST /v1/inboxes/{inboxId}/channels` mit `kind: "chat"` und einem `chat`-Objekt, als
 Inhaber oder Admin.

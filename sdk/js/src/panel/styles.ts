@@ -239,6 +239,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 textarea.field { padding: 10px 12px; min-block-size: 96px; resize: vertical; inline-size: 100%; }
 .btn { min-block-size: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--yuva-accent); color: var(--yuva-on-accent); font-weight: 500; cursor: pointer; }
 .btn:disabled { opacity: 0.5; cursor: default; }
+.details { display: flex; flex-direction: column; gap: 10px; }
+.composer .details { margin-block-end: 10px; }
+.details label { display: flex; flex-direction: column; gap: 4px; }
+.details label span { font-size: 13px; font-weight: 500; }
+.details .field { inline-size: 100%; }
+.details .field[aria-invalid="true"] { border-color: var(--yuva-danger); }
+.details .error { margin: 0; }
+.details .actions { display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
 .error { margin: 0; font-size: 13px; color: var(--yuva-danger); }
 .rate { text-align: center; }
 .choices { display: flex; justify-content: center; gap: 10px; }

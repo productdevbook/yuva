@@ -153,6 +153,7 @@ export interface TabState {
   drafts: Record<string, string>
   prefill?: string
   suggest_off?: boolean
+  pre_chat_off?: boolean
 }
 
 const maxDraft = 65_536

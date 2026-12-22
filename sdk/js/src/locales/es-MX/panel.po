@@ -119,6 +119,10 @@ msgstr "Conversación cerrada"
 msgid "Could not load this. Try again."
 msgstr "No se pudo cargar. Inténtalo de nuevo."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "No se pudieron guardar tus datos. Inténtalo de nuevo."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "No se pudo guardar tu correo electrónico. Inténtalo de nuevo."
@@ -141,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Suelta los archivos para adjuntarlos"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "Correo electrónico"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "Correo electrónico (opcional)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Ingresa un correo electrónico válido."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Ingresa tu nombre."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -290,6 +304,7 @@ msgid "Roadmap"
 msgstr "Hoja de ruta"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Guardar"
 
@@ -338,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Inicia sesión para chatear con nosotros."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Omitir"
 
@@ -399,6 +415,7 @@ msgid "to send"
 msgstr "para enviar"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Demasiados intentos. Espera un momento e inténtalo de nuevo."
 
@@ -470,6 +487,14 @@ msgstr "Tú:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Tu nombre"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Tu nombre (opcional)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."
