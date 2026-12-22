@@ -51,11 +51,12 @@ var (
 
 // managerScopes need an owner or admin; tokens of agents are never offered them, and ownerScopes
 // are offered to owners only. feedback:write, analytics:write, help:publish and changelog:publish
-// are for API keys only and offered to nobody.
+// are for API keys only and offered to nobody; namedScopes only to a request that names them.
 var (
 	ownerScopes    = []oas.ApiKeyScope{oas.AuditRead}
-	managerScopes  = []oas.ApiKeyScope{oas.ConversationsDelete, oas.InboxesManage, oas.LabelsWrite, oas.CannedRepliesWrite, oas.WebhooksManage, oas.WorkspaceManage, oas.ListsWrite, oas.BroadcastsWrite, oas.BroadcastsSend, oas.MigrationsManage, oas.AnalyticsManage, oas.IntegrationsManage, oas.FieldsManage, oas.AutomationsManage}
+	managerScopes  = []oas.ApiKeyScope{oas.ConversationsDelete, oas.ConversationsExport, oas.InboxesManage, oas.LabelsWrite, oas.CannedRepliesWrite, oas.WebhooksManage, oas.WorkspaceManage, oas.ListsWrite, oas.BroadcastsWrite, oas.BroadcastsSend, oas.MigrationsManage, oas.AnalyticsManage, oas.IntegrationsManage, oas.FieldsManage, oas.AutomationsManage}
 	keyOnlyScopes  = []oas.ApiKeyScope{oas.FeedbackWrite, oas.AnalyticsWrite, oas.HelpPublish, oas.ChangelogPublish}
+	namedScopes    = []oas.ApiKeyScope{oas.RoadmapStage, oas.ConversationsExport}
 	privateSchemeR = regexp.MustCompile(`^[a-z][a-z0-9+.-]*$`)
 	refusedSchemes = []string{"javascript", "data", "file", "vbscript", "about", "blob", "ftp", "ws", "wss", "mailto", "tel", "http", "https"}
 )
@@ -88,12 +89,12 @@ func grantableScopes() []string {
 	return out
 }
 
-// offeredScopes are the requested scopes (every scope when none were requested) that a member
+// offeredScopes are the requested scopes (every scope but namedScopes when none were requested) that a member
 // with role can use.
 func offeredScopes(requested []string, role string) []oas.ApiKeyScope {
 	out := []oas.ApiKeyScope{}
 	for _, sc := range allScopes {
-		if slices.Contains(keyOnlyScopes, sc) || (requested != nil && !slices.Contains(requested, string(sc))) || (requested == nil && sc == oas.RoadmapStage) {
+		if slices.Contains(keyOnlyScopes, sc) || (requested != nil && !slices.Contains(requested, string(sc))) || (requested == nil && slices.Contains(namedScopes, sc)) {
 			continue
 		}
 		if role == roleAgent && slices.Contains(managerScopes, sc) {

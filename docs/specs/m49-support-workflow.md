@@ -35,10 +35,10 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 14. [Exists] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
     verified address. The mobile SDKs get none: the app keeps the history.
 15. [Exists] Owners and admins are told of a disabled webhook endpoint and of a failing e-mail channel.
-16. [New] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
+16. [Exists] Conversations export as a ZIP of JSON or CSV, kept 7 days. Personal mailboxes are never in
     it. Attachments are references, not files. No MCP tool. The archive of one person's data with files
     is M52's contact data export; this one is for periods and inboxes, and the two share the ZIP job
-    code, whichever lands second.
+    code.
 
 ## 2. Contract (`openapi/openapi.yaml`)
 
@@ -291,7 +291,7 @@ As built (#278):
 
 ### 2.12 Export
 
-[New] `POST /v1/conversation-exports` `{format: json|csv, inbox_id?, contact_id?, since?, until?,
+[Exists] `POST /v1/conversation-exports` `{format: json|csv, inbox_id?, contact_id?, since?, until?,
 include_notes?: false}` (`202`), `GET` list, `GET` and `DELETE /{exportId}`,
 `GET /{exportId}/download` (workspace query parameter allowed, as analytics downloads). Not under
 `/v1/conversations/`: the router (Go `ServeMux`) would panic on `.../exports/{exportId}` beside
@@ -300,7 +300,7 @@ include_notes?: false}` (`202`), `GET` list, `GET` and `DELETE /{exportId}`,
 exports inside them). Agents: `403 forbidden`. The scope joins `allScopes` and `managerScopes`, and,
 like `roadmap:stage`, is not offered to an OAuth request that names no scope (`offeredScopes`).
 
-- `ConversationExport`: `{id, state: pending|running|done|failed, format, filters, conversations?,
+- `ConversationExport`: `{id, state: pending|running|done|failed, format, filters, include_notes, conversations?,
   messages?, size_bytes?, error?, created_by?, created_at, finished_at?, expires_at}`.
 - Selection: conversations with a message between `since` and `until` (created, when none); spam and
   trash left out; personal mailboxes left out.
@@ -315,9 +315,15 @@ like `roadmap:stage`, is not offered to an OAuth request that names no scope (`o
 | `429 rate_limited` | "this workspace already runs an export; wait for it to finish", or more than 5 a day |
 | `409 export_not_ready` | "the export has not finished" [Exists] |
 | `404 not_found` | an expired or deleted export, as analytics exports |
+| `409 personal_mailbox` | "personal mailboxes are not exported", for the caller's own as `inbox_id` |
 
 Audit: `conversation_export.created`, `.downloaded`, `.deleted` with `format`, `include_notes` and the
 filter ids, never content.
+
+As built (#280): `since` counts from that time on, `until` before it; the message that selects a conversation is one
+the export would hold, and the whole conversation is exported. `include_notes` also adds forwards, which the contact
+never sees either; drafts and timeline events are never exported. HTML bodies are only in `json`. The list is the newest 50,
+not paged. The 5 a day count exports asked for, also those deleted since. Over 2 GiB: `failed` with `too_large`.
 
 ## 3. Tables (migrations named by purpose; take the next free number)
 
@@ -353,7 +359,8 @@ Every new table has `workspace_id` and every query filters by it.
 - **channel sending state** [Exists] (migration 00192): `email_channels.send_failures`, `failing_since`,
   `last_send_error`, `last_send_error_at`, `failing_notified_at` (beside the SMTP account, not on `channels`);
   `webhook_endpoints.disabled_notified_at`.
-- **conversation exports**: `conversation_exports` modelled on `analytics_exports` [Exists].
+- **conversation exports** [Exists] (migration 00202): `conversation_exports` modelled on `contact_data_exports`, with
+  `inbox_ids` (null for all shared inboxes) and `generation`, which goes up when a running export must read again.
 
 ## 4. Jobs, events, deletion
 
@@ -406,10 +413,12 @@ Every new table has `workspace_id` and every query filters by it.
 - [Exists] Failing mails run as River jobs, `channel_failing` and `webhook_disabled` (#262).
 - [Exists] Transcript mails run as River jobs; audit `conversation.transcript_sent` for member
   sends (no address, no content).
-- Export: job `conversation_export` streams to object storage; the daily clean-up deletes files after
+- [Exists] Export: job `conversation_export` writes to object storage; the daily clean-up deletes files after
   7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for
   good, a message) deletes the workspace's export files and rows, so no copy outlives it; an export
-  still running restarts its read. They can be made again.
+  still running restarts its read. They can be made again. As built (#280): the ZIP is written to a temporary file
+  first, as the contact data export's; failed rows go too, a discarded draft deletes nothing, and a merge neither. An
+  export that had to read again 10 times in each of its 3 attempts fails with `internal`.
 - Retention and trash [Exists] cascade to followers. [Exists] Deleting a saved reply or macro deletes its files
   through `storage_delete`; messages already sent keep their copies. As built (#272): so do an inbox that alone
   offered it, the member who owned a personal macro, their account, and the workspace.
@@ -481,7 +490,7 @@ no change; they ignore unknown fields.
 | Follow [Exists] | yes | own inboxes | no | token yes, no tool |
 | Saved files [Exists] | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
 | Transcript [Exists] | yes | write access | `messages:write`, bots may send | same, no tool |
-| Export | yes | no | `conversations:export` | token with scope, no tool |
+| Export [Exists] | yes | no | `conversations:export` | token with scope, no tool |
 
 ## 8. Tests
 

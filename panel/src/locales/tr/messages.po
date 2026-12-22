@@ -6919,6 +6919,10 @@ msgstr "Bir analiz dışa aktarması oluşturdu"
 msgid "Created an export of a contact's data"
 msgstr "Bir kişinin verilerinin dışa aktarmasını oluşturdu"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını oluşturdu"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oluşturan"
@@ -7501,6 +7505,10 @@ msgstr "Bir konuşma kalıcı olarak silindi"
 msgid "Deleted a DKIM key"
 msgstr "Bir DKIM anahtarını sildi"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını sildi"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} tarafından {date} tarihinde silindi"
@@ -7946,6 +7954,10 @@ msgstr "Dışarıda kalan satırları indir"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Bir kişinin verilerinin dışa aktarmasını indirdi"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını indirdi"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Tüm eşleşenleri dışa aktar (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Tüm eşleşenleri dışa aktar"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Konuşmaları mesajlarıyla birlikte dışa aktarma"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

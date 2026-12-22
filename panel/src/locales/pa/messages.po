@@ -6919,6 +6919,10 @@ msgstr "ਵਿਸ਼ਲੇਸ਼ਣ ਨਿਰਯਾਤ ਬਣਾਇਆ"
 msgid "Created an export of a contact's data"
 msgstr "ਇੱਕ ਸੰਪਰਕ ਦੇ ਡਾਟੇ ਦਾ ਨਿਰਯਾਤ ਬਣਾਇਆ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "ਗੱਲਬਾਤਾਂ ਦਾ ਨਿਰਯਾਤ ਬਣਾਇਆ"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "ਬਣਾਉਣ ਵਾਲੇ"
@@ -7501,6 +7505,10 @@ msgstr "ਇੱਕ ਗੱਲਬਾਤ ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾ ਦ�
 msgid "Deleted a DKIM key"
 msgstr "ਇੱਕ DKIM ਕੁੰਜੀ ਮਿਟਾਈ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "ਗੱਲਬਾਤਾਂ ਦਾ ਨਿਰਯਾਤ ਮਿਟਾਇਆ"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} ਨੇ {date} ਨੂੰ ਮਿਟਾਈ"
@@ -7946,6 +7954,10 @@ msgstr "ਛੱਡੀਆਂ ਕਤਾਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ਇੱਕ ਸੰਪਰਕ ਦੇ ਡਾਟੇ ਦਾ ਨਿਰਯਾਤ ਡਾਊਨਲੋਡ ਕੀਤਾ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "ਗੱਲਬਾਤਾਂ ਦਾ ਨਿਰਯਾਤ ਡਾਊਨਲੋਡ ਕੀਤਾ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "ਸਾਰੇ ਮੇਲ ਐਕਸਪੋਰਟ ਕਰੋ (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ਸਾਰੇ ਮੇਲ ਐਕਸਪੋਰਟ ਕਰੋ"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "ਗੱਲਬਾਤਾਂ ਨੂੰ ਉਹਨਾਂ ਦੇ ਸੁਨੇਹਿਆਂ ਸਮੇਤ ਨਿਰਯਾਤ ਕਰੋ"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

@@ -6919,6 +6919,10 @@ msgstr "Utworzono eksport analityki"
 msgid "Created an export of a contact's data"
 msgstr "Utworzono eksport danych kontaktu"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Utworzono eksport rozmów"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Utworzone przez"
@@ -7501,6 +7505,10 @@ msgstr "Rozmowa została trwale usunięta"
 msgid "Deleted a DKIM key"
 msgstr "Usunięto klucz DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Usunięto eksport rozmów"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Usunięta przez {who} dnia {date}"
@@ -7946,6 +7954,10 @@ msgstr "Pobierz pominięte wiersze"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Pobrano eksport danych kontaktu"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Pobrano eksport rozmów"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Eksportuj wszystkie wyniki (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Eksportuj wszystkie wyniki"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Eksportuj rozmowy wraz z wiadomościami"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

@@ -6919,6 +6919,10 @@ msgstr "تجزیاتی برآمد بنائی"
 msgid "Created an export of a contact's data"
 msgstr "ایک رابطے کے ڈیٹا کی برآمد بنائی"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "گفتگوؤں کی برآمد بنائی"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "بنانے والا"
@@ -7501,6 +7505,10 @@ msgstr "ایک گفتگو مستقل طور پر حذف کر دی گئی"
 msgid "Deleted a DKIM key"
 msgstr "ایک DKIM کلید حذف کی"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "گفتگوؤں کی برآمد حذف کی"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} نے {date} کو حذف کی"
@@ -7946,6 +7954,10 @@ msgstr "چھوڑی گئی قطاریں ڈاؤن لوڈ کریں"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ایک رابطے کے ڈیٹا کی برآمد ڈاؤن لوڈ کی"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "گفتگوؤں کی برآمد ڈاؤن لوڈ کی"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "تمام نتائج برآمد کریں (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "تمام نتائج برآمد کریں"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "گفتگوئیں ان کے پیغامات سمیت برآمد کریں"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

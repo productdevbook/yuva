@@ -6919,6 +6919,10 @@ msgstr "Створив(ла) експорт аналітики"
 msgid "Created an export of a contact's data"
 msgstr "Створив(ла) експорт даних контакту"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Створив(ла) експорт розмов"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Створив(-ла)"
@@ -7501,6 +7505,10 @@ msgstr "Розмову остаточно видалено"
 msgid "Deleted a DKIM key"
 msgstr "Видалив(ла) ключ DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Видалив(ла) експорт розмов"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Видалив(ла) {who}, {date}"
@@ -7946,6 +7954,10 @@ msgstr "Завантажити пропущені рядки"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Завантажив(ла) експорт даних контакту"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Завантажив(ла) експорт розмов"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Експортувати всі збіги (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Експортувати всі збіги"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Експортувати розмови з їхніми повідомленнями"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

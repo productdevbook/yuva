@@ -6919,6 +6919,10 @@ msgstr "Skapade en analysexport"
 msgid "Created an export of a contact's data"
 msgstr "Skapade en export av en kontakts uppgifter"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Skapade en export av konversationer"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Skapad av"
@@ -7501,6 +7505,10 @@ msgstr "En konversation raderades permanent"
 msgid "Deleted a DKIM key"
 msgstr "Raderade en DKIM-nyckel"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Raderade en export av konversationer"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Raderad av {who} den {date}"
@@ -7946,6 +7954,10 @@ msgstr "Ladda ner de utelämnade raderna"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Laddade ner en export av en kontakts uppgifter"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Laddade ner en export av konversationer"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Exportera alla träffar (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Exportera alla träffar"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Exportera konversationer med deras meddelanden"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

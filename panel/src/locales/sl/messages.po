@@ -6919,6 +6919,10 @@ msgstr "Ustvaril(a) izvoz analitike"
 msgid "Created an export of a contact's data"
 msgstr "Ustvaril(a) izvoz podatkov stika"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Ustvaril(a) izvoz pogovorov"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Ustvaril(a)"
@@ -7501,6 +7505,10 @@ msgstr "Pogovor je bil trajno izbrisan"
 msgid "Deleted a DKIM key"
 msgstr "Izbrisal(a) ključ DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Izbrisal(a) izvoz pogovorov"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Izbrisal(a) {who} dne {date}"
@@ -7946,6 +7954,10 @@ msgstr "Prenesi izpuščene vrstice"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Prenesel/Prenesla izvoz podatkov stika"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Prenesel/Prenesla izvoz pogovorov"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Izvozi vsa ujemanja (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Izvozi vsa ujemanja"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Izvozi pogovore z njihovimi sporočili"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

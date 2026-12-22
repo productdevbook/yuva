@@ -6919,6 +6919,10 @@ msgstr "विश्लेषण एक्सपोर्ट तयार के
 msgid "Created an export of a contact's data"
 msgstr "एका संपर्काच्या डेटाचा एक्सपोर्ट तयार केला"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "संभाषणांचा एक्सपोर्ट तयार केला"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "तयार करणारे"
@@ -7501,6 +7505,10 @@ msgstr "एक संभाषण कायमचे हटवले गेल�
 msgid "Deleted a DKIM key"
 msgstr "एक DKIM की हटवली"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "संभाषणांचा एक्सपोर्ट हटवला"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} यांनी {date} रोजी हटवले"
@@ -7946,6 +7954,10 @@ msgstr "वगळलेल्या पंक्ती डाउनलोड क
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "एका संपर्काच्या डेटाचा एक्सपोर्ट डाउनलोड केला"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "संभाषणांचा एक्सपोर्ट डाउनलोड केला"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "सर्व जुळणारे एक्स्पोर्ट कर
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "सर्व जुळणारे एक्स्पोर्ट करा"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "संभाषणे त्यांच्या संदेशांसह एक्सपोर्ट करा"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

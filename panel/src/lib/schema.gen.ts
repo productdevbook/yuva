@@ -5560,6 +5560,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/conversation-exports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List the workspace's conversation exports
+         * @description The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+         *     inboxes sees only the exports made for inboxes it sees.
+         *
+         *     Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+         *     `403 forbidden`.
+         */
+        get: operations["listConversationExports"];
+        put?: never;
+        /**
+         * Export conversations with their messages
+         * @description A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+         *     `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+         *     days (`expires_at`) and then deleted.
+         *
+         *     `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+         *     `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+         *     bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+         *     `size_bytes` and the `path` to download each from.
+         *
+         *     A conversation is exported whole when one of the messages the export would hold was written
+         *     from `since` on and before `until`, or, when it has none, when it was created then. Without
+         *     filters every conversation is.
+         *
+         *     Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+         *     `include_notes`, notes and forwards. A redacted message is there without content.
+         *
+         *     Every finished export of the workspace is deleted with its file when a contact or a
+         *     conversation is deleted for good or a message is redacted, so no copy outlives what was
+         *     removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+         *     fails with `error` `too_large`; narrow the filters.
+         *
+         *     A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+         *     An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+         *     `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+         *     inboxes exports those inboxes only. Recorded in the audit log as
+         *     `conversation_export.created`. Not offered through MCP.
+         *
+         *     Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+         *     `403 forbidden`.
+         */
+        post: operations["createConversationExport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversation-exports/{exportId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A conversation export and its state
+         * @description Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+         *     `403 forbidden`.
+         */
+        get: operations["getConversationExport"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a conversation export
+         * @description Deletes the export and its file before it expires; one still running leaves no file. Recorded
+         *     in the audit log as `conversation_export.deleted`.
+         *
+         *     Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+         *     `403 forbidden`.
+         */
+        delete: operations["deleteConversationExport"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/conversation-exports/{exportId}/download": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a conversation export
+         * @description The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+         *     `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+         *     headers, so the workspace can also be named with the `workspace_id` query parameter instead
+         *     of `Yuva-Workspace`. Each download is recorded in the audit log as
+         *     `conversation_export.downloaded`.
+         *
+         *     Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+         *     `403 forbidden`.
+         */
+        get: operations["downloadConversationExport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/drafts": {
         parameters: {
             query?: never;
@@ -16230,6 +16342,9 @@ export interface components {
          *       `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
          *       `message_count` (the messages, notes and forwards moved).
          *       `conversation.transcript_sent`: `inbox_id` (never the address).
+         *     - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+         *       (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+         *       goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
          *     - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
          *       deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
          *       its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -16322,12 +16437,12 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "conversation.transcript_sent" | "conversation_export.created" | "conversation_export.downloaded" | "conversation_export.deleted" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
          */
-        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
+        AuditTargetType: "workspace" | "member" | "invite" | "inbox" | "channel" | "api_key" | "oauth_grant" | "webhook" | "contact" | "contacts" | "contact_tag" | "list" | "analytics_export" | "conversation" | "conversations" | "conversation_export" | "trash" | "message" | "team" | "sso" | "sso_domain" | "issue_integration" | "automation_rule" | "mailbox" | "email_design" | "broadcast" | "audit_log";
         AuditTarget: {
             type: components["schemas"]["AuditTargetType"];
             /**
@@ -16777,6 +16892,9 @@ export interface components {
          *     - `conversations:delete`: move conversations to the trash, restore them, list the trash,
          *       delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
          *       without naming its scopes does not hold it.
+         *     - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+         *       delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+         *       request that names no scope. Never implied: a key made without naming its scopes does not hold it.
          *     - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
          *       OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
          *       conversation by e-mail also needs `conversations:read`.
@@ -16868,10 +16986,10 @@ export interface components {
          *       inbox it covers with the workspace's power.
          *     - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
          *
-         *     `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+         *     `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
          * @enum {string}
          */
-        ApiKeyScope: "conversations:read" | "conversations:write" | "conversations:delete" | "messages:write" | "messages:redact" | "drafts:send" | "notes:write" | "contacts:read" | "contacts:write" | "inboxes:read" | "inboxes:manage" | "labels:write" | "canned_replies:write" | "webhooks:manage" | "workspace:manage" | "feedback:write" | "lists:read" | "lists:write" | "broadcasts:read" | "broadcasts:write" | "broadcasts:send" | "migrations:manage" | "analytics:read" | "analytics:write" | "analytics:manage" | "status:read" | "status:manage" | "help:read" | "help:write" | "help:publish" | "roadmap:read" | "roadmap:write" | "roadmap:stage" | "changelog:read" | "changelog:write" | "changelog:publish" | "audit:read" | "integrations:read" | "integrations:manage" | "issues:write" | "fields:manage" | "views:write" | "automations:read" | "automations:manage" | "reports:read";
+        ApiKeyScope: "conversations:read" | "conversations:write" | "conversations:delete" | "conversations:export" | "messages:write" | "messages:redact" | "drafts:send" | "notes:write" | "contacts:read" | "contacts:write" | "inboxes:read" | "inboxes:manage" | "labels:write" | "canned_replies:write" | "webhooks:manage" | "workspace:manage" | "feedback:write" | "lists:read" | "lists:write" | "broadcasts:read" | "broadcasts:write" | "broadcasts:send" | "migrations:manage" | "analytics:read" | "analytics:write" | "analytics:manage" | "status:read" | "status:manage" | "help:read" | "help:write" | "help:publish" | "roadmap:read" | "roadmap:write" | "roadmap:stage" | "changelog:read" | "changelog:write" | "changelog:publish" | "audit:read" | "integrations:read" | "integrations:manage" | "issues:write" | "fields:manage" | "views:write" | "automations:read" | "automations:manage" | "reports:read";
         /**
          * Format: uri
          * @description An `https` image URL.
@@ -31216,6 +31334,92 @@ export interface components {
             goals?: components["schemas"]["AnalyticsGoal"][];
             geoip?: components["schemas"]["AnalyticsGeoIP"];
         };
+        /** @enum {string} */
+        ConversationExportFormat: "json" | "csv";
+        ConversationExportCreate: {
+            format: components["schemas"]["ConversationExportFormat"];
+            /**
+             * Format: uuid
+             * @description Only conversations of this inbox.
+             */
+            inbox_id?: string;
+            /**
+             * Format: uuid
+             * @description Only conversations with this contact.
+             */
+            contact_id?: string;
+            /**
+             * Format: date-time
+             * @description Only conversations with a message from this time on.
+             */
+            since?: string;
+            /**
+             * Format: date-time
+             * @description Only conversations with a message before this time.
+             */
+            until?: string;
+            /**
+             * @description Add the team's notes and forwards to the messages.
+             * @default false
+             */
+            include_notes: boolean;
+        };
+        ConversationExportFilters: {
+            /** Format: uuid */
+            inbox_id?: string;
+            /** Format: uuid */
+            contact_id?: string;
+            /** Format: date-time */
+            since?: string;
+            /** Format: date-time */
+            until?: string;
+        };
+        ConversationExport: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            state: "pending" | "running" | "done" | "failed";
+            format: components["schemas"]["ConversationExportFormat"];
+            filters: components["schemas"]["ConversationExportFilters"];
+            include_notes: boolean;
+            /**
+             * Format: int64
+             * @description How many conversations the ZIP holds, when it is `done`.
+             */
+            conversations?: number;
+            /**
+             * Format: int64
+             * @description How many messages the ZIP holds, when it is `done`.
+             */
+            messages?: number;
+            /**
+             * Format: int64
+             * @description The ZIP's size, when it is `done`.
+             */
+            size_bytes?: number;
+            /**
+             * @description Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+             * @enum {string}
+             */
+            error?: "too_large" | "internal";
+            /**
+             * Format: uuid
+             * @description The member who asked for it; absent for API keys and removed members.
+             */
+            created_by?: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            finished_at?: string;
+            /**
+             * Format: date-time
+             * @description When the export and its file are deleted, seven days after it was asked for or finished.
+             */
+            expires_at: string;
+        };
+        ConversationExportList: {
+            items: components["schemas"]["ConversationExport"][];
+        };
         ContactDataExportCreate: {
             /**
              * @description Add `notes.json`, the team's notes on the contact and in their conversations.
@@ -34355,6 +34559,7 @@ export interface components {
         AnalyticsFunnelId: string;
         AnalyticsSegmentId: string;
         AnalyticsShareId: string;
+        ConversationExportId: string;
         ContactDataExportId: string;
         AnalyticsExportId: string;
         /** @description The share link's token, `yuva_sh_…`. */
@@ -42015,6 +42220,157 @@ export interface operations {
             401: components["responses"]["Problem"];
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+        };
+    };
+    listConversationExports: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The exports. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationExportList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    createConversationExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConversationExportCreate"];
+            };
+        };
+        responses: {
+            /** @description The export, pending. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationExport"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+        };
+    };
+    getConversationExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                exportId: components["parameters"]["ConversationExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The export. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConversationExport"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteConversationExport: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                exportId: components["parameters"]["ConversationExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    downloadConversationExport: {
+        parameters: {
+            query?: {
+                /** @description The workspace to act on, for links that cannot send `Yuva-Workspace`. */
+                workspace_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                exportId: components["parameters"]["ConversationExportId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The ZIP file. */
+            200: {
+                headers: {
+                    /** @description An attachment named `conversations-YYYY-MM-DD.zip`, the day in UTC. */
+                    "Content-Disposition"?: string;
+                    /** @description `no-store`. */
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
         };
     };
     listDrafts: {

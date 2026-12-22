@@ -246,7 +246,16 @@ func dropConversationDataExports(ctx context.Context, q *store.Queries, ws uuid.
 	if err := q.ShareLockContactDataExportReads(ctx, ws); err != nil {
 		return nil, err
 	}
-	return q.DeleteConversationDataExports(ctx, store.DeleteConversationDataExportsParams{WorkspaceID: ws, ConversationIds: ids})
+	keys, err := q.DeleteConversationDataExports(ctx, store.DeleteConversationDataExportsParams{WorkspaceID: ws, ConversationIds: ids})
+	if err != nil {
+		return nil, err
+	}
+	exportable, err := q.AnyExportableConversation(ctx, store.AnyExportableConversationParams{WorkspaceID: ws, Ids: ids})
+	if err != nil || !exportable {
+		return keys, err
+	}
+	bulk, err := dropConversationExports(ctx, q, ws)
+	return append(keys, bulk...), err
 }
 
 // CleanContactDataExports deletes the exports past their expiry, and those whose contact is gone,
@@ -310,19 +319,10 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 	if err != nil {
 		return err
 	}
-	f, err := os.CreateTemp("", "yuva-contact-export-*")
-	if err != nil {
-		return err
-	}
-	defer os.Remove(f.Name())
-	defer f.Close()
-	buf := bufio.NewWriterSize(f, 1<<16)
-	w := &cappedWriter{w: buf, limit: maxContactDataExportBytes}
-	z := &contactArchive{s: s, z: zip.NewWriter(w), ws: ws, contactID: *ex.ContactID, ex: ex, now: s.now(), counts: map[string]int64{}}
-	err = z.write(ctx)
-	if err == nil {
-		err = buf.Flush()
-	}
+	size, err := s.storeArchive(ctx, ex.StorageKey, maxContactDataExportBytes, func(z *zip.Writer) error {
+		a := &contactArchive{s: s, z: z, ws: ws, contactID: *ex.ContactID, ex: ex, now: s.now(), counts: map[string]int64{}}
+		return a.write(ctx)
+	})
 	switch {
 	case errors.Is(err, errExportTooLarge):
 		s.failContactDataExport(ctx, ws, id, oas.ContactDataExportTooLarge)
@@ -332,14 +332,8 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 	case err != nil:
 		return err
 	}
-	if _, err := f.Seek(0, io.SeekStart); err != nil {
-		return err
-	}
-	if err := s.objects.Put(ctx, ex.StorageKey, f, w.n, "application/zip"); err != nil {
-		return err
-	}
 	now := s.now()
-	n, err := s.st.FinishContactDataExport(ctx, store.FinishContactDataExportParams{WorkspaceID: ws, ID: id, SizeBytes: w.n, Now: now, ExpiresAt: now.Add(contactDataExportTTL)})
+	n, err := s.st.FinishContactDataExport(ctx, store.FinishContactDataExportParams{WorkspaceID: ws, ID: id, SizeBytes: size, Now: now, ExpiresAt: now.Add(contactDataExportTTL)})
 	if err != nil {
 		return err
 	}
@@ -347,6 +341,33 @@ func (s *Server) RunContactDataExport(ctx context.Context, ws, id uuid.UUID) err
 		return s.objects.Delete(ctx, ex.StorageKey)
 	}
 	return nil
+}
+
+// storeArchive stores the ZIP write fills and returns its size; nothing is stored when write fails or
+// the ZIP grows past limit (errExportTooLarge).
+func (s *Server) storeArchive(ctx context.Context, key string, limit int64, write func(z *zip.Writer) error) (int64, error) {
+	f, err := os.CreateTemp("", "yuva-archive-*")
+	if err != nil {
+		return 0, err
+	}
+	defer os.Remove(f.Name())
+	defer f.Close()
+	buf := bufio.NewWriterSize(f, 1<<16)
+	w := &cappedWriter{w: buf, limit: limit}
+	z := zip.NewWriter(w)
+	if err := write(z); err != nil {
+		return 0, err
+	}
+	if err := z.Close(); err != nil {
+		return 0, err
+	}
+	if err := buf.Flush(); err != nil {
+		return 0, err
+	}
+	if _, err := f.Seek(0, io.SeekStart); err != nil {
+		return 0, err
+	}
+	return w.n, s.objects.Put(ctx, key, f, w.n, "application/zip")
 }
 
 // contactArchive writes one contact's data as a ZIP, page by page, so a long history never sits in
@@ -512,7 +533,7 @@ func (a *contactArchive) write(ctx context.Context) error {
 			return err
 		}
 	}
-	return a.z.Close()
+	return nil
 }
 
 func (a *contactArchive) manifest(ctx context.Context) error {

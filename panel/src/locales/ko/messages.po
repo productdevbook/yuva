@@ -6919,6 +6919,10 @@ msgstr "분석 내보내기를 만들었습니다"
 msgid "Created an export of a contact's data"
 msgstr "연락처 데이터의 내보내기를 만들었습니다"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "대화 내보내기를 만들었습니다"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "만든 사람"
@@ -7501,6 +7505,10 @@ msgstr "대화가 영구적으로 삭제되었습니다"
 msgid "Deleted a DKIM key"
 msgstr "DKIM 키를 삭제했습니다"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "대화 내보내기를 삭제했습니다"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who}님이 {date}에 삭제"
@@ -7946,6 +7954,10 @@ msgstr "제외된 행 다운로드"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "연락처 데이터의 내보내기를 다운로드했습니다"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "대화 내보내기를 다운로드했습니다"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "일치하는 항목 모두 내보내기(CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "일치하는 항목 모두 내보내기"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "대화와 메시지 내보내기"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

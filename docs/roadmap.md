@@ -908,7 +908,8 @@ into a new conversation through the API (#278); following, the mark of a convers
 new notification settings in the panel (#283); the contact's e-mail in the rule editor and the members an SLA
 policy notifies about unassigned conversations (#284); closed days next to the office hours in the panel (#285);
 files of saved replies and macros, copied into the messages they are sent with, through the API (#272);
-transcripts mailed to the contact, sent by a member or asked for by the visitor, through the API (#279).
+transcripts mailed to the contact, sent by a member or asked for by the visitor, through the API (#279);
+conversations with their messages as a ZIP of JSON or CSV, for owners and admins, through the API (#280).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
 

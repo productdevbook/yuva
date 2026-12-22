@@ -929,6 +929,7 @@ scoped API keys, and every key-authored message names its bot.
 |---|---|
 | `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies; follow a conversation (tokens only) |
 | `conversations:write` | create, update (status, assignee, snooze, priority, labels), move and bulk-update conversations |
+| `conversations:export` | conversations with their messages as a ZIP: ask for, list, download, delete (never implied; owners and admins, offered to an OAuth request only when it names it) |
 | `messages:write` | outgoing and incoming messages, drafts: create, edit, discard |
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
 | `notes:write` | notes |
@@ -962,10 +963,10 @@ scoped API keys, and every key-authored message names its bot.
 | `issues:write` | create, link and unlink GitHub and Linear issues on feedback and ideas |
 
 A call without its scope gets `403 insufficient_scope` with the missing scope in `scope`. Keys made
-before scopes existed hold every scope above. Scopes added later (`lists:*`, `broadcasts:*`, `integrations:*`, `issues:write`) are never
-added to existing keys, and `broadcasts:send`, `status:manage`, `roadmap:stage`, `changelog:publish` and `audit:read` are never implied: a key made without
+before scopes existed hold every scope above. Scopes added later (`conversations:export`, `lists:*`, `broadcasts:*`, `integrations:*`, `issues:write`) are never
+added to existing keys, and `conversations:export`, `broadcasts:send`, `status:manage`, `roadmap:stage`, `changelog:publish` and `audit:read` are never implied: a key made without
 naming its scopes holds every scope but those. `yuva api-key create` takes `--scope` (repeatable, default
-every scope but those five) and `--inbox` (repeatable).
+every scope but those) and `--inbox` (repeatable).
 
 A key may be limited to some inboxes. It then sees what an agent with access to exactly those
 inboxes sees; it cannot hold `inboxes:manage`, `webhooks:manage`, `workspace:manage`, `migrations:manage`, `integrations:manage` or `audit:read` (refused when
@@ -6003,7 +6004,8 @@ they belong to no channel. (#136, migration 00095)
   `workspace.broadcasts_denied`, `workspace.broadcasts_suspended` and
   `workspace.broadcast_limit_changed`; `conversation.trashed`, `conversation.restored`,
   `conversation.deleted` (actor `system`), `conversations.deleted` (target type `conversations`),
-  `trash.emptied` (target type `trash`) and `message.redacted` (target type `message`); the
+  `trash.emptied` (target type `trash`), `conversation_export.created`, `conversation_export.downloaded` and
+  `conversation_export.deleted` (target type `conversation_export`) and `message.redacted` (target type `message`); the
   single sign-on actions (targets `sso` and `sso_domain`, see Single sign-on (M33)). Revocations and deletes write their entry only when the row
   changed, so repeated or concurrent calls record one; a password sent again unchanged records
   nothing. No row holds message content, a secret, a password, a webhook URL (only its host), or a
@@ -6072,6 +6074,23 @@ they belong to no channel. (#136, migration 00095)
   redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
   for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the
   contact, so the retention job still finds the file.
+- Conversations as a ZIP (#280): `POST /v1/conversation-exports` `{format, inbox_id?, contact_id?, since?, until?,
+  include_notes?}` queues the job `conversation_export` (import queue), which writes
+  `conversation-exports/<workspace>/<id>.zip`, at most 2 GiB: `conversations.ndjson`, or `conversations.csv` and
+  `messages.csv` with formula-safe cells. It is for periods and inboxes and stays apart from the archive of one
+  person's data above, whose ZIP and lock code it shares. Owners and admins, and keys and tokens with
+  `conversations:export`; not in MCP, since it takes a whole workspace's mail out at once. A key or token limited to
+  inboxes exports those only (`inbox_ids` is fixed when it asks) and sees only exports whose inboxes it sees. Whole
+  conversations are chosen by a message in the period, else by their creation. Left out: spam, trash, personal
+  mailboxes (they belong to their member), drafts, events, redacted content, and notes and forwards unless asked for;
+  attachments are references, so the file stays small and access to them stays checked. Table
+  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days. Its filters have
+  no foreign keys, so an export never widens because its contact or inbox went. Deleting a contact, deleting a
+  conversation for good or redacting a message deletes every finished export of the workspace with its file, in the
+  same transaction, whatever it was filtered by: checking what a ZIP holds would cost more than making it again. One
+  still running is kept: its `generation` goes up, and the job, which compares it after each page and when it
+  finishes, deletes what it wrote and reads again, at most 10 times an attempt. Discarded drafts delete nothing.
+  Audit `conversation_export.created`, `.downloaded` and `.deleted` with `format`, `include_notes` and the filter ids.
 - Deleting contacts in bulk (#199): `POST /v1/contacts/delete` takes up to 100 `ids` and
   `confirm_count`, the number of different ids the person confirmed; another number answers `409
   count_changed` with `count`. Each contact is deleted as `DELETE /v1/contacts/{id}` does, in its

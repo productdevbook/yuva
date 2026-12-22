@@ -223,7 +223,7 @@ with the role and scope each tool names in the [table below](#tools). Tools you 
 
 What an assistant cannot do on purpose: manage credentials and access (API keys, OAuth grants, roles, invites, passkeys,
 push subscriptions, webhooks, rotating a secret), change workspace settings or delete the workspace, delete things
-(except `remove_migration_history`), export consent records or analytics or delete analytics data, upload migration
+(except `remove_migration_history`), export conversations, consent records or analytics or delete analytics data, upload migration
 files, read raw messages and attachments, take SMTP or any other password, or publish help articles, What's new entries
 and incidents. Unsubscribing is a state change, not a deletion.
 

@@ -6919,6 +6919,10 @@ msgstr "Oprettede en analyseeksport"
 msgid "Created an export of a contact's data"
 msgstr "Oprettede en eksport af en kontakts data"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Oprettede en eksport af samtaler"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oprettet af"
@@ -7501,6 +7505,10 @@ msgstr "En samtale blev slettet permanent"
 msgid "Deleted a DKIM key"
 msgstr "Slettede en DKIM-nøgle"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Slettede en eksport af samtaler"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Slettet af {who} den {date}"
@@ -7946,6 +7954,10 @@ msgstr "Download de udeladte rækker"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Downloadede en eksport af en kontakts data"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Downloadede en eksport af samtaler"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Eksportér alle resultater (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Eksportér alle resultater"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Eksportere samtaler med deres beskeder"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

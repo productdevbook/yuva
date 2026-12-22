@@ -6919,6 +6919,10 @@ msgstr "Δημιούργησε μια εξαγωγή αναλυτικών"
 msgid "Created an export of a contact's data"
 msgstr "Δημιούργησε μια εξαγωγή των δεδομένων μιας επαφής"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Δημιούργησε μια εξαγωγή συνομιλιών"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Δημιουργία από"
@@ -7501,6 +7505,10 @@ msgstr "Μια συνομιλία διαγράφηκε οριστικά"
 msgid "Deleted a DKIM key"
 msgstr "Διέγραψε ένα κλειδί DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Διέγραψε μια εξαγωγή συνομιλιών"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Διαγράφηκε από {who} στις {date}"
@@ -7946,6 +7954,10 @@ msgstr "Λήψη των γραμμών που παραλείφθηκαν"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Κατέβασε μια εξαγωγή των δεδομένων μιας επαφής"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Κατέβασε μια εξαγωγή συνομιλιών"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Εξαγωγή όλων των αποτελεσμάτων (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Εξαγωγή όλων των αποτελεσμάτων"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Εξαγωγή συνομιλιών με τα μηνύματά τους"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

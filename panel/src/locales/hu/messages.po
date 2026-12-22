@@ -6919,6 +6919,10 @@ msgstr "Elemzési exportot hozott létre"
 msgid "Created an export of a contact's data"
 msgstr "Exportot hozott létre egy névjegy adatairól"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Exportot hozott létre beszélgetésekről"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Létrehozta"
@@ -7501,6 +7505,10 @@ msgstr "Egy beszélgetés véglegesen törölve lett"
 msgid "Deleted a DKIM key"
 msgstr "Törölt egy DKIM-kulcsot"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Törölte beszélgetések exportját"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} törölte ekkor: {date}"
@@ -7946,6 +7954,10 @@ msgstr "Kihagyott sorok letöltése"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Letöltötte egy névjegy adatainak exportját"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Letöltötte beszélgetések exportját"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Az összes találat exportálása (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Az összes találat exportálása"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Beszélgetések exportálása az üzeneteikkel együtt"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

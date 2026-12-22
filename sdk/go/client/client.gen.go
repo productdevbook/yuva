@@ -1119,6 +1119,7 @@ const (
 	ContactsRead        ApiKeyScope = "contacts:read"
 	ContactsWrite       ApiKeyScope = "contacts:write"
 	ConversationsDelete ApiKeyScope = "conversations:delete"
+	ConversationsExport ApiKeyScope = "conversations:export"
 	ConversationsRead   ApiKeyScope = "conversations:read"
 	ConversationsWrite  ApiKeyScope = "conversations:write"
 	DraftsSend          ApiKeyScope = "drafts:send"
@@ -1184,6 +1185,8 @@ func (e ApiKeyScope) Valid() bool {
 	case ContactsWrite:
 		return true
 	case ConversationsDelete:
+		return true
+	case ConversationsExport:
 		return true
 	case ConversationsRead:
 		return true
@@ -1345,6 +1348,9 @@ const (
 	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationExportCreated               AuditAction = "conversation_export.created"
+	AuditConversationExportDeleted               AuditAction = "conversation_export.deleted"
+	AuditConversationExportDownloaded            AuditAction = "conversation_export.downloaded"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
@@ -1499,6 +1505,12 @@ func (e AuditAction) Valid() bool {
 	case AuditContactsExported:
 		return true
 	case AuditConversationDeleted:
+		return true
+	case AuditConversationExportCreated:
+		return true
+	case AuditConversationExportDeleted:
+		return true
+	case AuditConversationExportDownloaded:
 		return true
 	case AuditConversationMerged:
 		return true
@@ -1682,32 +1694,33 @@ func (e AuditActorKind) Valid() bool {
 
 // Defines values for AuditTargetType.
 const (
-	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
-	AuditTargetApiKey           AuditTargetType = "api_key"
-	AuditTargetAuditLog         AuditTargetType = "audit_log"
-	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
-	AuditTargetBroadcast        AuditTargetType = "broadcast"
-	AuditTargetChannel          AuditTargetType = "channel"
-	AuditTargetContact          AuditTargetType = "contact"
-	AuditTargetContactTag       AuditTargetType = "contact_tag"
-	AuditTargetContacts         AuditTargetType = "contacts"
-	AuditTargetConversation     AuditTargetType = "conversation"
-	AuditTargetConversations    AuditTargetType = "conversations"
-	AuditTargetEmailDesign      AuditTargetType = "email_design"
-	AuditTargetInbox            AuditTargetType = "inbox"
-	AuditTargetInvite           AuditTargetType = "invite"
-	AuditTargetIssueIntegration AuditTargetType = "issue_integration"
-	AuditTargetList             AuditTargetType = "list"
-	AuditTargetMailbox          AuditTargetType = "mailbox"
-	AuditTargetMember           AuditTargetType = "member"
-	AuditTargetMessage          AuditTargetType = "message"
-	AuditTargetOAuthGrant       AuditTargetType = "oauth_grant"
-	AuditTargetSso              AuditTargetType = "sso"
-	AuditTargetSsoDomain        AuditTargetType = "sso_domain"
-	AuditTargetTeam             AuditTargetType = "team"
-	AuditTargetTrash            AuditTargetType = "trash"
-	AuditTargetWebhook          AuditTargetType = "webhook"
-	AuditTargetWorkspace        AuditTargetType = "workspace"
+	AuditTargetAnalyticsExport    AuditTargetType = "analytics_export"
+	AuditTargetApiKey             AuditTargetType = "api_key"
+	AuditTargetAuditLog           AuditTargetType = "audit_log"
+	AuditTargetAutomationRule     AuditTargetType = "automation_rule"
+	AuditTargetBroadcast          AuditTargetType = "broadcast"
+	AuditTargetChannel            AuditTargetType = "channel"
+	AuditTargetContact            AuditTargetType = "contact"
+	AuditTargetContactTag         AuditTargetType = "contact_tag"
+	AuditTargetContacts           AuditTargetType = "contacts"
+	AuditTargetConversation       AuditTargetType = "conversation"
+	AuditTargetConversationExport AuditTargetType = "conversation_export"
+	AuditTargetConversations      AuditTargetType = "conversations"
+	AuditTargetEmailDesign        AuditTargetType = "email_design"
+	AuditTargetInbox              AuditTargetType = "inbox"
+	AuditTargetInvite             AuditTargetType = "invite"
+	AuditTargetIssueIntegration   AuditTargetType = "issue_integration"
+	AuditTargetList               AuditTargetType = "list"
+	AuditTargetMailbox            AuditTargetType = "mailbox"
+	AuditTargetMember             AuditTargetType = "member"
+	AuditTargetMessage            AuditTargetType = "message"
+	AuditTargetOAuthGrant         AuditTargetType = "oauth_grant"
+	AuditTargetSso                AuditTargetType = "sso"
+	AuditTargetSsoDomain          AuditTargetType = "sso_domain"
+	AuditTargetTeam               AuditTargetType = "team"
+	AuditTargetTrash              AuditTargetType = "trash"
+	AuditTargetWebhook            AuditTargetType = "webhook"
+	AuditTargetWorkspace          AuditTargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the AuditTargetType enum.
@@ -1732,6 +1745,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
+		return true
+	case AuditTargetConversationExport:
 		return true
 	case AuditTargetConversations:
 		return true
@@ -3402,6 +3417,66 @@ func (e ConversationEventType) Valid() bool {
 	case ConversationEventTypeConversationTrashed:
 		return true
 	case ConversationEventTypeConversationUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportError.
+const (
+	ConversationExportInternal ConversationExportError = "internal"
+	ConversationExportTooLarge ConversationExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportError enum.
+func (e ConversationExportError) Valid() bool {
+	switch e {
+	case ConversationExportInternal:
+		return true
+	case ConversationExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportState.
+const (
+	ConversationExportDone    ConversationExportState = "done"
+	ConversationExportFailed  ConversationExportState = "failed"
+	ConversationExportPending ConversationExportState = "pending"
+	ConversationExportRunning ConversationExportState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportState enum.
+func (e ConversationExportState) Valid() bool {
+	switch e {
+	case ConversationExportDone:
+		return true
+	case ConversationExportFailed:
+		return true
+	case ConversationExportPending:
+		return true
+	case ConversationExportRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportFormat.
+const (
+	ConversationExportCSV  ConversationExportFormat = "csv"
+	ConversationExportJSON ConversationExportFormat = "json"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportFormat enum.
+func (e ConversationExportFormat) Valid() bool {
+	switch e {
+	case ConversationExportCSV:
+		return true
+	case ConversationExportJSON:
 		return true
 	default:
 		return false
@@ -11821,6 +11896,9 @@ type ApiKeyList struct {
 //	  - `conversations:delete`: move conversations to the trash, restore them, list the trash,
 //	    delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
 //	    without naming its scopes does not hold it.
+//	  - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+//	    delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+//	    request that names no scope. Never implied: a key made without naming its scopes does not hold it.
 //	  - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
 //	    OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
 //	    conversation by e-mail also needs `conversations:read`.
@@ -11912,7 +11990,7 @@ type ApiKeyList struct {
 //	    inbox it covers with the workspace's power.
 //	  - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
 //
-// `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+// `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
 type ApiKeyScope string
 
 // ApiKeyUpdate Only the fields sent change. Scopes, inbox limit and expiry cannot change.
@@ -12284,6 +12362,9 @@ type Attributes map[string]interface{}
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
 //     `conversation.transcript_sent`: `inbox_id` (never the address).
+//   - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+//     (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+//     goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12461,6 +12542,9 @@ type AuditEntry struct {
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
 	//   `conversation.transcript_sent`: `inbox_id` (never the address).
+	// - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+	//   (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+	//   goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -17899,6 +17983,75 @@ type ConversationEvent struct {
 
 // ConversationEventType defines model for ConversationEvent.Type.
 type ConversationEventType string
+
+// ConversationExport defines model for ConversationExport.
+type ConversationExport struct {
+	// Conversations How many conversations the ZIP holds, when it is `done`.
+	Conversations *int64    `json:"conversations,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ConversationExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt    time.Time                 `json:"expires_at"`
+	Filters      ConversationExportFilters `json:"filters"`
+	FinishedAt   *time.Time                `json:"finished_at,omitempty"`
+	Format       ConversationExportFormat  `json:"format"`
+	Id           uuid.UUID                 `json:"id"`
+	IncludeNotes bool                      `json:"include_notes"`
+
+	// Messages How many messages the ZIP holds, when it is `done`.
+	Messages *int64 `json:"messages,omitempty"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	State     ConversationExportState `json:"state"`
+}
+
+// ConversationExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ConversationExportError string
+
+// ConversationExportState defines model for ConversationExport.State.
+type ConversationExportState string
+
+// ConversationExportCreate defines model for ConversationExportCreate.
+type ConversationExportCreate struct {
+	// ContactId Only conversations with this contact.
+	ContactId *uuid.UUID               `json:"contact_id,omitempty"`
+	Format    ConversationExportFormat `json:"format"`
+
+	// InboxId Only conversations of this inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// IncludeNotes Add the team's notes and forwards to the messages.
+	IncludeNotes *bool `json:"include_notes,omitempty"`
+
+	// Since Only conversations with a message from this time on.
+	Since *time.Time `json:"since,omitempty"`
+
+	// Until Only conversations with a message before this time.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFilters defines model for ConversationExportFilters.
+type ConversationExportFilters struct {
+	ContactId *uuid.UUID `json:"contact_id,omitempty"`
+	InboxId   *uuid.UUID `json:"inbox_id,omitempty"`
+	Since     *time.Time `json:"since,omitempty"`
+	Until     *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFormat defines model for ConversationExportFormat.
+type ConversationExportFormat string
+
+// ConversationExportList defines model for ConversationExportList.
+type ConversationExportList struct {
+	Items []ConversationExport `json:"items"`
+}
 
 // ConversationForward defines model for ConversationForward.
 type ConversationForward struct {
@@ -31235,6 +31388,9 @@ type ContactTagId = uuid.UUID
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
 
+// ConversationExportId defines model for ConversationExportId.
+type ConversationExportId = uuid.UUID
+
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
 
@@ -33301,6 +33457,42 @@ type ListContactVisitsParams struct {
 
 	// Cursor `next_cursor` of the previous page.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListConversationExportsParams defines parameters for ListConversationExports.
+type ListConversationExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateConversationExportParams defines parameters for CreateConversationExport.
+type CreateConversationExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteConversationExportParams defines parameters for DeleteConversationExport.
+type DeleteConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetConversationExportParams defines parameters for GetConversationExport.
+type GetConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadConversationExportParams defines parameters for DownloadConversationExport.
+type DownloadConversationExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -37533,6 +37725,9 @@ type MergeContactJSONRequestBody = ContactMerge
 
 // CreateContactNoteJSONRequestBody defines body for CreateContactNote for application/json ContentType.
 type CreateContactNoteJSONRequestBody = ContactNoteCreate
+
+// CreateConversationExportJSONRequestBody defines body for CreateConversationExport for application/json ContentType.
+type CreateConversationExportJSONRequestBody = ConversationExportCreate
 
 // CreateConversationJSONRequestBody defines body for CreateConversation for application/json ContentType.
 type CreateConversationJSONRequestBody = ConversationCreate
@@ -48020,6 +48215,124 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/contacts/{contactId}/visits (the `ListContactVisits` operationId).
 	ListContactVisits(ctx context.Context, contactId ContactId, params *ListContactVisitsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListConversationExports List the workspace's conversation exports
+	//
+	// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+	// inboxes sees only the exports made for inboxes it sees.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+	ListConversationExports(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateConversationExportWithBody Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithBody(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateConversationExport Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExport(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteConversationExport Delete a conversation export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+	// in the audit log as `conversation_export.deleted`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+	DeleteConversationExport(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetConversationExport A conversation export and its state
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+	GetConversationExport(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadConversationExport Download a conversation export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `conversation_export.downloaded`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+	DownloadConversationExport(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListConversations List conversations
 	//
@@ -66050,6 +66363,184 @@ func (c *Client) GetContactTimeline(ctx context.Context, contactId ContactId, pa
 // Corresponds with GET /v1/contacts/{contactId}/visits (the `ListContactVisits` operationId).
 func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, params *ListContactVisitsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListContactVisitsRequest(c.Server, contactId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListConversationExports List the workspace's conversation exports
+//
+// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+// inboxes sees only the exports made for inboxes it sees.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+func (c *Client) ListConversationExports(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListConversationExportsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateConversationExportWithBody Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *Client) CreateConversationExportWithBody(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateConversationExportRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateConversationExport Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *Client) CreateConversationExport(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateConversationExportRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteConversationExport Delete a conversation export
+//
+// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+// in the audit log as `conversation_export.deleted`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+func (c *Client) DeleteConversationExport(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteConversationExportRequest(c.Server, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetConversationExport A conversation export and its state
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+func (c *Client) GetConversationExport(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetConversationExportRequest(c.Server, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadConversationExport Download a conversation export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `conversation_export.downloaded`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+func (c *Client) DownloadConversationExport(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadConversationExportRequest(c.Server, exportId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -96233,6 +96724,288 @@ func NewListContactVisitsRequest(server string, contactId ContactId, params *Lis
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListConversationExportsRequest constructs an http.Request for the ListConversationExports method
+func NewListConversationExportsRequest(server string, params *ListConversationExportsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateConversationExportRequest calls the generic CreateConversationExport builder with application/json body
+func NewCreateConversationExportRequest(server string, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateConversationExportRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateConversationExportRequestWithBody constructs an http.Request for the CreateConversationExport method, with any body, and a specified content type
+func NewCreateConversationExportRequestWithBody(server string, params *CreateConversationExportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteConversationExportRequest constructs an http.Request for the DeleteConversationExport method
+func NewDeleteConversationExportRequest(server string, exportId ConversationExportId, params *DeleteConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetConversationExportRequest constructs an http.Request for the GetConversationExport method
+func NewGetConversationExportRequest(server string, exportId ConversationExportId, params *GetConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadConversationExportRequest constructs an http.Request for the DownloadConversationExport method
+func NewDownloadConversationExportRequest(server string, exportId ConversationExportId, params *DownloadConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s/download", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -127504,6 +128277,132 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/contacts/{contactId}/visits (the `ListContactVisits` operationId).
 	ListContactVisitsWithResponse(ctx context.Context, contactId ContactId, params *ListContactVisitsParams, reqEditors ...RequestEditorFn) (*ListContactVisitsResponse, error)
 
+	// ListConversationExportsWithResponse List the workspace's conversation exports
+	//
+	// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+	// inboxes sees only the exports made for inboxes it sees.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+	ListConversationExportsWithResponse(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*ListConversationExportsResponse, error)
+
+	// CreateConversationExportWithBodyWithResponse Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithBodyWithResponse(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error)
+
+	// CreateConversationExportWithResponse Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithResponse(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error)
+
+	// DeleteConversationExportWithResponse Delete a conversation export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+	// in the audit log as `conversation_export.deleted`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+	DeleteConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*DeleteConversationExportResponse, error)
+
+	// GetConversationExportWithResponse A conversation export and its state
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+	GetConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*GetConversationExportResponse, error)
+
+	// DownloadConversationExportWithResponse Download a conversation export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `conversation_export.downloaded`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+	DownloadConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*DownloadConversationExportResponse, error)
+
 	// ListConversationsWithResponse List conversations
 	//
 	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -154150,6 +155049,338 @@ func (r ListContactVisitsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListContactVisitsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListConversationExportsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConversationExportList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListConversationExportsResponse) GetJSON200() *ConversationExportList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListConversationExportsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListConversationExportsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListConversationExportsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListConversationExportsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListConversationExportsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListConversationExportsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ConversationExport
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r CreateConversationExportResponse) GetJSON202() *ConversationExport {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConversationExport
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConversationExportResponse) GetJSON200() *ConversationExport {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadConversationExportResponse200Headers the declared response headers of an HTTP 200 response for DownloadConversationExport
+type DownloadConversationExportResponse200Headers struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadConversationExportResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadConversationExportResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -188531,6 +189762,168 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 	return ParseListContactVisitsResponse(rsp)
 }
 
+// ListConversationExportsWithResponse List the workspace's conversation exports
+//
+// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+// inboxes sees only the exports made for inboxes it sees.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+func (c *ClientWithResponses) ListConversationExportsWithResponse(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*ListConversationExportsResponse, error) {
+	rsp, err := c.ListConversationExports(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConversationExportsResponse(rsp)
+}
+
+// CreateConversationExportWithBodyWithResponse Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *ClientWithResponses) CreateConversationExportWithBodyWithResponse(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error) {
+	rsp, err := c.CreateConversationExportWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationExportResponse(rsp)
+}
+
+// CreateConversationExportWithResponse Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *ClientWithResponses) CreateConversationExportWithResponse(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error) {
+	rsp, err := c.CreateConversationExport(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationExportResponse(rsp)
+}
+
+// DeleteConversationExportWithResponse Delete a conversation export
+//
+// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+// in the audit log as `conversation_export.deleted`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+func (c *ClientWithResponses) DeleteConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*DeleteConversationExportResponse, error) {
+	rsp, err := c.DeleteConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationExportResponse(rsp)
+}
+
+// GetConversationExportWithResponse A conversation export and its state
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+func (c *ClientWithResponses) GetConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*GetConversationExportResponse, error) {
+	rsp, err := c.GetConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetConversationExportResponse(rsp)
+}
+
+// DownloadConversationExportWithResponse Download a conversation export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `conversation_export.downloaded`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+func (c *ClientWithResponses) DownloadConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*DownloadConversationExportResponse, error) {
+	rsp, err := c.DownloadConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadConversationExportResponse(rsp)
+}
+
 // ListConversationsWithResponse List conversations
 //
 // Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -214856,6 +216249,278 @@ func ParseListContactVisitsResponse(rsp *http.Response) (*ListContactVisitsRespo
 		}
 		response.ApplicationproblemJSON404 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseListConversationExportsResponse parses an HTTP response from a ListConversationExportsWithResponse call
+func ParseListConversationExportsResponse(rsp *http.Response) (*ListConversationExportsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListConversationExportsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConversationExportList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateConversationExportResponse parses an HTTP response from a CreateConversationExportWithResponse call
+func ParseCreateConversationExportResponse(rsp *http.Response) (*CreateConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ConversationExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteConversationExportResponse parses an HTTP response from a DeleteConversationExportWithResponse call
+func ParseDeleteConversationExportResponse(rsp *http.Response) (*DeleteConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetConversationExportResponse parses an HTTP response from a GetConversationExportWithResponse call
+func ParseGetConversationExportResponse(rsp *http.Response) (*GetConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConversationExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadConversationExportResponse parses an HTTP response from a DownloadConversationExportWithResponse call
+func ParseDownloadConversationExportResponse(rsp *http.Response) (*DownloadConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadConversationExportResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

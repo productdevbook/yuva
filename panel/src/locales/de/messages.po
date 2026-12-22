@@ -6919,6 +6919,10 @@ msgstr "Einen Analytics-Export erstellt"
 msgid "Created an export of a contact's data"
 msgstr "Einen Export der Daten eines Kontakts erstellt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Einen Export von Unterhaltungen erstellt"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Erstellt von"
@@ -7501,6 +7505,10 @@ msgstr "Eine Unterhaltung wurde endgültig gelöscht"
 msgid "Deleted a DKIM key"
 msgstr "Einen DKIM-Schlüssel gelöscht"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Einen Export von Unterhaltungen gelöscht"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Gelöscht von {who} am {date}"
@@ -7946,6 +7954,10 @@ msgstr "Ausgelassene Zeilen herunterladen"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Einen Export der Daten eines Kontakts heruntergeladen"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Einen Export von Unterhaltungen heruntergeladen"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Alle Treffer exportieren (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Alle Treffer exportieren"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Unterhaltungen mit ihren Nachrichten exportieren"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

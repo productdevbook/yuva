@@ -1093,6 +1093,29 @@ type ConversationCounter struct {
 	LastNumber  int64
 }
 
+type ConversationExport struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	Format        string
+	InboxID       *uuid.UUID
+	InboxIds      []uuid.UUID
+	ContactID     *uuid.UUID
+	Since         *time.Time
+	Until         *time.Time
+	IncludeNotes  bool
+	State         string
+	Generation    int32
+	Conversations int64
+	Messages      int64
+	SizeBytes     int64
+	StorageKey    string
+	Error         *string
+	CreatedBy     *uuid.UUID
+	CreatedAt     time.Time
+	FinishedAt    *time.Time
+	ExpiresAt     time.Time
+}
+
 type ConversationFollower struct {
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID

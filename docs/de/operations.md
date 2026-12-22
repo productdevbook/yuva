@@ -711,6 +711,9 @@ Eine heruntergeladene Kontaktliste wird als `contacts.exported` erfasst, die Emp
 `broadcast.recipients_exported`, jeweils mit `count` (Zeilen in der Datei) und `filters` (Namen der benutzten Filter,
 nie deren Werte), sobald die Datei vollständig ist. Ein Archiv der Daten einer Person wird bei der Anforderung als
 `contact.data_export_created` (`include_internal_notes`) und bei jedem Download als `contact.data_downloaded` erfasst.
+Ein Export von Unterhaltungen wird als `conversation_export.created`, bei jedem Download als
+`conversation_export.downloaded` und beim Löschen als `conversation_export.deleted` erfasst, mit `format`,
+`include_notes` und den IDs, nach denen gefiltert wurde.
 
 Team-Änderungen werden als `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` und `team.inbox_access_revoked` erfasst.

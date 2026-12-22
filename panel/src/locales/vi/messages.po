@@ -6919,6 +6919,10 @@ msgstr "Đã tạo một bản xuất số liệu phân tích"
 msgid "Created an export of a contact's data"
 msgstr "Đã tạo một bản xuất dữ liệu của một liên hệ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Đã tạo một bản xuất cuộc trò chuyện"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Tạo bởi"
@@ -7501,6 +7505,10 @@ msgstr "Một cuộc trò chuyện đã bị xóa vĩnh viễn"
 msgid "Deleted a DKIM key"
 msgstr "Đã xóa một khóa DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Đã xóa một bản xuất cuộc trò chuyện"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} đã xóa vào {date}"
@@ -7946,6 +7954,10 @@ msgstr "Tải xuống các dòng bị bỏ qua"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Đã tải xuống một bản xuất dữ liệu của một liên hệ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Đã tải xuống một bản xuất cuộc trò chuyện"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8784,6 +8796,10 @@ msgstr "Xuất tất cả kết quả khớp (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Xuất tất cả kết quả khớp"
+
+#: src/features/settings/connections/apiText.ts
+msgid "Export conversations with their messages"
+msgstr "Xuất các cuộc trò chuyện kèm tin nhắn"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx

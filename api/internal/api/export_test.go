@@ -61,6 +61,12 @@ func SetMaxContactDataExportBytes(n int64) (restore func()) {
 	return func() { maxContactDataExportBytes = old }
 }
 
+func SetMaxConversationExportBytes(n int64) (restore func()) {
+	old := maxConversationExportBytes
+	maxConversationExportBytes = n
+	return func() { maxConversationExportBytes = old }
+}
+
 func SetStatusReplyBatchSize(n int) (restore func()) {
 	old := statusReplyBatchSize
 	statusReplyBatchSize = n

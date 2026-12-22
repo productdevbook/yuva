@@ -1121,6 +1121,7 @@ const (
 	ContactsRead        ApiKeyScope = "contacts:read"
 	ContactsWrite       ApiKeyScope = "contacts:write"
 	ConversationsDelete ApiKeyScope = "conversations:delete"
+	ConversationsExport ApiKeyScope = "conversations:export"
 	ConversationsRead   ApiKeyScope = "conversations:read"
 	ConversationsWrite  ApiKeyScope = "conversations:write"
 	DraftsSend          ApiKeyScope = "drafts:send"
@@ -1186,6 +1187,8 @@ func (e ApiKeyScope) Valid() bool {
 	case ContactsWrite:
 		return true
 	case ConversationsDelete:
+		return true
+	case ConversationsExport:
 		return true
 	case ConversationsRead:
 		return true
@@ -1347,6 +1350,9 @@ const (
 	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationExportCreated               AuditAction = "conversation_export.created"
+	AuditConversationExportDeleted               AuditAction = "conversation_export.deleted"
+	AuditConversationExportDownloaded            AuditAction = "conversation_export.downloaded"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
@@ -1501,6 +1507,12 @@ func (e AuditAction) Valid() bool {
 	case AuditContactsExported:
 		return true
 	case AuditConversationDeleted:
+		return true
+	case AuditConversationExportCreated:
+		return true
+	case AuditConversationExportDeleted:
+		return true
+	case AuditConversationExportDownloaded:
 		return true
 	case AuditConversationMerged:
 		return true
@@ -1684,32 +1696,33 @@ func (e AuditActorKind) Valid() bool {
 
 // Defines values for AuditTargetType.
 const (
-	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
-	AuditTargetApiKey           AuditTargetType = "api_key"
-	AuditTargetAuditLog         AuditTargetType = "audit_log"
-	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
-	AuditTargetBroadcast        AuditTargetType = "broadcast"
-	AuditTargetChannel          AuditTargetType = "channel"
-	AuditTargetContact          AuditTargetType = "contact"
-	AuditTargetContactTag       AuditTargetType = "contact_tag"
-	AuditTargetContacts         AuditTargetType = "contacts"
-	AuditTargetConversation     AuditTargetType = "conversation"
-	AuditTargetConversations    AuditTargetType = "conversations"
-	AuditTargetEmailDesign      AuditTargetType = "email_design"
-	AuditTargetInbox            AuditTargetType = "inbox"
-	AuditTargetInvite           AuditTargetType = "invite"
-	AuditTargetIssueIntegration AuditTargetType = "issue_integration"
-	AuditTargetList             AuditTargetType = "list"
-	AuditTargetMailbox          AuditTargetType = "mailbox"
-	AuditTargetMember           AuditTargetType = "member"
-	AuditTargetMessage          AuditTargetType = "message"
-	AuditTargetOAuthGrant       AuditTargetType = "oauth_grant"
-	AuditTargetSso              AuditTargetType = "sso"
-	AuditTargetSsoDomain        AuditTargetType = "sso_domain"
-	AuditTargetTeam             AuditTargetType = "team"
-	AuditTargetTrash            AuditTargetType = "trash"
-	AuditTargetWebhook          AuditTargetType = "webhook"
-	AuditTargetWorkspace        AuditTargetType = "workspace"
+	AuditTargetAnalyticsExport    AuditTargetType = "analytics_export"
+	AuditTargetApiKey             AuditTargetType = "api_key"
+	AuditTargetAuditLog           AuditTargetType = "audit_log"
+	AuditTargetAutomationRule     AuditTargetType = "automation_rule"
+	AuditTargetBroadcast          AuditTargetType = "broadcast"
+	AuditTargetChannel            AuditTargetType = "channel"
+	AuditTargetContact            AuditTargetType = "contact"
+	AuditTargetContactTag         AuditTargetType = "contact_tag"
+	AuditTargetContacts           AuditTargetType = "contacts"
+	AuditTargetConversation       AuditTargetType = "conversation"
+	AuditTargetConversationExport AuditTargetType = "conversation_export"
+	AuditTargetConversations      AuditTargetType = "conversations"
+	AuditTargetEmailDesign        AuditTargetType = "email_design"
+	AuditTargetInbox              AuditTargetType = "inbox"
+	AuditTargetInvite             AuditTargetType = "invite"
+	AuditTargetIssueIntegration   AuditTargetType = "issue_integration"
+	AuditTargetList               AuditTargetType = "list"
+	AuditTargetMailbox            AuditTargetType = "mailbox"
+	AuditTargetMember             AuditTargetType = "member"
+	AuditTargetMessage            AuditTargetType = "message"
+	AuditTargetOAuthGrant         AuditTargetType = "oauth_grant"
+	AuditTargetSso                AuditTargetType = "sso"
+	AuditTargetSsoDomain          AuditTargetType = "sso_domain"
+	AuditTargetTeam               AuditTargetType = "team"
+	AuditTargetTrash              AuditTargetType = "trash"
+	AuditTargetWebhook            AuditTargetType = "webhook"
+	AuditTargetWorkspace          AuditTargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the AuditTargetType enum.
@@ -1734,6 +1747,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
+		return true
+	case AuditTargetConversationExport:
 		return true
 	case AuditTargetConversations:
 		return true
@@ -3404,6 +3419,66 @@ func (e ConversationEventType) Valid() bool {
 	case ConversationEventTypeConversationTrashed:
 		return true
 	case ConversationEventTypeConversationUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportError.
+const (
+	ConversationExportInternal ConversationExportError = "internal"
+	ConversationExportTooLarge ConversationExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportError enum.
+func (e ConversationExportError) Valid() bool {
+	switch e {
+	case ConversationExportInternal:
+		return true
+	case ConversationExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportState.
+const (
+	ConversationExportDone    ConversationExportState = "done"
+	ConversationExportFailed  ConversationExportState = "failed"
+	ConversationExportPending ConversationExportState = "pending"
+	ConversationExportRunning ConversationExportState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportState enum.
+func (e ConversationExportState) Valid() bool {
+	switch e {
+	case ConversationExportDone:
+		return true
+	case ConversationExportFailed:
+		return true
+	case ConversationExportPending:
+		return true
+	case ConversationExportRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportFormat.
+const (
+	ConversationExportCSV  ConversationExportFormat = "csv"
+	ConversationExportJSON ConversationExportFormat = "json"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportFormat enum.
+func (e ConversationExportFormat) Valid() bool {
+	switch e {
+	case ConversationExportCSV:
+		return true
+	case ConversationExportJSON:
 		return true
 	default:
 		return false
@@ -11775,6 +11850,9 @@ type ApiKeyList struct {
 //	  - `conversations:delete`: move conversations to the trash, restore them, list the trash,
 //	    delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
 //	    without naming its scopes does not hold it.
+//	  - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+//	    delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+//	    request that names no scope. Never implied: a key made without naming its scopes does not hold it.
 //	  - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
 //	    OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
 //	    conversation by e-mail also needs `conversations:read`.
@@ -11866,7 +11944,7 @@ type ApiKeyList struct {
 //	    inbox it covers with the workspace's power.
 //	  - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
 //
-// `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+// `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
 type ApiKeyScope string
 
 // ApiKeyUpdate Only the fields sent change. Scopes, inbox limit and expiry cannot change.
@@ -12238,6 +12316,9 @@ type Attributes map[string]interface{}
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
 //     `conversation.transcript_sent`: `inbox_id` (never the address).
+//   - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+//     (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+//     goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12415,6 +12496,9 @@ type AuditEntry struct {
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
 	//   `conversation.transcript_sent`: `inbox_id` (never the address).
+	// - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+	//   (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+	//   goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -17853,6 +17937,75 @@ type ConversationEvent struct {
 
 // ConversationEventType defines model for ConversationEvent.Type.
 type ConversationEventType string
+
+// ConversationExport defines model for ConversationExport.
+type ConversationExport struct {
+	// Conversations How many conversations the ZIP holds, when it is `done`.
+	Conversations *int64    `json:"conversations,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ConversationExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt    time.Time                 `json:"expires_at"`
+	Filters      ConversationExportFilters `json:"filters"`
+	FinishedAt   *time.Time                `json:"finished_at,omitempty"`
+	Format       ConversationExportFormat  `json:"format"`
+	Id           uuid.UUID                 `json:"id"`
+	IncludeNotes bool                      `json:"include_notes"`
+
+	// Messages How many messages the ZIP holds, when it is `done`.
+	Messages *int64 `json:"messages,omitempty"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	State     ConversationExportState `json:"state"`
+}
+
+// ConversationExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ConversationExportError string
+
+// ConversationExportState defines model for ConversationExport.State.
+type ConversationExportState string
+
+// ConversationExportCreate defines model for ConversationExportCreate.
+type ConversationExportCreate struct {
+	// ContactId Only conversations with this contact.
+	ContactId *uuid.UUID               `json:"contact_id,omitempty"`
+	Format    ConversationExportFormat `json:"format"`
+
+	// InboxId Only conversations of this inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// IncludeNotes Add the team's notes and forwards to the messages.
+	IncludeNotes *bool `json:"include_notes,omitempty"`
+
+	// Since Only conversations with a message from this time on.
+	Since *time.Time `json:"since,omitempty"`
+
+	// Until Only conversations with a message before this time.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFilters defines model for ConversationExportFilters.
+type ConversationExportFilters struct {
+	ContactId *uuid.UUID `json:"contact_id,omitempty"`
+	InboxId   *uuid.UUID `json:"inbox_id,omitempty"`
+	Since     *time.Time `json:"since,omitempty"`
+	Until     *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFormat defines model for ConversationExportFormat.
+type ConversationExportFormat string
+
+// ConversationExportList defines model for ConversationExportList.
+type ConversationExportList struct {
+	Items []ConversationExport `json:"items"`
+}
 
 // ConversationForward defines model for ConversationForward.
 type ConversationForward struct {
@@ -31189,6 +31342,9 @@ type ContactTagId = uuid.UUID
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
 
+// ConversationExportId defines model for ConversationExportId.
+type ConversationExportId = uuid.UUID
+
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
 
@@ -33201,6 +33357,42 @@ type ListContactVisitsParams struct {
 
 	// Cursor `next_cursor` of the previous page.
 	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListConversationExportsParams defines parameters for ListConversationExports.
+type ListConversationExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateConversationExportParams defines parameters for CreateConversationExport.
+type CreateConversationExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteConversationExportParams defines parameters for DeleteConversationExport.
+type DeleteConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetConversationExportParams defines parameters for GetConversationExport.
+type GetConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadConversationExportParams defines parameters for DownloadConversationExport.
+type DownloadConversationExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -37418,6 +37610,9 @@ type MergeContactJSONRequestBody = ContactMerge
 
 // CreateContactNoteJSONRequestBody defines body for CreateContactNote for application/json ContentType.
 type CreateContactNoteJSONRequestBody = ContactNoteCreate
+
+// CreateConversationExportJSONRequestBody defines body for CreateConversationExport for application/json ContentType.
+type CreateConversationExportJSONRequestBody = ConversationExportCreate
 
 // CreateConversationJSONRequestBody defines body for CreateConversation for application/json ContentType.
 type CreateConversationJSONRequestBody = ConversationCreate
@@ -42995,6 +43190,21 @@ type ServerInterface interface {
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(w http.ResponseWriter, r *http.Request, contactId ContactId, params ListContactVisitsParams)
+	// ListConversationExports List the workspace's conversation exports
+	// (GET /v1/conversation-exports)
+	ListConversationExports(w http.ResponseWriter, r *http.Request, params ListConversationExportsParams)
+	// CreateConversationExport Export conversations with their messages
+	// (POST /v1/conversation-exports)
+	CreateConversationExport(w http.ResponseWriter, r *http.Request, params CreateConversationExportParams)
+	// DeleteConversationExport Delete a conversation export
+	// (DELETE /v1/conversation-exports/{exportId})
+	DeleteConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DeleteConversationExportParams)
+	// GetConversationExport A conversation export and its state
+	// (GET /v1/conversation-exports/{exportId})
+	GetConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params GetConversationExportParams)
+	// DownloadConversationExport Download a conversation export
+	// (GET /v1/conversation-exports/{exportId}/download)
+	DownloadConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DownloadConversationExportParams)
 	// ListConversations List conversations
 	// (GET /v1/conversations)
 	ListConversations(w http.ResponseWriter, r *http.Request, params ListConversationsParams)
@@ -57690,6 +57900,270 @@ func (siw *ServerInterfaceWrapper) ListContactVisits(w http.ResponseWriter, r *h
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListContactVisits(w, r, contactId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListConversationExports operation middleware
+func (siw *ServerInterfaceWrapper) ListConversationExports(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListConversationExportsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListConversationExports(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) CreateConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateConversationExport(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) DeleteConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteConversationExport(w, r, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) GetConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetConversationExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetConversationExport(w, r, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadConversationExport operation middleware
+func (siw *ServerInterfaceWrapper) DownloadConversationExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ConversationExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadConversationExportParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadConversationExport(w, r, exportId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -81697,6 +82171,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/issues", wrapper.LinkConversationIssue)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/conversations/{conversationId}/issues/{issueLinkId}", wrapper.UnlinkConversationIssue)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversations/{conversationId}/typing", wrapper.SetMemberTyping)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports", wrapper.ListConversationExports)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/conversation-exports", wrapper.CreateConversationExport)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/conversation-exports/{exportId}", wrapper.DeleteConversationExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports/{exportId}", wrapper.GetConversationExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/conversation-exports/{exportId}/download", wrapper.DownloadConversationExport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/drafts", wrapper.ListDrafts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/attachments/{attachmentId}", wrapper.DownloadAttachment)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/messages/{messageId}", wrapper.DeleteMessage)
@@ -106090,6 +106569,408 @@ func (response ListContactVisits404ApplicationProblemPlusJSONResponse) VisitList
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversationExportsRequestObject struct {
+	Params ListConversationExportsParams
+}
+
+type ListConversationExportsResponseObject interface {
+	VisitListConversationExportsResponse(w http.ResponseWriter) error
+}
+
+type ListConversationExports200JSONResponse ConversationExportList
+
+func (response ListConversationExports200JSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversationExports401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListConversationExports401ApplicationProblemPlusJSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListConversationExports403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListConversationExports403ApplicationProblemPlusJSONResponse) VisitListConversationExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExportRequestObject struct {
+	Params CreateConversationExportParams
+	Body   *CreateConversationExportJSONRequestBody
+}
+
+type CreateConversationExportResponseObject interface {
+	VisitCreateConversationExportResponse(w http.ResponseWriter) error
+}
+
+type CreateConversationExport202JSONResponse ConversationExport
+
+func (response CreateConversationExport202JSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateConversationExport400ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport401ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport403ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport404ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport409ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateConversationExport429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateConversationExport429ApplicationProblemPlusJSONResponse) VisitCreateConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   DeleteConversationExportParams
+}
+
+type DeleteConversationExportResponseObject interface {
+	VisitDeleteConversationExportResponse(w http.ResponseWriter) error
+}
+
+type DeleteConversationExport204Response struct {
+}
+
+func (response DeleteConversationExport204Response) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteConversationExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteConversationExport401ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteConversationExport403ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteConversationExport404ApplicationProblemPlusJSONResponse) VisitDeleteConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   GetConversationExportParams
+}
+
+type GetConversationExportResponseObject interface {
+	VisitGetConversationExportResponse(w http.ResponseWriter) error
+}
+
+type GetConversationExport200JSONResponse ConversationExport
+
+func (response GetConversationExport200JSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetConversationExport401ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetConversationExport403ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetConversationExport404ApplicationProblemPlusJSONResponse) VisitGetConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExportRequestObject struct {
+	ExportId ConversationExportId `json:"exportId"`
+	Params   DownloadConversationExportParams
+}
+
+type DownloadConversationExportResponseObject interface {
+	VisitDownloadConversationExportResponse(w http.ResponseWriter) error
+}
+
+type DownloadConversationExport200ResponseHeaders struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadConversationExport200ApplicationzipResponse struct {
+	Body          io.Reader
+	Headers       DownloadConversationExport200ResponseHeaders
+	ContentLength int64
+}
+
+func (response DownloadConversationExport200ApplicationzipResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "application/zip")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadConversationExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadConversationExport400ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport401ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport403ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport404ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadConversationExport409ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadConversationExport409ApplicationProblemPlusJSONResponse) VisitDownloadConversationExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -138069,6 +138950,21 @@ type StrictServerInterface interface {
 	// ListContactVisits A contact's recent visits
 	// (GET /v1/contacts/{contactId}/visits)
 	ListContactVisits(ctx context.Context, request ListContactVisitsRequestObject) (ListContactVisitsResponseObject, error)
+	// ListConversationExports List the workspace's conversation exports
+	// (GET /v1/conversation-exports)
+	ListConversationExports(ctx context.Context, request ListConversationExportsRequestObject) (ListConversationExportsResponseObject, error)
+	// CreateConversationExport Export conversations with their messages
+	// (POST /v1/conversation-exports)
+	CreateConversationExport(ctx context.Context, request CreateConversationExportRequestObject) (CreateConversationExportResponseObject, error)
+	// DeleteConversationExport Delete a conversation export
+	// (DELETE /v1/conversation-exports/{exportId})
+	DeleteConversationExport(ctx context.Context, request DeleteConversationExportRequestObject) (DeleteConversationExportResponseObject, error)
+	// GetConversationExport A conversation export and its state
+	// (GET /v1/conversation-exports/{exportId})
+	GetConversationExport(ctx context.Context, request GetConversationExportRequestObject) (GetConversationExportResponseObject, error)
+	// DownloadConversationExport Download a conversation export
+	// (GET /v1/conversation-exports/{exportId}/download)
+	DownloadConversationExport(ctx context.Context, request DownloadConversationExportRequestObject) (DownloadConversationExportResponseObject, error)
 	// ListConversations List conversations
 	// (GET /v1/conversations)
 	ListConversations(ctx context.Context, request ListConversationsRequestObject) (ListConversationsResponseObject, error)
@@ -146619,6 +147515,146 @@ func (sh *strictHandler) ListContactVisits(w http.ResponseWriter, r *http.Reques
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListContactVisitsResponseObject); ok {
 		if err := validResponse.VisitListContactVisitsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListConversationExports operation middleware
+func (sh *strictHandler) ListConversationExports(w http.ResponseWriter, r *http.Request, params ListConversationExportsParams) {
+	var request ListConversationExportsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListConversationExports(ctx, request.(ListConversationExportsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListConversationExports")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListConversationExportsResponseObject); ok {
+		if err := validResponse.VisitListConversationExportsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateConversationExport operation middleware
+func (sh *strictHandler) CreateConversationExport(w http.ResponseWriter, r *http.Request, params CreateConversationExportParams) {
+	var request CreateConversationExportRequestObject
+
+	request.Params = params
+
+	var body CreateConversationExportJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateConversationExport(ctx, request.(CreateConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateConversationExportResponseObject); ok {
+		if err := validResponse.VisitCreateConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteConversationExport operation middleware
+func (sh *strictHandler) DeleteConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DeleteConversationExportParams) {
+	var request DeleteConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteConversationExport(ctx, request.(DeleteConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteConversationExportResponseObject); ok {
+		if err := validResponse.VisitDeleteConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetConversationExport operation middleware
+func (sh *strictHandler) GetConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params GetConversationExportParams) {
+	var request GetConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetConversationExport(ctx, request.(GetConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetConversationExportResponseObject); ok {
+		if err := validResponse.VisitGetConversationExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadConversationExport operation middleware
+func (sh *strictHandler) DownloadConversationExport(w http.ResponseWriter, r *http.Request, exportId ConversationExportId, params DownloadConversationExportParams) {
+	var request DownloadConversationExportRequestObject
+
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadConversationExport(ctx, request.(DownloadConversationExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadConversationExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadConversationExportResponseObject); ok {
+		if err := validResponse.VisitDownloadConversationExportResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

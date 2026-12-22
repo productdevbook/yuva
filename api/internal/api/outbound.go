@@ -350,6 +350,7 @@ func (s *Server) AddWorkers(workers *river.Workers) {
 	river.AddWorker(workers, &transcriptWorker{s: s})
 	river.AddWorker(workers, &listImportWorker{s: s})
 	river.AddWorker(workers, &contactDataExportWorker{s: s})
+	river.AddWorker(workers, &conversationExportWorker{s: s})
 	river.AddWorker(workers, &helpImportWorker{s: s})
 	river.AddWorker(workers, &customFieldClearWorker{s: s})
 	river.AddWorker(workers, &broadcastStartWorker{s: s})
