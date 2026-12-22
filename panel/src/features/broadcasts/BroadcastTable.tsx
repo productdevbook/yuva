@@ -7,6 +7,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { BoxTable } from "@/features/broadcasts/Box"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { deletable } from "@/features/broadcasts/state"
+import { useDuplication } from "@/features/broadcasts/useDuplication"
+import { RowMenu } from "@/features/settings/RowMenu"
 import type { Selection } from "@/hooks/use-selection"
 import type { Broadcast } from "@/lib/api"
 import { productOf, useProducts } from "@/lib/products"
@@ -22,6 +24,10 @@ export type Figure = {
 
 const FROM = { sm: "hidden sm:table-cell", md: "hidden md:table-cell" }
 
+function BroadcastMenu({ b }: { b: Broadcast }) {
+  return <RowMenu name={b.name} actions={useDuplication(b)} />
+}
+
 export function BroadcastTable({
   label,
   head,
@@ -31,6 +37,7 @@ export function BroadcastTable({
   to,
   cursorId,
   selection,
+  menu,
 }: {
   label: string
   head: string
@@ -40,6 +47,7 @@ export function BroadcastTable({
   to: (b: Broadcast) => string
   cursorId: string | null
   selection?: Selection
+  menu?: boolean
 }) {
   const { t } = useLingui()
   const products = useProducts()
@@ -66,6 +74,11 @@ export function BroadcastTable({
                 {f.head}
               </TableHead>
             ))}
+            {menu && (
+              <TableHead className="w-10">
+                <span className="sr-only">{t`Row actions`}</span>
+              </TableHead>
+            )}
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -120,6 +133,11 @@ export function BroadcastTable({
                     {f.cell(b)}
                   </TableCell>
                 ))}
+                {menu && (
+                  <TableCell className="relative z-1">
+                    <BroadcastMenu b={b} />
+                  </TableCell>
+                )}
               </TableRow>
             )
           })}

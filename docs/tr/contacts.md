@@ -27,6 +27,11 @@ alana uymayan bir değer, `field` ile `400 validation_failed` döner.
 `GET /v1/contacts/counts` aynı süzgeçler altında sekmelerin arkasındaki sayıları verir: `total`, `known`, `visitor` ve
 `has_open`. Her sayım bir saniye sonra durur; bitmeyen sayı çıkarılır ve `count_unavailable` `true` olur.
 
+Panelde Kişiler sayfasındaki **Filtre** planı ve ülkeyi, her kişi özel alanını ve açık konuşma, engellenen ve teslim
+edilemeyen onay kutularını sunar. `select` alanı seçeneklerini, onay kutusu Evet ve Hayır'ı sunar (Hayır, değeri Hayır
+olanları bulur, değeri olmayanları değil); diğer alanlar tam değeri alır, uygulamak için Enter'a basın. API'nin
+reddettiği bir değerde API'nin iletisi girişin altında görünür. **Bu filtreyi kaydet** hepsini bir görünümde saklar.
+
 ## 2. Kopyalar ve birleştirme
 
 `GET /v1/contacts/duplicates` büyük olasılıkla aynı kişi olan çiftleri sayfa sayfa listeler (sayfada en çok 50). Bir
@@ -150,3 +155,7 @@ Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar dışa
 `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
 `contacts.exported` olarak, kişi sayısı ve kullanılan filtrelerin adlarıyla yer alır, değerleriyle asla. Asistanlar
 [MCP](mcp.md) üzerinden kişileri dışa aktaramaz.
+
+Panelde sahipler ve yöneticiler Kişiler sayfasında **Tüm eşleşenleri dışa aktar** düğmesine basarak geçerli sekmenin,
+aramanın ve filtrelerin tuttuğu herkesi, gösterilen satırların ötesindekiler dahil, dışa aktarır. Yalnızca bazılarını
+aktarmak için en çok 100 kişi seçip **Dışa aktar** düğmesine basın.

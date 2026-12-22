@@ -127,6 +127,9 @@ Sie einen `name` an, sonst heißt er etwa „October news (copy)“.
 
 Owner, Admins und Keys mit `broadcasts:write` können duplizieren; gesendet wird nichts.
 
+Im Panel wählen Sie **Duplizieren** im Menü einer Zeile unter Broadcasts oder Ausgelöst, oder unter **Weitere Aktionen**
+auf der Seite eines Broadcasts oder einer ausgelösten E-Mail (`Shift+D`). Der neue Entwurf öffnet sich.
+
 ## 3. Prüfen und senden
 
 „Review and send“ zeigt die Checkliste, die der Server beim Planen ausführt. Blockierende Punkte stoppen
@@ -387,6 +390,10 @@ Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen mit `broadca
 andere erhalten `403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als
 `broadcast.recipients_exported`, mit der Zahl der Empfänger und den Namen der benutzten Filter, nie mit deren Werten.
 Assistenten können Empfänger nicht exportieren.
+
+Im Panel klicken Owner und Admins auf **CSV herunterladen** über den Empfängern eines Broadcasts oder im Tab **Gesendet**
+einer ausgelösten E-Mail. Die Datei enthält alle, die Suche, Status und Sprache gerade behalten, auch über die gezeigten
+Zeilen hinaus.
 
 ### Ziel
 

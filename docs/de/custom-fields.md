@@ -64,6 +64,10 @@ geprüft; alle anderen Schlüssel bleiben frei. Um ein Feld zu setzen oder zu le
 Attribute zu berühren, senden Sie es in [`set_attributes`](contacts.md#6-ein-einzelnes-attribut-ändern);
 `null` leert es.
 
+Im Panel klicken Sie einen Wert auf der Seite der Person oder im Abschnitt „Person“ neben einer Konversation
+an, um ihn zu ändern; „Leeren“ entfernt ihn. Enter speichert, Escape bricht ab. Attribute ohne Kontaktfeld werden
+dort angezeigt, aber nicht bearbeitet.
+
 | Wo | Ein Wert, der nicht passt |
 |---|---|
 | `/v1` (Kontakt anlegen oder aktualisieren, Abonnement hinzufügen) | `400 field_invalid`, `field` nennt den Schlüssel. `null` ist erlaubt und lässt den Wert ungesetzt. |

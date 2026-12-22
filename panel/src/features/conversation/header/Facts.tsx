@@ -60,6 +60,7 @@ export function Facts({ waiting, count, compact }: { waiting?: string; count?: n
   const pill = "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 leading-7 font-medium"
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
+      <span className="shrink-0 font-medium tabular-nums">#{c.number}</span>
       {waited && (
         <span className={`${pill} border-late/30 bg-late/10 text-late`}>
           <ClockIcon aria-hidden className="size-3.5" />

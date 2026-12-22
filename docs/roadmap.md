@@ -121,7 +121,8 @@ Status: done in `v0.0.4`; plan in issue #17, decisions in `architecture.md` › 
   client and an API-only mode.
 - An MCP server at `/mcp` with OAuth for members, tools, resources and prompts over the existing
   `/v1` access rules; replies from assistants are drafts unless the workspace allows sending.
-  Yuva runs no model itself.
+  Yuva supplies no model itself; a workspace may connect its own Claude or OpenAI key for the AI agent
+  (M55), and nothing else in Yuva runs a model.
 
 Accept: Claude Code and claude.ai triage an inbox and draft replies a member sends from the panel;
 a prompt-injection e-mail sends nothing; a headless chat works with the panel turned off.
@@ -898,7 +899,7 @@ Status: planned. Design `docs/specs/m49-support-workflow.md`; 28 items in `backl
 A support team misses nothing and routes work faster: priority, follow, snooze return, delivery failures,
 numbers, split, transcripts, holidays and export.
 
-Built: conversation numbers, with their search and reply variable (#267); the priority filter and sort of the
+Built: conversation numbers, with their search and reply variable (#267), shown and opened in the panel (#282); the priority filter and sort of the
 conversation list, its counts and saved views (#263); priority and team in bulk changes (#268).
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#292).
@@ -946,6 +947,23 @@ Members work from native iOS and Android apps with any Yuva server (M10): the se
 apps.
 
 Accept: every item of the milestone is closed with its acceptance shown on a running instance (#379).
+
+## M55 — AI agent
+
+Status: planned. Design `docs/specs/m55-ai-agent.md`; 29 items in `backlog.md`, GitHub milestone "M55 · AI agent".
+
+A built-in agent answers customers from the team's help center and documents, or writes drafts for members, and
+hands over to a person when it is unsure or asked. Every workspace connects its own Claude or OpenAI key and pays
+the provider; Yuva supplies no model. Drafts come first, then chat and apps, e-mail last.
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance, with the fake
+provider; without a key, customers and members see nothing of it.
+
+Accept: automatic answers are released for each model and language only where the release test passes: at most 1
+wrong answer in 50, at least 85% of the answerable questions right, at least 13 of 14 handovers made.
+
+Accept: no customer is left without an answer or a notified team when the provider fails, the key is refused, the
+budget is spent or the feature is turned off, and no call passes the monthly budget by Yuva's own count.
 
 ## 0.1.0 summary
 

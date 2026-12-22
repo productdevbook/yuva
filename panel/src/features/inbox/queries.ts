@@ -1,6 +1,5 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { patchConversation } from "@/features/conversation/patch"
 import {
   api,
   unwrap,
@@ -102,22 +101,6 @@ export function useEmptyTrash() {
     mutationFn: (confirmCount: number) =>
       unwrap(api.POST("/v1/conversations/trash/empty", { body: { confirm_count: confirmCount } })),
     onSettled: refresh,
-  })
-}
-
-export function useBulkTeam() {
-  const qc = useQueryClient()
-  const live = useLiveContext()
-  return useMutation({
-    mutationFn: async ({ ids, teamId }: { ids: string[]; teamId: string | null }) => {
-      const results = await Promise.allSettled(ids.map((id) => patchConversation(id, { team_id: teamId })))
-      for (const r of results) {
-        if (r.status === "fulfilled") applyEvent(qc, live, { type: "conversation.updated", data: r.value })
-      }
-      const failed = results.find((r): r is PromiseRejectedResult => r.status === "rejected")
-      if (failed) throw failed.reason
-      return results.length
-    },
   })
 }
 

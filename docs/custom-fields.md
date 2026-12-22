@@ -60,6 +60,9 @@ A contact keeps its values in `attributes`. A key that has a contact field is ch
 field; every other key stays free-form. To set or clear one field without touching the other attributes,
 send it in [`set_attributes`](contacts.md#6-change-one-attribute); `null` clears it.
 
+In the panel, click a value on a person's page or in the Person section beside a conversation to change it;
+Clear empties it. Enter saves and Escape cancels. Attributes without a contact field are shown there but not edited.
+
 | Where | A value that does not fit |
 |---|---|
 | `/v1` (create or update a contact, add a subscription) | `400 field_invalid`, `field` names the key. `null` is allowed and leaves it unset. |

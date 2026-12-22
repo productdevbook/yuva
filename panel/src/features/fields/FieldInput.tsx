@@ -14,23 +14,39 @@ function show(v: unknown) {
   return isSet(v) && typeof v !== "boolean" ? String(v) : ""
 }
 
+const focus = (el: HTMLElement | null) => el?.focus()
+
 export function FieldInput({
   field,
   value,
   onValue,
   immediate,
+  onLeave,
   id,
+  label,
   invalid,
+  disabled,
+  autoFocus,
 }: {
   field: CustomField
   value: unknown
   onValue: (v: FieldValue | null) => void
   immediate?: boolean
+  onLeave?: boolean
   id: string
+  label?: string
   invalid?: boolean
+  disabled?: boolean
+  autoFocus?: boolean
 }) {
   const [draft, setDraft] = useResetState(show(value), value)
-  const common = { id, "aria-invalid": invalid || undefined }
+  const common = {
+    id,
+    "aria-label": label,
+    "aria-invalid": invalid || undefined,
+    disabled,
+    ref: autoFocus ? focus : undefined,
+  }
 
   if (field.type === "checkbox")
     return <Checkbox {...common} checked={value === true} onCheckedChange={(on) => onValue(on === true)} />
@@ -51,7 +67,7 @@ export function FieldInput({
     const next = parse(raw)
     if (next !== (isSet(value) ? value : null)) onValue(next)
   }
-  const atOnce = immediate || field.type === "date"
+  const atOnce = immediate || (field.type === "date" && !onLeave)
   return (
     <Input
       {...common}
@@ -63,11 +79,11 @@ export function FieldInput({
         setDraft(e.target.value)
         if (atOnce) send(e.target.value)
       }}
-      onBlur={() => !atOnce && send(draft)}
+      onBlur={(e) => !atOnce && !e.target.validity.badInput && send(draft)}
       onKeyDown={(e) => {
-        if (e.key !== "Enter" || immediate) return
+        if (e.key !== "Enter" || immediate || e.nativeEvent.isComposing) return
         e.preventDefault()
-        send(draft)
+        if (!e.currentTarget.validity.badInput) send(draft)
       }}
     />
   )
