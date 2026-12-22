@@ -626,6 +626,9 @@ func (s *Server) MarkDiscussionPostSpam(ctx context.Context, req oas.MarkDiscuss
 		return nil, err
 	}
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := lockPostAuthor(ctx, q, p.workspaceID, req.PostId); err != nil {
+			return err
+		}
 		t, post, err := teamPost(ctx, q, p, req.PostId)
 		if err != nil {
 			return err

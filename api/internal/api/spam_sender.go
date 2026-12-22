@@ -107,6 +107,43 @@ func spamSenderInboxes(ctx context.Context, q *store.Queries, p principal) ([]uu
 	return ids, nil
 }
 
+// shareLockConversationContact keeps a merge, a deletion and a spam mark of the conversation's
+// contact out until the transaction ends; it comes before the conversation is locked. It reads twice:
+// a merge that ended while the first lock was waited for leaves the conversation with another contact.
+func shareLockConversationContact(ctx context.Context, q *store.Queries, ws, conversationID uuid.UUID) error {
+	for range 2 {
+		c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversationID})
+		if store.IsNotFound(err) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if err := q.ShareLockSpamSender(ctx, store.ShareLockSpamSenderParams{WorkspaceID: ws, ContactID: c.ContactID}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// lockPostAuthor takes the sender spam lock of the contact who wrote a discussion post, before the
+// thread is locked.
+func lockPostAuthor(ctx context.Context, q *store.Queries, ws, postID uuid.UUID) error {
+	for range 2 {
+		p, err := q.GetDiscussionPost(ctx, store.GetDiscussionPostParams{WorkspaceID: ws, ID: postID})
+		if store.IsNotFound(err) || (err == nil && p.AuthorContactID == nil) {
+			return nil
+		}
+		if err != nil {
+			return err
+		}
+		if err := q.LockSpamSender(ctx, store.LockSpamSenderParams{WorkspaceID: ws, ContactID: *p.AuthorContactID}); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 // lockSpamSenders takes the sender spam locks of the contacts a merge touches, in id order; a
 // merge takes them before it locks a contact or a conversation.
 func lockSpamSenders(ctx context.Context, q *store.Queries, ws uuid.UUID, a, b uuid.UUID) error {
