@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ಈ ರೀತಿಯ ಫೈಲ್ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
     <string name="yuva_error_generic">ಏನೋ ತಪ್ಪಾಗಿದೆ.</string>
     <string name="yuva_error_network">ಸಂಪರ್ಕವಿಲ್ಲ. ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_error_outbox_full">ತುಂಬಾ ಸಂದೇಶಗಳು ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿವೆ.</string>
     <string name="yuva_error_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
     <string name="yuva_feedback_allow_email">ನನಗೆ ಇಮೇಲ್ ಮೂಲಕವೂ ಉತ್ತರಿಸಿ</string>
     <string name="yuva_feedback_cancel">ರದ್ದುಮಾಡಿ</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">ಸ್ಥಿತಿ ಪುಟವನ್ನು ತೆರೆಯುತ್ತದೆ</string>
     <string name="yuva_status_closed">ಮುಚ್ಚಲಾಗಿದೆ</string>
     <string name="yuva_thread_attach">ಚಿತ್ರ ಲಗತ್ತಿಸಿ</string>
-    <string name="yuva_thread_failed">ಕಳುಹಿಸಲಾಗಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.</string>
+    <string name="yuva_thread_not_sent">ಕಳುಹಿಸಲಾಗಿಲ್ಲ</string>
+    <string name="yuva_thread_waiting">ಕಳುಹಿಸಲು ಕಾಯುತ್ತಿದೆ</string>
+    <string name="yuva_thread_delete">ಅಳಿಸಿ</string>
     <string name="yuva_thread_placeholder">ಸಂದೇಶ ಬರೆಯಿರಿ…</string>
     <string name="yuva_thread_seen">ನೋಡಲಾಗಿದೆ</string>
     <string name="yuva_thread_send">ಕಳುಹಿಸಿ</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
     <string name="yuva_attachment_too_many">ನೀವು ಗರಿಷ್ಠ %1$d ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಬಹುದು.</string>
     <string name="yuva_feedback_attachment">ಲಗತ್ತು</string>
+    <string name="yuva_help_title">ಸಹಾಯ ಕೇಂದ್ರ</string>
+    <string name="yuva_help_search">ಸಹಾಯಕ್ಕಾಗಿ ಹುಡುಕಿ</string>
+    <string name="yuva_help_popular">ಜನಪ್ರಿಯ ಲೇಖನಗಳು</string>
+    <string name="yuva_help_message_us">ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ</string>
+    <string name="yuva_help_still_stuck">ಇನ್ನೂ ತೊಂದರೆಯೇ?</string>
+    <string name="yuva_help_no_results">ಯಾವುದೇ ಲೇಖನಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="yuva_help_helpful">ಇದು ಸಹಾಯಕವಾಗಿತ್ತೇ?</string>
+    <string name="yuva_help_yes">ಹೌದು</string>
+    <string name="yuva_help_no">ಇಲ್ಲ</string>
+    <string name="yuva_help_thanks">ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಧನ್ಯವಾದಗಳು</string>
+    <string name="yuva_help_related">ಸಂಬಂಧಿತ ಲೇಖನಗಳು</string>
+    <string name="yuva_help_loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="yuva_help_failed">ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_help_gone">ಈ ಲೇಖನ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ.</string>
 </resources>

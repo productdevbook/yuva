@@ -290,6 +290,9 @@ Every new table has `workspace_id` and every query filters by it.
   a cursor is one index range.
 - [Exists] **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
+- [Exists] **failed replies**: `messages.failure_notified` (the one push was given out, also after the feed item was
+  deleted) and `notification_emails.failed_through` (the e-mail fallback's progress over failures, apart
+  from `through` over messages).
 - [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
@@ -312,11 +315,12 @@ Every new table has `workspace_id` and every query filters by it.
   notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
   the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a
   member viewing get none; away followers get none. At most one unread followed feed item per
-  conversation. Access is checked at send time; revoking access, moving a conversation and removing a
+  conversation: a merge and the end of an item's snooze drop the others, keeping the one that came back.
+  Access is checked at send time; revoking access, moving a conversation and removing a
   member delete the rows in the same transaction. Merge unions followers. As built (#265): lowering a role and
   removing a delegate end follows too; the member who sends another author's draft is an actor as well; an
   away or viewing follower still gets the feed item, only push and e-mail are left out; an unread item that
-  is snoozed also counts as the one item; a merge leaves one unread item per member.
+  is snoozed also counts as the one item.
 - [Exists] Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
   both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
   per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`
@@ -354,11 +358,18 @@ Strings through Lingui in every panel language (`panel/src/localeList.ts`, 47): 
 panel's types require exhaustively adds its label, in all of them, in the same PR. Every new screen and
 dialog has loading, empty and error states and works at 390 px, by keyboard, in light and dark.
 
-- List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
-  Empty result shows the existing filtered-empty state. Rows and header show `#1234`; the command
-  menu and search open `#1234`, with "No conversation #1234" when none.
-- Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
-  no access to the inbox".
+- [Exists] List: Priority in the filter menu (multi-select) and in sort; both in the address and saved views.
+  Empty result shows the existing filtered-empty state. As built: the address carries `priority=urgent,high` and
+  `order=priority`; the active filters show one chip for all the chosen priorities.
+- [Exists] List: rows and header show `#1234`; the command
+  menu and search open `#1234`, with "No conversation #1234" when none. As built: the print view shows it too, and
+  so do the command menu's results. Enter in the inbox search opens the conversation even when the list's view or
+  filters leave it out; without Enter the empty list offers "Open conversation". A conversation in spam is found
+  only from the Spam view and one in the trash only from the Trash view, as the API lists them.
+- [Exists] Bulk bar: Priority and Team (with "No team"); failures use the existing list with "This team has
+  no access to the inbox". As built: Team is a menu of the bar, no longer under More, and lists every team of the
+  workspace, not only those with access to all the chosen inboxes. When part of a selection fails, the refused
+  conversations stay selected; before, the bar and its failure list closed with the rest.
 - Conversation: Follow / Following in the action menu, followers in the details panel; "Back from
   snooze" mark on row and header; "Split from here" on customer messages (dialog: this message or
   this and later ones, subject; errors inline); "E-mail transcript" (dialog with the contact's

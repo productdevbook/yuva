@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">এই ধরনের ফাইল পাঠানো যায় না।</string>
     <string name="yuva_error_generic">কিছু একটা ভুল হয়েছে।</string>
     <string name="yuva_error_network">সংযোগ নেই। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="yuva_error_outbox_full">অনেক বেশি বার্তা পাঠানোর অপেক্ষায় আছে।</string>
     <string name="yuva_error_retry">আবার চেষ্টা করুন</string>
     <string name="yuva_feedback_allow_email">আমাকে ইমেইলেও উত্তর দিন</string>
     <string name="yuva_feedback_cancel">বাতিল</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">স্ট্যাটাস পেজ খোলে</string>
     <string name="yuva_status_closed">বন্ধ</string>
     <string name="yuva_thread_attach">ছবি সংযুক্ত করুন</string>
-    <string name="yuva_thread_failed">পাঠানো যায়নি। আবার চেষ্টা করতে ট্যাপ করুন।</string>
+    <string name="yuva_thread_not_sent">পাঠানো যায়নি</string>
+    <string name="yuva_thread_waiting">পাঠানোর অপেক্ষায়</string>
+    <string name="yuva_thread_delete">মুছুন</string>
     <string name="yuva_thread_placeholder">একটি বার্তা লিখুন…</string>
     <string name="yuva_thread_seen">দেখা হয়েছে</string>
     <string name="yuva_thread_send">পাঠান</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s সরান</string>
     <string name="yuva_attachment_too_many">আপনি সর্বোচ্চ %1$dটি ফাইল সংযুক্ত করতে পারেন।</string>
     <string name="yuva_feedback_attachment">সংযুক্তি</string>
+    <string name="yuva_help_title">সহায়তা কেন্দ্র</string>
+    <string name="yuva_help_search">সহায়তা খুঁজুন</string>
+    <string name="yuva_help_popular">জনপ্রিয় নিবন্ধ</string>
+    <string name="yuva_help_message_us">আমাদের বার্তা পাঠান</string>
+    <string name="yuva_help_still_stuck">এখনও সমস্যা?</string>
+    <string name="yuva_help_no_results">কোনো নিবন্ধ পাওয়া যায়নি।</string>
+    <string name="yuva_help_helpful">এটি কি সহায়ক ছিল?</string>
+    <string name="yuva_help_yes">হ্যাঁ</string>
+    <string name="yuva_help_no">না</string>
+    <string name="yuva_help_thanks">আপনার মতামতের জন্য ধন্যবাদ</string>
+    <string name="yuva_help_related">সম্পর্কিত নিবন্ধ</string>
+    <string name="yuva_help_loading">লোড হচ্ছে…</string>
+    <string name="yuva_help_failed">লোড করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="yuva_help_gone">এই নিবন্ধটি আর উপলব্ধ নেই।</string>
 </resources>

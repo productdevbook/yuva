@@ -20,6 +20,7 @@ import { DeleteBroadcasts } from "@/features/broadcasts/DeleteBroadcasts"
 import { broadcastLink } from "@/features/broadcasts/link"
 import { deletable } from "@/features/broadcasts/state"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
+import { useDuplication, useMayCreate } from "@/features/broadcasts/useDuplication"
 import { useListCursor } from "@/features/inbox/listCursor"
 import { MoreButton } from "@/features/inbox/MoreButton"
 import { useAddress } from "@/hooks/use-address"
@@ -70,7 +71,7 @@ export function BroadcastListPage<V extends string>({
   const { t } = useLingui()
   const { navigate } = useRouter()
   const text = useEnumText()
-  const { canManage, membership } = useSession()
+  const { canManage } = useSession()
   const inbox = useProductInbox()
   const { params, set } = useAddress()
   const [creating, setCreating] = useState(false)
@@ -101,7 +102,8 @@ export function BroadcastListPage<V extends string>({
     canManage ? rows.filter(deletable).map((b) => b.id) : [],
     `${view}|${inbox}|${q}|${state}`
   )
-  const mayCreate = canManage && membership.workspace.broadcasts?.mode !== "off"
+  const mayCreate = useMayCreate()
+  const duplicate = useDuplication(rows.find((b) => b.id === cursorId))
   const narrowed = !!needle || !!state || view !== views[0][0]
   usePageActions({
     title: label,
@@ -121,6 +123,7 @@ export function BroadcastListPage<V extends string>({
             },
           ]
         : []),
+      ...duplicate,
       ...views.map(([v, name], i) => ({
         id: `broadcasts-view-${v}`,
         label: name,
@@ -194,6 +197,7 @@ export function BroadcastListPage<V extends string>({
               to={to}
               cursorId={cursorId}
               selection={canManage ? selection : undefined}
+              menu={mayCreate}
             />
           ) : (
             <EmptyPage

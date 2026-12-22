@@ -101,8 +101,10 @@ internal fun rememberAttach(
     }
 }
 
-private fun attachMessage(context: Context, error: Exception): String =
-    (error as? YuvaException)?.refusal?.let { refusalMessage(context, it) } ?: context.getString(R.string.yuva_error_generic)
+internal fun attachMessage(context: Context, error: Exception): String {
+    if (error !is YuvaException) return context.getString(R.string.yuva_error_generic)
+    return error.refusal?.let { refusalMessage(context, it) } ?: context.getString(errorMessage(error))
+}
 
 @Composable
 internal fun AttachMenu(

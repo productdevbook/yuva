@@ -198,7 +198,7 @@ WHERE f.workspace_id = @workspace_id AND f.id IN (
     ORDER BY x.snoozed_until
     LIMIT @lim
     FOR UPDATE SKIP LOCKED)
-RETURNING f.member_id;
+RETURNING f.member_id, f.conversation_id, f.event;
 
 -- name: WakeFeedOnReply :many
 UPDATE member_feed SET snooze_until_reply = false, returned_at = @now, sort_at = @now, read_at = NULL

@@ -46,9 +46,11 @@ export interface YuvaChatLabels {
   rated: string
   placeholder: string
   attach: string
+  dropFiles: string
   screenshot: string
   fileTooLarge: (name: string, limit: string) => string
   fileTypeNotAccepted: (name: string) => string
+  tooManyFiles: (max: number) => string
   send: string
   enterKey: string
   toSend: string
@@ -117,9 +119,11 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   rated: "Thanks for your feedback.",
   placeholder: "Write a message",
   attach: "Attach a file",
+  dropFiles: "Drop files to attach",
   screenshot: "Take a screenshot",
   fileTooLarge: (name, limit) => `${name} is too large. The limit is ${limit}.`,
   fileTypeNotAccepted: (name) => `${name} is not an accepted file type.`,
+  tooManyFiles: (max) => `You can attach up to ${max} files.`,
   send: "Send",
   enterKey: "Enter",
   toSend: "to send",
@@ -236,6 +240,11 @@ export function withAddress(template: string, address: string): (string | { addr
   }
   return parts
 }
+
+export const maxFiles = 10
+
+export const carriesFiles = (transfer: DataTransfer | null): transfer is DataTransfer =>
+  transfer?.types.includes("Files") ?? false
 
 export interface YuvaAttachmentLimits {
   max_bytes: number

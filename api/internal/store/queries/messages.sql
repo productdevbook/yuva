@@ -128,7 +128,10 @@ LEFT JOIN api_keys sk ON sk.workspace_id = m.workspace_id AND sk.id = m.sent_by_
 WHERE m.workspace_id = $1 AND m.id = $2;
 
 -- name: LockMessage :one
-SELECT id, conversation_id, draft, scheduled_at, delivery_state, redacted_at, author_type, rule FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
+SELECT id, conversation_id, draft, scheduled_at, delivery_state, redacted_at, author_type, rule, failure_notified FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
+
+-- name: MarkFailureNotified :exec
+UPDATE messages SET failure_notified = true WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: SetMessageDelivery :one
 WITH m AS (

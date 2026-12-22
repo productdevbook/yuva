@@ -45,12 +45,7 @@ export function SaveViewDialog({
   return (
     <PanelDialog
       title={<Trans>Save this filter</Trans>}
-      description={
-        <Trans>
-          Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable
-          are not saved.
-        </Trans>
-      }
+      description={<Trans>Saves the people list as it is now: its tab, search, order and filters.</Trans>}
       onClose={onClose}
     >
       <form

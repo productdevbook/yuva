@@ -1,4 +1,4 @@
-import { byPosition, useFieldFormat } from "@/features/fields/value"
+import { byPosition } from "@/features/fields/value"
 import type { Contact } from "@/lib/api"
 import { useCustomFields } from "@/lib/workspace"
 
@@ -12,15 +12,10 @@ function label(k: string) {
 }
 
 export function useContactEntries(contact: Contact) {
-  const defs = useCustomFields("contact").data ?? []
-  const format = useFieldFormat()
-  const attributes = contact.attributes ?? {}
-  const typed = [...defs].sort(byPosition).filter((f) => attributes[f.key] !== undefined && attributes[f.key] !== null)
-  const known = new Set(typed.map((f) => f.key))
-  return [
-    ...typed.map((f) => ({ key: f.key, label: f.name, value: format(f, attributes[f.key]), raw: false })),
-    ...Object.entries(attributes)
-      .filter(([k]) => !known.has(k))
-      .map(([k, v]) => ({ key: k, label: label(k), value: attrValue(v), raw: true })),
-  ]
+  const fields = (useCustomFields("contact").data ?? []).toSorted(byPosition)
+  const known = new Set(fields.map((f) => f.key))
+  const others = Object.entries(contact.attributes ?? {})
+    .filter(([k]) => !known.has(k))
+    .map(([k, v]) => ({ key: k, label: label(k), value: attrValue(v) }))
+  return { fields, others }
 }

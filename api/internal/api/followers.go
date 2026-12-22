@@ -54,8 +54,17 @@ func (s *Server) setFollow(ctx context.Context, conversationID uuid.UUID, on boo
 	})
 }
 
+// keepAccessForFollows holds the inbox access of who followBySettings may add still until the commit, so
+// a revocation at the same time waits and ends the new follow; it comes before any row lock.
+func keepAccessForFollows(ctx context.Context, q *store.Queries, p principal, mentions []uuid.UUID) error {
+	if _, author, _ := authorFor(p); author == nil && len(mentions) == 0 {
+		return nil
+	}
+	return q.ShareInboxAccess(ctx, p.workspaceID)
+}
+
 // followBySettings makes the author of a sent message or note, and the members it mentions, follow
-// the conversation where their own settings say so; the caller holds the conversation's lock.
+// the conversation where their own settings say so; the caller holds keepAccessForFollows and the conversation's lock.
 func (s *Server) followBySettings(ctx context.Context, q *store.Queries, events *eventBatch, p principal, conversationID uuid.UUID, mentions []uuid.UUID, now time.Time) error {
 	_, author, _ := authorFor(p)
 	if author == nil && len(mentions) == 0 {

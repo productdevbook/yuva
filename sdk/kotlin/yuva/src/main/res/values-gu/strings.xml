@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">આ પ્રકારની ફાઇલ મોકલી શકાતી નથી.</string>
     <string name="yuva_error_generic">કંઈક ખોટું થયું.</string>
     <string name="yuva_error_network">કનેક્શન નથી. તમારું ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="yuva_error_outbox_full">ઘણા બધા સંદેશા મોકલવાની રાહમાં છે.</string>
     <string name="yuva_error_retry">ફરી પ્રયાસ કરો</string>
     <string name="yuva_feedback_allow_email">મને ઈમેલ પર પણ જવાબ આપો</string>
     <string name="yuva_feedback_cancel">રદ કરો</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">સ્ટેટસ પેજ ખોલે છે</string>
     <string name="yuva_status_closed">બંધ</string>
     <string name="yuva_thread_attach">છબી જોડો</string>
-    <string name="yuva_thread_failed">મોકલાયો નથી. ફરી પ્રયાસ કરવા ટૅપ કરો.</string>
+    <string name="yuva_thread_not_sent">મોકલાયો નથી</string>
+    <string name="yuva_thread_waiting">મોકલવાની રાહમાં</string>
+    <string name="yuva_thread_delete">ડિલીટ કરો</string>
     <string name="yuva_thread_placeholder">સંદેશ લખો…</string>
     <string name="yuva_thread_seen">જોયું</string>
     <string name="yuva_thread_send">મોકલો</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s દૂર કરો</string>
     <string name="yuva_attachment_too_many">તમે વધુમાં વધુ %1$d ફાઇલો જોડી શકો છો.</string>
     <string name="yuva_feedback_attachment">જોડાણ</string>
+    <string name="yuva_help_title">સહાય કેન્દ્ર</string>
+    <string name="yuva_help_search">સહાય શોધો</string>
+    <string name="yuva_help_popular">લોકપ્રિય લેખો</string>
+    <string name="yuva_help_message_us">અમને સંદેશ મોકલો</string>
+    <string name="yuva_help_still_stuck">હજી અટવાયા છો?</string>
+    <string name="yuva_help_no_results">કોઈ લેખ મળ્યો નથી.</string>
+    <string name="yuva_help_helpful">શું આ ઉપયોગી હતું?</string>
+    <string name="yuva_help_yes">હા</string>
+    <string name="yuva_help_no">ના</string>
+    <string name="yuva_help_thanks">તમારા પ્રતિભાવ બદલ આભાર</string>
+    <string name="yuva_help_related">સંબંધિત લેખો</string>
+    <string name="yuva_help_loading">લોડ થઈ રહ્યું છે…</string>
+    <string name="yuva_help_failed">લોડ થઈ શક્યું નથી. ફરી પ્રયત્ન કરો.</string>
+    <string name="yuva_help_gone">આ લેખ હવે ઉપલબ્ધ નથી.</string>
 </resources>

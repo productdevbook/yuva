@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { PlusIcon, UploadIcon, UsersIcon } from "lucide-react"
+import { DownloadIcon, PlusIcon, UploadIcon, UsersIcon } from "lucide-react"
 import { Suspense, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
@@ -14,7 +14,7 @@ import { DuplicatesBanner } from "@/features/contact/DuplicatesBanner"
 import { KeyHints } from "@/features/contact/KeyHints"
 import { useDuplicates } from "@/features/contact/pairs"
 import { PeopleFoot, PeopleHead } from "@/features/contact/PeopleHead"
-import { useContactViewMutations, useContactViews } from "@/features/contact/peopleQueries"
+import { useContactViewMutations, useContactViews, useExportPeople } from "@/features/contact/peopleQueries"
 import { filtersOf } from "@/features/contact/views"
 import { PeopleBulk } from "@/features/contact/PeopleBulk"
 import { ActiveFilters, PeopleFilter } from "@/features/contact/PeopleFilter"
@@ -87,12 +87,15 @@ export function ContactsPage() {
         ? counts?.known
         : tab === "visitors"
           ? counts?.visitor
-          : tab === "all" && !here.get("blocked") && !here.get("undeliverable")
+          : tab === "all"
             ? counts?.total
             : undefined
   const open = (id: string) => void navigate(`/contacts/${id}${search}`)
   const { cursorId, moveCursor, openCursor } = useListCursor(people, null, open, listing, scroller, true, true)
   const selection = useSelection(canManage ? people.map((c) => c.id) : [], `${tab}${directory.q}`)
+  const exporting = useExportPeople()
+  const exportable = canManage && listing && !exporting.isPending
+  const exportAll = () => exporting.mutate(directory.matching)
   usePageActions({
     title: t`People`,
     actions: [
@@ -101,6 +104,7 @@ export function ContactsPage() {
       ...(canManage
         ? [{ id: "people-import", label: t`Import people`, run: () => void navigate("/contacts/import") }]
         : []),
+      ...(exportable ? [{ id: "people-export", label: t`Export all matching`, run: exportAll }] : []),
       ...(canManage && listing
         ? [
             {
@@ -137,6 +141,12 @@ export function ContactsPage() {
               <Trans>Import</Trans>
             </LinkButton>
           )}
+          {canManage && listing && (
+            <Button variant="outline" className="max-lg:hidden" disabled={exporting.isPending} onClick={exportAll}>
+              <DownloadIcon data-icon="inline-start" />
+              <Trans>Export all matching</Trans>
+            </Button>
+          )}
           <Button onClick={() => setAdding(true)}>
             <PlusIcon data-icon="inline-start" />
             <Trans>Add person</Trans>
@@ -153,6 +163,7 @@ export function ContactsPage() {
                 ...(canManage
                   ? [{ id: "people-import-menu", label: t`Import`, run: () => void navigate("/contacts/import") }]
                   : []),
+                ...(exportable ? [{ id: "people-export-menu", label: t`Export all matching`, run: exportAll }] : []),
                 ...(saveTo
                   ? [{ id: "people-save-view", label: t`Save this filter`, run: () => void navigate(saveTo) }]
                   : []),
@@ -196,7 +207,7 @@ export function ContactsPage() {
           <Duplicates />
         </Suspense>
       ) : query.error && !query.data ? (
-        <ListError error={query.error} onRetry={() => void query.refetch()} />
+        <ListError error={directory.refused?.detail ?? query.error} onRetry={() => void query.refetch()} />
       ) : query.isPending ? (
         <RowSkeletons />
       ) : tab === "companies" ? (
@@ -222,7 +233,7 @@ export function ContactsPage() {
         </section>
       ) : directory.narrowed ? (
         <EmptyPage
-          title={directory.partly ? <Trans>Nobody found so far</Trans> : <Trans>Nobody found</Trans>}
+          title={<Trans>Nobody found</Trans>}
           action={
             <Button variant="outline" onClick={directory.clear}>
               <Trans>Clear the filters</Trans>

@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ไม่สามารถส่งไฟล์ประเภทนี้ได้</string>
     <string name="yuva_error_generic">เกิดข้อผิดพลาดบางอย่าง</string>
     <string name="yuva_error_network">ไม่มีการเชื่อมต่อ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="yuva_error_outbox_full">มีข้อความรอส่งมากเกินไป</string>
     <string name="yuva_error_retry">ลองอีกครั้ง</string>
     <string name="yuva_feedback_allow_email">ตอบกลับทางอีเมลด้วย</string>
     <string name="yuva_feedback_cancel">ยกเลิก</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">เปิดหน้าสถานะ</string>
     <string name="yuva_status_closed">ปิดแล้ว</string>
     <string name="yuva_thread_attach">แนบรูปภาพ</string>
-    <string name="yuva_thread_failed">ส่งไม่สำเร็จ แตะเพื่อลองอีกครั้ง</string>
+    <string name="yuva_thread_not_sent">ส่งไม่สำเร็จ</string>
+    <string name="yuva_thread_waiting">รอส่ง</string>
+    <string name="yuva_thread_delete">ลบ</string>
     <string name="yuva_thread_placeholder">พิมพ์ข้อความ…</string>
     <string name="yuva_thread_seen">อ่านแล้ว</string>
     <string name="yuva_thread_send">ส่ง</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">ลบ %1$s</string>
     <string name="yuva_attachment_too_many">แนบไฟล์ได้สูงสุด %1$d ไฟล์</string>
     <string name="yuva_feedback_attachment">ไฟล์แนบ</string>
+    <string name="yuva_help_title">ศูนย์ช่วยเหลือ</string>
+    <string name="yuva_help_search">ค้นหาความช่วยเหลือ</string>
+    <string name="yuva_help_popular">บทความยอดนิยม</string>
+    <string name="yuva_help_message_us">ส่งข้อความถึงเรา</string>
+    <string name="yuva_help_still_stuck">ยังติดปัญหาอยู่ใช่ไหม</string>
+    <string name="yuva_help_no_results">ไม่พบบทความ</string>
+    <string name="yuva_help_helpful">บทความนี้มีประโยชน์ไหม</string>
+    <string name="yuva_help_yes">ใช่</string>
+    <string name="yuva_help_no">ไม่</string>
+    <string name="yuva_help_thanks">ขอบคุณสำหรับความคิดเห็นของคุณ</string>
+    <string name="yuva_help_related">บทความที่เกี่ยวข้อง</string>
+    <string name="yuva_help_loading">กำลังโหลด…</string>
+    <string name="yuva_help_failed">โหลดไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="yuva_help_gone">บทความนี้ไม่พร้อมใช้งานอีกต่อไป</string>
 </resources>

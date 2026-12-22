@@ -104,7 +104,7 @@ internal object IdentityToken {
         val parts = token.split(".")
         if (parts.size != 3) return null
         return runCatching {
-            val payload = String(Base64.decode(parts[1], Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP))
+            val payload = String(java.util.Base64.getUrlDecoder().decode(parts[1]))
             YuvaClient.json.parseToJsonElement(payload).jsonObject["sub"]?.jsonPrimitive?.contentOrNull
         }.getOrNull()
     }

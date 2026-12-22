@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test } from "bun:test"
+import { afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test"
 import { define, YuvaChatElement } from "../src/element"
 import { directionOf, resolveLocale } from "../src/i18n"
 import type {
@@ -895,6 +895,113 @@ describe("<yuva-chat> realtime", () => {
       }
     })
 
+    describe("theme and place", () => {
+      const device = (
+        globalThis as unknown as { happyDOM: { settings: { device: { prefersColorScheme: "light" | "dark" } } } }
+      ).happyDOM.settings.device
+
+      const insets = { top: 47, right: 10, bottom: 34, left: 8 }
+      const screen = { width: 1000, height: 700 }
+      const pixels = (node: Element, property: string): number =>
+        new Function(
+          `return ${getComputedStyle(node)
+            .getPropertyValue(property)
+            .replace(/env\(safe-area-inset-(\w+), 0px\)/g, (_, side: keyof typeof insets) => `${insets[side]}px`)
+            .replaceAll("100dvh", `${screen.height}px`)
+            .replaceAll("100vw", `${screen.width}px`)
+            .replaceAll("min(", "Math.min(")
+            .replaceAll("calc(", "(")
+            .replaceAll("px", "")}`
+        )() as number
+      const top = (element: YuvaChatElement) =>
+        screen.height -
+        pixels(element, "bottom") -
+        pixels(panel(element), "bottom") -
+        pixels(panel(element), "block-size")
+
+      afterEach(() => {
+        device.prefersColorScheme = "light"
+      })
+
+      test("theme forces light or dark on the launcher, the panel and its apps, and changes live", async () => {
+        const element = await opened()
+        await element.openApp("help")
+        await until(() => find(element, ".hrow") !== null)
+        const row = find(element, ".hrow")!
+        const style = (node: Element, property: string) => getComputedStyle(node).getPropertyValue(property)
+        const shown = () => [
+          style(launcher(element)!, "box-shadow"),
+          style(panel(element), "background-color"),
+          style(row, "color"),
+        ]
+        const light = ["0 12px 40px rgb(15 23 42 / 0.18)", "#ffffff", "#0b0b0f"]
+        const dark = ["0 12px 40px rgb(0 0 0 / 0.5)", "#09090b", "#fafafa"]
+        const scheme = () => getComputedStyle(element).getPropertyValue("color-scheme")
+
+        expect(shown()).toEqual(light)
+        element.setAttribute("theme", "dark")
+        expect(shown()).toEqual(dark)
+        expect(scheme()).toBe("dark")
+
+        device.prefersColorScheme = "dark"
+        element.setAttribute("theme", "light")
+        expect(shown()).toEqual(light)
+        expect(scheme()).toBe("light")
+        element.setAttribute("theme", "auto")
+        expect(shown()).toEqual(dark)
+        element.removeAttribute("theme")
+        expect(shown()).toEqual(dark)
+        expect(find(element, ".hrow")).toBe(row)
+      })
+
+      test("offsets move the launcher from its side and keep the panel in the viewport", async () => {
+        const element = await opened()
+        expect(pixels(element, "bottom")).toBe(20 + insets.bottom)
+        expect(pixels(element, "right")).toBe(20 + insets.right)
+        expect(top(element)).toBe(20 + insets.top)
+
+        element.style.setProperty("--yuva-offset-x", "32px")
+        element.style.setProperty("--yuva-offset-y", "96px")
+        expect(pixels(element, "bottom")).toBe(96 + insets.bottom)
+        expect(pixels(element, "right")).toBe(32 + insets.right)
+        expect(top(element)).toBe(20 + insets.top)
+        element.setAttribute("launcher", "hidden")
+        expect(top(element)).toBe(20 + insets.top)
+
+        element.setAttribute("position", "left")
+        expect(getComputedStyle(element).getPropertyValue("right")).toBe("auto")
+        expect(pixels(element, "left")).toBe(32 + insets.left)
+
+        expect(pixels(panel(element), "inline-size")).toBe(400)
+        element.style.setProperty("--yuva-offset-x", "700px")
+        expect(pixels(panel(element), "inline-size")).toBe(1000 - 700 - 20 - insets.left - insets.right)
+      })
+
+      test("offsets leave the embedded layout in place", async () => {
+        serve()
+        const element = chat({ layout: "embedded" })
+        await until(() => find(element, ".home") !== null)
+        element.style.setProperty("--yuva-offset-y", "96px")
+        expect(getComputedStyle(element).getPropertyValue("position")).toBe("relative")
+        expect(getComputedStyle(element).getPropertyValue("inset")).toBe("auto")
+      })
+
+      test("offsets leave the full-screen phone panel in place", async () => {
+        const wide = window.innerWidth
+        try {
+          const element = await opened()
+          element.style.setProperty("--yuva-offset-y", "96px")
+          browser.happyDOM.setViewport({ width: 400 })
+          const phone = getComputedStyle(panel(element))
+          expect(phone.getPropertyValue("position")).toBe("fixed")
+          expect(phone.getPropertyValue("inset")).toMatch(/^0(px)?$/)
+          expect(phone.getPropertyValue("padding-block")).toContain("env(safe-area-inset-bottom, 0px)")
+        } finally {
+          browser.happyDOM.setViewport({ width: wide })
+        }
+      })
+    })
+
     test("nothing takes focus on page load", async () => {
       serve()
       const field = document.createElement("input")
@@ -1337,6 +1444,260 @@ describe("<yuva-chat> realtime", () => {
     })
   })
 
+  describe("the site's own launch", () => {
+    const thread: ClientConversation = {
+      id: "c1",
+      kind: "conversation",
+      subject: "Hello",
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    }
+    const names = ["yuva-open", "yuva-close", "yuva-conversation-started", "yuva-message-sent"]
+    const seen: [string, unknown][] = []
+    const record = (event: Event) => {
+      expect(event.bubbles && event.composed).toBe(true)
+      seen.push([event.type, (event as CustomEvent).detail])
+    }
+
+    beforeEach(() => {
+      seen.length = 0
+      for (const name of names) document.addEventListener(name, record)
+    })
+    afterEach(() => {
+      for (const name of names) document.removeEventListener(name, record)
+    })
+
+    function serve(answer?: (clientId: string) => Promise<Response>): string[] {
+      const requests: string[] = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        requests.push(route)
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, inbox)
+        if (route === "POST /client/v1/session") return reply(201, session)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        if (init?.method === "POST" && /\/(conversations|messages)$/.test(route)) {
+          const { body, client_id } = JSON.parse(String(init.body)) as { body: string; client_id: string }
+          if (answer) return answer(client_id)
+          const sent = message(client_id, body, "contact", client_id)
+          return reply(201, route.endsWith("messages") ? sent : { conversation: thread, message: sent })
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      return requests
+    }
+
+    const chat = (attributes: Record<string, string> = {}) =>
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+    const field = (element: YuvaChatElement) => panel(element).querySelector<HTMLTextAreaElement>("textarea")!
+    const type = (element: YuvaChatElement, text: string) => {
+      field(element).value = text
+      field(element).dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const send = (element: YuvaChatElement) =>
+      field(element).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
+
+    test("compose opens a new conversation with the text, focused and not sent", async () => {
+      const requests = serve()
+      const element = chat()
+      await element.compose({ text: "I have a question about order 42." })
+      expect(element.isOpen).toBe(true)
+      expect(field(element).value).toBe("I have a question about order 42.")
+      expect(shadow(element).activeElement).toBe(field(element))
+      expect(panel(element).querySelector<HTMLButtonElement>(".send")!.disabled).toBe(false)
+      await settled()
+      expect(requests.some((route) => route.startsWith("POST"))).toBe(false)
+      expect(seen).toEqual([["yuva-open", null]])
+    })
+
+    test("compose replaces its own untouched text and keeps what the visitor typed", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "About plan A" })
+      await element.compose({ text: "About plan B" })
+      expect(field(element).value).toBe("About plan B")
+      type(element, "My own words")
+      await element.compose()
+      expect(field(element).value).toBe("My own words")
+      await element.compose({ text: "About plan C" })
+      await element.compose({ text: "About plan C" })
+      expect(field(element).value).toBe("My own words\n\nAbout plan C")
+    })
+
+    test("compose replaces its own untouched text after a page load, and only then", async () => {
+      serve()
+      const reload = async (element: YuvaChatElement) => {
+        element.remove()
+        await settled()
+        return chat()
+      }
+      let element = chat()
+      await element.compose({ text: "About order 42" })
+      element = await reload(element)
+      await element.compose({ text: "About order 43" })
+      expect(field(element).value).toBe("About order 43")
+      type(element, "About order 43, the blue one")
+      element = await reload(element)
+      await element.compose({ text: "About order 44" })
+      expect(field(element).value).toBe("About order 43, the blue one\n\nAbout order 44")
+    })
+
+    test("composed text survives an identity token that arrives later", async () => {
+      serve()
+      const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
+      sessionStorage.setItem(
+        "yuva:pk_test:tab",
+        JSON.stringify({ sub: "u1", open: false, view: { kind: "home" }, drafts: {} })
+      )
+      const element = chat()
+      await element.compose({ text: "About plan A" })
+      element.setIdentityToken(async () => token("u1"))
+      await until(() => sockets.length > 0)
+      await settled()
+      expect(field(element).value).toBe("About plan A")
+    })
+
+    test("a hidden launcher leaves the methods working and gives focus back to the site's button", async () => {
+      serve()
+      const own = document.createElement("button")
+      document.body.append(own)
+      const element = chat({ launcher: "hidden" })
+      expect(launcher(element)).toBeNull()
+      own.focus()
+      await element.open()
+      await until(() => panel(element).querySelector(".home") !== null)
+      expect(launcher(element)).toBeNull()
+      expect(panel(element).hidden).toBe(false)
+      expect(document.activeElement).toBe(element)
+
+      element.close()
+      expect(panel(element).hidden).toBe(true)
+      expect(document.activeElement).toBe(own)
+      await element.compose({ text: "Hello" })
+      expect(field(element).value).toBe("Hello")
+      await element.toggle()
+      expect(element.isOpen).toBe(false)
+    })
+
+    test("the launcher attribute works live without closing the panel or moving focus", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      element.setAttribute("launcher", "hidden")
+      expect(launcher(element)).toBeNull()
+      expect(panel(element).hidden).toBe(false)
+      expect(shadow(element).activeElement).toBe(field(element))
+      element.removeAttribute("launcher")
+      expect(launcher(element)?.getAttribute("aria-label")).toBe("Close chat")
+      expect(shadow(element).activeElement).toBe(field(element))
+    })
+
+    test("events tell when the chat closes, a conversation starts and a message is sent, without content", async () => {
+      serve()
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      send(element)
+      await until(() => seen.length === 3)
+      type(element, "One more thing")
+      send(element)
+      await until(() => seen.length === 4)
+      element.close()
+      element.close()
+      expect(seen).toEqual([
+        ["yuva-open", null],
+        ["yuva-conversation-started", { conversationId: "c1" }],
+        ["yuva-message-sent", { conversationId: "c1" }],
+        ["yuva-message-sent", { conversationId: "c1" }],
+        ["yuva-close", null],
+      ])
+    })
+
+    test("a failed message is reported once, when realtime shows it arrived", async () => {
+      let clientId = ""
+      serve(async (id) => {
+        clientId = id
+        throw new TypeError("offline")
+      })
+      const element = chat()
+      await element.compose({ text: "Hello" })
+      send(element)
+      await until(() => panel(element).textContent?.includes("Not sent.") ?? false)
+      await until(() => sockets.length > 0)
+      expect(seen.map(([name]) => name)).toEqual(["yuva-open"])
+
+      for (const id of [1, 2])
+        sockets[0]!.receive({
+          id,
+          type: "message.created",
+          conversation_id: "c1",
+          created_at: at,
+          data: message("m1", "Hello", "contact", clientId),
+        })
+      expect(seen.map(([name]) => name)).toEqual(["yuva-open", "yuva-conversation-started", "yuva-message-sent"])
+    })
+
+    test("a chat closed while it loads reports neither open nor close", async () => {
+      serve()
+      const element = chat()
+      const opening = element.open()
+      element.close()
+      await opening
+      await settled()
+      expect(seen).toEqual([])
+    })
+
+    test("a channel set after the element is on the page resumes the visitor's session", async () => {
+      const requests = serve()
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+      const element = mount({ server: "http://yuva.test", locale: "en" })
+      element.setAttribute("channel", "pk_test")
+      for (let i = 0; i < 150 && sockets.length === 0; i++) await new Promise((resolve) => setTimeout(resolve, 10))
+      expect(requests).toContain("GET /client/v1/conversations")
+      expect(sockets).toHaveLength(1)
+    })
+
+    test("a channel set after the chat was opened and closed draws the new chat", async () => {
+      serve()
+      const element = mount({ server: "http://yuva.test", locale: "en" })
+      await element.open()
+      await until(() => panel(element).querySelector(".empty") !== null)
+      element.close()
+      element.setAttribute("channel", "pk_test")
+      await element.compose({ text: "Hello" })
+      expect(field(element).value).toBe("Hello")
+      expect(panel(element).querySelectorAll(".header")).toHaveLength(1)
+      expect(panel(element).querySelector(".empty")).toBeNull()
+    })
+
+    test("a channel set while the chat is open or loading draws the new chat in place", async () => {
+      const requests = serve()
+      for (const drawn of [true, false]) {
+        requests.length = 0
+        seen.length = 0
+        const element = mount({ server: "http://yuva.test", locale: "en" })
+        const opening = element.open()
+        if (drawn) await until(() => panel(element).querySelector(".empty") !== null)
+        element.setAttribute("channel", "pk_test")
+        await opening
+        await until(() => panel(element).querySelector(".home") !== null)
+        expect(panel(element).querySelector(".home")).not.toBeNull()
+        expect(panel(element).hidden).toBe(false)
+        expect(seen).toEqual([["yuva-open", null]])
+        expect(requests.filter((route) => route === "GET /client/v1/channels/pk_test")).toHaveLength(1)
+        element.remove()
+      }
+    })
+  })
+
   describe("suggested articles", () => {
     const withHelp: ClientInbox = {
       ...inbox,
@@ -1586,6 +1947,84 @@ describe("<yuva-chat> realtime", () => {
     test("hides the attach button when no type is allowed", async () => {
       const element = await composer({ ...inbox, attachments: { max_bytes: 1024, types: [] } })
       expect(attachButton(element).hidden).toBe(true)
+    })
+
+    const image = (name: string) => new File(["x"], name, { type: "image/png" })
+    const drag = (
+      element: YuvaChatElement,
+      type: string,
+      { files = [], types = ["Files"], to = null }: { files?: File[]; types?: string[]; to?: Element | null } = {}
+    ) => {
+      const event = new Event(type, { bubbles: true, cancelable: true, composed: true })
+      const dataTransfer = { files, types, dropEffect: "" }
+      Object.assign(event, { dataTransfer, relatedTarget: to })
+      const target = panel(element).querySelector(".body")!.firstElementChild!
+      target.dispatchEvent(event)
+      return { prevented: event.defaultPrevented, effect: dataTransfer.dropEffect }
+    }
+    const overlay = (element: YuvaChatElement) => panel(element).querySelector<HTMLElement>(".drop")!
+    const chips = (element: YuvaChatElement) =>
+      [...panel(element).querySelectorAll(".chip b")].map((name) => name.textContent)
+
+    test("shows where to drop files and attaches them like the picker", async () => {
+      const element = await composer(inbox)
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "dragenter")).toEqual({ prevented: true, effect: "copy" })
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "copy" })
+      expect(overlay(element).hidden).toBe(false)
+      expect(overlay(element).textContent).toBe("Drop files to attach")
+
+      drag(element, "dragleave", { to: panel(element).querySelector("textarea") })
+      expect(overlay(element).hidden).toBe(false)
+      drag(element, "dragleave")
+      expect(overlay(element).hidden).toBe(true)
+
+      drag(element, "dragover")
+      const files = [image("ok.png"), new File(["x"], "run.exe", { type: "application/x-msdownload" })]
+      expect(drag(element, "drop", { files }).prevented).toBe(true)
+      expect(overlay(element).hidden).toBe(true)
+      expect(chips(element)).toEqual(["ok.png"])
+      expect(panel(element).querySelector(".error")?.textContent).toBe("run.exe is not an accepted file type.")
+
+      drag(element, "drop", { files: [new File([new Uint8Array(3 * 1024 * 1024)], "huge.png", { type: "image/png" })] })
+      expect(chips(element)).toEqual(["ok.png"])
+      expect(panel(element).querySelector(".error")?.textContent).toBe("huge.png is too large. The limit is 2 MB.")
+    })
+
+    test("keeps ten files and says so", async () => {
+      const element = await composer(inbox)
+      const note = panel(element).querySelector<HTMLElement>(".error")!
+      const names = Array.from({ length: 12 }, (_, index) => `${index + 1}.png`)
+      drag(element, "drop", { files: names.slice(0, 10).map(image) })
+      expect(chips(element)).toHaveLength(10)
+      expect(note.hidden).toBe(true)
+      drag(element, "drop", { files: names.slice(10).map(image) })
+      expect(chips(element)).toEqual(names.slice(0, 10))
+      expect(note.hidden).toBe(false)
+      expect(note.textContent).toBe("You can attach up to 10 files.")
+    })
+
+    test("adds nothing and does not let the browser open the file when no type is allowed", async () => {
+      const element = await composer({ ...inbox, attachments: { max_bytes: 1024, types: [] } })
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "none" })
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "drop", { files: [image("ok.png")] }).prevented).toBe(true)
+      expect(chips(element)).toEqual([])
+      expect(panel(element).querySelector<HTMLElement>(".error")!.hidden).toBe(true)
+    })
+
+    test("takes no files outside a thread and leaves dragged text to the browser", async () => {
+      const element = await composer(inbox)
+      expect(drag(element, "dragover", { types: ["text/plain"] })).toEqual({ prevented: false, effect: "" })
+      expect(drag(element, "drop", { types: ["text/plain"] }).prevented).toBe(false)
+      expect(overlay(element).hidden).toBe(true)
+
+      panel(element).querySelector<HTMLButtonElement>('button[aria-label="Back"]')!.click()
+      await until(() => panel(element).querySelector(".home .primary") !== null)
+      expect(drag(element, "dragover")).toEqual({ prevented: true, effect: "none" })
+      expect(overlay(element).hidden).toBe(true)
+      expect(drag(element, "drop", { files: [image("ok.png")] }).prevented).toBe(true)
+      expect(chips(element)).toEqual([])
     })
   })
 })

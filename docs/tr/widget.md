@@ -35,6 +35,76 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Anonim ziyaretçiler için `null` döndürün. Giriş yapıldıktan sonra yeniden çağırın, çıkış yapıldıktan
 sonra `signOut()` çağırın.
 
+React ve Nuxt'ta fonksiyonu `identityToken` olarak verin. Sonraki bir render'da gelen yeni fonksiyon sohbeti yeniden
+başlatmaz; değeri `null` yapmak ziyaretçinin oturumunu kapatır. Arada bu adım olmadan başka bir kullanıcı giriş
+yapabiliyorsa `<YuvaChat>` bileşenine `key` olarak kullanıcının kimliğini verin.
+
+## 4. Kendi düğmeniz
+
+`launcher="hidden"` yüzen düğmeyi kaldırır. Sohbeti sayfanızdaki herhangi bir şeyden açın:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Bu siparişi sorun</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()`, metin mesaj alanında hazır olarak yeni bir konuşma açar. Ziyaretçi metni değiştirebilir ve kendisi
+göndermeden hiçbir şey gitmez. Daha önce yazdığı metin kalır, sizinki onun altına eklenir. Panel kapanınca odak
+düğmenize döner.
+
+React'te `useyuva/react` içindeki `<YuvaChat>` nitelikleri prop olarak alır:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Olayları `onOpen`, `onClose`, `onUnread`, `onConversationStarted` ve `onMessageSent`'tir. Nuxt'ta
+`<YuvaChat launcher="hidden" />` `@open`, `@close`, `@unread`, `@conversation-started` ve `@message-sent`
+olaylarını yayar. İkisinde de ref üzerinde `open()`, `close()`, `compose()` ve `<yuva-chat>` öğesinin kendisi
+olan `element` bulunur.
+
+## 5. Tema ve konum
+
+Sohbet, ziyaretçinin açık ya da koyu ayarını izler. Sitenizin kendi anahtarı varsa `theme` niteliğini `light`,
+`dark` ya da `auto` (varsayılan) yapın. Yüzen düğmeyi, paneli ve içindeki uygulamaları kapsar, sayfa açıkken de
+değişir:
+
+```js
+document.querySelector("yuva-chat").setAttribute("theme", "dark");
+```
+
+React ve Nuxt'ta bu, `theme` prop'udur.
+
+İki CSS özel özelliği yüzen düğmeyi ve paneli köşeden uzaklaştırır; örneğin bir çerez çubuğunun üstüne:
+
+```css
+yuva-chat {
+  --yuva-offset-x: 24px;
+  --yuva-offset-y: 88px;
+}
+```
+
+`--yuva-offset-x` düğmenin bulunduğu kenara, `--yuva-offset-y` alt kenara olan uzaklıktır. İkisi de varsayılan olarak
+`20px`'tir ve sıfır için bile birim ister (`0px`). Panel ekranda kalmak için küçülür. Telefonlarda çentik ve ana ekran
+göstergesi çevresindeki güvenli alanlar, sayfanızın viewport meta etiketinde `viewport-fit=cover` varsa eklenir.
+`embedded` düzeni ve 480 px'e kadar genişlikteki ekranlarda tam ekran açılan panel bu uzaklıkları kullanmaz.
+
 ## Ziyaretçi neler görür
 
 Panel bir ana ekranla açılır: kimlerin çevrimiçi olduğu, devam edilecek son konuşma ve yeni mesaj
@@ -42,7 +112,8 @@ yazma düğmesi. Konuşmada gün ayırıcıları, "katıldı" ve "kapatıldı" s
 (yükleniyor, başarısız ve gönderildi), yazıyor göstergesi, ekibin okuduğu son mesajın altında "Görüldü"
 ve ziyaretçi yukarı kaydırdığında okunmamış sayısını gösteren "en sona git" düğmesi bulunur. Mesaj
 kutusu dosyaları, yapıştırılan görselleri ve tarayıcı izin veriyorsa sayfanın ekran görüntüsünü kabul
-eder.
+eder. Dosyalar açık bir konuşmanın üzerine sürüklenerek de eklenebilir; konuşma bu sırada "Eklemek için dosyaları
+bırakın" yazısını gösterir. Bir mesaja en fazla 10 dosya eklenir.
 
 Ana ekran ayrıca aynı panelin içinde uygulamalar açar; her biri yalnızca kanalda ihtiyaç duyduğu
 şey varsa görünür ve ilk kullanımda yüklenir. **Geri bildirim** bir kategori, metin ve dosyaları
@@ -69,7 +140,8 @@ panel açıkken canlı güncellenir.
 Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma bir adres ister. Ziyaretçi adresi
 kaydedince konuşma onay bağlantısının gönderildiğini söyler (Adresi değiştir ve Tekrar gönder ile),
 adres geri döndüğünde ya da bağlantı 24 saat sonra geçersiz olduğunda yeniden adres ister, onaylanınca
-sessiz bir satır gösterir. Panel `prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
+sessiz bir satır gösterir. Panel, [`theme`](#5-tema-ve-konum) vermediyseniz
+`prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
 başlatıcı rengini kullanır; sayfada Geist yazı tipi varsa onu, yoksa sistem yazı tipini kullanır.
 
 Yanıtlar, yazılan bir adrese yalnızca ziyaretçi onayladıktan sonra e-postayla gider: herkes herhangi bir adresi
@@ -159,6 +231,8 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `channel` | Sohbet kanalının genel anahtarı. Zorunlu. |
 | `server` | Yuva sunucusunun adresi. Varsayılan, `yuva.js`'nin yüklendiği yer. |
 | `layout` | `launcher` (varsayılan) ya da sayfanızın içinde bir akış için `embedded`; ona bir yükseklik verin. |
+| `launcher` | `hidden`: yüzen düğme yoktur; sohbeti aşağıdaki metotlarla açın. |
+| `theme` | `light`, `dark` ya da `auto` (varsayılan, ziyaretçinin ayarı). Canlı değişir. |
 | `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
@@ -175,10 +249,17 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | Üye | Anlamı |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | Düğmenin açtığı panel. |
+| `compose({ text? })` | Mesaj alanında `text` ile yeni bir konuşma açar; metin kendiliğinden gönderilmez. |
+| `yuva-open`, `yuva-close` olayları | Düğmenin paneli açıldı ya da kapandı. `embedded` düzeni bunları göndermez. |
+| `yuva-conversation-started` olayı | Ziyaretçi bir konuşma başlattı, Geri bildirim uygulamasından da olabilir; `detail.conversationId`. |
+| `yuva-message-sent` olayı | Ziyaretçinin bu sekmede gönderdiği mesaj sunucuya ulaştı, konuşmanın ilk mesajı da dahil; `detail.conversationId`. |
 | `unread`, `yuva-unread` olayı | Henüz görülmemiş yanıtlar; olayda `detail.count` bulunur. |
 | `setIdentityToken(fn)`, `signOut()` | Oturum açmış kullanıcılar, yukarıdaki gibi. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Kapalı bir konuşmayı değerlendirir; yapamadığında `409 already_rated` ya da `rating_unavailable`. |
 | `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
+
+Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yukarı doğru yayılır, yani `document`
+üzerinde dinleyebilirsiniz; `yuva-unread` olayını öğenin kendisinde dinleyin.
 
 ### Kanal ayarları
 
@@ -196,5 +277,6 @@ API üzerinden: sahip ya da yönetici olarak, `kind: "chat"` ve bir `chat` nesne
 
 Bir sohbet kanalı, `attachments` ile sunucunun [ek sınırlarını](configuration.md#ekler-ve-depolama) da daraltabilir.
 Widget bunları okur: çok büyük ya da başka türde bir dosyayı yüklemeden önce bir notla reddeder, dosya seçiciyi
-izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sahipler
-ve yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.
+izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sürüklenip
+bırakılan dosyalar da aynı kurallara uyar; hiçbir tür izinli değilse hiçbir şey eklenmez. Sahipler ve
+yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.

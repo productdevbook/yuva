@@ -2,7 +2,7 @@
 
 Yardım merkezi sık sorulan soruları müşterilerin ilk baktığı yerde yazıyla yanıtlar: ürününüz için
 koleksiyonlar ve birden çok dilde makaleler içeren herkese açık sayfalar. Sayfadan, [web widget'ının](widget.md)
-ana ekranından ve ekibinizin yanıt kutusundan aranabilir. Bir gelen kutusuna aittir; bu yüzden hâlâ
+ana ekranından, [uygulamanızdan](mobile.md) ve ekibinizin yanıt kutusundan aranabilir. Bir gelen kutusuna aittir; bu yüzden hâlâ
 yardıma ihtiyacı olan müşteri aynı gelen kutusuna yazar ve sonuç bulamayan aramalar bir sonraki
 hangi makaleyi yazmanız gerektiğini söyler.
 
@@ -169,11 +169,18 @@ Kendi arayüzünüz için `yuva-help`, `yuva-help-search`, `yuva-help-article` [
 ve `use-yuva-help` hook'ları, [headless istemcinin](headless.md) aynı
 `/client/v1/channels/{channel_key}/help` uç noktalarını kullanır.
 
+## Uygulamanızda
+
+[iOS ve Android SDK'ları](mobile.md#görünümler), gelen kutusunun yayımlanmış bir merkezi olduğunda konuşmaların üstünde bir Yardım
+merkezi satırı gösterir; `YuvaHelpView` merkezi uygulamanızın istediğiniz yerinden açar. Widget'taki arama, popüler
+makaleler, koleksiyonlar ve yararlılık sorusu burada da vardır; uygulamada sayfa yolu olmadığı için en iyi
+eşleşmeler yoktur. Bir makalenin altındaki "Bize yazın" o makaleyi `help_article_id` olarak kaydeder.
+
 ## Konuşmalarda makale kartları
 
 Bir konuşmada, yanıt kutusunun Yardım düğmesi ve `/` araması yayımlanmış makaleleri bulur. En fazla
 üçünü seçip gönderin: müşteri kendi dilinde (kişinin, yoksa gelen kutusunun, yoksa merkezin varsayılan
-dili) başlık ve özet içeren bir kart alır. Sohbette kart makaleyi widget'ın içinde açar; e-postada metin
+dili) başlık ve özet içeren bir kart alır. Sohbette kart makaleyi widget'ın ya da uygulamanızın içinde açar; e-postada metin
 bölümünde "Başlık - URL", HTML bölümünde izlemesiz bir bağlantı bloğu bulunur. API ile
 `POST /v1/conversations/{id}/messages` gelen kutusunun merkezindeki en fazla 3 yayımlanmış makaleyi
 `article_ids` ile alır. Bir makaleyi sonradan yayından kaldırırsanız eski mesajlar okunabilir kalır ve

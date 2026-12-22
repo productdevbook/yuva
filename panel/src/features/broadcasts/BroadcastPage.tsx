@@ -18,6 +18,7 @@ import { Report } from "@/features/broadcasts/Report"
 import { SendingBanner } from "@/features/broadcasts/SendingBanner"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { useDeletion } from "@/features/broadcasts/useDeletion"
+import { useDuplication } from "@/features/broadcasts/useDuplication"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { designLink } from "@/features/designs/designQueries"
@@ -44,6 +45,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
   const [dialog, setDialog] = useState<"pace" | "hours" | null>(null)
   const [confirm, confirmation] = useConfirm()
   const [askDelete, deletion] = useDeletion(b)
+  const duplicate = useDuplication(b)
   const action = useBroadcastAction(b.id)
   const inboxZone = useInboxes().data?.find((i) => i.id === b.inbox_id)?.timezone
   const rate = useInboxChannels(b.inbox_id).data?.find((c) => c.id === b.channel_id)?.email?.broadcast_rate
@@ -99,6 +101,7 @@ export function BroadcastPage({ b }: { b: Broadcast }) {
                 },
               ]
             : []),
+          ...duplicate,
         ],
         live
           ? [{ id: "broadcast-cancel", label: t`Cancel broadcast`, keys: "X", run: cancel, destructive: true }]

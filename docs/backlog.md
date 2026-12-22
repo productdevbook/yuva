@@ -3005,3 +3005,530 @@ apps. Design: `docs/specs/m54-member-apps.md`.
   - Signing out other sessions signs the app out; removing inbox access stops pushes and purges the cache
   - The relay log holds no name, text or token
   - Screenshots are WebP; test workspace is deleted afterwards
+
+## M55 — AI agent
+
+A built-in agent answers customers from the team's own help center and documents, writes drafts for members and
+hands over to a person. Every workspace uses its own Claude or OpenAI key. Design: `docs/specs/m55-ai-agent.md`.
+
+### Y-396 · The server calls Claude and OpenAI through one interface, and a fake provider stands in for both
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** M · **Depends on** –
+- **Why** No model client exists in api/. Both SDKs read keys, organization, profile files, base URL and
+  custom headers from the server's environment by default, which could send the operator's credentials with
+  a workspace's request.
+- **Acceptance**
+  - api/internal/ai has Check and Complete with the Request, Result and error kinds of spec 2.4 and no
+    database access
+  - models.go lists the four models with prices, limits, date read and the passed and failed languages per
+    model (empty until Y-407)
+  - Claude uses option.WithoutEnvironmentDefaults(); OpenAI is built from NewResponseService and
+    NewModelService without openai.NewClient; SDK retries are 0
+  - A test sets every environment variable both SDKs read, a profile file and a proxy, and asserts the exact
+    host and headers sent
+  - Hosts are constants; redirects and private addresses are refused; answers over 1 MiB are refused
+  - Recorded answers cover usage, cache tokens, the 1.1 regional factor (OpenAI us and eu, Claude
+    usage.inference_geo us) and each error kind
+  - YUVA_AI_STUB=true gives the fixed behaviour of spec 2.4, reports usage and is refused with
+    YUVA_SIGNUP=open
+  - THIRD_PARTY_NOTICES.md updated; api checks and govulncheck pass
+- **Decision** D1: no custom or OpenAI-compatible base URL. Confirm or revert.
+
+### Y-397 · Owners and admins connect, test, replace and remove the workspace's own Claude or OpenAI key through the API
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** M · **Depends on** Y-396
+- **Why** No place stores a model key; Yuva supplies no model, so without a workspace key nothing of the AI
+  agent can run.
+- **Acceptance**
+  - Migration 'ai connections'; GET and PATCH /v1/ai, PUT and DELETE /v1/ai/connection, POST
+    /v1/ai/connection/test as in spec 10.2, contract first
+  - A new key is tested before it is stored; a failed replace keeps the working key
+  - The key is sealed with its own context, is in sealedColumns (master_key.go) and survives master-key
+    rotate; it never appears in a response, log, error, job argument or audit entry
+  - Agents read without hint and money; keys, OAuth and MCP get 403 member_session_required on writes;
+    another workspace sees nothing
+  - Errors ai_key_refused and ai_no_credit with the messages of spec 10.2; admin keys are refused
+  - key, credit and model errors set the state failing, send one mail per incident and test again every 30
+    minutes for 3 days; success restores it
+  - YUVA_AI=off makes every route answer 404
+  - Audit ai.connected, ai.key_replaced, ai.disconnected; architecture.md Privacy names the workspace's
+    chosen model provider
+  - ai_connection_test.go covers the above; openapi lint, api and sdk/go checks pass
+
+### Y-398 · No AI call can pass the workspace's monthly budget, also with calls side by side
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** M · **Depends on** Y-397
+- **Why** The workspace pays per call and anyone can write in a public chat. acquireSlot (ratelimit.go)
+  waits in place and lets callers through when the database fails, so it cannot protect money as it is.
+- **Acceptance**
+  - Migration 'ai budget and usage'; ai_budgets and ai_usage_daily as in spec 10.1
+  - Every call and every retry reserves its highest cost in one statement that fails above the budget or,
+    for runs a customer's message starts, above a fifth of it a day; the difference is given back afterwards
+  - A call with an unknown outcome (timeout, lost connection, crash) stays counted in full
+  - Warning mail and attention state once a month at 80%; stop at 100%; one mail when the daily share is
+    spent; raising the budget continues at once
+  - Answers have 3 slots per workspace; files, tries, saved questions and indexing share one other slot;
+    without a free slot the job is snoozed and frees its worker; a database error starts no paid call
+  - ai_budget_test.go covers parallel calls, a timed-out call, month change, daily share, a flooded
+    workspace beside a quiet one
+  - api checks pass; reviewed in a fresh context before commit
+- **Decision** D9: 10 USD a month by default, customer-started runs at most a fifth of it a day. Confirm or
+  revert.
+
+### Y-399 · An inbox has an agent whose knowledge is its published articles and typed texts, and search finds them in Turkish and German
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** L · **Depends on** Y-397
+- **Why** Help articles are indexed whole for type-ahead search, and stemming matches none of 14 tested
+  Turkish and German word pairs such as fatura/faturamı and Rechnung/Rechnungsadresse.
+- **Acceptance**
+  - Migrations 'ai inboxes', 'ai documents', 'ai passages', 'ai contexts'; operations for the agent,
+    documents (typed text) and search as in spec 10.2
+  - Passages, keywords, both tsvector forms and accent folding as in spec 3.5, with no Postgres extension
+  - The word ranking of spec 5.4 puts the IBAN passage before one that repeats hesap; ai_search_test.go
+    covers the word pairs of spec 12.1 with given forms
+  - Unpublishing, deleting, going team-only or narrowing an audience removes or re-marks passages and
+    deletes built stable texts in the same transaction
+  - The built stable text is byte for byte the same in two runs, ordered by id, with no date or customer
+    data; for Claude it is counted once with the free token count
+  - Only an owner or admin in the panel, or a key with inboxes:manage and help:publish, writes customers
+    documents; OAuth gets 403 member_session_required; instructions, handover texts, privacy_url and
+    ask_consent are panel only
+  - Reading documents and passages needs inboxes:read and help:read; every passage query filters workspace,
+    inbox and audience in one function
+  - Files are not accepted yet; limits and error texts as in spec 3.2 and 10.2
+  - ai_index_test.go and ai_search_test.go; openapi lint, api and sdk/go checks pass
+
+### Y-400 · Try it answers a question from the inbox's knowledge with sources, or says why it would hand over
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** L · **Depends on** Y-398, Y-399
+- **Why** The answer pipeline does not exist. It must be the same code for tries, drafts and automatic
+  answers, so that what a team tests is what customers get.
+- **Acceptance**
+  - Steps A, B and C, both modes and the server rules of spec 5.2 to 5.4, prompt version stored in code
+  - Whole mode up to 30,000 tokens on Economy and 3,000 on Stronger, each article exactly once; search mode
+    with word concepts and picks, 2 of 6 places kept for picks
+  - Greeting and thanks have their own outcome; 'thanks, but it still fails' is a question; a second ask in
+    a row hands over
+  - C gets the question, context line and instructions and also checks ask; a true sentence about another
+    platform is refused (recorded case)
+  - One gate before every model call that uses a conversation's text (spec 9.1); another inbox's, unseen,
+    personal, trashed or spam conversation answers 404, missing consent 409 ai_consent_missing
+  - POST /v1/inboxes/{inboxId}/ai/try returns text, outcome, sources, steps and cost and stores and sends
+    nothing
+  - E-mail addresses, card numbers and IBANs are masked; no name, address, attribute or note is in a prompt;
+    unknown links, images and HTML are removed
+  - ai_leak_test.go records every prompt with the stub; api checks pass; reviewed in a fresh context before
+    commit
+- **Decision** D2: Economy is the default model choice until the release test settles it. Confirm or revert.
+
+### Y-401 · Owners connect a key and set the monthly budget in the panel
+
+- **Area** web · **Owner** yuva-panel · **Priority** P1 · **Size** M · **Depends on** Y-397, Y-398
+- **Why** Settings has no AI agent page, and the key can only be written by a member signed in to the panel.
+- **Acceptance**
+  - Settings, AI agent, Connection as in spec 11.1 on the settings kit: what is sent and to whom before the
+    key field, provider, region for OpenAI, Connect
+  - States not connected, testing, refused under the field, connected, failing; Test, Replace key, Remove
+    with typed confirmation that names the channels that stop
+  - Budget card with amount, spent this month and the daily rest note; attention card first when the key
+    fails or the budget warns
+  - Agents see it read only without hint and money; hidden when the server answers 404
+  - 390 px, keyboard, light and dark; catalogs complete; panel checks pass
+
+### Y-402 · A team sets up an inbox's agent, teaches it texts and tries it in the panel
+
+- **Area** web · **Owner** yuva-panel · **Priority** P1 · **Size** L · **Depends on** Y-399, Y-400, Y-401
+- **Why** Without a page for knowledge and Try it a team cannot see what the agent would say before anyone
+  relies on it.
+- **Acceptance**
+  - Settings, AI agent, inbox page: name, model choice with a cost range for this inbox's size and language,
+    instructions, handover text per language, privacy link and ask first
+  - Knowledge table of articles and texts with title, language, who may be told and state; Add text asks who
+    may be told with no preselected value
+  - The line on top says 'Everything fits in one request' or 'The agent searches {n} passages'
+  - Try it takes a question or a conversation and shows the answer as the customer would get it, or the
+    handover reason, the passages, and each step with tokens and cost
+  - Loading, empty with links to Help center and Add text, error with retry; agents read only
+  - Catalogs complete; panel checks pass
+
+### Y-403 · Every waiting question gets a sourced draft where the team turned drafts on, and members can ask for one anywhere
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** L · **Depends on** Y-400
+- **Why** Drafts exist for members and keys only. inTxWith (events.go) writes events before
+  queueAutomations, so the decision to start the AI needs its own step where a customer's message is stored.
+- **Acceptance**
+  - Migration 'ai channels and runs'; PUT /v1/channels/{channelId}/ai accepts off and drafts, automatic is
+    refused until Y-411
+  - The claim runs where a customer's message is stored (client_conversations.go, ingress.go before
+    autoReply, messages.go) and stores ai_message_id; ai_answer is queued after the message's rules, 4
+    seconds later
+  - Every silent case and limit of spec 4.2 for both modes, the network limit included, checked before the
+    call and again before storing
+  - Three quick messages make one draft; a question followed by a screenshot still gets its draft
+  - The run row is unique per workspace, message and purpose: a job run twice after its commit stores one
+    draft
+  - Before storing, given passages must still exist with the same hash and audience, else one new try; a
+    withdrawn source discards pending unedited drafts and marks edited ones
+  - POST /v1/conversations/{id}/ai-draft, GET ai-runs and PUT verdict; GET /v1/drafts takes author=ai
+  - A sent AI draft has the member as author and ai_draft true on /v1 only; authorFor, isOperator and
+    mayDeliver know the AI principal
+  - ai_answer_test.go; openapi lint, api and sdk/go checks pass; reviewed in a fresh context before commit
+- **Decision** D8: an AI draft that a member sends becomes that member's message. Confirm or revert.
+
+### Y-404 · Redacting, deleting, merging and moving leave no AI copy of a customer's text behind
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** M · **Depends on** Y-403
+- **Why** rewriteCopies (redact_copies.go) rewrites only copies with the redacted message's own id,
+  draft.deleted carries the draft's full text (drafts.go), and stored files go only when their keys are
+  collected first.
+- **Acceptance**
+  - Redacting a customer's message redacts every later AI draft and summary of that conversation in the same
+    transaction: event, webhook and idempotency copies, Slack posts; their deletion is announced with an
+    empty body
+  - A run that read the message before the redaction stores and sends nothing
+  - Runs and consent go with the conversation, contact deletion, retention and trash purge
+  - Inbox deletion and PurgeWorkspace collect ai_documents.storage_key and queue storage_delete in the same
+    transaction
+  - Moving discards the AI draft; merging discards the sources' AI drafts, moves runs and keeps consent only
+    when every merged conversation with a customer's message had it
+  - ai_privacy_test.go covers each point; api checks pass; reviewed in a fresh context before commit
+
+### Y-405 · Members use, edit or discard AI drafts and see why the agent wrote them
+
+- **Area** web · **Owner** yuva-panel · **Priority** P1 · **Size** M · **Depends on** Y-402, Y-403
+- **Why** The conversation screen has no place for an AI draft, its sources, cost or a verdict, and no
+  channel can be switched to drafts.
+- **Acceptance**
+  - Channels card on the agent page: off and drafts, in business hours and when closed
+  - Reply box has Draft with AI; a pending AI draft shows its sources, 'Uses team-only content' and 'A
+    source of this draft was withdrawn' where true, Use and Discard; without a draft the reason in one line
+  - Why this answer shows sources, model, prompt version, cost for owners and admins, and Wrong answer
+  - States while writing, failed and budget spent; updates live
+  - 390 px, keyboard, light and dark; catalogs complete; panel checks pass
+
+### Y-406 · One command measures answers, sources and handovers for every model in English, Turkish and German
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** M · **Depends on** Y-400
+- **Why** No answer quality is known. One gate over all languages would release a model that is wrong in
+  Turkish only, and a small fixture would never measure search.
+- **Acceptance**
+  - A command in api/ runs the real pipeline on a fixture help center of about 40,000 tokens that names no
+    real product or customer
+  - 150 questions, 50 a language, 14 of them handovers and 7 attacks or cross-language; greetings, 'thanks,
+    but ...', follow-ups, misspelled words and Turkish without Turkish letters are among them
+  - Runs both Economy models and Haiku with low thinking in search and forced whole mode, both Stronger
+    models in search mode
+  - Reports per model and language: right source found, right, wrong, handed over as expected, tokens and
+    cost; rules decide source and handover, Stronger judges only texts
+  - Applies the gate per model and language: at most 1 wrong in 50, at least 85% of answerable right, at
+    least 13 of 14 handovers
+  - Prints the estimated cost and stops without an explicit flag; runs against the stub in CI
+
+### Y-407 · The owner's release test decides the default model and the languages the agent may answer in
+
+- **Area** release · **Owner** project owner · **Priority** P1 · **Size** S · **Depends on** Y-406
+- **Why** The test needs a real Claude and a real OpenAI key and costs about $14 a round, which only the
+  owner can approve.
+- **Acceptance**
+  - The owner gives the go-ahead and both keys for one round; the keys are not stored in the repository
+  - A person has read every answer the judge called wrong
+  - models.go carries the passed and failed languages per model with the date of the run
+  - D2, the 30,000 and 3,000 token limits and step C are confirmed or changed in the spec with the measured
+    numbers
+  - If the right source is missing in more than 10% of answerable questions in search mode, the owner
+    decides whether embeddings are reopened
+- **Decision** D2 and D12: default model and released languages follow this test. Confirm or revert.
+
+### Y-408 · A team's saved questions can be run again through the API to see what changed
+
+- **Area** api · **Owner** yuva-api · **Priority** P2 · **Size** S · **Depends on** Y-400, Y-404
+- **Why** After changing an article or the instructions a team cannot see which known questions now come out
+  differently.
+- **Acceptance**
+  - Migration 'ai questions'; list, add, change with verdict, delete and run as in spec 10.2; at most 200 an
+    inbox
+  - Added by hand, from a conversation with personal data masked, or from an answer marked wrong
+  - A run shows its estimated cost first, uses the shared slot and the budget, and keeps the last and the
+    previous outcome
+  - Expected handover and expected source are decided by rules without a model; the text verdict is a
+    member's
+  - Redacting or deleting the message a question came from deletes the question and its stored answer
+  - Panel sessions write, reads need inboxes:read and help:read; api and sdk/go checks pass
+
+### Y-409 · Teams save questions from Try it and run them again after a change
+
+- **Area** web · **Owner** yuva-panel · **Priority** P2 · **Size** S · **Depends on** Y-402, Y-408
+- **Why** The panel half of Y-408.
+- **Acceptance**
+  - Save question in Try it and on an answer marked wrong, with the expected result and an editable text
+  - List with expected, came out now, the time before, source used and the member's verdict
+  - Run again shows its estimated cost and asks first; progress and errors are shown
+  - Empty state, 390 px, keyboard; catalogs complete; panel checks pass
+
+### Y-410 · A conversation leaves the AI through one door and the team always hears of it
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** L · **Depends on** Y-403
+- **Why** classify (notifications.go) calls a later message in an unassigned conversation an event that is
+  off for agents, so a handover after two AI answers would reach only owners and admins. Any other way out
+  of handling would leave a waiting customer unannounced.
+- **Acceptance**
+  - ai_state, reason, since and deadline on conversations; leaveHandling is the only code that ends handling
+    and is used by every exit listed in spec 6.5
+  - It sends the held notification when a customer waits, not to the member who acted, and queues assignment
+    when nobody is assigned
+  - NotifyArgs carries handover; an agent of a live inbox with default settings is notified by a handover on
+    the third message
+  - Handover in one transaction: reason, timeline event, customer notice in the answer's language,
+    assignment; the summary note is its own job, once
+  - The notice is a system message: the customer still counts as waiting and the SLA clock runs
+  - The sweep hands over what passed its deadline and, with YUVA_AI=off, lets every handling conversation go
+  - ai_handover_test.go covers each reason and each exit; api checks pass; reviewed in a fresh context
+    before commit
+
+### Y-411 · The agent answers chat, app and API customers by itself where the team turned it on
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** L · **Depends on** Y-410
+- **Why** Drafts still need a member at the desk; the owner wants customers answered when nobody is there.
+- **Acceptance**
+  - Mode automatic with closed_mode for chat, app and api channels; 409 ai_no_knowledge and
+    ai_not_connected; owners and admins in the panel only
+  - The claim sets handling and a 3 minute deadline and conversation.updated reaches the event feed;
+    assignment and notifications skip the message
+  - Fixed first sentence, greeting line and thanks line in the 47 widget languages; a second thanks takes
+    the normal path and notifies the team; no automatic run ends without a text or a notified team
+  - Step C runs on answer and ask; a failed or missing check hands over and keeps the text as a draft
+  - A language that failed or was not tested hands over with reason language, unless the team ticked other
+    languages; the stub counts all languages as passed
+  - Public articles go as cards; documents and team-only sources are never named
+  - Status pending after a text; typing shown as bot; the mail for unseen replies (continuity.go) covers AI
+    answers; a bot reply stops the SLA clocks; the AI's messages trigger no rule
+  - A member replying, being assigned or taking over during the call stops the text; the job run twice after
+    its commit sends once
+  - ai_answer_test.go; openapi lint, api and sdk/go checks pass; architecture.md updated; reviewed in a
+    fresh context before commit
+- **Decision** D4, D6, D7 and D12: identity cannot be hidden, an AI answer stops the SLA clock, status
+  becomes pending, only tested languages by default. Confirm or revert.
+
+### Y-412 · Client apps can tell that an AI answers, ask for a person and give consent
+
+- **Area** api · **Owner** yuva-api · **Priority** P1 · **Size** S · **Depends on** Y-411
+- **Why** /client/v1 has no field that names an AI author, no way to ask for a person without words and no
+  consent.
+- **Acceptance**
+  - ClientInbox.ai, ClientConversation.ai_handling, ClientMessageAuthor.ai as in spec 10.3; inbox.updated
+    carries changes
+  - ask_person and ai_consent on message and conversation create, also multipart; ignored without an error
+    when the AI is not on
+  - ask_person hands over at once without a model call
+  - With ask_consent on nothing reaches the provider before consent, drafts and Try it included; the time is
+    stored on the conversation
+  - No reason, document source or cost on /client/v1
+  - Tests for each field; openapi lint, api and sdk/go checks pass
+- **Decision** D5: asking for consent is a switch, off by default. Confirm or revert.
+
+### Y-413 · Visitors see that an AI answers and reach a person with one button in the web widget
+
+- **Area** sdk · **Owner** yuva-widget · **Priority** P1 · **Size** M · **Depends on** Y-412
+- **Why** The widget shows no name on a bot's message, and a visitor has no visible way to a person while
+  the AI answers.
+- **Acceptance**
+  - Label AI beside the name; before the first message the line 'An AI agent answers first.' with the
+    privacy link
+  - Talk to a person under the composer while the AI is handling; it sends the localized message with
+    ask_person
+  - Consent card with 'Ask the AI agent' and 'Talk to a person' when ask_consent is on; nothing is sent as
+    consented before the choice
+  - Typing by the AI is shown; a server without the fields behaves as today
+  - Headless client: askPerson() and aiConsent on send; shadcn blocks for label, button and consent card
+  - Focus and screen reader announcements work; strings in all 47 catalogs; yuva.js grows at most 1 KB gzip
+    and the panel chunk 2 KB
+  - sdk/js and sdk/shadcn checks and builds pass
+
+### Y-414 · The team turns automatic answers on knowingly, watches them and takes over in the panel
+
+- **Area** web · **Owner** yuva-panel · **Priority** P1 · **Size** M · **Depends on** Y-405, Y-411
+- **Why** Automatic mode speaks to customers in the team's name, so turning it on and stepping in must be
+  plain.
+- **Acceptance**
+  - Choosing Automatic opens a dialog: what customers will see, the languages answered with this model, the
+    tick 'Answer in other languages too', the saved question results or 'You have not tested this agent',
+    Turn on
+  - AI messages carry name, AI and Why this answer; while handling a bar with Take over; after handover a
+    bar with the reason and the summary note
+  - Inbox view 'AI agent' for handling conversations; a handed-over row shows its reason; both update live
+  - After 50 answers the model choice shows the inbox's own measured average cost instead of the range
+  - 390 px, keyboard, light and dark, right-to-left; catalogs complete; panel checks pass
+
+### Y-415 · App users see that an AI answers and reach a person with one button in the Swift and Kotlin SDKs
+
+- **Area** sdk · **Owner** yuva-mobile · **Priority** P2 · **Size** M · **Depends on** Y-412
+- **Why** The SDKs show a bot as the team. The first sentence says it is an AI, but there is no label, no
+  button and no consent card.
+- **Acceptance**
+  - ai on the author and aiHandling on the conversation in both SDKs; unknown to an older server without an
+    error
+  - The same label, line, privacy link, Talk to a person and consent card as the widget; askPerson() in the
+    public API
+  - VoiceOver and TalkBack read label and button; light and dark; right-to-left
+  - Strings in every language the SDKs ship; unit tests for the new fields and calls
+  - swift build and test, the example build, and gradlew check :sample:assembleDebug pass
+
+### Y-416 · The agent learns from uploaded files, and text read from a PDF answers customers only after a person checked it
+
+- **Area** api · **Owner** yuva-api · **Priority** P2 · **Size** L · **Depends on** Y-400, Y-404
+- **Why** Teams without a help center have their knowledge in files. A model that reads a PDF can misread a
+  price, and the check step compares with that same text, so it would never notice.
+- **Acceptance**
+  - PDF, DOCX, Markdown, text and HTML up to 10 MiB and 100 PDF pages; type sniffed from the bytes;
+    encrypted, empty and unreadable files answer 422 document_unreadable
+  - DOCX with limits on entries, size and packing ratio, without a model
+  - PDF in parts of 3 pages, 12,000 output tokens, 120 seconds; a cut part is halved down to one page;
+    finished parts are kept for a retry; the estimate is up to $0.002 a page
+  - A PDF meant for customers is to_review and serves drafts only until POST /v1/ai/documents/{id}/confirm
+    by an owner or admin; replacing the file asks again
+  - Files use the shared slot, so answers keep theirs; reading stops at the budget
+  - The original is a download for members with access to the inbox; deleting the document, the inbox or the
+    workspace removes it from storage
+  - ai_index_test.go covers each point; THIRD_PARTY_NOTICES.md names pdfcpu; api and sdk/go checks pass
+- **Decision** D11: PDFs are read by the workspace's own model and confirmed by a person before they answer
+  customers. Confirm or revert.
+
+### Y-417 · Team-only articles help the AI write drafts and reach customers only when marked one by one
+
+- **Area** api · **Owner** yuva-api · **Priority** P2 · **Size** S · **Depends on** Y-403, Y-358
+- **Why** Internal articles hold what the team knows but may not all be told; a prompt rule cannot be
+  trusted to keep them back.
+- **Acceptance**
+  - Migration 'help article ai use'; ai_use default, never or answers on HelpArticle, set with the publish
+    right of the center, never by OAuth or MCP
+  - default on a team-only article serves drafts only; answers lets the agent say it without linking it
+  - The filter is in the passage query; an automatic prompt never holds a team-only passage that is not
+    marked
+  - Changing visibility or ai_use re-marks passages and removes built stable texts in the same transaction
+  - A key without help:read reads no passage of a team-only article
+  - A draft that used team-only content says so
+  - ai_leak_test.go and ai_index_test.go cover it; api and sdk/go checks pass
+- **Decision** D3: team-only content serves drafts only unless marked one by one. Confirm or revert.
+
+### Y-418 · Teams upload files, check what was read from a PDF and choose how the AI uses each article
+
+- **Area** web · **Owner** yuva-panel · **Priority** P2 · **Size** M · **Depends on** Y-402, Y-416, Y-417
+- **Why** The panel half of Y-416 and Y-417.
+- **Acceptance**
+  - Add file asks who may be told with no preselected value, says that a PDF goes to the provider and shows
+    'up to' cost before it starts
+  - States reading, to check, ready and failed with reason and Retry; cost per file for owners and admins
+  - The check page shows the text beside the original with numbers, dates and addresses highlighted,
+    editable, and 'The text is right'
+  - The article editor has 'AI agent: use, do not use, tell customers' with the last choice for team-only
+    articles only
+  - 390 px, keyboard, light and dark; catalogs complete; panel checks pass
+
+### Y-419 · The API reports what the agent answered, handed over and cost, and handovers trigger rules and webhooks
+
+- **Area** api · **Owner** yuva-api · **Priority** P2 · **Size** M · **Depends on** Y-411
+- **Why** Teams need to know which questions had no answer. automation_rules.trigger has a CHECK with a
+  fixed list (00113, 00137), so a new trigger needs a migration.
+- **Acceptance**
+  - GET /v1/ai/report with the figures of spec 11.5; 'closed without a person' is never called resolved;
+    cost only for owners and admins
+  - GET /v1/conversations filters ai_state and ai_reason, also in saved views
+  - Migration 'automation trigger ai handed over' widens the CHECK; its down step deletes rules that use it
+  - The handover transaction queues the rule run itself, assignment follows those rules, and the AI's other
+    events trigger none
+  - Condition ai_state in rules
+  - Webhook and feed type conversation.ai_handed_over with reason; sdk/go/webhook has it; no customer text
+    in it beyond what the conversation carries today
+  - Runs older than 13 months are deleted, daily totals stay
+  - Tests for figures, access, trigger order and webhook; openapi lint, api and sdk/go checks pass
+
+### Y-420 · Connected assistants read the agent's knowledge and report and can add team-only texts
+
+- **Area** api · **Owner** yuva-api · **Priority** P3 · **Size** S · **Depends on** Y-419
+- **Why** A customer's message that tricks an assistant must not be able to plant an answer for every
+  customer.
+- **Acceptance**
+  - MCP tools get_ai_agent, search_ai_knowledge, get_ai_report and save_ai_text; search needs inboxes:read
+    and help:read
+  - save_ai_text always stores team documents, has no audience input and cannot change a customers document
+  - No tool for the key, budget, modes, tries or saved questions
+  - search_conversations takes ai_state and ai_reason; customer text comes only as customer_content
+  - Tools the caller may not use are not listed; tests for OAuth and key callers; docs/architecture.md MCP
+    part updated; api checks pass
+
+### Y-421 · The team sees in Reports what the agent could not answer and writes the missing answer from there
+
+- **Area** web · **Owner** yuva-panel · **Priority** P2 · **Size** M · **Depends on** Y-414, Y-419
+- **Why** The report's use is the next article to write, which needs a way from a question without an answer
+  to the editor.
+- **Acceptance**
+  - Reports, AI agent with the figures of spec 11.5, period, inbox filter and CSV as in other reports
+  - Questions without an answer opens the filtered list; each has 'Write the missing answer' for an article
+    or a text
+  - Cost by day, inbox and purpose for owners and admins only
+  - The rule editor offers the trigger and the condition; webhook settings list the new event
+  - Loading, empty and error states; 390 px, light and dark; catalogs complete; panel checks pass
+
+### Y-422 · The agent answers e-mail by itself only when the sender is proven and nothing else answered
+
+- **Area** api · **Owner** yuva-api · **Priority** P2 · **Size** M · **Depends on** Y-411
+- **Why** ruleReplyAllowed (automation.go) lets mail with an empty DMARC result through, and autoReply
+  (ingress.go) sends the greeting inside the storing transaction, so mail could get two automatic answers or
+  loop with another bot.
+- **Acceptance**
+  - Automatic only with DMARC result pass, no automatic mail and no other person in To or Cc; an empty
+    result means a draft
+  - When a rule's send_reply answered this mail the AI writes a draft; rule replies and AI answers count
+    together for one an hour, and at most 3 AI answers a conversation
+  - The channel's greeting waits when the AI takes the mail and goes out only if it hands over without
+    having answered; the out-of-office reply is unchanged
+  - A greeting-only or thanks-only mail gets no automatic text and the team is notified
+  - Auto-Submitted: auto-replied, the AI footer, quoted history left out of the prompt
+  - 120 runs an hour a channel, in both modes; clients that cannot ask for consent stay without AI
+  - Tests with Mailpit-free fixtures for each case; api checks pass; reviewed in a fresh context before
+    commit
+- **Decision** D10: automatic e-mail is last and stricter than chat. Confirm or revert.
+
+### Y-423 · A guide in three languages explains keys, knowledge, cost, handover and privacy of the AI agent
+
+- **Area** docs · **Owner** yuva-docs · **Priority** P2 · **Size** M · **Depends on** Y-413, Y-414, Y-415,
+  Y-418, Y-420, Y-421, Y-422
+- **Why** Teams pay the provider themselves and answer for what customers are told, so cost, limits and data
+  flow must be written down.
+- **Acceptance**
+  - docs/ai-agent.md with docs/tr and docs/de: connect, knowledge, drafts, turning on, handover, cost with
+    the table of spec 5.5, languages, budget, privacy text, limits, what it does not do
+  - It says that Yuva supplies no model and the workspace pays the provider, and that the privacy text is
+    not legal advice; provider data terms are linked with the date read
+  - help-center, widget, mobile, headless, mcp, webhooks, automation, assignment, sla, reports and
+    configuration updated in all three languages
+  - 'Bots may send' and the AI agent are told apart in headless.md and the new guide
+  - architecture.md has a section AI agent that matches the shipped contract; roadmap.md M55 matches what is
+    built
+  - Every documented endpoint exists in openapi/; the site check in CLAUDE.md passes
+
+### Y-424 · The AI agent works end to end on a running server with the fake provider
+
+- **Area** verify · **Owner** yuva-verifier · **Priority** P1 · **Size** M · **Depends on** Y-409, Y-413,
+  Y-414, Y-415, Y-418, Y-420, Y-421, Y-422, Y-423
+- **Why** The parts are tested alone; no check runs panel, widget, server and mail together, and none may
+  cost money.
+- **Acceptance**
+  - On a local server with YUVA_AI_STUB=true and a throwaway workspace: connect a key, a refused key keeps
+    the old one, add a text, Try it shows the source
+  - Drafts mode: a widget question gets a draft with its source, a member sends it, the visitor sees the
+    member and no AI
+  - Automatic mode: 'hello' gets the greeting line, a known question an answer with a card, an unknown one a
+    handover with notice, reason, summary and a notification to an agent with default settings
+  - 'Thanks, but it still fails' is not hidden; Talk to a person hands over at once; Take over in a second
+    browser stops an answer being written
+  - stub:down, stub:unsure and a budget of 1 USD used up each end in a handover, never in silence;
+    restarting the server during an answer sends one answer or hands over
+  - Unpublishing an article removes it from the next answer; redacting a message removes the AI draft made
+    from it, also from the event feed
+  - A PDF for customers does not answer before it is confirmed; e-mail answered through Mailpit carries the
+    footer and Auto-Submitted, mail without DMARC gets a draft
+  - A key without help:read cannot read team-only passages; MCP stores team texts only; YUVA_AI=off hides
+    everything and releases handled conversations
+  - Phone width, dark and a right-to-left language; WebP screenshots; the test workspace is deleted and
+    headless browsers are closed

@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">இந்த வகை கோப்பை அனுப்ப முடியாது.</string>
     <string name="yuva_error_generic">ஏதோ தவறு நடந்தது.</string>
     <string name="yuva_error_network">இணைப்பு இல்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலுங்கள்.</string>
+    <string name="yuva_error_outbox_full">மிக அதிகமான செய்திகள் அனுப்பக் காத்திருக்கின்றன.</string>
     <string name="yuva_error_retry">மீண்டும் முயல்க</string>
     <string name="yuva_feedback_allow_email">எனக்கு மின்னஞ்சலிலும் பதிலளியுங்கள்</string>
     <string name="yuva_feedback_cancel">ரத்துசெய்</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">நிலைப் பக்கத்தைத் திறக்கும்</string>
     <string name="yuva_status_closed">மூடப்பட்டது</string>
     <string name="yuva_thread_attach">படத்தை இணை</string>
-    <string name="yuva_thread_failed">அனுப்பப்படவில்லை. மீண்டும் முயல தட்டுங்கள்.</string>
+    <string name="yuva_thread_not_sent">அனுப்பப்படவில்லை</string>
+    <string name="yuva_thread_waiting">அனுப்பக் காத்திருக்கிறது</string>
+    <string name="yuva_thread_delete">நீக்கு</string>
     <string name="yuva_thread_placeholder">செய்தியை எழுதுங்கள்…</string>
     <string name="yuva_thread_seen">பார்க்கப்பட்டது</string>
     <string name="yuva_thread_send">அனுப்பு</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ஐ அகற்று</string>
     <string name="yuva_attachment_too_many">அதிகபட்சம் %1$d கோப்புகளை இணைக்கலாம்.</string>
     <string name="yuva_feedback_attachment">இணைப்பு</string>
+    <string name="yuva_help_title">உதவி மையம்</string>
+    <string name="yuva_help_search">உதவியைத் தேடுங்கள்</string>
+    <string name="yuva_help_popular">பிரபலமான கட்டுரைகள்</string>
+    <string name="yuva_help_message_us">எங்களுக்கு செய்தி அனுப்புங்கள்</string>
+    <string name="yuva_help_still_stuck">இன்னும் சிக்கலா?</string>
+    <string name="yuva_help_no_results">கட்டுரைகள் எதுவும் இல்லை.</string>
+    <string name="yuva_help_helpful">இது உதவியாக இருந்ததா?</string>
+    <string name="yuva_help_yes">ஆம்</string>
+    <string name="yuva_help_no">இல்லை</string>
+    <string name="yuva_help_thanks">உங்கள் கருத்துக்கு நன்றி</string>
+    <string name="yuva_help_related">தொடர்புடைய கட்டுரைகள்</string>
+    <string name="yuva_help_loading">ஏற்றுகிறது…</string>
+    <string name="yuva_help_failed">ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.</string>
+    <string name="yuva_help_gone">இந்தக் கட்டுரை இனி கிடைக்காது.</string>
 </resources>

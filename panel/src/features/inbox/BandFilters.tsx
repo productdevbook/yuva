@@ -11,6 +11,7 @@ import { useProducts } from "@/lib/products"
 import { cn } from "@/lib/utils"
 
 const BAND = ["channel_kind", "label_id", "assignee", "sla_state"]
+const ORDER_OF = { waiting: "oldest", sla_due: "due", priority: "priority", last_activity: "recent" }
 
 export function BandMenu({
   name,
@@ -67,8 +68,7 @@ export function BandFilters({ address }: { address: InboxAddress }) {
   const choices = useChoices(address)
   const go = (key: string) => (v: string) => void navigate(address.href({ [key]: v || undefined }))
   const order = choices.find((c) => c.key === "order")
-  const waiting = address.filters.sort === "waiting" && !address.order
-  const sorted = address.order || (waiting ? "oldest" : address.filters.sort === "sla_due" ? "due" : "recent")
+  const sorted = address.order || ORDER_OF[address.filters.sort ?? "last_activity"]
   return (
     <div role="group" aria-label={t`Filters`} className="flex items-center gap-0.5">
       {products.length > 1 && (

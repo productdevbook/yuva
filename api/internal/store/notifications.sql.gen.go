@@ -111,7 +111,7 @@ func (q *Queries) GetLivePushSubscription(ctx context.Context, arg GetLivePushSu
 }
 
 const getNotificationEmail = `-- name: GetNotificationEmail :one
-SELECT workspace_id, member_id, conversation_id, sent_at, through FROM notification_emails WHERE workspace_id = $1 AND member_id = $2 AND conversation_id = $3
+SELECT workspace_id, member_id, conversation_id, sent_at, through, failed_through FROM notification_emails WHERE workspace_id = $1 AND member_id = $2 AND conversation_id = $3
 `
 
 type GetNotificationEmailParams struct {
@@ -129,6 +129,7 @@ func (q *Queries) GetNotificationEmail(ctx context.Context, arg GetNotificationE
 		&i.ConversationID,
 		&i.SentAt,
 		&i.Through,
+		&i.FailedThrough,
 	)
 	return i, err
 }
@@ -347,15 +348,23 @@ SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
 WHERE m.workspace_id = $2 AND m.conversation_id = $3 AND m.created_at > $4 AND m.redacted_at IS NULL
-  AND ((m.kind = 'message' AND m.author_type = 'contact')
-       OR (m.kind = 'forward' AND m.direction = 'in')
-       OR (m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = $1::uuid
+  AND (($5::bool AND m.kind = 'message' AND m.author_type = 'contact')
+       OR ($6::bool AND m.kind = 'forward' AND m.direction = 'in' AND ($7::bool OR EXISTS (
+           SELECT 1 FROM message_emails a
+           JOIN message_emails f ON f.workspace_id = a.workspace_id AND f.conversation_id = a.conversation_id AND f.direction = 'out'
+             AND (f.header_message_id = ANY(array_append(a.references_ids, a.in_reply_to))
+                  OR f.relay_message_id = ANY(array_append(a.references_ids, a.in_reply_to)))
+           JOIN messages fm ON fm.workspace_id = f.workspace_id AND fm.id = f.message_id AND fm.kind = 'forward'
+           WHERE a.workspace_id = m.workspace_id AND a.message_id = m.id
+             AND coalesce(fm.sent_by_member_id, fm.author_member_id) = $1::uuid)))
+       OR ($5::bool AND m.kind = 'event' AND m.event->>'type' = 'assigned' AND (m.event->>'assignee_id')::uuid = $1::uuid
            AND m.author_member_id IS DISTINCT FROM $1::uuid)
-       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
+       OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND m.created_at = $8::timestamptz AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = $2 AND f.member_id = $1::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
-       OR (m.kind = 'note' AND $1::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $1::uuid)
-       OR (m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+       OR ($9::bool AND m.kind = 'note' AND $1::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM $1::uuid)
+       OR ($10::bool AND m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
+           AND NOT ($1::uuid = ANY(coalesce(m.mentions, '{}')))
            AND m.author_member_id IS DISTINCT FROM $1::uuid AND m.sent_by_member_id IS DISTINCT FROM $1::uuid
            AND EXISTS (
                SELECT 1 FROM conversation_followers cf
@@ -370,6 +379,12 @@ type ListNotifiableMessagesParams struct {
 	WorkspaceID    uuid.UUID
 	ConversationID uuid.UUID
 	After          time.Time
+	Messages       bool
+	Answers        bool
+	Assigned       bool
+	ReturnedAt     *time.Time
+	Mentions       bool
+	Activity       bool
 }
 
 type ListNotifiableMessagesRow struct {
@@ -387,12 +402,19 @@ type ListNotifiableMessagesRow struct {
 	ImportedAuthor  []byte
 }
 
+// What the member's settings leave out is left out here, before the limit, so it never fills the page.
 func (q *Queries) ListNotifiableMessages(ctx context.Context, arg ListNotifiableMessagesParams) ([]ListNotifiableMessagesRow, error) {
 	rows, err := q.db.Query(ctx, listNotifiableMessages,
 		arg.MemberID,
 		arg.WorkspaceID,
 		arg.ConversationID,
 		arg.After,
+		arg.Messages,
+		arg.Answers,
+		arg.Assigned,
+		arg.ReturnedAt,
+		arg.Mentions,
+		arg.Activity,
 	)
 	if err != nil {
 		return nil, err
@@ -637,9 +659,9 @@ func (q *Queries) PushSucceeded(ctx context.Context, arg PushSucceededParams) er
 }
 
 const recordNotificationEmail = `-- name: RecordNotificationEmail :exec
-INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through)
-VALUES ($1, $2, $3, $4, $5)
-ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through
+INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through, failed_through)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through, failed_through = excluded.failed_through
 `
 
 type RecordNotificationEmailParams struct {
@@ -648,6 +670,7 @@ type RecordNotificationEmailParams struct {
 	ConversationID uuid.UUID
 	Now            time.Time
 	Through        time.Time
+	FailedThrough  time.Time
 }
 
 func (q *Queries) RecordNotificationEmail(ctx context.Context, arg RecordNotificationEmailParams) error {
@@ -657,6 +680,7 @@ func (q *Queries) RecordNotificationEmail(ctx context.Context, arg RecordNotific
 		arg.ConversationID,
 		arg.Now,
 		arg.Through,
+		arg.FailedThrough,
 	)
 	return err
 }

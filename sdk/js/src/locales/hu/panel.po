@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "Elvetés"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "Engedje el a fájlokat a csatoláshoz"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "E-mail-cím"
 
@@ -439,6 +443,10 @@ msgstr "Újdonságok"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "Írjon üzenetet…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "Legfeljebb {maxFiles} fájlt csatolhat."
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

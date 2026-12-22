@@ -3,8 +3,10 @@ import { BadgeCheckIcon } from "lucide-react"
 
 import { CopyValue } from "@/components/CopyValue"
 import { ErrorAlert } from "@/components/ErrorAlert"
+import type { FactRow } from "@/components/Facts"
 import { Button } from "@/components/ui/button"
 import { useContactEntries } from "@/features/contact/entries"
+import { PersonField } from "@/features/contact/PersonField"
 import { useClearUndeliverable } from "@/features/contact/queries"
 import { Side } from "@/features/contact/Side"
 import type { Contact, UndeliverableEmail } from "@/lib/api"
@@ -44,8 +46,8 @@ export function PersonFacts({ contact }: { contact: Contact }) {
   const { t, i18n } = useLingui()
   const language = useLanguageName()
   const inboxes = useInboxes().data
-  const entries = useContactEntries(contact)
-  const rows: [string, React.ReactNode][] = [
+  const { fields, others } = useContactEntries(contact)
+  const rows: FactRow[] = [
     ...contact.emails.map((email): [string, React.ReactNode] => {
       const refused = contact.undeliverable.find((u) => u.email === email)
       return [
@@ -73,15 +75,16 @@ export function PersonFacts({ contact }: { contact: Contact }) {
         </span>,
       ]
     }),
-    ...entries.map((e): [string, React.ReactNode] => [e.label, e.value]),
+    ...fields.map((f): FactRow => [f.name, <PersonField key={f.id} contact={contact} field={f} />, f.id]),
+    ...others.map((e): FactRow => [e.label, e.value]),
     ...(contact.locale ? [[t`Language`, language(contact.locale)] as [string, string]] : []),
     [t`Known since`, formatDate(contact.created_at, i18n.locale)],
   ]
   return (
     <Side title={<Trans>About</Trans>}>
       <dl className="flex flex-col gap-2.5">
-        {rows.map(([label, value], i) => (
-          <div key={i} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
+        {rows.map(([label, value, key], i) => (
+          <div key={key ?? i} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3">
             <dt className="truncate text-muted-foreground">{label}</dt>
             <dd className="wrap-anywhere" dir="auto">
               {value}

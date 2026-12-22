@@ -20,6 +20,18 @@ export function useFieldFormat() {
   }
 }
 
+export function useYesNoChoice(field: CustomField, value: unknown, onValue: (v: FieldValue | null) => void) {
+  const { t } = useLingui()
+  if (field.type !== "checkbox") return { field, value, onValue }
+  const yes = t`Yes`
+  const no = t`No`
+  return {
+    field: { ...field, type: "select" as const, options: [yes, no] },
+    value: isSet(value) ? (value === true ? yes : no) : null,
+    onValue: (v: FieldValue | null) => onValue(v === null ? null : v === yes),
+  }
+}
+
 export function byPosition(a: CustomField, b: CustomField) {
   return a.position - b.position || a.created_at.localeCompare(b.created_at)
 }

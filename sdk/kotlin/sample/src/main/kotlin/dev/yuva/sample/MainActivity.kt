@@ -28,6 +28,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -63,6 +64,7 @@ import dev.yuva.analytics.TrackScreen
 import dev.yuva.ui.YuvaConversationsSection
 import dev.yuva.ui.YuvaConversationsView
 import dev.yuva.ui.YuvaFeedbackView
+import dev.yuva.ui.YuvaHelpView
 import dev.yuva.ui.YuvaUpdatePrompt
 import java.io.ByteArrayOutputStream
 import java.net.URL
@@ -97,13 +99,18 @@ class MainActivity : ComponentActivity() {
 
     private fun request(intent: Intent): Request {
         val extras = intent.extras?.keySet()?.associateWith { intent.extras?.getString(it).orEmpty() }.orEmpty()
-        return Request(Yuva.handleNotification(extras), intent.getStringExtra("yuva_open"))
+        return Request(
+            Yuva.handleNotification(extras),
+            intent.getStringExtra("yuva_open"),
+            intent.getStringExtra("yuva_article"),
+            intent.getStringExtra("yuva_query"),
+        )
     }
 }
 
 private class Server(val url: String, val channelKey: String)
 
-private class Request(val conversation: String?, val screen: String?)
+private class Request(val conversation: String?, val screen: String?, val article: String?, val query: String?)
 
 private fun client(context: Context, server: Server, identified: Boolean, userId: String): YuvaClient {
     val tokenUrl = BuildConfig.IDENTITY_TOKEN_URL
@@ -132,6 +139,7 @@ private fun Sample(context: Context, server: Server, request: Request?) {
     }
     var yuva by remember { mutableStateOf<YuvaClient?>(client(context, server, identified, userId)) }
     var screenshot by remember { mutableStateOf<YuvaUpload?>(null) }
+    var launch by remember(request) { mutableStateOf(request) }
     val current = yuva
     val view = LocalView.current
     val scope = rememberCoroutineScope()
@@ -195,6 +203,12 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                 },
             )
             "feedback" -> if (current != null) YuvaFeedbackView(current, screenshot = screenshot, screen = "sample.home", onDone = { screen = null })
+            "help" -> if (current != null) YuvaHelpView(
+                current,
+                article = launch?.article,
+                query = launch?.query,
+                onClose = { screen = null },
+            )
             else -> Home(
                 serverUrl = server.url,
                 identified = identified,
@@ -210,6 +224,7 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                     replaceClient(false)
                 },
                 onOpen = { next ->
+                    launch = null
                     if (next == "feedback") screenshot = capture(view)
                     screen = next
                 },
@@ -265,6 +280,7 @@ private fun Home(
             HomeRow("messages-only", "Messages only", "Conversations with the team", Icons.Default.Email, colors.secondary),
             HomeRow("feedback-list", "Feedback only", "Bugs, ideas and praise you sent", Icons.AutoMirrored.Filled.List, colors.tertiary),
             HomeRow("feedback", "Send feedback", "With a screenshot of this screen", Icons.AutoMirrored.Filled.Send, colors.error),
+            HomeRow("help", "Help center", "Search and read articles", Icons.Default.Search, colors.primary),
         )
         screens.forEachIndexed { index, row ->
             item(key = row.screen) {
