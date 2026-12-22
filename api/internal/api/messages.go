@@ -721,6 +721,11 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		created = true
 	)
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if !in.draft && in.direction != string(oas.In) {
+			if err := keepAccessForFollows(ctx, q, p, in.mentions); err != nil {
+				return err
+			}
+		}
 		if err := lockThenTeam(ctx, q, p.workspaceID, in.then); err != nil {
 			return err
 		}

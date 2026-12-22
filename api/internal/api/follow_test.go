@@ -10,6 +10,7 @@ import (
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/api"
+	"github.com/productdevbook/yuva/api/internal/store"
 )
 
 func follow(c *client, conv string) {
@@ -498,5 +499,152 @@ func TestFollowedActivityNotifiedTwiceAtOnce(t *testing.T) {
 	}
 	if items := followedItems(nt.agent, conv); len(items) != 1 {
 		t.Fatalf("%d items", len(items))
+	}
+}
+
+func TestFollowedSnoozedItemAfterMerge(t *testing.T) {
+	t.Parallel()
+	h, fake := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	for _, snooze := range []map[string]any{{"until_reply": true}, {"until": h.clock.Now().Add(time.Hour).UTC().Format(time.RFC3339)}} {
+		target, source := nt.quietConversation(h, fake), nt.quietConversation(h, fake)
+		for _, c := range []string{target, source} {
+			follow(nt.agent, c)
+			post(nt.owner, c, map[string]any{"kind": "note", "body": "note"})
+		}
+		h.runNotifications(nt.ws)
+		id := followedItems(nt.agent, source)[0]["id"].(string)
+		snooze["ids"] = []string{id}
+		nt.agent.expect(http.StatusOK, "POST", "/v1/me/feed/snooze", snooze)
+		nt.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{source}})
+		if n := len(pageItems(page(nt.agent, "/v1/me/feed?state=snoozed"))); n != 1 || len(followedItems(nt.agent, target)) != 1 {
+			t.Fatalf("after the merge %d snoozed, active %v", n, followedItems(nt.agent, target))
+		}
+		if snooze["until"] == nil {
+			nt.write(h, target, "the reply")
+			h.runNotifications(nt.ws)
+		} else {
+			h.clock.Advance(2 * time.Hour)
+			if n := h.wakeFeed(nt.ws); n != 1 {
+				t.Fatalf("woke %d", n)
+			}
+		}
+		if items := followedItems(nt.agent, target); len(items) != 1 || items[0]["id"] != id || items[0]["returned_at"] == nil {
+			t.Fatalf("items after the wake %v", items)
+		}
+	}
+}
+
+func TestFollowedItemSnoozedDuringMerge(t *testing.T) {
+	t.Parallel()
+	h, fake := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	ctx := context.Background()
+	target, source := nt.quietConversation(h, fake), nt.quietConversation(h, fake)
+	for _, c := range []string{source, target} {
+		follow(nt.agent, c)
+		h.clock.Advance(time.Second)
+		post(nt.owner, c, map[string]any{"kind": "note", "body": "note"})
+	}
+	h.runNotifications(nt.ws)
+	id := followedItems(nt.agent, target)[0]["id"].(string)
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "UPDATE member_feed SET snooze_until_reply = true WHERE workspace_id = $1 AND id = $2", nt.ws, id); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan response, 1)
+	go func() {
+		done <- nt.owner.do("POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{source}})
+	}()
+	time.Sleep(300 * time.Millisecond)
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusOK {
+		t.Fatalf("merge: %d %s", r.status, r.raw)
+	}
+	if items := pageItems(page(nt.agent, "/v1/me/feed?state=snoozed")); len(items) != 1 || items[0]["id"] != id {
+		t.Fatalf("snoozed items after the merge %v", items)
+	}
+}
+
+func TestFollowWaitsForARevocation(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	nt := newNotifyTeam(t, h)
+	ctx := context.Background()
+	ws := uuid.MustParse(nt.ws)
+	followSettings(nt.agent, map[string]any{"follow_on_reply": true, "follow_on_mention": true})
+	conv := nt.conversation(nt.owner)
+	draft := post(nt.agent, conv, map[string]any{"kind": "message", "body": "later", "draft": true})
+	for _, tc := range []struct {
+		c      *client
+		path   string
+		body   any
+		status int
+	}{
+		{nt.owner, "/v1/conversations/" + conv + "/messages", map[string]any{"kind": "note", "body": "look", "mentions": []string{nt.agentID}}, http.StatusBadRequest},
+		{nt.agent, "/v1/messages/" + draft + "/send", nil, http.StatusNotFound},
+	} {
+		tx, err := h.st.Pool.Begin(ctx)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer func() { _ = tx.Rollback(ctx) }()
+		if err := store.New(tx).LockInboxAccess(ctx, ws); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := tx.Exec(ctx, "DELETE FROM inbox_members WHERE workspace_id = $1 AND inbox_id = $2 AND member_id = $3", nt.ws, nt.inbox, nt.agentID); err != nil {
+			t.Fatal(err)
+		}
+		done := make(chan response, 1)
+		go func() { done <- tc.c.do("POST", tc.path, tc.body) }()
+		select {
+		case r := <-done:
+			t.Fatalf("%s did not wait for the revocation: %d %s", tc.path, r.status, r.raw)
+		case <-time.After(300 * time.Millisecond):
+		}
+		if err := tx.Commit(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if r := <-done; r.status != tc.status {
+			t.Fatalf("%s after the revocation: %d %s", tc.path, r.status, r.raw)
+		}
+		expectFollowers(nt.owner, conv)
+		nt.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+nt.inbox+"/members/"+nt.agentID, nil)
+	}
+}
+
+func TestNotificationEmailPastManyNotes(t *testing.T) {
+	t.Parallel()
+	h, fake := pushHarness(t)
+	nt := newNotifyTeam(t, h)
+	email := nt.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["email"].(string)
+	conv := nt.quietConversation(h, fake)
+	follow(nt.agent, conv)
+	nt.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": nt.agentID})
+	nt.agent.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/read", nil)
+	h.clock.Advance(time.Second)
+	for range 50 {
+		post(nt.owner, conv, map[string]any{"kind": "note", "body": "internal"})
+	}
+	h.clock.Advance(time.Second)
+	nt.write(h, conv, "are you there?")
+	h.runNotifications(nt.ws)
+	checks := h.emailChecks(nt.ws)
+	if len(checks) != 1 {
+		t.Fatalf("e-mail checks %+v", checks)
+	}
+	before := len(h.mail.to(email))
+	h.clock.Advance(16 * time.Minute)
+	if next, err := h.srv.SendNotificationEmail(context.Background(), checks[0]); err != nil || next != nil {
+		t.Fatalf("next %v err %v", next, err)
+	}
+	if mails := h.mail.to(email)[before:]; len(mails) != 1 || !strings.Contains(mails[0].Text, "> are you there?") || strings.Contains(mails[0].Text, "internal") {
+		t.Fatalf("mails %+v", mails)
 	}
 }

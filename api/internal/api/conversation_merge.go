@@ -182,11 +182,9 @@ func (s *Server) mergeInto(ctx context.Context, q *store.Queries, events *eventB
 	if err := q.MoveMergedFeed(ctx, store.MoveMergedFeedParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
 		return err
 	}
-	repeats, err := q.DropRepeatedFollowedFeed(ctx, store.DropRepeatedFollowedFeedParams{WorkspaceID: ws, ConversationID: tid})
-	if err != nil {
+	if err := s.dropRepeatedFollowed(ctx, q, ws, tid); err != nil {
 		return err
 	}
-	s.feedChangedAfter(ctx, q, ws, repeats)
 	if err := q.MoveMergedFollowers(ctx, store.MoveMergedFollowersParams{WorkspaceID: ws, TargetID: tid, SourceIds: sources}); err != nil {
 		return err
 	}

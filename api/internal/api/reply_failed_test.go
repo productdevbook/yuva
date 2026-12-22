@@ -402,3 +402,112 @@ func TestReplyFailedRecipients(t *testing.T) {
 	ft.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+ft.inbox+"/members/"+ft.agentID, nil)
 	ft.expectItems(id, 1, 0)
 }
+
+func TestReplyFailedPushesOncePerMessage(t *testing.T) {
+	t.Parallel()
+	ft := newFailTeam(t)
+	h := ft.h
+	conv, rcpt := ft.opened(nil)
+	id := post(ft.agent, conv, map[string]any{"kind": "message", "body": "A."})
+	ft.settle(conv)
+	h.failing(t, ft.ws, id)
+	ft.run()
+	ft.expectHook(conv, id, "smtp")
+	expectPushes(t, ft.fake.take(), ft.agentB, "reply_failed")
+	ft.agent.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/retry", nil)
+	h.sendQueued(t, ft.ws, id)
+	ft.expectItems(id, 0, 0)
+	h.clock.Advance(time.Minute)
+	h.ingestFrom(ft.address, "", dsnMail(ft.address, ft.headerID(id), rcpt, "5.1.1"), nil)
+	ft.run()
+	ft.expectHook(conv, id, "bounce")
+	ft.expectItems(id, 0, 1)
+	expectPushes(t, ft.fake.take(), ft.agentB)
+}
+
+func TestReplyFailedDuringMerge(t *testing.T) {
+	t.Parallel()
+	ft := newFailTeam(t)
+	ctx := context.Background()
+	source, _ := ft.opened(nil)
+	target, _ := ft.opened(nil)
+	id := post(ft.agent, source, map[string]any{"kind": "message", "body": "A."})
+	ft.settle(source)
+	if _, err := ft.h.st.Pool.Exec(ctx, "UPDATE messages SET delivery_state = 'failed', delivery_error = 'refused' WHERE workspace_id = $1 AND id = $2", ft.ws, id); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := ft.h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = ANY($2::uuid[]) ORDER BY id FOR UPDATE", ft.ws, []string{source, target}); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		done <- ft.h.srv.NotifyReplyFailed(ctx, api.ReplyFailedArgs{WorkspaceID: uuid.MustParse(ft.ws), MessageID: uuid.MustParse(id), At: ft.h.clock.Now()})
+	}()
+	select {
+	case err := <-done:
+		t.Fatalf("the job did not wait for the merge: %v", err)
+	case <-time.After(300 * time.Millisecond):
+	}
+	for _, sql := range []string{
+		"UPDATE messages SET conversation_id = $3 WHERE workspace_id = $1 AND conversation_id = $2",
+		"UPDATE message_emails SET conversation_id = $3 WHERE workspace_id = $1 AND conversation_id = $2",
+	} {
+		if _, err := tx.Exec(ctx, sql, ft.ws, source, target); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := tx.Exec(ctx, "DELETE FROM conversations WHERE workspace_id = $1 AND id = $2", ft.ws, source); err != nil {
+		t.Fatal(err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	ft.expectItems(id, 0, 1)
+	if checks := ft.h.emailChecks(ft.ws); len(checks) != 1 || checks[0].ConversationID.String() != target {
+		t.Fatalf("e-mail checks %+v", checks)
+	}
+}
+
+func TestReplyFailedEmailKeepsItsOwnProgress(t *testing.T) {
+	t.Parallel()
+	ft := newFailTeam(t)
+	h, ctx := ft.h, context.Background()
+	mailbox := ft.agent.expect(http.StatusOK, "GET", "/v1/me", nil).body["person"].(map[string]any)["email"].(string)
+	conv, _ := ft.opened(nil)
+	ft.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": ft.agentID})
+	ft.settle(conv)
+	if _, err := h.st.Pool.Exec(ctx, `
+		WITH m AS (
+			INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, author_member_id, body, delivery_state, delivery_error, delivery_updated_at, created_at)
+			SELECT gen_random_uuid(), $1, $2, 'message', 'out', 'member', $3, 'A.', 'failed', 'refusal ' || n, $4::timestamptz, $4::timestamptz + n * interval '1 millisecond'
+			FROM generate_series(1, 51) n
+			RETURNING id, created_at)
+		INSERT INTO member_feed (id, workspace_id, member_id, event, conversation_id, message_id, actor, created_at, sort_at)
+		SELECT gen_random_uuid(), $1, $3, 'reply_failed', $2, m.id, '', m.created_at, m.created_at FROM m`, ft.ws, conv, ft.agentID, h.clock.Now()); err != nil {
+		t.Fatal(err)
+	}
+	h.clock.Advance(time.Second)
+	key := ft.apiKey(h)
+	post(key, conv, map[string]any{"kind": "message", "direction": "in", "body": "and?"})
+	args := api.NotificationEmailArgs{WorkspaceID: uuid.MustParse(ft.ws), MemberID: uuid.MustParse(ft.agentID), ConversationID: uuid.MustParse(conv)}
+	before := len(h.mail.to(mailbox))
+	for range 2 {
+		h.clock.Advance(2 * time.Hour)
+		if next, err := h.srv.SendNotificationEmail(ctx, args); err != nil || next != nil {
+			t.Fatalf("next %v err %v", next, err)
+		}
+	}
+	mails := h.mail.to(mailbox)[before:]
+	if len(mails) != 2 || !strings.Contains(mails[0].Text, "> and?") || strings.Contains(mails[0].Text, "refusal 51") ||
+		!strings.Contains(mails[1].Text, "refusal 51") || strings.Contains(mails[1].Text, "> and?") {
+		t.Fatalf("mails %+v", mails)
+	}
+}

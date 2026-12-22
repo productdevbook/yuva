@@ -543,6 +543,9 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 	var out oas.Message
 	var inbox uuid.UUID
 	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if err := keepAccessForFollows(ctx, q, p, nil); err != nil {
+			return err
+		}
 		if err := lockThenTeam(ctx, q, p.workspaceID, then); err != nil {
 			return err
 		}
