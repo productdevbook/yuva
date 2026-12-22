@@ -11,8 +11,10 @@ import type { Contact, CustomField, SavedView } from "@/lib/api"
 
 const ws = "ws_1"
 const requests: URL[] = []
+const sent: unknown[] = []
 answerWith(async (request) => {
   requests.push(new URL(request.url))
+  if (request.method === "POST") sent.push(await request.json())
   return new Response("", { status: 403 })
 })
 
@@ -26,12 +28,13 @@ const { exportPeople } = await import("@/features/contact/peopleQueries")
 const { PeopleFilterFields } = await import("@/features/contact/PeopleFilterFields")
 const { ActiveFilters } = await import("@/features/contact/PeopleFilter")
 const { PeopleBulk } = await import("@/features/contact/PeopleBulk")
+const { useTagContacts } = await import("@/features/contact/queries")
 const { useYesNoChoice } = await import("@/features/fields/value")
 const { useDirectory } = await import("@/features/contact/directory")
 const { filtersOf, queryOf, viewLink } = await import("@/features/contact/views")
 
 const address =
-  "tab=customers&open=1&blocked=1&undeliverable=1&sort=last_seen&q=+ada+&product=ib_1&attribute.plan=pro&attribute.vip=false"
+  "tab=customers&open=1&blocked=1&undeliverable=1&sort=last_seen&q=+ada+&product=ib_1&attribute.plan=pro&attribute.vip=false&tag_id=tg_1,tg_2"
 
 const field = (key: string, name: string, type: CustomField["type"], options: string[] = []) =>
   ({ id: key, object: "contact", key, name, type, options, position: 0, created_at: key }) as unknown as CustomField
@@ -41,6 +44,11 @@ const fields = [
   field("tier", "Tier", "select", ["Gold", "Silver"]),
   field("vip", "VIP", "checkbox"),
   { ...field("area", "Area", "text"), object: "conversation" } as CustomField,
+]
+
+const tags = [
+  { id: "tg_1", name: "Partner", color: "#22c55e", created_at: "" },
+  { id: "tg_2", name: "VIP club", color: "#ef4444", created_at: "" },
 ]
 
 async function open(route: string, change: Partial<Directory> = {}) {
@@ -55,6 +63,7 @@ async function render(route: string, Page: () => React.ReactNode) {
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
   qc.setQueryData(keys.customFields(ws), fields)
+  qc.setQueryData(keys.contactTags(ws), tags)
   const view = () =>
     h(
       I18nProvider,
@@ -80,6 +89,7 @@ test("every filter in the address becomes a parameter of the API", () => {
     sort: "last_seen",
     q: "ada",
     product_inbox_id: "ib_1",
+    tag_id: ["tg_1", "tg_2"],
     "attribute.plan": "pro",
     "attribute.vip": "false",
   })
@@ -93,6 +103,7 @@ test("a saved view keeps every filter and opens the same list", () => {
   const filters = filtersOf(params)
   assert.equal(filters.blocked, "true")
   assert.equal(filters.undeliverable, "true")
+  assert.equal(filters.tag_id, "tg_1,tg_2")
   const link = new URL(viewLink({ id: "v_1", filters } as unknown as SavedView), "http://localhost")
   assert.deepEqual(queryOf(link.searchParams), queryOf(params))
 })
@@ -102,6 +113,8 @@ test("an export asks for the filters without the order, or for the chosen people
   await assert.rejects(exportPeople({ id: ["ct_1", "ct_2"] }))
   const [all, chosen] = requests.splice(0)
   assert.equal(all.pathname, "/v1/contacts/export")
+  assert.deepEqual(all.searchParams.getAll("tag_id"), ["tg_1", "tg_2"])
+  all.searchParams.delete("tag_id")
   assert.deepEqual(Object.fromEntries(all.searchParams), {
     kind: "known",
     has_open: "true",
@@ -148,9 +161,44 @@ test("a checkbox without a value can be set to No, and an answer can be cleared"
   assert.deepEqual(saved, [false, true, null])
 })
 
+test("the picked tags have a chip each and are checked in the filter", async () => {
+  const html = await open("/contacts?tag_id=tg_2,tg_gone")
+  assert.match(html, /People tags: VIP club/)
+  assert.match(html, /People tags: Unknown/)
+  assert.doesNotMatch(html, /People tags: Partner/)
+  assert.match(html, /<label[^>]*for="people-tag-tg_1"/)
+  assert.match(html, /<label[^>]*for="people-tag-tg_2"/)
+})
+
+test("a tag can be taken off only when somebody chosen carries one", async () => {
+  const bar = (tag_ids: string[]) => {
+    const people = [{ id: "ct_1", blocked: false, tag_ids } as unknown as Contact]
+    const selection = { count: 1, has: () => true, stop: () => {} } as unknown as Selection
+    return render("/contacts", () => h(PeopleBulk, { people, selection }))
+  }
+  const button = (html: string) => html.match(/<button[^>]*>(?:(?!<\/button>).)*Remove tag<\/button>/s)?.[0] ?? ""
+  assert.match(button(await bar([])), /^<button[^>]*disabled/)
+  assert.doesNotMatch(button(await bar(["tg_1"])), /^<button[^>]*disabled=/)
+})
+
+test("tags are changed for 100 people at a time", async () => {
+  sent.length = 0
+  let tag: ReturnType<typeof useTagContacts> | undefined
+  await render("/contacts", () => {
+    tag = useTagContacts()
+    return null
+  })
+  const ids = Array.from({ length: 101 }, (_, i) => `ct_${i}`)
+  await assert.rejects(tag!.mutateAsync({ ids, tagId: "tg_1", on: true }))
+  assert.deepEqual(sent, [{ contact_ids: ids.slice(0, 100), add: ["tg_1"] }])
+})
+
 test("the selection bar says why more than 100 people cannot be exported", async () => {
   const bar = (n: number) => {
-    const people = Array.from({ length: n }, (_, i) => ({ id: `ct_${i}`, blocked: false }) as Contact)
+    const people = Array.from(
+      { length: n },
+      (_, i) => ({ id: `ct_${i}`, blocked: false, tag_ids: [] as string[] }) as unknown as Contact
+    )
     const selection = { count: n, has: () => true, stop: () => {} } as unknown as Selection
     return render("/contacts", () => h(PeopleBulk, { people, selection }))
   }

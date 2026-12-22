@@ -12,7 +12,7 @@ import { useContactSearch } from "@/features/contact/queries"
 import { useDebounced } from "@/hooks/use-debounced"
 import type { Contact } from "@/lib/api"
 
-function Picker({ exclude, onPick }: { exclude: string; onPick: (c: Contact) => void }) {
+export function PersonPicker({ exclude, onPick }: { exclude?: string; onPick: (c: Contact) => void }) {
   const { t } = useLingui()
   const nameOf = usePersonName()
   const [text, setText] = useState("")
@@ -62,7 +62,7 @@ export function MergeDialog({ target, onClose }: { target: Contact; onClose: () 
       description={<Trans>Pick the other entry for the same person.</Trans>}
       onClose={onClose}
     >
-      <Picker exclude={target.id} onPick={(c) => void navigate(`/contacts/${target.id}/merge/${c.id}`)} />
+      <PersonPicker exclude={target.id} onPick={(c) => void navigate(`/contacts/${target.id}/merge/${c.id}`)} />
     </PanelDialog>
   )
 }

@@ -44,6 +44,8 @@ import {
   type ClientSession,
   type ClientInfo,
   type ClientSessionInfo,
+  type ClientTranscript,
+  type ClientTranscriptCreate,
   type PageRatingCreate,
   type Rating,
   type Request,
@@ -101,6 +103,7 @@ export interface MessageInput {
 export interface ConversationInput extends MessageInput {
   subject?: string
   help_article_id?: string
+  proactive_message_id?: string
 }
 
 export interface HelpOptions {
@@ -433,6 +436,8 @@ export class YuvaClient {
       event: (message) => {
         if (message.type === "ready") this.#emit("connection", { state: "open", attempt: 0 })
         if (message.type === "inbox.updated" && this.#session) this.#session = { ...this.#session, inbox: message.data }
+        if (message.type === "contact.updated" && this.#session)
+          this.#session = { ...this.#session, contact: message.data }
         this.#emit("event", message)
         if (message.type === "conversation.removed") this.#emit("conversationRemoved", { id: message.data.id })
       },
@@ -490,6 +495,14 @@ export class YuvaClient {
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation> {
     const body: ClientRatingCreate = { rating, comment: comment?.trim() || undefined }
     return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/rating`, {
+      method: "POST",
+      json: body,
+    })
+  }
+
+  sendTranscript(conversationId: string, email?: string): Promise<ClientTranscript> {
+    const body: ClientTranscriptCreate = { email: email?.trim() || undefined }
+    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/transcript`, {
       method: "POST",
       json: body,
     })
@@ -687,9 +700,13 @@ export class YuvaClient {
     const headers = this.#idempotency(client_id)
     const page_url = page.page_url ?? undefined
     const page_title = page_url ? page.page_title : undefined
-    const help_article_id = page.help_article_id
+    const { help_article_id, proactive_message_id } = page
     if (files.length === 0)
-      return { method: "POST", headers, json: { body, subject, client_id, page_url, page_title, help_article_id } }
+      return {
+        method: "POST",
+        headers,
+        json: { body, subject, client_id, page_url, page_title, help_article_id, proactive_message_id },
+      }
     const fields: [string, string][] = []
     if (subject) fields.push(["subject", subject])
     if (body) fields.push(["body", body])
@@ -697,6 +714,7 @@ export class YuvaClient {
     if (page_url) fields.push(["page_url", page_url])
     if (page_title) fields.push(["page_title", page_title])
     if (help_article_id) fields.push(["help_article_id", help_article_id])
+    if (proactive_message_id) fields.push(["proactive_message_id", proactive_message_id])
     const boundary = `yuva-${client_id.replace(/[^\w-]/g, "").slice(0, 60)}-${client_id.length}`
     headers["Content-Type"] = `multipart/form-data; boundary=${boundary}`
     return { method: "POST", headers, body: multipart(fields, files, boundary) }

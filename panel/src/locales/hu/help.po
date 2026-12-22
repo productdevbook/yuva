@@ -193,6 +193,10 @@ msgstr "Cikkek, amelyeket ügyfeleid elolvasnak, mielőtt írnának neked."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Cikkek, amelyeket ügyfeleid elolvasnak, mielőtt írnának neked. Egyelőre semmi sem nyilvános."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Kérdezze meg „nem” után, mi hiányzott"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Csengő"
@@ -272,6 +276,15 @@ msgstr "Gyűjtemények"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "A gyűjtemények csoportosítják a cikkeket, hogy a látogatók böngészhessenek. A cikkek gyűjtemény nélkül is megmaradhatnak."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Hozzászólások"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Hozzászólások: {shown}. Megnyitás a postafiókban"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Gyűjtemény létrehozása"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Súgóközpont létrehozása"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Közzététel után az ügyfelek a nyilvános oldalon, a widgetben és az alkalmazásában találják meg."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Az ügyfelek többé nem látják ezt a cikket."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Minden keresés talált valamit."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Minden fordítás, a változataik és a számlálóik törlődnek."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Mindenki"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Hogyan állíthatom vissza a jelszavamat?"
 msgid "Icon"
 msgstr "Ikon"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "A képek címét nem lehet kitalálni, de nem privátak: akinek megvan a cím, megnyithatja a képet."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importálás"
@@ -518,6 +547,11 @@ msgstr "Az elmúlt 30 napban a szavazó olvasók {share} része találta hasznos
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Belül"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Belső"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "Logó URL-je"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Levél"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Legyen nyilvános"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Soronként egy útvonal. A csevegőwidget ott ajánlja ezt a cikket."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Az olvasók csak {0} része találta hasznosnak. Az olvasók közvetlenül az elolvasása után írtak neked."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Csak a csapatának?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Csak azok a csapattagok olvassák, akik látják ezt a postafiókot. Ügyfélnek nem küldhető el."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Webhely megnyitása"
@@ -702,6 +748,10 @@ msgstr "Webhely megnyitása"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Megnyitja mindenkinek?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Dugó"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "A cikk előnézete"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Nyilvános"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Nyilvános és belső"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Elolvasva, beszélgetés nélkül"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Az olvasók a közzétett példányt látják, amíg közzé nem teszed a módosításokat."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "A „nem” választ adó olvasók hozzászólást írhatnak. Visszajelzésként érkezik a postafiókba."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Javaslat oldalakon"
 msgid "Team"
 msgstr "Csapat"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Csak a csapat"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "A piszkozat megegyezik a közzétett példánnyal."
@@ -961,9 +1027,17 @@ msgstr "A migráció csak olvasási bejelentkezését újrahasználjuk."
 msgid "This article"
 msgstr "Ez a cikk"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Ez a cikk közzé van téve, ezért ezt csak a közzétételre jogosult tagok módosíthatják."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Ez a cikk túl hosszú az itteni összehasonlításhoz."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Ez a cikk nyilvános lesz."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Mit tettek az olvasók"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Mit olvasnak a látogatók"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Ki olvashatja"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

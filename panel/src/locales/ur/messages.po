@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# مضمون} other {# مضامین}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# تفویض شدہ گفتگو} other {# تفویض شدہ گفتگوئیں}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# منسلکہ} other {# منسلکات}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} نے آپ کو {role} کے طور پر مدعو کیا۔ دعوت {
 msgid "{by} over"
 msgstr "{by} سے اوپر"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} کیشے سے"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} گفتگوئیں آئیں، {finished} مکمل ہوئیں۔"
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {کوئی گفتگو نہیں۔} one {# گف�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# گفتگو} other {# گفتگوئیں}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# میل باکس} other {# میل باکس}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# پیغام} other {# پیغامات}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {سب سے طویل انتظار # منٹ سے ہے۔} other {سب سے طویل انتظار # منٹ سے ہے۔}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {یہ درخواست مزید # منٹ درست ہے۔} other {یہ درخواست مزید # منٹ درست ہے۔}}"
 
@@ -1296,6 +1307,10 @@ msgstr "{n} سے ستارہ ہٹایا گیا"
 msgid "{n} waiting for the customer"
 msgstr "{n} صارف کے منتظر"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · اب موجود نہیں"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} ہمیشہ کھلا شمار ہوتا ہے؛ چیٹ ونڈو کبھی نہیں کہتی کہ آپ دستیاب نہیں ہیں۔"
@@ -1413,6 +1428,10 @@ msgstr "{name} کے پاس ذاتی میل باکس ہیں۔ ہر ایک کے ب
 msgid "{name} paused itself"
 msgstr "{name} نے خود کو روک دیا"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} کلید مسترد کر رہا ہے"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} نے آپ سے پہلے جواب دیا۔"
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# قطار چھوڑ دی گئی ہے۔} other {# قط
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} کام نہیں کر رہا"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {ایجنٹ # اقتباس میں تلاش کرتا ہے} other {ایجنٹ # اقتباسات میں تلاش کرتا ہے}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{all} میں سے {sent} مکمل"
 msgid "{shown} of {all} shown"
 msgstr "{all} میں سے {shown} دکھائے گئے"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}، {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# فرد} other {# افراد}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · کوئی اور فائل چنیں"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} اپنے وقت کے قریب"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{month} میں {whole} میں سے {spent} خرچ ہوئے"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "اب تک {spent}۔ بجٹ ختم ہونے پر AI ایجنٹ {day} تک رک جاتا ہے۔"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} بند کر دیا گیا"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} کھلی"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "کل {total}، Yuva کے اپنے حساب سے۔"
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{max} میں سے {total}"
@@ -1804,6 +1843,10 @@ msgstr "{max} میں سے {total}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# گفتگو کا کوئی ذمہ دار نہیں} other {# گفتگوؤں کا کوئی ذمہ دار نہیں}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# مضمون پڑھا جانا باقی ہے۔} other {# مضامین پڑھے جانا باقی ہیں۔}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "جو کلائنٹ سائن ان نہیں کر سکتا وہ API کلید
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "جو کلائنٹ سائن ان نہیں کر سکتا وہ API کلید <0>Authorization: Bearer</0> کے طور پر بھیج سکتا ہے۔ <1>API کلیدوں</1> میں ایک بنائیں۔"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "کوئی شرط یا اصول نامکمل ہے۔ مکمل ہونے تک اسے بھیجا، دوبارہ شروع یا سامعین کے طور پر محفوظ نہیں کیا جا سکتا۔"
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "آپ کی Microsoft 365 تنظیم کی Conditional Access پالیسی اس سائن ان کی اجازت نہیں دیتی۔ اپنے ایڈمن سے اجازت دینے کا کہیں، یا اس کی جگہ میل باکس کی ایکسپورٹ فائل اپ لوڈ کریں۔"
@@ -2186,6 +2233,10 @@ msgstr "ایک رابطہ"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "رابطہ تبدیل ہوا"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "رابطے کو یہاں کے ہر اصول پر بھی پورا اترنا ہوگا۔ دن براڈکاسٹ کے ٹائم زون میں گنے جاتے ہیں۔"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "رابطہ حذف ہوا"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "ایک گفتگو"
 
@@ -2266,6 +2318,10 @@ msgstr "ایک گفتگو ٹریش میں منتقل کر دی گئی"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "ایک گفتگو ٹریش سے بحال کر دی گئی"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "گفتگو کی نقل ایک گھنٹے میں 3 بار بھیجی جا سکتی ہے۔ بعد میں دوبارہ کوشش کریں۔"
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "ایک پیغام نہیں پہنچایا جا سکا"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "رابطے کا پیغام، یا کسی اور کا جواب یا نوٹ۔"
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "ایک پیغام میں زیادہ سے زیادہ 10 فائلیں آ سکتی ہیں، اس لیے {from} کی تمام فائلیں شامل نہیں ہوئیں۔"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ایک پیغام میں زیادہ سے زیادہ 3 مضامین جا سکتے ہیں۔"
@@ -2550,6 +2610,12 @@ msgstr "آپ کی پروڈکٹ کا وہ حصہ جس پر صارفین انحص�
 msgid "a passkey"
 msgstr "ایک پاس کی"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "فرد کا ایک ٹیگ حذف کر دیا گیا"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ہر جزو کے ساتھ ایک فیصد۔"
@@ -2589,6 +2655,10 @@ msgstr "ایک پراپرٹی میں زیادہ سے زیادہ 20 فنلز ہو
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "\"نیا کیا ہے\" کی ایک شائع شدہ اندراج حذف کر دی گئی"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "ایک سوال"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "جس قطار کا ایڈریس کسی معلوم فرد کا ہو وہ 
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "اسے ایک اصول بھیجتا ہے، لیکن API کی یا ایجنٹ نے اس کا متن آخری بار محفوظ کیا؛ یہ اس وقت تک روکا رہتا ہے جب تک مالک یا ایڈمن اسے محفوظ نہ کرے۔"
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "ایک اصول ایسا براڈکاسٹ استعمال کرتا ہے جو حذف ہو چکا یا کلکس کی ٹریکنگ کے بغیر بھیجا گیا۔ کوئی اور منتخب کریں۔"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ایک اصول پہلے کا ایسا براڈکاسٹ استعمال کرتا ہے جو حذف ہو چکا ہے یا 400 دن سے زیادہ پہلے مکمل ہوا تھا، یا فرد کا ایسا ٹیگ جو حذف ہو چکا ہے۔"
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "ایک محفوظ فائل اب موجود نہیں۔ اسے ہٹائیں، پھر جواب یا میکرو دوبارہ داخل کریں۔"
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "شیڈول کی گئی میل بھیجی نہیں جا سکی"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "اسنوز کی گئی گفتگو واپس آتی ہے"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "اس مسودے کا ایک ماخذ واپس لے لیا گیا"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "1 سے 10,000,000 تک پورا عدد"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "واپس لی گئی دعوت کا لنک کام کرنا بند کر دیتا ہے۔ قبول شدہ دعوت اس فہرست سے نکل جاتی ہے اور فرد ممبرز میں نظر آتا ہے۔"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "ایک ورک اسپیس میں زیادہ سے زیادہ {MAX_TAGS} ٹیگ ہوتے ہیں۔ جو اب استعمال میں نہیں اسے حذف کریں۔"
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "ایک ورک اسپیس میں زیادہ سے زیادہ 100 آٹومیشن اصول ہو سکتے ہیں۔ پہلے ایک حذف کریں۔"
@@ -2803,14 +2893,26 @@ msgstr "ورک اسپیس آپ کی ٹیم، ان باکسز اور گفتگوؤ
 msgid "A ZIP file with everything you hold about this person."
 msgstr "ایک ZIP فائل جس میں اس شخص کے بارے میں آپ کے پاس موجود سب کچھ ہے۔"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "ایک ZIP فائل۔ اسپام، ردی، ذاتی میل باکس اور مسودے شامل نہیں؛ منسلکات کے صرف نام ہیں۔"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "تعارف"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "1,000 گفتگوؤں کے لیے تقریباً {low} سے {high}"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "{end} تک تقریباً مکمل"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "ایک مضمون کے بارے میں"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "قبول شدہ جواب"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "سرگرمی"
 msgid "Activity in a conversation I follow"
 msgstr "میری فالو کی گئی گفتگو میں سرگرمی"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "سرگرمی کے اصول"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "شامل کریں"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "زبان شامل کریں"
 
@@ -2981,6 +3092,11 @@ msgstr "فرد شامل کریں"
 msgid "Add a person"
 msgstr "شخص شامل کریں"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "پیشگی پیغام شامل کریں"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "پروڈکٹ شامل کریں"
@@ -2988,6 +3104,10 @@ msgstr "پروڈکٹ شامل کریں"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Streamable HTTP ٹرانسپورٹ اور سرور URL کے ساتھ ریموٹ سرور شامل کریں۔ کئی کلائنٹس ایسی کنفیگریشن لیتے ہیں:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "اصول شامل کریں"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "نوٹ شامل کریں"
 msgid "Add one so customers can write to {name}."
 msgstr "ایک شامل کریں تاکہ صارفین {name} کو لکھ سکیں۔"
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "ٹیگ شامل کریں یا ہٹائیں"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "شریک شامل کریں"
@@ -3159,6 +3284,11 @@ msgstr "شریک شامل کریں"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "فرد کے ٹیگ شامل کریں"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "جواب شامل کریں"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "سبسکرائبر شامل کریں"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "ٹیگ شامل کریں"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "متن شامل کریں"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "سنگل سائن آن کے لیے ڈومین {domain} شامل کیا"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "ای میل سے بھیجے گئے جوابات کے آخر میں شامل ہوتا ہے، ہر پروڈکٹ کے لیے۔ چیٹ کے جوابات اور نوٹس میں یہ نہیں ہوتا۔"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "داخل کرنے پر یہ پیغام میں شامل ہو جاتی ہیں۔ فائلیں فوراً شامل اور ہٹائی جاتی ہیں۔"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "شامل کرنا اور ہٹانا فوراً نافذ ہوتا ہے؛ ٹیم میں زیادہ سے زیادہ 500 ممبرز ہو سکتے ہیں۔"
@@ -3315,6 +3460,7 @@ msgstr "شامل کرنا اور ہٹانا فوراً نافذ ہوتا ہے؛ 
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "رضامندی کی تاریخ"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "AI ایجنٹ"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "ٹیب پس منظر میں ہو تو مجھے آگاہ کریں"
@@ -3539,6 +3697,10 @@ msgstr "سب ٹھیک"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "تمام درآمدات"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "تمام ان باکس"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "ای میل ایڈریس، فون نمبر یا ویب ایڈریس۔"
 msgid "an e-mailed code"
 msgstr "ای میل سے آیا کوڈ"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "ایک ترمیم شدہ مسودہ منتظر ہے۔ پہلے اسے بھیجیں یا رد کریں۔"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "خالی ٹوکن فیلڈ موجودہ ٹوکن کو برقرار رکھتی ہے۔"
@@ -3890,6 +4056,14 @@ msgstr "ایک https تصویر۔"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "اس مدد مرکز میں ایک امپورٹ پہلے سے چل رہی ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "ایک ان باکس میں زیادہ سے زیادہ {most} متن ہو سکتے ہیں۔"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "ایک ان باکس میں زیادہ سے زیادہ {MAX_SAVED} محفوظ شدہ سامعین ہوتے ہیں۔ پہلے ایک حذف کریں۔"
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "کسی اور صفحے نے یہ ڈومین پہلے تصدیق کیا �
 msgid "Another person already has this e-mail address."
 msgstr "یہ ای میل پتہ پہلے ہی کسی اور فرد کا ہے۔"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "اس ان باکس کے کسی اور محفوظ شدہ سامعین کا یہی نام ہے۔"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "ایک اور محفوظ شدہ جواب پہلے ہی یہ شارٹ کٹ استعمال کرتا ہے۔"
@@ -4069,6 +4247,10 @@ msgstr "کوئی اور اسٹیٹس صفحہ یہ پتہ پہلے ہی استع
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "کسی اور اسٹیٹس صفحے نے یہ ڈومین پہلے ہی تصدیق کر لیا ہے۔ ایک نام صرف ایک صفحہ رکھ سکتا ہے۔"
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "ایک اور ٹیگ کا یہی نام پہلے سے ہے۔"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "کسی دوسری ٹیم کا نام پہلے سے یہی ہے۔"
 msgid "Another team already uses this handle."
 msgstr "ایک اور ٹیم پہلے ہی یہ ہینڈل استعمال کرتی ہے۔"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "اس ورک اسپیس میں ایک اور آزمائش چل رہی ہے۔ اس کے ختم ہونے کا انتظار کریں۔"
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "ایک اور ورک اسپیس نے {name} کے ایڈریس کی مل�
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "ایک اور ورک اسپیس نے یہ پتہ بعد میں ثابت کیا"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "جواب"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "گفتگوؤں کا ان کے ان باکسز میں جواب دیتا �
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "جب مالک غیر موجود ہو تو {name} کو بھیجی گئی ای میل کا جواب دیتا ہے۔"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "آپ کے مدد مرکز اور اپنے متن سے، آپ کی اپنی Claude یا OpenAI کلید کے ساتھ سوالوں کے جواب دیتا ہے۔"
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "کوئی بھی"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API چینل"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "{address} پر براہ راست پہنچی، {verifiedAt}۔"
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "فارورڈنگ کے ذریعے پہنچی، {verifiedAt}۔"
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "مضمون"
 
@@ -4441,6 +4640,10 @@ msgstr "فہرست کے افراد اور سبسکرائبرز کے طور پر"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "جیسے بھیجا گیا"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "پہلے گاہکوں سے پوچھیں"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "زیادہ سے زیادہ 20 زمرے؛ ہٹائے گئے زمرے کی
 msgid "At most 20 conditions."
 msgstr "زیادہ سے زیادہ 20 شرائط۔"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "زیادہ سے زیادہ 20 پیشگی پیغامات۔ دوسرا شامل کرنے کے لیے ایک حذف کریں۔"
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "زیادہ سے زیادہ 200 حروف۔"
@@ -4738,6 +4946,10 @@ msgstr "زیادہ سے زیادہ 50 فیلڈز۔ حذف شدہ فیلڈ کی �
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "زیادہ سے زیادہ 50 فیلڈز۔ رابطے حذف شدہ فیلڈ کی قدریں عام اوصاف کے طور پر رکھتے ہیں۔"
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "زیادہ سے زیادہ 50 زبانیں۔"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "فائل منسلک کریں"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "فائلیں منسلک کریں"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "منسلکات"
@@ -4957,6 +5172,10 @@ msgstr "خراب، صفر سے کم"
 msgid "Bcc"
 msgstr "Bcc"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "دوستانہ اور مختصر رہیں۔ رقم کی واپسی کا ہر سوال ٹیم کو سونپیں۔"
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "سگنل"
@@ -4988,6 +5207,10 @@ msgstr "جوڑنے سے پہلے"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "بھیجنے سے پہلے"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "پڑھا جا رہا ہے"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "کسی میل باکس یا ہیلپ ڈیسک کی ہسٹری لائیں
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "براڈکاسٹس کے لیے منظوری ضروری ہے"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "براڈکاسٹس ان پتوں کو چھوڑ دیتے ہیں۔ {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "جن براڈکاسٹس نے اسے استعمال کیا ان کی نقل برقرار رہتی ہے۔"
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "لیبل کے لحاظ سے"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "زبان کے لحاظ سے"
 
@@ -5391,6 +5620,7 @@ msgstr "بھیج سکتا ہے"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "بھیج سکتا ہے"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "رفتار بدلیں"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "اس فارورڈنگ کو نیچے کے پتے پر بدلیں، تاکہ {address} کی میل {provider} کے بجائے Yuva تک پہنچے۔"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "بجٹ تبدیل کریں"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "{name} کی حالت تبدیل کریں"
@@ -5690,6 +5925,7 @@ msgstr "چینل کی کی"
 msgid "Channel that cannot send"
 msgstr "ایسا چینل جو بھیج نہیں سکتا"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "چینلز اور ان باکسز"
 msgid "Channels by product"
 msgstr "پروڈکٹ کے لحاظ سے چینلز"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "چارٹ"
@@ -5759,6 +5996,10 @@ msgstr "DNS جانچیں اور دستخط شروع کریں"
 msgid "Check every"
 msgstr "جانچ ہر"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "ماخذ سے ملانا"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "ابھی جانچیں"
@@ -5774,6 +6015,11 @@ msgstr "جانچیں کہ کوئی فلٹر یا ایڈمن اصول دوسرے 
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "جانچیں کہ فارورڈنگ کا پتہ بالکل وہی ہے جو اوپر ہے۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "کنکشن دیکھیں"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "منتخب کریں کہ اس پروڈکٹ کی گفتگوؤں کا جو
 msgid "Chosen when mapping"
 msgstr "میپنگ کے وقت منتخب ہوتا ہے"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Claude ورک اسپیس ID"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "کلک کیا"
 msgid "Clicked"
 msgstr "کلک کیا"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "براڈکاسٹ میں کلک کیا"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "لنک پر کلک کیا"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "ڈیزائن پر کلکس"
@@ -6009,14 +6267,18 @@ msgstr "گھڑیاں {date} کو بدلتی ہیں؛ اوقات مقامی وق�
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "بند کریں"
@@ -6131,6 +6393,7 @@ msgstr "آئیڈیاز جمع کریں"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "رنگ"
 
@@ -6236,6 +6499,7 @@ msgstr "جزو حذف ہو گیا"
 msgid "Components"
 msgstr "اجزا"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "اپنے پتے کی تصدیق کی"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "جوڑیں"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "اسسٹنٹ جوڑیں"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Claude یا OpenAI کنیکٹ کریں"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "پہلے Claude یا OpenAI کنیکٹ کریں۔"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "مواد"
 msgid "Continue"
 msgstr "جاری رکھیں"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "صرف تب آگے بڑھیں جب آپ نے ابھی خود اس ڈیوائس پر یہ سائن ان شروع کیا ہو۔ اگر نہیں، تو اسے مسترد کریں: ممکن ہے کوئی دوسری ایپ خود کو یہ ایپ ظاہر کر رہی ہو۔"
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "منتقلی جاری رکھیں"
@@ -6503,6 +6783,7 @@ msgstr "نئی میل کے ساتھ جاری رکھیں"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "آزمانے کے لیے گفتگو"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "امپورٹ کے بعد جن گفتگوؤں میں کسی نے نہیں
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "ہدف سے آگے گفتگوئیں"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "شروع ہونے والی گفتگوئیں: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "{provider} کاپی ہو رہا ہے"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "دوبارہ کنیکٹ ہونے پر کاپی وہیں سے جاری رہتی ہے جہاں رکی تھی۔"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "لاگت"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "لاگت کا اندازہ فی گفتگو تین جوابوں کے لیے ہے، اس ان باکس کی معلومات کی مقدار اور زبان کے مطابق۔"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "بھیجی نہیں جا سکی"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "بنائیں"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "{name} پر کلید بنائیں"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "تجزیاتی برآمد بنائی"
 msgid "Created an export of a contact's data"
 msgstr "ایک رابطے کے ڈیٹا کی برآمد بنائی"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "گفتگوؤں کی برآمد بنائی"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "بنانے والا"
@@ -6996,6 +7299,7 @@ msgstr "صارف"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "گاہک"
 
@@ -7007,9 +7311,17 @@ msgstr "صارفین ابھی اسے نہیں دیکھ سکتے۔"
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "صارفین کو وہی ملتا ہے جو وہ لکھتے ہیں، پہلے کوئی اس کا جائزہ نہیں لیتا۔"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "گاہکوں کو بتایا جا سکتا ہے"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "ایک بار فعال ہونے پر صارفین وہاں بندش کے بارے میں پڑھتے ہیں"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "گاہک اسے ایجنٹ کے پیغامات کے ساتھ AI کے نشان کے ساتھ دیکھتے ہیں۔"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "صارفین صفحے پر یہ حالتیں دیکھتے ہیں۔ ما�
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "صارفین یہ نام چیٹ، آپ کی ایپس اور ای میلز میں دیکھتے ہیں۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "جن گاہکوں کی زبان فہرست میں نہیں، وہ اوپر والا متن پڑھتے ہیں۔"
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "گاہک چیٹ، ایپ یا ای میل سے لکھتے ہیں؛ ریٹنگ، تفویض اور SLA یہاں کام کرتے ہیں۔"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "گاہکوں کے پیغامات ایک دن میں اس کا پانچواں حصہ، {share}، استعمال کر سکتے ہیں؛ آج {today} استعمال ہوئے۔"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "گاہکوں کے پیغامات نے آج کا حصہ {share} ختم کر دیا ہے، اس لیے انہیں {until} تک AI جواب نہیں ملے گا۔ ممبرز جو شروع کرتے ہیں وہ جاری رہتا ہے۔"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "کارکردگی میں کمی"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "تاخیر: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "نمائندے"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "نمائندے"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "نمائندے"
 msgid "Delete"
 msgstr "حذف کریں"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "«{name}» حذف کریں؟"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "”{title}“ حذف کریں؟"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "{0} حذف کریں؟"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "منتخب لوگوں ({n}) کو حذف کریں؟"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "منتخب سبسکرپشنز ({n}) حذف کریں؟"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "ٹیگ {0} حذف کریں؟"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "متن حذف کریں"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "ویو {name} حذف کریں؟"
@@ -7471,9 +7819,11 @@ msgstr "{name} میں اپنے ذاتی میل باکسز حذف کریں؟"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "ایک گفتگو مستقل طور پر حذف کر دی گئی"
 msgid "Deleted a DKIM key"
 msgstr "ایک DKIM کلید حذف کی"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "گفتگوؤں کی برآمد حذف کی"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} نے {date} کو حذف کی"
@@ -7519,6 +7873,7 @@ msgstr "{until} کو مستقل طور پر حذف ہو جائے گی"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "حذف شدہ ان باکس"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "کثافت"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "مسترد کریں"
 
@@ -7676,6 +8032,7 @@ msgstr "ڈیولپرز"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "ڈیوائس"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS ابھی اوپر کے نام پر اس کلید کے ساتھ جو�
 msgid "Do not send"
 msgstr "نہ بھیجیں"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "یہاں راز نہ لکھیں: کوئی گاہک ایجنٹ سے انہیں دہروا سکتا ہے۔"
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "{since} سے بند"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ڈاؤن لوڈ"
 
@@ -7946,6 +8308,10 @@ msgstr "چھوڑی گئی قطاریں ڈاؤن لوڈ کریں"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ایک رابطے کے ڈیٹا کی برآمد ڈاؤن لوڈ کی"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "گفتگوؤں کی برآمد ڈاؤن لوڈ کی"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "مسودہ محفوظ ہوا"
 msgid "Draft text"
 msgstr "مسودے کا متن"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "AI سے مسودہ"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "مسودے"
@@ -8025,6 +8397,10 @@ msgstr "قطار کو اس کے ہینڈل سے گھسیٹیں، یا اس کا 
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "قطار کو اس کے ہینڈل سے گھسیٹیں، یا اس کا مینو استعمال کریں؛ سوئچ اصول کو فوراً آن یا آف کرتا ہے۔ زیادہ سے زیادہ 100۔"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "قطار کو اس کے ہینڈل سے گھسیٹیں، یا اس کا مینو استعمال کریں۔ جب ایک صفحے کے لیے کئی پیغامات موزوں ہوں تو وہ پہلا دکھائی دیتا ہے جس کا وقت پورا ہو چکا ہو۔"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "ای میل سبسکرائبرز"
 msgid "E-mail subscribers are off"
 msgstr "ای میل سبسکرائبرز بند ہیں"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "نقل ای میل کریں"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "نقل ای میل کریں…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "ای میل ویو"
@@ -8190,6 +8574,10 @@ msgstr "ہر نقطہ ایک ممبر ہے: مزید دائیں کا مطلب ز
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ہر ایک اپنے پتے کے لیے اپنے ان باکس کے ای میل چینل میں جاتی ہے، ورنہ اس ان باکس کے سب سے پرانے ای میل چینل میں، تاکہ جوابات صارف تک پہنچیں۔ ای میل چینل کے بغیر ان باکس انہیں صرف تاریخ کے طور پر رکھتا ہے۔"
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "ہر ان باکس کا اپنا ایجنٹ ہے، جو صرف اسی ان باکس کی معلومات سے جواب دیتا ہے۔"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "پچھلی ای میلز جو یہاں سب کو پہلے ہی مل چک
 msgid "Earlier thread"
 msgstr "پرانا تھریڈ"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "کفایتی"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "پرانا تھریڈ"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "ترمیم کریں"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "{0} میں ترمیم کریں"
@@ -8295,6 +8692,7 @@ msgstr "{0} میں ترمیم کریں"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "{name} میں ترمیم کریں"
 
@@ -8456,9 +8854,17 @@ msgstr "ہوسٹ کا نام یا IP پتہ درج کریں۔"
 msgid "Enter a host name or IP address."
 msgstr "ہوسٹ کا نام یا IP پتہ درج کریں۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "نام درج کریں۔"
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "MB میں سائز درج کریں، مثلاً 10۔"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "کم از کم 3 حروف کا عنوان درج کریں۔"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "پہلے Google Play پر موجود ورژن درج کریں، یا ا�
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1 سے 36,500 تک پورے دن درج کریں۔"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "{least} سے {most} تک پورے ڈالر درج کریں۔"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "اندراج: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "ماحول"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "یورپی یونین"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "ہر کھلی بحث کا جواب ہے۔"
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "باقی تمام براؤزرز اور آلات سے سائن آؤٹ ہو جائیں گے۔ یہ آلہ سائن اِن رہے گا۔"
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "باقی تمام براؤزرز اور ڈیوائسز، اور ہر ورک اسپیس میں آپ کی سائن ان ایپس بھی سائن آؤٹ ہو جاتی ہیں۔ یہ سائن ان رہتی ہے۔"
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "ہر سال"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "سب"
 
@@ -8720,6 +9136,10 @@ msgstr "سب کی پوسٹس فوراً شائع ہوتی ہیں، سوائے ا
 msgid "Everything"
 msgstr "سب کچھ"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "سب کچھ ایک ہی درخواست میں آ جاتا ہے"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "اس ورک اسپیس کا سب کچھ ہر ممبر کے لیے حذف ہو جاتا ہے، اور اس کے ویجیٹس، ایپس، ای میل پتے اور API کلیدیں فوراً کام کرنا بند کر دیتی ہیں۔"
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "{ends} ختم ہو گیا"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "میعاد ختم: {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "میعاد"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "برآمد کریں"
 
@@ -8784,6 +9206,11 @@ msgstr "تمام نتائج برآمد کریں (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "تمام نتائج برآمد کریں"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "گفتگوئیں ان کے پیغامات سمیت برآمد کریں"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "رابطوں کے رضامندی ریکارڈ برآمد کیے"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "فہرست {name} کے رضامندی ریکارڈ برآمد کیے"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "برآمدات"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "فائل"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "فائل اور رضامندی"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "فائلیں 7 دن بعد حذف ہو جاتی ہیں، اور کسی شخص، گفتگو یا پیغام کے مستقل حذف ہونے پر اس سے پہلے۔"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "فائلیں ابھی اپ لوڈ ہو رہی ہیں۔ مکمل ہونے تک ایڈیٹر کھلا رہتا ہے۔"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "جواب محفوظ ہونے کے بعد فائلیں شامل کی جا سکتی ہیں: اس میں ترمیم کریں۔"
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "پہلا جواب"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "پہلے جواب کا وسطانیہ"
 msgid "First rows of the file"
 msgstr "فائل کی پہلی قطاریں"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "پہلی بار دیکھا گیا"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "پہلی بار {since} دیکھا گیا"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "ہمیشہ کے لیے"
 msgid "Form"
 msgstr "فارم"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "فارمیٹ"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "جمعہ"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "از"
@@ -9478,6 +9930,10 @@ msgstr "بلاک شدہ رابطے سے"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "From پتہ (اختیاری)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "AI کے مسودے سے"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google نے تصدیقی کوڈ بھیجا"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "ملا مگر کسی چیز پر کلک نہیں کیا"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "سلام"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "زبان کے لحاظ سے سلام"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "خودکار تفویض کے حوالے کریں"
 msgid "Handed over"
 msgstr "سونپ دیا گیا"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "ٹیم کو سونپ دیا گیا"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "ذاتی میل باکس {inbox} کو {next} کے سپرد کر دیا گیا"
@@ -9780,6 +10251,10 @@ msgstr "ہینڈل"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "ہینڈل"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "سونپنے کا متن"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "مدد کے مضامین"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "مدد مرکز"
@@ -10025,6 +10501,10 @@ msgstr "گھنٹے"
 msgid "Hours"
 msgstr "اوقات"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "{name} ڈیٹا کیسے سنبھالتا ہے"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "ضم کرنے کے بعد {name} کیسا نظر آئے گا"
@@ -10099,6 +10579,10 @@ msgstr "اس کے پیغامات کیسے نظر آتے ہیں"
 msgid "How late it may be"
 msgstr "کتنی تاخیر ہو سکتی ہے"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} اسے کتنے عرصے رکھتا ہے"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "بند گفتگوئیں، اٹیچمنٹس اور خام ای میلز کتنی دیر رکھی جاتی ہیں۔ صرف مالکان اسے تبدیل کرتے ہیں۔"
@@ -10118,6 +10602,10 @@ msgstr "آپ کے تصدیق شدہ ڈومینز کے افراد یہاں کیس
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "جوابات کیسے جائیں؟"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "ایجنٹ کا لہجہ کیسا ہو، اور کون سے موضوعات وہ ہمیشہ ٹیم کو سونپے۔"
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "میں {inboxName} سے {listName} کے بارے میں ای میلز ل
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "میں جواب دوں گا"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "میں نے یہ ٹیم کو بھیج دیا ہے۔ یہاں ایک شخص جواب دے گا۔"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "اوپر درآمد شدہ تاریخ · نیچے Yuva میں نیا"
 msgid "Imported history removed"
 msgstr "درآمد شدہ تاریخ ہٹا دی گئی"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "ٹیگز کے بغیر درآمد ہوا، درآمد شروع کرنے والے کو رابطہ نظر نہیں آتا"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "درآمد ہو رہا ہے"
@@ -10437,6 +10933,11 @@ msgstr "ایک گھنٹے میں"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "API permissions میں اجازت شامل کریں: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All۔ Microsoft Graph سے offline_access بھی شامل کریں۔"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "کاروباری اوقات میں"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Zoho Mail میں Settings › Mail accounts › IMAP access کھولیں
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "ان باکس"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "{name} کا ان باکس"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "منسلکات شامل کریں"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "اندرونی نوٹس شامل کریں"
 
@@ -10667,6 +11171,10 @@ msgstr "آج اب تک شامل ہے؛ جن دنوں سے موازنہ ہے وہ
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "متغیر داخل کریں"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "متن شامل کریں"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "سرور VS Code میں انسٹال کریں؛ یہ سرور کا صف�
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "انسٹالیشن"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "ہدایات"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "اندرونی"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "اندرونی مضمون"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP پتہ"
 msgid "is"
 msgstr "ہے"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "اس کے بعد ہے"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "ان میں سے ایک ہے"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "اس سے پہلے ہے"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "پچھلے … دنوں میں ہے"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "سے کم ہے"
 msgid "is more than"
 msgstr "سے زیادہ ہے"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "ان میں سے کوئی نہیں ہے"
@@ -10784,6 +11318,10 @@ msgstr "ان میں سے کوئی نہیں ہے"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "نہیں ہے"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "پچھلے … دنوں میں نہیں ہے"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "اس نے ایسی رسائی بھی مانگی جو یہاں آپ کا 
 msgid "It answers normally again"
 msgstr "یہ دوبارہ معمول کے مطابق جواب دیتا ہے"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "یہ آپ کی سائن ان کی ہوئی دوسری ایپس کو سائن آؤٹ بھی کر سکتی ہے۔"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "یہ ہمیشہ آپ کا نام، تصویر، زبان، ٹائم زون، دستیابی اور اطلاعات دیکھ اور بدل سکتی ہے، اور آپ کی ورک اسپیسز، دستخط، بھیجنے کے پتے اور سائن ان ایپس دیکھ سکتی ہے۔"
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "یہ آپ کے نام سے بغیر جائزے کے صارفین کو ای میل اور چیٹ جوابات بھیج سکتا ہے۔"
@@ -10860,6 +11406,10 @@ msgstr "یہ آپ کی منتخب کردہ فہرستوں کے سبسکرائب�
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "اس کا ایسا کوئی ای میل چینل نہیں جو بھیج سکے، اس لیے فارم پر سائن اپ کرنے والے غیر تصدیق شدہ انتظار کرتے ہیں اور کسی کو خوش آمدید میل نہیں ملتی۔"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "اس میں 10 فائلیں ہیں، جو زیادہ سے زیادہ حد ہے۔ دوسری شامل کرنے کے لیے ایک ہٹائیں۔"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "یہ فہرست کے آخر میں شامل ہوتا ہے اور آن ہو جاتا ہے۔"
@@ -10871,6 +11421,10 @@ msgstr "یہ فہرست کے آخر میں شامل ہوتا ہے؛ دوسروں
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "یہ موجودہ پروجیکٹ میں آپ کے لیے شامل ہو جاتا ہے۔ ہر پروجیکٹ کے لیے <0>--scope user</0> شامل کریں، یا <2>.mcp.json</2> میں شیئر کرنے کے لیے <1>--scope project</1>۔"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "یہ یہاں نقل ہوتا ہے۔ محفوظ شدہ سامعین کا نام بدلنے یا حذف کرنے سے کوئی براڈکاسٹ نہیں بدلتا۔"
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "یہ {offNames} میں بند ہے؛ وہاں ریٹنگز نہیں آت
 msgid "It is removed from every conversation."
 msgstr "یہ ہر گفتگو سے ہٹا دیا جاتا ہے۔"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "یہ تمام افراد اور محفوظ کردہ ویوز سے ہٹ جاتا ہے۔ جن قواعد میں یہ ہے وہ ناکام ہوتے ہیں، اور جن براڈکاسٹس کے سامعین میں یہ ہے وہ آپ کے بدلنے تک نہیں بھیجے جاتے۔"
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "اب یہ آپ کا ہے"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "یہ یہاں منتخب کردہ فہرستیں، شرائط، اصول اور زبانیں اس ان باکس کے دوسرے براڈکاسٹس کے لیے رکھتا ہے۔"
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "اسے اسی ممبر کے براؤزر میں ختم ہونا چاہی
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "اس کے لیے آرکائیو نہ ہوئی ایک عوامی لسٹ اور بھیج سکنے والا ایک چینل چاہیے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "اس کے لیے اکاؤنٹ، فیصلہ یا کارروائی درکار ہے۔"
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "اس کا رضامندی کا ریکارڈ اس کے ساتھ حذف ہ�
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "اس کی تاریخ حذف ہو جاتی ہے۔ جن واقعات نے اس کا ذکر کیا تھا وہ اب نہیں کرتے۔"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "اس کی فہرستیں ضائع ہو جائیں گی: یہ ای میل فہرستوں کو نہیں بھیجی جاتی۔"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "اس کا لاگ اس کے ساتھ جاتا ہے۔ جو وہ پہلے ہی بدل چکا وہ گفتگوؤں میں رہتا ہے۔"
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "سب کچھ رکھیں"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "میرا رکھیں"
 
@@ -11127,6 +11698,10 @@ msgstr "صرف نام رکھیں"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "حل ہونے تک اسٹیٹس پیج کو تازہ رکھیں"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "متن رکھیں"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "نیک تمناؤں کے ساتھ،"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "افراد کی اقسام"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "معلومات"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "لیبلز گفتگوؤں کو موضوع کے لحاظ سے ترتیب 
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "پچھلے 6 مہینے"
 msgid "Last 7 days"
 msgstr "پچھلے 7 دن"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "آخری بار سرگرم"
@@ -11385,6 +11969,7 @@ msgstr "آخری سرگرمی"
 msgid "Last change by {by}."
 msgstr "آخری تبدیلی {by} کی طرف سے۔"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "آخری بار جانچا گیا"
@@ -11405,6 +11990,10 @@ msgstr "آخری جانچ {last}۔"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "آخری دن"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "آخری خرابی ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "آخری اپ ڈیٹ"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "آج بعد میں"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "تازہ ترین سرگرمی"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "آخری صفحہ"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "خالی ہو تو ہر ان باکس جو آپ دیکھ سکتے ہیں
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "خالی ہو تو کی منسوخ ہونے تک کام کرتی ہے۔"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "خالی چھوڑنے پر Yuva کا اپنا متن گاہک کی زبان میں استعمال ہوتا ہے۔"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "کسی خیال سے منسلک کریں"
 msgid "Link to an incident"
 msgstr "واقعے سے منسلک کریں"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "آپ کے رازداری صفحے کا لنک"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "منسلک"
@@ -11797,6 +12399,10 @@ msgstr "لسٹ"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "لسٹ آرکائیو ہوئی"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "زیادہ سے زیادہ 10 صفحات درج کریں۔"
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "سب سے طویل:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "ظاہری شکل"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "ان کا ورژن دیکھیں"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "<0>{address}</0> پر آنے والی میل اب اس ورک اسپیس
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "اس پتے کی میل باؤنس ہوئی یا اسپام رپورٹ ہوئی، اس لیے اسے شامل نہیں کیا جا سکتا۔"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "اس پتے پر بھیجی گئی میل واپس آئی یا اسپام کے طور پر رپورٹ ہوئی، اس لیے نقل نہیں بھیجی گئی۔"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "صرف MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "صرف MCP: اس ورک اسپیس کے اسسٹنٹ ٹولز۔"
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "پیغام"
@@ -12558,6 +13174,10 @@ msgstr "پیغام"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "پیغام کا بلاک"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "زبان کے لحاظ سے پیغام"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "پیغام کی قسم"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "پیغامات"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "پہلے بھیجے گئے پیغامات میں ان کی نقل برقرار رہتی ہے۔"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "ہدف سے چوک رہا ہے"
 msgid "Mobile app"
 msgstr "موبائل ایپ"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "ماڈل"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "زیر نگرانی"
@@ -12749,6 +13380,10 @@ msgstr "مانیٹرز"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "ماہانہ"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "ماہانہ بجٹ"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "میرے ٹکٹ کی ای میل نہیں آئی؛ کب آئے گی؟"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "میرے ٹکٹ کی ای میل نہیں آئی؛ کب آئے گی؟"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "میرے ٹکٹ کی ای میل نہیں آئی؛ کب آئے گی؟"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "نام اور لوگو"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "نام اور ظاہری شکل"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "نام اور ماڈل"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "کبھی مالک نہیں؛ ممبر کا کردار بعد میں ان
 msgid "Never runs; keeps its place in the list."
 msgstr "کبھی نہیں چلتا؛ فہرست میں اپنی جگہ رکھتا ہے۔"
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "نئی سبسکرپشنز"
 msgid "New subscriptions a day"
 msgstr "روزانہ نئی سبسکرپشنز"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "نیا ٹیگ"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "نئی ٹیم"
@@ -13490,6 +14139,7 @@ msgstr "اب چنیں وہ کہاں جائیں۔"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "نہیں"
@@ -13503,9 +14153,21 @@ msgstr "کسی {provider} اکاؤنٹ کا یہ سب ڈومین نہیں۔ اپ
 msgid "No activity in this period"
 msgstr "اس مدت میں کوئی سرگرمی نہیں"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "AI کا کوئی مسودہ نہیں آیا۔ دوبارہ کوشش کریں۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "AI کا مسودہ نہیں: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "جواب نہیں"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "فراہم کنندہ سے جواب نہیں ملا"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "ابھی کوئی API کی نہیں۔"
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "اس پلان میں API نہیں"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "کوئی ایپ سائن ان نہیں ہے۔"
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "کوئی خودکار میل کھلی نہیں ہے۔"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "کوئی بلاک کیا ہوا پتہ نہیں"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "اس ان باکس کا کوئی براڈکاسٹ ابھی تک کلکس کی ٹریکنگ کے ساتھ نہیں بھیجا گیا، اس لیے کسی کے کلکس معلوم نہیں۔"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "ابھی کوئی چینل نہیں"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "ابھی کوئی چینل نہیں۔"
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "کوئی گفتگو نہیں"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "یہاں کوئی گفتگو نہیں۔"
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "اس مدت میں کوئی گفتگو نہیں"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "ان فلٹرز سے کوئی اندراج میل نہیں کھاتا۔"
 msgid "No events recorded."
 msgstr "کوئی واقعہ ریکارڈ نہیں ہوا۔"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "ابھی کوئی برآمد نہیں۔"
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "کوئی ناکامی نہیں"
@@ -13771,6 +14451,10 @@ msgstr "کسی بھی اسٹیٹس صفحے پر کوئی کھلا واقعہ ی
 msgid "No incidents and no maintenance so far."
 msgstr "اب تک کوئی واقعہ اور دیکھ بھال نہیں۔"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "کوئی کلید کنیکٹ نہیں۔ مالک یا ایڈمن یہاں Claude یا OpenAI کنیکٹ کرتا ہے۔"
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "کوئی لیبل نہیں"
@@ -13814,6 +14498,10 @@ msgstr "کوئی فہرست منتخب نہیں"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "کوئی لاک شدہ بحث نہیں۔"
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "اب دستیاب نہیں"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "ابھی کوئی تصویر نہیں"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "ابھی کوئی پالیسی نہیں۔ گفتگوؤں کے جواب کے وقت کے اہداف نہیں ہیں۔"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "ابھی کوئی پیشگی پیغام نہیں"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "کوئی پروڈکٹ نہیں"
@@ -13936,6 +14628,10 @@ msgstr "کوئی ریکارڈ نہیں"
 msgid "No replies yet."
 msgstr "ابھی کوئی جواب نہیں۔"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "ایسی کوئی درخواست شروع نہیں ہوتی جو اس سے بڑھ سکے۔ مہینہ UTC کے مطابق کیلنڈر کا مہینہ ہے۔"
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "اس مدت میں جواب کے وقت کا کوئی ہدف نہیں"
@@ -13943,6 +14639,10 @@ msgstr "اس مدت میں جواب کے وقت کا کوئی ہدف نہیں"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "پچھلے 30 دنوں میں کوئی رن نہیں۔"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "ابھی کوئی محفوظ شدہ سامعین نہیں"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "ابھی کوئی اسٹیٹس صفحہ نہیں ہے۔ پہلے اسٹ�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "کوئی موضوع نہیں"
 
@@ -14012,6 +14713,14 @@ msgstr "ابھی کوئی سبسکرائبر نہیں"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "کوئی سپورٹ پتہ نہیں"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "ابھی کوئی ٹیگ نہیں"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "ابھی کوئی نہیں۔ لوگ آپ کو لکھتے ہی یہاں �
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "کوئی نہیں (صرف مقامی ریلے اور ٹیسٹ سرورز
 msgid "None waiting"
 msgstr "کوئی منتظر نہیں"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "ابھی تک کچھ نہیں"
@@ -14242,6 +14953,10 @@ msgstr "عام"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "یہ مواد کی قسم نہیں ہے: {badList}۔ application/pdf یا image/* جیسی شکلیں استعمال کریں۔"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "یہ پاتھ نہیں ہے: {wrong}۔ / سے شروع کریں اور ? اور # نہ لکھیں۔"
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "بالکل نہیں"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "ابھی جانچا نہیں گیا"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "ابھی مکمل نہیں۔ بھیجنے سے پہلے اسے مکمل کریں یا ہٹائیں۔"
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "نہیں بھیجا گیا"
 msgid "Not set"
 msgstr "مقرر نہیں"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "سیٹ اپ نہیں ہوا"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "ایک منٹ بعد بھی نہیں پہنچا؟ اپنا اسپام ی
 msgid "Not tracked"
 msgstr "ٹریک نہیں کیا جاتا"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "کام نہیں کر رہا"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "ابھی کچھ نہیں ہوا"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "کچھ نہیں ملا"
 
@@ -14575,6 +15301,10 @@ msgstr "کچھ ضائع نہیں ہوتا: جب یہ جاری ہو تو کاپی
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "کچھ نہیں بھیجا یا بدلا جاتا؛ یہ صرف دکھاتا ہے کہ میکرو کیا کرے گا۔"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "کچھ بھیجا یا محفوظ نہیں کیا جاتا۔ لاگت بجٹ میں شمار ہوتی ہے۔"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "یہاں آپ کی تلاش سے کچھ میل نہیں کھاتا۔"
 msgid "Nothing needs attention right now."
 msgstr "اس وقت کسی چیز کو توجہ درکار نہیں۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "گاہک کی رضامندی تک گفتگو کا کچھ بھی فراہم کنندہ کو نہیں جاتا۔"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "کچھ خود نہیں کھلتا۔"
@@ -14631,6 +15365,14 @@ msgstr "ابھی کچھ بھیجا نہیں گیا۔"
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "کچھ اسنوز نہیں"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "ایجنٹ جو جانتا ہے اس میں اس کا جواب نہیں۔"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "ابھی جواب دینے کے لیے کچھ نہیں"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "اس مدت میں کچھ مکمل یا ریٹ نہیں ہوا۔"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "یہاں کچھ کھولا، جواب دیا یا بند نہیں کیا
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "اس مدت میں کچھ نہیں بھیجا گیا۔"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "اس گفتگو میں کچھ باقی نہیں رہے گا۔ بعد کا کوئی پیغام چنیں۔"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "بند"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "بند: اطلاع صرف یہ بتاتی ہے کہ نیا جواب آی
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "بند: آپ کا بیک اینڈ پہلے کی طرح پیغام کے ویب ہک سے اپنا پش خود بھیجتا ہے۔ چالو: ایپ منسلک نہ ہو تو Yuva جواب رابطے کے آلات پر بھیجتا ہے۔"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "اپنے منتخب کردہ صفحات پر مدد کی پیشکش کریں۔ پیغام چیٹ بٹن کے ساتھ دکھائی دیتا ہے۔"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "سبسکرائب فارمز اور ترجیحات کے صفحے پر پیش کی جاتی ہیں۔ نجی لسٹس ٹیم اور API بھرتے ہیں۔"
@@ -14891,6 +15643,10 @@ msgstr "پرانا میچ"
 msgid "Older than the chosen range"
 msgstr "چنی ہوئی حد سے پرانا"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "گاہک کے آخری پیغام سے پرانا"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "پرانی پہلے"
@@ -14900,6 +15656,7 @@ msgstr "پرانی پہلے"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Windows اور Linux پر Command کی جگہ Ctrl استعمال کری
 msgid "On your phone’s lock screen"
 msgstr "آپ کے فون کی لاک اسکرین پر"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "منسلک ہونے کے بعد ویب ہک کی خفیہ کلید ای�
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "محفوظ کرنے کے بعد {product} کی پوسٹس چینلز میں ایسی نظر آتی ہیں"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "سیٹ اپ کے بعد یہ اس ان باکس کے مدد مرکز کے شائع شدہ مضامین اور آپ کے شامل کردہ متن پڑھتا ہے۔ گاہکوں کو اس میں سے کچھ نظر نہیں آتا۔"
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "اس کارڈ کو بند کرنے کے بعد کی دوبارہ نہیں دکھائی جاتی۔"
@@ -15001,6 +15763,10 @@ msgstr "ایک کلک، ایک کمانڈ یا ‎.vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "ہر مہینے ایک ای میل کہ نیا کیا ہے۔"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "ایک وقت میں ایک برآمد چلتی ہے، اور 24 گھنٹوں میں زیادہ سے زیادہ 5 شروع ہوتی ہیں۔"
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "ہر {every} میں ایک میل"
@@ -15008,6 +15774,10 @@ msgstr "ہر {every} میں ایک میل"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "ان میں سے ایک ردی یا اسپیم میں ہے، نہ بھیجی گئی نئی ای میل ہے، یا کسی اور قسم کی ہے۔ رائے صرف رائے کے ساتھ ضم ہوتی ہے۔"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "ہر سطر میں ایک پاتھ، زیادہ سے زیادہ 10، جیسے /pricing یا /billing/*۔ * کا مطلب کوئی بھی حروف ہیں۔"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "یہاں صرف SLA پالیسی کے تحت گفتگوئیں شمار �
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "صرف DNS جانچا جا سکا، یہ نہیں کہ وصول کرنے والے سرورز میل کو کیسے پرکھتے ہیں۔"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "صرف کام کے اوقات میں"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "صرف اسکیم اور ہوسٹ، جیسے https://www.example.com۔"
 msgid "Only send during set hours"
 msgstr "صرف مقررہ اوقات میں بھیجیں"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "صرف وہی ٹیگ شامل ہوتے ہیں جو سیٹنگز میں افراد کے ٹیگ کے تحت موجود ہیں۔"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "اسے صرف وہ رکن پڑھتا ہے۔ آپ صرف یہ دیکھتے ہیں کہ یہ موجود ہے۔"
@@ -15282,6 +16060,10 @@ msgstr "صرف ٹیم دیکھتی ہے"
 msgid "Only these products"
 msgstr "صرف یہ پروڈکٹس"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "صرف یہ پیغام"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "صرف جنہوں نے جواب دیا"
@@ -15302,6 +16084,10 @@ msgstr "انہیں صرف آپ دیکھتے اور استعمال کرتے ہی�
 msgid "only you see it"
 msgstr "اسے صرف آپ دیکھتے ہیں"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "اسے صرف آپ کی ٹیم پڑھ سکتی ہے۔ متن شامل کریں اس کا مواد جواب میں کاپی کرتا ہے، جہاں آپ اس میں ترمیم کر سکتے ہیں۔"
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "اسے صرف آپ کی ٹیم دیکھتی ہے، اور شائع کرنے تک یہ کسی کمپوننٹ کو نہیں بدلتا۔"
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "اسے صرف آپ کی ٹیم دیکھتی ہے"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "یہ نام صرف آپ کی ٹیم دیکھتی ہے۔"
 
@@ -15577,6 +16364,10 @@ msgstr "ترتیبات کھولیں"
 msgid "Open the unanswered"
 msgstr "بلا جواب کھولیں"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "پورا متن کھولیں"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "ان کے باہر بھیجنا رکا رہتا ہے اور اوقات �
 msgid "Outside them the product counts as closed."
 msgstr "ان کے باہر پروڈکٹ بند شمار ہوتی ہے۔"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "اس مہینے کے بجٹ کا 80% سے زیادہ خرچ ہو چکا"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "حد سے زیادہ"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "مشترکہ میکروز مالکان اور ایڈمنز تبدیل کرتے ہیں۔ آپ اسے کسی بھی گفتگو میں استعمال کر سکتے ہیں۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "یہ ترتیب مالکان اور ایڈمنز تبدیل کرتے ہیں۔"
@@ -15905,6 +16704,7 @@ msgstr "وہ صفحہ جہاں انہوں نے رضامندی دی (اختیار
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "صفحات"
 
@@ -15937,6 +16737,10 @@ msgstr "حصے"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "اس پروڈکٹ کے حصے"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "استعمال شدہ اقتباسات"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "خود رک گیا: بھیجی گئی 5% یا زیادہ میلز باؤنس ہوئیں۔ جاری کرنے سے پہلے لسٹ میں پرانے یا غلط لکھے پتے دیکھیں۔"
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "خود رک گیا۔ ایک اصول پہلے کا ایسا براڈکاسٹ استعمال کرتا ہے جو حذف ہو چکا ہے یا 400 دن سے زیادہ پہلے مکمل ہوا تھا، یا فرد کا ایسا ٹیگ جو حذف ہو چکا ہے۔"
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "خود رک گیا: SMTP سرور نے اکاؤنٹ، اس کی خفیہ کاری یا مسلسل بہت سی میلز مسترد کر دیں۔ چینل کا براڈکاسٹ اکاؤنٹ چیک کریں، پھر جاری کریں۔"
 
@@ -16122,6 +16930,7 @@ msgstr "زیر التوا دعوتیں"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "لوگ آپ کی سائٹ پر سبسکرائب کرتے ہیں؛ براڈکاسٹس لسٹ کو جاتے ہیں۔"
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "افراد کے ٹیگ"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "جو لوگ آپ کی ایپ میں سائن ان نہیں وہ آپ کے بیک اینڈ کے شناختی ٹوکن کے بغیر لکھ سکتے ہیں۔"
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "جو لوگ فارم پر سائن اپ کرتے ہیں وہ سبسکرائب ہونے سے پہلے میل کے لنک پر کلک کر کے تصدیق کرتے ہیں۔"
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "جن لوگوں کی زبان یہاں نہیں ہے وہ یہ متن دیکھتے ہیں: {other}۔"
 
@@ -16192,6 +17017,10 @@ msgstr "اس ڈومین کے ایڈریس والے افراد ابھی آپ کے
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "پرانے ورژن والے لوگ اپ ڈیٹ کرنے تک ایپ استعمال نہیں کر سکتے۔ کسی کو نہ روکنے کے لیے خالی چھوڑ دیں۔"
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "آپ کے منتخب کردہ تمام ٹیگ والے افراد، زیادہ سے زیادہ {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "اجازتیں"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "شخص"
 
@@ -16285,6 +17115,10 @@ msgstr "فون"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "تصویر"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "براڈکاسٹ منتخب کریں"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "ترجیحی: جب پرووائیڈر اپنا سرٹیفکیٹ بدلتا ہے تو Yuva اسے دوبارہ پڑھتا ہے۔"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "تیاری ہو رہی ہے"
@@ -16757,6 +17592,10 @@ msgstr "ترجیح {level} پر سیٹ کی گئی"
 msgid "Priority: {priority}"
 msgstr "ترجیح: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "رازداری"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "نجی"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro، team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "پیشگی پیغامات"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "پیش رفت"
 msgid "Project"
 msgstr "پروجیکٹ"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "پرامپٹ ورژن"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "{when} کو DNS ریکارڈ سے ثابت ہوا۔"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "فراہم کنندہ"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "واقعہ شائع کریں"
 msgid "Publish and unpublish help center articles"
 msgstr "مدد مرکز کے مضامین شائع کریں اور ان کی اشاعت واپس لیں"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "مدد مرکز میں مضامین شائع کریں، یا صرف ایجنٹ کے لیے متن شامل کریں۔"
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "ابھی شائع کریں"
@@ -16970,6 +17822,7 @@ msgstr "\"نیا کیا ہے\" کی اندراجات شائع کریں، شیڈ�
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "شائع شدہ"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "یہ دونوں عناصر ہر صفحے کے نیچے رکھیں۔ قارئین وہاں صفحے کو ریٹ کرتے ہیں اور سوال پوچھتے ہیں، اور آپ یہاں جواب دیتے ہیں۔"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "سوال"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "جوابی سوال"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "پڑھنا"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "اینالیٹکس پراپرٹیز اور ان کے اعداد پڑھیں"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "گفتگو پڑھنا اور جواب دینا، نوٹس لکھنا اور رابطوں میں ترمیم کرنا۔ یہ پیغامات کا مواد بھی ہٹا سکتی ہے اور مالکان اور ایڈمنز کے لیے رابطے حذف کر سکتی ہے۔ یہ ورک اسپیس کی ترتیبات نہیں بدل سکتی۔"
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "پڑھنا، 30 دن"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "تیار"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "{date} کو آپ کی میل مسترد کی"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "علاقہ"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "ریموٹ تصاویر بھیجنے والے کو بتا سکتی ہیں کہ آپ نے میل کھولی۔"
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "ریموٹ تصاویر بھیجنے والے کو بتا سکتی ہی�
 msgid "Remove"
 msgstr "ہٹائیں"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "{0} ہٹائیں"
 
@@ -17561,8 +18432,10 @@ msgstr "{first} ہٹائیں…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "{name} ہٹائیں"
 msgid "Remove {name} from the workspace?"
 msgstr "{name} کو ورک اسپیس سے ہٹائیں؟"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "درآمد شدہ تاریخ ہٹائیں"
 msgid "Remove imported history?"
 msgstr "درآمد شدہ تاریخ ہٹائیں؟"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "اس کا متن ہٹائیں"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "کلید ہٹائیں"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "لیبل {labelName} ہٹائیں"
@@ -17655,6 +18537,19 @@ msgstr "لیبل {labelName} ہٹائیں"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "لیبل ہٹائیں"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "فرد کے ٹیگ ہٹائیں"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "ٹیگ ہٹائیں"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "{name} کلید ہٹائیں؟"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "یہ ویلیو ہٹائیں"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Microsoft میں Yuva کی رسائی ہٹائیں"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "درآمد شدہ تاریخ ہٹائی جا رہی ہے"
 msgid "Removing imported history…"
 msgstr "درآمد شدہ تاریخ ہٹائی جا رہی ہے…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "دوبارہ کھولیں"
 msgid "Reopened"
 msgstr "دوبارہ کھولی گئی"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "بدلیں"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "API کلید بدلیں"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "براڈکاسٹ کا جواب"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "سب کو جواب دیں"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "شکریے کا جواب"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "ابھی دوبارہ آزمائیں"
 msgid "Returning you to {host}…"
 msgstr "آپ کو {host} پر واپس لے جایا جا رہا ہے…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "آپ کو ایپ پر واپس لے جایا جا رہا ہے…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "آپ کو واپس لے جاتا ہے"
@@ -18461,6 +19369,7 @@ msgstr "باری باری"
 msgid "Row actions"
 msgstr "قطار کے ایکشنز"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "اصول {rule}"
@@ -18569,6 +19478,7 @@ msgstr "ہفتہ"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "ہفتہ"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "وہ جوابات محفوظ کریں جو آپ اکثر لکھتے ہی
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "وہ جوابات محفوظ کریں جو آپ اکثر لکھتے ہیں؛ ایجنٹس انہیں کمپوزر میں / اور شارٹ کٹ سے داخل کرتے ہیں۔"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "یہ سامعین محفوظ کریں"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "یہ فلٹر محفوظ کریں"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "تلاش"
@@ -18874,6 +19792,7 @@ msgstr "کنکشنز تلاش کریں"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "گفتگوئیں تلاش کریں"
 
@@ -18961,6 +19880,7 @@ msgstr "تلاش کریں یا یہاں جائیں…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "لوگوں کو تلاش کریں"
 
@@ -19006,6 +19926,10 @@ msgstr "موضوع یا فرد تلاش کریں"
 msgid "Search subscribers"
 msgstr "سبسکرائبرز تلاش کریں"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "ٹیگ تلاش کریں"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "ٹیمیں تلاش کریں"
@@ -19035,6 +19959,10 @@ msgstr "تلاش ہو رہی ہے…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "دوسرا راز"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "دکھائی دینے سے پہلے صفحے پر سیکنڈ"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "سبسکرائبرز دیکھیں"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "لاگ دیکھیں"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "دیکھیں کہ ایجنٹ اپنی موجودہ معلومات سے گاہک کو کیا جواب دے گا۔"
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "سیمی کولن"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "بھیجا نہیں جا سکا: {reason}"
 msgid "Sending failed."
 msgstr "بھیجا نہیں جا سکا۔"
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "بھیجنا ناکام ہو رہا ہے"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "{since} سے بھیجنا ناکام ہو رہا ہے"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "بھیجنا شروع ہو چکا ہے۔ اس کی جگہ اسے روکیں یا منسوخ کریں۔"
@@ -19640,6 +20581,19 @@ msgstr "اس پتے سے 1 پیغام بھیجا گیا"
 msgid "sent a test"
 msgstr "ٹیسٹ بھیجا"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "گفتگو کی نقل بھیجی"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ایک گفتگو کی نقل بھیجی گئی"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} پر گفتگو کی نقل بھیجی"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "منسلکہ بھیجا"
@@ -19663,6 +20617,10 @@ msgstr "بھیجی گئی میل"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "کسی دن یا اس کے بعد بھیجا گیا"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "صرف ان کے تصدیق شدہ پتے پر، اور صرف جب تک ان باکس میں بھیجنے کے قابل ای میل چینل ہو، بھیجی جاتی ہے۔"
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "سیٹ اپ"
 msgid "Set up single sign-on with {protocol}"
 msgstr "{protocol} کے ساتھ سنگل سائن آن ترتیب دیا"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "ایجنٹ سیٹ اپ کریں"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "ٹیننٹ سیٹ اپ ہو رہا ہے…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "اطلاع میں پیغام کا متن دکھائیں"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "جب وزیٹر کی زبان میں کوئی متن نہ ہو تب دک
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "سائن ان کریں"
 
@@ -20223,6 +21189,10 @@ msgstr "دستاویزی سائٹس پر جن بحثوں میں آپ لکھتے 
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "{clientName} میں سائن ان کریں"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "ایڈمن کے طور پر Freshdesk میں سائن اِن کریں، اوپر دائیں جانب اپنی پروفائل تصویر کھولیں اور Profile settings منتخب کریں۔"
@@ -20230,6 +21200,10 @@ msgstr "ایڈمن کے طور پر Freshdesk میں سائن اِن کریں، 
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "بحث میں شامل ہونے کے لیے سائن ان کریں"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Yuva ایپ میں سائن ان کریں"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "سائن ان:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "باقی ہر جگہ سے سائن آؤٹ کریں…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "{device} سے سائن آؤٹ کریں؟"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "{created} کو سائن ان کیا"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "{created} {via} سائن ان کیا · آخری سرگرمی {seen} · {closes} کو خود بند ہو جاتا ہے"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "باقی ہر جگہ سے سائن آؤٹ ہو گیا"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "{device} سے سائن آؤٹ ہو گئے"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "سائن ان ایپس"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "اس دوران کسی نے یہ متن محفوظ کر دیا۔"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "آپ کی ترمیم کے دوران کسی نے یہ متن محفوظ کر دیا۔"
 
@@ -20814,6 +21800,8 @@ msgstr "اس کالم کے لحاظ سے ترتیب دیں"
 msgid "Source"
 msgstr "ماخذ"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "ذرائع"
@@ -20851,6 +21839,10 @@ msgstr "{spfDomain} کے لیے SPF پاس ہوتا ہے، بھیجنے والے
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} کے لیے SPF پاس ہوتا ہے۔"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "تقسیم کریں"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "ایک گفتگو تقسیم کر دی گئی"
@@ -20862,6 +21854,15 @@ msgstr "تقسیم بلحاظ"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "دوسری گفتگو سے الگ کی گئی"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "یہاں سے تقسیم کریں…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "نئی گفتگو میں تقسیم کریں"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (پورٹ 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "مرحلہ {n} از {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "مراحل"
@@ -21166,6 +22169,10 @@ msgstr "معاونین اور کیز کو صارفین کو پیغامات بھ�
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "کیز اور معاونین کو براڈکاسٹ شیڈول کرنے سے روک دیا گیا"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "AI ایجنٹ کو روکا"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "خفیہ کاری کے ساتھ محفوظ اور دوبارہ کبھی 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "زیادہ طاقتور"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "سب ڈومین نہیں ملا"
 msgid "Subject"
 msgstr "موضوع"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "موضوع (اختیاری)"
@@ -21435,6 +22448,10 @@ msgstr "ٹیبز"
 msgid "Tags"
 msgstr "ٹیگز"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "ٹیگ افراد کو بیان کرتے ہیں، جیسے VIP یا شراکت دار۔ صارفین انہیں کبھی نہیں دیکھتے۔"
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "{sender} کے لیے ٹیم ممبر"
 msgid "Team note"
 msgstr "ٹیم نوٹ"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "صرف ٹیم"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "ٹیم پینل"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "دوبارہ ٹیسٹ کریں"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "کنکشن ٹیسٹ کریں"
 
@@ -21672,6 +22695,10 @@ msgstr "ٹیسٹ بھیج دیا گیا۔ یہ چند سیکنڈ میں پہنچ
 msgid "Testing the connection…"
 msgstr "کنکشن ٹیسٹ ہو رہا ہے…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "{name} پر کلید ٹیسٹ ہو رہی ہے۔ اس میں ایک منٹ لگ سکتا ہے۔"
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "ٹیسٹ صرف ورک اسپیس کے ممبرز کو جاتے ہیں،
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "“{name}” کی تیار ہے"
 msgid "The {field} filter was refused. {detail}"
 msgstr "فلٹر {field} مسترد کر دیا گیا۔ {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "{name} اکاؤنٹ میں کریڈٹ نہیں یا خرچ کی حد پوری ہو گئی"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "پتہ باؤنس ہوا یا شکایت کی"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "وہ ایڈریس جس پر صارفین لکھتے ہیں؛ وہاں آنے والی میل اس چینل پر آتی ہے۔"
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "ایڈریس https سے شروع ہونا چاہیے۔"
@@ -21774,6 +22809,79 @@ msgstr "وہ پتہ جس پر آپ کے صارفین لکھتے ہیں۔ گفت�
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "وہ ایڈریس جو {first} From فیلڈ میں منتخب کر سکتا ہے۔"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "ایجنٹ گاہکوں کو صرف اسی سے جواب دیتا ہے جو یہاں ”{told}“ کے طور پر درج ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "ایجنٹ اس زبان میں خود سے جواب نہیں دیتا۔"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "ایجنٹ کام کر رہا ہے۔ اس میں ایک منٹ لگ سکتا ہے۔"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "ایجنٹ اسے ہر اس شخص کو بتا سکتا ہے جو آپ کو لکھے۔"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "ایجنٹ فوراً اس کا استعمال بند کر دیتا ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "ایجنٹ بند کر دیا گیا۔"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "AI ایجنٹ {day} تک رک گیا ہے۔ فوراً جاری رکھنے کے لیے بجٹ بڑھائیں۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "AI ایجنٹ رک گیا ہے: فراہم کنندہ کلید یا اکاؤنٹ میں مسئلہ بتا رہا ہے۔"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "AI ایجنٹ رک گیا ہے۔ {name} پر کریڈٹ شامل کریں یا حد بڑھائیں، پھر کنکشن ٹیسٹ کریں۔"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "AI ایجنٹ رک گیا ہے۔ {name} پر کلید کو رسائی دیں اور ٹیسٹ کریں، یا کلید بدلیں۔"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "AI ایجنٹ رک گیا ہے۔ کلید بدلیں، یا اگر آپ نے {name} پر اسے ٹھیک کر لیا ہے تو دوبارہ ٹیسٹ کریں۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "AI ایجنٹ مسودہ لکھ رہا ہے…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "AI ایجنٹ ان میں رک جائے گا"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "AI ایجنٹ ہر ان باکس میں رک جاتا ہے۔ آپ بعد میں دوبارہ کلید کنیکٹ کر سکتے ہیں۔"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "AI ایجنٹ آپ کی اپنی کلید سے چلتا ہے۔ فراہم کنندہ آپ کو براہ راست بل بھیجتا ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "جواب جانچ میں پورا نہیں اترا یا قابل استعمال نہیں تھا۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "جواب قابل استعمال نہیں تھا"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "ایپ فوراً سائن آؤٹ ہو جاتی ہے۔ وہاں دوبارہ استعمال کے لیے دوبارہ سائن ان کریں۔"
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store میں اب پرانا ورژن {latest} ہے، اس لیے ف
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "App Store سے بہت زیادہ بار پوچھا گیا۔ ایک منٹ انتظار کریں، پھر دوبارہ محفوظ کریں۔"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "ایپ آپ کی طرح، <0>{email}</0>، آپ کے کردار اور آپ کی پروڈکٹس کے ساتھ کام کرتی ہے۔"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "آپ کی تمام ورک اسپیسز میں آپ کے نام سے سائن ان ایپس، جیسے آپ کے فون پر Yuva۔ جو کھو گئی ہو یا جسے آپ نہ پہچانیں، اس سے سائن آؤٹ کریں۔"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "وہ براؤزرز اور ڈیوائسز جن پر آپ سائن ان �
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "وہ براؤزرز اور آلات جن پر آپ سائن اِن ہیں۔ اگر کوئی نہ پہچانیں تو باقی سے سائن آؤٹ کریں۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "بجٹ راستے میں ختم ہو گیا۔"
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "رابطہ ایک پیغام لکھتا ہے"
 msgid "The contact’s language"
 msgstr "رابطے کی زبان"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "رابطے کا نام، پتہ، نوٹس اور فائلیں Yuva میں رہتی ہیں۔ پیغام میں ای میل پتے، کارڈ نمبر اور IBAN چھپا دیے جاتے ہیں۔"
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "گفتگو"
@@ -22026,6 +23150,31 @@ msgstr "گفتگو اپنی جگہ پر رہتی ہیں۔ صرف محفوظ شد
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "موجودہ پتہ فوراً کام کرنا بند کر دیتا ہے۔ جو کچھ اسے کال کرتا ہے اسے اپ ڈیٹ کریں۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "گاہک نے کسی شخص سے بات کرنا چاہی۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "گاہک نے ابھی AI ایجنٹ کی اجازت نہیں دی۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "گاہک نے صرف سلام کیا۔"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "گاہک نے صرف شکریہ ادا کیا۔"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "گاہک یہ پڑھتا ہے"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "گاہک نے صرف فائلیں بھیجیں۔"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "ڈومین {domain} کی توثیق ختم ہو گئی: اس کا DNS ر
 msgid "The domain takes no mail"
 msgstr "ڈومین میل نہیں لیتا"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "جس مسودے سے یہ متن آیا وہ اب موجود نہیں: اسے رد کر دیا گیا یا بھیج دیا گیا، یا جس پیغام کا وہ جواب ہے اسے ہٹا دیا گیا۔ بھیجنے سے پہلے چنیں کہ اس کے متن کا کیا کرنا ہے۔"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "وہ ای میل چینل جو تصدیقی اور خوش آمدیدی میلز بھیجتا ہے۔ اسے SMTP اکاؤنٹ چاہیے۔"
@@ -22126,6 +23279,7 @@ msgstr "اسٹیٹس پیجز کے ای میل سبسکرائبرز یہاں د�
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "عناصر پروڈکٹ کی ویب چیٹ استعمال کرتے ہیں، اور اس کے پاس ابھی کوئی نہیں۔"
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "اختتام آغاز کے بعد ہونا چاہیے۔"
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "وہ ٹھیک الفاظ جو انہوں نے چیک باکس یا دستخط کے ساتھ دیکھے۔"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "سرور پر ایکسپورٹ ناکام ہوئی۔"
 
@@ -22218,11 +23373,16 @@ msgstr "فائل بہت بڑی ہے۔"
 msgid "The file was refused."
 msgstr "فائل مسترد کر دی گئی۔"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "فائل 2 GiB سے بڑی ہو گی۔ ایک ان باکس یا کم دن چنیں۔"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "فائل کے حصے حذف کر دیے گئے۔ اپ لوڈ کے لیے درست شدہ فائل چنیں۔"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "فائلیں سب کے لیے ختم ہو گئی ہیں۔"
 
@@ -22394,6 +23554,10 @@ msgstr "دعوتی ای میل اور پینل اس زبان کو استعمال
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS فائل میں ہر سبسکرائبر کی ایک قطار İYS کے کالمز میں ہے، سبسکرائب کے لیے ONAY اور ان سبسکرائب کے لیے RET، تاکہ ترکی کے بھیجنے والے اسے خود İYS پر اپ لوڈ کریں۔ زیر التوا سبسکرپشنز چھوڑ دی جاتی ہیں۔"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "کلید اور بجٹ فوراً حذف ہو جاتے ہیں۔ ایجنٹس کی ترتیبات اور متن دوبارہ کنیکٹ کرنے کے لیے رہتے ہیں۔"
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "بنانے کے بعد کی اور قسم تبدیل نہیں ہو سکتے۔"
@@ -22402,9 +23566,26 @@ msgstr "بنانے کے بعد کی اور قسم تبدیل نہیں ہو سک�
 msgid "The key and the type cannot change later."
 msgstr "کی اور قسم بعد میں تبدیل نہیں ہو سکتے۔"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "کلید کو مطلوبہ ماڈل تک رسائی نہیں"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "کلید پہلے ٹیسٹ ہوتی ہے، خفیہ کر کے محفوظ کی جاتی ہے اور دوبارہ کبھی نہیں دکھائی جاتی۔"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "کلید اس دن کے آخر میں کام کرنا بند کر دیتی ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "کلید کام کرتی ہے، لیکن اکاؤنٹ میں کریڈٹ نہیں یا خرچ کی حد پوری ہو گئی۔"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "کلید کام کرتی ہے۔"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "آخری دن پہلے دن سے پہلے ہے۔"
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "ڈیلیوری کی آخری جانچ میں کچھ ٹھیک کرنے کو ملا۔"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "اس گفتگو کے تازہ ترین پیغامات جس پر ایجنٹ کام کرتا ہے"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "آپ کا منتخب کردہ رکن مالک بن جاتا ہے اور 
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "پیغام نہیں پڑھا جا سکا"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "پیغام اسی شخص کے ساتھ ایک نئی، کھلی گفتگو میں چلا جاتا ہے۔ صرف ضم کرنے سے یہ واپس آتا ہے۔"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "پاس ورڈ خفیہ کاری کے ساتھ محفوظ ہے اور د�
 msgid "The password is too long."
 msgstr "پاس ورڈ بہت لمبا ہے۔"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "فرد کے پاس پہلے ہی 20 ٹیگ ہیں"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "شخص کو نوٹس، مسودوں اور فارورڈز کے بغیر تازہ ترین 200 پیغامات ملتے ہیں۔"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "شخص کسی بھی اجازت یافتہ گروپ میں نہیں ہے"
@@ -22756,6 +23954,10 @@ msgstr "پالیسی reject ہے: ناکام میل مسترد ہوتی ہے۔"
 msgid "The port must be 1 to 65535."
 msgstr "پورٹ 1 سے 65535 کے درمیان ہونا چاہیے۔"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "نئی کلید کے ٹیسٹ میں کامیاب ہونے تک موجودہ کلید رہتی ہے۔ بجٹ اور متن بھی رہتے ہیں۔"
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "مسودہ محفوظ ہونے کے بعد پیش منظر نظر آتا ہے۔"
@@ -22780,6 +23982,7 @@ msgstr "پروڈکٹ بعد میں تبدیل نہیں ہو سکتی۔ دستخ�
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "پروڈکٹ تبدیل نہیں ہو سکتی۔ ایڈریس 2,000 حروف تک، تفصیل 200 تک۔"
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "پروڈکٹ کو پہلے ایک ایسا ای میل چینل چاہیے جو بھیج سکے۔"
@@ -22792,6 +23995,18 @@ msgstr "وہ پروڈکٹس جو کی دیکھتی ہے۔ کوئی منتخب ن
 msgid "The provider asked to slow down"
 msgstr "فراہم کنندہ نے رفتار کم کرنے کو کہا"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "فراہم کنندہ نے جواب دینے سے انکار کیا"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "فراہم کنندہ نے جواب نہیں دیا، یا وہ کلید یا اکاؤنٹ میں مسئلہ بتا رہا ہے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "فراہم کنندہ نے جواب نہیں دیا۔ دوبارہ کوشش کریں۔"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "فراہم کنندہ نے سائن اِن مکمل نہیں کیا"
@@ -22799,6 +24014,10 @@ msgstr "فراہم کنندہ نے سائن اِن مکمل نہیں کیا"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "فراہم کنندہ نے ای میل ایڈریس کی تصدیق نہیں کی"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "فراہم کنندہ نے یہ کلید مسترد کر دی۔"
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "اہداف تمام پروڈکٹس پر لاگو ہوتے ہیں؛ پر�
 msgid "The team does not cover this inbox"
 msgstr "ٹیم اس ان باکس کا احاطہ نہیں کرتی"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "جواب ٹیم کو دینا ہے۔"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "ٹیم کے ممبرز ان ان باکسز کی گفتگوئیں دیکھتے ہیں۔"
@@ -23152,6 +24375,10 @@ msgstr "ٹیسٹ اب بھی صرف آپ کے چنے ممبرز کو جاتا ہ
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "ٹیسٹ ایک مرحلے پر رک گیا۔"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "گفتگو کا متن آپ کے منسلک کردہ فراہم کنندہ کو جاتا ہے، اور ہر مسودے کا خرچ وہاں آپ کے اکاؤنٹ پر آتا ہے۔"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "ٹریش بدل گیا ہے۔ اب اس میں {n} ہیں۔"
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "ٹریش خالی ہے۔"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "امریکہ اور یورپی یونین کے لیے اسی خطے کے لیے بنائے گئے پروجیکٹ کی کلید چاہیے اور لاگت 10% زیادہ ہے۔"
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "اب جواب کا انتظار کرتی کوئی منظوری نہیں 
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "ایسی کوئی پروڈکٹ نہیں، یا وہ آپ کے لیے کھلی نہیں"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "ابھی جواب دینے کے لیے کچھ نہیں۔ مضمون شائع کریں یا ایسا متن شامل کریں جو گاہکوں کو بتایا جا سکے۔"
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "پیغامات یا جوابات بہت زیادہ تھے۔"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "اس پتے نے اس لسٹ سے ان سبسکرائب کیا۔ صرف 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "اس سے آپ ہر اس ورک اسپیس سے بھی ہٹ جاتے ہیں جس کے آپ رکن ہیں۔ آپ کی پوسٹس رہتی ہیں، حذف شدہ قاری کی طرف سے دکھائی جاتی ہیں۔"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "یہ جواب روک لیا گیا؛ گاہک کو نہیں ملتا:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "یہ ایپ ورک اسپیس کا انتظام کرنے کی اجازت مانگتی ہے، اس لیے اسے کچھ پروڈکٹس تک محدود نہیں کیا جا سکتا: آپ جو بھی پروڈکٹ دیکھتے ہیں، یہ وہ سب دیکھتی ہے۔"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "یہ مضمون اب شائع نہیں ہے۔"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "یہ براڈکاسٹ اب مسودہ نہیں، اس لیے اسے بدلا نہیں جا سکتا۔"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "یہ براڈکاسٹ حذف ہو چکا ہے، یا اس کے کلکس اب معلوم نہیں۔ کوئی اور منتخب کریں یا اصول ہٹائیں۔"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "یہ کنکشن صرف مسودے لکھتا ہے"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "اس رابطے کا ابھی کوئی ای میل پتا نہیں۔"
 
@@ -23632,6 +24884,10 @@ msgstr "یہ گفتگو"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "یہ گفتگو"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "اس گفتگو میں گاہک کا کوئی پیغام نہیں جس کا جواب دیا جائے۔"
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "یہ ہدف فنل کا ایک مرحلہ ہے۔ پہلے اسے فنل سے نکالیں، یا فنل حذف کریں۔"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "اس سلام کے ترجمے موجود ہیں، اس لیے یہ خالی نہیں ہو سکتا۔"
 
@@ -23771,6 +25028,14 @@ msgstr "اس ان باکس کا اسٹیٹس صفحہ پہلے سے موجود �
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "یہ ان باکس گفتگو بند کرنے سے پہلے یہ فیلڈز مانگتا ہے۔"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "اس ان باکس کا ابھی کوئی ایجنٹ نہیں"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "اس ان باکس کے کاروباری اوقات نہیں ہیں، اس لیے اسے ہمیشہ کھلا سمجھا جاتا ہے۔"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "اس ان باکس کا ابھی ای میل چینل نہیں۔ ان باکس کی ترتیبات میں ایک شامل کریں۔"
@@ -23802,6 +25067,10 @@ msgstr "یہ ایک مسودہ ہے"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "یہ اسٹور کے ورژن سے اوپر ہے۔ سب لوگ رک جائیں گے اور اپ ڈیٹ کے لیے کوئی نیا ورژن بھی نہیں ہوگا۔"
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "یہ ایڈمن کلید ہے۔ ایک عام API کلید بنائیں۔"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "یہی اکیلا متن بچا ہے۔ اس کی بجائے پورا آ�
 msgid "This is their first conversation."
 msgstr "یہ ان کی پہلی گفتگو ہے۔"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "یہ فہرستی قیمتوں سے Yuva کا اپنا حساب ہے؛ آپ {name} کے انوائس کے مطابق ادا کرتے ہیں۔"
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "یہ کلید پوری تنظیم کی ہے۔ استعمال ہونے والی Claude ورک اسپیس کی ID درج کریں۔"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "اس کلید کو {model} تک رسائی نہیں۔"
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "یہ ممبر اب ورک اسپیس میں نہیں۔"
 msgid "This message"
 msgstr "یہ پیغام"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "یہ پیغام اور اس کے بعد سب کچھ"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "یہ پیغام نئی گفتگو شروع نہیں کر سکتا: اسے ہٹا دیا گیا ہے، یا گفتگو رائے، اسپام یا ردی میں ہے۔"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "یہ منتقلی ختم ہو چکی، اس لیے مزید اپ لوڈ نہیں ہو سکتا۔ دوسری فائل کے لیے نئی شروع کریں۔"
@@ -23936,6 +25226,19 @@ msgstr "یہ مائیگریشن Zendesk مائیگریشن نہیں ہے۔"
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "اس مہینے"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "اس مہینے کا بجٹ خرچ ہو چکا"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "اس مہینے کا بجٹ خرچ ہو چکا۔ جاری رکھنے کے لیے اسے بڑھائیں۔"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "دوبارہ کوئی ای میل بھیجے جانے یا SMTP اکاؤنٹ بدلنے پر یہ اطلاع ہٹ جاتی ہے۔"
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "ٹائم آؤٹ"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (پورٹ 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "کو"
 
@@ -24338,6 +25644,14 @@ msgstr "آج اب تک شامل ہے؛ جن دنوں سے موازنہ ہے وہ
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "ٹوکن کلید (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "اِن پٹ ٹوکن"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "آؤٹ پٹ ٹوکن"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "چند منٹ بعد دوبارہ کوشش کریں۔"
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "دوبارہ کوشش کریں؛ اگر یہ ہوتا رہے تو اس Yuva سرور کے آپریٹر کو بتائیں۔"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "آزمائیں"
@@ -24561,12 +25877,14 @@ msgstr "دو حرفی کیز ایک کے بعد ایک دبائی جاتی ہی�
 msgid "TXT record"
 msgstr "TXT ریکارڈ"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "قسم"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "تصدیق کے لیے {name} لکھیں"
@@ -24634,6 +25952,7 @@ msgstr "ناقابلِ ترسیل"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "ڈیلیور نہیں ہو سکتی"
 
@@ -24666,6 +25985,14 @@ msgstr "Supported account types کے تحت Outlook.com، Hotmail اور Live ک
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "ورک اسپیس کی روزانہ حد کے تحت بھیجنے میں {days} دن لگتے ہیں۔"
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "سوال سمجھنا"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "یوں سمجھا گیا"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "واپس کریں"
@@ -24684,7 +26011,14 @@ msgstr "ورک اسپیس میں منفرد؛ 64 حروف تک۔"
 msgid "Unit"
 msgstr "اکائی"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "امریکہ"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "نامعلوم"
@@ -24703,6 +26037,10 @@ msgstr "نامعلوم وجہ"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "نامعلوم بھیجنے والا"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "نامعلوم ٹیگ نام، نظر انداز"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "کل صبح تک"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "بلا عنوان"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "لوگو اپ لوڈ کریں"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name} کا اپ لوڈ"
 
@@ -25077,6 +26417,11 @@ msgstr "اپ ٹائم"
 msgid "Urgent"
 msgstr "فوری"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "امریکی ڈالر ماہانہ"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "استعمال کریں"
@@ -25113,11 +26458,17 @@ msgstr "حسب ضرورت لانچر رنگ استعمال کریں"
 msgid "Use a port from 1 to 65535."
 msgstr "1 سے 65535 تک کا پورٹ استعمال کریں۔"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "محفوظ شدہ سامعین استعمال کریں"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "براڈکاسٹس کے لیے الگ اکاؤنٹ استعمال کریں"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "{min} سے {max} تک ایک مکمل عدد استعمال کریں۔"
 
@@ -25141,7 +26492,7 @@ msgstr "{domain} پر موجود کوئی پتہ استعمال کریں۔"
 msgid "Use an app password"
 msgstr "ایپ پاس ورڈ استعمال کریں"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "دوسرا اکاؤنٹ استعمال کریں"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "زیادہ سے زیادہ 200 حروف استعمال کریں۔"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "زیادہ سے زیادہ 500 حروف استعمال کریں۔"
 
@@ -25189,6 +26541,10 @@ msgstr "موجودہ فہرست استعمال کریں"
 msgid "Use the dark theme"
 msgstr "ڈارک تھیم استعمال کریں"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "مدد مرکز استعمال کریں"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "لائٹ تھیم استعمال کریں"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "معمول کا انتخاب استعمال کریں"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "ان کا ورژن استعمال کریں"
 
@@ -25241,6 +26598,10 @@ msgstr "بغیر رکن کے اس ٹیم کو دی گئی گفتگوؤں کے ل
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "تفویض اور فلٹرز میں استعمال ہوتا ہے؛ تفصیل ٹیم کی فہرست میں نام کے نیچے دکھائی جاتی ہے۔"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "صرف ان مسودوں میں استعمال ہوتا ہے جو پہلے کوئی ممبر پڑھتا ہے۔"
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "صارف نام"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "صارف نام"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "صرف ٹیم والا مواد استعمال کرتا ہے"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "قدر"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "قدر"
@@ -25412,9 +26778,17 @@ msgstr "روزانہ وزیٹرز"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "وزیٹرز آپ کے بیک اینڈ کے شناختی ٹوکن کے بغیر چیٹ کر سکتے ہیں۔"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "وزیٹر گفتگو خود کو ای میل کر سکتے ہیں"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "جب تک آپ صفحے کی ترتیبات میں ای میل نوٹسز آن نہ کریں وزیٹرز سبسکرائب نہیں کر سکتے۔"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "وزیٹرز کو یہ اب دکھائی نہیں دے گا۔ اس سے شروع ہونے والی گفتگوؤں کے پیغامات رہتے ہیں۔"
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "زائرین پیج پر سبسکرائب کرتے ہیں اور جب ک
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "آج کے وزیٹرز"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "جن وزیٹرز کی زبان یہاں درج نہیں، انہیں اوپر والا سلام نظر آتا ہے۔"
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "{0} کیا ہے، آپ کی ٹیم کے لیے؛ صارفین نہیں �
 msgid "What {first} sees and manages."
 msgstr "{first} کیا دیکھتا اور سنبھالتا ہے۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "جب ایجنٹ گفتگو ٹیم کو سونپتا ہے تو گاہک کیا پڑھتا ہے۔"
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "کیا ٹوٹ سکتا ہے؟"
@@ -25831,6 +27213,10 @@ msgstr "افراد کے ساتھ کیا ہوتا ہے"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "اکتوبر میں نیا کیا ہے"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "آپ کے اپنے اکاؤنٹ سے {name} کو کیا بھیجا جاتا ہے"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "جب کوئی ساتھی نوٹ میں @ اور آپ کا نام لکھ�
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "جب ٹکٹ کی ای میل صارف تک کبھی نہ پہنچے۔"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "بند ہونے پر"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "گفتگوئیں کب آتی ہیں"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "انہوں نے کب رضامندی دی؟"
@@ -26025,6 +27420,10 @@ msgstr "جب بند ہو"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "جب یہ میری کسی ٹیم کو دی جائے اور کسی کو تفویض نہ ہو۔"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "جب کوئی دستیاب نہ ہو تو سائن ان نہ کیے ہوئے صارفین سے پتا مانگا جاتا ہے تاکہ جواب ان تک پہنچیں۔ پروڈکٹ میں ای میل چینل ضروری ہے۔"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "رپورٹس میں دن اور ہفتہ کہاں سے شروع اور �
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "ان لوگوں نے کہاں اور کب رضامندی دی؟"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Claude درخواستیں کہاں پراسیس کرتا ہے، یہ آپ کی Claude ورک اسپیس میں سیٹ ہوتا ہے۔ صرف امریکہ کی لاگت وہاں 10% زیادہ ہے۔"
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "جب گفتگو کا نہ کوئی ذمہ دار ہو نہ ٹیم، تو
 msgid "Who is it for?"
 msgstr "یہ کس کے لیے ہے؟"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "کس کو بتایا جا سکتا ہے"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "اسے کون پڑھتا ہے؟"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "یہ جواب کیوں"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (مغربی Excel)"
@@ -26342,7 +27755,12 @@ msgstr "کھلی گفتگو کے ساتھ · {waiting}"
 msgid "with attachments"
 msgstr "منسلکات کے ساتھ"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "مسودے آن ہونے پر ایجنٹ ہر منتظر گاہک پیغام کا جواب لکھتا ہے۔ کوئی رکن اسے پڑھ کر بھیجتا ہے؛ گاہکوں کو ایجنٹ کی کوئی چیز نظر نہیں آتی۔"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "اندرونی نوٹس کے ساتھ"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "جب پینل اس ٹیب میں کھلا ہو تب کام کرتا ہے؛ پش اطلاعات سے الگ۔"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "ورک اسپیس"
@@ -26479,9 +27898,18 @@ msgstr "ورک اسپیس، پچھلے {days} دن"
 msgid "Workspaces"
 msgstr "ورک اسپیسز"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "پوری دنیا"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "لکھیں"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "سلام لکھیں یا یہ زبان ہٹا دیں۔"
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "{first} کو جواب لکھیں، ان کے واپس آنے پر یہ �
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "زیادہ سے زیادہ 300 حروف کا موضوع لکھیں۔"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "متن لکھیں یا یہ زبان ہٹا دیں۔"
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "پیغامات اور مسودے لکھیں"
 msgid "Write notes"
 msgstr "نوٹس لکھیں"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "جواب لکھنا"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "خودکار جواب لکھیں، یا اسے بند کریں۔"
@@ -26592,6 +28029,11 @@ msgstr "نوٹ میں @{shown} لکھنے سے ٹیم کے ہر ممبر کو ا
 msgid "Written by"
 msgstr "لکھنے والا"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "غلط جواب"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "نے لکھا"
@@ -26617,6 +28059,7 @@ msgstr "لکھا: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ہاں"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "آپ کو Yuva پر {workspace} ورک اسپیس میں مدعو کیا گیا ہے"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "آپ کسی ورک اسپیس کے رکن نہیں، اس لیے جوڑنے کو کچھ نہیں۔"
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "آپ یہ صفحہ بند کر سکتے ہیں؛ امپورٹ امپورٹس کی فہرست میں وہیں سے جاری رہتی ہے۔"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "آپ یہ ٹیب بند کر کے ایپ میں واپس جا سکتے ہیں۔"
 
@@ -26760,6 +28204,10 @@ msgstr "جو ورک اسپیس آپ چھوڑیں اس میں آپ صرف دوب�
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "آپ اسے 30 دن تک ردی کی ٹوکری سے بحال کر سکتے ہیں، پھر یہ اپنے پیغامات اور فائلوں سمیت ہمیشہ کے لیے حذف ہو جاتی ہے۔"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "آپ کسی بھی وقت ترتیبات میں، پروفائل کے تحت، ایپ کو سائن آؤٹ کر سکتے ہیں۔"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "آپ کی ہدایات میں یہی ہے۔"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "آپ کی ہدایات، اور وہ مضامین اور متن جن سے یہ جواب دیتا ہے"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "آپ کا کام Yuva کو باقاعدہ وقفوں سے کال کرتا ہے۔ کوئی کال غائب ہو تو مانیٹر ناکام ہو جاتا ہے۔"
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "{first} کو آپ کا جواب نہیں بھیجا گیا۔ {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "اس ورک اسپیس میں آپ کا کردار اس رسائی میں سے کچھ بھی نہیں دے سکتا جو یہ ایپ مانگتی ہے۔"
 
@@ -27180,6 +28637,10 @@ msgstr "آپ کا Yuva اکاؤنٹ"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva خود بھی اسے 3 دن تک ہر 30 منٹ بعد ٹیسٹ کرتا ہے۔"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

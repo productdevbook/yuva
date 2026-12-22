@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
+import { Badge } from "@/components/ui/badge"
 import {
   Command,
   CommandEmpty,
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/command"
 import { useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
 import type { HelpPick } from "@/features/conversation/composer/fields"
-import { useHelpCenter, useHelpOptions } from "@/features/help/queries"
+import { useHelpCenter, useHelpOptions, type HelpOption } from "@/features/help/queries"
 import { useDebounced } from "@/hooks/use-debounced"
 import { foldText } from "@/lib/highlight"
 
@@ -21,12 +22,14 @@ export function InsertMenu({
   articlesOnly,
   articles,
   onArticle,
+  onRead,
   onPick,
 }: {
   inboxId: string
   articlesOnly: boolean
   articles?: HelpPick[]
   onArticle: (a: HelpPick) => void
+  onRead: (a: HelpOption) => void
   onPick: (r: ReplyChoice) => void
 }) {
   const { t } = useLingui()
@@ -45,7 +48,7 @@ export function InsertMenu({
     { title: t`Macros`, items: matching("macro") },
   ]
   const full = (articles?.length ?? 0) >= 3
-  const shown = full || !articles ? [] : help.filter((a) => !articles.some((x) => x.id === a.id))
+  const shown = articles ? help.filter((a) => a.internal || (!full && !articles.some((x) => x.id === a.id))) : []
   return (
     <Command shouldFilter={false} loop>
       <CommandInput
@@ -86,12 +89,17 @@ export function InsertMenu({
               <CommandItem
                 key={a.id}
                 value={`article:${a.id}`}
-                onSelect={() => onArticle({ id: a.id, title: a.title })}
+                onSelect={() => (a.internal ? onRead(a) : onArticle({ id: a.id, title: a.title }))}
               >
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate">{a.title}</span>
                   {a.excerpt && <span className="truncate text-muted-foreground">{a.excerpt}</span>}
                 </span>
+                {a.internal && (
+                  <Badge variant="secondary">
+                    <Trans>Internal</Trans>
+                  </Badge>
+                )}
               </CommandItem>
             ))}
           </CommandGroup>

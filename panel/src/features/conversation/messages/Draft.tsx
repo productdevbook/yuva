@@ -4,6 +4,7 @@ import { useState } from "react"
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
+import { DraftFacts } from "@/features/conversation/ai/AiFacts"
 import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
 import { Formatted, isFormatted } from "@/features/conversation/messages/Formatted"
 import { Files } from "@/features/conversation/messages/Files"
@@ -46,6 +47,7 @@ export function Draft({ m, ctx }: { m: Message; ctx: ThreadContext }) {
         />
       )}
       <Files items={m.attachments} />
+      <DraftFacts m={m} />
       <div data-slot="draft-actions" className="flex gap-2">
         {body === null ? (
           <>

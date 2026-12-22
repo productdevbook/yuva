@@ -154,17 +154,101 @@ export function useYuvaHelpSearch(
   return { results, searching, error, searched, submit }
 }
 
+export interface YuvaHelpCommentState {
+  available: boolean
+  asksEmail: boolean
+  status: "form" | "sending" | "sent" | "failed"
+  error: unknown
+  send(body: string, email?: string): Promise<void>
+}
+
+function attemptId(): string {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID()
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("")
+}
+
+async function commentAccess(client: YuvaClient): Promise<{ allowed: boolean; address: boolean }> {
+  const resumes = client.stored().session || (await client.discussionWriter()) === "contact"
+  const session = client.session ?? (resumes ? await client.start() : null)
+  const inbox = session?.inbox ?? (await client.channelSettings())
+  return {
+    allowed: inbox.chat.allow_anonymous || !!session?.contact.identified,
+    address: !!(session?.contact.email ?? session?.contact.typed_email),
+  }
+}
+
+function useComment(
+  { client, center }: Partial<Pick<YuvaHelpState, "client" | "center">>,
+  article: ClientHelpArticle | null,
+  asked: boolean
+): YuvaHelpCommentState {
+  const [access, setAccess] = React.useState({ allowed: false, address: false })
+  const [status, setStatus] = React.useState<YuvaHelpCommentState["status"]>("form")
+  const [error, setError] = React.useState<unknown>(null)
+  const attempt = React.useRef({ text: "", client_id: "" })
+  const current = React.useRef(article)
+  const open = asked && !!center?.center.comments
+
+  React.useEffect(() => {
+    current.current = article
+    attempt.current = { text: "", client_id: "" }
+    // oxlint-disable-next-line react/set-state-in-effect -- another article starts with an empty form
+    setStatus("form")
+    setError(null)
+  }, [article])
+
+  React.useEffect(() => {
+    if (!client || !open) return
+    let live = true
+    commentAccess(client).then(
+      (result) => live && setAccess(result),
+      () => live && setAccess({ allowed: false, address: false })
+    )
+    return () => {
+      live = false
+    }
+  }, [client, open])
+
+  const send = React.useCallback(
+    async (body: string, email?: string) => {
+      if (!client || !article) return
+      const text = JSON.stringify([body, email])
+      if (attempt.current.text !== text) attempt.current = { text, client_id: attemptId() }
+      setStatus("sending")
+      setError(null)
+      try {
+        await client.sendFeedback({
+          body,
+          help_article_id: article.id,
+          locale: article.locale,
+          email: email || undefined,
+          allow_email: access.address || !!email,
+          client_id: attempt.current.client_id,
+        })
+        if (current.current === article) setStatus("sent")
+      } catch (failure) {
+        if (current.current !== article) return
+        setError(failure)
+        setStatus("failed")
+      }
+    },
+    [client, article, access.address]
+  )
+  return { available: open && access.allowed, asksEmail: !access.address, status, error, send }
+}
+
 export interface YuvaHelpArticleState {
   article: ClientHelpArticle | null
   loading: boolean
   error: unknown
   rating: "up" | "down" | null
   rate(rating: "up" | "down", search?: string): Promise<void>
+  comment: YuvaHelpCommentState
   reload(): void
 }
 
 export function useYuvaHelpArticle(
-  help: Pick<YuvaHelpState, "api" | "locale">,
+  help: Pick<YuvaHelpState, "api" | "locale"> & Partial<Pick<YuvaHelpState, "client" | "center">>,
   id: string | null | undefined
 ): YuvaHelpArticleState {
   const { api, locale } = help
@@ -215,5 +299,6 @@ export function useYuvaHelpArticle(
   )
 
   const reload = React.useCallback(() => setVersion((current) => current + 1), [])
-  return { article, loading, error, rating, rate, reload }
+  const comment = useComment(help, article, rating === "down")
+  return { article, loading, error, rating, rate, comment, reload }
 }

@@ -13,6 +13,7 @@ import { AccountBox } from "@/features/account/AccountBox"
 import { AppsBox } from "@/features/account/AppsBox"
 import { InvitesBox } from "@/features/account/InvitesBox"
 import { SessionsBox } from "@/features/account/SessionsBox"
+import { SignedInAppsBox } from "@/features/account/SignedInApps"
 import { Workspaces } from "@/features/account/Workspaces"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
 import { api, unwrap, type Availability } from "@/lib/api"
@@ -176,6 +177,7 @@ export function MemberAccount() {
       <InvitesBox />
       <Workspaces />
       <SessionsBox />
+      <SignedInAppsBox />
       <AppsBox />
       <AccountBox
         danger

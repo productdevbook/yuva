@@ -65,6 +65,10 @@ msgstr "Ændringslog slettet"
 msgid "Choose a picture"
 msgstr "Vælg et billede"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Vælg en offentlig liste i denne postkasse, der har sin tilmeldingsside slået til og en kanal, der kan sende."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Ryd filtrene"
@@ -237,6 +241,10 @@ msgstr "Ny"
 msgid "New post"
 msgstr "Nyt opslag"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Ingen liste i denne postkasse har en tilmeldingsside endnu."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Intet opslag passer."
@@ -248,6 +256,10 @@ msgstr "Intet fortalt endnu"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Ét til tre etiketter."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Åbn lister"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Indsend kladde"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Liste til abonnement via e-mail"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Tilmeldte: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "API-nøglen, der planlagde det, er tilbagekaldt."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Medlemmet, der planlagde det, må måske ikke længere udgive."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "De offentlige sider skjuler linket: Listens tilmeldingsside er ikke tilgængelig lige nu."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "De offentlige sider linker til listens tilmeldingsside."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

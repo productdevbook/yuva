@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { useDeleteChangelog, useUpdateChangelog } from "@/features/changelog/queries"
+import { useSubscribeList } from "@/features/changelog/useSubscribeList"
 import { DeletePart } from "@/features/public/DeletePart"
 import { OwnDomain } from "@/features/public/OwnDomain"
 import { PublicAddress } from "@/features/public/PublicAddress"
@@ -17,6 +18,7 @@ export function ChangelogSettings({ changelog, onBack }: { changelog: Changelog;
   const domain = useUpdateChangelog(changelog.id)
   const remove = useDeleteChangelog(changelog.id)
   const properties = usePropertyOptions()
+  const subscribeList = useSubscribeList(changelog, save.error)
   return (
     <SettingsFrame title={t`Updates settings`} from={t`Updates`} onBack={onBack}>
       <SettingsForm
@@ -29,6 +31,7 @@ export function ChangelogSettings({ changelog, onBack }: { changelog: Changelog;
           common.locales,
           common.main,
           ...properties,
+          subscribeList,
           common.agents,
         ]}
       />

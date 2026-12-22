@@ -65,6 +65,10 @@ msgstr "চেঞ্জলগ মুছে ফেলা হয়েছে"
 msgid "Choose a picture"
 msgstr "ছবি বেছে নিন"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "এই ইনবক্সের এমন একটি পাবলিক লিস্ট বাছুন যার সাইন-আপ পেজ চালু আছে এবং পাঠাতে পারে এমন চ্যানেল আছে।"
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ফিল্টার মুছুন"
@@ -237,6 +241,10 @@ msgstr "নতুন"
 msgid "New post"
 msgstr "নতুন পোস্ট"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "এই ইনবক্সের কোনো লিস্টের এখনও সাইন-আপ পেজ নেই।"
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "কোনো পোস্ট মেলেনি।"
@@ -248,6 +256,10 @@ msgstr "এখনও কাউকে জানানো হয়নি"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "এক থেকে তিনটি লেবেল।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "লিস্ট খুলুন"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "অবস্থা"
 msgid "Submit draft"
 msgstr "খসড়া জমা দিন"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "ই-মেইলে সাবস্ক্রাইব করার লিস্ট"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "গ্রাহক: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "যে API কী এটি শিডিউল করেছিল, স�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "যে সদস্য এটি শিডিউল করেছিলেন, তিনি হয়তো আর প্রকাশ করতে পারেন না।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "পাবলিক পেজগুলো লিংকটি লুকিয়ে রাখে: এই লিস্টের সাইন-আপ পেজ এখন পাওয়া যাচ্ছে না।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "পাবলিক পেজগুলোতে এই লিস্টের সাইন-আপ পেজের লিংক থাকে।"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

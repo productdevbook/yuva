@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "나쁨"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "취소"
 
@@ -81,6 +82,10 @@ msgstr "변경 사항과 소식"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "지금은 채팅을 사용할 수 없습니다."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "이메일을 열어 확인해 주세요"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "이메일 주소를 저장하지 못했습니다. 다시 시도해 주�
 msgid "Could not send your rating. Try again."
 msgstr "평가를 보내지 못했습니다. 다시 시도해 주세요."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "보내지 못했습니다. 다시 시도해 주세요."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "성능 저하"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -146,6 +157,7 @@ msgstr "파일을 놓아 첨부하세요"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "이메일 주소"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "이메일 주소 (선택 사항)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "이 대화를 이메일로 받기"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "올바른 이메일 주소를 입력해 주세요."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "팀의 더 많은 소식"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "옵션 더 보기"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "답장 알림음 끄기"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "새 대화"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "새 메시지"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "읽음"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "보내기"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "메시지를 보내 주시면 여기에서 답변해 드리겠습니다."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "보내는 중…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "전송됨"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "{address}(으)로 보냈습니다"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "파일이 너무 큽니다."
 msgid "These might help"
 msgstr "도움이 될 만한 문서"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "이 주소는 메일을 받을 수 없습니다"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "이 대화는 더 이상 사용할 수 없습니다."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도해 주세요."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "다시 시도"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "나중에 다시 시도해 주세요"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "다시 보냈습니다."
 msgid "We'll reply as soon as we can"
 msgstr "최대한 빨리 답변해 드리겠습니다"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "지금은 자리를 비웠습니다"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "자리를 비웠습니다. {date} {time}에 돌아옵니다"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "자리를 비웠습니다. {weekday} {time}에 돌아옵니다"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "자리를 비웠습니다. 오늘 {time}에 돌아옵니다"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "자리를 비웠습니다. 내일 {time}에 돌아옵니다"
 
 #: src/panel/home.ts
 msgid "What's new"

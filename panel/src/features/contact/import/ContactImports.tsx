@@ -10,7 +10,7 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Spinner } from "@/components/ui/spinner"
-import { IMPORT_MAX_BYTES, isRunning, refused } from "@/features/broadcasts/importQueries"
+import { hasErrorRows, IMPORT_MAX_BYTES, isRunning, refused } from "@/features/broadcasts/importQueries"
 import { ImportState } from "@/features/broadcasts/lists/import/ImportState"
 import { Counts } from "@/features/broadcasts/lists/import/Review"
 import { Steps } from "@/features/broadcasts/lists/import/Steps"
@@ -81,7 +81,7 @@ function Upload({ onCreated }: { onCreated: (i: ListImport) => void }) {
 
 function LeftOut({ imp }: { imp: ListImport }) {
   const save = useMutation({ mutationFn: () => downloadContactErrors(imp) })
-  if (refused(imp.counts) === 0) return null
+  if (!hasErrorRows(imp.counts)) return null
   return (
     <div className="flex flex-col items-start gap-2">
       <Button variant="outline" onClick={() => save.mutate()} disabled={save.isPending}>

@@ -6,6 +6,7 @@ import {
   FlagIcon,
   MergeIcon,
   SplitIcon,
+  MailIcon,
   MailMinusIcon,
   ShieldAlertIcon,
   SparklesIcon,
@@ -33,6 +34,7 @@ import { Time } from "@/features/conversation/messages/parts"
 import { authorKey } from "@/features/conversation/messages/rows"
 import { RuleText } from "@/features/conversation/messages/RuleText"
 import { RatingMark } from "@/features/conversation/rating"
+import { useReasonText } from "@/features/settings/ai/text"
 import type { Message } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useSession } from "@/lib/session"
@@ -42,9 +44,20 @@ type Props = { m: Message; ctx: ThreadContext }
 
 const automatic = (m: Message) => m.author.type === "bot" || !!m.author.via || !!m.rule
 
+function Other({ id, children }: { id?: string; children: React.ReactNode }) {
+  return id ? (
+    <Link to={`/inbox/${id}`} className="underline underline-offset-4 hover:text-foreground">
+      {children}
+    </Link>
+  ) : (
+    children
+  )
+}
+
 function EventText({ m, ctx }: Props) {
   const { t } = useLingui()
   const text = useEnumText()
+  const reasonText = useReasonText()
   const me = useSession().membership.member_id
   const teams = useTeams().data
   const e = m.event
@@ -135,9 +148,21 @@ function EventText({ m, ctx }: Props) {
       return <Plural value={n} one="Merged # conversation into this one" other="Merged # conversations into this one" />
     }
     case "split_from":
-      return <Trans>Split from another conversation</Trans>
+      return (
+        <Other id={e.conversation_id}>
+          <Trans>Split from another conversation</Trans>
+        </Other>
+      )
     case "split_to":
-      return <Trans>Split messages into a new conversation</Trans>
+      return (
+        <Other id={e.conversation_id}>
+          <Trans>Split messages into a new conversation</Trans>
+        </Other>
+      )
+    case "transcript_sent": {
+      const { email } = e
+      return email ? <Trans>Sent a transcript to {email}</Trans> : <Trans>Sent a transcript</Trans>
+    }
     case "spam_flagged":
       switch (e.spam_reason) {
         case "dmarc":
@@ -151,6 +176,12 @@ function EventText({ m, ctx }: Props) {
       }
     case "unsubscribed":
       return <Trans>Unsubscribed from the sender’s mailing list</Trans>
+    case "ai_handed_over": {
+      const reason = reasonText(e.ai_reason)
+      return reason ? `${t`Handed over to the team`}: ${reason}` : t`Handed over to the team`
+    }
+    case "ai_stopped":
+      return <Trans>Stopped the AI agent</Trans>
     default:
       return null
   }
@@ -184,8 +215,10 @@ const ICONS: Record<string, React.ReactNode> = {
   merged: <MergeIcon />,
   split_from: <SplitIcon />,
   split_to: <SplitIcon />,
+  transcript_sent: <MailIcon />,
   spam_flagged: <ShieldAlertIcon />,
   unsubscribed: <MailMinusIcon />,
+  ai_stopped: <SparklesIcon />,
 }
 
 export function EventRow({

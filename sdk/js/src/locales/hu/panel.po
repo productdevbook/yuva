@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Rossz"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -81,6 +82,10 @@ msgstr "Változások és hírek"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "A csevegés jelenleg nem érhető el."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "A megerősítéshez nézze meg az e-mailjeit"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Nem sikerült elmenteni az e-mail-címét. Próbálja újra."
 msgid "Could not send your rating. Try again."
 msgstr "Nem sikerült elküldeni az értékelését. Próbálja újra."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Nem sikerült elküldeni. Próbálja újra."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Csökkent teljesítmény"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Elvetés"
 
@@ -146,6 +157,7 @@ msgstr "Engedje el a fájlokat a csatoláshoz"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "E-mail-cím"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "E-mail-cím (nem kötelező)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Beszélgetés elküldése nekem e-mailben"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Adjon meg egy érvényes e-mail-címet."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Továbbiak a csapattól"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "További lehetőségek"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Válaszok hangjának némítása"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Új beszélgetés"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Új üzenet"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Látta"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Küldés"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Írjon nekünk, és itt válaszolunk."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Küldés…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Elküldve"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Elküldve ide: {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "A fájl túl nagy."
 msgid "These might help"
 msgstr "Ezek segíthetnek"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Ez a cím nem tud levelet fogadni"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Ez a beszélgetés már nem érhető el."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Túl sok próbálkozás. Várjon egy pillanatot, és próbálja újra."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Próbálja újra"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Próbálja újra később"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Újra elküldtük."
 msgid "We'll reply as soon as we can"
 msgstr "Amint tudunk, válaszolunk"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Jelenleg nem vagyunk elérhetők"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Most nem vagyunk itt. Visszatérünk: {date}, {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Most nem vagyunk itt. Visszatérünk: {weekday}, {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Most nem vagyunk itt. Visszatérünk: ma, {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Most nem vagyunk itt. Visszatérünk: holnap, {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

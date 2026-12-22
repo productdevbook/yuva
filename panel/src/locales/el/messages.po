@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# άρθρο} other {# άρθρα}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# συνομιλία σε ανάθεση} other {# συνομιλίες σε ανάθεση}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# συνημμένο} other {# συνημμένα}}"
 
@@ -660,6 +664,10 @@ msgstr "Ο/Η {by} σας προσκάλεσε ως {role}. Η πρόσκλησ�
 msgid "{by} over"
 msgstr "{by} πάνω"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} από κρυφή μνήμη"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} συνομιλίες ήρθαν, {finished} ολοκληρώθηκαν."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Καμία συνομιλία.} one {# συ�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# συνομιλία} other {# συνομιλίες}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# γραμματοκιβώτιο} other {# γραμματοκιβώτια}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# μήνυμα} other {# μηνύματα}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {Η μεγαλύτερη αναμονή είναι # λεπτό.} other {Η μεγαλύτερη αναμονή είναι # λεπτά.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Αυτό το αίτημα ισχύει για ακόμη # λεπτό.} other {Αυτό το αίτημα ισχύει για ακόμη # λεπτά.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "Αφαιρέθηκε το αστέρι: {n}"
 msgid "{n} waiting for the customer"
 msgstr "{n} περιμένουν τον πελάτη"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · δεν υπάρχει πια"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "Το {name} θεωρείται πάντα ανοιχτό· το παράθυρο συνομιλίας δεν δείχνει ποτέ ότι είστε μακριά."
@@ -1413,6 +1428,10 @@ msgstr "Ο/Η {name} έχει προσωπικά γραμματοκιβώτια.
 msgid "{name} paused itself"
 msgstr "Το {name} τέθηκε σε παύση από μόνο του"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name}: απορρίπτει το κλειδί"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "Ο/Η {name} απάντησε πριν από εσάς."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# γραμμή παραλείπεται.} other {# γ
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} δεν λειτουργεί"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {Ο πράκτορας αναζητά σε # απόσπασμα} other {Ο πράκτορας αναζητά σε # αποσπάσματα}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} από {all} ολοκληρώθηκαν"
 msgid "{shown} of {all} shown"
 msgstr "Εμφανίζονται {shown} από {all}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} από {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# άτομο} other {# άτομα}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · επιλέξτε άλλο αρχείο"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} κοντά στο όριο"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "Δαπανήθηκαν {spent} από {whole} ({month})"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "{spent} ως τώρα. Όταν εξαντληθεί ο προϋπολογισμός, ο πράκτορας ΤΝ σταματά έως {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "Το {title} έκλεισε"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} ανοιχτά"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "{total} συνολικά, κατά τον υπολογισμό του Yuva."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} από {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} από {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# συνομιλία δεν έχει ανατεθεί σε κανέναν} other {# συνομιλίες δεν έχουν ανατεθεί σε κανέναν}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# άρθρο δεν έχει διαβαστεί ακόμη.} other {# άρθρα δεν έχουν διαβαστεί ακόμη.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Ένας πελάτης που δεν μπορεί να συνδεθεί
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Ένας πελάτης που δεν μπορεί να συνδεθεί μπορεί να στείλει ένα κλειδί API ως <0>Authorization: Bearer</0>. Δημιουργήστε ένα στα <1>Κλειδιά API</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Μια συνθήκη ή ένας κανόνας δεν είναι πλήρης. Μέχρι τότε αυτό δεν μπορεί να σταλεί, να συνεχιστεί ή να αποθηκευτεί ως κοινό."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Μια πολιτική Conditional Access του οργανισμού σας στο Microsoft 365 δεν επιτρέπει αυτή τη σύνδεση. Ζητήστε από τον διαχειριστή σας να την επιτρέψει ή ανεβάστε αντί γι' αυτό ένα αρχείο εξαγωγής του γραμματοκιβωτίου."
@@ -2186,6 +2233,10 @@ msgstr "μια επαφή"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Μια επαφή άλλαξε"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Μια επαφή πρέπει επίσης να ικανοποιεί κάθε κανόνα εδώ. Οι ημέρες μετριούνται στη ζώνη ώρας της μαζικής αποστολής."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "Μια επαφή διαγράφηκε"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Μια συνομιλία"
 
@@ -2266,6 +2318,10 @@ msgstr "Μια συνομιλία μεταφέρθηκε στον Κάδο"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Μια συνομιλία επαναφέρθηκε από τον Κάδο"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "Το αντίγραφο μιας συνομιλίας μπορεί να σταλεί 3 φορές την ώρα. Δοκιμάστε ξανά αργότερα."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Ένα μήνυμα δεν μπόρεσε να παραδοθεί"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Ένα μήνυμα από την επαφή, ή μια απάντηση ή σημείωση από κάποιον άλλο."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Ένα μήνυμα δέχεται έως 10 αρχεία, οπότε δεν προστέθηκαν όλα τα αρχεία από: {from}."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Ένα μήνυμα δέχεται το πολύ 3 άρθρα."
@@ -2550,6 +2610,12 @@ msgstr "Ένα μέρος του προϊόντος σας από το οποί�
 msgid "a passkey"
 msgstr "κλειδί πρόσβασης"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Μια ετικέτα ατόμων διαγράφηκε"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Ένα ποσοστό δίπλα σε κάθε στοιχείο."
@@ -2589,6 +2655,10 @@ msgstr "Μια ιδιότητα μπορεί να έχει το πολύ 20 χο
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Μια δημοσιευμένη καταχώριση «Τι νέο υπάρχει» διαγράφηκε"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Μια ερώτηση"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Μια γραμμή της οποίας η διεύθυνση ανήκε
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Το στέλνει ένας κανόνας, αλλά το κείμενό του αποθηκεύτηκε τελευταία από κλειδί API ή πράκτορα· κρατιέται μέχρι να το αποθηκεύσει ιδιοκτήτης ή διαχειριστής."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Ένας κανόνας χρησιμοποιεί μαζική αποστολή που διαγράφηκε ή στάλθηκε χωρίς παρακολούθηση κλικ. Επιλέξτε άλλη."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Ένας κανόνας χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, ή μια ετικέτα ατόμων που διαγράφηκε."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Ένα αποθηκευμένο αρχείο δεν υπάρχει πια. Αφαιρέστε το και εισαγάγετε ξανά την απάντηση ή τη μακροεντολή."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Ένα προγραμματισμένο μήνυμα δεν μπόρεσε να σταλεί"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Μια συνομιλία σε αναβολή επιστρέφει"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "Μια πηγή αυτού του προχείρου αποσύρθηκε"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Ένας ακέραιος αριθμός από 1 έως 10.000.000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "Ο σύνδεσμος μιας πρόσκλησης που ανακλήθηκε σταματά να λειτουργεί. Μια πρόσκληση που έγινε δεκτή φεύγει από αυτή τη λίστα και το άτομο εμφανίζεται στα Μέλη."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Ένας χώρος εργασίας έχει το πολύ {MAX_TAGS} ετικέτες. Διαγράψτε μία που δεν χρησιμοποιείτε πια."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Ένας χώρος εργασίας χωράει το πολύ 100 κανόνες αυτοματισμού. Διαγράψτε πρώτα έναν."
@@ -2803,14 +2893,26 @@ msgstr "Ένας χώρος εργασίας περιέχει την ομάδα,
 msgid "A ZIP file with everything you hold about this person."
 msgstr "Ένα αρχείο ZIP με όλα όσα τηρείτε για αυτό το άτομο."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "Αρχείο ZIP. Τα ανεπιθύμητα, ο κάδος, τα προσωπικά γραμματοκιβώτια και τα πρόχειρα εξαιρούνται. Για τα συνημμένα υπάρχει μόνο το όνομα."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Σχετικά"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "περίπου {low} έως {high} για 1.000 συνομιλίες"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "ολοκλήρωση περίπου έως {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Για ένα άρθρο"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Αποδεκτή απάντηση"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Δραστηριότητα"
 msgid "Activity in a conversation I follow"
 msgstr "Δραστηριότητα σε συνομιλία που παρακολουθώ"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Κανόνες δραστηριότητας"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Προσθήκη"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Προσθήκη γλώσσας"
 
@@ -2981,6 +3092,11 @@ msgstr "προσθήκη ατόμου"
 msgid "Add a person"
 msgstr "Προσθήκη ατόμου"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Προσθήκη προληπτικού μηνύματος"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Προσθήκη προϊόντος"
@@ -2988,6 +3104,10 @@ msgstr "Προσθήκη προϊόντος"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Προσθέστε έναν απομακρυσμένο διακομιστή με μεταφορά Streamable HTTP και τη διεύθυνση του διακομιστή. Πολλοί πελάτες δέχονται μια ρύθμιση σαν αυτή:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Προσθήκη κανόνα"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Προσθήκη σημείωσης"
 msgid "Add one so customers can write to {name}."
 msgstr "Προσθέστε ένα ώστε οι πελάτες να μπορούν να γράφουν στο {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Προσθήκη ή αφαίρεση ετικετών"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Προσθήκη συμμετέχοντα"
@@ -3159,6 +3284,11 @@ msgstr "Προσθήκη συμμετέχοντα"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Προσθήκη ετικετών στο άτομο"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Προσθήκη απάντησης"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Προσθήκη συνδρομητή"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Προσθήκη ετικέτας"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Προσθήκη κειμένου"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Πρόσθεσε το domain {domain} για ενιαία σύνδεση
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Προστίθεται στο τέλος των απαντήσεών σας που στέλνονται με e-mail, ανά προϊόν. Οι απαντήσεις συνομιλίας και οι σημειώσεις δεν το περιέχουν."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Προστίθενται στο μήνυμα κατά την εισαγωγή. Τα αρχεία προστίθενται και αφαιρούνται αμέσως."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Οι προσθήκες και οι αφαιρέσεις ισχύουν αμέσως· μια ομάδα έχει το πολύ 500 μέλη."
@@ -3315,6 +3460,7 @@ msgstr "Οι προσθήκες και οι αφαιρέσεις ισχύουν 
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Ημερομηνία συναίνεσης"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "ΤΝ"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "Πράκτορας ΤΝ"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Ειδοποίησέ με όσο η καρτέλα είναι στο παρασκήνιο"
@@ -3539,6 +3697,10 @@ msgstr "Όλα καλά"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Όλες οι εισαγωγές"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Όλα τα εισερχόμενα"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Μια διεύθυνση e-mail, αριθμός τηλεφώνου ή �
 msgid "an e-mailed code"
 msgstr "κωδικός που στάλθηκε με e-mail"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Ένα επεξεργασμένο πρόχειρο περιμένει. Στείλτε το ή απορρίψτε το πρώτα."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Ένα κενό πεδίο token κρατά το τρέχον token."
@@ -3890,6 +4056,14 @@ msgstr "Μια εικόνα https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Μια εισαγωγή εκτελείται ήδη σε αυτό το κέντρο βοήθειας."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Τα εισερχόμενα μπορούν να έχουν έως {most} κείμενα."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Ένα εισερχόμενο έχει το πολύ {MAX_SAVED} αποθηκευμένα κοινά. Διαγράψτε πρώτα ένα."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Άλλη σελίδα επαλήθευσε πρώτη αυτό το doma
 msgid "Another person already has this e-mail address."
 msgstr "Ένα άλλο άτομο έχει ήδη αυτή τη διεύθυνση e-mail."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Ένα άλλο αποθηκευμένο κοινό αυτών των εισερχομένων έχει αυτό το όνομα."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Μια άλλη αποθηκευμένη απάντηση χρησιμοποιεί ήδη αυτή τη συντόμευση."
@@ -4069,6 +4247,10 @@ msgstr "Μια άλλη σελίδα κατάστασης χρησιμοποιε
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Άλλη σελίδα κατάστασης έχει ήδη επαληθεύσει αυτό το domain. Ένα όνομα μπορεί να το κρατά μόνο μία σελίδα."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Μια άλλη ετικέτα έχει ήδη αυτό το όνομα."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Άλλη ομάδα έχει ήδη αυτό το όνομα."
 msgid "Another team already uses this handle."
 msgstr "Μια άλλη ομάδα χρησιμοποιεί ήδη αυτό το αναγνωριστικό."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Εκτελείται άλλη δοκιμή σε αυτόν τον χώρο εργασίας. Περιμένετε να τελειώσει."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "Άλλος χώρος εργασίας έχει ήδη επαληθεύ�
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Άλλος χώρος εργασίας απέδειξε αυτή τη διεύθυνση αργότερα"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Απάντηση"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Απαντά σε συνομιλίες στα εισερχόμενά τ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Απαντά στα e-mail που στέλνονται στο {name} όσο ο ιδιοκτήτης του απουσιάζει."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Απαντά σε ερωτήσεις από το κέντρο βοήθειας και τα δικά σας κείμενα, με το δικό σας κλειδί Claude ή OpenAI."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Οποιοδήποτε"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "Κανάλι API"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Έφτασε απευθείας στο {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Έφτασε μέσω προώθησης, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Άρθρο"
 
@@ -4441,6 +4640,10 @@ msgstr "Ως άτομα και συνδρομητές μιας λίστας"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Όπως στάλθηκε"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Πρώτα ερώτηση στους πελάτες"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Έως 20 κατηγορίες· τα σχόλια σε μια κατη�
 msgid "At most 20 conditions."
 msgstr "Έως 20 συνθήκες."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Έως 20 προληπτικά μηνύματα. Διαγράψτε ένα για να προσθέσετε άλλο."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Έως 200 χαρακτήρες."
@@ -4738,6 +4946,10 @@ msgstr "Έως 50 πεδία. Οι τιμές ενός πεδίου που δι�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Έως 50 πεδία. Οι επαφές κρατούν τις τιμές ενός πεδίου που διαγράφηκε ως απλά χαρακτηριστικά."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Το πολύ 50 γλώσσες."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Επισύναψη αρχείου"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Επισύναψη αρχείων"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Συνημμένα"
@@ -4957,6 +5172,10 @@ msgstr "Κακό, κάτω από το μηδέν"
 msgid "Bcc"
 msgstr "Κρυφή κοιν."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Να είσαι φιλικός και σύντομος. Μεταβίβαζε κάθε ερώτηση για επιστροφή χρημάτων."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Σήμα"
@@ -4988,6 +5207,10 @@ msgstr "Πριν συνδέσετε"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Πριν στείλετε"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Διαβάζεται"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Φέρτε το ιστορικό ενός γραμματοκιβωτίο
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Οι μαζικές αποστολές χρειάζονται έγκρι
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Οι μαζικές αποστολές παραλείπουν αυτές τις διευθύνσεις. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Οι μαζικές αποστολές που το χρησιμοποίησαν κρατούν το αντίγραφό τους."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Ανά ετικέτα"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Ανά γλώσσα"
 
@@ -5391,6 +5620,7 @@ msgstr "Μπορεί να στείλει"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Μπορεί να στείλει"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Αλλαγή ρυθμού"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Αλλάξτε αυτή την προώθηση στη διεύθυνση παρακάτω, ώστε η αλληλογραφία του {address} να φτάνει στο Yuva αντί για το {provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Αλλαγή προϋπολογισμού"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Αλλαγή της κατάστασης του {name}"
@@ -5690,6 +5925,7 @@ msgstr "Κλειδί καναλιού"
 msgid "Channel that cannot send"
 msgstr "Κανάλι που δεν μπορεί να στείλει"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Κανάλια και εισερχόμενα"
 msgid "Channels by product"
 msgstr "Κανάλια ανά προϊόν"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Γράφημα"
@@ -5759,6 +5996,10 @@ msgstr "Έλεγχος DNS και έναρξη υπογραφής"
 msgid "Check every"
 msgstr "Έλεγχος κάθε"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Σύγκριση με τις πηγές"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Έλεγχος τώρα"
@@ -5774,6 +6015,11 @@ msgstr "Ελέγξτε ότι κανένα φίλτρο ή κανόνας δια
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Ελέγξτε ότι η διεύθυνση προώθησης είναι ακριβώς αυτή παραπάνω."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Έλεγχος της σύνδεσης"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Επιλέξτε ποιος απαντά στις συνομιλίες �
 msgid "Chosen when mapping"
 msgstr "Επιλέγεται κατά την αντιστοίχιση"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Αναγνωριστικό χώρου εργασίας Claude"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "έκανε κλικ"
 msgid "Clicked"
 msgstr "Έκαναν κλικ"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Κλικ σε μαζική αποστολή"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "έκανε κλικ σε σύνδεσμο"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Κλικ στον σχεδιασμό"
@@ -6009,14 +6267,18 @@ msgstr "Η ώρα αλλάζει στις {date}· οι ώρες παραμέν�
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Κλείσιμο"
@@ -6131,6 +6393,7 @@ msgstr "Συλλέξτε ιδέες"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Χρώμα"
 
@@ -6236,6 +6499,7 @@ msgstr "Το στοιχείο διαγράφηκε"
 msgid "Components"
 msgstr "Στοιχεία"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Επιβεβαίωσε τη διεύθυνσή του"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Σύνδεση"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Σύνδεση βοηθού"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Σύνδεση Claude ή OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Συνδέστε πρώτα το Claude ή το OpenAI."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Περιεχόμενο"
 msgid "Continue"
 msgstr "Συνέχεια"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Συνεχίστε μόνο αν μόλις ξεκινήσατε αυτή τη σύνδεση σε αυτή τη συσκευή. Αν όχι, απορρίψτε την: μια άλλη εφαρμογή μπορεί να παριστάνει αυτήν."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Συνέχεια της μεταφοράς"
@@ -6503,6 +6783,7 @@ msgstr "Συνέχεια με την πιο πρόσφατη αλληλογρα�
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Συνομιλία για δοκιμή"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Οι συνομιλίες στις οποίες κανείς δεν έγ
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Συνομιλίες πάνω από τον στόχο"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Συνομιλίες που ξεκίνησαν: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "Αντιγραφή του {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Η αντιγραφή συνεχίζεται από εκεί που σταμάτησε μόλις συνδεθεί ξανά."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Κόστος"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Το κόστος εκτιμάται για τρεις απαντήσεις ανά συνομιλία, από τον όγκο των γνώσεων αυτών των εισερχομένων και τη γλώσσα τους."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Δεν μπόρεσε να σταλεί"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Δημιουργία"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Δημιουργία κλειδιού στο {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Δημιούργησε μια εξαγωγή αναλυτικών"
 msgid "Created an export of a contact's data"
 msgstr "Δημιούργησε μια εξαγωγή των δεδομένων μιας επαφής"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Δημιούργησε μια εξαγωγή συνομιλιών"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Δημιουργία από"
@@ -6996,6 +7299,7 @@ msgstr "Πελάτης"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Πελάτες"
 
@@ -7007,9 +7311,17 @@ msgstr "Οι πελάτες δεν μπορούν να το δουν ακόμη.
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Οι πελάτες λαμβάνουν ό,τι γράφουν, χωρίς να το ελέγξει κανείς πρώτα."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Μπορεί να ειπωθεί σε πελάτες"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Οι πελάτες διαβάζουν εκεί για διακοπές μόλις γίνει"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Οι πελάτες το βλέπουν δίπλα στα μηνύματα του πράκτορα, με την ένδειξη ΤΝ."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Οι πελάτες βλέπουν αυτές τις καταστάσε�
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Οι πελάτες βλέπουν αυτό το όνομα στη συνομιλία, στις εφαρμογές σας και στα e-mail."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Οι πελάτες που η γλώσσα τους δεν είναι στη λίστα διαβάζουν το παραπάνω κείμενο."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Οι πελάτες γράφουν μέσω chat, εφαρμογής ή e-mail· αξιολογήσεις, ανάθεση και SLA λειτουργούν εδώ."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Τα μηνύματα των πελατών μπορούν να χρησιμοποιούν το ένα πέμπτο, {share}, την ημέρα· σήμερα χρησιμοποιήθηκαν {today}."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Τα μηνύματα των πελατών εξάντλησαν το σημερινό μερίδιο {share} και δεν λαμβάνουν απάντηση ΤΝ έως {until}. Όσα ξεκινούν τα μέλη συνεχίζονται."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Μειωμένη απόδοση"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Καθυστέρηση: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Εντεταλμένοι"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Εντεταλμένοι"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Εντεταλμένοι"
 msgid "Delete"
 msgstr "Διαγραφή"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "Διαγραφή του «{name}»;"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "Διαγραφή του «{title}»;"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "Διαγραφή του {0};"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Διαγραφή των επιλεγμένων ατόμων ({n});"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Διαγραφή των επιλεγμένων συνδρομών ({n});"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "Διαγραφή της ετικέτας {0};"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Διαγραφή του κειμένου"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Διαγραφή της προβολής {name};"
@@ -7471,9 +7819,11 @@ msgstr "Διαγραφή των προσωπικών σας γραμματοκι
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Μια συνομιλία διαγράφηκε οριστικά"
 msgid "Deleted a DKIM key"
 msgstr "Διέγραψε ένα κλειδί DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Διέγραψε μια εξαγωγή συνομιλιών"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Διαγράφηκε από {who} στις {date}"
@@ -7519,6 +7873,7 @@ msgstr "Θα διαγραφεί οριστικά στις {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Διαγραμμένα εισερχόμενα"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Πυκνότητα"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Άρνηση"
 
@@ -7676,6 +8032,7 @@ msgstr "Προγραμματιστές"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Συσκευή"
 
@@ -7826,6 +8183,10 @@ msgstr "Το DNS δεν απαντά ακόμη με αυτό το κλειδί 
 msgid "Do not send"
 msgstr "Να μην σταλεί"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Μη γράφετε εδώ μυστικά: ένας πελάτης θα μπορούσε να κάνει τον πράκτορα να τα επαναλάβει."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Εκτός λειτουργίας από {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Λήψη"
 
@@ -7946,6 +8308,10 @@ msgstr "Λήψη των γραμμών που παραλείφθηκαν"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Κατέβασε μια εξαγωγή των δεδομένων μιας επαφής"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Κατέβασε μια εξαγωγή συνομιλιών"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Το πρόχειρο αποθηκεύτηκε"
 msgid "Draft text"
 msgstr "Κείμενο πρόχειρου"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Πρόχειρο με ΤΝ"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Πρόχειρα"
@@ -8025,6 +8397,10 @@ msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησ
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε το μενού της· ο διακόπτης ενεργοποιεί ή απενεργοποιεί αμέσως τον κανόνα. Έως 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Σύρετε μια γραμμή από τη λαβή της ή χρησιμοποιήστε το μενού της. Όταν ταιριάζουν πολλά σε μια σελίδα, εμφανίζεται το πρώτο του οποίου ο χρόνος πέρασε."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "Συνδρομητές e-mail"
 msgid "E-mail subscribers are off"
 msgstr "Οι συνδρομητές e-mail είναι απενεργοποιημένοι"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Αποστολή αντιγράφου με e-mail"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Αποστολή αντιγράφου με e-mail…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "Προβολή e-mail"
@@ -8190,6 +8574,10 @@ msgstr "Κάθε τελεία είναι ένα μέλος: πιο δεξιά σ
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Καθένα πηγαίνει στο κανάλι e-mail των εισερχομένων του για τη διεύθυνσή του, αλλιώς στο παλαιότερο κανάλι e-mail αυτών των εισερχομένων, ώστε οι απαντήσεις να φτάνουν στον πελάτη. Εισερχόμενα χωρίς κανάλι e-mail τα κρατούν μόνο ως ιστορικό."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Κάθε εισερχόμενα έχουν δικό τους πράκτορα, που απαντά μόνο από τις γνώσεις εκείνων των εισερχομένων."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Τα προηγούμενα email που έχουν ήδη λάβει ό
 msgid "Earlier thread"
 msgstr "Προηγούμενο νήμα"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Οικονομικό"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Προηγούμενο νήμα"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Επεξεργασία"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Επεξεργασία του {0}"
@@ -8295,6 +8692,7 @@ msgstr "Επεξεργασία του {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Επεξεργασία του {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Εισαγάγετε όνομα κεντρικού υπολογιστή 
 msgid "Enter a host name or IP address."
 msgstr "Εισαγάγετε όνομα υπολογιστή ή διεύθυνση IP."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Εισαγάγετε όνομα."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Εισαγάγετε μέγεθος σε MB, για παράδειγμα 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Εισαγάγετε τίτλο με τουλάχιστον 3 χαρακτήρες."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Συμπληρώστε πρώτα την έκδοση στο Google Play
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Εισαγάγετε ακέραιο αριθμό ημερών από 1 έως 36.500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Εισαγάγετε ακέραια δολάρια από {least} έως {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Εγγραφή: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Περιβάλλον"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Ευρωπαϊκή Ένωση"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Κάθε ανοιχτή συζήτηση έχει απάντηση."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Όλα τα άλλα προγράμματα περιήγησης και οι άλλες συσκευές αποσυνδέονται. Αυτή παραμένει συνδεδεμένη."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Γίνεται αποσύνδεση από κάθε άλλο πρόγραμμα περιήγησης και συσκευή, καθώς και από τις συνδεδεμένες εφαρμογές σας σε κάθε χώρο εργασίας. Αυτή η συσκευή παραμένει συνδεδεμένη."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Κάθε χρόνο"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Όλοι"
 
@@ -8720,6 +9136,10 @@ msgstr "Οι αναρτήσεις όλων δημοσιεύονται αμέσω
 msgid "Everything"
 msgstr "Όλα"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Όλα χωρούν σε ένα αίτημα"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Όλα σε αυτόν τον χώρο εργασίας διαγράφονται για κάθε μέλος και τα widgets, οι εφαρμογές, οι διευθύνσεις e-mail και τα κλειδιά API του σταματούν να λειτουργούν αμέσως."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Έληξε {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Λήγει {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Λήξη"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Εξαγωγή"
 
@@ -8784,6 +9206,11 @@ msgstr "Εξαγωγή όλων των αποτελεσμάτων (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Εξαγωγή όλων των αποτελεσμάτων"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Εξαγωγή συνομιλιών με τα μηνύματά τους"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Εξήγαγε τα αρχεία συναίνεσης των επαφώ�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "Εξήγαγε τα αρχεία συναίνεσης της λίστας {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Εξαγωγές"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Αρχείο"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Αρχείο και συναίνεση"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Τα αρχεία διαγράφονται μετά από 7 ημέρες και νωρίτερα αν διαγραφεί οριστικά ένα άτομο, μια συνομιλία ή ένα μήνυμα."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Αρχεία μεταφορτώνονται ακόμη. Ο επεξεργαστής μένει ανοιχτός μέχρι να ολοκληρωθούν."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Μπορείτε να προσθέσετε αρχεία αφού αποθηκευτεί η απάντηση: επεξεργαστείτε την."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "πρώτη απάντηση"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Πρώτη απάντηση, διάμεσος"
 msgid "First rows of the file"
 msgstr "Πρώτες γραμμές του αρχείου"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Πρώτη εμφάνιση"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Πρώτη εμφάνιση {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "για πάντα"
 msgid "Form"
 msgstr "Φόρμα"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Μορφή"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Παρασκευή"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Από"
@@ -9478,6 +9930,10 @@ msgstr "Από αποκλεισμένη επαφή"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Διεύθυνση αποστολέα (προαιρετικά)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Από πρόχειρο της ΤΝ"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Η Google έστειλε κωδικό επιβεβαίωσης"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "την έλαβε και δεν έκανε κλικ πουθενά"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Χαιρετισμός"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Χαιρετισμός ανά γλώσσα"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Παράδοση στην αυτόματη ανάθεση"
 msgid "Handed over"
 msgstr "Μεταβιβάστηκε"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Μεταβιβάστηκε στην ομάδα"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Το προσωπικό γραμματοκιβώτιο {inbox} μεταβιβάστηκε στον/στην {next}"
@@ -9780,6 +10251,10 @@ msgstr "αναγνωριστικό"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Αναγνωριστικό"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Κείμενο μεταβίβασης"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Άρθρα βοήθειας"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Κέντρο βοήθειας"
@@ -10025,6 +10501,10 @@ msgstr "ώρες"
 msgid "Hours"
 msgstr "Ωράριο"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Πώς χειρίζεται τα δεδομένα: {name}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Πώς θα μοιάζει το {name} μετά τη συγχώνευση"
@@ -10099,6 +10579,10 @@ msgstr "Πώς μοιάζουν τα μηνύματά του"
 msgid "How late it may be"
 msgstr "Πόσο αργά επιτρέπεται"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "Πόσο καιρό τα διατηρεί: {name}"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Για πόσο διατηρούνται οι κλειστές συνομιλίες, τα συνημμένα και τα ακατέργαστα e-mail. Μόνο οι ιδιοκτήτες το αλλάζουν."
@@ -10118,6 +10602,10 @@ msgstr "Πώς συνδέονται εδώ τα άτομα από τα επαλ�
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Πώς να φεύγουν οι απαντήσεις;"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Τι ύφος έχει ο πράκτορας και ποια θέματα μεταβιβάζει πάντα στην ομάδα."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Θέλω να λαμβάνω e-mail για {listName} από {inboxName}
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Θα απαντήσω εγώ"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Το προώθησα στην ομάδα. Θα σας απαντήσει εδώ ένας άνθρωπος."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Εισαγμένο ιστορικό παραπάνω · νέα στο Yu
 msgid "Imported history removed"
 msgstr "Το εισαγμένο ιστορικό αφαιρέθηκε"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Εισήχθη χωρίς ετικέτες, όποιος ξεκίνησε την εισαγωγή δεν βλέπει την επαφή"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Εισαγωγή"
@@ -10437,6 +10933,11 @@ msgstr "σε μία ώρα"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "Στα API permissions, προσθέστε άδεια: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Προσθέστε και το offline_access από το Microsoft Graph."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Στις ώρες λειτουργίας"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Στο Zoho Mail, ανοίξτε Ρυθμίσεις › Λογαριασ
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Εισερχόμενα"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Εισερχόμενα για {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Συμπερίληψη συνημμένων"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Συμπερίληψη εσωτερικών σημειώσεων"
 
@@ -10667,6 +11171,10 @@ msgstr "Περιλαμβάνει τη σημερινή ημέρα μέχρι τ�
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Εισαγωγή μεταβλητής"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Εισαγωγή κειμένου"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Εγκαταστήστε τον διακομιστή στο VS Code· α
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Εγκατάσταση"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Οδηγίες"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Εσωτερικό"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Εσωτερικό άρθρο"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "Διεύθυνση IP"
 msgid "is"
 msgstr "είναι"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "είναι μετά από"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "είναι ένα από"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "είναι πριν από"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "είναι στις τελευταίες … ημέρες"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "είναι μικρότερο από"
 msgid "is more than"
 msgstr "είναι μεγαλύτερο από"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "δεν είναι κανένα από"
@@ -10784,6 +11318,10 @@ msgstr "δεν είναι κανένα από"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "δεν είναι"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "δεν είναι στις τελευταίες … ημέρες"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Ζήτησε επίσης πρόσβαση που ο ρόλος σας �
 msgid "It answers normally again"
 msgstr "Απαντά ξανά κανονικά"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "Μπορεί επίσης να αποσυνδέσει τις άλλες εφαρμογές σας."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Μπορεί πάντα να βλέπει και να αλλάζει το όνομα, τη φωτογραφία, τη γλώσσα, τη ζώνη ώρας, τη διαθεσιμότητα και τις ειδοποιήσεις σας, και να βλέπει τους χώρους εργασίας, τις υπογραφές, τις διευθύνσεις αποστολής και τις εφαρμογές με ενεργή σύνδεση."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Μπορεί να στέλνει στους πελάτες email και απαντήσεις συνομιλίας εξ ονόματός σας, χωρίς έλεγχο."
@@ -10860,6 +11406,10 @@ msgstr "Πηγαίνει στους συνδρομητές των λιστών �
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Δεν έχει κανάλι e-mail που να μπορεί να στείλει, οπότε όσοι εγγράφονται μέσω φόρμας περιμένουν χωρίς επιβεβαίωση και κανείς δεν λαμβάνει e-mail καλωσορίσματος."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Περιέχει 10 αρχεία, το μέγιστο επιτρεπτό. Αφαιρέστε ένα για να προσθέσετε άλλο."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Προστίθεται στο τέλος της λίστας και ξεκινά αμέσως."
@@ -10871,6 +11421,10 @@ msgstr "Προστίθεται στο τέλος της λίστας· μετα�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Προστίθεται για εσάς στο τρέχον έργο. Προσθέστε <0>--scope user</0> για κάθε έργο ή <1>--scope project</1> για να το μοιραστείτε στο <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Αντιγράφεται εδώ. Η μετονομασία ή η διαγραφή ενός αποθηκευμένου κοινού δεν αλλάζει καμία μαζική αποστολή."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Είναι απενεργοποιημένο στα {offNames}· εκεί
 msgid "It is removed from every conversation."
 msgstr "Αφαιρείται από κάθε συνομιλία."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Αφαιρείται από όλα τα άτομα και από τις αποθηκευμένες προβολές. Οι κανόνες που την αναφέρουν αποτυγχάνουν, και οι μαζικές αποστολές που την αναφέρουν στο κοινό τους δεν στέλνονται μέχρι να τις αλλάξετε."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Τώρα είναι δικό σας"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Κρατά τις λίστες, τις συνθήκες, τους κανόνες και τις γλώσσες που επιλέχθηκαν εδώ, για άλλες μαζικές αποστολές αυτών των εισερχομένων."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Πρέπει να ολοκληρωθεί στο πρόγραμμα πε�
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Χρειάζεται μια δημόσια λίστα που δεν είναι αρχειοθετημένη και ένα κανάλι που μπορεί να στέλνει."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Χρειάζεται λογαριασμός, απόφαση ή ενέργεια."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "Η καταγραφή συναίνεσής του διαγράφεται
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Το ιστορικό του διαγράφεται. Τα περιστατικά που το ανέφεραν δεν το αναφέρουν πια."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Οι λίστες του θα χάνονταν: αυτό το e-mail δεν στέλνεται σε λίστες."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Το αρχείο καταγραφής του φεύγει μαζί του. Όσα έχει ήδη αλλάξει παραμένουν στις συνομιλίες."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Διατήρηση όλων"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Κράτηση του δικού μου"
 
@@ -11127,6 +11698,10 @@ msgstr "Διατήρηση μόνο του ονόματος"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Κρατήστε τη σελίδα κατάστασης ενημερωμένη μέχρι να λυθεί"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Διατήρηση του κειμένου"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Με εκτίμηση,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Είδη ατόμων"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Γνώσεις"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Οι ετικέτες ταξινομούν τις συνομιλίες �
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Τελευταίοι 6 μήνες"
 msgid "Last 7 days"
 msgstr "Τελευταίες 7 ημέρες"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Τελευταία δραστηριότητα"
@@ -11385,6 +11969,7 @@ msgstr "Τελευταία δραστηριότητα"
 msgid "Last change by {by}."
 msgstr "Τελευταία αλλαγή από {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Τελευταίος έλεγχος"
@@ -11405,6 +11990,10 @@ msgstr "Τελευταίος έλεγχος {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Τελευταία ημέρα"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Τελευταίο σφάλμα ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Τελευταία ενημέρωση"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Αργότερα σήμερα"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Πιο πρόσφατη δραστηριότητα"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Τελευταία σελίδα"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Αν μείνει κενό, κάθε εισερχόμενο που βλ�
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Αν μείνει κενό, το κλειδί λειτουργεί μέχρι να ανακληθεί."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Αν μείνει κενό, χρησιμοποιείται το κείμενο του Yuva στη γλώσσα του πελάτη."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Σύνδεση με ιδέα"
 msgid "Link to an incident"
 msgstr "Σύνδεση με περιστατικό"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Σύνδεσμος προς τη σελίδα απορρήτου σας"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Συνδεδεμένο"
@@ -11797,6 +12399,10 @@ msgstr "Λίστα"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Η λίστα αρχειοθετήθηκε"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Δώστε το πολύ 10 σελίδες."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Μεγαλύτερη:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Εμφάνιση"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Προβολή της δικής τους έκδοσης"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "Η αλληλογραφία προς το <0>{address}</0> πηγαίν�
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "Η αλληλογραφία προς αυτή τη διεύθυνση επέστρεψε ή αναφέρθηκε ως spam, οπότε δεν μπορεί να προστεθεί."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "Τα μηνύματα προς αυτή τη διεύθυνση επιστράφηκαν ή αναφέρθηκαν ως ανεπιθύμητα, οπότε το αντίγραφο δεν στάλθηκε."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Μόνο MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Μόνο MCP: τα εργαλεία βοηθού αυτού του χώρου εργασίας."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Μήνυμα"
@@ -12558,6 +13174,10 @@ msgstr "Μήνυμα"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Μπλοκ μηνύματος"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Μήνυμα ανά γλώσσα"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Τύπος μηνύματος"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Μηνύματα"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Τα μηνύματα που έχουν ήδη σταλεί κρατούν το αντίγραφό τους."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Δεν πετυχαίνει τον στόχο"
 msgid "Mobile app"
 msgstr "Εφαρμογή για κινητά"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Μοντέλο"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Με εποπτεία"
@@ -12749,6 +13380,10 @@ msgstr "Παρακολουθήσεις"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Μηνιαία"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Μηνιαίος προϋπολογισμός"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "Το e-mail με το εισιτήριό μου δεν έφτασε· π
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Όνομα και λογότυπο"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Όνομα και εμφάνιση"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Όνομα και μοντέλο"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Ποτέ ιδιοκτήτης· τον ρόλο ενός μέλους τ
 msgid "Never runs; keeps its place in the list."
 msgstr "Δεν εκτελείται ποτέ· κρατά τη θέση του στη λίστα."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "νέες εγγραφές"
 msgid "New subscriptions a day"
 msgstr "Νέες εγγραφές ανά ημέρα"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Νέα ετικέτα"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Νέα ομάδα"
@@ -13490,6 +14139,7 @@ msgstr "Στη συνέχεια, επιλέξτε πού θα πάνε."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Όχι"
@@ -13503,9 +14153,21 @@ msgstr "Κανένας λογαριασμός {provider} δεν έχει αυτ�
 msgid "No activity in this period"
 msgstr "Καμία δραστηριότητα στην περίοδο"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Δεν ήρθε πρόχειρο από την ΤΝ. Δοκιμάστε ξανά."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Χωρίς πρόχειρο ΤΝ: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "χωρίς απάντηση"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Καμία απάντηση από τον πάροχο"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Δεν υπάρχουν ακόμη κλειδιά API."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Χωρίς API σε αυτό το πακέτο"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Καμία εφαρμογή δεν είναι συνδεδεμένη."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Δεν υπάρχουν ανοιχτά αυτόματα email."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Καμία αποκλεισμένη διεύθυνση"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Καμία μαζική αποστολή αυτών των εισερχομένων δεν έχει σταλεί ακόμη με παρακολούθηση κλικ, οπότε δεν είναι γνωστά τα κλικ κανενός."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Κανένα κανάλι ακόμη"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Κανένα κανάλι ακόμη."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Καμία συνομιλία"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Δεν υπάρχουν συνομιλίες εδώ."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Καμία συνομιλία στην περίοδο"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Καμία καταχώριση δεν ταιριάζει με αυτά 
 msgid "No events recorded."
 msgstr "Δεν καταγράφηκαν συμβάντα."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Δεν υπάρχουν ακόμη εξαγωγές."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Καμία αποτυχία"
@@ -13771,6 +14451,10 @@ msgstr "Δεν υπάρχει ανοιχτό περιστατικό ή συντ�
 msgid "No incidents and no maintenance so far."
 msgstr "Κανένα περιστατικό και καμία συντήρηση μέχρι στιγμής."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Δεν έχει συνδεθεί κλειδί. Ένας ιδιοκτήτης ή διαχειριστής συνδέει εδώ το Claude ή το OpenAI."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Χωρίς ετικέτα"
@@ -13814,6 +14498,10 @@ msgstr "Δεν έχει επιλεγεί λίστα"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Δεν υπάρχουν κλειδωμένες συζητήσεις."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Δεν είναι πλέον διαθέσιμο"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Δεν υπάρχει ακόμη φωτογραφία"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Δεν υπάρχουν ακόμη πολιτικές. Οι συνομιλίες δεν έχουν στόχους χρόνου απάντησης."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Δεν υπάρχουν ακόμη προληπτικά μηνύματα"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Κανένα προϊόν"
@@ -13936,6 +14628,10 @@ msgstr "Καμία εγγραφή"
 msgid "No replies yet."
 msgstr "Καμία απάντηση ακόμη."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Δεν ξεκινά κανένα αίτημα που θα μπορούσε να τον ξεπεράσει. Ο μήνας είναι ημερολογιακός, σε UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Κανένας στόχος χρόνου απάντησης σε αυτή την περίοδο"
@@ -13943,6 +14639,10 @@ msgstr "Κανένας στόχος χρόνου απάντησης σε αυτ�
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Καμία εκτέλεση τις τελευταίες 30 ημέρες."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Δεν υπάρχουν ακόμη αποθηκευμένα κοινά"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Δεν υπάρχει ακόμη σελίδα κατάστασης. Δη
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Χωρίς θέμα"
 
@@ -14012,6 +14713,14 @@ msgstr "Κανένας συνδρομητής ακόμη"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Χωρίς διεύθυνση υποστήριξης"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Δεν υπάρχουν ακόμη ετικέτες"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Κανείς ακόμη. Τα άτομα εμφανίζονται ότα
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Κανένα (μόνο τοπικοί αναμεταδότες και δ
 msgid "None waiting"
 msgstr "Κανείς σε αναμονή"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Καμία ακόμη"
@@ -14242,6 +14953,10 @@ msgstr "Κανονική"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "Δεν είναι τύπος περιεχομένου: {badList}. Χρησιμοποιήστε μορφές όπως application/pdf ή image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Δεν είναι διαδρομή: {wrong}. Ξεκινήστε με / και παραλείψτε τα ? και #."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Καθόλου"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Δεν έχει ελεγχθεί ακόμη"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Δεν είναι ακόμη πλήρες. Συμπληρώστε το ή αφαιρέστε το πριν από την αποστολή."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Δεν στάλθηκε"
 msgid "Not set"
 msgstr "Δεν έχει οριστεί"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Δεν έχει ρυθμιστεί"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "Δεν έφτασε μετά από ένα λεπτό; Κοιτάξτε 
 msgid "Not tracked"
 msgstr "Χωρίς παρακολούθηση"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Δεν λειτουργεί"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Δεν έχει ολοκληρωθεί ακόμη τίποτα"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Δεν βρέθηκε τίποτα"
 
@@ -14575,6 +15301,10 @@ msgstr "Δεν χάνεται τίποτα: όταν συνεχιστεί, η α
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Τίποτα δεν στέλνεται ή αλλάζει· εδώ φαίνεται μόνο τι θα έκανε η μακροεντολή."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Τίποτα δεν αποστέλλεται ούτε αποθηκεύεται. Το κόστος μετρά στον προϋπολογισμό."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Τίποτα δεν ταιριάζει με την αναζήτησή σ
 msgid "Nothing needs attention right now."
 msgstr "Αυτή τη στιγμή τίποτα δεν χρειάζεται προσοχή."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Τίποτα από μια συνομιλία δεν πηγαίνει στον πάροχο μέχρι να συμφωνήσει ο πελάτης."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Τίποτα δεν ανοίγει αυτόματα."
@@ -14631,6 +15365,14 @@ msgstr "Τίποτα δεν έχει σταλεί ακόμη."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Τίποτα σε αναβολή"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Τίποτα από όσα ξέρει ο πράκτορας δεν απαντά σε αυτό."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Δεν υπάρχει ακόμη υλικό για απαντήσεις"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "Σε αυτή την περίοδο δεν ολοκληρώθηκε ούτε αξιολογήθηκε τίποτα."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Εδώ δεν άνοιξε, δεν απαντήθηκε και δεν έ
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "Δεν στάλθηκε τίποτα σε αυτή την περίοδο."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Δεν θα έμενε τίποτα σε αυτή τη συνομιλία. Επιλέξτε μεταγενέστερο μήνυμα."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "ανενεργό"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Ανενεργό: η ειδοποίηση λέει μόνο ότι υπ�
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Ανενεργό: το backend σας στέλνει τη δική του ειδοποίηση push από το webhook του μηνύματος, όπως πριν. Ενεργό: το Yuva στέλνει την απάντηση στις συσκευές της επαφής όταν η εφαρμογή δεν είναι συνδεδεμένη."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Προσφέρετε βοήθεια στις σελίδες που επιλέγετε. Το μήνυμα εμφανίζεται δίπλα στο κουμπί της συνομιλίας."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Προσφέρεται στις φόρμες εγγραφής και στη σελίδα προτιμήσεων. Οι ιδιωτικές λίστες συμπληρώνονται από την ομάδα και το API."
@@ -14891,6 +15643,10 @@ msgstr "Παλαιότερη αντιστοιχία"
 msgid "Older than the chosen range"
 msgstr "Παλαιότερα από το επιλεγμένο εύρος"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Παλαιότερο από το τελευταίο μήνυμα του πελάτη"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Πρώτα τα παλαιότερα"
@@ -14900,6 +15656,7 @@ msgstr "Πρώτα τα παλαιότερα"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Σε Windows και Linux, χρησιμοποιήστε Ctrl αντί γ
 msgid "On your phone’s lock screen"
 msgstr "Στην οθόνη κλειδώματος του τηλεφώνου σας"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Μετά τη σύνδεση, το μυστικό του webhook εμφ�
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Μετά την αποθήκευση, οι αναρτήσεις του {product} θα μοιάζουν έτσι στα κανάλια"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Μετά τη ρύθμιση διαβάζει τα δημοσιευμένα άρθρα του κέντρου βοήθειας αυτών των εισερχομένων και τα κείμενα που προσθέτετε. Οι πελάτες δεν βλέπουν τίποτα."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "Αφού κλείσετε αυτή την κάρτα, το κλειδί δεν εμφανίζεται ξανά."
@@ -15001,6 +15763,10 @@ msgstr "Ένα κλικ, μια εντολή ή .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Ένα e-mail τον μήνα για τα νέα."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Εκτελείται μία εξαγωγή κάθε φορά και ξεκινούν έως 5 σε 24 ώρες."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Ένα e-mail κάθε {every}"
@@ -15008,6 +15774,10 @@ msgstr "Ένα e-mail κάθε {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Κάποιο από αυτά βρίσκεται στον Κάδο ή στα spam, είναι ένα μη απεσταλμένο νέο e-mail ή είναι άλλου είδους. Τα σχόλια συγχωνεύονται μόνο με σχόλια."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Μία διαδρομή ανά γραμμή, έως 10, όπως /pricing ή /billing/*. Το * σημαίνει οποιουσδήποτε χαρακτήρες."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Εδώ μετρούν μόνο οι συνομιλίες που υπάγ
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Ελέγχθηκε μόνο το DNS, όχι πώς κρίνουν το e-mail οι διακομιστές παραλαβής."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Μόνο εντός ωραρίου"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Μόνο σχήμα και host, όπως https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Αποστολή μόνο σε ορισμένες ώρες"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Προστίθενται μόνο ετικέτες που υπάρχουν στις Ρυθμίσεις, στις Ετικέτες ατόμων."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Το διαβάζει μόνο αυτό το μέλος. Εσείς βλέπετε μόνο ότι υπάρχει."
@@ -15282,6 +16060,10 @@ msgstr "Το βλέπει μόνο η ομάδα"
 msgid "Only these products"
 msgstr "Μόνο αυτά τα προϊόντα"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Μόνο αυτό το μήνυμα"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Μόνο όσοι απάντησαν"
@@ -15302,6 +16084,10 @@ msgstr "Τα βλέπετε και τα χρησιμοποιείτε μόνο ε
 msgid "only you see it"
 msgstr "το βλέπετε μόνο εσείς"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Μόνο η ομάδα σας μπορεί να το διαβάσει. Η εισαγωγή κειμένου αντιγράφει το περιεχόμενό του στην απάντηση, όπου μπορείτε να το επεξεργαστείτε."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Το βλέπει μόνο η ομάδα σας και δεν αλλάζει κανένα στοιχείο μέχρι να το δημοσιεύσετε."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Αυτό το βλέπει μόνο η ομάδα σας"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Αυτό το όνομα το βλέπει μόνο η ομάδα σας."
 
@@ -15577,6 +16364,10 @@ msgstr "Άνοιγμα των ρυθμίσεων"
 msgid "Open the unanswered"
 msgstr "Άνοιγμα των αναπάντητων"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Άνοιγμα όλου του κειμένου"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Εκτός αυτών η αποστολή περιμένει και συ
 msgid "Outside them the product counts as closed."
 msgstr "Εκτός αυτού, το προϊόν θεωρείται κλειστό."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Έχει δαπανηθεί πάνω από το 80% του προϋπολογισμού του μήνα"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "πάνω από το όριο"
@@ -15849,6 +16644,10 @@ msgstr "ιδιοκτήτης/αποθετήριο"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Τις κοινόχρηστες μακροεντολές τις αλλάζουν οι ιδιοκτήτες και οι διαχειριστές. Μπορείτε να τη χρησιμοποιήσετε σε οποιαδήποτε συνομιλία."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Αυτή τη ρύθμιση την αλλάζουν οι ιδιοκτήτες και οι διαχειριστές."
@@ -15905,6 +16704,7 @@ msgstr "Σελίδα όπου συναίνεσαν (προαιρετικά)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Σελίδες"
 
@@ -15937,6 +16737,10 @@ msgstr "Μέρη"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Μέρη αυτού του προϊόντος"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Αποσπάσματα που χρησιμοποιήθηκαν"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Σε παύση αυτόματα: το 5% ή περισσότερα από τα e-mail που στάλθηκαν επέστρεψαν. Ελέγξτε τη λίστα για παλιές ή λανθασμένες διευθύνσεις πριν συνεχίσετε."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Σε παύση αυτόματα. Ένας κανόνας χρησιμοποιεί μια προηγούμενη μαζική αποστολή που διαγράφηκε ή ολοκληρώθηκε πριν από περισσότερες από 400 ημέρες, ή μια ετικέτα ατόμων που διαγράφηκε."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Σε παύση αυτόματα: ο διακομιστής SMTP απέρριψε τον λογαριασμό, την κρυπτογράφησή του ή πάρα πολλά e-mail στη σειρά. Ελέγξτε τον λογαριασμό μαζικών αποστολών του καναλιού και συνεχίστε."
 
@@ -16122,6 +16930,7 @@ msgstr "Εκκρεμείς προσκλήσεις"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Τα άτομα εγγράφονται στον ιστότοπό σας· οι μαζικές αποστολές πηγαίνουν στη λίστα."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Ετικέτες ατόμων"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Άτομα που δεν έχουν συνδεθεί στην εφαρμογή σας μπορούν να γράφουν χωρίς διακριτικό ταυτότητας από το backend σας."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Όσοι εγγράφονται σε φόρμα επιβεβαιώνουν πατώντας έναν σύνδεσμο σε e-mail πριν γίνουν συνδρομητές."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Όσοι έχουν γλώσσα που δεν υπάρχει εδώ βλέπουν αυτό το κείμενο: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Τα άτομα με διευθύνσεις σε αυτό το domain δ
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Όσοι έχουν παλαιότερη έκδοση δεν μπορούν να χρησιμοποιήσουν την εφαρμογή μέχρι να την ενημερώσουν. Αφήστε το κενό για να μην αποκλειστεί κανείς."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Άτομα με όλες τις ετικέτες που επιλέγετε, το πολύ {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Δικαιώματα"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Άτομο"
 
@@ -16285,6 +17115,10 @@ msgstr "Τηλέφωνο"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Φωτογραφία"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Επιλέξτε μαζική αποστολή"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Προτιμάται: το Yuva το διαβάζει ξανά όταν ο πάροχος ανανεώνει το πιστοποιητικό του."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Προετοιμασία"
@@ -16757,6 +17592,10 @@ msgstr "Η προτεραιότητα ορίστηκε σε {level}"
 msgid "Priority: {priority}"
 msgstr "Προτεραιότητα: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Απόρρητο"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Ιδιωτικό"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Προληπτικά μηνύματα"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Πρόοδος"
 msgid "Project"
 msgstr "Έργο"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Έκδοση οδηγιών"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Αποδείχθηκε με την εγγραφή DNS στις {when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Πάροχος"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Δημοσίευση περιστατικού"
 msgid "Publish and unpublish help center articles"
 msgstr "Δημοσίευση και κατάργηση δημοσίευσης άρθρων κέντρου βοήθειας"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Δημοσιεύστε άρθρα στο κέντρο βοήθειας ή προσθέστε ένα κείμενο μόνο για τον πράκτορα."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Δημοσίευση τώρα"
@@ -16970,6 +17822,7 @@ msgstr "Δημοσίευση, προγραμματισμός και απόσυρ
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Δημοσιευμένη"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Τοποθετήστε αυτά τα δύο στοιχεία κάτω από κάθε σελίδα. Οι αναγνώστες βαθμολογούν τη σελίδα και κάνουν ερωτήσεις εκεί, και εσείς απαντάτε εδώ."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Ερώτηση"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Διευκρινιστική ερώτηση"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Ανάγνωση"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Ανάγνωση ιδιοτήτων αναλυτικών στοιχείων και των αριθμών τους"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Ανάγνωση και απάντηση συνομιλιών, σύνταξη σημειώσεων και επεξεργασία επαφών. Μπορεί επίσης να αφαιρεί το περιεχόμενο μηνυμάτων και, για ιδιοκτήτες και διαχειριστές, να διαγράφει επαφές. Δεν μπορεί να αλλάξει τις ρυθμίσεις του χώρου εργασίας."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Αναγνώσεις, 30 ημέρες"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Έτοιμο"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Απέρριψε την αλληλογραφία σας στις {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Περιοχή"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Οι απομακρυσμένες εικόνες μπορούν να πουν στον αποστολέα ότι ανοίξατε το e-mail."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Οι απομακρυσμένες εικόνες μπορούν να π�
 msgid "Remove"
 msgstr "Αφαίρεση"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Αφαίρεση του {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "Αφαίρεση του {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Αφαίρεση του/της {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "Αφαίρεση του/της {name} από τον χώρο εργασίας;"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Αφαίρεση εισαγμένου ιστορικού"
 msgid "Remove imported history?"
 msgstr "Αφαίρεση εισαγμένου ιστορικού;"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Αφαίρεση του κειμένου του"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Αφαίρεση κλειδιού"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Αφαίρεση ετικέτας {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "Αφαίρεση ετικέτας {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Αφαίρεση ετικετών"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Αφαίρεση ετικετών από το άτομο"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Αφαίρεση ετικέτας"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "Αφαίρεση του κλειδιού {name};"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Αφαίρεση αυτής της τιμής"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Αφαιρέστε την πρόσβαση του Yuva στη Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Αφαίρεση εισαγμένου ιστορικού"
 msgid "Removing imported history…"
 msgstr "Αφαίρεση εισαγμένου ιστορικού…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Άνοιγμα ξανά"
 msgid "Reopened"
 msgstr "Άνοιξε ξανά"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "Αντικατάσταση του κλειδιού API"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Απάντηση σε μαζική αποστολή"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Απάντηση σε όλους"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Απάντηση σε ευχαριστία"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Επανάληψη τώρα"
 msgid "Returning you to {host}…"
 msgstr "Επιστροφή στο {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Επιστροφή στην εφαρμογή…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Σας επιστρέφει στο"
@@ -18461,6 +19369,7 @@ msgstr "Εκ περιτροπής"
 msgid "Row actions"
 msgstr "Ενέργειες γραμμής"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Κανόνας {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Σάββατο"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Σάββατο"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Αποθηκεύστε τις απαντήσεις που γράφετε
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Αποθηκεύστε τις απαντήσεις που γράφετε συχνά· οι πράκτορες τις εισάγουν στον επεξεργαστή με / και τη συντόμευση."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Αποθήκευση αυτού του κοινού"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Αποθήκευση αυτού του φίλτρου"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -18874,6 +19792,7 @@ msgstr "Αναζήτηση συνδέσεων"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Αναζήτηση συνομιλιών"
 
@@ -18961,6 +19880,7 @@ msgstr "Αναζήτηση ή μετάβαση σε…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Αναζήτηση ατόμων"
 
@@ -19006,6 +19926,10 @@ msgstr "Αναζήτηση θέματος ή ατόμου"
 msgid "Search subscribers"
 msgstr "Αναζήτηση συνδρομητών"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Αναζήτηση ετικετών"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Αναζήτηση ομάδων"
@@ -19035,6 +19959,10 @@ msgstr "Αναζήτηση…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Δεύτερο μυστικό"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Δευτερόλεπτα στη σελίδα πριν εμφανιστεί"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Προβολή συνδρομητών"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Προβολή του αρχείου καταγραφής"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Δείτε τι θα απαντούσε ο πράκτορας σε έναν πελάτη με όσα ξέρει τώρα."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "ερωτηματικά"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Η αποστολή απέτυχε: {reason}"
 msgid "Sending failed."
 msgstr "Η αποστολή απέτυχε."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Η αποστολή αποτυγχάνει"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "Η αποστολή αποτυγχάνει από {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Η αποστολή έχει ήδη ξεκινήσει. Κάντε αντί γι' αυτό παύση ή ακύρωση."
@@ -19640,6 +20581,19 @@ msgstr "Στάλθηκε 1 μήνυμα από αυτή τη διεύθυνση"
 msgid "sent a test"
 msgstr "έστειλε δοκιμή"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Έστειλε αντίγραφο της συνομιλίας"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Στάλθηκε αντίγραφο συνομιλίας"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Έστειλε αντίγραφο της συνομιλίας στο {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Έστειλε συνημμένο"
@@ -19663,6 +20617,10 @@ msgstr "Απεσταλμένα"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "στάλθηκε μια ημέρα ή αργότερα"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Στέλνεται μόνο σε διεύθυνση που έχουν επιβεβαιώσει και μόνο όσο τα εισερχόμενα έχουν κανάλι e-mail που μπορεί να στείλει."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Ρύθμιση"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Ρύθμισε την ενιαία σύνδεση με {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Ρύθμιση του πράκτορα"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Ρύθμιση του μισθωτή…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Εμφάνιση του κειμένου του μηνύματος στ�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Εμφανίζεται όταν δεν υπάρχει κείμενο σ�
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Σύνδεση"
 
@@ -20223,6 +21189,10 @@ msgstr "Συνδεθείτε ή δημιουργήστε λογαριασμό μ
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Σύνδεση στο {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Συνδεθείτε στο Freshdesk ως διαχειριστής, ανοίξτε την εικόνα προφίλ σας πάνω δεξιά και επιλέξτε Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Συνδεθείτε στο Freshdesk ως διαχειριστής, α�
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Συνδεθείτε για να συμμετάσχετε στη συζήτηση"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Σύνδεση στην εφαρμογή Yuva"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Σύνδεση:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Αποσύνδεση από παντού αλλού…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Αποσύνδεση από το {device};"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "συνδέθηκε {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Συνδέθηκε {created} {via} · τελευταία δραστηριότητα {seen} · κλείνει από μόνη της στις {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Αποσυνδεθήκατε από παντού αλλού"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Αποσυνδεθήκατε από το {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Εφαρμογές με ενεργή σύνδεση"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Κάποιος αποθήκευσε αυτό το κείμενο στο μεταξύ."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Κάποιος αποθήκευσε αυτό το κείμενο ενώ το επεξεργαζόσασταν."
 
@@ -20814,6 +21800,8 @@ msgstr "Ταξινόμηση κατά αυτή τη στήλη"
 msgid "Source"
 msgstr "Πηγή"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Πηγές"
@@ -20851,6 +21839,10 @@ msgstr "Το SPF περνά για το {spfDomain}, όχι για τον τομ
 msgid "SPF passes for {spfDomain}."
 msgstr "Το SPF περνά για το {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Διαχωρισμός"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Μια συνομιλία διαχωρίστηκε"
@@ -20862,6 +21854,15 @@ msgstr "Διαχωρισμός ανά"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Διαχωρίστηκε από άλλη συνομιλία"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Διαχωρισμός από εδώ…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Διαχωρισμός σε νέα συνομιλία"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (θύρα 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Βήμα {n} από {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Βήματα"
@@ -21166,6 +22169,10 @@ msgstr "Απαγορεύτηκε στους βοηθούς και στα κλε�
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Απαγορεύτηκε στα κλειδιά και στους βοηθούς να προγραμματίζουν μαζικές αποστολές"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Διακοπή του πράκτορα ΤΝ"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Αποθηκεύεται κρυπτογραφημένο και δεν ε
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Ισχυρότερο"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Ο υποτομέας δεν βρέθηκε"
 msgid "Subject"
 msgstr "Θέμα"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Θέμα (προαιρετικό)"
@@ -21435,6 +22448,10 @@ msgstr "καρτέλες"
 msgid "Tags"
 msgstr "Ετικέτες"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Οι ετικέτες περιγράφουν άτομα, όπως VIP ή συνεργάτης. Οι πελάτες δεν τις βλέπουν ποτέ."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Μέλος της ομάδας για {sender}"
 msgid "Team note"
 msgstr "Σημείωση ομάδας"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Μόνο η ομάδα"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Πίνακας ομάδας"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Δοκιμή ξανά"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Δοκιμή σύνδεσης"
 
@@ -21672,6 +22695,10 @@ msgstr "Η δοκιμή στάλθηκε. Θα πρέπει να φτάσει σ
 msgid "Testing the connection…"
 msgstr "Δοκιμή της σύνδεσης…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "Το κλειδί δοκιμάζεται στο {name}. Μπορεί να διαρκέσει ένα λεπτό."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Οι δοκιμές πηγαίνουν μόνο σε μέλη του χ�
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "Το κλειδί «{name}» είναι έτοιμο"
 msgid "The {field} filter was refused. {detail}"
 msgstr "Το φίλτρο {field} απορρίφθηκε. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "Ο λογαριασμός {name} δεν έχει υπόλοιπο ή έφτασε το όριο δαπανών"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Η διεύθυνση επέστρεψε ή παραπονέθηκε"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Η διεύθυνση στην οποία γράφουν οι πελάτες· η αλληλογραφία που φτάνει εκεί καταλήγει σε αυτό το κανάλι."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Η διεύθυνση πρέπει να αρχίζει με https."
@@ -21774,6 +22809,79 @@ msgstr "Η διεύθυνση στην οποία γράφουν οι πελάτ
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "Οι διευθύνσεις που μπορεί να επιλέξει ο/η {first} στο πεδίο Από."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "Ο πράκτορας απαντά στους πελάτες μόνο από όσα αναφέρονται εδώ ως «{told}»."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "Ο πράκτορας δεν απαντά μόνος του σε αυτή τη γλώσσα."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "Ο πράκτορας το επεξεργάζεται. Μπορεί να διαρκέσει ένα λεπτό."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "Ο πράκτορας μπορεί να το επαναλάβει σε όποιον σας γράψει."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "Ο πράκτορας σταματά αμέσως να το χρησιμοποιεί."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "Ο πράκτορας απενεργοποιήθηκε."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "Ο πράκτορας ΤΝ έχει σταματήσει έως {day}. Αυξήστε τον προϋπολογισμό για να συνεχίσει αμέσως."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "Ο πράκτορας ΤΝ έχει σταματήσει: ο πάροχος αναφέρει πρόβλημα με το κλειδί ή τον λογαριασμό."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "Ο πράκτορας ΤΝ έχει σταματήσει. Προσθέστε υπόλοιπο ή αυξήστε το όριο στο {name} και μετά δοκιμάστε τη σύνδεση."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "Ο πράκτορας ΤΝ έχει σταματήσει. Δώστε πρόσβαση στο κλειδί στο {name} και δοκιμάστε το, ή αντικαταστήστε το κλειδί."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "Ο πράκτορας ΤΝ έχει σταματήσει. Αντικαταστήστε το κλειδί ή δοκιμάστε το ξανά αν το διορθώσατε στο {name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "Ο πράκτορας ΤΝ γράφει ένα πρόχειρο…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "Ο πράκτορας ΤΝ σταματά σε"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "Ο πράκτορας ΤΝ σταματά σε όλα τα εισερχόμενα. Μπορείτε να συνδέσετε ξανά κλειδί αργότερα."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "Ο πράκτορας ΤΝ λειτουργεί με το δικό σας κλειδί. Ο πάροχος χρεώνει απευθείας εσάς."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Η απάντηση δεν πέρασε τον έλεγχο ή δεν ήταν αξιοποιήσιμη."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Η απάντηση δεν ήταν αξιοποιήσιμη"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "Η εφαρμογή αποσυνδέεται αμέσως. Για να τη χρησιμοποιήσετε ξανά εκεί, συνδεθείτε ξανά."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "Το App Store έχει τώρα την παλαιότερη έκδοσ�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "Έγιναν πάρα πολλά ερωτήματα στο App Store. Περιμένετε ένα λεπτό και αποθηκεύστε ξανά."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "Η εφαρμογή ενεργεί ως εσείς, <0>{email}</0>, με τον ρόλο και τα προϊόντα σας."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Οι εφαρμογές που έχουν συνδεθεί ως εσείς, όπως το Yuva στο τηλέφωνό σας, σε όλους τους χώρους εργασίας σας. Αποσυνδέστε όποια χάσατε ή δεν αναγνωρίζετε."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "Τα προγράμματα περιήγησης και οι συσκε�
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Τα προγράμματα περιήγησης και οι συσκευές όπου είστε συνδεδεμένοι. Αποσυνδέστε τα υπόλοιπα αν δεν αναγνωρίζετε κάποιο."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Ο προϋπολογισμός εξαντλήθηκε στην πορεία."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Η επαφή γράφει ένα μήνυμα"
 msgid "The contact’s language"
 msgstr "Η γλώσσα της επαφής"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Το όνομα, η διεύθυνση, οι σημειώσεις και τα αρχεία της επαφής μένουν στο Yuva. Οι διευθύνσεις e-mail, οι αριθμοί καρτών και τα IBAN σε ένα μήνυμα αποκρύπτονται."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Η συνομιλία"
@@ -22026,6 +23150,31 @@ msgstr "Οι συζητήσεις μένουν εκεί που είναι. Δι�
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Η τρέχουσα διεύθυνση σταματά να λειτουργεί αμέσως. Ενημερώστε ό,τι την καλεί."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "Ο πελάτης ζήτησε άνθρωπο."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "Ο πελάτης δεν έχει συμφωνήσει ακόμη με τον πράκτορα ΤΝ."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "Ο πελάτης απλώς χαιρέτησε."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "Ο πελάτης απλώς ευχαρίστησε."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "Ο πελάτης διαβάζει"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "Ο πελάτης έστειλε μόνο αρχεία."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "Το domain {domain} έχασε την επαλήθευσή του: λε
 msgid "The domain takes no mail"
 msgstr "Ο τομέας δεν δέχεται αλληλογραφία"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Το πρόχειρο από το οποίο προήλθε αυτό το κείμενο δεν υπάρχει πια: απορρίφθηκε ή στάλθηκε, ή αφαιρέθηκε ένα μήνυμα στο οποίο απαντά. Επιλέξτε τι θα γίνει με το κείμενό του πριν από την αποστολή."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "Το κανάλι e-mail που στέλνει τα e-mail επιβεβαίωσης και καλωσορίσματος. Χρειάζεται λογαριασμό SMTP."
@@ -22126,6 +23279,7 @@ msgstr "Οι συνδρομητές e-mail των σελίδων κατάστα�
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Τα στοιχεία χρησιμοποιούν τη διαδικτυακή συνομιλία του προϊόντος, και αυτό δεν έχει ακόμη."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Η λήξη πρέπει να είναι μετά την έναρξη."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Τα ακριβή λόγια που είδαν δίπλα στο πλαίσιο επιλογής ή την υπογραφή."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "Η εξαγωγή απέτυχε στον διακομιστή."
 
@@ -22218,11 +23373,16 @@ msgstr "Το αρχείο είναι πολύ μεγάλο."
 msgid "The file was refused."
 msgstr "Το αρχείο απορρίφθηκε."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Το αρχείο θα ξεπερνούσε τα 2 GiB. Επιλέξτε ένα inbox ή λιγότερες ημέρες."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Τα μέρη του αρχείου διαγράφηκαν. Επιλέξτε διορθωμένο αρχείο για μεταφόρτωση."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Τα αρχεία έχουν χαθεί για όλους."
 
@@ -22394,6 +23554,10 @@ msgstr "Το e-mail πρόσκλησης και ο πίνακας χρησιμο
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "Το αρχείο İYS έχει μία γραμμή ανά συνδρομητή στις στήλες του İYS, ONAY για εγγεγραμμένους και RET για όσους διαγράφηκαν, ώστε οι Τούρκοι αποστολείς να το ανεβάσουν μόνοι τους στο İYS. Οι εκκρεμείς συνδρομές εξαιρούνται."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "Το κλειδί και ο προϋπολογισμός διαγράφονται αμέσως. Οι ρυθμίσεις και τα κείμενα των πρακτόρων μένουν για όταν συνδεθείτε ξανά."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "Το κλειδί και ο τύπος δεν αλλάζουν μετά τη δημιουργία."
@@ -22402,9 +23566,26 @@ msgstr "Το κλειδί και ο τύπος δεν αλλάζουν μετά 
 msgid "The key and the type cannot change later."
 msgstr "Το κλειδί και ο τύπος δεν αλλάζουν αργότερα."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "Το κλειδί δεν έχει πρόσβαση στο μοντέλο που χρειάζεται"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "Το κλειδί πρώτα δοκιμάζεται, αποθηκεύεται κρυπτογραφημένο και δεν εμφανίζεται ποτέ ξανά."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "Το κλειδί σταματά να λειτουργεί στο τέλος αυτής της ημέρας."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "Το κλειδί λειτουργεί, αλλά ο λογαριασμός δεν έχει υπόλοιπο ή έφτασε το όριο δαπανών."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "Το κλειδί λειτουργεί."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "Η τελευταία ημέρα είναι πριν από την πρ�
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Ο τελευταίος έλεγχος παραδοσιμότητας βρήκε κάτι προς διόρθωση."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "Τα τελευταία μηνύματα μιας συνομιλίας στην οποία εργάζεται ο πράκτορας"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Το μέλος που θα επιλέξετε γίνεται ιδιοκ
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Το μήνυμα δεν μπόρεσε να διαβαστεί"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Το μήνυμα μεταφέρεται σε νέα, ανοιχτή συνομιλία με το ίδιο άτομο. Μόνο μια συγχώνευση το φέρνει πίσω."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Ο κωδικός αποθηκεύεται κρυπτογραφημέν�
 msgid "The password is too long."
 msgstr "Ο κωδικός είναι πολύ μεγάλος."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Το άτομο έχει ήδη 20 ετικέτες"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "Το άτομο λαμβάνει τα τελευταία 200 μηνύματα, χωρίς σημειώσεις, πρόχειρα και προωθήσεις."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "το άτομο δεν ανήκει σε καμία από τις επιτρεπόμενες ομάδες"
@@ -22756,6 +23954,10 @@ msgstr "Η πολιτική είναι reject: η αλληλογραφία πο�
 msgid "The port must be 1 to 65535."
 msgstr "Η θύρα πρέπει να είναι από 1 έως 65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "Το τωρινό κλειδί μένει μέχρι να περάσει τη δοκιμή το νέο. Μένουν επίσης ο προϋπολογισμός και τα κείμενα."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Η προεπισκόπηση εμφανίζεται μόλις αποθηκευτεί το πρόχειρο."
@@ -22780,6 +23982,7 @@ msgstr "Το προϊόν δεν αλλάζει αργότερα. Το μυστ�
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Το προϊόν δεν αλλάζει. Διεύθυνση έως 2.000 χαρακτήρες, περιγραφή έως 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Το προϊόν χρειάζεται πρώτα ένα κανάλι email που μπορεί να στείλει."
@@ -22792,6 +23995,18 @@ msgstr "Τα προϊόντα που βλέπει το κλειδί. Αν δεν
 msgid "The provider asked to slow down"
 msgstr "Ο πάροχος ζήτησε να επιβραδύνετε"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "Ο πάροχος αρνήθηκε να απαντήσει"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "Ο πάροχος δεν απάντησε ή αναφέρει πρόβλημα με το κλειδί ή τον λογαριασμό."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "Ο πάροχος δεν απάντησε. Δοκιμάστε ξανά."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "ο πάροχος δεν ολοκλήρωσε τη σύνδεση"
@@ -22799,6 +24014,10 @@ msgstr "ο πάροχος δεν ολοκλήρωσε τη σύνδεση"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "ο πάροχος δεν επαλήθευσε τη διεύθυνση email"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "Ο πάροχος απέρριψε αυτό το κλειδί."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Οι στόχοι ισχύουν για όλα τα προϊόντα· �
 msgid "The team does not cover this inbox"
 msgstr "Η ομάδα δεν καλύπτει αυτά τα εισερχόμενα"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Πρέπει να απαντήσει η ομάδα."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Τα μέλη της ομάδας βλέπουν τις συνομιλίες αυτών των εισερχομένων."
@@ -23152,6 +24375,10 @@ msgstr "Η δοκιμή πηγαίνει και πάλι μόνο στα μέλ�
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Η δοκιμή σταμάτησε σε ένα βήμα."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "Το κείμενο της συνομιλίας πηγαίνει στον πάροχο που συνδέσατε και κάθε πρόχειρο χρεώνεται στον λογαριασμό σας εκεί."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "Ο Κάδος άλλαξε. Τώρα περιέχει {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "Ο Κάδος είναι άδειος."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "Οι Ηνωμένες Πολιτείες και η Ευρωπαϊκή Ένωση χρειάζονται κλειδί έργου που δημιουργήθηκε για εκείνη την περιοχή και κοστίζουν 10% περισσότερο."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Δεν υπάρχει πλέον έγκριση που περιμένε�
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Δεν υπάρχει τέτοιο προϊόν ή δεν είναι ανοιχτό για εσάς"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Δεν υπάρχει ακόμη υλικό για απαντήσεις. Δημοσιεύστε ένα άρθρο ή προσθέστε κείμενο που μπορεί να ειπωθεί σε πελάτες."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Υπήρχαν πάρα πολλά μηνύματα ή απαντήσεις."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Αυτή η διεύθυνση διαγράφηκε από τη λίστ
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Αυτό σας αφαιρεί επίσης από κάθε χώρο εργασίας στον οποίο ανήκετε. Οι αναρτήσεις σας παραμένουν, εμφανιζόμενες ως από διαγραμμένο αναγνώστη."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Αυτή η απάντηση παρακρατήθηκε· ο πελάτης δεν τη λαμβάνει:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Αυτή η εφαρμογή ζητά να διαχειρίζεται τον χώρο εργασίας, οπότε δεν μπορεί να περιοριστεί σε ορισμένα προϊόντα: βλέπει κάθε προϊόν που βλέπετε."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Αυτό το άρθρο δεν είναι πλέον δημοσιευμένο."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Αυτή η μαζική αποστολή δεν είναι πια πρόχειρο, οπότε δεν μπορεί να αλλάξει."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Αυτή η μαζική αποστολή διαγράφηκε ή τα κλικ της δεν είναι πια γνωστά. Επιλέξτε άλλη ή αφαιρέστε τον κανόνα."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Αυτή η σύνδεση γράφει μόνο πρόχειρα"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Αυτή η επαφή δεν έχει ακόμη διεύθυνση email."
 
@@ -23632,6 +24884,10 @@ msgstr "αυτή η συνομιλία"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Αυτή η συνομιλία"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Αυτή η συνομιλία δεν έχει μήνυμα πελάτη για απάντηση."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Αυτός ο στόχος είναι βήμα χοάνης. Αφαιρέστε τον πρώτα από τη χοάνη ή διαγράψτε τη χοάνη."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Αυτός ο χαιρετισμός έχει μεταφράσεις, οπότε δεν μπορεί να είναι κενός."
 
@@ -23771,6 +25028,14 @@ msgstr "Αυτό το εισερχόμενο έχει ήδη σελίδα κατ
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Αυτά τα εισερχόμενα ζητούν αυτά τα πεδία πριν κλείσει μια συνομιλία."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Αυτά τα εισερχόμενα δεν έχουν ακόμη πράκτορα"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Αυτά τα εισερχόμενα δεν έχουν ώρες λειτουργίας, οπότε θεωρούνται πάντα ανοιχτά."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Αυτά τα εισερχόμενα δεν έχουν ακόμη κανάλι e-mail. Προσθέστε ένα στις ρυθμίσεις εισερχομένων."
@@ -23802,6 +25067,10 @@ msgstr "Αυτό είναι πρόχειρο"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Είναι πάνω από την έκδοση στο κατάστημα. Όλοι θα αποκλείονταν, χωρίς νεότερη έκδοση για ενημέρωση."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Αυτό είναι κλειδί διαχείρισης. Δημιουργήστε ένα κανονικό κλειδί API."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Αυτό είναι το μόνο κείμενο που απομένει
 msgid "This is their first conversation."
 msgstr "Αυτή είναι η πρώτη τους συνομιλία."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Αυτός είναι ο υπολογισμός του Yuva με βάση τον τιμοκατάλογο· πληρώνετε ό,τι γράφει το τιμολόγιο του {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Αυτό το κλειδί ανήκει σε ολόκληρο οργανισμό. Εισαγάγετε το αναγνωριστικό του χώρου εργασίας Claude που θα χρησιμοποιηθεί."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Αυτό το κλειδί δεν έχει πρόσβαση στο {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Αυτό το μέλος δεν είναι πια στον χώρο ερ
 msgid "This message"
 msgstr "Αυτό το μήνυμα"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Αυτό το μήνυμα και όλα τα επόμενα"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Αυτό το μήνυμα δεν μπορεί να ξεκινήσει νέα συνομιλία: αφαιρέθηκε ή η συνομιλία είναι σχόλιο, ανεπιθύμητη ή στον κάδο."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Αυτή η μεταφορά έχει τελειώσει, οπότε δεν μπορεί να ανέβει τίποτα άλλο. Ξεκινήστε νέα για άλλο αρχείο."
@@ -23936,6 +25226,19 @@ msgstr "Αυτή η μετάβαση δεν είναι μετάβαση από �
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Αυτόν τον μήνα"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Ο προϋπολογισμός του μήνα εξαντλήθηκε"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Ο προϋπολογισμός του μήνα εξαντλήθηκε. Αυξήστε τον για να συνεχίσετε."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Αυτή η ειδοποίηση φεύγει όταν σταλεί ξανά ένα email ή αλλάξει ο λογαριασμός SMTP."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Χρονικό όριο"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (θύρα 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Προς"
 
@@ -24338,6 +25644,14 @@ msgstr "Η σημερινή ημέρα περιλαμβάνεται μέχρι �
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Κλειδί διακριτικού (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Token εισόδου"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Token εξόδου"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Δοκιμάστε ξανά σε λίγα λεπτά."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Δοκιμάστε ξανά· αν συνεχίσει να συμβαίνει, ενημερώστε τον διαχειριστή αυτού του διακομιστή Yuva."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Δοκιμή"
@@ -24561,12 +25877,14 @@ msgstr "Οι συντομεύσεις δύο γραμμάτων πατιούντ
 msgid "TXT record"
 msgstr "Εγγραφή TXT"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Τύπος"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Πληκτρολογήστε {name} για επιβεβαίωση"
@@ -24634,6 +25952,7 @@ msgstr "μη παραδοτέο"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Αδύνατη παράδοση"
 
@@ -24666,6 +25985,14 @@ msgstr "Στο Supported account types, επιλέξτε μόνο προσωπι
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Με το ημερήσιο όριο του χώρου εργασίας, η αποστολή διαρκεί {days} ημέρες."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Κατανόηση της ερώτησης"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Κατανοήθηκε ως"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Αναίρεση"
@@ -24684,7 +26011,14 @@ msgstr "Μοναδικό στον χώρο εργασίας· έως 64 χαρα
 msgid "Unit"
 msgstr "Μονάδα"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Ηνωμένες Πολιτείες"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Άγνωστο"
@@ -24703,6 +26037,10 @@ msgstr "άγνωστος λόγος"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Άγνωστος αποστολέας"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Άγνωστα ονόματα ετικετών, αγνοήθηκαν"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Μέχρι αύριο το πρωί"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Μεταφόρτωση λογοτύπου"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Μεταφόρτωση του {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "Διαθεσιμότητα"
 msgid "Urgent"
 msgstr "Επείγον"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Δολάρια ΗΠΑ τον μήνα"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Χρήση"
@@ -25113,11 +26458,17 @@ msgstr "Χρήση προσαρμοσμένου χρώματος κουμπιο�
 msgid "Use a port from 1 to 65535."
 msgstr "Χρησιμοποιήστε θύρα από 1 έως 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Χρήση αποθηκευμένου κοινού"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Χρήση ξεχωριστού λογαριασμού για μαζικές αποστολές"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Χρησιμοποιήστε έναν ακέραιο αριθμό από {min} έως {max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Χρησιμοποιήστε μια διεύθυνση στο {domain}."
 msgid "Use an app password"
 msgstr "Χρήση κωδικού εφαρμογής"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Χρήση άλλου λογαριασμού"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Χρησιμοποιήστε το πολύ 200 χαρακτήρες."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Χρησιμοποιήστε το πολύ 500 χαρακτήρες."
 
@@ -25189,6 +26541,10 @@ msgstr "Χρήση της τρέχουσας λίστας"
 msgid "Use the dark theme"
 msgstr "Χρήση του σκούρου θέματος"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Χρήση του κέντρου βοήθειας"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Χρήση του φωτεινού θέματος"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Χρήση της συνήθους επιλογής"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Χρήση της δικής τους έκδοσης"
 
@@ -25241,6 +26598,10 @@ msgstr "Χρησιμοποιείται για συνομιλίες που δόθ
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Χρησιμοποιείται στην ανάθεση και στα φίλτρα· η περιγραφή εμφανίζεται κάτω από το όνομα στη λίστα ομάδων."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Χρησιμοποιείται μόνο σε πρόχειρα που διαβάζει πρώτα ένα μέλος."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Όνομα χρήστη"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Όνομα χρήστη"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Χρησιμοποιεί περιεχόμενο μόνο για την ομάδα"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "τιμή"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Τιμή"
@@ -25412,9 +26778,17 @@ msgstr "Επισκέπτες ανά ημέρα"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Οι επισκέπτες μπορούν να συνομιλούν χωρίς διακριτικό ταυτότητας από το backend σας."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Οι επισκέπτες μπορούν να στείλουν τη συνομιλία στο e-mail τους"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Οι επισκέπτες δεν μπορούν να εγγραφούν μέχρι να ενεργοποιήσετε τις ειδοποιήσεις e-mail στις ρυθμίσεις της σελίδας."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Οι επισκέπτες δεν το βλέπουν πλέον. Οι συνομιλίες που ξεκίνησαν από αυτό κρατούν τα μηνύματά τους."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Οι επισκέπτες εγγράφονται στη σελίδα κ�
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Επισκέπτες σήμερα"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Οι επισκέπτες που η γλώσσα τους δεν υπάρχει εδώ βλέπουν τον παραπάνω χαιρετισμό."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Τι είναι το {0}, για την ομάδα σας· οι πελ�
 msgid "What {first} sees and manages."
 msgstr "Τι βλέπει και διαχειρίζεται ο/η {first}."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Τι διαβάζει ο πελάτης όταν ο πράκτορας περνά τη συνομιλία στην ομάδα."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Τι μπορεί να χαλάσει;"
@@ -25831,6 +27213,10 @@ msgstr "Τι συμβαίνει με τα άτομα"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Τι νέο τον Οκτώβριο"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Τι αποστέλλεται στο {name}, με τον δικό σας λογαριασμό"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Όταν ένας συνάδελφος γράφει @ και το όνο
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Όταν το e-mail με το εισιτήριο δεν φτάνει ποτέ στον πελάτη."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Όταν είναι κλειστά"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Πότε έρχονται οι συνομιλίες"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Πότε συμφώνησαν;"
@@ -26025,6 +27420,10 @@ msgstr "Όταν πέσει"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Όταν δίνεται σε ομάδα στην οποία ανήκω και δεν έχει ανατεθεί σε κανέναν."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Όταν κανείς δεν είναι διαθέσιμος, ζητείται διεύθυνση από τους μη συνδεδεμένους χρήστες ώστε να τους φτάνουν οι απαντήσεις. Χρειάζεται κανάλι e-mail στο προϊόν."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Πού ξεκινά και τελειώνει η ημέρα και η ε
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Πού και πότε συμφώνησαν αυτά τα άτομα;"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Το πού επεξεργάζεται το Claude τα αιτήματα ορίζεται στον χώρο εργασίας σας στο Claude. Μόνο ΗΠΑ κοστίζει εκεί 10% περισσότερο."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Ποιοι μαθαίνουν ότι ένας στόχος λήγει σ
 msgid "Who is it for?"
 msgstr "Για ποιον είναι;"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Σε ποιον μπορεί να ειπωθεί"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Ποιος το διαβάζει;"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Γιατί αυτή η απάντηση"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (δυτικό Excel)"
@@ -26342,7 +27755,12 @@ msgstr "Με ανοιχτή συνομιλία · {waiting}"
 msgid "with attachments"
 msgstr "με συνημμένα"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Με ενεργά τα πρόχειρα, ο πράκτορας γράφει μια απάντηση σε κάθε μήνυμα πελάτη που περιμένει. Ένα μέλος τη διαβάζει και τη στέλνει· οι πελάτες δεν βλέπουν τίποτα από τον πράκτορα."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "με εσωτερικές σημειώσεις"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Λειτουργεί όσο ο πίνακας είναι ανοιχτός σε αυτή την καρτέλα· ξεχωριστό από τις ειδοποιήσεις push."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Χώρος εργασίας"
@@ -26479,9 +27898,18 @@ msgstr "Χώρος εργασίας, τελευταίες {days} ημέρες"
 msgid "Workspaces"
 msgstr "Χώροι εργασίας"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Παγκοσμίως"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Γράψτε"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Γράψτε έναν χαιρετισμό ή αφαιρέστε αυτή τη γλώσσα."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Γράψτε μια απάντηση στον/στην {first}, θα ε�
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Γράψτε θέμα έως 300 χαρακτήρες."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Γράψτε ένα κείμενο ή αφαιρέστε αυτή τη γλώσσα."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Εγγραφή μηνυμάτων και πρόχειρων"
 msgid "Write notes"
 msgstr "Εγγραφή σημειώσεων"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Σύνταξη της απάντησης"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Γράψτε την αυτόματη απάντηση ή απενεργοποιήστε την."
@@ -26592,6 +28029,11 @@ msgstr "Η εγγραφή @{shown} σε μια σημείωση ειδοποιε
 msgid "Written by"
 msgstr "Συντάκτης"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Λάθος απάντηση"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "έγραψε"
@@ -26617,6 +28059,7 @@ msgstr "Γράφτηκε: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ναι"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Σας προσκάλεσαν στον χώρο εργασίας {workspace} στο Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Δεν είστε μέλος κανενός χώρου εργασίας, οπότε δεν υπάρχει τίποτα να συνδεθεί."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Μπορείτε να κλείσετε αυτή τη σελίδα· η εισαγωγή συνεχίζεται από εκεί που είναι στη λίστα Εισαγωγές."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Μπορείτε να κλείσετε αυτή την καρτέλα και να επιστρέψετε στην εφαρμογή."
 
@@ -26760,6 +28204,10 @@ msgstr "Σε έναν χώρο εργασίας που αφήνετε μπορε
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "Μπορείτε να το επαναφέρετε από τον κάδο για 30 ημέρες, μετά διαγράφεται οριστικά μαζί με τα μηνύματα και τα αρχεία του."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Μπορείτε να αποσυνδέσετε την εφαρμογή οποιαδήποτε στιγμή στις Ρυθμίσεις, στο Προφίλ."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Το λένε οι οδηγίες σας."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Οι οδηγίες σας και τα άρθρα και κείμενα από τα οποία απαντά"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "Η εργασία σας καλεί το Yuva ανά τακτά διαστήματα. Μια κλήση που λείπει ρίχνει την παρακολούθηση."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "Η απάντησή σας στον/στην {first} δεν στάλθηκε. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Ο ρόλος σας σε αυτόν τον χώρο εργασίας δεν μπορεί να δώσει καμία από τις προσβάσεις που ζητά αυτή η εφαρμογή."
 
@@ -27180,6 +28637,10 @@ msgstr "Ο λογαριασμός σας στο Yuva"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Το Yuva το δοκιμάζει και μόνο του κάθε 30 λεπτά για 3 ημέρες."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

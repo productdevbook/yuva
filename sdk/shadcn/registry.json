@@ -225,19 +225,27 @@
       "name": "yuva-chat-composer",
       "type": "registry:component",
       "title": "Yuva chat composer",
-      "description": "A message box with chips for attached files, an attach button, an optional screenshot button, an Enter to send hint and a send button.",
+      "description": "A message box with chips for attached files, an attach button, an optional screenshot button, an Enter to send hint, a send button and the pre-chat form.",
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "useyuva"
       ],
       "registryDependencies": [
         "attachment",
+        "button",
+        "input",
         "input-group",
         "kbd",
+        "label",
         "https://useyuva.com/r/use-yuva-chat.json"
       ],
       "files": [
         {
           "path": "registry/yuva/components/yuva-chat-composer.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/yuva/components/yuva-chat-details.tsx",
           "type": "registry:component"
         }
       ]
@@ -335,13 +343,16 @@
       "name": "yuva-help-article",
       "type": "registry:component",
       "title": "Yuva help article",
-      "description": "One help article with its sanitized body, a Was this helpful? Yes and No rating, related articles and a Message us button that hands the article id to your chat.",
+      "description": "One help article with its sanitized body, a Was this helpful? Yes and No rating, a What was missing? comment after No, related articles and a Message us button that hands the article id to your chat.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "button",
+        "input",
+        "label",
         "skeleton",
+        "textarea",
         "https://useyuva.com/r/use-yuva-help.json"
       ],
       "files": [

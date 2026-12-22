@@ -75,6 +75,20 @@ export function MacroPreview({
                 </p>
               </section>
             )}
+            {macro.files.length > 0 && (
+              <section className="flex flex-col gap-1.5">
+                <h3 className="text-sm font-medium">
+                  <Trans>Attachments</Trans>
+                </h3>
+                <ul className="flex flex-col gap-1 text-sm">
+                  {macro.files.map((f) => (
+                    <li key={f.id} className="truncate" dir="auto">
+                      {f.filename}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
             <section className="flex flex-col gap-1.5">
               <h3 className="text-sm font-medium">
                 <Trans>Changes when you send</Trans>

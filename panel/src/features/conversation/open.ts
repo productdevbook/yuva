@@ -13,7 +13,10 @@ export type Open =
   | Pick
   | LinkKind
   | { forward: string | undefined }
+  | "transcript"
+  | "tags"
   | { unsubscribe: string }
+  | { split: string }
 
 export function isPick(open: Open): open is Pick {
   return (PICKS as readonly unknown[]).includes(open)

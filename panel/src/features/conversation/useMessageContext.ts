@@ -21,6 +21,7 @@ export function useMessageContext({
   find,
   expandQuoted,
   onForward,
+  onSplit,
   onUnsubscribe,
 }: {
   current: Current
@@ -29,6 +30,7 @@ export function useMessageContext({
   find: Find
   expandQuoted: boolean
   onForward: (messageId: string) => void
+  onSplit?: (messageId: string) => void
   onUnsubscribe: (messageId: string) => void
 }) {
   const { t } = useLingui()
@@ -76,6 +78,7 @@ export function useMessageContext({
               )
             },
       onForwardMail: (m) => onForward(m.id),
+      onSplit: onSplit && ((m) => onSplit(m.id)),
       onReply: thread.emailTo ? (m, all) => composer.call((h) => h.replyAll(all, m)) : undefined,
       onUnsubscribe: (m) => onUnsubscribe(m.id),
       onRemove: changes.remove,

@@ -193,6 +193,10 @@ msgstr "Các bài viết khách hàng đọc trước khi viết cho bạn."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Các bài viết khách hàng đọc trước khi viết cho bạn. Chưa có gì được công khai."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Hỏi còn thiếu gì sau câu trả lời “không”"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Chuông"
@@ -272,6 +276,15 @@ msgstr "Bộ sưu tập"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Bộ sưu tập nhóm các bài viết để khách truy cập duyệt. Bài viết có thể không thuộc bộ sưu tập nào."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Bình luận"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Bình luận: {shown}. Mở trong hộp thư"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Tạo bộ sưu tập"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Tạo trung tâm trợ giúp"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Sau khi xuất bản, khách hàng tìm thấy bài trên trang công khai, trong widget và trong ứng dụng của bạn."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Khách hàng sẽ không còn thấy bài viết này."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Mỗi lượt tìm kiếm đều có kết quả."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Mọi bản dịch, bản sửa đổi và bộ đếm của chúng bị xóa."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Mọi người"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Làm sao để đặt lại mật khẩu của tôi?"
 msgid "Icon"
 msgstr "Biểu tượng"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Không thể đoán được địa chỉ hình ảnh, nhưng chúng không riêng tư: ai có địa chỉ đều mở được hình."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Nhập"
@@ -518,6 +547,11 @@ msgstr "Trong 30 ngày qua, {share} người đọc đã bỏ phiếu thấy nó
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Bên trong"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Nội bộ"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL logo"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Thư"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Đặt công khai"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Mỗi dòng một đường dẫn. Tiện ích chat gợi ý bài viết
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Chỉ {0} người đọc thấy nó hữu ích. Người đọc đã viết cho bạn ngay sau khi đọc."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Chỉ dành cho nhóm của bạn?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Chỉ đồng đội xem được hộp thư này mới đọc được. Không thể gửi bài này cho khách hàng."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Mở trang web"
@@ -702,6 +748,10 @@ msgstr "Mở trang web"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Mở cho mọi người?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Phích cắm"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Xem trước bài viết"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Công khai"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Công khai và nội bộ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Đã đọc, không có cuộc trò chuyện"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Người đọc thấy bản đã xuất bản cho đến khi bạn xuất bản các thay đổi."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Người đọc trả lời “không” có thể viết bình luận. Bình luận đến hộp thư dưới dạng phản hồi."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Gợi ý trên các trang"
 msgid "Team"
 msgstr "Nhóm"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Chỉ nhóm"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Bản nháp giống bản đã xuất bản."
@@ -961,9 +1027,17 @@ msgstr "Quyền đăng nhập chỉ đọc của lần di chuyển này được
 msgid "This article"
 msgstr "Bài viết này"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Bài viết này đã xuất bản nên chỉ thành viên được phép xuất bản mới thay đổi được mục này."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Bài viết này quá dài để so sánh ở đây."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Bài viết này sẽ trở thành công khai."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Điều người đọc đã làm"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Điều khách truy cập đọc"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Ai đọc được bài này"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

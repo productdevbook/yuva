@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Lataus epäonnistui. Yritä uudelleen."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Lähetys epäonnistui. Yritä uudelleen."
@@ -88,6 +89,10 @@ msgstr "Heikentynyt suorituskyky"
 msgid "Describe your idea"
 msgstr "Kuvaile ideasi"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Älä kirjoita salasanoja tai korttinumeroita."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Alhaalla"
 msgid "E-mail address"
 msgstr "Sähköpostiosoite"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Anna kelvollinen sähköpostiosoite."
@@ -289,6 +295,10 @@ msgstr "Ajastettu"
 msgid "Search for help"
 msgstr "Hae ohjeita"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Lähetä"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Lähetä palaute"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Lähetä idea"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Lähetetään…"
@@ -346,6 +357,10 @@ msgstr "Tiimi"
 msgid "Tell us more"
 msgstr "Kerro lisää"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Kiitos. Tiimi lukee tämän."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "Hyväksy valitsemalla ruutu."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Mitä tapahtui ja mitä odotit?"
 msgid "What is it about"
 msgstr "Mistä on kyse?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Mitä puuttui?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Mikä tekisi tästä paremman?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Kyllä"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Näytät olevan offline-tilassa."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "Sähköpostiosoitteesi, jos haluat vastauksen"

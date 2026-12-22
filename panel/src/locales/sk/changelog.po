@@ -65,6 +65,10 @@ msgstr "Zoznam zmien bol vymazaný"
 msgid "Choose a picture"
 msgstr "Vybrať obrázok"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Vyberte verejný zoznam tejto schránky, ktorý má zapnutú stránku na prihlásenie a kanál, ktorý môže odosielať."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Zrušiť filtre"
@@ -237,6 +241,10 @@ msgstr "Nové"
 msgid "New post"
 msgstr "Nový príspevok"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Žiadny zoznam tejto schránky zatiaľ nemá stránku na prihlásenie."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Žiadny príspevok nezodpovedá."
@@ -248,6 +256,10 @@ msgstr "Zatiaľ nič oznámené"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Jeden až tri štítky."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Otvoriť zoznamy"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Stav"
 msgid "Submit draft"
 msgstr "Odoslať koncept"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Zoznam na odber e-mailom"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Odberatelia: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Kľúč API, ktorý ho naplánoval, bol zrušený."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Člen, ktorý ho naplánoval, už možno nesmie zverejňovať."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Verejné stránky odkaz skrývajú: stránka na prihlásenie tohto zoznamu teraz nie je dostupná."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Verejné stránky odkazujú na stránku na prihlásenie tohto zoznamu."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

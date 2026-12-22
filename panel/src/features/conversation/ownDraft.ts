@@ -101,6 +101,7 @@ export function useReplyAutosave(
   const [error, setError] = useState<unknown>(null)
   const designId = pickKey(design)
   const latest = useLatest({ body, markdown, unsigned, conversationId, design, from, to })
+  const allowed = useLatest(enabled)
   const chain = useRef<Promise<unknown>>(Promise.resolve())
 
   const run = useCallback(async () => {
@@ -151,40 +152,46 @@ export function useReplyAutosave(
     if (rec) await api.DELETE("/v1/messages/{messageId}", { params: { path: { messageId: rec.id } } })
   }, [latest])
 
-  const save = useCallback(() => {
-    setState("saving")
-    const next = chain.current
-      .catch(() => undefined)
-      .then(run)
-      .then(
-        () => {
-          setError(null)
-          setState(saved.has(latest.current.conversationId) ? "saved" : "idle")
-        },
-        (e: unknown) => {
-          setError(e)
-          setState("failed")
-          throw e
-        }
-      )
-    chain.current = next
-    return next
-  }, [run, latest])
+  const save = useCallback(
+    (allowed: () => boolean = () => true) => {
+      setState("saving")
+      const next = chain.current
+        .catch(() => undefined)
+        .then(() => (allowed() ? run() : undefined))
+        .then(
+          () => {
+            setError(null)
+            setState(saved.has(latest.current.conversationId) ? "saved" : "idle")
+          },
+          (e: unknown) => {
+            setError(e)
+            setState("failed")
+            throw e
+          }
+        )
+      chain.current = next
+      return next
+    },
+    [run, latest]
+  )
 
   useEffect(() => {
-    if (!enabled) return
+    if (!enabled) {
+      waiting.delete(conversationId)
+      return
+    }
     const rec = saved.get(conversationId)
     if (body.trim() === "" && !rec) return
     const now = { body: body.trim(), markdown, design: designId, from, to }
     if (rec && (rec.unsigned === unsigned || rec.kept.length > 0) && same(rec, now)) return
     const fire = () => {
       waiting.delete(conversationId)
-      void save().catch(() => undefined)
+      void save(() => allowed.current).catch(() => undefined)
     }
     const timer = setTimeout(fire, AUTOSAVE_MS)
     waiting.set(conversationId, { timer, fire })
     return () => clearTimeout(timer)
-  }, [conversationId, enabled, body, markdown, unsigned, designId, from, to, save])
+  }, [conversationId, enabled, body, markdown, unsigned, designId, from, to, save, allowed])
 
   useEffect(
     () => () => {
@@ -207,5 +214,9 @@ export function useReplyAutosave(
     return saved.get(id)?.id
   }, [save, latest])
 
-  return { state, error, flush }
+  const rec = saved.get(conversationId)
+  const stored = !!rec && (rec.unsigned === unsigned || rec.kept.length > 0)
+  const current = stored && same(rec, { body: body.trim(), markdown, design: designId, from, to })
+  const behind = !current && (state === "saved" || state === "idle")
+  return { state: behind ? ("waiting" as const) : state, error, flush }
 }

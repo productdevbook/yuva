@@ -65,6 +65,10 @@ msgstr "Log perubahan dipadam"
 msgid "Choose a picture"
 msgstr "Pilih imej"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Pilih senarai awam dalam peti masuk ini yang halaman pendaftarannya dihidupkan dan mempunyai saluran yang boleh menghantar."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Kosongkan penapis"
@@ -237,6 +241,10 @@ msgstr "Baharu"
 msgid "New post"
 msgstr "Catatan baharu"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Belum ada senarai dalam peti masuk ini yang mempunyai halaman pendaftaran."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Tiada siaran sepadan."
@@ -248,6 +256,10 @@ msgstr "Belum diberitahu apa-apa"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Satu hingga tiga label."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Buka senarai"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Hantar draf"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Senarai untuk melanggan melalui e-mel"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Pelanggan: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Kunci API yang menjadualkannya telah dibatalkan."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Ahli yang menjadualkannya mungkin tidak lagi boleh menerbitkan."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Halaman awam menyembunyikan pautan: halaman pendaftaran senarai ini tidak tersedia sekarang."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Halaman awam memaut ke halaman pendaftaran senarai ini."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

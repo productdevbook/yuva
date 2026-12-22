@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Malament"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Cancel·la"
 
@@ -81,6 +82,10 @@ msgstr "Canvis i notícies"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "El xat no està disponible ara mateix."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Consulta el correu per confirmar-ho"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "No s'ha pogut desar el teu correu electrònic. Torna-ho a provar."
 msgid "Could not send your rating. Try again."
 msgstr "No s'ha pogut enviar la teva valoració. Torna-ho a provar."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "No s'ha pogut enviar. Torna-ho a provar."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Rendiment degradat"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Descarta"
 
@@ -146,6 +157,7 @@ msgstr "Deixeu anar els fitxers per adjuntar-los"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Adreça electrònica"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Adreça electrònica (opcional)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Envia'm aquesta conversa per correu"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Introdueix una adreça electrònica vàlida."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Més de l'equip"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Més opcions"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Silencia el so de les respostes"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Conversa nova"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Missatge nou"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Vist"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Envia"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Envia'ns un missatge i et respondrem aquí."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Enviant…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Enviat"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Enviat a {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "El fitxer és massa gran."
 msgid "These might help"
 msgstr "Potser això t'ajuda"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Aquesta adreça no pot rebre correu"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Aquesta conversa ja no està disponible."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Massa intents. Espera un moment i torna-ho a provar."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Torna-ho a provar"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Torna-ho a provar més tard"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Ho hem tornat a enviar."
 msgid "We'll reply as soon as we can"
 msgstr "Respondrem tan aviat com puguem"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Ara mateix no hi som"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "No hi som. Tornem el {date} a les {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "No hi som. Tornem {weekday} a les {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "No hi som. Tornem avui a les {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "No hi som. Tornem demà a les {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

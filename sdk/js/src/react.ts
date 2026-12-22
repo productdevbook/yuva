@@ -59,6 +59,19 @@ interface ListState<T> {
   error: unknown
 }
 
+// A split arrives as conversation.updated and resync_required, which one reload answers.
+function soon(load: () => void): { run(): void; stop(): void } {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const stop = () => clearTimeout(timer)
+  return {
+    run() {
+      stop()
+      timer = setTimeout(load, 50)
+    },
+    stop,
+  }
+}
+
 const initial = { items: [], loading: true, error: null }
 
 export interface ConversationsResult {
@@ -101,8 +114,9 @@ export function useConversations(): ConversationsResult {
     // oxlint-disable-next-line react/set-state-in-effect -- fetching from the client is syncing with an external system
     void load(false)
     const offSession = client.on("session", ({ renewed }) => void (renewed && load(false)))
+    const reload = soon(() => void load(false))
     const offEvent = client.on("event", (message) => {
-      if (message.type === "resync_required") return void load(false)
+      if (message.type === "resync_required") return reload.run()
       if (message.type === "conversation.created") {
         setState((s) =>
           s.items.some((c) => c.id === message.data.id)
@@ -112,6 +126,9 @@ export function useConversations(): ConversationsResult {
       } else if (message.type === "conversation.removed") {
         setState((s) => ({ ...s, items: s.items.filter((c) => c.id !== message.data.id) }))
       } else if (message.type === "conversation.updated") {
+        const { split_at } = message.data
+        const known = current.current.items.find((c) => c.id === message.conversation_id)
+        if (known && split_at && split_at !== known.split_at) return reload.run()
         setState((s) => ({
           ...s,
           items: s.items.map((c) => (c.id === message.conversation_id ? { ...c, status: message.data.status } : c)),
@@ -151,6 +168,7 @@ export function useConversations(): ConversationsResult {
       }
     })
     return () => {
+      reload.stop()
       offSession()
       offEvent()
     }
@@ -293,6 +311,8 @@ export function useMessages(conversationId: string | null | undefined): Messages
   const client = useYuva()
   const [state, setState] = useState<ListState<ClientMessage>>(initial)
   const cursor = useRef<string | undefined>(undefined)
+  const run = useRef(0)
+  const split = useRef<string | undefined>(undefined)
 
   const upsert = useCallback((message: ClientMessage) => {
     setState((s) => {
@@ -305,6 +325,7 @@ export function useMessages(conversationId: string | null | undefined): Messages
 
   const load = useCallback(
     async (older: boolean) => {
+      const mine = older ? run.current : ++run.current
       if (!conversationId) {
         cursor.current = undefined
         setState({ items: [], loading: false, error: null })
@@ -318,6 +339,7 @@ export function useMessages(conversationId: string | null | undefined): Messages
           limit: 30,
           cursor: older ? cursor.current : undefined,
         })
+        if (mine !== run.current) return
         cursor.current = page.next_cursor
         setState((s) => {
           const items = new Map((older ? s.items : []).map((m) => [m.id, m]))
@@ -325,6 +347,7 @@ export function useMessages(conversationId: string | null | undefined): Messages
           return { items: [...items.values()].sort(byCreated), cursor: page.next_cursor, loading: false, error: null }
         })
       } catch (error) {
+        if (mine !== run.current) return
         setState((s) => ({ ...s, loading: false, error }))
       }
     },
@@ -336,9 +359,15 @@ export function useMessages(conversationId: string | null | undefined): Messages
     void load(false)
     if (!conversationId) return
     const offSession = client.on("session", ({ renewed }) => void (renewed && load(false)))
+    const reload = soon(() => void load(false))
     const offEvent = client.on("event", (message) => {
-      if (message.type === "resync_required") void load(false)
-      else if (
+      if (message.type === "resync_required") reload.run()
+      else if (message.type === "conversation.updated") {
+        const { id, split_at } = message.data
+        if (id !== conversationId || !split_at || split_at === split.current) return
+        split.current = split_at
+        reload.run()
+      } else if (
         (message.type === "message.created" ||
           message.type === "message.updated" ||
           message.type === "message.redacted") &&
@@ -347,6 +376,7 @@ export function useMessages(conversationId: string | null | undefined): Messages
         upsert(message.data)
     })
     return () => {
+      reload.stop()
       offSession()
       offEvent()
     }

@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "മോശം"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
@@ -81,6 +82,10 @@ msgstr "മാറ്റങ്ങളും വാർത്തകളും"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "ചാറ്റ് ഇപ്പോൾ ലഭ്യമല്ല."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "സ്ഥിരീകരിക്കാൻ നിങ്ങളുടെ ഇമെയിൽ പരിശോധിക്കുക"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "നിങ്ങളുടെ ഇമെയിൽ വിലാസം സേ
 msgid "Could not send your rating. Try again."
 msgstr "നിങ്ങളുടെ റേറ്റിംഗ് അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "അയയ്ക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "പ്രകടനം കുറഞ്ഞു"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "ഒഴിവാക്കുക"
 
@@ -146,6 +157,7 @@ msgstr "അറ്റാച്ച് ചെയ്യാൻ ഫയലുകൾ ഇ
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "ഇമെയിൽ വിലാസം"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "ഇമെയിൽ വിലാസം (ഓപ്ഷണൽ)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "ഈ സംഭാഷണം എനിക്ക് ഇമെയിൽ ചെയ്യുക"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "സാധുവായ ഒരു ഇമെയിൽ വിലാസം നൽകുക."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "ടീമിൽ നിന്ന് കൂടുതൽ"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "കൂടുതൽ ഓപ്ഷനുകൾ"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "മറുപടിയുടെ ശബ്ദം നിശബ്ദമാക്കുക"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "പുതിയ സംഭാഷണം"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "പുതിയ സന്ദേശം"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "കണ്ടു"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "അയയ്ക്കുക"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "ഞങ്ങൾക്ക് ഒരു സന്ദേശം അയയ്ക്കൂ, ഞങ്ങൾ ഇവിടെ മറുപടി നൽകും."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "അയയ്ക്കുന്നു…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "അയച്ചു"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "{address} എന്ന വിലാസത്തിലേക്ക് അയച്ചു"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "ഫയൽ വളരെ വലുതാണ്."
 msgid "These might help"
 msgstr "ഇവ സഹായകമായേക്കാം"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "ഈ വിലാസത്തിന് മെയിൽ സ്വീകരിക്കാനാകില്ല"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "ഈ സംഭാഷണം ഇനി ലഭ്യമല്ല."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "വളരെയധികം ശ്രമങ്ങൾ. അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കൂ."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "വീണ്ടും ശ്രമിക്കൂ"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "പിന്നീട് വീണ്ടും ശ്രമിക്കുക"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "ഞങ്ങൾ വീണ്ടും അയച്ചു."
 msgid "We'll reply as soon as we can"
 msgstr "ഞങ്ങൾക്ക് കഴിയുന്നത്ര വേഗം മറുപടി നൽകാം"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "ഞങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "ഞങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. {date} {time}-ന് മടങ്ങിവരും"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "ഞങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. {weekday} {time}-ന് മടങ്ങിവരും"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "ഞങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. ഇന്ന് {time}-ന് മടങ്ങിവരും"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "ഞങ്ങൾ ഇപ്പോൾ ലഭ്യമല്ല. നാളെ {time}-ന് മടങ്ങിവരും"
 
 #: src/panel/home.ts
 msgid "What's new"

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import type { Mail } from "@/features/conversation/messages/useMail"
+import { canStartSplit } from "@/features/conversation/split"
 import { rawMessageUrl, type Message } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { keyLabel, SHORTCUTS } from "@/lib/shortcuts"
@@ -110,6 +111,12 @@ export function MessageItems({ m, ctx, letter }: { m: Message; ctx: ThreadContex
         <DropdownMenuItem onClick={() => ctx.onForwardMail?.(m)}>
           <Trans>Forward by e-mail…</Trans>
           <Keys name="forward" />
+        </DropdownMenuItem>
+      )}
+      {ctx.onSplit && canStartSplit(m) && (
+        <DropdownMenuItem onClick={() => ctx.onSplit?.(m)}>
+          <Trans>Split from here…</Trans>
+          <Keys name="split" />
         </DropdownMenuItem>
       )}
       {ctx.onForward && <Mates m={m} ctx={ctx} />}

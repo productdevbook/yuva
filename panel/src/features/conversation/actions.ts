@@ -22,7 +22,15 @@ import { designFields, designPatch } from "@/features/conversation/design"
 import { writeDraft } from "@/features/conversation/drafts"
 import { patchConversation, revertOf } from "@/features/conversation/patch"
 import { postMessage } from "@/features/conversation/queries"
-import { api, unwrap, type Conversation, type ConversationUpdate, type Member, type Message } from "@/lib/api"
+import {
+  api,
+  unwrap,
+  type Conversation,
+  type ConversationUpdate,
+  type Member,
+  type Message,
+  type SavedFile,
+} from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { firstName } from "@/features/conversation/firstName"
 import { applyEvent } from "@/lib/live"
@@ -74,6 +82,7 @@ export function useConversationActions(
   ): Promise<Message> => {
     const {
       files,
+      savedFiles = [],
       format,
       to,
       suggestion,
@@ -91,7 +100,7 @@ export function useConversationActions(
     const body = sentBody(req)
     const recipient = to ? [to] : undefined
     const send_at = sendAt?.toISOString()
-    const plain = files.length === 0 && articles.length === 0 && !(macro && send_at)
+    const plain = files.length === 0 && savedFiles.length === 0 && articles.length === 0 && !(macro && send_at)
     const then = macro || change ? { ...(macro ? macroThen(c, macro, close) : {}), ...change } : undefined
     const sending = {
       to: recipient,
@@ -127,6 +136,7 @@ export function useConversationActions(
         body: body.trim() || undefined,
         client_id: clientId,
         files,
+        saved_file_ids: savedFiles.length ? savedFiles.map((f) => f.id) : undefined,
         article_ids: articles.length ? articles.map((a) => a.id) : undefined,
         macro_id: macro?.macro.id,
         format,
@@ -200,17 +210,18 @@ export function useConversationActions(
         () => toast(t`It is yours now`, () => patch({ assignee_id: c.assignee_id ?? null }).catch(failed)),
         failed
       ),
-    note: (body: string, files: File[], mentions: string[] = []) =>
+    note: (body: string, files: File[], mentions: string[] = [], savedFiles: SavedFile[] = []) =>
       postMessage(c.id, {
         kind: "note",
         body: body.trim() || undefined,
         client_id: newId(),
         files,
+        saved_file_ids: savedFiles.length ? savedFiles.map((f) => f.id) : undefined,
         mentions: mentions.length ? mentions : undefined,
       }).then(addMessage),
     send: (req: SendRequest): Promise<void> | undefined => {
       const { close } = req
-      writeDraft(c.id, { body: "", mode: "message", files: [], articles: [] })
+      writeDraft(c.id, { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
         return inLine(c.id, () => deliver(req, undefined, undefined, answered(req)))
@@ -239,12 +250,13 @@ export function useConversationActions(
       const scheduled = !!req.sendAt
       const status: ConversationUpdate["status"] = close ? "closed" : "pending"
       const clientId = newId()
-      const plain = req.files.length === 0 && !req.articles?.length && !req.macro
+      const plain = req.files.length === 0 && !req.savedFiles?.length && !req.articles?.length && !req.macro
       const entry: PendingReply = {
         key,
         body: sentBody(req),
         markdown: req.format === "markdown",
         files: req.files,
+        savedFiles: req.savedFiles ?? [],
         kept: req.suggestion?.attachments ?? req.draft?.kept ?? [],
         close,
         clientId,
@@ -281,6 +293,7 @@ export function useConversationActions(
                 restoreDraftOf(c.id, {
                   ...req,
                   files: [],
+                  savedFiles: [],
                   draft: { id: draft.id, fresh: true, kept: draft.attachments },
                   sendAt: undefined,
                 })

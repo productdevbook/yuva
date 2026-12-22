@@ -4,6 +4,7 @@ import { ApiError } from "@/lib/api"
 import type {
   Broadcast,
   BroadcastProgress,
+  Channel,
   Contact,
   Conversation,
   ConversationListItem,
@@ -85,6 +86,7 @@ function matches(
   if (f.purpose && c.inbox_purpose !== f.purpose) return false
   if (f.starred && !c.starred) return false
   if (f.broadcast_id && c.broadcast_id !== f.broadcast_id) return false
+  if (f.help_article_id && ![c.help_article_id, c.feedback?.article?.id].includes(f.help_article_id)) return false
   if (f.contact_id && c.contact_id !== f.contact_id) return false
   if (f.label_id && !c.labels.includes(f.label_id)) return false
   if (f.team_id && c.team_id !== f.team_id) return false
@@ -232,6 +234,8 @@ function refreshLists(qc: QueryClient, ws: string) {
 function setConversation(qc: QueryClient, ctx: LiveContext, event: Conversation) {
   const current = qc.getQueryData<Conversation>(keys.conversation(ctx.ws, event.id))
   if (current && current.updated_at > event.updated_at) return
+  if (current && current.split_at !== event.split_at)
+    void qc.invalidateQueries({ queryKey: keys.messages(ctx.ws, event.id) })
   const known = current?.starred ?? findItem(qc, ctx.ws, event.id)?.starred
   const c = event.starred === undefined && known !== undefined ? { ...event, starred: known } : event
   qc.setQueryData(keys.conversation(ctx.ws, c.id), c)
@@ -400,6 +404,10 @@ function followMerge(qc: QueryClient, ws: string, from: string, to: string) {
 function refreshMentions(qc: QueryClient, ws: string) {
   void qc.invalidateQueries({ queryKey: keys.mentions(ws) })
   void qc.invalidateQueries({ queryKey: keys.feed(ws) })
+}
+
+function refreshRuns(qc: QueryClient, ws: string, m: Message) {
+  if (m.author.ai || m.ai_draft) void qc.invalidateQueries({ queryKey: keys.aiRuns(ws, m.conversation_id) })
 }
 
 function refreshDrafts(qc: QueryClient, ws: string) {
@@ -688,6 +696,7 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       return
     }
     case "message.created":
+      refreshRuns(qc, ctx.ws, event.data)
       knowMember(qc, ctx.ws, event.data.author.member_id)
       addMessage(qc, ctx, event.data)
       if (event.data.kind === "note" && event.data.mentions?.includes(ctx.memberId)) refreshMentions(qc, ctx.ws)
@@ -707,14 +716,17 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       if (event.data.kind === "note") refreshMentions(qc, ctx.ws)
       return
     case "draft.created":
+      refreshRuns(qc, ctx.ws, event.data)
       putMessage(qc, ctx.ws, event.data)
       refreshDrafts(qc, ctx.ws)
       return
     case "draft.updated":
+      refreshRuns(qc, ctx.ws, event.data)
       updateDraft(qc, ctx.ws, event.data)
       refreshDrafts(qc, ctx.ws)
       return
     case "draft.deleted":
+      refreshRuns(qc, ctx.ws, event.data)
       dropMessage(qc, ctx.ws, event.data)
       refreshDrafts(qc, ctx.ws)
       return
@@ -795,6 +807,11 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
         old?.map((x) => (x.id === inbox.id ? keep(x) : x)).sort(byName)
       )
       qc.setQueryData<Inbox>([...keys.inboxes(ctx.ws), inbox.id], keep)
+      void qc.invalidateQueries({ queryKey: keys.channels(ctx.ws, inbox.id) })
+      void qc.invalidateQueries({
+        queryKey: ["ws", ctx.ws, "channel"],
+        predicate: (q) => (q.state.data as Channel | undefined)?.inbox_id === inbox.id,
+      })
       if (inbox.owner_member_id || before?.mailbox) {
         void qc.invalidateQueries({ queryKey: keys.inboxes(ctx.ws) })
         void qc.invalidateQueries({ queryKey: keys.outOfOffice(ctx.ws, inbox.id) })

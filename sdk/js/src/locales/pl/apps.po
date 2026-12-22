@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Nie udało się załadować. Spróbuj ponownie."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Nie udało się wysłać. Spróbuj ponownie."
@@ -88,6 +89,10 @@ msgstr "Obniżona wydajność"
 msgid "Describe your idea"
 msgstr "Opisz swój pomysł"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Nie podawaj haseł ani numerów kart."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Nie działa"
 msgid "E-mail address"
 msgstr "Adres e-mail"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Wpisz prawidłowy adres e-mail."
@@ -289,6 +295,10 @@ msgstr "Zaplanowano"
 msgid "Search for help"
 msgstr "Szukaj pomocy"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Wyślij"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Wyślij opinię"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Wyślij pomysł"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Wysyłanie…"
@@ -346,6 +357,10 @@ msgstr "Zespół"
 msgid "Tell us more"
 msgstr "Opowiedz nam więcej"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Dziękujemy. Zespół to przeczyta."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "Zaznacz pole, aby wyrazić zgodę."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Co się stało i czego oczekiwano?"
 msgid "What is it about"
 msgstr "Czego to dotyczy?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Czego zabrakło?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Co by to dla Ciebie poprawiło?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Tak"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Wygląda na to, że jesteś offline."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "Twój e-mail, jeśli chcesz otrzymać odpowiedź"

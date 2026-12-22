@@ -3,17 +3,18 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
 import { Facts } from "@/components/Facts"
-import { useConditionText } from "@/features/broadcasts/audience"
+import { useConditionText, useRuleNames } from "@/features/broadcasts/audience"
+import { useClickSources } from "@/features/broadcasts/broadcastQueries"
 import { listLink, useInboxChannels } from "@/features/broadcasts/listQueries"
 import { usePaceSummary } from "@/features/broadcasts/pace"
 import { addressOf } from "@/features/broadcasts/sender"
 import { useListNames, useTriggerSentence } from "@/features/broadcasts/trigger"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { designLink, useDesign } from "@/features/designs/designQueries"
-import type { Broadcast } from "@/lib/api"
+import type { Broadcast, BroadcastAudienceRule } from "@/lib/api"
 import { formatRelative, useLanguageName } from "@/lib/format"
 import { useSession } from "@/lib/session"
-import { memberName, useMemberMap } from "@/lib/workspace"
+import { memberName, useContactTags, useMemberMap } from "@/lib/workspace"
 import { wallClock, zoneCity, zonedDateTime, zoneLabel } from "@/lib/zones"
 
 type Row = [label: string, value: React.ReactNode]
@@ -53,6 +54,26 @@ function useTriggerRows(b: Broadcast, stamp: (iso: string) => string): Row[] {
   return rows
 }
 
+function useRuleText(b: Broadcast) {
+  const { t } = useLingui()
+  const names = useRuleNames()
+  const { rules } = b.audience
+  const tags = useContactTags(rules.some((r) => r.type === "tag")).data
+  const sources = useClickSources(
+    b.inbox_id,
+    rules.some((r) => r.type === "clicked")
+  ).data
+  const nameOf = (from: { id: string; name: string }[] | undefined, id: string) =>
+    from ? (from.find((x) => x.id === id)?.name ?? t`Unknown`) : "…"
+  return (r: BroadcastAudienceRule) => {
+    const type = names.type[r.type]
+    const op = names.op[r.op]
+    if (r.type === "tag") return `${type} ${op} ${(r.tag_ids ?? []).map((id) => nameOf(tags, id)).join(", ")}`
+    if (r.type === "clicked") return `${nameOf(sources, r.broadcast_id ?? "")}: ${op}`
+    return op.includes("…") ? `${type} ${op.replace("…", r.value ?? "")}` : `${type} ${op} ${r.value}`
+  }
+}
+
 export type DetailKey = "lists" | "from" | "pace" | "hours" | "started" | "finished"
 
 export function useDetails(b: Broadcast) {
@@ -61,6 +82,7 @@ export function useDetails(b: Broadcast) {
   const members = useMemberMap()
   const language = useLanguageName()
   const condition = useConditionText()
+  const rule = useRuleText(b)
   const listName = useListNames(b.inbox_id)
   const at = useScoped()
   const pace = usePaceSummary()(b.pace)
@@ -104,6 +126,7 @@ export function useDetails(b: Broadcast) {
       "lists",
     ],
     [t`Conditions`, a.conditions.map(condition).join(" · ")],
+    [t`Activity rules`, a.rules.map(rule).join(" · ")],
     [t`Languages`, a.locales.map(language).join(", ")],
     [t`Sending pace`, pace, "pace"],
     [

@@ -143,7 +143,9 @@ export const LINKS = {
 
 export function grantsFor(a: Assistant, grants: OAuthGrant[], memberId: string, fresh: Set<string>) {
   const other = (g: OAuthGrant) => ASSISTANTS.some((o) => o.id !== a.id && o.matches(g))
-  return grants.filter((g) => g.member_id === memberId && (a.matches(g) || (fresh.has(g.id) && !other(g))))
+  return grants.filter(
+    (g) => g.member_id === memberId && !g.device_name && (a.matches(g) || (fresh.has(g.id) && !other(g)))
+  )
 }
 
 export function useAssistantName() {

@@ -60,7 +60,8 @@ function Center({ center }: { center: HelpCenter }) {
   const [grouping, setGrouping] = useState(false)
   const tab = params.get("tab")
   const part: Part = tab === "collections" || tab === "report" ? tab : "articles"
-  const show = (tab: string) => set({ tab: tab === "articles" ? "" : tab, q: "", state: "", collection: "", days: "" })
+  const show = (tab: string) =>
+    set({ tab: tab === "articles" ? "" : tab, q: "", state: "", readers: "", collection: "", days: "" })
   const parts: [Part, string][] = [
     ["articles", t`Articles`],
     ["collections", t`Collections`],

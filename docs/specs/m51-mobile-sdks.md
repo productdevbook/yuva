@@ -10,8 +10,7 @@ code and used as is.
 ## Decisions
 
 1. The badge counts unread conversations, as the widget's `unread` does, not unread messages. The server
-   counts them in one request **[Exists]**, so an app does not page through every conversation; the SDKs'
-   `unread` is **[New]**.
+   counts them in one request, so an app does not page through every conversation. **[Exists]**
 2. **[Exists]** The roadmap reads accept an `app` channel's key. Reason: `ClientInbox.roadmap` was already sent
    to app sessions, but the three reads answered `404` for an app key, so an app could not show what it was told
    existed. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
@@ -21,10 +20,10 @@ code and used as is.
    the SDKs ask.
 4. **[Exists]** The SDKs ask for an e-mail address only of anonymous users without a verified address. The widget
    also asks identified users who have none; in an app the host signed the user in and owns that address.
-5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
+5. **[Exists]**: Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
    There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
    the host may pass a callback that starts its own sign-in.
-6. **[New]** Help articles (**[Exists]**) and What's new entries are sanitized HTML from the server, shown
+6. Help articles (**[Exists]**) and What's new entries (**[Exists]**) are sanitized HTML from the server, shown
    in a system web view with JavaScript off. No third-party rendering dependency. Links open in the system
    browser, links between articles too.
 7. **[Exists]** Unsent messages, drafts and downloaded attachments are device data: kept per channel, never in
@@ -135,7 +134,7 @@ As built: a key or token without `inboxes:manage` is `403 insufficient_scope`. T
 Both SDKs, same names in the platform's style. Every new model field decodes as optional: an older server
 simply hides the feature.
 
-### Models [New]
+### Models [Exists]
 
 `YuvaInbox.askEmailOffline`, `.help`, `.roadmap`, `.whatsNew`; `YuvaContact.emailConfirmation`
 (`email`, `state`: `sent | undeliverable | confirmed | limited`, `expiresAt`); `YuvaMessage.cards`;
@@ -149,7 +148,10 @@ simply hides the feature.
 else is `unknown`), `articleId`, `locale`, `title`, `excerpt` and `url`; one that cannot be read is left out
 without losing the message.
 
-### Unread [New]
+**[Exists]** `.whatsNew` and `.roadmap`. As built: one that is there but cannot be read still counts as offered, with
+empty fields and suggestions off.
+
+### Unread [Exists]
 
 - iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
   `whatsNew: Int` and `refresh() async`.
@@ -164,6 +166,19 @@ without losing the message.
 - `refresh()` never creates a visitor: with no stored session and no identity token it sets `0` without a
   request. `signOut()` sets both to `0` at once.
 - A failed request keeps the last number. A server without the endpoint (`404`) leaves `0`.
+
+As built:
+
+- Events are collected for 300 ms, then counted once. `refresh()` counts at once; asked again while a request runs,
+  it counts once more after it.
+- An anonymous session that expired is resumed by its visitor id. One the server refused (`401`) gives `0` until the
+  app starts a session again, since asking for a new one could create a visitor.
+- An answer that arrives after `signOut()`, or after another user came in, is dropped.
+- The connection closes in the background unless a Yuva screen or the host still collects `events()`; that part is as it
+  was. A client the host has let go gives it up: on iOS when it is released, on Android when a newer client for the same
+  channel is created.
+- The connection makes the contact `online` while the app is in the foreground, so a reply then moves the badge. If it
+  is still unread when the app goes to the background, Yuva sends its push then.
 
 ### E-mail capture
 
@@ -181,14 +196,14 @@ As built: `client.upload(contentsOf:)` (iOS) and `client.upload(uri)` (Android).
 `maxAttachmentSize` and the channel's. Android providers may report no size, so there reading stops just past
 the limit.
 
-### Help, What's new, roadmap [New]
+### Help, What's new, roadmap [Exists]
 
 `publicInbox()`; `help(locale)`, `searchHelp(query, locale, limit, final)`, `helpCollection(id)`,
 `helpArticle(id)`, `rateHelpArticle(id, rating, previous, locale, search)`,
 `helpSearchClicked(query, locale, articleId)`; `startConversation(..., helpArticleId:)`;
 `whatsNew(locale, cursor)`, `whatsNewEntry(id)`, `markWhatsNewSeen(publishedAt)`;
 `roadmap()`, `ideas(stage, sort, query, cursor)`, `idea(id)`, `suggestIdea(title, body)`,
-`replyToIdea(id, body)`, `vote(postId, voted)`.
+`replyToIdea(id, body)`, `voteIdea(idea, voted)`.
 
 Public reads need no session and create no contact; with a stored session the roadmap reads send it, so
 votes show.
@@ -247,7 +262,7 @@ As built:
 
 Reason: the widget's home shows what else the inbox offers; the app has no way in. Without a `section`, up to
 three rows above the list, each only when the session's inbox has it: **Help center** (`help`),
-**What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`). With
+**What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`) (**[Exists]**). With
 `section` set the host has chosen, and no rows show. `inbox.updated` adds and removes them live. An
 unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]**). The Help center row
 **[Exists]**.
@@ -257,7 +272,8 @@ new thread. When the list cannot load, the conversations with unsent messages ar
 offline. The Help center row also stands above the empty list and the one that could not load.
 
 Each screen also opens on its own: `YuvaHelpView(client, article:, query:)` (**[Exists]**),
-`YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
+`YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)` (**[Exists]**). On Android each
+also takes `onClose`.
 
 ### Thread: e-mail card [Exists]
 
@@ -352,14 +368,26 @@ As built:
   the thread instead of a sheet, and Back returns to it. Yes and No are the connected buttons of the other
   two-way switches. The page takes its colours from the host's `MaterialTheme`, not from the system's dark mode.
 
-### What's new [New]
+### What's new [Exists]
 
 List newest first: picture, labels (New, Improved, Fixed), date, title, excerpt, "Unread" dot; Load more.
 Tap: the entry. Empty: "Nothing here yet." Unread is the entries published after the newest one seen on this
 device, or in the last 30 days on a first run; the feed is read only when `latest_published_at` is newer
 (the widget's rule). Opening the list marks the newest seen. The mark is not personal and survives sign-out.
 
-### Roadmap [New]
+As built:
+
+- Client: `whatsNew(locale, cursor, limit)`, `whatsNewEntry(id, locale)`, `markWhatsNewSeen(publishedAt)`. The feed is
+  always read past the HTTP cache, since its 60 s could hide the entry the badge just announced.
+- The number needs a session, because `latest_published_at` comes with the session's inbox; without one it is `0`. It
+  counts at most the ten newest entries. Without a new entry or a new mark the feed is not read again.
+- Opening the list sets the number to `0`. The dots mark the entries that number counted: all of them stay until the
+  list is closed, whichever entry is opened, and none is there the next time, as in the widget. An entry opened on its
+  own marks nothing.
+- An empty feed and `whats_new_off` show the same empty state; the latter reads the inbox again when there is a
+  session, and that removes the row.
+
+### Roadmap [Exists]
 
 - Home: name, description, stage tabs Ideas, Planned, In progress, Shipped with counts, sort Top / New,
   rows with vote button, title, "Replies: n"; "Suggest" when `suggestions` is not `off`.
@@ -371,6 +399,21 @@ device, or in the last 30 days on a first run; the feed is read only when `lates
   `onSignInRequired` when given. Own idea: vote disabled. Shipped: no new votes.
 - Errors: "Could not send. Try again.", "Too many attempts. Wait a moment and try again.",
   "You seem to be offline."; a vote that fails goes back to what it was.
+
+As built:
+
+- Client: `roadmap()`, `ideas(stage, query, sort, cursor, limit)`, `idea(id)`, `suggestIdea(title, body)`,
+  `replyToIdea(id, body)`, `voteIdea(idea, voted)` and `canJoinRoadmap`. Reads carry the session when one is stored or an
+  identity token can start one, and never create a visitor. Writes without an identified user fail with
+  `sign_in_required` on the device, without a request.
+- An unknown `stage` counts as `closed`, so it has no vote; unknown `suggestions` as `off`.
+- `discussion_locked` shows "This discussion is locked." and reads the idea again, which hides the field.
+  `idea_closed` reads the idea again. `suggestions_off` reads the board again, which hides Suggest. `suggestions_full` and
+  `rate_limited` show "Too many attempts…". `roadmap_off` empties the screen and removes the row as `whats_new_off` does.
+- A suggestion or a reply sent again after a lost answer carries the same `Idempotency-Key`, so it is stored once.
+- After `onSignInRequired` the host signs the user in and calls `identify()`; the next tap works, and the lists are read
+  again. The row in the conversation list opens the roadmap without that callback, so there only the sentence shows.
+- A post without formatting is shown as text, any other in the web view of the help articles.
 
 All screens: Dynamic Type and font scale, VoiceOver and TalkBack labels, right to left, dark mode, the
 inbox's branding colour as the other screens use it.

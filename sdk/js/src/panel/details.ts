@@ -33,12 +33,12 @@ export function askFor(settings: ClientInbox["chat"]["pre_chat"], contact: Clien
   }
 }
 
-function setText(node: HTMLElement, text: string): void {
+export function setText(node: HTMLElement, text: string): void {
   if (node.textContent !== text) node.textContent = text
   node.hidden = !text
 }
 
-class Field {
+export class Field {
   root = el("label")
   input = el("input", "field")
   invalid = false

@@ -193,6 +193,10 @@ msgstr "Άρθρα που διαβάζουν οι πελάτες σας πριν
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Άρθρα που διαβάζουν οι πελάτες σας πριν σας γράψουν. Τίποτα δεν είναι δημόσιο ακόμη."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Ερώτηση για το τι έλειπε μετά το «όχι»"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Καμπανάκι"
@@ -272,6 +276,15 @@ msgstr "Συλλογές"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Οι συλλογές ομαδοποιούν τα άρθρα ώστε οι επισκέπτες να τα περιηγούνται. Τα άρθρα μπορούν να μένουν χωρίς συλλογή."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Σχόλια αναγνωστών"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Σχόλια αναγνωστών: {shown}. Άνοιγμα στα εισερχόμενα"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Δημιουργία συλλογής"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Δημιουργία κέντρου βοήθειας"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Μόλις δημοσιευτεί, οι πελάτες το βρίσκουν στη δημόσια σελίδα, στο widget και στην εφαρμογή σας."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Οι πελάτες δεν θα βλέπουν πλέον αυτό το άρθρο."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Κάθε αναζήτηση βρήκε κάτι."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Όλες οι μεταφράσεις, οι αναθεωρήσεις και οι μετρητές τους διαγράφονται."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Όλοι"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Πώς επαναφέρω τον κωδικό μου;"
 msgid "Icon"
 msgstr "Εικονίδιο"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Οι διευθύνσεις των εικόνων δεν μπορούν να μαντευτούν, αλλά δεν είναι ιδιωτικές: όποιος έχει μία μπορεί να ανοίξει την εικόνα."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Εισαγωγή"
@@ -518,6 +547,11 @@ msgstr "Τις τελευταίες 30 ημέρες, το {share} των ανα�
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Μέσα σε"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Εσωτερικό"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL λογοτύπου"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Αλληλογραφία"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Να γίνει δημόσιο"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Μία διαδρομή ανά γραμμή. Το widget συνομιλ�
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Μόνο το {0} των αναγνωστών το βρήκε χρήσιμο. Οι αναγνώστες σας έγραψαν αμέσως αφού το διάβασαν."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Μόνο για την ομάδα σας;"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Το διαβάζουν μόνο συνεργάτες που βλέπουν αυτά τα εισερχόμενα. Δεν μπορεί να σταλεί σε πελάτη."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Άνοιγμα ιστότοπου"
@@ -702,6 +748,10 @@ msgstr "Άνοιγμα ιστότοπου"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Άνοιγμα σε όλους;"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Βύσμα"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Προεπισκόπηση του άρθρου"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Δημόσιο"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Δημόσια και εσωτερικά"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Διαβάστηκε, χωρίς συνομιλία"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Οι αναγνώστες βλέπουν το δημοσιευμένο αντίγραφο μέχρι να δημοσιεύσετε τις αλλαγές."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Όσοι απαντούν «όχι» μπορούν να γράψουν ένα σχόλιο. Φτάνει στα εισερχόμενα μαζί με τα υπόλοιπα σχόλια."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Πρόταση σε σελίδες"
 msgid "Team"
 msgstr "Ομάδα"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Μόνο η ομάδα"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Το πρόχειρο είναι ίδιο με το δημοσιευμένο αντίγραφο."
@@ -961,9 +1027,17 @@ msgstr "Η σύνδεση μόνο για ανάγνωση αυτής της μ�
 msgid "This article"
 msgstr "Αυτό το άρθρο"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Το άρθρο είναι δημοσιευμένο, οπότε μόνο μέλη που μπορούν να δημοσιεύουν μπορούν να το αλλάξουν αυτό."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Αυτό το άρθρο είναι πολύ μεγάλο για σύγκριση εδώ."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Αυτό το άρθρο θα γίνει δημόσιο."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Τι έκαναν οι αναγνώστες"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Τι διαβάζουν οι επισκέπτες"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Ποιος μπορεί να το διαβάσει"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

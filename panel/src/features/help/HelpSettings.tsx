@@ -41,6 +41,12 @@ export function HelpSettings({ center, onBack }: { center: HelpCenter; onBack: (
             options: chats.map((c) => [c.id, c.name]),
           },
           ...properties,
+          {
+            key: "article_comments",
+            kind: "switch",
+            label: <Trans>Ask what was missing after No</Trans>,
+            hint: <Trans>Readers who answer No can write a comment. It arrives as feedback in the inbox.</Trans>,
+          },
           common.agents,
         ]}
       />

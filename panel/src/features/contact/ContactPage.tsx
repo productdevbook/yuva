@@ -27,6 +27,7 @@ import { PersonFacts } from "@/features/contact/PersonFacts"
 import { PersonLists } from "@/features/contact/PersonLists"
 import { PersonMeta } from "@/features/contact/PersonMeta"
 import { PersonNotes } from "@/features/contact/PersonNotes"
+import { PersonTags } from "@/features/contact/PersonTags"
 import { PersonVisits } from "@/features/contact/PersonVisits"
 import { useContact, useContactVisits, useUpdateContact } from "@/features/contact/queries"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
@@ -51,7 +52,11 @@ const DeletePersonDialog = lazy(() =>
   import("@/features/contact/DeletePersonDialog").then((m) => ({ default: m.DeletePersonDialog }))
 )
 
-type PersonDialog = "edit" | "merge" | "export" | "delete"
+const PersonTagsDialog = lazy(() =>
+  import("@/features/contact/TagsDialog").then((m) => ({ default: m.PersonTagsDialog }))
+)
+
+type PersonDialog = "edit" | "tags" | "merge" | "export" | "delete"
 
 export function usePersonActions(contact: Contact, name: string, open: (what: PersonDialog) => void) {
   const { t } = useLingui()
@@ -72,6 +77,7 @@ export function usePersonActions(contact: Contact, name: string, open: (what: Pe
     )
   const actions: PageAction[] = [
     { id: "person-edit", label: t`Edit`, keys: SHORTCUTS.expand, run: () => open("edit") },
+    { id: "person-tags", label: t`People tags`, keys: SHORTCUTS.tags, run: () => open("tags") },
     ...(canManage
       ? [
           { id: "person-merge", label: t`Merge with another`, run: () => open("merge") },
@@ -204,6 +210,7 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
       aside={
         <>
           <PersonFacts contact={contact} />
+          <PersonTags contact={contact} onEdit={() => setDialog("tags")} />
           <PersonNotes contactId={contact.id} />
           <PersonLists contactId={contact.id} />
           {contact.client_info && <PersonDevice info={contact.client_info} />}
@@ -237,6 +244,7 @@ function Person({ contact, search }: { contact: Contact; search: string }) {
       )}
       <Suspense fallback={null}>
         {dialog === "edit" && <EditPersonDialog contact={contact} onClose={close} />}
+        {dialog === "tags" && <PersonTagsDialog contactId={contact.id} onClose={close} />}
         {dialog === "merge" && <MergeDialog target={contact} onClose={close} />}
         {dialog === "export" && <DataExportDialog contactId={contact.id} onClose={close} />}
         {dialog === "delete" && <DeletePersonDialog id={contact.id} name={name} onClose={close} />}

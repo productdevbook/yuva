@@ -24,6 +24,7 @@ const styles = `
 .reply-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; color: var(--yuva-muted); }
 .reply-dismiss { display: grid; place-items: center; flex: none; inline-size: 40px; block-size: 40px; padding: 0; color: var(--yuva-muted); }
 .reply-dismiss:hover { color: var(--yuva-fg); }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 `
 
 const closeIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`
@@ -38,6 +39,7 @@ export interface BubbleText {
 export interface Bubble {
   element: HTMLElement
   set(text: BubbleText): void
+  hide(): void
 }
 
 export function createBubble(root: Node, open: () => void, dismiss: () => void): Bubble {
@@ -74,6 +76,13 @@ export function createBubble(root: Node, open: () => void, dismiss: () => void):
       text.textContent = next.text
       close.setAttribute("aria-label", next.dismiss)
       close.title = next.dismiss
+    },
+    hide() {
+      if (element.hidden) return
+      const root = element.getRootNode() as Document | ShadowRoot
+      const held = element.contains(root.activeElement)
+      element.hidden = true
+      if (held) root.querySelector<HTMLElement>(".launcher")?.focus()
     },
   }
 }

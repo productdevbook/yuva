@@ -1,13 +1,16 @@
 import { useSyncExternalStore } from "react"
 
+import type { Taken } from "@/features/conversation/ai/taken"
 import type { DesignPick } from "@/features/conversation/design"
 import type { HelpPick } from "@/features/conversation/composer/fields"
 import type { MacroPick } from "@/features/conversation/macros"
+import type { SavedFile } from "@/lib/api"
 
 type ReplyDraft = {
   body: string
   mode: "message" | "note"
   files: File[]
+  savedFiles: SavedFile[]
   articles: HelpPick[]
   macro?: MacroPick
   to?: string | null
@@ -15,10 +18,11 @@ type ReplyDraft = {
   bcc?: string[]
   design?: DesignPick
   from?: string
-  suggestionId?: string
+  taken?: Taken[]
+  savedId?: string
 }
 
-type KeptDraft = Pick<ReplyDraft, "body" | "mode">
+type KeptDraft = Omit<ReplyDraft, "files" | "savedFiles" | "articles" | "macro">
 
 const KEY = "reply-drafts"
 
@@ -41,7 +45,7 @@ function keep(id: string, d?: KeptDraft) {
 }
 
 const drafts = new Map<string, ReplyDraft>(
-  Object.entries(readKept()).map(([id, d]) => [id, { ...d, files: [], articles: [] }])
+  Object.entries(readKept()).map(([id, d]) => [id, { ...d, files: [], savedFiles: [], articles: [] }])
 )
 const revisions = new Map<string, number>()
 const draftListeners = new Set<() => void>()
@@ -54,14 +58,14 @@ function subscribeDrafts(l: () => void) {
 }
 
 export function readDraft(id: string): ReplyDraft {
-  return drafts.get(id) ?? { body: "", mode: "message", files: [], articles: [] }
+  return drafts.get(id) ?? { body: "", mode: "message", files: [], savedFiles: [], articles: [] }
 }
 
-export function writeDraft(id: string, d: ReplyDraft, reloads = false) {
-  keep(id, reloads && d.body.trim() ? { body: d.body, mode: d.mode } : undefined)
+export function writeDraft(id: string, d: ReplyDraft, kept?: KeptDraft) {
+  keep(id, kept?.body.trim() ? kept : undefined)
   const before = drafts.get(id)?.body ?? ""
-  if (d.body === "" && d.files.length === 0 && d.articles.length === 0 && !d.macro && !d.design && d.mode === "message")
-    drafts.delete(id)
+  const added = d.files.length + d.savedFiles.length + d.articles.length > 0 || !!d.macro || !!d.design
+  if (d.body === "" && !added && d.mode === "message") drafts.delete(id)
   else drafts.set(id, d)
   if (before !== d.body) draftListeners.forEach((l) => l())
 }

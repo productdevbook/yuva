@@ -24,7 +24,7 @@ const STATES: Record<string, BroadcastState[]> = {
 function About({ b }: { b: Broadcast }) {
   const { t, i18n } = useLingui()
   const basis = b.trigger?.basis === "marketing" ? t`Marketing` : t`Service mail`
-  const n = b.audience.conditions?.length ?? 0
+  const n = b.audience.conditions.length + b.audience.rules.length
   return [
     sentenceCase(useTriggerSentence(b), i18n.locale),
     basis,

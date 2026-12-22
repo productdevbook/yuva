@@ -193,6 +193,10 @@ msgstr "客戶在聯絡你之前閱讀的文章。"
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "客戶在聯絡你之前閱讀的文章。目前尚未公開任何內容。"
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "在「否」之後詢問缺少什麼"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "鈴鐺"
@@ -272,6 +276,15 @@ msgstr "集合"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "合集將文章分組,方便訪客瀏覽。文章也可以不屬於任何合集。"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "留言"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "留言：{shown}。在收件匣中開啟"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "建立集合"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "建立說明中心"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "發佈後，客戶可以在公開頁面、小工具和您的應用程式中找到它。"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "客戶將不再看到這篇文章。"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "每次搜尋都有結果。"
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "所有翻譯及其修訂和計數器都會刪除。"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "所有人"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "如何重設密碼？"
 msgid "Icon"
 msgstr "圖示"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "圖片位址無法被猜到，但並不私密：擁有位址的人都可以開啟圖片。"
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "匯入"
@@ -518,6 +547,11 @@ msgstr "在最近 30 天投票的讀者中，{share} 認為有說明。"
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "位於"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "內部"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "標誌 URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "郵件"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "設為公開"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "每行一個路徑。聊天小工具會在這些路徑上推薦這篇文
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "只有 {0} 的讀者認為有說明。讀者在閱讀後立即給你寫了信。"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "僅限您的團隊？"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "只有能看到此收件匣的團隊成員可以閱讀。無法傳送給客戶。"
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "開啟站點"
@@ -702,6 +748,10 @@ msgstr "開啟站點"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "向所有人開放？"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "插頭"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "文章預覽"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "公開"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "公開和內部"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "已閱讀，無對話"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "在你發布更改之前，讀者看到的是已發布的版本。"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "回答「否」的讀者可以留言。留言會以反饋形式進入收件匣。"
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "在頁面上推薦"
 msgid "Team"
 msgstr "團隊"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "僅團隊"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "草稿與已發布版本相同。"
@@ -961,9 +1027,17 @@ msgstr "將重用此遷移的唯讀登入。"
 msgid "This article"
 msgstr "此文章"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "這篇文章已發佈，因此只有可以發佈的成員才能變更此項。"
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "此文章太長，無法在此比較。"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "這篇文章將變為公開。"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "讀者的行為"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "訪客閱讀的內容"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "誰可以閱讀"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

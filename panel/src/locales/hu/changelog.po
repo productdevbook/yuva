@@ -65,6 +65,10 @@ msgstr "Változásnapló törölve"
 msgid "Choose a picture"
 msgstr "Kép kiválasztása"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Válasszon a postafiókból olyan nyilvános listát, amelynek be van kapcsolva a feliratkozó oldala, és van küldésre képes csatornája."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Szűrők törlése"
@@ -237,6 +241,10 @@ msgstr "Új"
 msgid "New post"
 msgstr "Új bejegyzés"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "A postafiók egyik listájának sincs még feliratkozó oldala."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Nincs egyező bejegyzés."
@@ -248,6 +256,10 @@ msgstr "Még senkit sem értesítettünk"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Egy–három címke."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Listák megnyitása"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Állapot"
 msgid "Submit draft"
 msgstr "Piszkozat beküldése"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "E-mailes feliratkozás listája"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Feliratkozók: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Az API-kulcs, amely ütemezte, vissza lett vonva."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Lehet, hogy az ütemező tag már nem tehet közzé."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "A nyilvános oldalak elrejtik a hivatkozást: a lista feliratkozó oldala most nem érhető el."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "A nyilvános oldalak a lista feliratkozó oldalára hivatkoznak."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

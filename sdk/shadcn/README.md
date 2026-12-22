@@ -17,19 +17,19 @@ npx shadcn@latest add https://useyuva.com/r/yuva-discussions.json
 | `yuva-discussion-composer` | component | Markdown composer with Write and Preview tabs, and the sign-in prompt. |
 | `yuva-page-feedback` | component | Yes and No page rating. |
 | `yuva-subscribe` | component | Mailing list sign-up form with an unticked consent box, or a switch per list for signed-in users. |
-| `yuva-chat` | block | Live chat panel: conversation list, thread and composer, with a slot for the e-mail confirmation card. Built on shadcn's `message`, `bubble`, `message-scroller`, `marker`, `attachment`, `input-group`, `kbd`, `spinner`, `empty` and `item`. |
+| `yuva-chat` | block | Live chat panel: conversation list, thread and composer, with the next opening in the header while the inbox is closed and a slot for the e-mail confirmation card. Built on shadcn's `message`, `bubble`, `message-scroller`, `marker`, `attachment`, `input-group`, `kbd`, `spinner`, `empty` and `item`. |
 | `yuva-chat-thread` | component | One conversation with grouped messages, day separators, attachments, typing and a jump-to-latest button. |
-| `yuva-chat-composer` | component | Message box with file chips, file drop (on itself, or on the element of `dropArea`), an Enter to send hint and a send button. |
+| `yuva-chat-composer` | component | Message box with file chips, file drop (on itself, or on the element of `dropArea`), an Enter to send hint and a send button. Shows the channel's pre-chat form. |
 | `yuva-chat-conversations` | component | The visitor's conversations as rows, with an empty state. |
 | `yuva-help` | block | The help center: search, best matches or popular articles, collections, the article view with a Yes and No rating and related articles, and a Message us row. |
 | `yuva-help-search` | component | Search field with live results, highlighted words and counted clicks. |
-| `yuva-help-article` | component | One article with the rating, related articles and Message us. |
+| `yuva-help-article` | component | One article with the rating, a comment after No ("What was missing?"), related articles and Message us. |
 | `use-yuva-help` | hook | `useYuvaHelp`, `useYuvaHelpSearch` and `useYuvaHelpArticle`, plus labels and helpers in `lib/yuva-help-utils.tsx`. |
 | `yuva-roadmap` | block | A public roadmap board: stage tabs with counts, ideas by top votes with vote buttons, the idea view and Suggest an idea. |
 | `yuva-idea` | component | One idea with its stage, vote and replies, built on `yuva-discussion-thread`. |
 | `yuva-idea-suggest` | component | The suggest form with similar ideas while the title is typed, built on `yuva-discussion-composer`. |
 | `use-yuva-roadmap` | hook | `useRoadmap` and `useIdeas` on the discussion hooks, plus labels in `lib/yuva-roadmap-utils.ts`. |
-| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files. |
+| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files, the details the pre-chat form asks for. |
 | `use-yuva-subscribe` | hook | `useYuvaSubscribe`: public lists, form subscribing and the signed-in user's subscriptions. |
 | `use-yuva-discussions` | hook | `YuvaDiscussionsProvider` and the hooks, plus labels and helpers in `lib/yuva-utils.ts`. |
 

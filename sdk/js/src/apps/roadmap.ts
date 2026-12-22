@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro"
-import { ApiError, type ClientRoadmap, type Discussion, type DiscussionDetail, type IdeaStage } from "../client/api"
+import { failureOf, type ClientRoadmap, type Discussion, type DiscussionDetail, type IdeaStage } from "../client/api"
 import { el, textButton } from "../panel/helpers"
 import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
@@ -128,11 +128,11 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
   }
 
   function failureText(failure: unknown): string {
-    if (!(failure instanceof ApiError)) return t(msg`Could not send. Try again.`)
-    if (failure.code === "popup_blocked") return t(msg`Allow pop-ups for this site to sign in.`)
-    if (failure.code === "sign_in_cancelled") return ""
-    if (failure.status === 429) return t(msg`Too many attempts. Wait a moment and try again.`)
-    if (failure.code === "network") return t(msg`You seem to be offline.`)
+    const { status, code } = failureOf(failure)
+    if (code === "popup_blocked") return t(msg`Allow pop-ups for this site to sign in.`)
+    if (code === "sign_in_cancelled") return ""
+    if (status === 429) return t(msg`Too many attempts. Wait a moment and try again.`)
+    if (code === "network") return t(msg`You seem to be offline.`)
     return t(msg`Could not send. Try again.`)
   }
 

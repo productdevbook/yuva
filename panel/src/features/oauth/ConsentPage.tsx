@@ -6,6 +6,7 @@ import { PersonGate, Unreachable } from "@/features/account/PersonGate"
 import { AuthLayout } from "@/features/auth/AuthLayout"
 import { CreateWorkspace } from "@/features/auth/CreateWorkspace"
 import { Consent } from "@/features/oauth/Consent"
+import { MemberAppConsent } from "@/features/oauth/MemberAppConsent"
 import { useQueryString } from "@/hooks/use-query"
 import { api, ApiError, unwrap, useSignup, type Me } from "@/lib/api"
 import { signInPath } from "@/lib/next"
@@ -34,7 +35,8 @@ function Request({ id, me }: { id: string; me: Me }) {
   if (!request.data) return null
   if (request.data.workspaces.length === 0 && signup === "open")
     return <CreateWorkspace me={me} onCreated={() => void request.refetch()} />
-  return <Consent key={request.data.id} req={request.data} email={me.person.email} ended={<Expired />} />
+  const Ask = request.data.first_party ? MemberAppConsent : Consent
+  return <Ask key={request.data.id} req={request.data} email={me.person.email} ended={<Expired />} />
 }
 
 export function ConsentPage() {

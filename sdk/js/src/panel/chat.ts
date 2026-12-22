@@ -1,4 +1,4 @@
-import { setupI18n, type I18n, type MessageDescriptor, type Messages } from "@lingui/core"
+import { setupI18n, type I18n, type MessageDescriptor } from "@lingui/core"
 import { msg } from "@lingui/core/macro"
 import { messages as en } from "../locales/en/panel"
 import {
@@ -8,12 +8,14 @@ import {
   readTab,
   writeStored,
   writeTab,
+  type AnsweredMessage,
   type AppHandle,
   type AppKind,
   type AppParams,
   type AppsModule,
   type PanelController,
   type PanelHost,
+  type ProactiveMessage,
   type TabState,
   type View,
 } from "../types"
@@ -33,6 +35,7 @@ import {
 import { createYuvaClient, randomId, type YuvaClient } from "../client/client"
 import { jwtSubject } from "../client/subject"
 import { addStyles } from "../styles"
+import { awayLine } from "./away"
 import { askFor, Details, type Ask } from "./details"
 import { focusKeeper, type FocusKeeper } from "./focus"
 import {
@@ -56,23 +59,14 @@ import { canCapture, captureScreen } from "./capture"
 import { countUpdates } from "../updates"
 import { appTitle, buildHome } from "./home"
 import { icons } from "./icons"
+import { loadMessages } from "./messages"
 import { Replies } from "./replies"
 import { styles } from "./styles"
 import { richText } from "./text"
 import { dropTitleCount, setTitleCount } from "./title"
+import { Transcript } from "./transcript"
 
 declare const YUVA_CHAT_APPS: string | undefined
-declare const YUVA_PANEL_LOCALES: string | undefined
-
-const loadMessages = (locale: string): Promise<Messages> =>
-  typeof YUVA_PANEL_LOCALES === "string"
-    ? import(/* @vite-ignore */ new URL(localeFile(YUVA_PANEL_LOCALES, locale), import.meta.url).href)
-        .then((module: { messages: Messages }) => module.messages)
-        .catch(() => en)
-    : import("../catalogs/panel").then((module) => module.catalogs[locale] ?? en)
-
-const localeFile = (map: string, locale: string): string =>
-  (JSON.parse(map) as Record<string, string>)[locale] ?? "about:blank"
 
 const loadApps = (): Promise<AppsModule> =>
   typeof YUVA_CHAT_APPS === "string"
@@ -97,6 +91,7 @@ interface Pending {
   status?: number
   reported?: boolean
   help_article_id?: string
+  proactive?: AnsweredMessage
 }
 
 interface RatingDraft {
@@ -109,9 +104,20 @@ interface Thread {
   cursor?: string
   complete: boolean
   loading: boolean
+  split_at?: string
 }
 
 type Entry = { kind: "message"; message: ClientMessage } | { kind: "pending"; pending: Pending }
+
+const openerOf = ({ id, text, at }: AnsweredMessage): ClientMessage => ({
+  id,
+  conversation_id: "",
+  direction: "out",
+  author: { type: "system" },
+  body: text,
+  attachments: [],
+  created_at: at,
+})
 
 const draftKey = (id: string | null): string => id ?? "new"
 
@@ -125,6 +131,8 @@ export class Chat implements PanelController {
   #updates = 0
   #updatesKey = ""
   #inboxAt = 0
+  #openingTimer: ReturnType<typeof setTimeout> | undefined
+  #reloadTimer: ReturnType<typeof setTimeout> | undefined
   #contact: ClientContact | null = null
   #phase: "loading" | "ready" | "error" = "loading"
   #error = ""
@@ -171,6 +179,7 @@ export class Chat implements PanelController {
   #appLoad = 0
   #appError = false
   #helpArticle: string | null = null
+  #proactive: AnsweredMessage | null = null
   #toComposer = false
   #suggestions: ClientHelpSearchResult[] = []
   #suggestedFor = ""
@@ -179,6 +188,8 @@ export class Chat implements PanelController {
   #suggestOff = false
   #suggest = el("div", "suggest")
   #details: Details
+  #transcript: Transcript
+  #menuOpen = false
   #preChatOff = false
   #missed = 0
   #loaded = ""
@@ -324,6 +335,13 @@ export class Chat implements PanelController {
         this.#render()
       },
     })
+    this.#transcript = new Transcript({
+      t: (descriptor) => this.#t(descriptor),
+      contact: () => this.#contact,
+      send: (id, email) => this.#client.sendTranscript(id, email),
+      refresh: () => this.#client.refresh(),
+      changed: () => this.#render(),
+    })
     this.#composer.append(this.#jump, this.#suggest, this.#fileNote, box)
 
     this.#emailInput.type = "email"
@@ -334,6 +352,7 @@ export class Chat implements PanelController {
     this.#rateComment.dir = "auto"
 
     this.#drop.hidden = true
+    host.panel.addEventListener("click", this.#onClick)
     host.panel.addEventListener("dragenter", this.#onDrag)
     host.panel.addEventListener("dragover", this.#onDrag)
     host.panel.addEventListener("dragleave", this.#onDragLeave)
@@ -406,6 +425,21 @@ export class Chat implements PanelController {
     this.#showDraft(null)
   }
 
+  async answer({ id, text }: ProactiveMessage): Promise<void> {
+    await this.ready
+    await this.#start()
+    if (this.#phase !== "ready") return
+    this.#proactive = { id, text, at: new Date().toISOString() }
+    this.#go({ kind: "thread", id: null })
+  }
+
+  quiet(): boolean {
+    if (this.#phase === "loading" && !this.#starting) return true
+    if (this.#phase !== "ready" || this.#pending.length > 0 || this.#replies.showing) return false
+    if (this.#proactive && this.#drafts.new) return false
+    return [...this.#conversations.values()].every((c) => c.status === "closed" && !this.#replies.waiting(c))
+  }
+
   #prefillNew(text: string): void {
     const own = this.#drafts.new
     this.#foreignTab = false
@@ -417,6 +451,7 @@ export class Chat implements PanelController {
 
   closed(): void {
     this.#stopTyping()
+    this.#menuOpen = false
     this.#drop.hidden = true
     this.#save()
   }
@@ -446,7 +481,10 @@ export class Chat implements PanelController {
     this.#stopTyping()
     this.#dropSuggestions()
     this.#closeApp()
+    clearTimeout(this.#openingTimer)
+    clearTimeout(this.#reloadTimer)
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
+    this.#host.panel.removeEventListener("click", this.#onClick)
     this.#host.panel.removeEventListener("dragenter", this.#onDrag)
     this.#host.panel.removeEventListener("dragover", this.#onDrag)
     this.#host.panel.removeEventListener("dragleave", this.#onDragLeave)
@@ -468,6 +506,8 @@ export class Chat implements PanelController {
     this.#starting = null
     this.#beginning = null
     this.#inbox = null
+    clearTimeout(this.#openingTimer)
+    clearTimeout(this.#reloadTimer)
     this.#contact = null
     this.#phase = "loading"
     this.#conversations.clear()
@@ -476,6 +516,8 @@ export class Chat implements PanelController {
     this.#pending = []
     this.#ratings.clear()
     this.#rateKey = ""
+    this.#menuOpen = false
+    this.#transcript.close()
     this.#view = null
     this.#lists = false
     this.#listsLoading = null
@@ -505,6 +547,7 @@ export class Chat implements PanelController {
     this.#prefill = tab.prefill ?? ""
     this.#suggestOff = tab.suggest_off ?? false
     this.#preChatOff = tab.pre_chat_off ?? false
+    this.#proactive = tab.proactive ?? null
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
 
@@ -517,6 +560,7 @@ export class Chat implements PanelController {
     this.#tab = null
     this.#drafts = {}
     this.#helpArticle = null
+    this.#proactive = null
     this.#suggestOff = false
     this.#preChatOff = false
     this.#details.clear()
@@ -548,6 +592,7 @@ export class Chat implements PanelController {
       prefill: this.#prefill && this.#drafts.new === this.#prefill ? this.#prefill : undefined,
       suggest_off: this.#suggestOff || undefined,
       pre_chat_off: this.#preChatOff || undefined,
+      proactive: this.#proactive ?? undefined,
     }
     writeTab(this.#client.channel, this.#tab)
   }
@@ -635,7 +680,7 @@ export class Chat implements PanelController {
     const { locale } = this.#host.config()
     this.#i18n ??= setupI18n({ locale: "en", messages: { en } })
     if (this.#loaded === locale) return
-    const messages = await loadMessages(locale)
+    const messages = (await loadMessages(locale).catch(() => undefined)) ?? en
     if (locale !== this.#host.config().locale) return
     this.#i18n = setupI18n({ locale, messages: { [locale]: messages } })
     this.#loaded = locale
@@ -711,10 +756,12 @@ export class Chat implements PanelController {
   #setInbox(inbox: ClientInbox): void {
     const { channel } = this.#host.config()
     this.#inbox = inbox
+    this.#watchOpening()
     this.#syncAttach()
     this.#replies.inboxChanged()
     const launcher = launcherOf(inbox)
     this.#host.setLauncher(launcher)
+    this.#host.setSettings?.(inbox)
     if (!channel) return
     const stored = readStored(channel)
     const open = new Set(inbox.status?.open.map((incident) => incident.id))
@@ -724,6 +771,24 @@ export class Chat implements PanelController {
     else delete next.dismissed_status
     writeStored(channel, next)
     this.#syncUpdates()
+  }
+
+  #watchOpening(): void {
+    clearTimeout(this.#openingTimer)
+    const inbox = this.#inbox
+    if (this.#destroyed || !inbox || inbox.open_now || !inbox.opens_at) return
+    const opensAt = time(inbox.opens_at)
+    const now = Date.now()
+    // A device clock that runs ahead asks early and finds the inbox still closed, so it asks again less and less often.
+    const wait =
+      now < opensAt
+        ? Math.min(opensAt, new Date(now).setHours(24, 0, 0, 0)) - now + 100
+        : Math.min(Math.max(now - opensAt, inboxRefreshGap), maxTimer)
+    this.#openingTimer = setTimeout(() => {
+      this.#render()
+      if (Date.now() < opensAt) return this.#watchOpening()
+      void this.#refreshInbox().finally(() => this.#watchOpening())
+    }, wait)
   }
 
   #syncUpdates(): void {
@@ -839,6 +904,16 @@ export class Chat implements PanelController {
     this.#syncUnread()
   }
 
+  // A split arrives as conversation.updated and resync_required, which one reload answers.
+  #reloadSoon(): void {
+    clearTimeout(this.#reloadTimer)
+    this.#reloadTimer = setTimeout(() => {
+      void this.#reload()
+        .then(() => this.#markRead())
+        .catch(() => undefined)
+    }, 50)
+  }
+
   async #reload(): Promise<void> {
     await this.#loadConversations()
     const current = this.#view?.kind === "thread" ? this.#view.id : null
@@ -870,7 +945,7 @@ export class Chat implements PanelController {
   async #loadMessages(id: string, older = false): Promise<void> {
     let thread = this.#threads.get(id)
     if (!thread) {
-      thread = { messages: [], complete: false, loading: false }
+      thread = { messages: [], complete: false, loading: false, split_at: this.#conversations.get(id)?.split_at }
       this.#threads.set(id, thread)
     }
     if (thread.loading || (older && (thread.complete || !thread.cursor))) return
@@ -908,7 +983,10 @@ export class Chat implements PanelController {
         this.#setInbox(message.data)
         if (asked !== undefined && asked !== message.data.ask_for_rating)
           void this.#loadConversations()
-            .then(() => this.#render())
+            .then(() => {
+              this.#dropSplit()
+              this.#render()
+            })
             .catch(() => undefined)
         break
       }
@@ -916,7 +994,7 @@ export class Chat implements PanelController {
         this.#contact = message.data
         break
       case "resync_required":
-        void this.#reload()
+        this.#reloadSoon()
         return
       case "presence":
         if (this.#inbox) this.#inbox = { ...this.#inbox, presence: message.data }
@@ -934,9 +1012,11 @@ export class Chat implements PanelController {
         break
       case "conversation.updated": {
         const conversation = this.#conversations.get(message.data.id)
-        const { status, can_rate, rating } = message.data
-        if (conversation) this.#conversations.set(conversation.id, { ...conversation, status, can_rate, rating })
+        const { status, can_rate, rating, split_at = conversation?.split_at } = message.data
+        if (conversation)
+          this.#conversations.set(conversation.id, { ...conversation, status, can_rate, rating, split_at })
         if (!can_rate) this.#ratings.delete(message.data.id)
+        this.#dropSplit()
         break
       }
       case "message.created":
@@ -964,6 +1044,13 @@ export class Chat implements PanelController {
       }
     }
     this.#render()
+  }
+
+  #dropSplit(): void {
+    for (const [id, thread] of this.#threads) {
+      const split = this.#conversations.get(id)?.split_at
+      if (split && split !== thread.split_at) this.#reloadSoon()
+    }
   }
 
   #removeConversation(id: string): void {
@@ -994,7 +1081,10 @@ export class Chat implements PanelController {
     if (thread) {
       const index = thread.messages.findIndex((m) => m.id === message.id)
       if (index >= 0) thread.messages[index] = message
-      else thread.messages = [...thread.messages, message].sort(byCreated)
+      else {
+        const kept = thread.messages.filter((m) => m.conversation_id || message.author.type !== "system")
+        thread.messages = [...kept, message].sort(byCreated)
+      }
     }
     const sent = message.client_id && this.#pending.find((p) => p.client_id === message.client_id)
     if (sent) {
@@ -1021,7 +1111,7 @@ export class Chat implements PanelController {
           ...conversation,
           last_message: { ...conversation.last_message, text: "", redacted: true },
         })
-    } else if (created) {
+    } else if (created && !this.#isOpener(message, conversation)) {
       const text = message.body.replace(/\s+/g, " ").trim()
       const updated: ClientConversation = {
         ...conversation,
@@ -1048,6 +1138,10 @@ export class Chat implements PanelController {
     this.#markRead()
     if (created) this.#replies.arrived(message)
     else this.#replies.updated(message)
+  }
+
+  #isOpener({ author, created_at }: ClientMessage, conversation: ClientConversation): boolean {
+    return author.type === "system" && time(created_at) <= time(conversation.created_at)
   }
 
   #report(pending: Pending, conversationId: string): void {
@@ -1115,6 +1209,44 @@ export class Chat implements PanelController {
 
   #takesFiles(): boolean {
     return this.#phase === "ready" && this.#view?.kind === "thread" && !this.#attachButton.hidden
+  }
+
+  #onClick = (event: MouseEvent) => {
+    if (this.#menuOpen && !(event.target as Element).closest(".menu")) this.#toggleMenu(false)
+  }
+
+  #toggleMenu(open: boolean): void {
+    this.#menuOpen = open
+    this.#render()
+    if (open) this.#header.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true })
+  }
+
+  #menu(id: string): HTMLElement | null {
+    const thread = this.#threads.get(id)
+    if (!this.#inbox?.chat.transcript || !thread?.messages.some((m) => m.conversation_id && !m.redacted)) return null
+    const menu = el("div", "menu")
+    const button = iconButton(icons.more, this.#t(msg`More options`), () => this.#toggleMenu(!this.#menuOpen))
+    button.setAttribute("aria-haspopup", "menu")
+    button.setAttribute("aria-expanded", String(this.#menuOpen))
+    menu.append(button)
+    menu.addEventListener("keydown", (event) => {
+      if (!this.#menuOpen || (event.key !== "Escape" && event.key !== "Tab")) return
+      if (event.key === "Escape") event.preventDefault()
+      button.focus({ preventScroll: true })
+      this.#toggleMenu(false)
+    })
+    if (!this.#menuOpen) return menu
+    const list = el("div", "menu-list")
+    list.setAttribute("role", "menu")
+    const item = textButton(this.#t(msg`E-mail me this conversation`), "", () => {
+      button.focus({ preventScroll: true })
+      this.#menuOpen = false
+      this.#transcript.open(id)
+    })
+    item.setAttribute("role", "menuitem")
+    list.append(item)
+    menu.append(list)
+    return menu
   }
 
   #onDrag = (event: DragEvent) => {
@@ -1267,6 +1399,7 @@ export class Chat implements PanelController {
     if (id === null && this.#pending.some((p) => p.conversation === null)) return
     this.#stopTyping()
     const article = id === null ? this.#helpArticle : null
+    const proactive = id === null ? this.#proactive : null
     const ask = this.#ask()
     if (ask && (ask.before || ask.required) && !(await this.#saveDetails(ask))) return
     this.#dropSuggestions()
@@ -1275,6 +1408,7 @@ export class Chat implements PanelController {
     if (id === null) this.#helpArticle = null
     const pending: Pending = { client_id: randomId(), conversation: id, body, files, state: "sending" }
     if (article) pending.help_article_id = article
+    if (proactive) pending.proactive = proactive
     this.#pending.push(pending)
     delete this.#drafts[draftKey(id)]
     if (this.#view?.kind === "thread" && this.#view.id === id) this.#textarea.value = ""
@@ -1294,15 +1428,25 @@ export class Chat implements PanelController {
     const input = { body: pending.body, files: pending.files, client_id: pending.client_id }
     try {
       if (pending.conversation === null) {
-        const created = await this.#client.startConversation({ ...input, help_article_id: pending.help_article_id })
+        const { help_article_id, proactive } = pending
+        const created = await this.#client.startConversation({
+          ...input,
+          help_article_id,
+          proactive_message_id: proactive?.id,
+        })
         const id = created.conversation.id
         if (!this.#conversations.has(id)) this.#conversations.set(id, created.conversation)
-        if (!this.#threads.has(id)) this.#threads.set(id, { messages: [], complete: true, loading: false })
+        if (!this.#threads.has(id)) {
+          const messages = proactive ? [openerOf({ ...proactive, at: created.conversation.created_at })] : []
+          this.#threads.set(id, { messages, complete: true, loading: false })
+        }
         if (this.#view?.kind === "thread" && this.#view.id === null) this.#view = { kind: "thread", id }
         if (run === this.#run) {
           if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
           delete this.#drafts.new
           this.#suggestOff = false
+          this.#proactive = null
+          if (proactive) void this.#loadOpener(id)
         }
         this.#upsertMessage(created.message, false)
         this.#report(pending, id)
@@ -1321,6 +1465,16 @@ export class Chat implements PanelController {
     }
     this.#render()
     this.#scrollToEnd()
+  }
+
+  async #loadOpener(id: string): Promise<void> {
+    const page = await this.#client.listMessages(id, { order: "desc", limit: 30 }).catch(() => null)
+    const thread = this.#threads.get(id)
+    if (!page || !thread) return
+    const known = new Set(page.items.map((m) => m.id))
+    const newer = thread.messages.filter((m) => m.conversation_id && !known.has(m.id))
+    thread.messages = [...page.items, ...newer].sort(byCreated)
+    this.#render()
   }
 
   #dropDelivered({ conversation, body }: Pending): void {
@@ -1551,7 +1705,9 @@ export class Chat implements PanelController {
   #go(view: View): void {
     this.#stopTyping()
     this.#clearFlash()
-    if (view.kind !== "thread" || view.id !== null) this.#helpArticle = null
+    if (view.kind !== "thread" || view.id !== null) this.#helpArticle = this.#proactive = null
+    this.#menuOpen = false
+    this.#transcript.close()
     if (view.kind !== "app") this.#closeApp()
     this.#view = view
     this.#save()
@@ -1677,7 +1833,10 @@ export class Chat implements PanelController {
   #presenceLine(inbox: ClientInbox): Node[] {
     const live = inbox.mode === "live" && inbox.open_now && inbox.presence?.available
     if (live) return [el("span", "", this.#t(msg`Online`))]
-    if (!inbox.open_now || inbox.mode === "live") return [el("span", "", this.#t(msg`We're away right now`))]
+    if (!inbox.open_now || inbox.mode === "live") {
+      const line = awayLine(inbox, this.#host.config().locale, (descriptor) => this.#t(descriptor))
+      return [el("span", "", line)]
+    }
     return [el("span", "", this.#replyTime(inbox.expected_reply_minutes))]
   }
 
@@ -1728,7 +1887,8 @@ export class Chat implements PanelController {
         const status = el("div", "status")
         status.append(...this.#presenceLine(inbox))
         heading.append(status)
-        children.push(who, heading)
+        const menu = view.id ? this.#menu(view.id) : null
+        children.push(who, heading, ...(menu ? [menu] : []))
       } else {
         const heading = el("div", "heading")
         heading.append(
@@ -1873,6 +2033,9 @@ export class Chat implements PanelController {
   async #openThread(id: string): Promise<void> {
     this.#clearFlash()
     this.#closeApp()
+    this.#proactive = null
+    this.#menuOpen = false
+    this.#transcript.close()
     this.#view = { kind: "thread", id }
     this.#save()
     this.#focus.arrive()
@@ -1918,7 +2081,7 @@ export class Chat implements PanelController {
     const sameThread = this.#scrollThread === id
     const atEnd = this.#atEnd
     const thread = id ? this.#threads.get(id) : undefined
-    const messages = thread?.messages ?? []
+    const messages = thread?.messages ?? (this.#proactive && id === null ? [openerOf(this.#proactive)] : [])
     const pending = this.#pending.filter((p) => p.conversation === id)
     const conversation = id ? this.#conversations.get(id) : undefined
     const nodes: Node[] = []
@@ -1986,10 +2149,12 @@ export class Chat implements PanelController {
         const node = el("div", mine ? "group mine" : "row theirs")
         const stack = mine ? node : el("div", "stack")
         if (!mine && message) {
-          const avatar = this.#avatar(message.author)
+          const { author } = message
+          const team = author.type === "system" ? { name: this.#inbox?.name } : author
+          const avatar = this.#avatar(team)
           avatar.style.marginBlockEnd = "22px"
           node.append(avatar, stack)
-          if (message.author.name) stack.append(el("div", "author", message.author.name))
+          if (team.name) stack.append(el("div", "author", team.name))
         }
         group = { mine, key, at: created || new Date().toISOString(), node, stack }
       }
@@ -2046,6 +2211,10 @@ export class Chat implements PanelController {
     this.#textarea.readOnly = this.#details.busy
     this.#syncSend()
 
+    const transcript = this.#transcript
+    transcript.draw(id)
+    if (transcript.element.hidden) transcript.element.remove()
+    else if (transcript.element.parentNode !== this.#composer) this.#suggest.before(transcript.element)
     this.#renderEmail()
     if (!this.#email.hidden) nodes.push(this.#email)
 

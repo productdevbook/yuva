@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "無法載入，請再試一次。"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "無法傳送。請再試一次。"
@@ -88,6 +89,10 @@ msgstr "效能下降"
 msgid "Describe your idea"
 msgstr "描述你的想法"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "請勿填寫密碼或卡號。"
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "停擺"
 msgid "E-mail address"
 msgstr "電子郵件地址"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "請輸入有效的電子郵件地址。"
@@ -289,6 +295,10 @@ msgstr "已排定"
 msgid "Search for help"
 msgstr "搜尋說明"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "傳送"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "傳送意見回饋"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "傳送想法"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "傳送中…"
@@ -346,6 +357,10 @@ msgstr "團隊"
 msgid "Tell us more"
 msgstr "告訴我們更多"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "謝謝，團隊會閱讀。"
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "請勾選核取方塊表示同意。"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "發生了什麼事，你原本期望什麼？"
 msgid "What is it about"
 msgstr "與什麼有關？"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "缺少什麼內容？"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "怎樣會對你更好？"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "是"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "您似乎已離線。"
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "如需回覆，請留下你的電子郵件"

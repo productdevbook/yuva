@@ -1,6 +1,14 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { api, unwrap, type ContactBulkFailure, type ContactUpdate, type ConversationCreate } from "@/lib/api"
+import {
+  api,
+  unwrap,
+  type Contact,
+  type ContactBulkFailure,
+  type ContactTaggingFailure,
+  type ContactUpdate,
+  type ConversationCreate,
+} from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { applyEvent } from "@/lib/live"
 import { useSession } from "@/lib/session"
@@ -13,6 +21,7 @@ export type DirectoryQuery = {
   blocked?: boolean
   undeliverable?: boolean
   product_inbox_id?: string
+  tag_id?: string[]
   sort?: "created" | "last_seen"
   [attribute: `attribute.${string}`]: string
 }
@@ -252,6 +261,36 @@ export function useBlockContacts() {
       for (const data of done) applyEvent(qc, live, { type: "contact.updated", data })
       return { done: done.length, failed: results.length - done.length }
     },
+  })
+}
+
+export function useTagContacts() {
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  return useMutation({
+    mutationFn: async ({ ids, tagId, on }: { ids: string[]; tagId: string; on: boolean }) => {
+      let changed = 0
+      const failed: ContactTaggingFailure[] = []
+      for (let at = 0; at < ids.length; at += 100) {
+        const body = { contact_ids: ids.slice(at, at + 100), ...(on ? { add: [tagId] } : { remove: [tagId] }) }
+        const r = await unwrap(api.POST("/v1/contacts/tags", { body }))
+        changed += r.changed
+        failed.push(...r.failed)
+      }
+      return { changed, failed }
+    },
+    onSuccess: ({ failed }, { ids, tagId, on }) => {
+      const refused = new Set(failed.map((f) => f.contact_id))
+      for (const id of ids) {
+        if (refused.has(id)) continue
+        qc.setQueryData<Contact>(keys.contact(ws, id), (old) => {
+          if (!old) return old
+          const others = old.tag_ids.filter((x) => x !== tagId)
+          return { ...old, tag_ids: on ? [...others, tagId] : others }
+        })
+      }
+    },
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.contactSearch(ws) }),
   })
 }
 

@@ -77,6 +77,7 @@ export {
   type ClientSubscriptionList,
   type ClientSubscriptionPut,
   type ClientSubscriptionStatus,
+  type ClientTranscript,
   type Discussion,
   type DiscussionAuthor,
   type DiscussionDetail,

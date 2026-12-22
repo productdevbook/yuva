@@ -5,6 +5,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardRow, CardRows } from "@/components/SettingsCard"
+import { useMyApps } from "@/features/account/queries"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type Session } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -22,13 +23,14 @@ export function Sessions() {
   const { t, i18n } = useLingui()
   const [confirm, dialog] = useConfirm()
   const list = useSessions()
-  const signOut = useChange(() => unwrap(api.DELETE("/v1/me/sessions")), keys.sessions)
+  const signOut = useChange(() => unwrap(api.DELETE("/v1/me/sessions")), keys.sessions, keys.myApps)
   const method: Record<Session["method"], string> = {
     code: t`an e-mailed code`,
     passkey: t`a passkey`,
     sso: t`single sign-on`,
   }
-  const others = list.data?.some((s) => !s.current)
+  const apps = useMyApps().data?.length ?? 0
+  const others = list.data?.some((s) => !s.current || (apps > 0 && s.method !== "sso"))
   return (
     <Card
       title={<Trans>Devices</Trans>}
@@ -85,7 +87,12 @@ export function Sessions() {
               onClick={() =>
                 confirm({
                   title: <Trans>Sign out everywhere else?</Trans>,
-                  description: <Trans>Every other browser and device is signed out. This one stays signed in.</Trans>,
+                  description: (
+                    <Trans>
+                      Every other browser and device is signed out, and so are your signed-in apps in every workspace.
+                      This one stays signed in.
+                    </Trans>
+                  ),
                   confirm: <Trans>Sign out</Trans>,
                   run: () => signOut.mutate(),
                 })

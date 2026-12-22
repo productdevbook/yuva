@@ -7,7 +7,7 @@ export function ReplySummary({ reply }: { reply: Reply }) {
   const { to, cc, fields, kept, sender } = reply
   const own = sender.domain ? sender.value : sender.picked
   const people = new Set([...(to ? [to] : []), ...cc, ...fields.bcc]).size
-  const files = fields.files.length + kept.length
+  const files = fields.files.length + fields.savedFiles.length + kept.length
   return (
     <p className="me-auto flex min-w-0 flex-1 items-center gap-1 truncate text-xs text-muted-foreground max-sm:hidden">
       {own && <span className="truncate">{t`From ${own}`} ·</span>}

@@ -65,6 +65,10 @@ msgstr "Zapisnik promjena izbrisan"
 msgid "Choose a picture"
 msgstr "Odaberi sliku"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Odaberite javni popis ovog pretinca koji ima uključenu stranicu za prijavu i kanal koji može slati."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Očisti filtre"
@@ -237,6 +241,10 @@ msgstr "Novo"
 msgid "New post"
 msgstr "Nova objava"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Nijedan popis ovog pretinca još nema stranicu za prijavu."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Nijedna objava ne odgovara."
@@ -248,6 +256,10 @@ msgstr "Još nitko nije obaviješten"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Jedna do tri oznake."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Otvori popise"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Pošalji skicu"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Popis za pretplatu e-mailom"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Pretplatnici: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "API ključ koji ga je zakazao opozvan je."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Član koji ga je zakazao možda više ne smije objavljivati."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Javne stranice skrivaju poveznicu: stranica za prijavu ovog popisa sada nije dostupna."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Javne stranice vode na stranicu za prijavu ovog popisa."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Dåligt"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -81,6 +82,10 @@ msgstr "Ändringar och nyheter"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Chatten är inte tillgänglig just nu."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Bekräfta via din e-post"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Din e-postadress kunde inte sparas. Försök igen."
 msgid "Could not send your rating. Try again."
 msgstr "Ditt omdöme kunde inte skickas. Försök igen."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Det gick inte att skicka. Försök igen."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Försämrad prestanda"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Stäng"
 
@@ -146,6 +157,7 @@ msgstr "Släpp filerna för att bifoga dem"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "E-postadress"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "E-postadress (valfritt)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Mejla mig den här konversationen"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Ange en giltig e-postadress."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Mer från teamet"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Fler alternativ"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Stäng av ljud för svar"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Ny konversation"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Nytt meddelande"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Sedd"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Skicka"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Skicka ett meddelande till oss så svarar vi här."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Skickar…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Skickat"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Skickat till {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Filen är för stor."
 msgid "These might help"
 msgstr "Det här kan hjälpa"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Den här adressen kan inte ta emot e-post"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Den här konversationen är inte längre tillgänglig."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "För många försök. Vänta en stund och försök igen."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Försök igen"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Försök igen senare"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Vi skickade den igen."
 msgid "We'll reply as soon as we can"
 msgstr "Vi svarar så snart vi kan"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Vi är borta just nu"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Vi är borta. Tillbaka {date} kl. {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Vi är borta. Tillbaka på {weekday} kl. {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Vi är borta. Tillbaka i dag kl. {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Vi är borta. Tillbaka i morgon kl. {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

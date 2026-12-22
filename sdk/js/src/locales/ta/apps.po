@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "ஏற்ற முடியவில்லை. மீண்டும் முயலவும்."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "அனுப்ப முடியவில்லை. மீண்டும் முயலுங்கள்."
@@ -88,6 +89,10 @@ msgstr "செயல்திறன் குறைந்துள்ளது"
 msgid "Describe your idea"
 msgstr "உங்கள் யோசனையை விவரிக்கவும்"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "கடவுச்சொற்களையோ அட்டை எண்களையோ எழுத வேண்டாம்."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "இயங்கவில்லை"
 msgid "E-mail address"
 msgstr "மின்னஞ்சல் முகவரி"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடுங்கள்."
@@ -289,6 +295,10 @@ msgstr "திட்டமிடப்பட்டது"
 msgid "Search for help"
 msgstr "உதவியைத் தேடுங்கள்"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "அனுப்பு"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "கருத்தை அனுப்பு"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "யோசனையை அனுப்பு"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "அனுப்புகிறது…"
@@ -346,6 +357,10 @@ msgstr "குழு"
 msgid "Tell us more"
 msgstr "மேலும் சொல்லுங்கள்"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "நன்றி. குழு இதைப் படிக்கும்."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "ஒப்புக்கொள்ள பெட்டியில் டிக் செய்யுங்கள்."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "என்ன நடந்தது, நீங்கள் என்ன �
 msgid "What is it about"
 msgstr "இது எதைப் பற்றியது?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "என்ன விடுபட்டிருந்தது?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "இதை உங்களுக்கு எது சிறப்பாக்கும்?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "ஆம்"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "நீங்கள் ஆஃப்லைனில் இருப்ப�
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "பதில் வேண்டுமெனில் உங்கள் மின்னஞ்சல்"

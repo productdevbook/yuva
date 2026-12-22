@@ -11,6 +11,7 @@ import { FieldRow } from "@/features/settings/inputs"
 import { problems, type DayHours } from "@/features/settings/products/draft"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
 import { useEnumText } from "@/lib/enums"
+import { cn } from "@/lib/utils"
 import { zoneLabel } from "@/lib/zones"
 
 function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onChange: (next: DayHours) => void }) {
@@ -19,7 +20,12 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
   const day = text.weekday[x.day]
   const bad = x.on && (!x.start || !x.end || x.start >= x.end)
   return (
-    <div className="grid grid-cols-[7.5rem_1fr] items-center gap-x-3 gap-y-1 sm:grid-cols-[9rem_1fr]">
+    <div
+      className={cn(
+        "grid items-center gap-x-3 gap-y-1 sm:grid-cols-[9rem_1fr]",
+        x.on ? "grid-cols-1" : "grid-cols-[7.5rem_1fr]"
+      )}
+    >
       <label htmlFor={`day-${x.day}`} className="flex items-center gap-2.5 text-sm font-medium max-sm:min-h-10">
         <Checkbox
           id={`day-${x.day}`}
@@ -30,11 +36,11 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
         {day}
       </label>
       {x.on ? (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Input
             type="time"
             aria-label={t`${day} opens`}
-            className="w-28"
+            className="w-32"
             disabled={disabled}
             value={x.start}
             aria-invalid={bad || undefined}
@@ -46,7 +52,7 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
           <Input
             type="time"
             aria-label={t`${day} closes`}
-            className="w-28"
+            className="w-32"
             disabled={disabled}
             value={x.end}
             aria-invalid={bad || undefined}

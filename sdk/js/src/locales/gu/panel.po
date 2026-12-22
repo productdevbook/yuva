@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "ખરાબ"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "રદ કરો"
 
@@ -81,6 +82,10 @@ msgstr "ફેરફારો અને સમાચાર"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "ચેટ હાલમાં ઉપલબ્ધ નથી."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "પુષ્ટિ કરવા માટે તમારો ઈમેલ તપાસો"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "તમારું ઈમેલ સરનામું સાચવી �
 msgid "Could not send your rating. Try again."
 msgstr "તમારું રેટિંગ મોકલી શકાયું નથી. ફરી પ્રયાસ કરો."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "મોકલી શકાયું નથી. ફરી પ્રયાસ કરો."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "પ્રદર્શન ઘટ્યું છે"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "બંધ કરો"
 
@@ -146,6 +157,7 @@ msgstr "જોડવા માટે ફાઇલો અહીં છોડો"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "ઈમેલ સરનામું"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "ઈમેલ સરનામું (વૈકલ્પિક)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "આ વાતચીત મને ઈમેલ કરો"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "માન્ય ઈમેલ સરનામું દાખલ કરો."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "ટીમ તરફથી વધુ"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "વધુ વિકલ્પો"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "જવાબનો અવાજ મ્યૂટ કરો"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "નવી વાતચીત"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "નવો સંદેશ"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "જોયું"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "મોકલો"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "અમને સંદેશ મોકલો, અમે અહીં જવાબ આપીશું."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "મોકલી રહ્યાં છીએ…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "મોકલાયો"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "{address} પર મોકલ્યું"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "ફાઇલ ખૂબ મોટી છે."
 msgid "These might help"
 msgstr "આ મદદરૂપ થઈ શકે છે"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "આ સરનામું મેઇલ મેળવી શકતું નથી"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "આ વાતચીત હવે ઉપલબ્ધ નથી."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "ઘણા પ્રયાસો થયા. થોડી વાર રાહ જુઓ અને ફરી પ્રયાસ કરો."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "ફરી પ્રયાસ કરો"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "પછીથી ફરી પ્રયાસ કરો"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "અમે તેને ફરી મોકલ્યું."
 msgid "We'll reply as soon as we can"
 msgstr "અમે બને તેટલી જલદી જવાબ આપીશું"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "અમે હાલમાં દૂર છીએ"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "અમે દૂર છીએ. {date} {time} એ પાછા આવીશું"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "અમે દૂર છીએ. {weekday} {time} એ પાછા આવીશું"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "અમે દૂર છીએ. આજે {time} એ પાછા આવીશું"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "અમે દૂર છીએ. આવતીકાલે {time} એ પાછા આવીશું"
 
 #: src/panel/home.ts
 msgid "What's new"

@@ -62,7 +62,8 @@ export function YuvaChatEmail({ chat, labels: custom, className }: YuvaChatEmail
     else if (live && !editing) mode = "sent"
     else if (confirmation?.state === "confirmed" && !editing) mode = "confirmed"
     else if (editing || (confirmation?.state === "sent" && !verified)) mode = "ask"
-    else if (inbox?.chat.ask_email_offline && nobody && !verified) mode = "ask"
+    else if (inbox?.chat.ask_email_offline && nobody && !verified && !contact.typed_email && !chat.asking?.email)
+      mode = "ask"
   }
   if (!mode || !contact) return null
 

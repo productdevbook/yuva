@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Nu s-a putut încărca. Încearcă din nou."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Nu s-a putut trimite. Încearcă din nou."
@@ -88,6 +89,10 @@ msgstr "Performanță redusă"
 msgid "Describe your idea"
 msgstr "Descrie ideea ta"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Nu include parole sau numere de card."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Oprit"
 msgid "E-mail address"
 msgstr "Adresa de e-mail"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Introdu o adresă de e-mail validă."
@@ -289,6 +295,10 @@ msgstr "Programat"
 msgid "Search for help"
 msgstr "Caută ajutor"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Trimite"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Trimite feedback"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Trimite ideea"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Se trimite…"
@@ -346,6 +357,10 @@ msgstr "Echipa"
 msgid "Tell us more"
 msgstr "Spune-ne mai multe"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Mulțumim. Echipa va citi mesajul."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "Bifează căsuța pentru a fi de acord."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Ce s-a întâmplat și ce te așteptai?"
 msgid "What is it about"
 msgstr "Despre ce este vorba?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Ce a lipsit?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Ce ar îmbunătăți pentru tine?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Da"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Pari să fii offline."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "E-mailul tău, dacă vrei un răspuns"

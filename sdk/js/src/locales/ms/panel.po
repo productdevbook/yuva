@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Teruk"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Batal"
 
@@ -81,6 +82,10 @@ msgstr "Perubahan dan berita"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Sembang tidak tersedia buat masa ini."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Semak e-mel anda untuk mengesahkan"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Alamat e-mel anda tidak dapat disimpan. Cuba lagi."
 msgid "Could not send your rating. Try again."
 msgstr "Penilaian anda tidak dapat dihantar. Cuba lagi."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Tidak dapat dihantar. Cuba lagi."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Prestasi merosot"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Tutup"
 
@@ -146,6 +157,7 @@ msgstr "Lepaskan fail untuk melampirkan"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Alamat e-mel"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Alamat e-mel (pilihan)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "E-melkan perbualan ini kepada saya"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Masukkan alamat e-mel yang sah."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Lagi daripada pasukan"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Lagi pilihan"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Redamkan bunyi balasan"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Perbualan baharu"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Mesej baharu"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Dilihat"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Hantar"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Hantarkan mesej kepada kami dan kami akan membalas di sini."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Menghantar…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Dihantar"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Dihantar ke {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Fail terlalu besar."
 msgid "These might help"
 msgstr "Ini mungkin membantu"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Alamat ini tidak boleh menerima mel"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Perbualan ini tidak lagi tersedia."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Terlalu banyak percubaan. Tunggu sebentar dan cuba lagi."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Cuba lagi"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Cuba lagi nanti"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Kami telah menghantarnya semula."
 msgid "We'll reply as soon as we can"
 msgstr "Kami akan membalas secepat mungkin"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Kami tiada buat masa ini"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Kami tiada sekarang. Kembali {date} pada {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Kami tiada sekarang. Kembali hari {weekday} pada {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Kami tiada sekarang. Kembali hari ini pada {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Kami tiada sekarang. Kembali esok pada {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

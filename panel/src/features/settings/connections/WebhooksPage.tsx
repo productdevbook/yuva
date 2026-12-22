@@ -176,9 +176,18 @@ export function WebhooksPage() {
                             key={e.id}
                             to={`/settings/webhooks/${e.id}`}
                             title={<bdi>{e.url}</bdi>}
-                            text={[inboxes.find((i) => i.id === e.inbox_id)?.name ?? t`All products`, e.description]
-                              .filter(Boolean)
-                              .join(" · ")}
+                            text={
+                              <>
+                                {[inboxes.find((i) => i.id === e.inbox_id)?.name ?? t`All products`, e.description]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                                {!e.enabled && e.disabled_reason && (
+                                  <span className="block wrap-anywhere" dir="auto">
+                                    {e.disabled_reason}
+                                  </span>
+                                )}
+                              </>
+                            }
                             end={<EndpointStatus e={e} />}
                           />
                         ))

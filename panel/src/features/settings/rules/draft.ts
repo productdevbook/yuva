@@ -2,6 +2,7 @@ import { isPersonal } from "@/features/settings/rules/mail"
 import {
   ACTION_TYPES,
   CONDITION_FIELDS,
+  CONTACT_TAG_ACTIONS,
   EXCLUSIVE,
   MAIL_ACTIONS,
   MAIL_FIELDS,
@@ -46,6 +47,8 @@ export type Draft = {
   actions: ActionDraft[]
 }
 
+export const MAX_TAGS = 20
+
 let seq = 0
 const nextId = () => ++seq
 
@@ -71,6 +74,9 @@ export function blankAction(type: AutomationActionType): ActionDraft {
     case "add_labels":
     case "remove_labels":
       return { id: nextId(), type, label_ids: [] }
+    case "add_contact_tags":
+    case "remove_contact_tags":
+      return { id: nextId(), type, tag_ids: [] }
     case "add_note":
       return { id: nextId(), type, body: "" }
     case "star":
@@ -125,6 +131,9 @@ function actionComplete(a: ActionDraft, personal = false) {
     case "add_labels":
     case "remove_labels":
       return (a.label_ids ?? []).length > 0
+    case "add_contact_tags":
+    case "remove_contact_tags":
+      return (a.tag_ids ?? []).length > 0 && a.tag_ids!.length <= MAX_TAGS
     case "assign_member":
       return !!a.member_id
     case "assign_team":
@@ -223,6 +232,7 @@ function action({ id: _id, ...a }: ActionDraft): AutomationAction {
   if (a.type === "send_webhook") out.webhook_id = a.webhook_id
   if (a.type === "star" && (a.member_ids ?? []).length > 0) out.member_ids = a.member_ids
   if (a.type === "forward_to_member") out.member_id = a.member_id
+  if (CONTACT_TAG_ACTIONS.includes(a.type)) out.tag_ids = a.tag_ids
   return out
 }
 

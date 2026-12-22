@@ -8,9 +8,11 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { ArticleReaders } from "@/features/help/ArticleReaders"
 import type { useArticleMutations } from "@/features/help/articleQueries"
 import { useHelpRevisions } from "@/features/help/articleQueries"
 import { useHelpCollections, useHelpReport } from "@/features/help/centerQueries"
+import { CommentsLink } from "@/features/help/CommentsLink"
 import { collectionName } from "@/features/help/text"
 import { host } from "@/features/public/kinds"
 import { Languages } from "@/features/public/writing/Languages"
@@ -54,6 +56,7 @@ function Numbers({ center, article }: { center: HelpCenter; article: HelpArticle
               ? `${percent.format((s?.helpful_up ?? 0) / votes)} · ${t`${s?.helpful_up ?? 0} yes, ${s?.helpful_down ?? 0} no`}`
               : "—",
           ],
+          [t`Comments`, <CommentsLink key="comments" articleId={article.id} count={s?.comments ?? 0} />],
           [t`Conversations started`, number.format(s?.conversations ?? 0)],
           [t`Sent in a chat`, number.format(s?.sent ?? 0)],
         ]}
@@ -131,6 +134,7 @@ export function ArticleDetails({
   return (
     <>
       {publish}
+      <ArticleReaders center={center} article={article} update={update} />
       <Side title={<Trans>Address</Trans>}>
         <SlugField w={w} />
         {url && (

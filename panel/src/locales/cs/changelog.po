@@ -65,6 +65,10 @@ msgstr "Změnový log smazán"
 msgid "Choose a picture"
 msgstr "Vybrat obrázek"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Vyberte veřejnou skupinu této schránky, která má zapnutou stránku pro přihlášení a kanál, který může odesílat."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Zrušit filtry"
@@ -237,6 +241,10 @@ msgstr "Nové"
 msgid "New post"
 msgstr "Nový příspěvek"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Žádná skupina této schránky zatím nemá stránku pro přihlášení."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Žádný příspěvek neodpovídá."
@@ -248,6 +256,10 @@ msgstr "Zatím nic nesděleno"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Jeden až tři štítky."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Otevřít skupiny"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Stav"
 msgid "Submit draft"
 msgstr "Odeslat koncept"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Skupina pro odběr e-mailem"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Odběratelé: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Klíč API, který ho naplánoval, byl zrušen."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Člen, který ho naplánoval, už možná nesmí zveřejňovat."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Veřejné stránky odkaz skrývají: stránka pro přihlášení této skupiny teď není dostupná."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Veřejné stránky odkazují na stránku pro přihlášení této skupiny."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

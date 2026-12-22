@@ -2,13 +2,13 @@ import { useMemo } from "react"
 
 import { useCurrent } from "@/features/conversation/current"
 import { firstName } from "@/features/conversation/firstName"
-import type { CannedReply, Macro } from "@/lib/api"
+import type { CannedReply, Macro, SavedFile } from "@/lib/api"
 import { offeredIn } from "@/lib/offered"
 import { useSession } from "@/lib/session"
 import { useCannedReplies, useMacros, useMemberMap } from "@/lib/workspace"
 
 export type ReplyChoice =
-  | { kind: "canned"; id: string; shortcut: string; title: string; body: string }
+  | { kind: "canned"; id: string; shortcut: string; title: string; body: string; files: SavedFile[] }
   | { kind: "macro"; id: string; shortcut: string; title: string; body?: string; macro: Macro }
 
 export function useReplyChoices(inboxId: string): ReplyChoice[] {

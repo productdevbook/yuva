@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Плохо"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -81,6 +82,10 @@ msgstr "Изменения и новости"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Чат сейчас недоступен."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Подтвердите адрес в письме"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Не удалось сохранить ваш e-mail. Повторите
 msgid "Could not send your rating. Try again."
 msgstr "Не удалось отправить вашу оценку. Повторите попытку."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Не удалось отправить. Повторите попытку."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Сниженная производительность"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Закрыть"
 
@@ -146,6 +157,7 @@ msgstr "Отпустите файлы, чтобы прикрепить их"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Адрес e-mail"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Адрес e-mail (необязательно)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Отправить мне этот разговор по почте"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Введите корректный адрес e-mail."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Ещё от команды"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Другие действия"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Отключить звук ответов"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Новый диалог"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Новое сообщение"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Прочитано"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Отправить"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Напишите нам, и мы ответим здесь."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Отправка…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Отправлено"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Отправлено на {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Файл слишком большой."
 msgid "These might help"
 msgstr "Это может помочь"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Этот адрес не может получать почту"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Этот разговор больше недоступен."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Слишком много попыток. Подождите немного и повторите попытку."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Повторить"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Повторите попытку позже"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Мы отправили ещё раз."
 msgid "We'll reply as soon as we can"
 msgstr "Мы ответим как можно скорее"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Сейчас нас нет на месте"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Нас нет на месте. Вернёмся {date} в {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Нас нет на месте. Вернёмся: {weekday} в {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Нас нет на месте. Вернёмся сегодня в {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Нас нет на месте. Вернёмся завтра в {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

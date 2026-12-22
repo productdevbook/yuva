@@ -8,6 +8,7 @@ import { Card, CardBody } from "@/features/reports/Card"
 import { createdSince, dayStart, useRecentConversations, useReport } from "@/features/reports/data"
 import { hasActivity } from "@/features/reports/figures"
 import { GroupTable } from "@/features/reports/GroupTable"
+import { HoursCard } from "@/features/reports/HoursCard"
 import type { ReportPeriod } from "@/features/reports/period"
 import { SupportSummary } from "@/features/reports/SupportSummary"
 import { TargetsCard } from "@/features/reports/targets/TargetsCard"
@@ -157,6 +158,7 @@ export function SupportOverview({ period }: { period: ReportPeriod }) {
         <SupportChart period={period} />
       )}
       {preset !== "today" && <WhyFirstReply period={period} />}
+      <HoursCard period={period} />
       <GroupTable period={period} totals={data?.totals} targets={data?.targets} />
     </>
   )

@@ -11,12 +11,13 @@ import { AppUpdates } from "@/features/settings/products/AppUpdates"
 import { Attachments } from "@/features/settings/products/Attachments"
 import { ApiSettings, ChannelKeys, General, RemoveChannel } from "@/features/settings/products/ChannelBasics"
 import { channelFix, channelState } from "@/features/settings/products/channelState"
-import { ChannelStateBadge, ChannelSummary } from "@/features/settings/products/ChannelText"
+import { ChannelStateBadge, ChannelSummary, SendingFailure } from "@/features/settings/products/ChannelText"
 import { AppSettings, ChatSettings } from "@/features/settings/products/ChatSettings"
 import { Deliverability } from "@/features/settings/products/Deliverability"
 import { Dkim } from "@/features/settings/products/Dkim"
 import { AutoReply, BroadcastSending, Forwarding, Receiving, Replies } from "@/features/settings/products/EmailSettings"
 import { FirstMessage, Install } from "@/features/settings/products/Install"
+import { ProactiveMessages } from "@/features/settings/products/ProactiveMessages"
 import { Push } from "@/features/settings/products/Push"
 import { Ses } from "@/features/settings/products/Ses"
 import { SettingsPage } from "@/features/settings/SettingsPage"
@@ -83,9 +84,23 @@ function KindIcon({ ch }: { ch: Channel }) {
 
 function Body({ ch }: { ch: Channel }) {
   const { canManage } = useSession()
-  if (!canManage) return <ChatSettings channel={ch} />
+  if (!canManage)
+    return (
+      <>
+        <ChatSettings channel={ch} />
+        <ProactiveMessages channel={ch} />
+      </>
+    )
   return (
     <>
+      <SendingFailure
+        ch={ch}
+        action={
+          <LinkButton variant="outline" size="sm" className="max-sm:h-10" to="#replies">
+            <Trans>Show me</Trans>
+          </LinkButton>
+        }
+      />
       <StateNote ch={ch} />
       <General channel={ch} />
       {ch.email && (
@@ -105,6 +120,7 @@ function Body({ ch }: { ch: Channel }) {
       {ch.chat && (
         <>
           <ChatSettings channel={ch} />
+          <ProactiveMessages channel={ch} />
           <Install channel={ch} />
         </>
       )}

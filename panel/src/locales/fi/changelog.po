@@ -65,6 +65,10 @@ msgstr "Muutosloki poistettu"
 msgid "Choose a picture"
 msgstr "Valitse kuva"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Valitse tämän postilaatikon julkinen lista, jonka liittymissivu on päällä ja jonka kanava voi lähettää."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Tyhjennä suodattimet"
@@ -237,6 +241,10 @@ msgstr "Uusi"
 msgid "New post"
 msgstr "Uusi julkaisu"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Millään tämän postilaatikon listalla ei ole vielä liittymissivua."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Mikään julkaisu ei täsmää."
@@ -248,6 +256,10 @@ msgstr "Ei vielä kerrottu"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Yhdestä kolmeen tunnistetta."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Avaa listat"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Tila"
 msgid "Submit draft"
 msgstr "Lähetä luonnos"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Sähköpostitilauksen lista"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Tilaajia: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Sen ajastanut API-avain on peruutettu."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Sen ajastanut jäsen ei ehkä enää saa julkaista."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Julkiset sivut piilottavat linkin: tämän listan liittymissivu ei ole nyt käytettävissä."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Julkisilla sivuilla on linkki tämän listan liittymissivulle."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "చెడు"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "రద్దు చేయండి"
 
@@ -81,6 +82,10 @@ msgstr "మార్పులు మరియు వార్తలు"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "చాట్ ప్రస్తుతం అందుబాటులో లేదు."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "నిర్ధారించడానికి మీ ఇమెయిల్ చూడండి"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "మీ ఇమెయిల్ చిరునామాను సేవ్
 msgid "Could not send your rating. Try again."
 msgstr "మీ రేటింగ్‌ను పంపలేకపోయాము. మళ్లీ ప్రయత్నించండి."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "పంపలేకపోయాము. మళ్లీ ప్రయత్నించండి."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "పనితీరు తగ్గింది"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "మూసివేయండి"
 
@@ -146,6 +157,7 @@ msgstr "జోడించడానికి ఫైళ్లను ఇక్క�
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "ఇమెయిల్ చిరునామా"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "ఇమెయిల్ చిరునామా (ఐచ్ఛికం)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "ఈ సంభాషణను నాకు ఇమెయిల్ చేయండి"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "టీమ్ నుండి మరిన్ని"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "మరిన్ని ఎంపికలు"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "సమాధాన ధ్వనిని మ్యూట్ చేయండి"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "కొత్త సంభాషణ"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "కొత్త సందేశం"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "చూశారు"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "పంపండి"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "మాకు సందేశం పంపండి, మేము ఇక్కడే సమాధానం ఇస్తాము."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "పంపుతోంది…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "పంపబడింది"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "{address}కు పంపబడింది"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "ఫైల్ చాలా పెద్దది."
 msgid "These might help"
 msgstr "ఇవి సహాయపడవచ్చు"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "ఈ చిరునామా మెయిల్ అందుకోలేదు"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "ఈ సంభాషణ ఇకపై అందుబాటులో లేదు."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "చాలా ప్రయత్నాలు. కాసేపు ఆగి మళ్లీ ప్రయత్నించండి."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "మళ్లీ ప్రయత్నించండి"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "తర్వాత మళ్లీ ప్రయత్నించండి"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "మేము మళ్లీ పంపాము."
 msgid "We'll reply as soon as we can"
 msgstr "మేము వీలైనంత త్వరగా సమాధానం ఇస్తాము"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "మేము ప్రస్తుతం అందుబాటులో లేము"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "మేము ప్రస్తుతం అందుబాటులో లేము. {date} {time}కి తిరిగి వస్తాము"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "మేము ప్రస్తుతం అందుబాటులో లేము. {weekday} {time}కి తిరిగి వస్తాము"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "మేము ప్రస్తుతం అందుబాటులో లేము. ఈరోజు {time}కి తిరిగి వస్తాము"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "మేము ప్రస్తుతం అందుబాటులో లేము. రేపు {time}కి తిరిగి వస్తాము"
 
 #: src/panel/home.ts
 msgid "What's new"

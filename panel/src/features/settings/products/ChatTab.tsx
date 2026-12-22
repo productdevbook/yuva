@@ -6,11 +6,14 @@ import { CardPreview } from "@/components/SettingsCard"
 import { CheckLine, RadioList } from "@/components/SettingsBlocks"
 import { FieldLegend, FieldSet } from "@/components/ui/field"
 import { AreaField, PickField } from "@/features/settings/inputs"
+import { chatErrorField, isGreetingField } from "@/features/settings/products/chatForm"
+import { GreetingLanguages } from "@/features/settings/products/GreetingLanguages"
+import { GREETING_MAX, greetingMissing } from "@/features/settings/products/greetings"
 import { ReplyTimeStat } from "@/features/settings/products/ReplyTimeStat"
 import { PROMISES, type ProductDraft } from "@/features/settings/products/draft"
 import { FeedbackCategories } from "@/features/settings/products/FeedbackCategories"
 import { ProductCard, type CardDraft } from "@/features/settings/products/ProductCard"
-import type { Inbox, InboxPurpose } from "@/lib/api"
+import { ApiError, type Inbox, type InboxPurpose } from "@/lib/api"
 
 export function usePromiseText() {
   const { t } = useLingui()
@@ -126,11 +129,17 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
   const promises =
     d.promise && !PROMISES.includes(d.promise) ? [...PROMISES, d.promise].sort((a, b) => a - b) : PROMISES
   const name = inbox.name
+  const greetingError = (error: unknown) => {
+    if (greetingMissing(d.greeting, d.greetings))
+      return <Trans>This greeting has translations, so it cannot be empty.</Trans>
+    return chatErrorField(error, "branding") === "greeting" && <Trans>Use at most 500 characters.</Trans>
+  }
   return (
     <>
       <ProductCard
         draft={draft}
-        keys={["greeting", "mode", "promise", "rating"]}
+        atField={(error) => isGreetingField(chatErrorField(error, "branding"))}
+        keys={["greeting", "greetings", "mode", "promise", "rating"]}
         title={<Trans>Chat window</Trans>}
         text={<Trans>What customers see when they open a conversation in the chat window or the app.</Trans>}
         note={<Trans>E-mail contacts get a short e-mail with two links for the rating.</Trans>}
@@ -142,67 +151,80 @@ export function ChatCards({ draft }: { draft: CardDraft }) {
           </CardPreview>
         }
       >
-        <AreaField
-          id="inbox-greeting"
-          label={<Trans>Greeting</Trans>}
-          hint={
-            <Trans>
-              Shown at the start of a conversation; at most 500 characters. A chat channel can have its own.
-            </Trans>
-          }
-          rows={3}
-          maxLength={500}
-          disabled={locked}
-          placeholder={t`Hi! Ask us anything.`}
-          value={d.greeting}
-          onChange={(greeting) => set({ greeting })}
-        />
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">
-            <Trans>How do you answer?</Trans>
-          </span>
-          <RadioList<Inbox["mode"]>
-            id="mode"
-            label={t`How do you answer?`}
-            value={d.mode}
-            disabled={locked}
-            onChange={(mode) => set({ mode })}
-            options={[
-              {
-                value: "live",
-                title: <Trans>Live chat</Trans>,
-                hint: <Trans>The chat shows who is available and typing.</Trans>,
-              },
-              {
-                value: "async",
-                title: <Trans>Async</Trans>,
-                hint: <Trans>The chat shows when you usually reply.</Trans>,
-              },
-            ]}
-          />
-        </div>
-        {d.mode === "async" && (
-          <div className="max-w-xs">
-            <PickField
-              id="inbox-promise"
-              label={<Trans>Reply time</Trans>}
-              hint={<Trans>Shown in the header of the chat window while you answer async.</Trans>}
+        {(error) => (
+          <>
+            <AreaField
+              id="inbox-greeting"
+              label={<Trans>Greeting</Trans>}
+              hint={
+                <Trans>
+                  Shown at the start of a conversation; at most 500 characters. A chat channel can have its own.
+                </Trans>
+              }
+              error={greetingError(error)}
+              rows={3}
+              maxLength={GREETING_MAX}
               disabled={locked}
-              value={d.promise ? String(d.promise) : "none"}
-              options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
-              onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
+              placeholder={t`Hi! Ask us anything.`}
+              value={d.greeting}
+              onChange={(greeting) => set({ greeting })}
             />
-          </div>
+            <GreetingLanguages
+              id="inbox-greeting"
+              texts={d.greetings}
+              refused={chatErrorField(error, "branding")}
+              detail={error instanceof ApiError ? error.detail : undefined}
+              disabled={locked}
+              onChange={(greetings) => set({ greetings })}
+            />
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-medium">
+                <Trans>How do you answer?</Trans>
+              </span>
+              <RadioList<Inbox["mode"]>
+                id="mode"
+                label={t`How do you answer?`}
+                value={d.mode}
+                disabled={locked}
+                onChange={(mode) => set({ mode })}
+                options={[
+                  {
+                    value: "live",
+                    title: <Trans>Live chat</Trans>,
+                    hint: <Trans>The chat shows who is available and typing.</Trans>,
+                  },
+                  {
+                    value: "async",
+                    title: <Trans>Async</Trans>,
+                    hint: <Trans>The chat shows when you usually reply.</Trans>,
+                  },
+                ]}
+              />
+            </div>
+            {d.mode === "async" && (
+              <div className="max-w-xs">
+                <PickField
+                  id="inbox-promise"
+                  label={<Trans>Reply time</Trans>}
+                  hint={<Trans>Shown in the header of the chat window while you answer async.</Trans>}
+                  disabled={locked}
+                  value={d.promise ? String(d.promise) : "none"}
+                  options={[["none", t`Not shown`], ...promises.map((m) => [String(m), promise(m)] as const)]}
+                  onChange={(v) => set({ promise: v === "none" ? null : Number(v) })}
+                />
+              </div>
+            )}
+            {d.mode === "async" && <ReplyTimeStat inbox={inbox} promise={d.promise} />}
+            <CheckLine
+              id="inbox-rating"
+              title={<Trans>Ask for a rating after closing</Trans>}
+              hint={<Trans>The customer taps thumbs up or down when a conversation is closed.</Trans>}
+              disabled={locked}
+              checked={d.rating}
+              onChange={(rating) => set({ rating })}
+            />
+          </>
         )}
-        {d.mode === "async" && <ReplyTimeStat inbox={inbox} promise={d.promise} />}
-        <CheckLine
-          id="inbox-rating"
-          title={<Trans>Ask for a rating after closing</Trans>}
-          hint={<Trans>The customer taps thumbs up or down when a conversation is closed.</Trans>}
-          disabled={locked}
-          checked={d.rating}
-          onChange={(rating) => set({ rating })}
-        />
       </ProductCard>
       <ProductCard
         draft={draft}

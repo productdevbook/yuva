@@ -65,6 +65,10 @@ msgstr "更新日誌已刪除"
 msgid "Choose a picture"
 msgstr "選擇圖片"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "請選擇此收件匣中已開啟訂閱頁面且頻道可以傳送的公開列表。"
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "清除篩選"
@@ -237,6 +241,10 @@ msgstr "新"
 msgid "New post"
 msgstr "新增文章"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "此收件匣還沒有帶訂閱頁面的列表。"
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "沒有符合的更新。"
@@ -248,6 +256,10 @@ msgstr "還沒有發布任何動態"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "一到三個標籤。"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "開啟列表"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "狀態"
 msgid "Submit draft"
 msgstr "提交草稿"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "電子郵件訂閱列表"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "訂閱者：{subscribed}"
@@ -430,6 +446,14 @@ msgstr "安排此項目的 API 金鑰已被撤銷。"
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "安排它的成員可能已不再有發布權限。"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "公開頁面隱藏了該連結：此列表的訂閱頁面目前無法使用。"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "公開頁面會連結到此列表的訂閱頁面。"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

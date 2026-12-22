@@ -42,6 +42,32 @@ export function useBroadcasts(inboxId: string, states?: BroadcastState[], kind?:
   })
 }
 
+const STARTED: BroadcastState[] = ["sending", "active", "paused", ...FINISHED]
+const CLICKS_KEPT = 400 * 86_400_000
+
+export function useClickSources(inboxId: string, enabled: boolean) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: [...keys.broadcasts(ws), "click-sources", inboxId],
+    queryFn: async () => {
+      const out: { id: string; name: string; tracked: boolean }[] = []
+      let cursor: string | undefined
+      do {
+        const page = await unwrap(
+          api.GET("/v1/broadcasts", { params: { query: { inbox_id: inboxId, state: STARTED, cursor, limit: 100 } } })
+        )
+        for (const b of page.items)
+          if (b.started_at && (!b.finished_at || Date.parse(b.finished_at) > Date.now() - CLICKS_KEPT))
+            out.push({ id: b.id, name: b.name, tracked: b.click_tracking })
+        cursor = page.next_cursor
+      } while (cursor)
+      return out
+    },
+    enabled,
+    staleTime: 60_000,
+  })
+}
+
 export function useBroadcast(id: string | undefined) {
   const { workspaceId: ws } = useSession()
   return useQuery({
@@ -77,6 +103,43 @@ export function useCreateBroadcast() {
 
 function oneAtATime(id: string) {
   return { id: `broadcast-${id}` }
+}
+
+function savedAudiencesKey(ws: string, inboxId: string) {
+  return [...keys.broadcasts(ws), "saved-audiences", inboxId] as const
+}
+
+export function useSavedAudiences(inboxId: string) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: savedAudiencesKey(ws, inboxId),
+    queryFn: () =>
+      unwrap(api.GET("/v1/broadcast-audiences", { params: { query: { inbox_id: inboxId } } })).then((r) => r.items),
+  })
+}
+
+export function useSavedAudienceMutations(inboxId: string) {
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const onSuccess = () => qc.invalidateQueries({ queryKey: savedAudiencesKey(ws, inboxId) })
+  const create = useMutation({
+    mutationFn: (body: { inbox_id: string; name: string; audience: BroadcastAudienceInput }) =>
+      unwrap(api.POST("/v1/broadcast-audiences", { body })),
+    onSuccess,
+  })
+  const rename = useMutation({
+    mutationFn: ({ id, name }: { id: string; name: string }) =>
+      unwrap(
+        api.PATCH("/v1/broadcast-audiences/{audienceId}", { params: { path: { audienceId: id } }, body: { name } })
+      ),
+    onSuccess,
+  })
+  const remove = useMutation({
+    mutationFn: (id: string) =>
+      unwrap(api.DELETE("/v1/broadcast-audiences/{audienceId}", { params: { path: { audienceId: id } } })),
+    onSuccess,
+  })
+  return { create, rename, remove }
 }
 
 export function useUpdateBroadcast(id: string) {

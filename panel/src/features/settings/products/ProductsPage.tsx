@@ -11,7 +11,13 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { Card, CardFoot, CardRow, CardSearch, CardStack } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { useCounts } from "@/features/inbox/queries"
-import { channelDomain, channelFix, channelTabLink, needsAttention } from "@/features/settings/products/channelState"
+import {
+  channelDomain,
+  channelFix,
+  channelTabLink,
+  needsAttention,
+  sendingFailure,
+} from "@/features/settings/products/channelState"
 import { ChannelStateBadge } from "@/features/settings/products/ChannelText"
 import { useInboxChannels } from "@/features/settings/products/inboxQueries"
 import { useMailboxOwner } from "@/features/settings/products/mailboxOwner"
@@ -52,7 +58,11 @@ function Problems({ inbox, channels }: { inbox: Inbox; channels: Channel[] }) {
           variant="outline"
           size="sm"
           className="max-sm:hidden"
-          to={only ? channelTabLink(only, channelFix(only) ?? "settings") : productLink(inbox.id)}
+          to={
+            only
+              ? channelTabLink(only, sendingFailure(only) ? "replies" : (channelFix(only) ?? "settings"))
+              : productLink(inbox.id)
+          }
         >
           <Trans>Fix</Trans>
         </LinkButton>

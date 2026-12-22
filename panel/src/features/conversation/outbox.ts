@@ -1,18 +1,21 @@
 import { useSyncExternalStore } from "react"
 
+import type { Taken } from "@/features/conversation/ai/taken"
 import type { HelpPick } from "@/features/conversation/composer/fields"
 import { pickKey, type DesignPick } from "@/features/conversation/design"
 import { readDraft, touchDraft, writeDraft } from "@/features/conversation/drafts"
 import type { MacroPick } from "@/features/conversation/macros"
 import { adoptDraft } from "@/features/conversation/ownDraft"
-import type { Attachment, Message, MessageFormat } from "@/lib/api"
+import type { Attachment, Message, MessageFormat, SavedFile } from "@/lib/api"
 import { withoutPictures } from "@/lib/mailBody"
 
 export type SendRequest = {
   body: string
   files: File[]
+  savedFiles?: SavedFile[]
   close: boolean
   suggestion?: Message
+  taken?: Taken[]
   articles?: HelpPick[]
   macro?: MacroPick
   format?: MessageFormat
@@ -67,6 +70,7 @@ export function restoreDraftOf(id: string, req: SendRequest) {
     mode: "message",
     body: now.body || req.body,
     files: now.files.length ? now.files : req.files,
+    savedFiles: now.savedFiles.length ? now.savedFiles : (req.savedFiles ?? []),
     articles: now.articles.length ? now.articles : (req.articles ?? []),
     macro: now.macro ?? req.macro,
     to: now.to === undefined ? req.toChosen : now.to,
@@ -74,7 +78,7 @@ export function restoreDraftOf(id: string, req: SendRequest) {
     bcc: now.bcc?.length ? now.bcc : req.bcc,
     design: now.design ?? req.design,
     from: now.from ?? req.fromAddress,
-    suggestionId: now.suggestionId ?? req.suggestion?.id,
+    taken: now.body ? now.taken : req.taken,
   })
   if (req.draft)
     adoptDraft(id, {
@@ -97,6 +101,7 @@ export type PendingReply = {
   body: string
   markdown: boolean
   files: File[]
+  savedFiles: SavedFile[]
   kept: Attachment[]
   close: boolean
   clientId: string

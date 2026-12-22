@@ -193,6 +193,10 @@ msgstr "Articles que els clients llegeixen abans d’escriure’t."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Articles que els clients llegeixen abans d’escriure’t. Encara no hi ha res de públic."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Pregunta què hi faltava després d’un «no»"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Campana"
@@ -272,6 +276,15 @@ msgstr "Col·leccions"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Les col·leccions agrupen els articles perquè els visitants els puguin explorar. Els articles poden quedar-se sense col·lecció."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Comentaris"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Comentaris: {shown}. Obre’ls a la safata"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Crea la col·lecció"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Crea un centre d’ajuda"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Un cop publicat, els clients el troben a la pàgina pública, al giny i a la teva aplicació."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Els clients ja no veuran aquest article."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Cada cerca ha trobat alguna cosa."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "S’eliminen totes les traduccions, les seves revisions i els seus comptadors."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Tothom"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Com restableixo la contrasenya?"
 msgid "Icon"
 msgstr "Icona"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Les adreces de les imatges no es poden endevinar, però no són privades: qui en tingui una pot obrir la imatge."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importa"
@@ -518,6 +547,11 @@ msgstr "En els últims 30 dies, {share} dels lectors que van votar ho van trobar
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Dins de"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Intern"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL del logotip"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Correu"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Fes-lo públic"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Un camí per línia. El widget de xat suggereix aquest article en aquest
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Només {0} dels lectors ho van trobar útil. Els lectors et van escriure just després de llegir-lo."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Només per al teu equip?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Només el llegeixen els companys que veuen aquesta safata. No es pot enviar a un client."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Obre el lloc"
@@ -702,6 +748,10 @@ msgstr "Obre el lloc"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Obrir-lo a tothom?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Endoll"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Previsualització de l’article"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Públic"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Públics i interns"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Llegit, sense conversa"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Els lectors veuen la còpia publicada fins que publiquis els canvis."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Els lectors que responen «no» poden escriure un comentari. Arriba a la safata amb la resta de comentaris."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Suggereix a pàgines"
 msgid "Team"
 msgstr "Equip"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Només l’equip"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "L’esborrany és igual a la còpia publicada."
@@ -961,9 +1027,17 @@ msgstr "Es reutilitza l’inici de sessió de només lectura d’aquesta migraci
 msgid "This article"
 msgstr "Aquest article"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Aquest article està publicat, de manera que només ho poden canviar els membres que poden publicar."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Aquest article és massa llarg per comparar-lo aquí."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Aquest article serà públic."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "El que han fet els lectors"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Què llegeixen els visitants"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Qui el pot llegir"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

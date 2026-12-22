@@ -147,6 +147,39 @@ export function downloadReport(q: ReportQuery, zone: ReportZone) {
   )
 }
 
+function hoursParams(q: ReportQuery, zone: ReportZone) {
+  return {
+    from: q.from,
+    to: q.to,
+    timezone: zone.timezone,
+    product_inbox_id: q.product_inbox_id || undefined,
+    channel_kind: q.channel_kind,
+    label_id: q.label_id || undefined,
+    team_id: q.team_id || undefined,
+    member_id: q.member_id || undefined,
+    origin: q.origin,
+  }
+}
+
+export function useReportHours(q: ReportQuery, enabled = true) {
+  const { workspaceId: ws } = useSession()
+  const query = hoursParams(q, useReportZone())
+  return useQuery({
+    queryKey: [...keys.stats(ws), "report-hours", query],
+    queryFn: () => unwrap(api.GET("/v1/reports/hours", { params: { query } })),
+    enabled,
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function downloadReportHours(q: ReportQuery, zone: ReportZone) {
+  return saveDownload(
+    api.GET("/v1/reports/hours/export", { params: { query: hoursParams(q, zone) }, parseAs: "blob" }),
+    `report-hours-${q.from}-${q.to}.csv`
+  )
+}
+
 export function addDays(key: string, n: number) {
   const [y, m, d] = key.split("-").map(Number)
   return dayKey(new Date(y!, m! - 1, d! + n))

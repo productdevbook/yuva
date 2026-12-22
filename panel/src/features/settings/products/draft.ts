@@ -1,5 +1,12 @@
 import { capValid } from "@/features/settings/AssignmentFields"
 import { categoriesInvalid, cleanCategories } from "@/features/settings/products/categories"
+import {
+  cleanGreetings,
+  greetingMissing,
+  greetingsInvalid,
+  sameGreetings,
+  type Greetings,
+} from "@/features/settings/products/greetings"
 import type {
   AssignmentMode,
   BusinessHours,
@@ -31,6 +38,7 @@ export type ProductDraft = {
   locale: string
   color: string
   greeting: string
+  greetings: Greetings
   mode: Inbox["mode"]
   promise: number | null
   rating: boolean
@@ -72,6 +80,7 @@ export function draftOf(inbox: Inbox): ProductDraft {
     locale: inbox.default_locale,
     color: inbox.branding.color ?? "#d4431c",
     greeting: inbox.branding.greeting ?? "",
+    greetings: inbox.branding.greeting_translations ?? {},
     mode: inbox.mode,
     promise: inbox.expected_reply_minutes ?? null,
     rating: inbox.ask_for_rating,
@@ -97,6 +106,8 @@ export function problems(d: ProductDraft) {
     name: !d.name.trim(),
     slug: !SLUG.test(d.slug),
     zone: !timeZones().includes(d.zone),
+    greeting: greetingMissing(d.greeting, d.greetings),
+    greetings: greetingsInvalid(d.greetings),
     categories: categoriesInvalid(d.categories, d.locale),
     cap: !capValid(d.assignCap),
     week: d.hoursOn && d.week.some((x) => x.on && (!x.start || !x.end || x.start >= x.end)),
@@ -115,8 +126,14 @@ export function changes(inbox: Inbox, d: ProductDraft): InboxUpdate {
   if (d.mode !== base.mode) body.mode = d.mode
   if (d.promise !== base.promise) body.expected_reply_minutes = d.promise
   if (d.rating !== base.rating) body.ask_for_rating = d.rating
-  if (d.color !== base.color || d.greeting !== base.greeting)
-    body.branding = { ...inbox.branding, color: d.color, greeting: d.greeting || undefined }
+  const translated = !sameGreetings(d.greetings, base.greetings)
+  if (d.color !== base.color || d.greeting !== base.greeting || translated)
+    body.branding = {
+      ...inbox.branding,
+      color: d.color === base.color ? inbox.branding.color : d.color,
+      greeting: d.greeting || undefined,
+      greeting_translations: translated ? cleanGreetings(d.greetings) : undefined,
+    }
   if (d.hoursOn !== base.hoursOn || JSON.stringify(d.week) !== JSON.stringify(base.week))
     body.business_hours = {
       enabled: d.hoursOn,

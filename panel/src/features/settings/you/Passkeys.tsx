@@ -29,7 +29,8 @@ export function Passkeys() {
   const remove = useChange(
     (passkeyId: string) => unwrap(api.DELETE("/v1/me/passkeys/{passkeyId}", { params: { path: { passkeyId } } })),
     keys.passkeys,
-    keys.sessions
+    keys.sessions,
+    keys.myApps
   )
   const when = (at: string) => formatDateTime(at, i18n.locale)
   return (

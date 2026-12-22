@@ -1,6 +1,7 @@
 import { define, YuvaChatElement } from "./element"
 
 YuvaChatElement.loadPanel = () => import("./yuva-chat")
+YuvaChatElement.loadProactive = () => import("./panel/proactive")
 define()
 
 export { define, YuvaChatElement }

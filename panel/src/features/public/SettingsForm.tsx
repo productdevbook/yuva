@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { usePublicError } from "@/features/public/errors"
 import { Languages } from "@/features/public/Languages"
 import { validSlug } from "@/features/public/slug"
+import { Note } from "@/features/settings/Note"
 import { useLanguageName } from "@/lib/format"
 import { toast } from "@/lib/toast"
 
@@ -20,6 +21,8 @@ export type SettingsField<P> = {
   key: keyof P & string
   label: React.ReactNode
   hint?: React.ReactNode
+  warning?: React.ReactNode
+  refused?: string
 } & (
   | { kind: "text" | "area" | "link" | "support" | "color" | "slug" | "language" | "languages" | "main" | "switch" }
   | { kind: "number"; min: number; max: number }
@@ -146,7 +149,7 @@ export function SettingsForm<P extends { id: string }, B extends object>({
       changed={Object.keys(body).length > 0}
       ready={!fields.some(problem)}
       saving={save.isPending}
-      error={errorText(save.error)}
+      error={fields.some((f) => f.refused) ? undefined : errorText(save.error)}
       onSave={() =>
         save.mutate(body as B, {
           onSuccess: () => {
@@ -158,7 +161,7 @@ export function SettingsForm<P extends { id: string }, B extends object>({
     >
       {fields.map((f) => {
         const id = `page-${f.key}`
-        const wrong = problem(f)
+        const wrong = problem(f) ?? f.refused
         if (f.kind === "switch")
           return (
             <Field key={f.key} orientation="horizontal">
@@ -173,6 +176,7 @@ export function SettingsForm<P extends { id: string }, B extends object>({
           <Field key={f.key} data-invalid={!!wrong || undefined}>
             <FieldLabel htmlFor={id}>{f.label}</FieldLabel>
             {control(f, id, !!wrong)}
+            {f.warning && !(f.key in body) && <Note>{f.warning}</Note>}
             {wrong ? <FieldError>{wrong}</FieldError> : f.hint && <FieldDescription>{f.hint}</FieldDescription>}
           </Field>
         )

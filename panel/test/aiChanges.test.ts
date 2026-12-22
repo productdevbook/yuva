@@ -1,0 +1,90 @@
+import assert from "node:assert/strict"
+import { test } from "node:test"
+
+import "./browser.ts"
+
+const {
+  afterSave,
+  agentChanges,
+  changedDocument,
+  changedFields,
+  changedSince,
+  keepMine,
+  NO_EDIT,
+  openText,
+  textUpdate,
+} = await import("@/features/settings/ai/changes")
+const { ApiError } = await import("@/lib/api")
+
+const text = { title: "Refunds", locale: "en", audience: "customers", body: "Five days." }
+const agent = {
+  name: "AI agent",
+  instructions: "",
+  model: "economy",
+  handover_text: "",
+  handover_translations: { tr: "Ekibe ilettim." },
+  ask_consent: false,
+} as const
+
+test("a new title sends neither the audience nor the body", () => {
+  assert.deepEqual(changedFields(text, { ...text, title: "Refunds in Europe" }), { title: "Refunds in Europe" })
+  assert.deepEqual(changedFields(text, { ...text }), {})
+})
+
+test("an agent's card sends only the fields that differ", () => {
+  assert.deepEqual(agentChanges(agent, { ...agent, name: " Ada " }), { name: "Ada" })
+  assert.deepEqual(agentChanges(agent, { ...agent, model: "stronger" }), { model: "stronger" })
+  assert.deepEqual(agentChanges(agent, { ...agent, handover_text: "One moment." }), { handover_text: "One moment." })
+  assert.deepEqual(agentChanges(agent, { ...agent, handover_translations: { TR: "Ekibe ilettim. " } }), {})
+  assert.deepEqual(agentChanges(agent, { ...agent, privacy_url: "https://example.com/privacy" }), {
+    privacy_url: "https://example.com/privacy",
+  })
+  assert.deepEqual(agentChanges({ ...agent, privacy_url: "https://example.com" }, { ...agent, privacy_url: "" }), {
+    privacy_url: null,
+  })
+  assert.deepEqual(agentChanges(agent, { ...agent, ask_consent: true }), { ask_consent: true })
+})
+
+const empty = { title: "", locale: "en", audience: "", body: "" } as const
+const seen = { ...text, audience: "team", version: "v1" } as never
+const newer = { ...text, audience: "team", body: "Ten days. Internal.", version: "v2" } as never
+
+test("an edit is saved over the version it started from, not the newest one", () => {
+  const edit = { from: seen, draft: { audience: "customers" } } as const
+  const open = openText(newer, edit, empty)
+  assert.equal(open.theirs, newer)
+  assert.equal(open.values.body, "Five days.")
+  assert.deepEqual(textUpdate(open.from!, open.values), { audience: "customers", base_version: "v1" })
+})
+
+test("a text nobody is editing follows what is stored", () => {
+  const open = openText(newer, NO_EDIT, empty)
+  assert.equal(open.theirs, undefined)
+  assert.equal(open.from, newer)
+  assert.equal(open.values.body, "Ten days. Internal.")
+})
+
+test("keeping mine shows their other changes and starts from their version", () => {
+  const edit = keepMine({ from: seen, draft: { title: "Refunds in Europe" } }, newer)
+  const open = openText(newer, edit, empty)
+  assert.equal(open.theirs, undefined)
+  assert.deepEqual(open.values, { ...text, audience: "team", title: "Refunds in Europe", body: "Ten days. Internal." })
+  assert.deepEqual(textUpdate(open.from!, open.values), { title: "Refunds in Europe", base_version: "v2" })
+})
+
+test("a refused save brings the document as it is now", () => {
+  const refused = { code: "version_conflict", document: newer } as never
+  assert.equal(changedDocument(new ApiError(409, refused)), newer)
+  assert.equal(changedDocument(new ApiError(409, { code: "conflict" })), undefined)
+})
+
+test("what is typed while a save runs stays as an unsaved change", () => {
+  const base = { title: "Refunds", locale: "en", audience: "team", body: "Five days." } as const
+  const sent = { from: seen, draft: { body: "Six days." } }
+  const saved = { ...base, body: "Six days.", version: "v3" } as never
+  const typed = afterSave(base, sent, { from: seen, draft: { body: "Six days. Or seven." } }, saved)
+  assert.deepEqual(typed, { from: saved, draft: { body: "Six days. Or seven." } })
+  assert.deepEqual(afterSave(base, sent, sent, saved).draft, {})
+  assert.deepEqual(afterSave(base, sent, NO_EDIT, saved).draft, { body: "Five days." })
+  assert.deepEqual(changedSince({ mode: "off", closed_mode: "off" }, { mode: "drafts" }, { mode: "drafts" }), {})
+})

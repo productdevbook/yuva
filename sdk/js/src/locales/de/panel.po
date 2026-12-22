@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Schlecht"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -81,6 +82,10 @@ msgstr "Änderungen und News"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Der Chat ist gerade nicht verfügbar."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Bestätigen Sie den Link in Ihrer E-Mail"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Ihre E-Mail-Adresse konnte nicht gespeichert werden. Versuchen Sie es er
 msgid "Could not send your rating. Try again."
 msgstr "Ihre Bewertung konnte nicht gesendet werden. Versuchen Sie es erneut."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Senden fehlgeschlagen. Versuchen Sie es erneut."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Eingeschränkte Leistung"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Schließen"
 
@@ -146,6 +157,7 @@ msgstr "Dateien zum Anhängen ablegen"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "E-Mail-Adresse"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "E-Mail-Adresse (optional)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Diese Unterhaltung per E-Mail erhalten"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Geben Sie eine gültige E-Mail-Adresse ein."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Mehr vom Team"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Weitere Optionen"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Antwortton stummschalten"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Neue Unterhaltung"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Neue Nachricht"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Gesehen"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Senden"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Schreiben Sie uns, wir antworten hier."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Wird gesendet…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Gesendet"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Gesendet an {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Die Datei ist zu groß."
 msgid "These might help"
 msgstr "Das könnte helfen"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Diese Adresse kann keine E-Mails empfangen"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Diese Unterhaltung ist nicht mehr verfügbar."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Zu viele Versuche. Warten Sie einen Moment und versuchen Sie es erneut."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Erneut versuchen"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Versuchen Sie es später erneut"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Wir haben ihn erneut gesendet."
 msgid "We'll reply as soon as we can"
 msgstr "Wir antworten so schnell wie möglich"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Wir sind gerade nicht da"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Wir sind nicht da. Am {date} um {time} zurück"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Wir sind nicht da. Am {weekday} um {time} zurück"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Wir sind nicht da. Heute um {time} zurück"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Wir sind nicht da. Morgen um {time} zurück"
 
 #: src/panel/home.ts
 msgid "What's new"

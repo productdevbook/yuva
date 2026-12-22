@@ -193,6 +193,10 @@ msgstr "Artikler, som dine kunder læser, før de skriver til dig."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Artikler, som dine kunder læser, før de skriver til dig. Intet er offentligt endnu."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Spørg, hvad der manglede, efter et nej"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Klokke"
@@ -272,6 +276,15 @@ msgstr "Samlinger"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Samlinger grupperer artikler, så besøgende kan gennemse dem. Artikler kan også stå uden en samling."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Kommentarer"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Kommentarer: {shown}. Åbn dem i postkassen"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Opret samling"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Opret hjælpecenter"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Kunder finder den på den offentlige side, i widgetten og i din app, når den er udgivet."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Kunder kan ikke længere se denne artikel."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Hver søgning fandt noget."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Alle oversættelser, deres revisioner og tællere slettes."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Alle"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Hvordan nulstiller jeg min adgangskode?"
 msgid "Icon"
 msgstr "Ikon"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Billedadresser kan ikke gættes, men de er ikke private: Den, der har adressen, kan åbne billedet."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importér"
@@ -518,6 +547,11 @@ msgstr "I de seneste 30 dage fandt {share} af de læsere, der stemte, den nyttig
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Inde i"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Intern"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "Logo-URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Mail"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Gør offentlig"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Én sti pr. linje. Chatwidgetten foreslår denne artikel dér."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Kun {0} af læserne fandt den nyttig. Læsere skrev til dig lige efter at have læst den."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Kun for dit team?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Kun kolleger, der kan se denne postkasse, læser den. Den kan ikke sendes til en kunde."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Åbn websted"
@@ -702,6 +748,10 @@ msgstr "Åbn websted"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Åbn for alle?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Stik"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Forhåndsvisning af artiklen"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Offentlig"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Offentlige og interne"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Læst, ingen samtale"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Læsere ser den udgivne version, indtil du udgiver ændringerne."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Læsere, der svarer nej, kan skrive en kommentar. Den kommer ind i postkassen som feedback."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Foreslå på sider"
 msgid "Team"
 msgstr "Team"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Kun teamet"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Kladden er den samme som den udgivne version."
@@ -961,9 +1027,17 @@ msgstr "Den skrivebeskyttede login fra denne migrering genbruges."
 msgid "This article"
 msgstr "Denne artikel"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Artiklen er udgivet, så kun medlemmer, der må udgive, kan ændre dette."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Denne artikel er for lang til at sammenligne her."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Denne artikel bliver offentlig."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Hvad læsere gjorde"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Hvad de besøgende læser"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Hvem kan læse den"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

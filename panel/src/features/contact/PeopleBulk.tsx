@@ -1,20 +1,21 @@
 import { Trans, useLingui } from "@lingui/react/macro"
-import { BanIcon, DownloadIcon, GitMergeIcon, Trash2Icon } from "lucide-react"
-import { Suspense } from "react"
+import { BanIcon, DownloadIcon, GitMergeIcon, TagIcon, TagsIcon, Trash2Icon } from "lucide-react"
+import { Suspense, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
 import { SelectionBar } from "@/components/SelectionBar"
 import { Button } from "@/components/ui/button"
 import { mergeLink } from "@/features/contact/pairs"
 import { MAX_EXPORT_IDS as max, useExportPeople } from "@/features/contact/peopleQueries"
-import { useBlockContacts } from "@/features/contact/queries"
+import { useBlockContacts, useTagContacts } from "@/features/contact/queries"
 import type { Selection } from "@/hooks/use-selection"
-import type { Contact } from "@/lib/api"
+import type { Contact, ContactTag } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
 import { toast } from "@/lib/toast"
 
 const DeletePeople = lazy(() => import("@/features/contact/DeletePeople").then((m) => ({ default: m.DeletePeople })))
+const TagsDialog = lazy(() => import("@/features/contact/TagsDialog").then((m) => ({ default: m.TagsDialog })))
 
 export function PeopleBulk({ people, selection }: { people: Contact[]; selection: Selection }) {
   const { t } = useLingui()
@@ -24,6 +25,24 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
   const exporting = useExportPeople()
   const chosen = people.filter((c) => selection.has(c.id))
   const blocking = chosen.some((c) => !c.blocked)
+  const tagging = useTagContacts()
+  const [picking, setPicking] = useState<"add" | "remove" | null>(null)
+  const carried = [...new Set(chosen.flatMap((c) => c.tag_ids))]
+  const tagAll = (tag: ContactTag) => {
+    const on = picking === "add"
+    setPicking(null)
+    tagging.mutate(
+      { ids: chosen.filter((c) => c.tag_ids.includes(tag.id) !== on).map((c) => c.id), tagId: tag.id, on },
+      {
+        onSuccess: ({ changed: done, failed: refused }) => {
+          const failed = refused.length
+          toast(t`${done} changed, ${failed} failed`)
+          if (failed === 0) selection.stop()
+        },
+        onError: (e) => toast(errorText(e)),
+      }
+    )
+  }
   const toggleBlock = () =>
     block.mutate(
       { ids: chosen.filter((c) => c.blocked !== blocking).map((c) => c.id), blocked: blocking },
@@ -56,6 +75,24 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
       <Button
         variant="outline"
         size="sm"
+        disabled={chosen.length === 0 || tagging.isPending}
+        onClick={() => setPicking("add")}
+      >
+        <TagIcon data-icon="inline-start" />
+        <Trans>Add tag</Trans>
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        disabled={carried.length === 0 || tagging.isPending}
+        onClick={() => setPicking("remove")}
+      >
+        <TagsIcon data-icon="inline-start" />
+        <Trans>Remove tag</Trans>
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
         disabled={chosen.length === 0 || chosen.length > max || exporting.isPending}
         onClick={() => exporting.mutate({ id: chosen.map((c) => c.id) })}
       >
@@ -77,6 +114,16 @@ export function PeopleBulk({ people, selection }: { people: Contact[]; selection
       >
         <DeletePeople people={people} selection={selection} />
       </Suspense>
+      {picking && (
+        <Suspense fallback={null}>
+          <TagsDialog
+            title={picking === "add" ? t`Add tag` : t`Remove tag`}
+            only={picking === "remove" ? carried : undefined}
+            onPick={tagAll}
+            onClose={() => setPicking(null)}
+          />
+        </Suspense>
+      )}
     </SelectionBar>
   )
 }

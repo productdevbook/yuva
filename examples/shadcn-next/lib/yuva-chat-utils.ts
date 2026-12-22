@@ -1,9 +1,13 @@
-import { ApiError } from "useyuva"
+import { ApiError, type ClientContact, type ClientInbox } from "useyuva"
 
 export interface YuvaChatLabels {
   title: string
   online: string
   away: string
+  awayToday: (time: string) => string
+  awayTomorrow: (time: string) => string
+  awayWeekday: (weekday: string, time: string) => string
+  awayDate: (date: string, time: string) => string
   repliesWithin: (minutes: number) => string
   onlineReplies: string
   repliesHours: string
@@ -16,6 +20,7 @@ export interface YuvaChatLabels {
   conversations: string
   newConversation: string
   noConversations: string
+  conversationRemoved: string
   noConversationsHint: string
   loadMore: string
   conversationFallback: string
@@ -33,6 +38,7 @@ export interface YuvaChatLabels {
   sendFailed: string
   remove: string
   download: string
+  removed: string
   typing: (name: string) => string
   typingSomeone: string
   jumpToLatest: (unread: number) => string
@@ -44,7 +50,11 @@ export interface YuvaChatLabels {
   rated: string
   placeholder: string
   attach: string
+  dropFiles: string
   screenshot: string
+  fileTooLarge: (name: string, limit: string) => string
+  fileTypeNotAccepted: (name: string) => string
+  tooManyFiles: (max: number) => string
   send: string
   enterKey: string
   toSend: string
@@ -61,15 +71,30 @@ export interface YuvaChatLabels {
   emailChange: string
   emailResend: string
   emailResent: string
+  emailLimited: string
   emailUndeliverableTitle: string
   emailUndeliverableHint: string
   emailConfirmed: string
+  detailsName: string
+  detailsNameOptional: string
+  detailsEmail: string
+  detailsEmailOptional: string
+  detailsNameInvalid: string
+  detailsEmailInvalid: string
+  detailsSave: string
+  detailsSkip: string
+  detailsFailed: string
+  detailsLimited: string
 }
 
 export const defaultYuvaChatLabels: YuvaChatLabels = {
   title: "Chat with us",
   online: "Online",
   away: "Away",
+  awayToday: (time) => `We're away. Back today at ${time}`,
+  awayTomorrow: (time) => `We're away. Back tomorrow at ${time}`,
+  awayWeekday: (weekday, time) => `We're away. Back ${weekday} at ${time}`,
+  awayDate: (date, time) => `We're away. Back ${date} at ${time}`,
   repliesWithin: (minutes) => `Usually replies in ${minutes} min`,
   onlineReplies: "Online · replies in minutes",
   repliesHours: "Usually replies in a few hours",
@@ -82,6 +107,7 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   conversations: "Conversations",
   newConversation: "New conversation",
   noConversations: "No conversations yet",
+  conversationRemoved: "This conversation is no longer available.",
   noConversationsHint: "Start one and we will answer here.",
   loadMore: "Show more",
   conversationFallback: "Conversation",
@@ -99,6 +125,7 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   sendFailed: "Not sent",
   remove: "Remove",
   download: "Download",
+  removed: "This message was removed",
   typing: (name) => `${name} is typing`,
   typingSomeone: "Typing",
   jumpToLatest: (unread) => (unread > 0 ? `${unread} new, jump to latest` : "Jump to latest"),
@@ -110,7 +137,11 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   rated: "Thanks for your feedback.",
   placeholder: "Write a message",
   attach: "Attach a file",
+  dropFiles: "Drop files to attach",
   screenshot: "Take a screenshot",
+  fileTooLarge: (name, limit) => `${name} is too large. The limit is ${limit}.`,
+  fileTypeNotAccepted: (name) => `${name} is not an accepted file type.`,
+  tooManyFiles: (max) => `You can attach up to ${max} files.`,
   send: "Send",
   enterKey: "Enter",
   toSend: "to send",
@@ -127,9 +158,20 @@ export const defaultYuvaChatLabels: YuvaChatLabels = {
   emailChange: "Change address",
   emailResend: "Send again",
   emailResent: "Sent again.",
+  emailLimited: "We couldn't send the confirmation now. Try again later.",
   emailUndeliverableTitle: "We couldn't reach {address}",
   emailUndeliverableHint: "That address doesn't accept mail. Check it for a typo.",
   emailConfirmed: "Replies will also reach {address}",
+  detailsName: "Your name",
+  detailsNameOptional: "Your name (optional)",
+  detailsEmail: "E-mail address",
+  detailsEmailOptional: "E-mail address (optional)",
+  detailsNameInvalid: "Enter your name.",
+  detailsEmailInvalid: "Enter a valid e-mail address.",
+  detailsSave: "Save",
+  detailsSkip: "Skip",
+  detailsFailed: "Could not save your details. Try again.",
+  detailsLimited: "Too many attempts. Wait a moment and try again.",
 }
 
 export function chatErrorText(error: unknown, labels: YuvaChatLabels): string {
@@ -203,11 +245,39 @@ export function linkParts(body: string): { text: string; href?: string }[] {
   return parts
 }
 
+function awayLine(opensAt: string, labels: YuvaChatLabels, locale?: string): string | null {
+  const at = new Date(opensAt)
+  const now = new Date()
+  if (!(at.getTime() > now.getTime())) return null
+  const day = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime()
+  const days = Math.round((day(at) - day(now)) / 86_400_000)
+  const time = timeLabel(opensAt, locale)
+  if (days === 0) return labels.awayToday(time)
+  if (days === 1) return labels.awayTomorrow(time)
+  if (days <= 6) return labels.awayWeekday(new Intl.DateTimeFormat(locale, { weekday: "long" }).format(at), time)
+  const date = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    year: at.getFullYear() === now.getFullYear() ? undefined : "numeric",
+  }).format(at)
+  return labels.awayDate(date, time)
+}
+
 export function statusLine(
-  inbox: { presence?: { available: boolean }; expected_reply_minutes?: number } | null,
-  labels: YuvaChatLabels
+  inbox: {
+    open_now?: boolean
+    opens_at?: string
+    presence?: { available: boolean }
+    expected_reply_minutes?: number
+  } | null,
+  labels: YuvaChatLabels,
+  locale?: string
 ): string | null {
   if (!inbox) return null
+  if (inbox.open_now === false && inbox.opens_at) {
+    const line = awayLine(inbox.opens_at, labels, locale)
+    if (line) return line
+  }
   if (inbox.presence?.available) return labels.onlineReplies
   const minutes = inbox.expected_reply_minutes
   if (minutes) {
@@ -216,6 +286,32 @@ export function statusLine(
   }
   return inbox.presence ? labels.away : null
 }
+
+type YuvaChatNeed = "optional" | "required"
+
+export interface YuvaChatAsk {
+  name?: YuvaChatNeed
+  email?: YuvaChatNeed
+  before: boolean
+  required: boolean
+}
+
+export function askFor(inbox: ClientInbox | null, contact: ClientContact | null): YuvaChatAsk | null {
+  const settings = inbox?.chat.pre_chat
+  if (!settings || !contact || contact.identified) return null
+  const need = (field: YuvaChatNeed | "off", known?: string) => (field === "off" || known ? undefined : field)
+  const name = need(settings.name, contact.name)
+  const email = need(settings.email, contact.email ?? contact.typed_email)
+  if (!name && !email) return null
+  return {
+    name,
+    email,
+    before: settings.timing === "before_first_message",
+    required: name === "required" || email === "required",
+  }
+}
+
+export const isEmail = (value: string): boolean => /^[^\s@]+@[^\s@]+$/.test(value)
 
 export function withAddress(template: string, address: string): (string | { address: string })[] {
   const [before = "", ...rest] = template.split("{address}")
@@ -226,3 +322,36 @@ export function withAddress(template: string, address: string): (string | { addr
   }
   return parts
 }
+
+export const maxFiles = 10
+
+export const carriesFiles = (transfer: DataTransfer | null): transfer is DataTransfer =>
+  transfer?.types.includes("Files") ?? false
+
+export interface YuvaAttachmentLimits {
+  max_bytes: number
+  types: string[]
+}
+
+export function attachmentLimits(inbox: unknown): YuvaAttachmentLimits | null {
+  const value = (inbox as { attachments?: Partial<YuvaAttachmentLimits> } | null)?.attachments
+  if (!value || typeof value.max_bytes !== "number" || !Array.isArray(value.types)) return null
+  return { max_bytes: value.max_bytes, types: value.types }
+}
+
+export function allowsType(limits: YuvaAttachmentLimits, type: string): boolean {
+  const value = type.toLowerCase()
+  return limits.types.some((entry) => entry === value || (entry.endsWith("/*") && value.startsWith(entry.slice(0, -1))))
+}
+
+export function fileProblem(
+  limits: YuvaAttachmentLimits,
+  file: { size: number; type: string }
+): "size" | "type" | null {
+  if (!allowsType(limits, file.type)) return "type"
+  return file.size > limits.max_bytes ? "size" : null
+}
+
+export const canAttach = (limits: YuvaAttachmentLimits): boolean => limits.types.length > 0
+
+export const acceptAttribute = (limits: YuvaAttachmentLimits): string => limits.types.join(",")

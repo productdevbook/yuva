@@ -57,12 +57,15 @@ export function Articles({
   const needle = useDebounced(q.trim(), 300)
   const asked = params.get("state")
   const state: State | undefined = asked === "draft" || asked === "published" || asked === "changed" ? asked : undefined
+  const readers = params.get("readers")
+  const visibility = readers === "public" || readers === "internal" ? readers : undefined
   const collection = params.get("collection") ?? ""
   const articles = useHelpArticles(center.id, {
     q: needle || undefined,
     collection_id: collection || undefined,
     locale: state && main,
     state,
+    visibility,
   })
   const rank = orderOf(collections)
   const grouped = !needle && !collection && collections.length > 0
@@ -73,7 +76,7 @@ export function Articles({
   const list = useRows({
     title: t`Articles`,
     rows: items,
-    scope: `${center.id}|${needle}|${state}|${collection}`,
+    scope: `${center.id}|${needle}|${state}|${visibility}|${collection}`,
     selectable: () => true,
     to: (a) => at(`/knowledge/${center.id}/articles/${a.id}`, { locale: main }),
   })
@@ -83,7 +86,7 @@ export function Articles({
     title: t`Articles`,
     actions: [{ id: "help-search", label: search, run: () => input.current?.focus() }],
   })
-  const narrowed = !!q || !!state || !!collection
+  const narrowed = !!q || !!state || !!visibility || !!collection
   const blank = !!articles.data && items.length === 0 && !narrowed
   const { articles: all, published_articles: published } = center.counts
   if (articles.error && !articles.data)
@@ -126,19 +129,33 @@ export function Articles({
           />
         }
         side={
-          collections.length > 0 && (
+          <>
             <div className="w-44">
               <PickSelect
-                label={t`Collection`}
-                value={collection || ANY}
+                label={t`Who can read this`}
+                value={visibility ?? ANY}
                 options={[
-                  [ANY, t`Every collection`],
-                  ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
+                  [ANY, t`Public and internal`],
+                  ["public", t`Public`],
+                  ["internal", t`Internal`],
                 ]}
-                onChange={(v) => set({ collection: v === ANY ? "" : v })}
+                onChange={(v) => set({ readers: v === ANY ? "" : v })}
               />
             </div>
-          )
+            {collections.length > 0 && (
+              <div className="w-44">
+                <PickSelect
+                  label={t`Collection`}
+                  value={collection || ANY}
+                  options={[
+                    [ANY, t`Every collection`],
+                    ...collections.map((c): [string, string] => [c.id, collectionName(c, ...prefer)]),
+                  ]}
+                  onChange={(v) => set({ collection: v === ANY ? "" : v })}
+                />
+              </div>
+            )}
+          </>
         }
         foot={
           <Trans>
@@ -151,7 +168,7 @@ export function Articles({
           <EmptyPage
             title={<Trans>No article matches.</Trans>}
             action={
-              <Button variant="outline" onClick={() => set({ q: "", state: "", collection: "" })}>
+              <Button variant="outline" onClick={() => set({ q: "", state: "", readers: "", collection: "" })}>
                 <Trans>Clear the filters</Trans>
               </Button>
             }

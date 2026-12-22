@@ -42,6 +42,12 @@ const chatApps = await chunk("src/apps/apps.ts", "yuva-chat-apps", {
 
 const chatBubble = await chunk("src/panel/bubble.ts", "yuva-chat-bubble")
 
+const chatProactive = await chunk("src/panel/proactive.ts", "yuva-chat-proactive", {
+  YUVA_PANEL_LOCALES: JSON.stringify(
+    JSON.stringify(panelLocales, (_, path) => (typeof path === "string" ? path.replace(/^widget\//, "./") : path))
+  ),
+})
+
 const define = {
   "process.env.NODE_ENV": '"production"',
   YUVA_VERSION: JSON.stringify(pkg.version),
@@ -49,6 +55,7 @@ const define = {
   YUVA_SUBSCRIBE_CLIENT: JSON.stringify(subscribeClient),
   YUVA_CHAT_APPS: JSON.stringify(chatApps),
   YUVA_CHAT_BUBBLE: JSON.stringify(chatBubble),
+  YUVA_CHAT_PROACTIVE: JSON.stringify(chatProactive),
   YUVA_PANEL_LOCALES: JSON.stringify(JSON.stringify(panelLocales)),
 }
 
@@ -163,6 +170,7 @@ for (const name of [
   subscribeClient,
   chatApps,
   chatBubble,
+  chatProactive,
   "esm/index.js",
   "esm/chat.js",
   "esm/docs.js",

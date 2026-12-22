@@ -2,10 +2,13 @@
 
 import * as React from "react"
 import { ChevronRightIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
-import type { ClientHelpArticleSummary, IdentityTokenSource, YuvaClient } from "useyuva"
+import { ApiError, type ClientHelpArticleSummary, type IdentityTokenSource, type YuvaClient } from "useyuva"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useYuvaHelp, useYuvaHelpArticle, type YuvaHelpState } from "@/hooks/use-yuva-help"
+import { Textarea } from "@/components/ui/textarea"
+import { useYuvaHelp, useYuvaHelpArticle, type YuvaHelpCommentState, type YuvaHelpState } from "@/hooks/use-yuva-help"
 import { cn } from "@/lib/utils"
 import { useYuvaHelpLabels, type YuvaHelpLabels } from "@/lib/yuva-help-utils"
 
@@ -34,6 +37,93 @@ const prose = cn(
   "[&_ul]:mb-3 [&_ul]:list-disc [&_ul]:ps-5"
 )
 
+function commentError(error: unknown, labels: YuvaHelpLabels): string {
+  if (error instanceof ApiError && error.status === 429) return labels.rateLimited
+  if (error instanceof ApiError && error.code === "network") return labels.offline
+  return labels.commentFailed
+}
+
+function CommentForm({
+  comment,
+  labels,
+  hidden,
+}: {
+  comment: YuvaHelpCommentState
+  labels: YuvaHelpLabels
+  hidden: boolean
+}) {
+  const id = React.useId()
+  const [body, setBody] = React.useState("")
+  const [email, setEmail] = React.useState("")
+  const [invalid, setInvalid] = React.useState(false)
+  const address = React.useRef<HTMLInputElement>(null)
+  const busy = comment.status === "sending"
+
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault()
+    if (busy || !body.trim()) return
+    if (address.current && !address.current.checkValidity()) {
+      setInvalid(true)
+      address.current.focus()
+      return
+    }
+    void comment.send(body.trim(), comment.asksEmail ? email.trim() : undefined)
+  }
+
+  return (
+    <form noValidate hidden={hidden} aria-busy={busy} onSubmit={submit} className={cn(!hidden && "grid w-full gap-3")}>
+      <div className="grid gap-1.5">
+        <Label htmlFor={`${id}-body`}>{labels.commentLabel}</Label>
+        <Textarea
+          id={`${id}-body`}
+          dir="auto"
+          rows={3}
+          maxLength={2000}
+          value={body}
+          readOnly={busy}
+          aria-describedby={`${id}-hint`}
+          onChange={(event) => setBody(event.target.value)}
+        />
+        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+          {labels.commentHint}
+        </p>
+      </div>
+      {comment.asksEmail && (
+        <div className="grid gap-1.5">
+          <Label htmlFor={`${id}-email`}>{labels.commentEmail}</Label>
+          <Input
+            ref={address}
+            id={`${id}-email`}
+            type="email"
+            autoComplete="email"
+            value={email}
+            readOnly={busy}
+            aria-invalid={invalid}
+            aria-describedby={invalid ? `${id}-invalid` : undefined}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              setInvalid(false)
+            }}
+          />
+          {invalid && (
+            <p id={`${id}-invalid`} role="alert" className="text-destructive">
+              {labels.invalidEmail}
+            </p>
+          )}
+        </div>
+      )}
+      {comment.status === "failed" && (
+        <p role="alert" className="text-destructive">
+          {commentError(comment.error, labels)}
+        </p>
+      )}
+      <Button type="submit" size="sm" disabled={busy || !body.trim()} className="justify-self-start">
+        {busy ? labels.commentSending : comment.status === "failed" ? labels.retry : labels.commentSend}
+      </Button>
+    </form>
+  )
+}
+
 export function YuvaHelpArticle({
   id,
   server,
@@ -57,7 +147,7 @@ export function YuvaHelpArticle({
     locale,
   })
   const help = shared ?? own
-  const { article, loading, error, rating, rate, reload } = useYuvaHelpArticle(help, id)
+  const { article, loading, error, rating, rate, comment, reload } = useYuvaHelpArticle(help, id)
   const [failed, setFailed] = React.useState(false)
   const body = React.useRef<HTMLDivElement>(null)
 
@@ -86,6 +176,7 @@ export function YuvaHelpArticle({
       </div>
     )
 
+  const sent = rating === "down" && comment.status === "sent"
   const choose = (value: "up" | "down") => {
     setFailed(false)
     rate(value, search).catch(() => setFailed(true))
@@ -128,8 +219,13 @@ export function YuvaHelpArticle({
             {labels.no}
           </Button>
         </div>
-        {rating && !failed && <span className="text-muted-foreground">{labels.thanks}</span>}
+        <span role="status" className="text-muted-foreground">
+          {rating && !failed && (sent ? labels.commentSent : labels.thanks)}
+        </span>
         {failed && <span className="text-destructive">{labels.loadError}</span>}
+        {comment.status !== "sent" && (
+          <CommentForm key={article.id} comment={comment} labels={labels} hidden={!comment.available} />
+        )}
       </div>
       {article.related.length > 0 && (
         <section className="flex flex-col gap-2">

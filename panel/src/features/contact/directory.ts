@@ -41,6 +41,7 @@ export function useDirectory() {
   const people = useMemo(() => query.data?.pages.flatMap((p) => p.items) ?? [], [query.data])
   const filters = [
     ...CHECKS.filter((f) => value(f) === "1"),
+    ...(matching.tag_id ? ["tag_id"] : []),
     ...Object.keys(matching).filter((k) => k.startsWith("attribute.")),
   ]
   const { error } = query

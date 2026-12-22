@@ -39,6 +39,10 @@ export function refused(c: ListImportCounts) {
   return REFUSALS.reduce((n, k) => n + c[k], 0)
 }
 
+export function hasErrorRows(c: ListImportCounts) {
+  return refused(c) + c.not_tagged > 0
+}
+
 export function useListImports(listId: string) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({

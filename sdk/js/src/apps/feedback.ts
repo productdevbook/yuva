@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro"
-import { ApiError } from "../client/api"
+import { failureOf } from "../client/api"
 import { acceptAttribute, allowsType, canAttach, fileProblem } from "../attachments"
 import { canCapture, captureScreen } from "../panel/capture"
 import { el, fileSize, iconButton, limitSize, textButton } from "../panel/helpers"
@@ -93,7 +93,7 @@ export function feedbackApp(context: AppContext, t: Translate, root: HTMLElement
       phase = "sent"
     } catch (failure) {
       phase = "form"
-      const status = failure instanceof ApiError ? failure.status : 0
+      const { status, code } = failureOf(failure)
       error =
         status === 413
           ? t(msg`The file is too large.`)
@@ -101,7 +101,7 @@ export function feedbackApp(context: AppContext, t: Translate, root: HTMLElement
             ? t(msg`This file type is not accepted.`)
             : status === 429
               ? t(msg`Too many attempts. Wait a moment and try again.`)
-              : failure instanceof ApiError && failure.code === "network"
+              : code === "network"
                 ? t(msg`You seem to be offline.`)
                 : t(msg`Could not send. Try again.`)
     }

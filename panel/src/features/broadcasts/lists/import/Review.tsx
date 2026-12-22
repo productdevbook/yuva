@@ -13,13 +13,25 @@ import type { ListImport, ListImportCounts } from "@/lib/api"
 export function Counts({ rows, refusals }: { rows: [label: string, value: number][]; refusals?: ListImportCounts }) {
   const text = useImportText()
   const num = useNumber()
+  const { t } = useLingui()
+  const unknown = refusals?.unknown_tags ?? 0
+  const untagged = refusals?.not_tagged ?? 0
   const all = [
     ...rows,
     ...(refusals ? REFUSALS.map((k): [string, number] => [text.refusal[k], refusals[k]]).filter(([, n]) => n > 0) : []),
+    ...(untagged > 0
+      ? [[t`Imported without tags, contact not visible to whoever started it`, untagged] as [string, number]]
+      : []),
+    ...(unknown > 0 ? [[t`Unknown tag names, ignored`, unknown] as [string, number]] : []),
   ]
   return (
     <div className="max-w-160 tabular-nums">
       <Facts end rows={all.map(([label, n]) => [label, num(n)])} />
+      {unknown > 0 && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          <Trans>Only tags that exist in Settings under People tags are added.</Trans>
+        </p>
+      )}
     </div>
   )
 }

@@ -3,9 +3,11 @@ import {
   AtSignIcon,
   BellIcon,
   BlocksIcon,
+  BotIcon,
   BugIcon,
   CircleUserRoundIcon,
   ClockIcon,
+  FileDownIcon,
   ImportIcon,
   KeyRoundIcon,
   LayoutGridIcon,
@@ -19,6 +21,7 @@ import {
   SignatureIcon,
   MessagesSquareIcon,
   TagIcon,
+  TagsIcon,
   UserRoundIcon,
   UsersIcon,
   WandSparklesIcon,
@@ -27,6 +30,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import { useAi } from "@/features/settings/ai/queries"
+import { ApiError } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
 type Part = { key: string; label: string; to: string; icon: LucideIcon; hidden?: boolean }
@@ -36,6 +41,8 @@ export type SettingsArea = { key: string; label: string; parts: Part[] }
 export function useSettingsAreas(): SettingsArea[] {
   const { t } = useLingui()
   const { canManage, isOwner } = useSession()
+  const { error } = useAi()
+  const noAi = error instanceof ApiError && error.status === 404
   const areas: SettingsArea[] = [
     {
       key: "products",
@@ -51,8 +58,14 @@ export function useSettingsAreas(): SettingsArea[] {
         { key: "macros", label: t`Macros`, to: "/settings/macros", icon: WandSparklesIcon },
         { key: "automation", label: t`Rules`, to: "/settings/automation", hidden: !canManage, icon: WorkflowIcon },
         { key: "sla", label: t`Reply times`, to: "/settings/sla", hidden: !canManage, icon: ClockIcon },
+        { key: "people-tags", label: t`People tags`, to: "/settings/people-tags", hidden: !canManage, icon: TagsIcon },
         { key: "fields", label: t`Fields`, to: "/settings/fields", hidden: !canManage, icon: LayoutGridIcon },
       ],
+    },
+    {
+      key: "ai",
+      label: t`AI agent`,
+      parts: [{ key: "ai", label: t`AI agent`, to: "/settings/ai", hidden: noAi, icon: BotIcon }],
     },
     {
       key: "team",
@@ -86,6 +99,7 @@ export function useSettingsAreas(): SettingsArea[] {
       parts: [
         { key: "workspace", label: t`General`, to: "/settings/workspace", icon: SettingsIcon },
         { key: "migrations", label: t`Imports`, to: "/settings/migrations", hidden: !canManage, icon: ImportIcon },
+        { key: "exports", label: t`Exports`, to: "/settings/exports", hidden: !canManage, icon: FileDownIcon },
         { key: "sso", label: t`Single sign-on`, to: "/settings/sso", hidden: !isOwner, icon: ShieldCheckIcon },
         { key: "audit-log", label: t`Audit log`, to: "/settings/audit-log", hidden: !isOwner, icon: ScrollTextIcon },
       ],

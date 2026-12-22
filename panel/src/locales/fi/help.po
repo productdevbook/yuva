@@ -193,6 +193,10 @@ msgstr "Artikkelit, jotka asiakkaasi lukevat ennen kuin kirjoittavat sinulle."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Artikkelit, jotka asiakkaasi lukevat ennen kuin kirjoittavat sinulle. Mitään ei ole vielä julkista."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Kysy ”ei”-vastauksen jälkeen, mitä puuttui"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Kello"
@@ -272,6 +276,15 @@ msgstr "Kokoelmat"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Kokoelmat ryhmittelevät artikkelit, jotta kävijät voivat selata. Artikkelit voivat olla myös ilman kokoelmaa."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Kommentit"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Kommentit: {shown}. Avaa postilaatikossa"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Luo kokoelma"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Luo ohjekeskus"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Julkaisun jälkeen asiakkaat löytävät sen julkiselta sivulta, widgetistä ja sovelluksestasi."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Asiakkaat eivät enää näe tätä artikkelia."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Jokainen haku löysi jotakin."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Kaikki käännökset, niiden versiot ja laskurit poistetaan."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Kaikki"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Miten nollaan salasanani?"
 msgid "Icon"
 msgstr "Kuvake"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Kuvien osoitteita ei voi arvata, mutta ne eivät ole yksityisiä: kuka tahansa, jolla on osoite, voi avata kuvan."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Tuo"
@@ -518,6 +547,11 @@ msgstr "Viimeisen 30 päivän aikana {share} äänestäneistä lukijoista piti s
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Sisällä"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Sisäinen"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "Logon URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Posti"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Tee julkiseksi"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Yksi polku riviä kohti. Chat-widget ehdottaa tätä artikkelia siellä.
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Vain {0} lukijoista piti sitä hyödyllisenä. Lukijat kirjoittivat sinulle heti sen luettuaan."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Vain tiimillesi?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Sen lukevat vain tiimin jäsenet, jotka näkevät tämän postilaatikon. Sitä ei voi lähettää asiakkaalle."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Avaa sivusto"
@@ -702,6 +748,10 @@ msgstr "Avaa sivusto"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Avataanko kaikille?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Pistoke"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Artikkelin esikatselu"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Julkinen"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Julkiset ja sisäiset"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Luettu, ei keskustelua"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Lukijat näkevät julkaistun kopion, kunnes julkaiset muutokset."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Lukijat, jotka vastaavat ”ei”, voivat kirjoittaa kommentin. Se saapuu postilaatikkoon palautteena."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Ehdota sivuilla"
 msgid "Team"
 msgstr "Tiimi"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Vain tiimi"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Luonnos on sama kuin julkaistu kopio."
@@ -961,9 +1027,17 @@ msgstr "Tämän siirron vain luku -kirjautumista käytetään uudelleen."
 msgid "This article"
 msgstr "Tämä artikkeli"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Artikkeli on julkaistu, joten vain julkaisuoikeuden omaavat jäsenet voivat muuttaa tätä."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Tämä artikkeli on liian pitkä vertailtavaksi tässä."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Tästä artikkelista tulee julkinen."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Mitä lukijat tekivät"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Mitä kävijät lukevat"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Kuka voi lukea tämän"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

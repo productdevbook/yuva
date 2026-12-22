@@ -100,7 +100,7 @@ export function YuvaChat({
 
   const inbox = chat.inbox
   const presence = inbox?.presence
-  const status = statusLine(inbox, labels)
+  const status = statusLine(inbox, labels, locale)
   const name = inbox?.name ?? labels.title
 
   return (

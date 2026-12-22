@@ -65,6 +65,10 @@ msgstr "변경 내역을 삭제했습니다"
 msgid "Choose a picture"
 msgstr "이미지 선택"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "이 편지함의 공개 리스트 중 구독 페이지가 켜져 있고 보낼 수 있는 채널이 있는 것을 선택하세요."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "필터 지우기"
@@ -237,6 +241,10 @@ msgstr "새로 만들기"
 msgid "New post"
 msgstr "새 게시물"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "이 편지함에는 구독 페이지가 있는 리스트가 아직 없습니다."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "일치하는 글이 없습니다."
@@ -248,6 +256,10 @@ msgstr "아직 알린 내용이 없습니다"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "레이블 1~3개입니다."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "리스트 열기"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "상태"
 msgid "Submit draft"
 msgstr "초안 제출"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "이메일 구독 리스트"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "구독자: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "이 항목을 예약한 API 키가 취소되었습니다."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "예약한 멤버가 더 이상 게시할 수 없을 수 있습니다."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "이 리스트의 구독 페이지를 지금 사용할 수 없어 공개 페이지에서 링크가 숨겨집니다."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "공개 페이지에서 이 리스트의 구독 페이지로 연결됩니다."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

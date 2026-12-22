@@ -10,8 +10,8 @@ import { ProductMark } from "@/components/ProductMark"
 import { RowSkeletons } from "@/components/RowSkeletons"
 import { AttentionCard, Card, CardBody, CardFoot, CardHeading, CardRow } from "@/components/SettingsCard"
 import { Button } from "@/components/ui/button"
-import { channelFix, channelState, channelTabLink, needsAttention } from "@/features/settings/products/channelState"
-import { ChannelStateBadge, ChannelSummary } from "@/features/settings/products/ChannelText"
+import { channelFix, channelState, channelTabLink } from "@/features/settings/products/channelState"
+import { ChannelStateBadge, ChannelSummary, SendingFailure } from "@/features/settings/products/ChannelText"
 import { useInboxChannels, useLinkMailbox } from "@/features/settings/products/inboxQueries"
 import type { Channel, Inbox } from "@/lib/api"
 import { managesInbox, readsMailbox } from "@/lib/mailbox"
@@ -190,10 +190,24 @@ export function ProductChannels({ inbox }: { inbox: Inbox }) {
   const linked =
     product?.id === inbox.id ? lists.filter((x) => x.inbox.id !== inbox.id && productOf([product], x.inbox.id)) : []
   const manages = canManage && managesInbox(inbox, true)
-  const bad = channels?.find(needsAttention)
+  const bad = channels?.find((ch) => channelState(ch) !== "ok")
   const name = inbox.name
   return (
     <>
+      {channels?.map((ch) => (
+        <SendingFailure
+          key={ch.id}
+          ch={ch}
+          named
+          action={
+            manages && (
+              <LinkButton size="sm" className="max-sm:h-10" to={channelTabLink(ch, "replies")}>
+                <Trans>Fix</Trans>
+              </LinkButton>
+            )
+          }
+        />
+      ))}
       {bad && manages && <Problem ch={bad} />}
       <Card bare>
         {channels === undefined ? (

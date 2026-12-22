@@ -1,12 +1,14 @@
 import { msg } from "@lingui/core/macro"
-import type {
-  ClientHelp,
-  ClientHelpArticle,
-  ClientHelpArticleSummary,
-  ClientHelpCollectionDetail,
-  ClientHelpSearchResults,
-  HelpHighlight,
-  PageRating,
+import { randomId } from "../client/client"
+import {
+  failureOf,
+  type ClientHelp,
+  type ClientHelpArticle,
+  type ClientHelpArticleSummary,
+  type ClientHelpCollectionDetail,
+  type ClientHelpSearchResults,
+  type HelpHighlight,
+  type PageRating,
 } from "../client/api"
 import { el, searchField, textButton } from "../panel/helpers"
 import { focusKeeper } from "../panel/focus"
@@ -21,7 +23,17 @@ interface Loaded<T> {
   failed?: boolean
 }
 
+interface Comment {
+  text: HTMLTextAreaElement
+  email: HTMLInputElement
+  send: HTMLButtonElement
+  phase: "form" | "sending" | "failed" | "sent"
+  error: string
+  client_id: string
+}
+
 const minQuery = 2
+const maxComment = 2000
 const unsafe = "script, style, iframe, object, embed, form, link, meta, base"
 
 function pageUrl(): string | undefined {
@@ -70,6 +82,7 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
   const { client, locale } = context
   const help = client.help
   const reactions = new Map<string, PageRating>()
+  const comments = new Map<string, Comment>()
   const collections = new Map<string, Loaded<ClientHelpCollectionDetail>>()
   const articles = new Map<string, Loaded<ClientHelpArticle>>()
   const stack: Screen[] = []
@@ -82,6 +95,7 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
   let timer: ReturnType<typeof setTimeout> | undefined
   let sequence = 0
   let destroyed = false
+  let drawn: Screen | null = null
   const focus = focusKeeper(root)
 
   const field = searchField(
@@ -245,12 +259,123 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
     const previous = reactions.get(item.id)
     if (previous === rating) return
     reactions.set(item.id, rating)
+    if (rating === "down" && !center.data) void loadCenter()
     render()
     void help.react(item.id, { rating, previous, locale: item.locale, search }).catch(() => {
       if (previous) reactions.set(item.id, previous)
       else reactions.delete(item.id)
       render()
     })
+  }
+
+  function commentOf(id: string): Comment {
+    const known = comments.get(id)
+    if (known) return known
+    const text = el("textarea", "field")
+    text.rows = 3
+    text.dir = "auto"
+    text.maxLength = maxComment
+    text.dataset.key = "comment"
+    const email = el("input", "field")
+    email.type = "email"
+    email.autocomplete = "email"
+    email.dataset.key = "comment-email"
+    const send = el("button", "primary")
+    send.type = "submit"
+    send.dataset.key = "comment-send"
+    const comment: Comment = { text, email, send, phase: "form", error: "", client_id: randomId() }
+    for (const input of [text, email])
+      input.addEventListener("input", () => {
+        comment.client_id = randomId()
+        send.disabled = text.value.trim() === ""
+        if (!comment.error) return
+        comment.phase = "form"
+        comment.error = ""
+        render()
+      })
+    comments.set(id, comment)
+    return comment
+  }
+
+  function takesComments(): boolean {
+    const { allow_anonymous } = context.inbox.chat
+    return !!center.data?.center.comments && (allow_anonymous || !!client.session?.contact.identified)
+  }
+
+  function knownAddress(): string | undefined {
+    const contact = client.session?.contact
+    return contact?.email ?? contact?.typed_email
+  }
+
+  async function sendComment(item: ClientHelpArticle, comment: Comment): Promise<void> {
+    const body = comment.text.value.trim()
+    if (comment.phase === "sending" || !body) return
+    const known = knownAddress()
+    const email = known ? "" : comment.email.value.trim()
+    if (email && !comment.email.checkValidity()) {
+      comment.error = t(msg`Enter a valid e-mail address.`)
+      render()
+      comment.email.focus({ preventScroll: true })
+      return
+    }
+    comment.phase = "sending"
+    comment.error = ""
+    render()
+    try {
+      const result = await client.sendFeedback({
+        body,
+        help_article_id: item.id,
+        locale: item.locale,
+        email: email || undefined,
+        allow_email: !!(known || email),
+        client_id: comment.client_id,
+      })
+      comment.phase = "sent"
+      if (!destroyed) context.created(result)
+    } catch (failure) {
+      comment.phase = "failed"
+      const { status, code } = failureOf(failure)
+      comment.error =
+        status === 429
+          ? t(msg`Too many attempts. Wait a moment and try again.`)
+          : code === "network"
+            ? t(msg`You seem to be offline.`)
+            : t(msg`Could not send. Try again.`)
+    }
+    render()
+  }
+
+  function commentForm(item: ClientHelpArticle): HTMLElement {
+    const comment = commentOf(item.id)
+    const { text, email, send, phase, error } = comment
+    const busy = phase === "sending"
+    const form = el("form", "form")
+    form.noValidate = true
+    form.setAttribute("aria-busy", String(busy))
+    form.addEventListener("submit", (event) => {
+      event.preventDefault()
+      void sendComment(item, comment)
+    })
+    const labelled = (label: string, input: HTMLElement) => {
+      const wrap = el("label", "ask-field")
+      wrap.append(el("span", "", label), input)
+      return wrap
+    }
+    text.readOnly = email.readOnly = busy
+    form.append(
+      labelled(t(msg`What was missing?`), text),
+      el("p", "note", t(msg`Do not include passwords or card numbers.`))
+    )
+    if (!knownAddress()) form.append(labelled(t(msg`Your e-mail, if you want an answer`), email))
+    if (error) {
+      const alert = el("p", "error", error)
+      alert.setAttribute("role", "alert")
+      form.append(alert)
+    }
+    send.textContent = busy ? t(msg`Sending…`) : phase === "failed" ? t(msg`Try again`) : t(msg`Send`)
+    send.disabled = busy || text.value.trim() === ""
+    form.append(send)
+    return form
   }
 
   function articleNodes(id: string, search?: string): Node[] {
@@ -278,7 +403,13 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
       group.append(button)
     }
     verdict.append(group)
-    if (given) verdict.append(el("p", "note", t(msg`Thanks for your feedback`)))
+    const sent = given === "down" && comments.get(item.id)?.phase === "sent"
+    if (given) {
+      const note = el("p", "note", sent ? t(msg`Thank you. The team will read it.`) : t(msg`Thanks for your feedback`))
+      note.setAttribute("role", "status")
+      verdict.append(note)
+    }
+    if (given === "down" && !sent && takesComments()) verdict.append(commentForm(item))
     nodes.push(verdict)
 
     if (item.related.length > 0) nodes.push(list(`02 — ${t(msg`Related articles`)}`, item.related))
@@ -296,8 +427,10 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
         ...(screen.kind === "collection" ? collectionNodes(screen.id) : articleNodes(screen.id, screen.search))
       )
     }
+    const top = drawn === screen && screen.kind === "article" ? root.scrollTop : 0
+    drawn = screen
     focus.draw(() => root.replaceChildren(...nodes))
-    root.scrollTop = 0
+    root.scrollTop = top
   }
 
   function go(next: Screen): void {

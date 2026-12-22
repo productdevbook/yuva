@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# makale} other {# makale}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# atanmış görüşme} other {# atanmış görüşme}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# ek} other {# ek}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} sizi {role} olarak davet etti. Davet {until} tarihine kadar geçerl
 msgid "{by} over"
 msgstr "{by} gecikme"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} önbellekten"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} konuşma geldi, {finished} konuşma tamamlandı."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Konuşma yok.} one {# konuşma.} other {# ko
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# konuşma} other {# konuşma}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# posta kutusu} other {# posta kutusu}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# mesaj} other {# mesaj}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {biri {match} koşuluna uymaya başladıktan # dak
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {En eskisi # dakikadır bekliyor.} other {En eskisi # dakikadır bekliyor.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Bu istek # dakika daha geçerli.} other {Bu istek # dakika daha geçerli.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "{n} e-postanın yıldızı kaldırıldı"
 msgid "{n} waiting for the customer"
 msgstr "{n} konuşma müşteriden yanıt bekliyor"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · artık yok"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} her zaman açık sayılır; sohbet penceresi hiçbir zaman uzakta olduğunuzu söylemez."
@@ -1413,6 +1428,10 @@ msgstr "{name} kişisel posta kutularına sahip. Her biri için ne olacağına k
 msgid "{name} paused itself"
 msgstr "{name} kendini duraklattı"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} anahtarı reddediyor"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} senden önce yanıtladı."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# satır dışarıda bırakılır.} other {# satır d
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} çalışmıyor"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {Temsilci # bölümde arıyor} other {Temsilci # bölümde arıyor}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{all} alıcıdan {sent} tamamlandı"
 msgid "{shown} of {all} shown"
 msgstr "{all} içinden {shown} gösteriliyor"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}, {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# kişi} other {# kişi}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · başka bir dosya seçin"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} konuşmanın süresi dolmak üzere"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{month} ayında {whole} bütçenin {spent} kadarı harcandı"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "Şimdiye kadar {spent} harcandı. Bütçe bitince yapay zekâ temsilcisi {day} tarihine kadar durur."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} kapatıldı"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} açık"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "Toplam {total}, Yuva’nın kendi hesabına göre."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} / {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} / {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# konuşmaya kimse atanmadı} other {# konuşmaya kimse atanmadı}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# makale henüz okunmadı.} other {# makale henüz okunmadı.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Oturum açamayan bir istemci, API anahtarını <0>Authorization: Bearer<
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Oturum açamayan bir istemci, API anahtarını <0>Authorization: Bearer</0> olarak gönderebilir. Anahtarı <1>API anahtarları</1> bölümünden oluşturun."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Bir koşul ya da kural tamamlanmadı. Tamamlanana kadar bu gönderilemez, sürdürülemez ve hedef kitle olarak kaydedilemez."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Microsoft 365 kuruluşunuzun bir Koşullu Erişim ilkesi bu oturum açmaya izin vermiyor. Yöneticinizden izin vermesini isteyin ya da bunun yerine posta kutusunun dışa aktarma dosyasını yükleyin."
@@ -2186,6 +2233,10 @@ msgstr "bir kişi"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Bir kişi değişti"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Bir kişi buradaki her kurala da uymalıdır. Günler bültenin saat dilimine göre sayılır."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "Bir kişi silindi"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Bir konuşma"
 
@@ -2266,6 +2318,10 @@ msgstr "Bir konuşma Çöp kutusuna taşındı"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Bir konuşma Çöp kutusundan geri alındı"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "Bir konuşmanın dökümü saatte 3 kez gönderilebilir. Daha sonra tekrar deneyin."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Bir mesaj teslim edilemedi"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Kişiden gelen bir mesaj ya da başka birinin yanıtı veya notu."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Bir mesaj en fazla 10 dosya alır, bu yüzden {from} içindeki dosyaların hepsi eklenmedi."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Bir mesaja en fazla 3 makale eklenebilir."
@@ -2550,6 +2610,12 @@ msgstr "Ürününüzün, müşterilerinizin güvendiği bir parçası."
 msgid "a passkey"
 msgstr "geçiş anahtarı"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Bir kişi etiketi silindi"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Her bileşenin yanında bir yüzde."
@@ -2589,6 +2655,10 @@ msgstr "Bir mülkte en fazla 20 huni olabilir. Önce birini silin."
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Yayınlanmış bir Yenilikler girdisi silindi"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Bir soru"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Adresi zaten bilinen bir kişiye ait olan satır o kişiye eklenir; adı
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Bunu bir kural gönderir, ancak metnini en son bir API anahtarı ya da bir temsilci kaydetti; bir sahip ya da yönetici kaydedene kadar bekletilir."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Bir kural, silinmiş ya da tıklama sayımı olmadan gönderilmiş bir bülten kullanıyor. Başka birini seçin."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Bir kural, silinmiş ya da biteli 400 günden fazla olmuş eski bir bülteni veya silinmiş bir kişi etiketini kullanıyor."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Kayıtlı bir dosya artık yok. Dosyayı kaldırın, sonra yanıtı veya makroyu yeniden ekleyin."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Zamanlanmış bir posta gönderilemedi"
@@ -2703,6 +2785,10 @@ msgstr "Bir imza sertifikasının süresi 30 gün içinde doluyor. Sağlayıcın
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Ertelenen bir konuşma geri döner"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "Bu taslağın bir kaynağı geri çekildi"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "1 ile 10.000.000 arasında bir tam sayı"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "Geri çekilen bir davetin bağlantısı çalışmaz. Kabul edilen davet bu listeden çıkar ve kişi Üyeler'de görünür."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Bir çalışma alanında en çok {MAX_TAGS} etiket olur. Artık kullanmadığınız birini silin."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Bir çalışma alanında en fazla 100 otomasyon kuralı olabilir. Önce birini silin."
@@ -2803,14 +2893,26 @@ msgstr "Çalışma alanı ekibinizi, gelen kutularınızı ve konuşmalarınız�
 msgid "A ZIP file with everything you hold about this person."
 msgstr "Bu kişi hakkında tuttuğunuz her şeyi içeren bir ZIP dosyası."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "Bir ZIP dosyası. Spam, çöp kutusu, kişisel posta kutuları ve taslaklar dışarıda kalır; eklerin yalnızca adı yer alır."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Hakkında"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "1.000 konuşma için yaklaşık {low} – {high}"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "tahminen {end} itibarıyla biter"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Tek bir makale hakkında"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Kabul edilen yanıt"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Etkinlik"
 msgid "Activity in a conversation I follow"
 msgstr "Takip ettiğim bir konuşmada hareket"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Etkinlik kuralları"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Ekle"
 
@@ -2951,6 +3061,7 @@ msgstr "Alan adı ekle"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Dil ekle"
 
@@ -2981,6 +3092,11 @@ msgstr "kişi ekle"
 msgid "Add a person"
 msgstr "Kişi ekle"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Proaktif mesaj ekle"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Ürün ekle"
@@ -2988,6 +3104,10 @@ msgstr "Ürün ekle"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Streamable HTTP aktarımıyla ve sunucu adresiyle uzak bir sunucu ekleyin. Birçok istemci şuna benzer bir yapılandırma kabul eder:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Kural ekle"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Not ekle"
 msgid "Add one so customers can write to {name}."
 msgstr "Müşterilerin {name} ürününe yazabilmesi için bir tane ekleyin."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Etiket ekle ya da çıkar"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Katılımcı ekle"
@@ -3159,6 +3284,11 @@ msgstr "Katılımcı ekle"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "İlk girişte kişileri ekle"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Kişi etiketi ekle"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Yanıt ekle"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Abone ekle"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Etiket ekle"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Metin ekle"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "{domain} alan adı tek oturum açma için eklendi"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Ürün başına, e-postayla gönderilen yanıtlarınızın sonuna eklenir. Sohbet yanıtlarında ve notlarda bulunmaz."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Yanıt eklendiğinde mesaja eklenir. Dosyalar hemen eklenir ve kaldırılır."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Ekleme ve çıkarma hemen geçerli olur; bir ekipte en fazla 500 üye olabilir."
@@ -3315,6 +3460,7 @@ msgstr "Ekleme ve çıkarma hemen geçerli olur; bir ekip en fazla 100 gelen kut
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "İzin tarihi"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "Yapay zekâ"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "Yapay zekâ temsilcisi"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Sekme arka plandayken beni uyar"
@@ -3539,6 +3697,10 @@ msgstr "Her şey yolunda"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Tüm içe aktarmalar"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Tüm gelen kutuları"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Bir e-posta adresi, telefon numarası ya da web adresi."
 msgid "an e-mailed code"
 msgstr "e-postayla gönderilen kod"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Düzenlenmiş bir taslak bekliyor. Önce onu gönderin ya da silin."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Belirteç alanı boş bırakılırsa mevcut belirteç korunur."
@@ -3890,6 +4056,14 @@ msgstr "Bir https görseli."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Bu yardım merkezinde zaten süren bir içe aktarma var."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Bir gelen kutusunda en çok {most} metin olabilir."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Bir gelen kutusunda en çok {MAX_SAVED} kayıtlı hedef kitle olur. Önce birini silin."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Bu alan adını önce başka bir sayfa doğruladı ve bir adı yalnızca
 msgid "Another person already has this e-mail address."
 msgstr "Bu e-posta adresi zaten başka bir kişide kayıtlı."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Bu gelen kutusunun başka bir kayıtlı hedef kitlesi bu adı kullanıyor."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Bu kısayolu başka bir kayıtlı yanıt zaten kullanıyor."
@@ -4069,6 +4247,10 @@ msgstr "Başka bir durum sayfası bu adresi kullanıyor."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Bu alan adını başka bir durum sayfası zaten doğruladı. Bir adı yalnızca tek sayfa tutabilir."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Bu adı başka bir etiket zaten kullanıyor."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Bu ada sahip başka bir ekip var."
 msgid "Another team already uses this handle."
 msgstr "Bu adı başka bir ekip zaten kullanıyor."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Bu çalışma alanında başka bir deneme sürüyor. Bitmesini bekleyin."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Bu sunucudaki başka bir çalışma alanı bu alan adını zaten doğruladı."
@@ -4098,6 +4284,10 @@ msgstr "Başka bir çalışma alanı {name} adresini doğruladı"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Başka bir çalışma alanı bu adresi daha sonra doğruladı"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Yanıt"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Kendi gelen kutularındaki konuşmaları yanıtlar."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Sahibi uzaktayken {name} adresine yazanları yanıtlar."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Kendi Claude ya da OpenAI anahtarınızla, yardım merkezinizden ve kendi metinlerinizden soruları yanıtlar."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Tümü"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API kanalı"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Doğrudan {address} adresine ulaştı, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Yönlendirme ile ulaştı, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Makale"
 
@@ -4441,6 +4640,10 @@ msgstr "Kişi ve bir listenin abonesi olarak"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Gönderildiği gibi"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Önce müşteriye sor"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "En fazla 20 kategori; kaldırılan bir kategorideki geri bildirimler, ka
 msgid "At most 20 conditions."
 msgstr "En fazla 20 koşul."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "En fazla 20 proaktif mesaj. Yenisini eklemek için birini silin."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "En fazla 200 karakter."
@@ -4738,6 +4946,10 @@ msgstr "En fazla 50 alan. Silinen bir alanın değerleri tüm konuşmalardan tem
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "En fazla 50 alan. Kişiler, silinen bir alanın değerlerini düz öznitelik olarak tutar."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "En fazla 50 dil."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Dosya ekle"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Dosya ekle"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Ekler"
@@ -4957,6 +5172,10 @@ msgstr "Kötü, sıfırın altında"
 msgid "Bcc"
 msgstr "Bcc"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Samimi ve kısa yaz. İadeyle ilgili her soruyu ekibe devret."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Sinyal"
@@ -4988,6 +5207,10 @@ msgstr "Bağlanmadan önce"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Göndermeden önce"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Okunuyor"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Bir posta kutusunun ya da destek masasının geçmişini getirin; Yuva k
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Bültenler onay gerektirir"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Bültenler bu adresleri atlar. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Onu kullanan bültenler kendi kopyalarını korur."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Etikete göre"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Dile göre"
 
@@ -5391,6 +5620,7 @@ msgstr "Gönderebilir"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Gönderebilir"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Hızı değiştir"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Bu yönlendirmeyi aşağıdaki adrese çevirin; böylece {address} adresine gelen e-postalar {provider} yerine Yuva'ya ulaşır."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Bütçeyi değiştir"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "{name} durumunu değiştir"
@@ -5690,6 +5925,7 @@ msgstr "Kanal anahtarı"
 msgid "Channel that cannot send"
 msgstr "Gönderim yapamayan kanal"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Kanallar ve gelen kutuları"
 msgid "Channels by product"
 msgstr "Ürüne göre kanallar"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Grafik"
@@ -5759,6 +5996,10 @@ msgstr "DNS'i denetle ve imzalamaya başla"
 msgid "Check every"
 msgstr "Kontrol sıklığı"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Kaynaklarla karşılaştırma"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Şimdi kontrol et"
@@ -5774,6 +6015,11 @@ msgstr "Hiçbir filtrenin ya da yönetici kuralının başka alan adlarına yön
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Yönlendirme adresinin tam olarak yukarıdaki adres olduğunu kontrol edin."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Bağlantıyı kontrol et"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Bu ürünün konuşmalarına kimin yanıt vereceğini seçin ya da yeni 
 msgid "Chosen when mapping"
 msgstr "Eşleştirmede seçilecek"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Claude çalışma alanı kimliği"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "tıkladı"
 msgid "Clicked"
 msgstr "Tıkladı"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Bültende tıklama"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "bir bağlantıya tıkladı"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Tasarımdaki tıklamalar"
@@ -6009,14 +6267,18 @@ msgstr "Saatler {date} tarihinde değişiyor; gönderim saatleri yerel saatle {s
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Kapat"
@@ -6131,6 +6393,7 @@ msgstr "Fikir toplayın"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Renk"
 
@@ -6236,6 +6499,7 @@ msgstr "Bileşen silindi"
 msgid "Components"
 msgstr "Bileşenler"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Adresini onaylayanlar"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Bağla"
@@ -6337,6 +6602,16 @@ msgstr "Takip aracı bağla"
 msgid "Connect an assistant"
 msgstr "Asistan bağlayın"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Claude ya da OpenAI bağlayın"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Önce Claude ya da OpenAI bağlayın."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Geri bildirimlerden ve fikirlerden issue oluşturmak ve bağlamak için GitHub veya Linear'ı bağlayın."
@@ -6359,6 +6634,7 @@ msgstr "GitHub ve Linear takip araçlarını bağlama, değiştirme ve bağlant�
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "İçerik"
 msgid "Continue"
 msgstr "Devam"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Yalnızca bu cihazda bu girişi az önce kendiniz başlattıysanız devam edin. Başlatmadıysanız reddedin: başka bir uygulama kendini bu uygulama gibi gösteriyor olabilir."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Taşımaya devam et"
@@ -6503,6 +6783,7 @@ msgstr "Yeni e-postalarla devam edin"
 msgid "Continue with your organisation's sign-in"
 msgstr "Kuruluşunuzun girişiyle devam edin"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Denenecek konuşma"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "İçe aktarmadan sonra kimsenin yazmadığı görüşmeler silinir. {sou
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Hedefi aşan konuşmalar"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Başlattığı konuşmalar: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "{provider} kopyalanıyor"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Yeniden bağlandığında kopyalama kaldığı yerden devam eder."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Maliyet"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Maliyet, konuşma başına üç yanıt varsayılarak bu gelen kutusunun bilgi miktarına ve diline göre tahmin edilir."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Gönderilemedi"
@@ -6776,6 +7071,10 @@ msgstr "Abonelik onaylandığında sayılır; kişinin onayını hâlâ bekleyen
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Oluştur"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "{name} sitesinde anahtar oluştur"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Bir analiz dışa aktarması oluşturdu"
 msgid "Created an export of a contact's data"
 msgstr "Bir kişinin verilerinin dışa aktarmasını oluşturdu"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını oluşturdu"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oluşturan"
@@ -6996,6 +7299,7 @@ msgstr "Müşteri"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Müşteriler"
 
@@ -7007,9 +7311,17 @@ msgstr "Müşteriler bunu henüz göremiyor."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Müşteriler, kimse önceden gözden geçirmeden yazılanları alır."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Müşterilere söylenebilir"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Yayınlanınca müşteriler kesintileri oradan öğrenir"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Müşteriler bunu temsilcinin mesajlarının yanında, yapay zekâ işaretiyle görür."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Müşteriler bu durumları sayfada görür. Bir monitör, bileşeninin d
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Müşteriler bu adı sohbette, uygulamalarınızda ve e-postalarda görür."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Dili listede olmayan müşteriler yukarıdaki metni okur."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Müşteriler sohbet, uygulama ya da e-postayla yazar; puanlama, atama ve SLA burada çalışır."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Müşteri mesajları bir günde bütçenin en çok beşte birini, {share} tutarını kullanabilir; bugün {today} kullanıldı."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Müşteri mesajları bugünkü {share} payını bitirdi, bu yüzden {until} tarihine kadar yapay zekâ yanıtı almıyorlar. Üyelerin başlattığı işler sürüyor."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Varsayılan hedef"
 msgid "Degraded performance"
 msgstr "Düşük performans"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Gecikme: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Vekiller"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Vekiller"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Vekiller"
 msgid "Delete"
 msgstr "Sil"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "“{name}” silinsin mi?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "“{title}” silinsin mi?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "{0} silinsin mi?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Seçilen kişiler silinsin mi ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Seçili abonelikler silinsin mi ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "{0} etiketi silinsin mi?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Metni sil"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "{name} görünümü silinsin mi?"
@@ -7471,9 +7819,11 @@ msgstr "{name} çalışma alanındaki kişisel posta kutularınız silinsin mi?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Bir konuşma kalıcı olarak silindi"
 msgid "Deleted a DKIM key"
 msgstr "Bir DKIM anahtarını sildi"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını sildi"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} tarafından {date} tarihinde silindi"
@@ -7519,6 +7873,7 @@ msgstr "{until} tarihinde kalıcı olarak silinecek"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Silinmiş gelen kutusu"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Yoğunluk"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Reddet"
 
@@ -7676,6 +8032,7 @@ msgstr "Geliştiriciler"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Cihaz"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS, yukarıdaki adda henüz bu anahtarla yanıt vermiyor. Kaydı ekleyi
 msgid "Do not send"
 msgstr "Gönderme"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Buraya gizli bilgi yazmayın: bir müşteri temsilciye bunları tekrarlatabilir."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "{since} saatinden beri kapalı"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "İndir"
 
@@ -7946,6 +8308,10 @@ msgstr "Dışarıda kalan satırları indir"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Bir kişinin verilerinin dışa aktarmasını indirdi"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Konuşmaların dışa aktarmasını indirdi"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Taslak kaydedildi"
 msgid "Draft text"
 msgstr "Taslak metni"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Yapay zekâ ile taslak"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Taslaklar"
@@ -8025,6 +8397,10 @@ msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın; kap
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın; anahtar bir kuralı hemen açar veya kapatır. En fazla 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Bir satırı tutamacından sürükleyin ya da menüsünü kullanın. Bir sayfaya birden çok mesaj uyuyorsa süresi dolan ilk mesaj görünür."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "E-posta aboneleri"
 msgid "E-mail subscribers are off"
 msgstr "E-posta aboneleri kapalı"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Dökümü e-postayla gönder"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Dökümü e-postayla gönder…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "E-posta görünümü"
@@ -8190,6 +8574,10 @@ msgstr "Her nokta bir üyedir: sağa gittikçe daha çok yanıt, yukarı çıkt�
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Her biri, seçilen gelen kutusunda kendi adresini alan e-posta kanalına, yoksa o gelen kutusunun en eski e-posta kanalına gider; böylece yanıtlar müşteriye ulaşır. E-posta kanalı olmayan bir gelen kutusu onları yalnızca geçmiş olarak tutar."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Her gelen kutusunun kendi temsilcisi vardır; yalnızca o gelen kutusunun bilgisiyle yanıt verir."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Buradaki herkesin daha önce aldığı e-postalar metninin altına eklen
 msgid "Earlier thread"
 msgstr "Önceki yazışma"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Ekonomik"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Önceki yazışma"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Düzenle"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Düzenle: {0}"
@@ -8295,6 +8692,7 @@ msgstr "Düzenle: {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Düzenle: {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Bir ana makine adı veya IP adresi girin."
 msgid "Enter a host name or IP address."
 msgstr "Bir sunucu adı ya da IP adresi girin."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Bir ad girin."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "MB cinsinden bir boyut girin, örneğin 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "En az 3 karakterlik bir başlık girin."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Önce Google Play'deki sürümü girin ya da burayı boş bırakın."
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1 ile 36.500 arasında tam gün sayısı girin."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "{least} ile {most} arasında tam dolar girin."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Varlık kimliği"
@@ -8532,6 +8942,11 @@ msgstr "Öğe: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Ortam"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Avrupa Birliği"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Açık tartışmaların hepsinin bir yanıtı var."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Diğer tüm tarayıcılarda ve cihazlarda oturum kapatılır. Bu cihazdaki oturum açık kalır."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Diğer tüm tarayıcılarda ve cihazlarda, ayrıca tüm çalışma alanlarında oturum açtığınız uygulamalarda oturum kapatılır. Bu cihazda oturumunuz açık kalır."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Her yıl"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Herkes"
 
@@ -8720,6 +9136,10 @@ msgstr "Herkesin gönderisi hemen yayınlanır; spam olarak işaretlediğiniz ya
 msgid "Everything"
 msgstr "Her şey"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Her şey tek isteğe sığıyor"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Bu çalışma alanındaki her şey tüm üyeler için silinir; widget'ları, uygulamaları, e-posta adresleri ve API anahtarları hemen çalışmaz olur."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "{ends} tarihinde sona erdi"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Bitiş: {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Son geçerlilik"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Dışa aktar"
 
@@ -8784,6 +9206,11 @@ msgstr "Tüm eşleşenleri dışa aktar (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Tüm eşleşenleri dışa aktar"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Konuşmaları mesajlarıyla birlikte dışa aktarma"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Kişilerin onay kayıtlarını dışa aktardı"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "{name} listesinin onay kayıtlarını dışa aktardı"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Dışa aktarmalar"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Dosya"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Dosya ve onay"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Dosyalar 7 gün sonra, bir kişi, konuşma veya mesaj kalıcı olarak silinirse daha önce silinir."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Dosyalar hâlâ yükleniyor. Bitene kadar düzenleyici açık kalır."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Dosyalar yanıt kaydedildikten sonra eklenebilir: yanıtı düzenleyin."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "ilk yanıt"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "İlk yanıt, ortanca"
 msgid "First rows of the file"
 msgstr "Dosyanın ilk satırları"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "İlk görülme"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "İlk görülme: {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "süresiz"
 msgid "Form"
 msgstr "Form"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Biçim"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Cuma"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Kimden"
@@ -9478,6 +9930,10 @@ msgstr "Engellenmiş bir kişiden"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Gönderen adresi (isteğe bağlı)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Yapay zekâ taslağından"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google bir onay kodu gönderdi"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "aldı ama hiçbir şeye tıklamadı"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Karşılama mesajı"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Dile göre karşılama mesajı"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Otomatik atamaya ver"
 msgid "Handed over"
 msgstr "Devredildi"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Ekibe devredildi"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Kişisel posta kutusu {inbox}, {next} üyesine devredildi"
@@ -9780,6 +10251,10 @@ msgstr "ad"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Ad"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Devir metni"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Yardım makaleleri"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Yardım merkezi"
@@ -10025,6 +10501,10 @@ msgstr "saat"
 msgid "Hours"
 msgstr "Çalışma saatleri"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "{name} verileri nasıl işler"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Birleştirmeden sonra {name} nasıl görünür"
@@ -10099,6 +10579,10 @@ msgstr "Mesajları nasıl görünür"
 msgid "How late it may be"
 msgstr "Ne kadar gecikebilir"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} verileri ne kadar saklar"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Kapatılan konuşmaların, eklerin ve ham e-postaların ne kadar süre saklanacağı. Bunu yalnızca sahipler değiştirir."
@@ -10118,6 +10602,10 @@ msgstr "Doğrulanmış alan adlarınızdaki kişilerin burada nasıl oturum aça
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Yanıtlar nasıl gitsin?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Temsilcinin nasıl konuşacağı ve hangi konuları her zaman ekibe devredeceği."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "{inboxName} tarafından {listName} hakkında e-posta almak istiyorum. İ
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Ben yanıtlarım"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Bunu ekibe ilettim. Buradan bir kişi yanıt verecek."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Yukarıda aktarılan geçmiş · aşağıda Yuva'ya yeni gelenler"
 msgid "Imported history removed"
 msgstr "Aktarılan geçmiş kaldırıldı"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Etiketsiz içe aktarıldı, içe aktarmayı başlatan kişiyi görmüyor"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "İçe aktarılıyor"
@@ -10437,6 +10933,11 @@ msgstr "1 saat sonra"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "API permissions bölümünde bir izin ekleyin: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Microsoft Graph'tan offline_access iznini de ekleyin."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Çalışma saatlerinde"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Zoho Mail'de Ayarlar › Posta hesapları › IMAP erişimi'ni açın ve
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Gelen kutusu"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "{name} için gelen kutusu"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Ekleri dahil et"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Dahili notları dahil et"
 
@@ -10667,6 +11171,10 @@ msgstr "Bugün şu ana kadarıyla dahildir; karşılaştırılan günler tamdır
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Değişken ekle"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Metni ekle"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Sunucuyu VS Code'a kurun; VS Code sunucunun sayfasını açar, orada Ins
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Kurulum kimliği"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Talimatlar"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Ekip içi"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Ekip içi makale"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP adresi"
 msgid "is"
 msgstr "eşittir"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "şundan sonra:"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "herhangi biri"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "şundan önce:"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "son … gün içinde"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "küçüktür"
 msgid "is more than"
 msgstr "büyüktür"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "hiçbiri"
@@ -10784,6 +11318,10 @@ msgstr "hiçbiri"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "değil"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "son … gün içinde değil"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Rolünüzün burada veremeyeceği şu izinleri de istedi:"
 msgid "It answers normally again"
 msgstr "Yeniden normal yanıt veriyor"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "Oturum açtığınız diğer uygulamaların oturumunu da kapatabilir."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Adınızı, fotoğrafınızı, dilinizi, saat diliminizi, uygunluğunuzu ve bildirimlerinizi her zaman görüp değiştirebilir; çalışma alanlarınızı, imzalarınızı, gönderim adreslerinizi ve oturum açtığınız uygulamaları görebilir."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Müşterilere sizin adınıza, incelenmeden e-posta ve sohbet yanıtı gönderebilir."
@@ -10860,6 +11406,10 @@ msgstr "Seçtiğiniz listelerin abonelerine gider. Birden fazla listede olan bir
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Gönderim yapabilen bir e-posta kanalı yok; bu yüzden formdan kaydolanlar onaysız bekler ve kimse hoş geldin e-postası almaz."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "İçinde izin verilen en fazla sayıda, 10 dosya var. Başka bir dosya eklemek için birini kaldırın."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Listenin sonuna eklenir ve açık olarak başlar."
@@ -10871,6 +11421,10 @@ msgstr "Listenin sonuna eklenir; diğerlerinden önce uygulanması için yukarı
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Yalnızca sizin için, geçerli projeye eklenir. Tüm projeler için <0>--scope user</0>, <2>.mcp.json</2> ile ekiple paylaşmak için <1>--scope project</1> ekleyin."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Buraya kopyalanır. Kayıtlı bir hedef kitlenin adını değiştirmek ya da onu silmek hiçbir bülteni değiştirmez."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "{offNames} içinde kapalı; oradan değerlendirme gelmiyor."
 msgid "It is removed from every conversation."
 msgstr "Tüm konuşmalardan kaldırılır."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Herkesten ve kayıtlı görünümlerden çıkarılır. Onu kullanan kurallar başarısız olur; hedef kitlesinde o olan bültenler siz değiştirene kadar gönderilmez."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Artık senin"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Burada seçilen listeleri, koşulları, kuralları ve dilleri bu gelen kutusunun başka bültenleri için saklar."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "İşlem, onu başlatan üyenin tarayıcısında bitmeli. Burada yeniden 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Herkese açık, arşivlenmemiş bir liste ve gönderebilen bir kanal gerekir."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Bir hesap, bir karar ya da bir işlem gerekiyor."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "İzin kaydı da birlikte silinir. Abonelikten çıktığı için adres r
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Geçmişi silinir. Onu anan olaylar artık anmaz."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Listeleri kaybolurdu: bu e-posta listelere gönderilmiyor."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Kaydı da onunla birlikte silinir. Önceden değiştirdikleri konuşmalarda kalır."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Her şeyi sakla"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Benimkini koru"
 
@@ -11127,6 +11698,10 @@ msgstr "Yalnızca adı koru"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Sorun çözülene kadar durum sayfasını güncel tutun"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Metni koru"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Saygılarımızla,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Kişi türleri"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Bilgi"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Etiketler konuşmaları konuya göre ayırır; kurallar, yanıt süreler
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Son 6 ay"
 msgid "Last 7 days"
 msgstr "Son 7 gün"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Son etkinlik"
@@ -11385,6 +11969,7 @@ msgstr "Son etkinlik"
 msgid "Last change by {by}."
 msgstr "Son değişikliği yapan: {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Son kontrol"
@@ -11405,6 +11990,10 @@ msgstr "Son kontrol: {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Son gün"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Son hata ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Son güncelleme"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Bugün ilerleyen saatte"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Son hareket"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Son sayfa"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Boş bırakılırsa görebildiğiniz tüm gelen kutuları."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Boş bırakılırsa anahtar iptal edilene kadar çalışır."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Boş bırakılırsa Yuva’nın kendi metni müşterinin dilinde kullanılır."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Bir fikre bağla"
 msgid "Link to an incident"
 msgstr "Olaya bağla"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Gizlilik sayfanızın bağlantısı"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Bağlı"
@@ -11797,6 +12399,10 @@ msgstr "Liste"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Liste arşivlendi"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "En fazla 10 sayfa yazın."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "En uzun bekleyen:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Göz at"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Onların sürümüne bak"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "<0>{address}</0> adresine gelen postalar artık o çalışma alanına gi
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "Bu adrese giden e-posta geri döndü ya da istenmeyen olarak bildirildi, bu yüzden eklenemez."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "Bu adrese giden posta geri döndü veya spam olarak bildirildi, bu yüzden döküm gönderilmedi."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Yalnızca MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Yalnızca MCP: bu çalışma alanının asistan araçları."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Mesaj"
@@ -12558,6 +13174,10 @@ msgstr "Mesaj"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Mesaj bloğu"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Dile göre mesaj"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Mesaj türü"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Mesajlar"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Gönderilmiş mesajlardaki kopyalar kalır."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Hedefini tutturamıyor"
 msgid "Mobile app"
 msgstr "Mobil uygulama"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Model"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Denetimli"
@@ -12749,6 +13380,10 @@ msgstr "Monitörler"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Aylık"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Aylık bütçe"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Ad ve logo"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Ad ve görünüm"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Ad ve model"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Asla sahip olamaz; üyenin rolünü daha sonra kendi sayfasından deği�
 msgid "Never runs; keeps its place in the list."
 msgstr "Hiç çalışmaz; listedeki yerini korur."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "yeni abonelik"
 msgid "New subscriptions a day"
 msgstr "Günlük yeni abonelikler"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Yeni etiket"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Yeni ekip"
@@ -13490,6 +14139,7 @@ msgstr "Şimdi nereye gideceklerini seçin."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Hayır"
@@ -13503,9 +14153,21 @@ msgstr "Bu alt alan adına sahip bir {provider} hesabı yok. Adresinizden kontro
 msgid "No activity in this period"
 msgstr "Bu dönemde hareket yok"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Yapay zekâdan taslak gelmedi. Yeniden deneyin."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Yapay zekâ taslağı yok: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "yanıt yok"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Sağlayıcıdan yanıt gelmedi"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Henüz API anahtarı yok."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Bu planda API yok"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Oturum açılmış uygulama yok."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Açık otomatik posta yok."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Engellenen adres yok"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Bu gelen kutusundan henüz tıklama sayımıyla bülten gönderilmedi, bu yüzden kimsenin tıklaması bilinmiyor."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Henüz kanal yok"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Henüz kanal yok."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Konuşma yok"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Burada konuşma yok."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Bu dönemde konuşma yok"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Bu filtrelere uyan kayıt yok."
 msgid "No events recorded."
 msgstr "Kayıtlı olay yok."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Henüz dışa aktarma yok."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Hata yok"
@@ -13771,6 +14451,10 @@ msgstr "Hiçbir durum sayfasında açık olay ya da bakım yok."
 msgid "No incidents and no maintenance so far."
 msgstr "Şimdiye kadar olay ya da bakım yok."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Bağlı anahtar yok. Claude ya da OpenAI’yi buradan bir sahip ya da yönetici bağlar."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Etiket yok"
@@ -13814,6 +14498,10 @@ msgstr "Liste seçilmedi"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Kilitli tartışma yok."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Artık yok"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Henüz fotoğraf yok"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Henüz politika yok. Konuşmaların yanıt süresi hedefi yok."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Henüz proaktif mesaj yok"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ürün yok"
@@ -13936,6 +14628,10 @@ msgstr "Kayıt yok"
 msgid "No replies yet."
 msgstr "Henüz yanıt yok."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Bütçeyi aşabilecek hiçbir istek başlatılmaz. Ay, UTC’ye göre takvim ayıdır."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Bu dönemde yanıt süresi hedefi yok"
@@ -13943,6 +14639,10 @@ msgstr "Bu dönemde yanıt süresi hedefi yok"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Son 30 günde çalışma yok."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Henüz kayıtlı hedef kitle yok"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Henüz durum sayfası yok. Önce Durum bölümünde bir tane oluşturun.
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Konu yok"
 
@@ -14012,6 +14713,14 @@ msgstr "Henüz abone yok"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Destek adresi yok"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Henüz etiket yok"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Henüz kimse yok. Size yazanlar burada görünür."
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Yok (yalnızca yerel aktarıcılar ve test sunucuları)"
 msgid "None waiting"
 msgstr "Bekleyen yok"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Henüz yok"
@@ -14242,6 +14953,10 @@ msgstr "Normal"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "İçerik türü değil: {badList}. application/pdf veya image/* gibi biçimler kullanın."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Bu bir yol değil: {wrong}. / ile başlayın, ? ve # kullanmayın."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Hiç"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Henüz kontrol edilmedi"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Henüz tamamlanmadı. Göndermeden önce tamamlayın ya da kaldırın."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Gönderilmedi"
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Kurulmadı"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Henüz ayarlanmadı, bu yüzden Linear webhook'ları reddedilir."
@@ -14429,6 +15152,7 @@ msgstr "Bir dakika içinde gelmediyse spam ya da gereksiz klasörünüze bakın 
 msgid "Not tracked"
 msgstr "İzlenmiyor"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Çalışmıyor"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Henüz bitirilen bir şey yok"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Sonuç bulunamadı"
 
@@ -14575,6 +15301,10 @@ msgstr "Hiçbir şey kaybolmaz: kopyalama sürdüğünde kaldığı yerden devam
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Hiçbir şey gönderilmez ya da değiştirilmez; bu yalnızca makronun ne yapacağını gösterir."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Hiçbir şey gönderilmez ya da saklanmaz. Maliyet bütçeden düşer."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Duraklatıldığı sürece hiçbir şey gönderilmez, ancak giriş yapanlar sayılmaya devam eder; böylece kimse atlanmaz."
@@ -14616,6 +15346,10 @@ msgstr "Burada aramana uyan bir şey yok."
 msgid "Nothing needs attention right now."
 msgstr "Şu anda ilgi bekleyen bir şey yok."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Müşteri kabul etmeden konuşmadan hiçbir şey sağlayıcıya gitmez."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Kendiliğinden hiçbir şey açılmaz."
@@ -14631,6 +15365,14 @@ msgstr "Henüz bir şey gönderilmedi."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Ertelenen bir şey yok"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Temsilcinin bildiği hiçbir şey bunu yanıtlamıyor."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Henüz yanıt verecek bilgi yok"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "Bu dönemde hiçbir şey tamamlanmadı ya da değerlendirilmedi."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Burada hiçbir şey açılmadı, yanıtlanmadı veya kapatılmadı. Daha
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "Bu dönemde hiçbir şey gönderilmedi."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Bu konuşmada hiçbir şey kalmazdı. Daha sonraki bir mesajı seçin."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "kapalı"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Kapalıyken bildirim yalnızca yeni bir yanıt olduğunu söyler, kişin
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Kapalıyken arka ucunuz bildirimi her zamanki gibi ileti web kancasından kendisi gönderir. Açıkken uygulama bağlı değilse Yuva, yanıtı kişinin cihazlarına bildirim olarak gönderir."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Seçtiğiniz sayfalarda yardım önerin. Mesaj, sohbet düğmesinin yanında görünür."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Abonelik formlarında ve tercih sayfasında sunulur. Özel listeleri ekip ve API doldurur."
@@ -14891,6 +15643,10 @@ msgstr "Önceki eşleşme"
 msgid "Older than the chosen range"
 msgstr "Seçilen aralıktan eski"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Müşterinin son mesajından eski"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Önce en eski"
@@ -14900,6 +15656,7 @@ msgstr "Önce en eski"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Windows ve Linux'ta Command yerine Ctrl kullanın"
 msgid "On your phone’s lock screen"
 msgstr "Telefonunuzun kilit ekranında"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Bağlandıktan sonra webhook gizli anahtarı bir kez gösterilir."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Kaydedildikten sonra {product} gönderileri kanallarda böyle görünür"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Kurulunca bu gelen kutusunun yardım merkezindeki yayındaki makaleleri ve eklediğiniz metinleri okur. Müşteriler bunu görmez."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "Bu kartı kapattığınızda anahtar bir daha gösterilmez."
@@ -15001,6 +15763,10 @@ msgstr "Tek tıklama, bir komut ya da .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Yeniliklerle ilgili ayda bir e-posta."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Aynı anda tek bir dışa aktarma çalışır ve 24 saatte en fazla 5 tane başlatılabilir."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "{every} arayla bir posta"
@@ -15008,6 +15774,10 @@ msgstr "{every} arayla bir posta"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Bunlardan biri Çöp kutusunda ya da spam'de, gönderilmemiş yeni bir e-posta ya da başka türde. Geri bildirim yalnızca geri bildirimle birleştirilebilir."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Her satıra bir yol, en fazla 10; örneğin /pricing ya da /billing/*. * herhangi karakterlerin yerine geçer."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Burada yalnızca bir SLA politikasına tabi konuşmalar sayılır."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Yalnızca DNS denetlenebildi; alan sunucuların e-postayı nasıl değerlendirdiği bilinmiyor."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Yalnızca çalışma saatlerinde"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Yalnızca şema ve sunucu, örneğin https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Yalnızca belirli saatlerde gönder"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Yalnızca Ayarlar'da Kişi etiketleri altında bulunan etiketler eklenir."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Yalnızca o üye okur. Siz yalnızca var olduğunu görürsünüz."
@@ -15282,6 +16060,10 @@ msgstr "Yalnızca ekip görür"
 msgid "Only these products"
 msgstr "Yalnızca bu ürünler"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Yalnızca bu mesaj"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Yalnızca yanıtlayanlar"
@@ -15302,6 +16084,10 @@ msgstr "Bunları yalnızca siz görür ve kullanırsınız."
 msgid "only you see it"
 msgstr "yalnızca siz görürsünüz"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Yalnızca ekibiniz okuyabilir. Metni ekle, içeriğini yanıta kopyalar; orada düzenleyebilirsiniz."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Bunu yalnızca ekibiniz görür; siz yayınlayana kadar hiçbir bileşeni değiştirmez."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Bunu yalnızca ekibiniz görür"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Bu adı yalnızca ekibiniz görür."
 
@@ -15577,6 +16364,10 @@ msgstr "Ayarları aç"
 msgid "Open the unanswered"
 msgstr "Yanıtsızları aç"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Metnin tamamını aç"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Bu saatlerin dışında gönderim bekler, saatler yeniden açılınca de
 msgid "Outside them the product counts as closed."
 msgstr "Bunların dışında ürün kapalı sayılır."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Bu ayki bütçenin %80’inden fazlası harcandı"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "sınır aşıldı"
@@ -15849,6 +16644,10 @@ msgstr "sahip/depo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Paylaşılan makroları sahipler ve yöneticiler değiştirir. Bunu herhangi bir konuşmada kullanabilirsiniz."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Bu ayarı sahipler ve yöneticiler değiştirir."
@@ -15905,6 +16704,7 @@ msgstr "İzin verdikleri sayfa (isteğe bağlı)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Sayfalar"
 
@@ -15937,6 +16737,10 @@ msgstr "Bölümler"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Bu ürünün bölümleri"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Kullanılan bölümler"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Kendiliğinden duraklatıldı: gönderilen e-postaların %5'i ya da daha fazlası geri döndü. Sürdürmeden önce listede eski ya da yanlış yazılmış adresleri kontrol edin."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Kendiliğinden duraklatıldı. Bir kural, silinmiş ya da biteli 400 günden fazla olmuş eski bir bülteni veya silinmiş bir kişi etiketini kullanıyor."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Kendiliğinden duraklatıldı: SMTP sunucusu hesabı, şifrelemesini ya da arka arkaya çok sayıda e-postayı reddetti. Kanalın bülten hesabını kontrol edip sürdürün."
 
@@ -16122,6 +16930,7 @@ msgstr "Bekleyen davetler"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "Kişiler"
 
@@ -16165,6 +16974,21 @@ msgstr "Kişiler yine kod veya geçiş anahtarıyla giriş yapar ve tek oturum a
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Kişiler sitenizden abone olur; bültenler listeye gider."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Kişi etiketleri"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Uygulamanızda oturum açmamış kişiler, arka ucunuzdan kimlik belirteci olmadan yazabilir."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Formdan kaydolan kişiler, abone olmadan önce bir e-postadaki bağlantıya tıklayarak onaylar."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Dili burada olmayan kişiler şu metni görür: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Bu alan adında adresi olan kişiler henüz sağlayıcınız üzerinden 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Daha eski sürümü olan kişiler, güncelleyene kadar uygulamayı hiç kullanamaz. Kimseyi engellememek için boş bırakın."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Seçtiğiniz etiketlerin hepsini taşıyan kişiler, en çok {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "İzinler"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Kişi"
 
@@ -16285,6 +17115,10 @@ msgstr "Telefon"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Fotoğraf"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Bir bülten seçin"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Önerilen: sağlayıcı sertifikasını yenilediğinde Yuva bunu yeniden okur."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Hazırlanıyor"
@@ -16757,6 +17592,10 @@ msgstr "Öncelik {level} olarak ayarlandı"
 msgid "Priority: {priority}"
 msgstr "Öncelik: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Gizlilik"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Özel"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, ekip"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Proaktif mesajlar"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "İlerleme"
 msgid "Project"
 msgstr "Proje"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Talimat sürümü"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protokol"
@@ -16889,6 +17736,7 @@ msgid "Proven with the DNS record on {when}."
 msgstr "{when} tarihinde DNS kaydıyla doğrulandı."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
@@ -16938,6 +17786,10 @@ msgstr "Olayı yayınla"
 msgid "Publish and unpublish help center articles"
 msgstr "Yardım merkezi makalelerini yayınla ve yayından kaldır"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Yardım merkezinde makale yayımlayın ya da yalnızca temsilci için bir metin ekleyin."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Şimdi yayınla"
@@ -16970,6 +17822,7 @@ msgstr "Yenilikler girdilerini yayınla, zamanla ve yayından kaldır"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Yayında"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Bu iki öğeyi her sayfanın altına ekleyin. Okurlar sayfayı orada değerlendirir ve soru sorar, siz burada yanıtlarsınız."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Soru"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Karşı soru"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Okuma"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Analitik mülklerini ve rakamlarını okuma"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Konuşmaları okuyup yanıtlar, not yazar ve kişileri düzenler. Mesaj içeriğini de kaldırabilir; sahipler ve yöneticiler için kişileri silebilir. Çalışma alanı ayarlarını değiştiremez."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Okunma, 30 gün"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Hazır"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "{date} tarihinde postanızı reddetti"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Bölge"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Uzak görseller, postayı açtığınızı gönderene bildirebilir."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Uzak görseller, postayı açtığınızı gönderene bildirebilir."
 msgid "Remove"
 msgstr "Kaldır"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Kaldır: {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "{first} adlı üyeyi çıkar…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Kaldır: {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "{name} çalışma alanından çıkarılsın mı?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Aktarılan geçmişi kaldır"
 msgid "Remove imported history?"
 msgstr "Aktarılan geçmiş kaldırılsın mı?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Taslağın metnini kaldır"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Anahtarı kaldır"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "{labelName} etiketini kaldır"
@@ -17655,6 +18537,19 @@ msgstr "{labelName} etiketini kaldır"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Etiketleri kaldır"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Kişi etiketlerini kaldır"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Etiket çıkar"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "{name} anahtarı kaldırılsın mı?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Bu değeri kaldır"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Yuva'nın Microsoft'taki erişimini kaldırın"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Aktarılan geçmiş kaldırılıyor"
 msgid "Removing imported history…"
 msgstr "Aktarılan geçmiş kaldırılıyor…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,12 +18734,15 @@ msgstr "Yeniden aç"
 msgid "Reopened"
 msgstr "Yeniden açıldı"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Değiştir"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
 msgstr "API anahtarını değiştir"
@@ -18019,6 +18919,10 @@ msgstr "Bir bültene yanıt"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Herkese yanıt ver"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Teşekküre yanıt"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Şimdi dene"
 msgid "Returning you to {host}…"
 msgstr "{host} adresine yönlendiriliyorsunuz…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Uygulamaya yönlendiriliyorsunuz…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Dönüş adresi"
@@ -18461,6 +19369,7 @@ msgstr "Sırayla"
 msgid "Row actions"
 msgstr "Satır eylemleri"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "{rule} kuralı"
@@ -18569,6 +19478,7 @@ msgstr "Cumartesi"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Cumartesi"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Sık yazdığınız yanıtları kaydedin, sonra bir kısayolla yazı ala
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Sık yazdığınız yanıtları kaydedin; temsilciler bunları yazma alanına / ve kısayolla ekler."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Bu hedef kitleyi kaydet"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Bu filtreyi kaydet"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Ara"
@@ -18874,6 +19792,7 @@ msgstr "Bağlantılarda ara"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Konuşmalarda ara"
 
@@ -18961,6 +19880,7 @@ msgstr "Arayın veya bir sayfaya gidin…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Kişilerde ara"
 
@@ -19006,6 +19926,10 @@ msgstr "Konu ya da kişi ara"
 msgid "Search subscribers"
 msgstr "Abonelerde ara"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Etiketlerde ara"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Ekiplerde ara"
@@ -19035,6 +19959,10 @@ msgstr "Aranıyor…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "İkinci gizli anahtar"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Görünmeden önce sayfada geçen saniye"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Aboneleri gör"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Kaydı gör"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Temsilcinin şu anki bilgisiyle bir müşteriye ne yanıt vereceğini görün."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "noktalı virgül"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Gönderilemedi: {reason}"
 msgid "Sending failed."
 msgstr "Gönderilemedi."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Gönderim başarısız"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "{since} tarihinden beri gönderim başarısız"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Gönderim çoktan başladı. Bunun yerine duraklatın ya da iptal edin."
@@ -19640,6 +20581,19 @@ msgstr "Bu adresten 1 mesaj gönderilmiş"
 msgid "sent a test"
 msgstr "test gönderdi"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Konuşmanın dökümünü gönderdi"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Bir konuşmanın dökümü gönderildi"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Konuşmanın dökümünü {email} adresine gönderdi"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Bir dosya gönderdi"
@@ -19663,6 +20617,10 @@ msgstr "Gönderilenler"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "bir gün ve sonrasında gönderilmiş"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Yalnızca doğruladıkları bir adrese ve yalnızca gelen kutusunun gönderim yapabilen bir e-posta kanalı varken gönderilir."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Kur"
 msgid "Set up single sign-on with {protocol}"
 msgstr "{protocol} ile tek oturum açmayı kurdu"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Temsilciyi kur"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Kiracı kuruluyor…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Bildirimde ileti metnini göster"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Ziyaretçinin dilinde metin yoksa gösterilir."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Giriş yap"
 
@@ -20223,6 +21189,10 @@ msgstr "Dokümantasyon sitelerinde yazdığınız tartışmaları takip etmek i�
 msgid "Sign in through your organisation"
 msgstr "Kuruluşunuz üzerinden giriş yapın"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "{clientName} uygulamasında oturum açın"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Freshdesk'te yönetici olarak oturum açın, sağ üstteki profil resminizi açın ve Profile settings'i seçin."
@@ -20230,6 +21200,10 @@ msgstr "Freshdesk'te yönetici olarak oturum açın, sağ üstteki profil resmin
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Tartışmaya katılmak için oturum açın"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Yuva uygulamasında oturum açın"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Oturum açın:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Diğer her yerde oturumu kapat…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "{device} cihazında oturum kapatılsın mı?"
 
@@ -20354,6 +21330,10 @@ msgstr "İmza"
 msgid "Signed in"
 msgstr "Giriş yaptı"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "{created} tarihinde oturum açıldı"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "{created} tarihinde {via} oturum açıldı · son etkinlik: {seen} · {closes} tarihinde kendiliğinden kapanır"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Diğer her yerde çıkış yapıldı"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "{device} cihazında oturum kapatıldı"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Oturum açılmış uygulamalar"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Bu arada biri bu metni kaydetti."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Siz düzenlerken biri bu metni kaydetti."
 
@@ -20814,6 +21800,8 @@ msgstr "Bu sütuna göre sırala"
 msgid "Source"
 msgstr "Kaynak"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Kaynaklar"
@@ -20851,6 +21839,10 @@ msgstr "SPF gönderen alan adı {from} için değil, {spfDomain} için geçiyor;
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} için geçiyor."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Böl"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Bir konuşma bölündü"
@@ -20862,6 +21854,15 @@ msgstr "Dilimle"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Başka bir konuşmadan ayırdı"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Buradan böl…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Yeni bir konuşmaya böl"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (port 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Adım {n}/{0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Adımlar"
@@ -21166,6 +22169,10 @@ msgstr "Asistanların ve anahtarların müşterilere mesaj göndermesi durduruld
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Anahtarların ve asistanların toplu e-posta zamanlaması durduruldu"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Yapay zekâ temsilcisini durdurdu"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Bu gelen kutusunun bu türdeki postalarını durdurdu"
@@ -21182,6 +22189,11 @@ msgstr "Şifrelenmiş olarak saklanır ve bir daha, size bile gösterilmez."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Şifreli saklanır ve bir daha gösterilmez."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Daha güçlü"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Alt alan adı bulunamadı"
 msgid "Subject"
 msgstr "Konu"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Konu (isteğe bağlı)"
@@ -21435,6 +22448,10 @@ msgstr "sekme"
 msgid "Tags"
 msgstr "Talep etiketleri"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Etiketler kişileri anlatır, örneğin VIP ya da iş ortağı. Müşteriler onları asla görmez."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "{name} kişisini bekleme listesinden çıkar"
@@ -21606,6 +22623,11 @@ msgstr "{sender} için ekip üyesi"
 msgid "Team note"
 msgstr "Ekibe not"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Yalnızca ekip"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Ekip paneli"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Yeniden dene"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Bağlantıyı dene"
 
@@ -21672,6 +22695,10 @@ msgstr "Deneme gönderildi. Birkaç saniye içinde gelmesi gerekir."
 msgid "Testing the connection…"
 msgstr "Bağlantı deneniyor…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "Anahtar {name} üzerinde deneniyor. Bu bir dakika sürebilir."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Denemeler yalnızca çalışma alanının üyelerine, bir seferde en faz
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "“{name}” anahtarı hazır"
 msgid "The {field} filter was refused. {detail}"
 msgstr "{field} filtresi reddedildi. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "{name} hesabında kredi yok ya da harcama sınırına ulaşıldı"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Adres geri döndü ya da şikâyet etti"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Müşterilerin yazdığı adres; oraya gelen e-postalar bu kanala düşer."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Adres https ile başlamalıdır."
@@ -21774,6 +22809,79 @@ msgstr "Müşterilerinizin yazdığı adres. Eşleştirme adımında bir marka y
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "{first} adlı üyenin Kimden alanında seçebileceği adresler."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "Temsilci müşterilere yalnızca burada “{told}” olarak listelenenlerden yanıt verir."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "Temsilci bu dilde kendi başına yanıt vermiyor."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "Temsilci çalışıyor. Bu bir dakika sürebilir."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "Temsilci bunu size yazan herkese tekrarlayabilir."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "Temsilci bunu kullanmayı hemen bırakır."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "Temsilci kapatıldı."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "Yapay zekâ temsilcisi {day} tarihine kadar durdu. Hemen devam etmesi için bütçeyi yükseltin."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "Yapay zekâ temsilcisi durdu: sağlayıcı, anahtarda ya da hesapta bir sorun bildiriyor."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "Yapay zekâ temsilcisi durdu. {name} hesabına kredi ekleyin ya da sınırı yükseltin, sonra bağlantıyı deneyin."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "Yapay zekâ temsilcisi durdu. {name} hesabında anahtara erişim verip bağlantıyı deneyin ya da anahtarı değiştirin."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "Yapay zekâ temsilcisi durdu. Anahtarı değiştirin ya da {name} hesabında düzelttiyseniz yeniden deneyin."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "Yapay zekâ temsilcisi taslak yazıyor…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "Yapay zekâ temsilcisinin duracağı yerler"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "Yapay zekâ temsilcisi tüm gelen kutularında durur. Daha sonra yeniden anahtar bağlayabilirsiniz."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "Yapay zekâ temsilcisi kendi anahtarınızla çalışır. Sağlayıcı sizi doğrudan faturalandırır."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Yanıt denetimden geçmedi ya da kullanılabilir değildi."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Yanıt kullanılabilir değildi"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "Uygulamanın oturumu hemen kapatılır. Orada yeniden kullanmak için tekrar oturum açın."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store'da artık daha eski olan {latest} sürümü var, bu yüzden ş
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "App Store'a çok sık soruldu. Bir dakika bekleyip yeniden kaydedin."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "Uygulama sizin adınıza, <0>{email}</0> olarak, sizin rolünüz ve ürünlerinizle çalışır."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Telefonunuzdaki Yuva gibi, tüm çalışma alanlarınızda sizin adınıza oturum açmış uygulamalar. Kaybettiğiniz ya da tanımadığınız birinin oturumunu kapatın."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "Oturum açtığınız tarayıcılar ve cihazlar; tüm çalışma alanlar
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Oturum açtığınız tarayıcılar ve cihazlar. Tanımadığınız varsa diğerlerinden çıkış yapın."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Bütçe yolda bitti."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Kişi bir mesaj yazar"
 msgid "The contact’s language"
 msgstr "Kişinin dili"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Kişinin adı, adresi, notları ve dosyaları Yuva’da kalır. Mesajlardaki e-posta adresleri, kart numaraları ve IBAN’lar maskelenir."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Konuşma"
@@ -22026,6 +23150,31 @@ msgstr "Konuşmalar yerinde kalır. Yalnızca kayıtlı görünüm silinir."
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Mevcut adres hemen çalışmaz hale gelir. Onu çağıran her şeyi güncelleyin."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "Müşteri bir insanla görüşmek istedi."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "Müşteri yapay zekâ temsilcisini henüz kabul etmedi."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "Müşteri yalnızca selam verdi."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "Müşteri yalnızca teşekkür etti."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "Müşterinin okuduğu"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "Müşteri yalnızca dosya gönderdi."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "{domain} alan adı doğrulamasını kaybetti: DNS kaydı eksik, bu yüzd
 msgid "The domain takes no mail"
 msgstr "Alan adı e-posta almıyor"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Bu metnin geldiği taslak artık yok: silindi, gönderildi ya da yanıtladığı bir mesaj kaldırıldı. Göndermeden önce taslaktan gelen metne ne olacağını seçin."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "Onay ve hoş geldin e-postalarını gönderen e-posta kanalı. SMTP hesabı olmalıdır."
@@ -22126,6 +23279,7 @@ msgstr "Durum sayfalarının e-posta aboneleri burada listelenmez; onları her d
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Öğeler ürünün web sohbetini kullanır ve ürünün henüz web sohbeti yok."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Bitiş, başlangıçtan sonra olmalı."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Onay kutusunun ya da imzanın yanında gördükleri metnin aynısı."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "Dışa aktarma sunucuda başarısız oldu."
 
@@ -22218,11 +23373,16 @@ msgstr "Dosya çok büyük."
 msgid "The file was refused."
 msgstr "Dosya reddedildi."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Dosya 2 GiB sınırını aşardı. Tek bir gelen kutusu veya daha az gün seçin."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Dosyanın parçaları silindi. Yüklemek için düzeltilmiş bir dosya seçin."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Dosyalar herkes için silinir."
 
@@ -22394,6 +23554,10 @@ msgstr "Davet e-postası ve panel bu dili kullanır."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS dosyası, İYS'nin sütunlarıyla abone başına bir satır içerir: abone olanlar için ONAY, ayrılanlar için RET. İzinleri İYS'ye kendiniz yüklemeniz içindir. Onay bekleyen abonelikler dosyaya alınmaz."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "Anahtar ve bütçe hemen silinir. Temsilcilerin ayarları ve metinleri, yeniden bağlandığınızda kullanılmak üzere kalır."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "Anahtar ve tür oluşturulduktan sonra değiştirilemez."
@@ -22402,9 +23566,26 @@ msgstr "Anahtar ve tür oluşturulduktan sonra değiştirilemez."
 msgid "The key and the type cannot change later."
 msgstr "Anahtar ve tür sonradan değiştirilemez."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "Anahtarın gereken modele erişimi yok"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "Anahtar önce denenir, şifrelenerek saklanır ve bir daha gösterilmez."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "Anahtar bu günün sonunda çalışmayı bırakır."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "Anahtar çalışıyor, ancak hesapta kredi yok ya da harcama sınırına ulaşıldı."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "Anahtar çalışıyor."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "Son gün, ilk günden önce."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Son teslim edilebilirlik denetimi düzeltilecek bir şey buldu."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "Temsilcinin ilgilendiği konuşmanın son mesajları"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Seçtiğiniz üye sahibi olur ve bundan sonra onu okur. Siz yine okumazs
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Mesaj okunamadı"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Mesaj aynı kişiyle yeni, açık bir konuşmaya taşınır. Onu yalnızca birleştirme geri getirir."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Parola şifreli saklanır ve bir daha gösterilmez."
 msgid "The password is too long."
 msgstr "Parola çok uzun."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Kişinin zaten 20 etiketi var"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "Kişi, notlar, taslaklar ve iletmeler olmadan son 200 mesajı alır."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "kişi izin verilen gruplardan hiçbirinde değil"
@@ -22756,6 +23954,10 @@ msgstr "İlke reject: başarısız olan e-postalar reddedilir."
 msgid "The port must be 1 to 65535."
 msgstr "Bağlantı noktası 1 ile 65535 arasında olmalı."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "Yenisi denemeden geçene kadar şimdiki anahtar kalır. Bütçe ve metinler de kalır."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Önizleme, taslak kaydedilince görünür."
@@ -22780,6 +23982,7 @@ msgstr "Ürün daha sonra değiştirilemez. İmzalama anahtarı yalnızca bir ke
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Ürün değiştirilemez. Adres en fazla 2.000, açıklama en fazla 200 karakter."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Önce ürünün gönderim yapabilen bir e-posta kanalı olmalı."
@@ -22792,6 +23995,18 @@ msgstr "Anahtarın gördüğü ürünler. Hiçbiri seçilmezse hepsini görür."
 msgid "The provider asked to slow down"
 msgstr "Sağlayıcı yavaşlamayı istedi"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "Sağlayıcı yanıtlamayı reddetti"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "Sağlayıcı yanıt vermedi ya da anahtarda veya hesapta bir sorun bildiriyor."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "Sağlayıcı yanıt vermedi. Yeniden deneyin."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "sağlayıcı oturum açmayı tamamlamadı"
@@ -22799,6 +24014,10 @@ msgstr "sağlayıcı oturum açmayı tamamlamadı"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "sağlayıcı e-posta adresini doğrulamadı"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "Sağlayıcı bu anahtarı reddetti."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Hedefler tüm ürünler için geçerlidir; bir ürünün kendi hedefleri
 msgid "The team does not cover this inbox"
 msgstr "Ekip bu gelen kutusunu kapsamıyor"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Yanıtı ekip vermeli."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Ekip üyeleri bu gelen kutularının konuşmalarını görür."
@@ -23152,6 +24375,10 @@ msgstr "Deneme yine yalnızca seçtiğiniz üyelere gider, kişiye asla gitmez."
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Deneme bir adımda durdu."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "Konuşmanın metni bağladığınız sağlayıcıya gider ve her taslak oradaki hesabınızdan ücretlendirilir."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "Çöp kutusu değişti. Şimdi {n} konuşma var."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "Çöp kutusu boş."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "Amerika Birleşik Devletleri ve Avrupa Birliği, o bölge için açılmış bir projenin anahtarını gerektirir ve %10 daha pahalıdır."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Yanıt bekleyen bir onay kalmadı."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Böyle bir ürün yok veya size açık değil"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Henüz yanıt verecek bilgi yok. Bir makale yayımlayın ya da müşterilere söylenebilecek bir metin ekleyin."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Çok fazla mesaj ya da yanıt vardı."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Bu adres bu listeden çıktı. Yalnızca kişinin kendisi geri dönebili
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Bu, sizi üyesi olduğunuz tüm çalışma alanlarından da çıkarır. Gönderileriniz kalır ve silinmiş bir okuyucudan gelmiş gibi görünür."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Bu yanıt tutuldu; müşteriye gitmez:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Bu uygulama çalışma alanını yönetmek istiyor, bu yüzden bazı ürünlerle sınırlanamaz: sizin gördüğünüz her ürünü görür."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Bu makale artık yayında değil."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Bu bülten artık taslak değil, bu yüzden değiştirilemez."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Bu bülten silindi ya da tıklamaları artık bilinmiyor. Başka birini seçin ya da kuralı kaldırın."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Bu bağlantı yalnızca taslak yazar"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Bu kişinin henüz bir e-posta adresi yok."
 
@@ -23632,6 +24884,10 @@ msgstr "bu konuşma"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Bu konuşma"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Bu konuşmada yanıtlanacak bir müşteri mesajı yok."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Bu hedef bir huninin adımı. Önce onu huniden çıkarın ya da huniyi silin."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Bu karşılama mesajının çevirileri var, bu yüzden boş bırakılamaz."
 
@@ -23771,6 +25028,14 @@ msgstr "Bu gelen kutusunun zaten bir durum sayfası var."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Bu gelen kutusu, bir konuşma kapatılmadan önce bu alanları ister."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Bu gelen kutusunun henüz temsilcisi yok"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Bu gelen kutusunun çalışma saatleri yok, bu yüzden hep açık sayılır."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Bu gelen kutusunda henüz e-posta kanalı yok. Gelen kutusu ayarlarından ekleyin."
@@ -23802,6 +25067,10 @@ msgstr "Bu bir taslak"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Bu, mağazadaki sürümden yüksek. Herkes engellenir ve güncelleyecek daha yeni bir sürüm de bulamaz."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Bu bir yönetici anahtarı. Normal bir API anahtarı oluşturun."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Kalan tek metin bu. Bunun yerine öğenin tamamını silin."
 msgid "This is their first conversation."
 msgstr "İlk kez yazıyor."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Bu, Yuva’nın liste fiyatlarıyla yaptığı hesaptır; ödeyeceğiniz tutar {name} faturasındadır."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "Bu issue veya bu öğe izin verilen en fazla bağlantıya sahip."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Bu anahtar tüm kuruluşa ait. Kullanılacak Claude çalışma alanının kimliğini girin."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Bu anahtarın {model} modeline erişimi yok."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Bu üye artık çalışma alanında değil."
 msgid "This message"
 msgstr "Bu ileti"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Bu mesaj ve sonrasındaki her şey"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Bu mesaj yeni bir konuşma başlatamaz: kaldırılmış ya da konuşma geri bildirim, spam veya çöp kutusunda."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Bu taşıma sona erdi, artık bir şey yüklenemez. Başka bir dosya için yeni bir taşıma başlatın."
@@ -23936,6 +25226,19 @@ msgstr "Bu taşıma bir Zendesk taşıması değil."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Bu ay"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Bu ayki bütçe bitti"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Bu ayki bütçe bitti. Devam etmek için yükseltin."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Yeniden bir e-posta gönderilince ya da SMTP hesabı değişince bu uyarı kalkar."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Zaman aşımı"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Kime"
 
@@ -24338,6 +25644,14 @@ msgstr "Bugün şu ana kadarki hâliyle dahildir; karşılaştırılan günler t
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Belirteç anahtarı (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Giren token"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Çıkan token"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Birkaç dakika sonra yeniden deneyin."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Yeniden deneyin; böyle sürerse bu Yuva sunucusunu işletene haber verin."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Deneyin"
@@ -24561,12 +25877,14 @@ msgstr "İki harfli kısayollara art arda basılır: önce G, sonra harf."
 msgid "TXT record"
 msgstr "TXT kaydı"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Tür"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Onaylamak için {name} yazın"
@@ -24634,6 +25952,7 @@ msgstr "teslim edilemiyor"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Teslim edilemiyor"
 
@@ -24666,6 +25985,14 @@ msgstr "Supported account types altında, Outlook.com, Hotmail ve Live için yal
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Çalışma alanının günlük sınırı nedeniyle gönderim {days} gün sürecek."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Soruyu anlama"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Anlaşılan soru"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Geri al"
@@ -24684,7 +26011,14 @@ msgstr "Çalışma alanında benzersiz; en fazla 64 karakter."
 msgid "Unit"
 msgstr "Birim"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Amerika Birleşik Devletleri"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Bilinmiyor"
@@ -24703,6 +26037,10 @@ msgstr "bilinmeyen neden"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Bilinmeyen gönderen"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Bilinmeyen etiket adları, atlandı"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Yarın sabaha kadar"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Başlıksız"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Logo yükle"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name} yüklemesi"
 
@@ -25077,6 +26417,11 @@ msgstr "Çalışma süresi"
 msgid "Urgent"
 msgstr "Acil"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Aylık ABD doları"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Kullanım"
@@ -25113,11 +26458,17 @@ msgstr "Özel düğme rengi kullan"
 msgid "Use a port from 1 to 65535."
 msgstr "1 ile 65535 arası bir port girin."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Kayıtlı bir hedef kitle kullan"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Bültenler için ayrı bir hesap kullan"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "{min} ile {max} arasında bir tam sayı girin."
 
@@ -25141,7 +26492,7 @@ msgstr "{domain} alan adında bir adres kullanın."
 msgid "Use an app password"
 msgstr "Uygulama şifresi kullan"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Başka bir hesap kullanın"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "En fazla 200 karakter girin."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "En fazla 500 karakter kullanın."
 
@@ -25189,6 +26541,10 @@ msgstr "Şu anki listeyi kullan"
 msgid "Use the dark theme"
 msgstr "Koyu temayı kullan"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Yardım merkezini kullan"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Açık temayı kullan"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Olağan seçime dön"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Onların sürümünü kullan"
 
@@ -25241,6 +26598,10 @@ msgstr "Üyesi olmadan bu ekibe verilen konuşmalar için kullanılır. Yalnızc
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Atamada ve filtrelerde kullanılır; açıklama ekip listesinde adın altında görünür."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Yalnızca önce bir üyenin okuduğu taslaklarda kullanılır."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Kullanıcı adı"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Kullanıcı adı"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Yalnızca ekibe açık içerik kullanıyor"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "değer"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Değer"
@@ -25412,9 +26778,17 @@ msgstr "Günlük ziyaretçi"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Ziyaretçiler, sunucunuzdan bir kimlik belirteci olmadan da sohbet edebilir."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Ziyaretçiler konuşmayı kendilerine e-postayla gönderebilir"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Sayfa ayarlarında e-posta duyurularını açana kadar ziyaretçiler abone olamaz."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Ziyaretçiler bunu artık görmez. Bu mesajla başlayan konuşmaların mesajları korunur."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Ziyaretçiler sayfadan abone olur; bir olay ya da bakım değiştiğinde
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Bugünkü ziyaretçi"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Dili burada olmayan ziyaretçiler yukarıdaki karşılama mesajını görür."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Ekibiniz için {0} ürününün tanımı; müşteriler bunu görmez."
 msgid "What {first} sees and manages."
 msgstr "{first} adlı üyenin gördükleri ve yönettikleri."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Temsilci konuşmayı ekibe devrettiğinde müşterinin okuduğu metin."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Neler bozulabilir?"
@@ -25831,6 +27213,10 @@ msgstr "Kişilere ne olur"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Ekim'de neler yeni"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Kendi hesabınızla {name} şirketine gönderilenler"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Bir ekip arkadaşı bir notta @ ve adınızı yazdığında not burada g
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Bilet e-postası müşteriye hiç ulaşmadığında."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Kapalıyken"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Konuşmalar ne zaman geliyor"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Ne zaman izin verdiler?"
@@ -26025,6 +27420,10 @@ msgstr "Düştüğünde"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Kimse müsait değilken oturum açmamış kullanıcılardan, yanıtlar onlara ulaşsın diye bir adres istenir. Üründe bir e-posta kanalı gerekir."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Raporlarda bir günün ve haftanın nerede başlayıp bittiği; her üye
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Bu kişiler nerede ve ne zaman onay verdi?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Claude’un istekleri nerede işlediği Claude çalışma alanınızda ayarlanır. Yalnızca ABD seçeneği orada %10 daha pahalıdır."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Konuşmanın ne atanan kişisi ne de ekibi varken bir hedefin süresinin
 msgid "Who is it for?"
 msgstr "Kimin için?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Kimlere söylenebilir"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Kim okuyor?"
@@ -26301,6 +27709,11 @@ msgstr "Neden alırlar"
 msgid "Why they get this mail"
 msgstr "Bu postayı neden alırlar"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Neden bu yanıt"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (Batı dilleri Excel)"
@@ -26342,7 +27755,12 @@ msgstr "Açık konuşması olan · {waiting}"
 msgid "with attachments"
 msgstr "eklerle birlikte"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Taslaklar açıkken temsilci, bekleyen her müşteri mesajına bir yanıt yazar. Bir üye okuyup gönderir; müşteriler temsilciden hiçbir şey görmez."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "dahili notlarla birlikte"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Panel bu sekmede açıkken çalışır; anlık bildirimlerden ayrıdır."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Çalışma alanı"
@@ -26479,9 +27898,18 @@ msgstr "Çalışma alanı, son {days} gün"
 msgid "Workspaces"
 msgstr "Çalışma alanları"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Dünya geneli"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Yaz"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Bir karşılama mesajı yazın ya da bu dili kaldırın."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "{first} için yanıt yazın, geri geldiğinde görür"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "En fazla 300 karakterlik bir konu yazın."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Bir metin yazın ya da bu dili kaldırın."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Mesaj ve taslak yazma"
 msgid "Write notes"
 msgstr "Not yazma"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Yanıtı yazma"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Otomatik yanıtı yazın ya da kapatın."
@@ -26592,6 +28029,11 @@ msgstr "Bir notta @{shown} yazmak ekibin tüm üyelerine bildirim gönderir."
 msgid "Written by"
 msgstr "Yazan"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Yanlış yanıt"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "yazdı"
@@ -26617,6 +28059,7 @@ msgstr "Yazdı: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Evet"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Yuva'da {workspace} çalışma alanına davet edildiniz"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Hiçbir çalışma alanının üyesi değilsiniz, bu yüzden bağlanacak bir şey yok."
 
@@ -26725,7 +28169,7 @@ msgstr "Gecikmeyi, hızı ve gönderim saatlerini değiştirebilir, tıklama say
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Bu sayfayı kapatabilirsiniz; içe aktarma devam eder ve İçe aktarmalar listesinden izlenebilir."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Bu sekmeyi kapatıp uygulamaya dönebilirsiniz."
 
@@ -26760,6 +28204,10 @@ msgstr "Ayrıldığınız bir çalışma alanına ancak yeniden davet edildiğin
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "30 gün boyunca çöp kutusundan geri alabilirsiniz; ardından iletileri ve dosyalarıyla birlikte kalıcı olarak silinir."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Uygulamanın oturumunu istediğiniz zaman Ayarlar'da, Profil altında kapatabilirsiniz."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Kimlik sağlayıcınız"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Kimlik sağlayıcınız e-posta adresinizi doğrulamamış, bu yüzden Yuva ona güvenemez. Yöneticinizden orada doğrulatmasını isteyin."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Talimatlarınız böyle diyor."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Talimatlarınız ve yanıtta kullandığı makaleler ile metinler"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "İşiniz Yuva'yı belirli aralıklarla çağırır. Eksik bir çağrı monitörü düşürür."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "{first} için yanıtın gönderilmedi. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Bu çalışma alanındaki rolünüz, uygulamanın istediği izinlerin hiçbirini veremiyor."
 
@@ -27180,6 +28637,10 @@ msgstr "Yuva hesabınız"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva da 3 gün boyunca 30 dakikada bir kendiliğinden dener."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

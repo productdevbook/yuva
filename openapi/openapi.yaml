@@ -704,8 +704,8 @@ tags:
       `via` on their author.
 
       Member apps are the exception: Yuva's own apps, the built-in clients `yuva_client_ios` and
-      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (off unless the server has
-      `YUVA_MEMBER_APPS=on`), and the clients the operator lists. Only they may ask for
+      `yuva_client_android` with the redirect URI `yuva://oauth/callback` (unless the server has
+      `YUVA_MEMBER_APPS=off`), and the clients the operator lists. Only they may ask for
       `<public URL>`. Such a token acts as its member like a session: what it writes has no `via`,
       and it may also call the operations that say "member apps". A built-in client always asks
       for, and is granted all of or nothing, `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`,
@@ -51837,7 +51837,7 @@ components:
           description: Present only while analytics is on.
         member_apps:
           $ref: "#/components/schemas/MemberAppsSupport"
-          description: Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`.
+          description: Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
     MemberAppsSupport:
       type: object
       required: [api, push]

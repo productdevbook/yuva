@@ -65,6 +65,10 @@ msgstr "Журнал змін видалено"
 msgid "Choose a picture"
 msgstr "Вибрати зображення"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Виберіть публічний список цієї скриньки, у якого ввімкнено сторінку підписки і є канал, здатний надсилати."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Очистити фільтри"
@@ -237,6 +241,10 @@ msgstr "Нове"
 msgid "New post"
 msgstr "Новий допис"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Жоден список цієї скриньки ще не має сторінки підписки."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Жоден допис не підходить."
@@ -248,6 +256,10 @@ msgstr "Ще нікого не повідомлено"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Від однієї до трьох міток."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Відкрити списки"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Статус"
 msgid "Submit draft"
 msgstr "Надіслати чернетку"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Список для підписки через e-mail"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Підписників: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Ключ API, який його запланував, відкликан
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Учасник, який його запланував, можливо, більше не може публікувати."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Публічні сторінки приховують посилання: сторінка підписки цього списку зараз недоступна."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Публічні сторінки ведуть на сторінку підписки цього списку."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

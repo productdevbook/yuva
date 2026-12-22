@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "పంపలేకపోయాము. మళ్లీ ప్రయత్నించండి."
@@ -88,6 +89,10 @@ msgstr "పనితీరు తగ్గింది"
 msgid "Describe your idea"
 msgstr "మీ ఆలోచనను వివరించండి"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "పాస్‌వర్డ్‌లు లేదా కార్డ్ నంబర్లు రాయకండి."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "నిలిచిపోయింది"
 msgid "E-mail address"
 msgstr "ఇమెయిల్ చిరునామా"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామా నమోదు చేయండి."
@@ -289,6 +295,10 @@ msgstr "షెడ్యూల్ చేయబడింది"
 msgid "Search for help"
 msgstr "సహాయం కోసం వెతకండి"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "పంపండి"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "అభిప్రాయం పంపండి"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "ఆలోచనను పంపండి"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "పంపుతోంది…"
@@ -346,6 +357,10 @@ msgstr "బృందం"
 msgid "Tell us more"
 msgstr "మాకు మరింత చెప్పండి"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "ధన్యవాదాలు. టీమ్ దీన్ని చదువుతుంది."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "అంగీకరించడానికి బాక్స్‌ను టిక్ చేయండి."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "ఏమి జరిగింది, మీరు ఏమి ఆశిం�
 msgid "What is it about"
 msgstr "ఇది దేని గురించి?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "ఏమి లోపించింది?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "మీకు ఇది ఏది మెరుగ్గా చేస్తుంది?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "అవును"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "మీరు ఆఫ్‌లైన్‌లో ఉన్నట్లు 
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "సమాధానం కావాలంటే మీ ఇమెయిల్"

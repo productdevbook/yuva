@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "差"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "取消"
 
@@ -81,6 +82,10 @@ msgstr "變更與消息"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "聊天目前無法使用。"
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "請查看郵件並確認"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "無法儲存您的電子郵件地址。請再試一次。"
 msgid "Could not send your rating. Try again."
 msgstr "無法傳送您的評價。請再試一次。"
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "無法傳送。請再試一次。"
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "效能下降"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "關閉"
 
@@ -146,6 +157,7 @@ msgstr "放開即可新增附件"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "電子郵件地址"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "電子郵件地址(選填)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "將此對話寄到我的信箱"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "請輸入有效的電子郵件地址。"
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "團隊的更多內容"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "更多選項"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "將回覆提示音靜音"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "新對話"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "新訊息"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "已讀"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "傳送"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "傳訊息給我們,我們會在這裡回覆。"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "傳送中…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "已傳送"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "已寄至 {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "檔案過大。"
 msgid "These might help"
 msgstr "這些文章可能有幫助"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "此地址無法接收郵件"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "此對話已無法使用。"
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "嘗試次數過多。請稍候片刻後再試一次。"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "重試"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "請稍後再試"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "我們已重新傳送。"
 msgid "We'll reply as soon as we can"
 msgstr "我們會盡快回覆"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "我們目前不在"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "我們目前不在。{date} {time} 回來"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "我們目前不在。{weekday} {time} 回來"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "我們目前不在。今天 {time} 回來"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "我們目前不在。明天 {time} 回來"
 
 #: src/panel/home.ts
 msgid "What's new"

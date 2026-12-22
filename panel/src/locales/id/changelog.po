@@ -65,6 +65,10 @@ msgstr "Changelog dihapus"
 msgid "Choose a picture"
 msgstr "Pilih gambar"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Pilih milis publik di kotak masuk ini yang halaman pendaftarannya aktif dan memiliki kanal yang dapat mengirim."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Hapus filter"
@@ -237,6 +241,10 @@ msgstr "Baru"
 msgid "New post"
 msgstr "Postingan baru"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Belum ada milis di kotak masuk ini yang memiliki halaman pendaftaran."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Tidak ada kiriman yang cocok."
@@ -248,6 +256,10 @@ msgstr "Belum ada yang diberitahukan"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Satu sampai tiga label."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Buka milis"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Kirim draf"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Milis untuk berlangganan lewat email"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Pelanggan: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Kunci API yang menjadwalkannya telah dicabut."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Anggota yang menjadwalkannya mungkin tidak lagi boleh menerbitkan."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Halaman publik menyembunyikan tautan: halaman pendaftaran milis ini sedang tidak tersedia."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Halaman publik menautkan ke halaman pendaftaran milis ini."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

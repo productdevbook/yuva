@@ -193,6 +193,10 @@ msgstr "บทความที่ลูกค้าอ่านก่อนเ
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "บทความที่ลูกค้าอ่านก่อนเขียนถึงคุณ ยังไม่มีอะไรเป็นสาธารณะ"
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "ถามว่าขาดอะไรไปหลังจากตอบ “ไม่”"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "กระดิ่ง"
@@ -272,6 +276,15 @@ msgstr "คอลเลกชัน"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "คอลเลกชันจัดกลุ่มบทความเพื่อให้ผู้เยี่ยมชมเรียกดูได้ บทความจะไม่อยู่ในคอลเลกชันก็ได้"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "ข้อความจากผู้อ่าน"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "ข้อความจากผู้อ่าน: {shown} เปิดในกล่องข้อความ"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "สร้างคอลเลกชัน"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "สร้างศูนย์ช่วยเหลือ"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "เมื่อเผยแพร่แล้ว ลูกค้าจะพบบทความนี้ในหน้าสาธารณะ ในวิดเจ็ต และในแอปของคุณ"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "ลูกค้าจะไม่เห็นบทความนี้อีกต่อไป"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "ทุกการค้นหาพบผลลัพธ์"
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "คำแปลทั้งหมด การแก้ไข และตัวนับของคำแปลจะถูกลบ"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "ทุกคน"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "ฉันจะรีเซ็ตรหัสผ่านได้อย
 msgid "Icon"
 msgstr "ไอคอน"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "ที่อยู่ของรูปภาพเดาไม่ได้ แต่ไม่ได้เป็นส่วนตัว ใครที่มีที่อยู่ก็เปิดรูปภาพได้"
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "นำเข้า"
@@ -517,6 +546,11 @@ msgstr "ใน 30 วันที่ผ่านมา {share} ของผู�
 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
+msgstr "ภายใน"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
 msgstr "ภายใน"
 
 #: src/features/help/Collections.tsx
@@ -579,6 +613,10 @@ msgstr "URL โลโก้"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "จดหมาย"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "ทำให้เป็นสาธารณะ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "หนึ่งเส้นทางต่อบรรทัด วิ�
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "ผู้อ่านเพียง {0} ที่พบว่ามีประโยชน์ ผู้อ่านเขียนถึงคุณทันทีหลังอ่าน"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "เฉพาะทีมของคุณใช่ไหม"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "เฉพาะเพื่อนร่วมทีมที่เห็นกล่องข้อความนี้เท่านั้นที่อ่านได้ ส่งให้ลูกค้าไม่ได้"
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "เปิดไซต์"
@@ -702,6 +748,10 @@ msgstr "เปิดไซต์"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "เปิดให้ทุกคนใช่ไหม"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "ปลั๊ก"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "ตัวอย่างบทความ"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "สาธารณะ"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "สาธารณะและภายใน"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "อ่านแล้ว ไม่มีการสนทนา"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "ผู้อ่านเห็นฉบับที่เผยแพร่จนกว่าคุณจะเผยแพร่การเปลี่ยนแปลง"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "ผู้อ่านที่ตอบ “ไม่” เขียนข้อความเพิ่มเติมได้ โดยจะเข้ามาในกล่องข้อความเป็นความคิดเห็น"
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "แนะนำในหน้า"
 msgid "Team"
 msgstr "ทีม"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "เฉพาะทีม"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "ฉบับร่างเหมือนกับฉบับที่เผยแพร่"
@@ -961,9 +1027,17 @@ msgstr "ใช้การลงชื่อเข้าใช้แบบอ่
 msgid "This article"
 msgstr "บทความนี้"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "บทความนี้เผยแพร่อยู่ จึงมีเพียงสมาชิกที่เผยแพร่ได้เท่านั้นที่เปลี่ยนค่านี้ได้"
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "บทความนี้ยาวเกินกว่าจะเปรียบเทียบที่นี่"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "บทความนี้จะกลายเป็นสาธารณะ"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "สิ่งที่ผู้อ่านทำ"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "สิ่งที่ผู้เยี่ยมชมอ่าน"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "ใครอ่านได้บ้าง"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

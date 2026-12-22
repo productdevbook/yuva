@@ -65,6 +65,10 @@ msgstr "Registre de canvis eliminat"
 msgid "Choose a picture"
 msgstr "Tria una imatge"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Tria una llista pública d’aquesta safata que tingui la pàgina de registre activada i un canal que pugui enviar."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Neteja els filtres"
@@ -237,6 +241,10 @@ msgstr "Nou"
 msgid "New post"
 msgstr "Nova entrada"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Cap llista d’aquesta safata no té encara pàgina de registre."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Cap publicació coincideix."
@@ -248,6 +256,10 @@ msgstr "Encara no has explicat res"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "D’una a tres etiquetes."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Obre les llistes"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Estat"
 msgid "Submit draft"
 msgstr "Envia l’esborrany"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Llista de subscripció per correu"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Subscrits: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "La clau d’API que la va programar ha estat revocada."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Pot ser que el membre que la va programar ja no pugui publicar."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Les pàgines públiques amaguen l’enllaç: la pàgina de registre d’aquesta llista no està disponible ara."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Les pàgines públiques enllacen a la pàgina de registre d’aquesta llista."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

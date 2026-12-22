@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Card } from "@/components/SettingsCard"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
+import { dayStart } from "@/features/settings/workspace/days"
 import { AUDIT_GROUPS, useAuditSentence, type AuditGroup } from "@/features/settings/workspace/auditSentence"
 import { useAddress } from "@/hooks/use-address"
 import { api, unwrap, type AuditEntry } from "@/lib/api"
@@ -23,12 +24,6 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { saveDownload } from "@/lib/download"
 
 const ALL = "all"
-
-function dayStart(day: string, plusDays = 0) {
-  const d = new Date(`${day}T00:00:00`)
-  d.setDate(d.getDate() + plusDays)
-  return d.toISOString()
-}
 
 function Actor({ kind, name }: { kind: AuditEntry["actor"]["kind"]; name: string }) {
   const Icon =

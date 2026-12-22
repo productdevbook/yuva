@@ -65,6 +65,10 @@ msgstr "Changelog deleted"
 msgid "Choose a picture"
 msgstr "Choose a picture"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Clear the filters"
@@ -237,6 +241,10 @@ msgstr "New"
 msgid "New post"
 msgstr "New post"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "No list of this inbox has a sign-up page yet."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "No post matches."
@@ -248,6 +256,10 @@ msgstr "Nothing told yet"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "One to three labels."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Open Lists"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Submit draft"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Subscribe by e-mail list"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Subscribed: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "The API key that scheduled it was revoked."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "The member who scheduled it may no longer publish."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "The public pages hide the link: this list’s sign-up page is not available now."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "The public pages link to this list’s sign-up page."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

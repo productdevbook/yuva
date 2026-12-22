@@ -8,6 +8,7 @@ import { canUnsubscribe } from "@/features/conversation/messages/leave"
 import type { Open } from "@/features/conversation/open"
 import { canRetry } from "@/features/conversation/messages/retry"
 import { useDraftActions, useRetry } from "@/features/conversation/queries"
+import { canSplit, canStartSplit } from "@/features/conversation/split"
 import type { Colleagues } from "@/features/conversation/useColleagues"
 import type { Find } from "@/features/conversation/useFind"
 import type { ThreadData } from "@/features/conversation/useThread"
@@ -26,7 +27,7 @@ function focusedMessage() {
 }
 
 export function useActions({
-  current: { c, channel, letters, trashed, editable, actions, changes },
+  current: { c, channel, inbox, letters, trashed, editable, actions, changes, ai },
   thread,
   composer,
   find,
@@ -67,7 +68,9 @@ export function useActions({
   const undelivered = thread.shown.findLast((m) => canRetry(m, c))
   const retry = useRetry()
   const lists = mail ? thread.inbound.filter(canUnsubscribe) : []
+  const starts = canSplit(c, inbox, membership.member_id) ? thread.shown.filter(canStartSplit) : []
   const closed = c.status === "closed"
+  const explained = !!ai.target()
   const mate = colleagues.mate?.name ?? ""
 
   const entry = (
@@ -111,10 +114,21 @@ export function useActions({
       c.status === "pending" || c.status === "snoozed"
     ),
     ...entry("labels", t`Labels`, () => onOpen("labels"), true),
+    ...entry("tags", t`People tags`, () => onOpen("tags"), true),
     ...entry("priority", t`Priority`, () => onOpen("priority"), true),
     ...entry("progress", t`Progress`, () => onOpen("progress"), c.kind === "feedback"),
     ...entry("move", t`Move to inbox`, () => onOpen("move"), movable),
     ...entry("merge", t`Merge into another conversation…`, () => onOpen("merge"), !c.spam),
+    ...entry(
+      "split",
+      t`Split from here…`,
+      () => {
+        const focused = focusedMessage()
+        const m = starts.find((x) => x.id === focused) ?? starts.at(-1)
+        if (m) onOpen({ split: m.id })
+      },
+      starts.length > 0
+    ),
     ...entry("forward", t`Forward by e-mail…`, () => onOpen({ forward: focusedMessage() }), true),
     ...entry(
       "unsubscribe",
@@ -147,6 +161,7 @@ export function useActions({
       !!suggestion,
       quiet
     ),
+    ...entry("draftWithAi", t`Draft with AI`, () => composer.call((h) => h.draftWithAi()), ai.offered, quiet),
     ...entry("editDraft", t`Edit the draft`, () => next && onEdit(next), !!next, quiet),
     ...entry("changeTime", t`Change the time`, () => next && onTiming(next.id), !!next?.scheduled_at, quiet),
     ...entry("cancelSchedule", t`Cancel schedule`, () => next && onCancelSchedule(next), !!next?.scheduled_at, quiet),
@@ -173,6 +188,7 @@ export function useActions({
   const reading = [
     ...entry("contact", t`Details`, () => onDetails(), true),
     ...entry("find", t`Search in this conversation`, () => (find.open ? find.close() : find.start()), true),
+    ...entry("transcript", t`E-mail transcript…`, () => onOpen("transcript"), editable),
     ...entry("print", t`Print…`, () => onOpen("print"), true),
     ...entry("unread", t`Mark as unread`, onUnread, !trashed),
     ...entry("pin", changes.pinned ? t`Unpin` : t`Pin to the top`, changes.pin, !trashed),
@@ -188,6 +204,27 @@ export function useActions({
     ...entry("star", changes.starred ? t`Remove the star` : t`Star`, changes.star, !trashed),
     ...entry("expand", t`Open or fold all messages`, onExpand, letters, quiet),
     ...entry("quoted", t`Show or hide quoted text`, onQuoted, letters, quiet),
+    ...entry(
+      "whyAnswer",
+      t`Why this answer`,
+      () => {
+        const m = ai.target(focusedMessage())
+        if (m) ai.toggleWhy(m.id)
+      },
+      explained,
+      quiet
+    ),
+    ...entry(
+      "wrongAnswer",
+      t`Wrong answer`,
+      () => {
+        const m = ai.target(focusedMessage())
+        const run = m && ai.runOf(m)
+        if (run) ai.toggleWrong(run)
+      },
+      explained,
+      quiet
+    ),
     ...entry("history", t`Other conversations`, () => onDetails("earlier"), true, quiet),
     ...entry("fields", t`Fields`, () => onDetails("fields"), editable, quiet),
     ...entry("sla", t`SLA targets`, () => onDetails("sla"), !!c.sla, quiet),

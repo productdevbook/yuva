@@ -10,7 +10,14 @@ import { YuvaChatComposer } from "@/components/yuva-chat-composer"
 import { YuvaChatConversations } from "@/components/yuva-chat-conversations"
 import { YuvaChatEmail } from "@/components/yuva-chat-email"
 import { YuvaChatThread } from "@/components/yuva-chat-thread"
-import { chatErrorText, defaultYuvaChatLabels, initials, statusLine, type YuvaChatLabels } from "@/lib/yuva-chat-utils"
+import {
+  carriesFiles,
+  chatErrorText,
+  defaultYuvaChatLabels,
+  initials,
+  statusLine,
+  type YuvaChatLabels,
+} from "@/lib/yuva-chat-utils"
 
 export interface YuvaChatProps {
   server?: string
@@ -48,6 +55,12 @@ function Crosses({ at }: { at: "top" | "bottom" }) {
   )
 }
 
+function refuseFiles(event: React.DragEvent) {
+  if (event.isDefaultPrevented() || !carriesFiles(event.dataTransfer)) return
+  event.preventDefault()
+  event.dataTransfer.dropEffect = "none"
+}
+
 export function YuvaChat({
   server,
   channel,
@@ -65,8 +78,9 @@ export function YuvaChat({
   const labels = React.useMemo(() => ({ ...defaultYuvaChatLabels, ...custom }), [custom])
   const chat = useYuvaChat({ server, channel, client, identityToken, helpArticleId })
   const [view, setView] = React.useState<"list" | "thread">("thread")
+  const panel = React.useRef<HTMLElement>(null)
   const decided = React.useRef(false)
-  const { loading, conversations, open } = chat
+  const { loading, conversations, open, removed } = chat
 
   React.useEffect(() => {
     if (loading || decided.current) return
@@ -77,13 +91,22 @@ export function YuvaChat({
     else setView(latest ? "list" : "thread")
   }, [loading, conversations, open])
 
+  React.useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect -- the open thread was removed, so the view follows the client
+    if (removed) setView(conversations.length > 0 ? "list" : "thread")
+  }, [removed, conversations.length])
+
   const inbox = chat.inbox
   const presence = inbox?.presence
-  const status = statusLine(inbox, labels)
+  const status = statusLine(inbox, labels, locale)
   const name = inbox?.name ?? labels.title
 
   return (
     <section
+      ref={panel}
+      onDragEnter={refuseFiles}
+      onDragOver={refuseFiles}
+      onDrop={refuseFiles}
       aria-label={labels.title}
       className={cn(
         "relative flex h-[36rem] max-h-[80dvh] w-full max-w-md flex-col overflow-hidden",
@@ -155,6 +178,11 @@ export function YuvaChat({
           {labels.reconnecting}
         </p>
       )}
+      {removed && (
+        <p role="status" className="border-b bg-muted px-3 py-1 text-xs text-muted-foreground">
+          {labels.conversationRemoved}
+        </p>
+      )}
       {loading ? (
         <div className="flex flex-1 items-center justify-center">
           <Spinner aria-label={labels.loading} />
@@ -177,6 +205,7 @@ export function YuvaChat({
               locale={locale}
               disabled={chat.threadLoading}
               onCapture={onCapture}
+              dropArea={panel}
             />
           </div>
         </>

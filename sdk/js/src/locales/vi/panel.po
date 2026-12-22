@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Tệ"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Hủy"
 
@@ -81,6 +82,10 @@ msgstr "Thay đổi và tin tức"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Hiện không thể trò chuyện."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Kiểm tra email của bạn để xác nhận"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Không thể lưu địa chỉ email của bạn. Hãy thử lại."
 msgid "Could not send your rating. Try again."
 msgstr "Không thể gửi đánh giá của bạn. Hãy thử lại."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Không thể gửi. Hãy thử lại."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Hiệu suất suy giảm"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Đóng"
 
@@ -146,6 +157,7 @@ msgstr "Thả tệp để đính kèm"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Địa chỉ email"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Địa chỉ email (không bắt buộc)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Gửi cuộc trò chuyện này vào email của tôi"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Nhập địa chỉ email hợp lệ."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Thêm từ đội ngũ"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Tùy chọn khác"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Tắt âm báo trả lời"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Cuộc trò chuyện mới"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Tin nhắn mới"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Đã xem"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Gửi"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Hãy nhắn cho chúng tôi, chúng tôi sẽ trả lời tại đây."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Đang gửi…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Đã gửi"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Đã gửi đến {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Tệp quá lớn."
 msgid "These might help"
 msgstr "Những bài viết này có thể giúp ích"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Địa chỉ này không thể nhận thư"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Cuộc trò chuyện này không còn khả dụng."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Quá nhiều lần thử. Hãy chờ một lát rồi thử lại."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Thử lại"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Vui lòng thử lại sau"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Chúng tôi đã gửi lại."
 msgid "We'll reply as soon as we can"
 msgstr "Chúng tôi sẽ trả lời sớm nhất có thể"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Hiện chúng tôi không có mặt"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Chúng tôi đang vắng mặt. Trở lại ngày {date} lúc {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Chúng tôi đang vắng mặt. Trở lại {weekday} lúc {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Chúng tôi đang vắng mặt. Trở lại hôm nay lúc {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Chúng tôi đang vắng mặt. Trở lại ngày mai lúc {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

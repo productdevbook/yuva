@@ -193,6 +193,10 @@ msgstr "Články, ktoré si zákazníci prečítajú skôr, než vám napíšu."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Články, ktoré si zákazníci prečítajú skôr, než vám napíšu. Zatiaľ nie je nič verejné."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Po „nie“ sa opýtať, čo chýbalo"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Zvonček"
@@ -272,6 +276,15 @@ msgstr "Kolekcie"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Zbierky zoskupujú články, aby ich návštevníci mohli prechádzať. Články môžu zostať aj bez zbierky."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Komentáre"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Komentáre: {shown}. Otvoriť v schránke"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Vytvoriť kolekciu"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Vytvoriť centrum pomoci"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Po zverejnení ho zákazníci nájdu na verejnej stránke, vo widgete a vo vašej aplikácii."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Zákazníci už tento článok neuvidia."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Každé hľadanie niečo našlo."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Všetky preklady, ich revízie a počítadlá sa odstránia."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Všetci"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Ako obnovím svoje heslo?"
 msgid "Icon"
 msgstr "Ikona"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Adresy obrázkov sa nedajú uhádnuť, ale nie sú súkromné: kto adresu má, môže obrázok otvoriť."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importovať"
@@ -518,6 +547,11 @@ msgstr "Za posledných 30 dní považovalo článok za užitočný {share} čita
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Vnútri"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Interné"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL loga"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Pošta"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Zverejniť pre všetkých"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Jedna cesta na riadok. Chatový widget tam navrhne tento článok."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Len {0} čitateľov považovalo článok za užitočný. Čitatelia vám napísali hneď po jeho prečítaní."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Iba pre váš tím?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Čítajú ho iba kolegovia, ktorí vidia túto schránku. Zákazníkovi ho nemožno poslať."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Otvoriť web"
@@ -702,6 +748,10 @@ msgstr "Otvoriť web"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Otvoriť všetkým?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Zástrčka"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Ukážka článku"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Verejný"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Verejné aj interné"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Prečítané, bez konverzácie"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Čitatelia vidia zverejnenú kópiu, kým zmeny nezverejníte."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Čitatelia, ktorí odpovedia „nie“, môžu napísať komentár. Do schránky príde ako spätná väzba."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Navrhovať na stránkach"
 msgid "Team"
 msgstr "Tím"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Iba tím"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Koncept je rovnaký ako zverejnená kópia."
@@ -961,9 +1027,17 @@ msgstr "Použije sa prihlásenie tejto migrácie iba na čítanie."
 msgid "This article"
 msgstr "Tento článok"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Tento článok je zverejnený, takže to môžu zmeniť iba členovia, ktorí smú zverejňovať."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Tento článok je príliš dlhý na porovnanie tu."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Tento článok bude verejný."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Čo čitatelia urobili"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Čo návštevníci čítajú"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Kto to môže čítať"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."
