@@ -9,6 +9,7 @@ import type {
   PageRating,
 } from "../client/api"
 import { el, searchField, textButton } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
 import type { AppContext } from "../types"
 import type { Translate } from "./apps"
@@ -81,6 +82,7 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
   let timer: ReturnType<typeof setTimeout> | undefined
   let sequence = 0
   let destroyed = false
+  const focus = focusKeeper(root)
 
   const field = searchField(
     t(msg`Search for help`),
@@ -294,16 +296,14 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
         ...(screen.kind === "collection" ? collectionNodes(screen.id) : articleNodes(screen.id, screen.search))
       )
     }
-    const input = field.querySelector("input")
-    const focused = (root.getRootNode() as Document | ShadowRoot).activeElement === input
-    root.replaceChildren(...nodes)
-    if (focused) input?.focus({ preventScroll: true })
+    focus.draw(() => root.replaceChildren(...nodes))
     root.scrollTop = 0
   }
 
   function go(next: Screen): void {
     stack.push(screen)
     screen = next
+    focus.arrive()
     if (next.kind === "collection" && !collections.get(next.id)?.data) void loadCollection(next.id)
     if (next.kind === "article") void loadArticle(next.id)
     render()
@@ -313,6 +313,7 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
     const previous = stack.pop()
     if (!previous) return context.back()
     screen = previous
+    focus.arrive()
     render()
   }
 

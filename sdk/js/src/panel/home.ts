@@ -102,6 +102,7 @@ export function buildHome(data: HomeData): HTMLElement {
     const mark = el("span", "avatar lg", (inbox.name || "").slice(0, 2))
     item.append(mark, main)
     if (latest.unread) item.append(el("span", "unread-dot"))
+    item.dataset.key = "latest"
     item.addEventListener("click", () => data.openConversation(latest.id))
     talk.append(item)
     if (data.conversations.length > 1)
@@ -110,6 +111,7 @@ export function buildHome(data: HomeData): HTMLElement {
   const resume = latest !== undefined && latest.status !== "closed"
   const send = el("button", "primary")
   send.type = "button"
+  send.dataset.key = "talk"
   send.append(resume ? t(msg`Continue conversation`) : t(msg`Send us a message`))
   send.insertAdjacentHTML("beforeend", icons.arrow)
   send.addEventListener("click", () => (resume ? data.openConversation(latest.id) : data.newConversation()))
@@ -157,6 +159,7 @@ export function buildHome(data: HomeData): HTMLElement {
           button.append(top)
         } else button.insertAdjacentHTML("beforeend", tile.icon)
         button.append(el("b", "", tile.title), el("span", "", tile.text))
+        button.dataset.key = tile.app
         button.addEventListener("click", () => data.openApp(tile.app))
         grid.append(button)
       }
@@ -171,6 +174,7 @@ export function buildHome(data: HomeData): HTMLElement {
         el("span", "label", t(msg`Status`))
       )
       row.insertAdjacentHTML("beforeend", icons.chevron)
+      row.dataset.key = "status"
       row.addEventListener("click", () => data.openApp("status"))
       more.append(row)
     }

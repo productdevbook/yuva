@@ -98,7 +98,7 @@ export const styles = `
 .vote { flex: none; inline-size: 48px; min-block-size: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; border: 1px solid var(--yuva-strong); border-radius: 10px; background: transparent; color: var(--yuva-muted); cursor: pointer; }
 .vote span { font-family: var(--yuva-mono); font-size: 12px; font-weight: 500; }
 .vote[aria-pressed="true"] { background: var(--yuva-wash); border-color: var(--yuva-brand); color: var(--yuva-brand); }
-.vote:disabled { cursor: default; opacity: 0.7; }
+.vote:disabled, .vote[aria-disabled="true"] { cursor: default; opacity: 0.7; }
 .idea-text { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; cursor: pointer; }
 .idea-text b { font-weight: 500; overflow-wrap: anywhere; }
 .idea-text:hover b { text-decoration: underline; }

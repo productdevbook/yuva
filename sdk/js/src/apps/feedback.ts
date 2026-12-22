@@ -3,6 +3,7 @@ import { ApiError } from "../client/api"
 import { acceptAttribute, allowsType, canAttach, fileProblem } from "../attachments"
 import { canCapture, captureScreen } from "../panel/capture"
 import { el, fileSize, iconButton, limitSize, textButton } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { categoryIcon, icons } from "../panel/icons"
 import type { AppContext } from "../types"
 import type { Translate } from "./apps"
@@ -33,6 +34,7 @@ export function feedbackApp(context: AppContext, t: Translate, root: HTMLElement
   let error = ""
   let created = ""
   let destroyed = false
+  const focus = focusKeeper(root)
 
   const text = el("textarea", "field")
   text.rows = 4
@@ -129,7 +131,7 @@ export function feedbackApp(context: AppContext, t: Translate, root: HTMLElement
       )
       const sec = el("section", "sec")
       sec.append(card)
-      root.replaceChildren(sec)
+      focus.draw(() => root.replaceChildren(sec))
       return
     }
     const kinds = section(`01 — ${t(msg`What is it about`)}`)
@@ -215,8 +217,10 @@ export function feedbackApp(context: AppContext, t: Translate, root: HTMLElement
     foot.append(send)
     if (error) foot.append(el("p", "error", error))
     foot.append(el("p", "note", t(msg`The team reads every note. Replies show up in your messages.`)))
-    syncSend()
-    root.replaceChildren(kinds, rate, more, el("div", "fill"), foot)
+    focus.draw(() => {
+      syncSend()
+      root.replaceChildren(kinds, rate, more, el("div", "fill"), foot)
+    })
   }
 
   render()
