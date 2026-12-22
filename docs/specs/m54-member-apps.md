@@ -15,8 +15,8 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   Credentials, members, invites, API keys, SSO, consent and workspace deletion stay session-only.
 - **[Exists]** The two official apps are built-in clients, on by default (#364): self-hosters
   configure nothing.
-- **[Change]** First-party grants are per device. Today `(workspace, member, client)` is unique, so
-  a phone and a tablet share one grant: signing out on one, or one refresh race, signs out both.
+- **[Exists]** First-party grants are per device (#365): signing out on a phone, or a refresh race there,
+  leaves the tablet signed in.
 - **[Exists]** A first-party app writes no `via` (#364), so a reply from a member's phone does not read
   as if an assistant had written it. As built: the audit log and a subscription's consent proof still
   name the app.
@@ -70,7 +70,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 
 A first-party token (`resource` = public URL, not drafts-only, not inbox-limited) may call the
 operations in `operationScopes` under its scopes, plus `memberAppOperations` (both **[Exists]**, but for the
-device and app operations). As built: the conversation and activity operations need `conversations:read` and
+device operations). As built: the conversation and activity operations need `conversations:read` and
 `UnscheduleMessage` needs `messages:write`, so a listed client cannot read past the scopes chosen at consent;
 the built-in clients hold both.
 
@@ -82,7 +82,8 @@ the built-in clients hold both.
 - Settings: `GetNotificationSettings`, `UpdateNotificationSettings`, `SetInboxNotifications`,
   `DeleteInboxNotifications`, `ListMySignatures`, `SetMySignature`, `DeleteMySignature`,
   `ListMyAddresses`.
-- **[New]** Devices: the `/v1/me/devices` and `/v1/me/apps` operations below.
+- Signed-in apps: `ListMyApps`, `RevokeMyApp` (#365).
+- **[New]** Devices: the `/v1/me/devices` operations below.
 
 The principal of such a token carries the person id and the grant's SSO settings, so the existing
 handlers and `ssoScope` apply unchanged; a grant made through single sign-on sees only its workspace
@@ -100,37 +101,43 @@ as the member (`callerMember`), so a retry after signing in again does not send 
 - **[Exists]** `GET /v1/version` has `member_apps: {api: 1, push: bool}` (`push` is false until native
   push), omitted when the apps are off or the panel is not served. An app refuses a server without it: "This server does not accept
   the Yuva app. Ask its administrator to update Yuva or to turn member apps on."
-- **[Change]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
-  stays signed in. Others are unchanged.
-- **[Change]** First-party only: reusing a refresh token within 60 seconds of its use, while its
-  successor is unused, deletes the successor pair and issues a new one. Today any reuse revokes the
-  grant, so one lost response on a mobile network, or the notification extension refreshing beside
-  the app, signs the member out. Later reuse still revokes.
-- **[Change]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
+- **[Exists]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
+  stays signed in. Others are unchanged (#365).
+- **[Exists]** First-party only: reusing a refresh token within 60 seconds of its use, while its
+  successor is unused, deletes the successor pair and issues a new one, so one lost response on a mobile
+  network, or the notification extension refreshing beside the app, does not sign the member out. Later
+  reuse still revokes (#365). As built: the window runs from the first use, however often it is repeated,
+  and a repeat with another `resource` is `invalid_target` and changes nothing.
+- **[Exists]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
   `oauth_tokens.successor_id` (`oauth_requests.device_name` and `workspace_hint` came with
   `member_app_clients`); the unique index
   becomes `WHERE revoked_at IS NULL AND NOT per_device`. At most 20 live device grants per member
-  and workspace; the 21st revokes the least recently used.
-- **[Change]** The hourly retention job revokes a device grant with no unexpired refresh token and
-  deletes its devices, so Connected apps does not collect dead rows.
+  and workspace; the 21st revokes the least recently used (#365). As built: a listed client's grant from
+  before the migration stays shared until it is revoked, and counts in `GET /v1/me/apps`, not in the 20.
+- **[Exists]** The hourly retention job revokes a device grant with no unexpired refresh token, so
+  Connected apps does not collect dead rows (#365). As built: only grants older than an hour, so a sign-in
+  whose code is not exchanged yet survives; no audit entry. **[New]** It deletes the grant's devices.
 
 ### Lost phone
 
-Today "sign out other sessions" and removing a passkey leave OAuth grants alive.
+Built with #365.
 
-- **[New]** `GET /v1/me/apps` → `{items: [MemberApp]}`, `MemberApp {id, client_name, device_name,
+- **[Exists]** `GET /v1/me/apps` → `{items: [MemberApp]}`, `MemberApp {id, client_name, device_name,
   workspace_id, workspace_name, created_at, last_used_at?, current}`, first-party grants of the
   person in every workspace. `DELETE /v1/me/apps/{grantId}` → 204, `404 not_found` "no such
   connected app". Session or first-party token; an SSO session or grant sees and revokes only its
-  workspace.
-- **[Change]** `DELETE /v1/me/sessions` and `DELETE /v1/me/passkeys/{id}` also revoke the person's
+  workspace. As built: most recently used first, and a device grant stays listed (and is signed out with the
+  others) when the operator no longer lists its client.
+- **[Exists]** `DELETE /v1/me/sessions` and `DELETE /v1/me/passkeys/{id}` also revoke the person's
   first-party grants; the former answers `{revoked, apps_revoked}`.
-- **[New]** E-mail `member_app_connected` (en, tr, de; device, workspace, link to sessions) on each
-  new device grant.
+- **[Exists]** E-mail `member_app_connected` (en, tr, de; device, workspace, link to sessions) on each
+  new device grant. As built: sent at approval; the link is the profile page, which lists the sessions.
 - **[Exists]** Owners and admins see and revoke every grant in Connected apps; removing a member,
   deleting the account or the workspace removes grants by cascade.
-- **[Exists]** Audit `oauth_grant.created` and `oauth_grant.revoked`; **[New]** `details.device`, and
-  one revoked entry per workspace for person-level revocation.
+- **[Exists]** Audit `oauth_grant.created` and `oauth_grant.revoked`, `details.device`, and
+  one revoked entry per workspace for person-level revocation. As built: that entry names the most
+  recently used app, with `grants_revoked` and `devices` when there were several. `OAuthGrant` has
+  `device_name` for Connected apps.
 
 ## Native push
 
@@ -266,7 +273,7 @@ webhook: devices and grants are private to the person.
 - **[Exists]** `api/internal/api/member_app_test.go`: session, built-in token, listed first-party, third-party
   `/v1`, `/mcp` token and API key against every operation class; SSO grant; other workspace; no
   `via`; idempotency across grants.
-- `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
+- **[Exists]** `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
 - `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
   lost access, a fake relay that decrypts.
 - `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.

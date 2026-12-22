@@ -659,23 +659,28 @@ uygulamasıdır; [`YUVA_MEMBER_APPS=off`](configuration.md#sunucu) onları geri 
 | `GET /oauth/authorize` | Ayrıca `device_name` (1 ile 100 karakter, onay sayfasında gösterilir) ve `workspace_id` (orada önceden seçilir; kişi üyesi değilse yok sayılır) alır. |
 | Sınırlama yok | `drafts_only` ya da `inbox_ids` içeren bir onay `400 validation_failed` ile reddedilir. |
 | Token yanıtı | Ayrıca `workspace_id` ve `member_id` taşır: token'ın `GET /v1/me` içinde hangi üyelik adına çalıştığı. Token yalnızca o çalışma alanında çalışır; `Yuva-Workspace` içinde başka bir alan `403 workspace_mismatch` döndürür. |
-| Anahtardan fazlası | Giriş yapan kişi (`GET` ve `PATCH /v1/me`, profil resimleri, çalışma alanı logoları), okundu ve okunmadı, sabitleme, yıldız, yazıyor bilgisi, zamanlanmış gönderimi iptal etme, bahsetmeler, bildirim akışı, bildirim ayarları ve imzalar, üyenin kendi adreslerini listeleme. Konuşma gösterenler `conversations:read` ister. |
-| Asla | Üyeler, davetler, API anahtarları, tek oturum açma, geçiş anahtarları, oturumlar, bağlı uygulamalar ve hesabı ya da çalışma alanını silme: `403 member_session_required`. |
+| Anahtardan fazlası | Giriş yapan kişi (`GET` ve `PATCH /v1/me`, profil resimleri, çalışma alanı logoları), okundu ve okunmadı, sabitleme, yıldız, yazıyor bilgisi, zamanlanmış gönderimi iptal etme, bahsetmeler, bildirim akışı, bildirim ayarları ve imzalar, üyenin kendi adreslerini listeleme ve kişinin [giriş yapmış uygulamaları](#giriş-oturumları). Konuşma gösterenler `conversations:read` ister. |
+| Asla | Üyeler, davetler, API anahtarları, tek oturum açma, geçiş anahtarları, oturumlar, diğer bağlı uygulamalar ve hesabı ya da çalışma alanını silme: `403 member_session_required`. |
 | Tek oturum açma | Tek oturum açma oturumundan onaylanan bir uygulama `GET /v1/me` içinde yalnızca o çalışma alanını görür ve kişinin her yerde geçerli bilgilerini değiştiremez (`403 sso_session_scope`). |
+| Cihaz başına bir izin | Her giriş, `device_name` ile adlandırılan ayrı bir izindir: birini iptal etmek üyenin diğer cihazlarını etkilemez. Bir üyenin bir çalışma alanında en çok 20 izni olur; sonraki giriş, en uzun süredir kullanılmayan cihazdan çıkış yapar. Her yeni giriş kişiye e-postayla bildirilir. |
+| Yenileme token'ları | 90 gün geçerlidir ve her yenilemede uzar (diğer istemcilerde 30 gün). Yanıt kaybolduysa aynı yenileme token'ı, yerine verilen henüz kullanılmamışken 60 saniye içinde yeniden gönderilebilir: uygulama yeni bir çift alır, kaybolan çift geçersiz olur. Daha sonraki her tekrar `400 invalid_grant` döndürür ve cihazdan çıkış yapar. |
 | `Idempotency-Key` | İzne değil üyeye aittir; yeniden giriş yaptıktan sonraki bir deneme iki kez göndermez. |
 
 ### Giriş oturumları
 
 Bir üye kendi oturumlarını görür ve sonlandırır; bunun için üye oturumu gerekir (anahtarlar ve bağlı
-uygulamalar `403 member_session_required` alır).
+uygulamalar `403 member_session_required` alır). `/v1/me/apps` çağrıları üye uygulamasının token'ını da kabul eder.
 
 | Çağrı | Yaptığı |
 |---|---|
 | `GET /v1/me/sessions` | `{"items": [...]}`, en son görülen başta. Her birinde `id`, `method` (`code`, `passkey` ya da `sso`), `current`, `device` (ör. `Firefox on Linux`; bilinmiyorsa yok), `user_agent`, `created_at`, `last_seen_at` (en çok dakikada bir güncellenir) ve `expires_at` bulunur. |
-| `DELETE /v1/me/sessions` | Kişinin diğer tüm oturumlarını, push abonelikleri ve okuyucu token'larıyla birlikte sonlandırır ve `{"revoked": n}` döndürür. Canlı güncellemeleri bir dakika içinde kapanır. |
+| `DELETE /v1/me/sessions` | Kişinin diğer tüm oturumlarını, push abonelikleri ve okuyucu token'larıyla birlikte sonlandırır, üye uygulamalarından her çalışma alanında çıkış yapar ve `{"revoked": n, "apps_revoked": n}` döndürür. Canlı güncellemeler bir dakika içinde kapanır. |
+| `GET /v1/me/apps` | `{"items": [...]}`: kişinin her çalışma alanında giriş yapmış üye uygulamaları, en son kullanılan başta. Her birinde `id`, `client_name`, `device_name`, `workspace_id`, `workspace_name`, `created_at`, `last_used_at` (ilk istekten önce yok) ve `current` bulunur. |
+| `DELETE /v1/me/apps/{grantId}` | Bir uygulamadan çıkış yapar: `204`; kişinin değilse ya da çıkış zaten yapıldıysa `404 not_found`. |
 
-Bir passkey'i kaldırmak (`DELETE /v1/me/passkeys/{passkeyId}`) diğer oturumları da sonlandırır. Tek oturum açma ile
-yapılmış bir oturum yalnızca kendini listeler ve diğerlerini sonlandıramaz (`403 sso_session_scope`).
+Bir passkey'i kaldırmak (`DELETE /v1/me/passkeys/{passkeyId}`) diğer oturumları da sonlandırır ve uygulamalardan
+çıkış yapar. Tek oturum açma ile yapılmış bir oturum yalnızca kendini ve kendi çalışma alanının uygulamalarını
+listeler; diğer oturumları sonlandıramaz (`403 sso_session_scope`).
 
 ### Anahtarlar
 

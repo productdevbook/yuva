@@ -1,0 +1,9 @@
+A device signed in to {{.Workspace}} with {{.App}}
+
+{{if .Device}}The device "{{.Device}}"{{else}}A device{{end}} signed in to the workspace {{.Workspace}} with {{.App}}, as your Yuva account
+{{.Email}}. It reads and answers conversations as you until it is signed out.
+
+If this was not you, open your profile, sign out of the other devices, which signs the apps out too,
+and look at your passkeys.
+
+{{.URL}}

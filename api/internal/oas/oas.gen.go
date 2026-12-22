@@ -12183,7 +12183,11 @@ type Attributes map[string]interface{}
 //     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+//     `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+//     member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+//     it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+//     there were several.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -12359,7 +12363,11 @@ type AuditEntry struct {
 	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+	//   `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+	//   member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+	//   it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+	//   there were several.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -23891,6 +23899,30 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberApp A member app signed in on one device to one workspace.
+type MemberApp struct {
+	// ClientName The app, such as `Yuva for iOS`.
+	ClientName string    `json:"client_name"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// Current The app making this request.
+	Current bool `json:"current"`
+
+	// DeviceName The device the app named when it signed in; the app's name when it named none.
+	DeviceName string    `json:"device_name"`
+	Id         uuid.UUID `json:"id"`
+
+	// LastUsedAt Absent when the app has made no request yet.
+	LastUsedAt    *time.Time `json:"last_used_at,omitempty"`
+	WorkspaceId   uuid.UUID  `json:"workspace_id"`
+	WorkspaceName string     `json:"workspace_name"`
+}
+
+// MemberAppList defines model for MemberAppList.
+type MemberAppList struct {
+	Items []MemberApp `json:"items"`
+}
+
 // MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
 type MemberAppsSupport struct {
 	// Api The version of the member app contract, 1.
@@ -26204,6 +26236,9 @@ type OAuthGrant struct {
 	Client    OAuthClient `json:"client"`
 	CreatedAt time.Time   `json:"created_at"`
 
+	// DeviceName The device of a member app's sign-in; each device has its own grant. Absent for other clients.
+	DeviceName *string `json:"device_name,omitempty"`
+
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
 	DraftsOnly bool      `json:"drafts_only"`
 	Id         uuid.UUID `json:"id"`
@@ -26325,7 +26360,7 @@ type OAuthTokenResponse struct {
 	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
 	MemberId *uuid.UUID `json:"member_id,omitempty"`
 
-	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
+	// RefreshToken `yuva_rt_<secret>`, valid 30 days (90 for member apps) and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
@@ -27679,6 +27714,9 @@ type SessionList struct {
 
 // SessionsRevoked defines model for SessionsRevoked.
 type SessionsRevoked struct {
+	// AppsRevoked How many member apps were signed out, in every workspace.
+	AppsRevoked int `json:"apps_revoked"`
+
 	// Revoked How many sessions ended.
 	Revoked int `json:"revoked"`
 }
@@ -31151,6 +31189,9 @@ type DocsDays = int32
 
 // DocsSiteFilter Examples: https://docs.example.com
 type DocsSiteFilter = string
+
+// GrantId defines model for GrantId.
+type GrantId = uuid.UUID
 
 // HelpArticleId defines model for HelpArticleId.
 type HelpArticleId = uuid.UUID
@@ -43411,6 +43452,12 @@ type ServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(w http.ResponseWriter, r *http.Request, memberAddressId MemberAddressId, params VerifyMyAddressParams)
+	// ListMyApps List signed-in member apps
+	// (GET /v1/me/apps)
+	ListMyApps(w http.ResponseWriter, r *http.Request)
+	// RevokeMyApp Sign a member app out
+	// (DELETE /v1/me/apps/{grantId})
+	RevokeMyApp(w http.ResponseWriter, r *http.Request, grantId GrantId)
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	// (DELETE /v1/me/avatar)
 	DeleteMyAvatar(w http.ResponseWriter, r *http.Request)
@@ -69599,6 +69646,46 @@ func (siw *ServerInterfaceWrapper) VerifyMyAddress(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyApps operation middleware
+func (siw *ServerInterfaceWrapper) ListMyApps(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyApps(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RevokeMyApp operation middleware
+func (siw *ServerInterfaceWrapper) RevokeMyApp(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "grantId" -------------
+	var grantId GrantId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "grantId", r.PathValue("grantId"), &grantId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "grantId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RevokeMyApp(w, r, grantId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteMyAvatar operation middleware
 func (siw *ServerInterfaceWrapper) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
 
@@ -80807,6 +80894,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions", wrapper.DeleteOtherSessions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/sessions", wrapper.ListSessions)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions/{sessionId}", wrapper.DeleteSession)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/apps", wrapper.ListMyApps)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/apps/{grantId}", wrapper.RevokeMyApp)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/invites", wrapper.ListMyInvites)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/accept", wrapper.AcceptMyInvite)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/decline", wrapper.DeclineMyInvite)
@@ -120903,6 +120992,117 @@ func (response VerifyMyAddress409ApplicationProblemPlusJSONResponse) VisitVerify
 	return err
 }
 
+type ListMyAppsRequestObject struct {
+}
+
+type ListMyAppsResponseObject interface {
+	VisitListMyAppsResponse(w http.ResponseWriter) error
+}
+
+type ListMyApps200JSONResponse MemberAppList
+
+func (response ListMyApps200JSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyApps401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyApps401ApplicationProblemPlusJSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyApps403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyApps403ApplicationProblemPlusJSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyAppRequestObject struct {
+	GrantId GrantId `json:"grantId"`
+}
+
+type RevokeMyAppResponseObject interface {
+	VisitRevokeMyAppResponse(w http.ResponseWriter) error
+}
+
+type RevokeMyApp204Response struct {
+}
+
+func (response RevokeMyApp204Response) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RevokeMyApp401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RevokeMyApp401ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyApp403ApplicationProblemPlusJSONResponse Problem
+
+func (response RevokeMyApp403ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyApp404ApplicationProblemPlusJSONResponse Problem
+
+func (response RevokeMyApp404ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteMyAvatarRequestObject struct {
 }
 
@@ -137209,6 +137409,12 @@ type StrictServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(ctx context.Context, request VerifyMyAddressRequestObject) (VerifyMyAddressResponseObject, error)
+	// ListMyApps List signed-in member apps
+	// (GET /v1/me/apps)
+	ListMyApps(ctx context.Context, request ListMyAppsRequestObject) (ListMyAppsResponseObject, error)
+	// RevokeMyApp Sign a member app out
+	// (DELETE /v1/me/apps/{grantId})
+	RevokeMyApp(ctx context.Context, request RevokeMyAppRequestObject) (RevokeMyAppResponseObject, error)
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	// (DELETE /v1/me/avatar)
 	DeleteMyAvatar(ctx context.Context, request DeleteMyAvatarRequestObject) (DeleteMyAvatarResponseObject, error)
@@ -150802,6 +151008,56 @@ func (sh *strictHandler) VerifyMyAddress(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(VerifyMyAddressResponseObject); ok {
 		if err := validResponse.VisitVerifyMyAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMyApps operation middleware
+func (sh *strictHandler) ListMyApps(w http.ResponseWriter, r *http.Request) {
+	var request ListMyAppsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyApps(ctx, request.(ListMyAppsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyApps")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyAppsResponseObject); ok {
+		if err := validResponse.VisitListMyAppsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RevokeMyApp operation middleware
+func (sh *strictHandler) RevokeMyApp(w http.ResponseWriter, r *http.Request, grantId GrantId) {
+	var request RevokeMyAppRequestObject
+
+	request.GrantId = grantId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RevokeMyApp(ctx, request.(RevokeMyAppRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RevokeMyApp")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RevokeMyAppResponseObject); ok {
+		if err := validResponse.VisitRevokeMyAppResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

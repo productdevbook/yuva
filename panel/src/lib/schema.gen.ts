@@ -427,8 +427,8 @@ export interface paths {
         post?: never;
         /**
          * Remove a passkey
-         * @description Removes the passkey and ends every other session of the signed-in person, as `DELETE
-         *     /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+         * @description Removes the passkey, ends every other session of the signed-in person and signs their member
+         *     apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
          *     through single sign-on is refused with `403 sso_session_scope`.
          */
         delete: operations["deletePasskey"];
@@ -446,8 +446,8 @@ export interface paths {
         };
         /**
          * List sign-in sessions
-         * @description The signed-in person's live sessions in the panel and the member apps, most recently seen
-         *     first. `current` marks the one making this request. Needs a member session: keys and tokens get
+         * @description The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+         *     lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
          *     `403 member_session_required`. A session made through single sign-on lists only itself.
          */
         get: operations["listSessions"];
@@ -456,8 +456,10 @@ export interface paths {
         /**
          * Sign out everywhere else
          * @description Ends every session of the signed-in person except the one making this request, with their
-         *     push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-         *     session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+         *     push subscriptions and reader tokens, and signs their member apps out in every workspace
+         *     (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+         *     records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+         *     `403 member_session_required`. Removing a passkey does the same.
          *     A session made through single sign-on is refused with `403 sso_session_scope`.
          */
         delete: operations["deleteOtherSessions"];
@@ -486,6 +488,56 @@ export interface paths {
          *     `403 sso_session_scope`.
          */
         delete: operations["deleteSession"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/apps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List signed-in member apps
+         * @description The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+         *     Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+         *     entry, at most 20 per member and workspace: the next one signs the least recently used out.
+         *     With a member session or a member app's token; `current` marks the app making this request.
+         *     A session or app made through single sign-on lists only its workspace. API keys and other
+         *     connected apps get `403 member_session_required`.
+         */
+        get: operations["listMyApps"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/apps/{grantId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Sign a member app out
+         * @description Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+         *     live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+         *     member session or a member app's token, which may sign itself out. An app that is not the
+         *     person's, is signed out already or, for a session or app made through single sign-on, is in
+         *     another workspace is `404 not_found`. API keys and other connected apps get
+         *     `403 member_session_required`.
+         */
+        delete: operations["revokeMyApp"];
         options?: never;
         head?: never;
         patch?: never;
@@ -14860,7 +14912,9 @@ export interface paths {
          * @description `authorization_code` (with `code`, `redirect_uri`, `client_id`, `code_verifier` and
          *     optionally `resource`, which must match the authorization) and `refresh_token` (with
          *     `refresh_token` and `client_id`). Every refresh returns a new refresh token; the old one is
-         *     spent, and presenting a spent one revokes the grant (`invalid_grant`). A code used twice
+         *     spent, and presenting a spent one revokes the grant (`invalid_grant`). A member app that lost
+         *     the answer may present the spent token again within 60 seconds, while its successor is unused:
+         *     it gets a new pair and the lost one stops working. A code used twice
          *     also revokes the grant. A built-in client is answered `invalid_client` while member apps are
          *     turned off. Answers carry `Cache-Control: no-store`.
          */
@@ -16027,7 +16081,11 @@ export interface components {
          *       since the person is not a member): `email`.
          *     - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
          *       `api_key.revoked`: `name`, `prefix`.
-         *     - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+         *     - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+         *       `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+         *       member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+         *       it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+         *       there were several.
          *     - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
          *       `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
          *       `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -16818,6 +16876,32 @@ export interface components {
         SessionsRevoked: {
             /** @description How many sessions ended. */
             revoked: number;
+            /** @description How many member apps were signed out, in every workspace. */
+            apps_revoked: number;
+        };
+        /** @description A member app signed in on one device to one workspace. */
+        MemberApp: {
+            /** Format: uuid */
+            id: string;
+            /** @description The app, such as `Yuva for iOS`. */
+            client_name: string;
+            /** @description The device the app named when it signed in; the app's name when it named none. */
+            device_name: string;
+            /** Format: uuid */
+            workspace_id: string;
+            workspace_name: string;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description Absent when the app has made no request yet.
+             */
+            last_used_at?: string;
+            /** @description The app making this request. */
+            current: boolean;
+        };
+        MemberAppList: {
+            items: components["schemas"]["MemberApp"][];
         };
         VapidPublicKey: {
             /** @description Uncompressed P-256 public key, base64url without padding. */
@@ -31452,6 +31536,8 @@ export interface components {
             client: components["schemas"]["OAuthClient"];
             /** Format: uuid */
             member_id: string;
+            /** @description The device of a member app's sign-in; each device has its own grant. Absent for other clients. */
+            device_name?: string;
             scopes: components["schemas"]["ApiKeyScope"][];
             resource: components["schemas"]["OAuthResource"];
             /** @description The client only writes drafts (`OAuthApproval.drafts_only`). */
@@ -31529,7 +31615,7 @@ export interface components {
             /** @enum {string} */
             token_type: "Bearer";
             expires_in: number;
-            /** @description `yuva_rt_<secret>`, valid 30 days and once. */
+            /** @description `yuva_rt_<secret>`, valid 30 days (90 for member apps) and once. */
             refresh_token: string;
             /** @description The granted scopes, space-separated. */
             scope: string;
@@ -34131,6 +34217,7 @@ export interface components {
         IdempotencyKey: string;
         ApiKeyId: string;
         OAuthRequestId: string;
+        GrantId: string;
         OAuthGrantId: string;
         MemberAddressId: string;
         PasskeyId: string;
@@ -34833,7 +34920,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description How many sessions ended. */
+            /** @description How many sessions and member apps were signed out. */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -34868,6 +34955,51 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    listMyApps: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The apps. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberAppList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    revokeMyApp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grantId: components["parameters"]["GrantId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Signed out. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     listMyInvites: {

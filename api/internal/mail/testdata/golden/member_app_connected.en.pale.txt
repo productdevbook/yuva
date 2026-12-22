@@ -1,0 +1,9 @@
+A device signed in to Acme Support with Yuva for iOS
+
+The device "Hello, my invoice is wrong." signed in to the workspace Acme Support with Yuva for iOS, as your Yuva account
+ayse@example.com. It reads and answers conversations as you until it is signed out.
+
+If this was not you, open your profile, sign out of the other devices, which signs the apps out too,
+and look at your passkeys.
+
+https://yuva.example.com/settings/profile?workspace=1

@@ -1142,8 +1142,10 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   with a member session; a pending request lives 10 minutes and is used once. Every redirect back
   carries `state` and `iss` (RFC 9207).
 - `POST /oauth/token`: `authorization_code` and `refresh_token`. Access tokens are opaque, 1 hour;
-  refresh tokens 30 days, rotated on every use, and reusing a rotated one revokes the grant, as does
-  using a code twice. Both are stored as hashes (`yuva_at_…`, `yuva_rt_…`) and looked up by hash
+  refresh tokens 30 days (90 for a first-party client), rotated on every use, and reusing a rotated one
+  revokes the grant, as does using a code twice. A first-party client whose answer was lost may repeat the
+  refresh within 60 seconds: while the successor (`oauth_tokens.successor_id`) is unused, it is deleted with
+  its access token and a new pair is issued. A refresh locks the grant, then the token, as a revocation does. Both are stored as hashes (`yuva_at_…`, `yuva_rt_…`) and looked up by hash
   alone, like API keys. `POST /oauth/revoke` (RFC 7009): a refresh token revokes the grant, an
   access token only itself.
 - Resource indicators (RFC 8707) are required. `<YUVA_PUBLIC_URL>/mcp` gives a token for `/mcp`
@@ -1170,7 +1172,7 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   never holds configuration rights. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
   token of either acts as the member like a session (`principal.memberApp`): it also calls
   `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
-  signatures, the list of own addresses), those that show conversations with `conversations:read`, and its
+  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, and its
   `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
   deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
   grant approved from such a session is held to its workspace as the session is. Approving a member app with
@@ -1178,11 +1180,21 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   `workspace_id` on `/oauth/authorize` are kept on the request for the consent page. The token response names
   `workspace_id` and `member_id`, and `GET /v1/version` has `member_apps` while the apps are on and the panel is
   served.
-- A grant is one member, one workspace and one client; approving the same client again in that
+- **A grant per device (#365).** Each approval of a first-party client makes its own grant
+  (`oauth_grants.per_device`, `device_name`, migration 00209), so signing out on one device, or a refresh
+  gone wrong there, leaves the others alone. A member has at most 20 live ones in a workspace; the next one
+  revokes the least recently used (serialized per member by an advisory lock). Each mails the person
+  `member_app_connected` (en, tr, de) with a link to their devices. `GET /v1/me/apps` lists the person's
+  first-party grants in every workspace, `DELETE /v1/me/apps/{grantId}` revokes one; both take a member
+  session or a member app's token, and a single sign-on caller sees only its workspace. A device grant stays
+  in that list when the operator no longer lists its client. `DELETE /v1/me/sessions` and removing a passkey
+  revoke them all, with one `oauth_grant.revoked` in each workspace. The hourly event cleanup revokes device
+  grants older than an hour with no unexpired refresh token.
+- Any other grant is one member, one workspace and one client; approving the same client again in that
   workspace replaces the grant's scopes and resource, and its live tokens follow. The 600 requests a
   minute are counted per grant (its tokens rotate hourly), in the process like the other rate
   limits, before scope checks. Settings → Connected apps lists a member's
-  own grants (client, scopes, created, last used, request count this month) and revokes them;
+  own grants (client, device of a member app, scopes, created, last used, request count this month) and revokes them;
   owners and admins see and revoke every grant in the workspace.
 - Registered clients and Client ID Metadata Documents belong to no workspace (a client is used by
   many); they are the exception to the `workspace_id` rule, as are pending authorization requests,
@@ -2709,8 +2721,9 @@ remote images, http(s)):
 - Sign-in sessions (#192): `sessions.user_agent` (migration 00119) names the device.
   `GET /v1/me/sessions` lists the person's sessions (method, `current`, device, created, last seen,
   expiry), most recently seen first; `DELETE /v1/me/sessions` ends every other session with its
-  push subscriptions and reader tokens (their realtime streams close at the next 30 s re-check), and
-  removing a passkey does the same in its transaction. Both need a member session.
+  push subscriptions and reader tokens (their realtime streams close at the next 30 s re-check) and signs
+  the person's member apps out, answering `revoked` and `apps_revoked`, and removing a passkey does the same
+  in its transaction. Both need a member session.
 - Sign-in with an e-mailed one-time code and passkeys. Sign-up is a server setting,
   `YUVA_SIGNUP`, reported to the panel without sign-in on `GET /v1/version` (`signup`). `invite`
   (the default): the first owner is created with `yuva bootstrap`, everyone else is invited, and
@@ -6197,10 +6210,11 @@ they belong to no channel. (#136, migration 00095)
     these rows belong to a person (or, for `login_codes`, an e-mail address before sign-in), not
     to a workspace. Their queries are scoped by the person id, the e-mail address or a secret
     hash instead; everything a person may do in a workspace goes through their `members` row.
-  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`):
+  - The member account endpoints (`/v1/me/invites`, `/v1/me/memberships`, `/v1/me/sessions`, `/v1/me/apps`):
     an invite is found by the invitee's address before they are a member of its workspace
     (`ListInvitesForEmail`, `LockInviteForEmail`, which also require a live workspace), and the
-    figures of each membership (`Membership*`) and ending one session (`DeletePersonSession`)
+    figures of each membership (`Membership*`), the person's OAuth grants (`ListPersonGrants`; each is
+    revoked within its workspace) and ending one session (`DeletePersonSession`)
     read or delete only the person's own rows, through their `members` rows or `sessions.person_id`.
     Everything an accepted or declined invite does after the lookup is scoped by its workspace.
   - The reader account endpoints (`/v1/account/*`) list a person's discussions, follows and

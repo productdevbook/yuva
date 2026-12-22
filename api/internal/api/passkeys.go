@@ -242,7 +242,10 @@ func (s *Server) DeletePasskey(ctx context.Context, req oas.DeletePasskeyRequest
 		if err != nil {
 			return err
 		}
-		_, err = q.DeleteOtherSessions(ctx, store.DeleteOtherSessionsParams{PersonID: p.personID, Keep: p.sessionID})
+		if _, err = q.DeleteOtherSessions(ctx, store.DeleteOtherSessionsParams{PersonID: p.personID, Keep: p.sessionID}); err != nil {
+			return err
+		}
+		_, err = s.revokeMemberApps(ctx, q, p)
 		return err
 	})
 	if err != nil {

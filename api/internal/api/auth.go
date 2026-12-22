@@ -69,6 +69,8 @@ var operationAccess = map[string]access{
 	"DeletePasskey":             accessPerson,
 	"ListSessions":              accessPerson,
 	"DeleteOtherSessions":       accessPerson,
+	"ListMyApps":                accessPerson,
+	"RevokeMyApp":               accessPerson,
 	"DeleteMe":                  accessPerson,
 	"DeleteSession":             accessPerson,
 	"ListMyInvites":             accessPerson,

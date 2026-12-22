@@ -30,6 +30,9 @@ const (
 	oauthClientPrefix  = "yuva_client_"
 	oauthAccessTTL     = time.Hour
 	oauthRefreshTTL    = 30 * 24 * time.Hour
+	// Member apps stay signed in over a leave, and may repeat a refresh whose answer was lost.
+	deviceRefreshTTL   = 90 * 24 * time.Hour
+	deviceRefreshGrace = time.Minute
 	oauthCodeTTL       = time.Minute
 	oauthRequestTTL    = 10 * time.Minute
 	oauthMetadataTTL   = 24 * time.Hour
@@ -420,6 +423,7 @@ func (s *Server) serveOAuthRegister(w http.ResponseWriter, r *http.Request) {
 var (
 	errUnknownClient = oauthErr("invalid_client", "unknown client_id")
 	errMemberAppsOff = oauthErr("invalid_client", memberAppsOffDetail)
+	errOtherResource = oauthErr("invalid_target", "resource does not match the authorization")
 )
 
 // oauthClient finds a registered or built-in client, or fetches and caches a Client ID Metadata Document.
@@ -619,16 +623,18 @@ func (s *Server) serveOAuthAuthorize(w http.ResponseWriter, r *http.Request) {
 
 type tokenPair struct {
 	access, refresh string
+	refreshID       uuid.UUID
 }
 
-func (s *Server) issueTokens(ctx context.Context, q *store.Queries, workspaceID, grantID uuid.UUID, now time.Time) (tokenPair, error) {
-	t := tokenPair{access: oauthAccessPrefix + randomToken(32), refresh: oauthRefreshPrefix + randomToken(32)}
+func (s *Server) issueTokens(ctx context.Context, q *store.Queries, workspaceID, grantID uuid.UUID, refreshTTL time.Duration, now time.Time) (tokenPair, error) {
+	t := tokenPair{access: oauthAccessPrefix + randomToken(32), refresh: oauthRefreshPrefix + randomToken(32), refreshID: newID()}
 	for _, tk := range []struct {
+		id           uuid.UUID
 		kind, secret string
 		ttl          time.Duration
-	}{{tokenKindAccess, t.access, oauthAccessTTL}, {tokenKindRefresh, t.refresh, oauthRefreshTTL}} {
+	}{{newID(), tokenKindAccess, t.access, oauthAccessTTL}, {t.refreshID, tokenKindRefresh, t.refresh, refreshTTL}} {
 		if err := q.CreateOAuthToken(ctx, store.CreateOAuthTokenParams{
-			WorkspaceID: workspaceID, ID: newID(), GrantID: grantID, Kind: tk.kind, TokenHash: hashSecret(tk.secret),
+			WorkspaceID: workspaceID, ID: tk.id, GrantID: grantID, Kind: tk.kind, TokenHash: hashSecret(tk.secret),
 			CreatedAt: now, ExpiresAt: now.Add(tk.ttl),
 		}); err != nil {
 			return t, err
@@ -685,18 +691,24 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 	}
 	now := s.now()
 	var (
-		out    oas.OAuthTokenResponse
-		failed *oauthError
+		out       oas.OAuthTokenResponse
+		failed    *oauthError
+		refreshID uuid.UUID
 	)
+	refreshTTL := oauthRefreshTTL
+	if s.firstParty(clientID) {
+		refreshTTL = deviceRefreshTTL
+	}
 	finish := func(q *store.Queries, workspaceID, memberID, grantID uuid.UUID, scopes []string, granted string) error {
 		if resource != "" && resource != granted {
-			failed = oauthErr("invalid_target", "resource does not match the authorization")
+			failed = errOtherResource
 			return nil
 		}
-		t, err := s.issueTokens(r.Context(), q, workspaceID, grantID, now)
+		t, err := s.issueTokens(r.Context(), q, workspaceID, grantID, refreshTTL, now)
 		if err != nil {
 			return err
 		}
+		refreshID = t.refreshID
 		out = oas.OAuthTokenResponse{
 			AccessToken: t.access, RefreshToken: t.refresh, TokenType: oas.Bearer, ExpiresIn: int(oauthAccessTTL / time.Second),
 			Scope: strings.Join(scopes, " "),
@@ -752,6 +764,9 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		err = s.st.InTx(r.Context(), func(q *store.Queries) error {
+			if err := q.LockOAuthRefreshGrant(r.Context(), hashSecret(token)); err != nil {
+				return err
+			}
 			t, err := q.LockOAuthRefreshToken(r.Context(), hashSecret(token))
 			if store.IsNotFound(err) {
 				failed = oauthErr("invalid_grant", "the refresh token is not valid")
@@ -764,6 +779,19 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			case t.ClientKey != clientID:
 				failed = oauthErr("invalid_grant", "the refresh token was issued to another client")
 			case t.UsedAt != nil:
+				if s.firstParty(clientID) && t.SuccessorID != nil && now.Sub(*t.UsedAt) <= deviceRefreshGrace {
+					if resource != "" && resource != t.Resource {
+						failed = errOtherResource
+						return nil
+					}
+					n, err := q.DeleteUnusedTokenPair(r.Context(), store.DeleteUnusedTokenPairParams{WorkspaceID: t.WorkspaceID, RefreshID: *t.SuccessorID})
+					if err != nil {
+						return err
+					}
+					if n > 0 {
+						break
+					}
+				}
 				failed = oauthErr("invalid_grant", "the refresh token was already used; the grant is revoked")
 				_, err = revokeGrant(r.Context(), q, t.WorkspaceID, t.GrantID, now)
 				return err
@@ -773,10 +801,15 @@ func (s *Server) serveOAuthToken(w http.ResponseWriter, r *http.Request) {
 			if failed != nil {
 				return nil
 			}
-			if err := q.MarkOAuthTokenUsed(r.Context(), store.MarkOAuthTokenUsedParams{Now: now, WorkspaceID: t.WorkspaceID, ID: t.ID}); err != nil {
+			if t.UsedAt == nil {
+				if err := q.MarkOAuthTokenUsed(r.Context(), store.MarkOAuthTokenUsedParams{Now: now, WorkspaceID: t.WorkspaceID, ID: t.ID}); err != nil {
+					return err
+				}
+			}
+			if err := finish(q, t.WorkspaceID, t.MemberID, t.GrantID, t.Scopes, t.Resource); err != nil || failed != nil {
 				return err
 			}
-			return finish(q, t.WorkspaceID, t.MemberID, t.GrantID, t.Scopes, t.Resource)
+			return q.SetOAuthTokenSuccessor(r.Context(), store.SetOAuthTokenSuccessorParams{SuccessorID: refreshID, WorkspaceID: t.WorkspaceID, ID: t.ID})
 		})
 	case "":
 		failed = oauthErr("invalid_request", "grant_type is required")

@@ -37,11 +37,20 @@ func (s *Server) DeleteOtherSessions(ctx context.Context, _ oas.DeleteOtherSessi
 	if err := p.ssoScope(nil); err != nil {
 		return nil, err
 	}
-	n, err := s.st.DeleteOtherSessions(ctx, store.DeleteOtherSessionsParams{PersonID: p.personID, Keep: p.sessionID})
+	var out oas.DeleteOtherSessions200JSONResponse
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		n, err := q.DeleteOtherSessions(ctx, store.DeleteOtherSessionsParams{PersonID: p.personID, Keep: p.sessionID})
+		if err != nil {
+			return err
+		}
+		out.Revoked = int(n)
+		out.AppsRevoked, err = s.revokeMemberApps(ctx, q, p)
+		return err
+	})
 	if err != nil {
 		return nil, err
 	}
-	return oas.DeleteOtherSessions200JSONResponse{Revoked: int(n)}, nil
+	return out, nil
 }
 
 var errCurrentSession = problem(http.StatusConflict, "current_session", "this is the session making the request; sign out instead")

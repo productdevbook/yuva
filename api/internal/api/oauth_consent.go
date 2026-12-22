@@ -94,7 +94,9 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 	}
 	now := s.now()
 	var redirect string
+	var device *store.GetOAuthRequestRow
 	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		device = nil
 		r, err := q.GetOAuthRequest(ctx, store.GetOAuthRequestParams{ID: req.OauthRequestId, Now: now})
 		if store.IsNotFound(err) {
 			return errOAuthRequestGone
@@ -145,11 +147,18 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 			}
 			return err
 		}
-		g, err := q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{
-			WorkspaceID: m.WorkspaceID, ID: newID(), MemberID: m.ID, ClientID: r.ClientRef, Scopes: scopes,
-			Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: draftsOnly,
-			InboxLimited: len(inboxIDs) > 0,
-		})
+		by := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
+		var g store.OauthGrant
+		if s.firstParty(r.ClientKey) {
+			g, err = s.createDeviceGrant(ctx, q, by, r, scopes, p.ssoSettings)
+			device = &r
+		} else {
+			g, err = q.UpsertOAuthGrant(ctx, store.UpsertOAuthGrantParams{
+				WorkspaceID: m.WorkspaceID, ID: newID(), MemberID: m.ID, ClientID: r.ClientRef, Scopes: scopes,
+				Resource: r.Resource, CreatedAt: now, SsoSettingsID: p.ssoSettings, DraftsOnly: draftsOnly,
+				InboxLimited: len(inboxIDs) > 0,
+			})
+		}
 		if err != nil {
 			return err
 		}
@@ -161,11 +170,11 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 				return err
 			}
 		}
-		details := auditDetails{"client": r.ClientName, "scopes": g.Scopes, "drafts_only": g.DraftsOnly}
+		details := grantDetails(r.ClientName, g.DeviceName)
+		details["scopes"], details["drafts_only"] = g.Scopes, g.DraftsOnly
 		if g.InboxLimited {
 			details["inbox_count"] = len(inboxIDs)
 		}
-		by := principal{workspaceID: m.WorkspaceID, memberID: m.ID}
 		if err := s.audit(ctx, q, by, oas.AuditOAuthGrantCreated, oas.AuditTargetOAuthGrant, g.ID, details); err != nil {
 			return err
 		}
@@ -181,6 +190,9 @@ func (s *Server) ApproveOAuthRequest(ctx context.Context, req oas.ApproveOAuthRe
 	})
 	if err != nil {
 		return nil, err
+	}
+	if device != nil {
+		s.mailMemberAppConnected(ctx, p.personID, b.WorkspaceId, *device)
 	}
 	return oas.ApproveOAuthRequest200JSONResponse{RedirectUrl: redirect}, nil
 }
@@ -241,7 +253,7 @@ func (s *Server) ListOAuthGrants(ctx context.Context, _ oas.ListOAuthGrantsReque
 		item := oas.OAuthGrant{
 			Id: g.ID, Client: oas.OAuthClient{ClientId: g.ClientKey, Name: g.ClientName, ClientUri: g.ClientUri},
 			MemberId: g.MemberID, Scopes: make([]oas.ApiKeyScope, len(g.Scopes)), Resource: s.resourceKind(g.Resource),
-			DraftsOnly: g.DraftsOnly, CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt,
+			DraftsOnly: g.DraftsOnly, CreatedAt: g.CreatedAt, LastUsedAt: g.LastUsedAt, DeviceName: g.DeviceName,
 		}
 		for i, sc := range g.Scopes {
 			item.Scopes[i] = oas.ApiKeyScope(sc)
@@ -278,10 +290,7 @@ func (s *Server) RevokeOAuthGrant(ctx context.Context, req oas.RevokeOAuthGrantR
 		if err != nil {
 			return err
 		}
-		if revoked, err := revokeGrant(ctx, q, p.workspaceID, g.ID, s.now()); err != nil || !revoked {
-			return err
-		}
-		return s.audit(ctx, q, p, oas.AuditOAuthGrantRevoked, oas.AuditTargetOAuthGrant, g.ID, auditDetails{"client": client})
+		return s.revokeGrantAudited(ctx, q, p, g.ID, grantDetails(client, g.DeviceName))
 	})
 	if err != nil {
 		return nil, err

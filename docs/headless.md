@@ -651,23 +651,28 @@ A member app signs in as a member and acts as them: with their role and inboxes,
 | `GET /oauth/authorize` | Also takes `device_name` (1 to 100 characters, shown on the consent page) and `workspace_id` (preselected there; ignored when the person is not a member of it). |
 | No limits | An approval with `drafts_only` or `inbox_ids` is refused with `400 validation_failed`. |
 | Token response | Also has `workspace_id` and `member_id`: the membership in `GET /v1/me` the token acts as. A token works in that workspace only; another one in `Yuva-Workspace` answers `403 workspace_mismatch`. |
-| More than a key | The signed-in person (`GET` and `PATCH /v1/me`, avatars, workspace logos), read and unread, pin, star, typing, cancelling a scheduled send, mentions, the notification feed, notification settings and signatures, and listing the member's own addresses. What shows conversations needs `conversations:read`. |
-| Never | Members, invites, API keys, single sign-on, passkeys, sessions, connected apps and deleting the account or workspace: `403 member_session_required`. |
+| More than a key | The signed-in person (`GET` and `PATCH /v1/me`, avatars, workspace logos), read and unread, pin, star, typing, cancelling a scheduled send, mentions, the notification feed, notification settings and signatures, listing the member's own addresses, and the person's [signed-in apps](#sign-in-sessions). What shows conversations needs `conversations:read`. |
+| Never | Members, invites, API keys, single sign-on, passkeys, sessions, other connected apps and deleting the account or workspace: `403 member_session_required`. |
 | Single sign-on | An app approved from a single sign-on session sees only that workspace in `GET /v1/me` and cannot change what belongs to the person everywhere (`403 sso_session_scope`). |
+| One grant per device | Each sign-in is its own grant, named by `device_name`: revoking one leaves the member's other devices signed in. A member has at most 20 in a workspace; the next one signs the least recently used out. The person is e-mailed about each new one. |
+| Refresh tokens | Valid 90 days, renewed with every refresh (30 days for other clients). When the answer was lost, the same refresh token may be sent again within 60 seconds while its successor is unused: the app gets a new pair and the lost one stops working. Any later reuse answers `400 invalid_grant` and signs the device out. |
 | `Idempotency-Key` | Belongs to the member, not the grant, so a retry after signing in again does not send twice. |
 
 ### Sign-in sessions
 
 A member sees and ends their own sessions, with a member session (keys and connected apps get
-`403 member_session_required`).
+`403 member_session_required`). The `/v1/me/apps` calls also take a member app's token.
 
 | Call | Does |
 |---|---|
 | `GET /v1/me/sessions` | `{"items": [...]}`, most recently seen first. Each has `id`, `method` (`code`, `passkey` or `sso`), `current`, `device` (such as `Firefox on Linux`, absent when unknown), `user_agent`, `created_at`, `last_seen_at` (updated at most once a minute) and `expires_at`. |
-| `DELETE /v1/me/sessions` | Ends every other session of the person, with their push subscriptions and reader tokens, and answers `{"revoked": n}`. Their live updates close within a minute. |
+| `DELETE /v1/me/sessions` | Ends every other session of the person, with their push subscriptions and reader tokens, signs their member apps out in every workspace, and answers `{"revoked": n, "apps_revoked": n}`. Live updates close within a minute. |
+| `GET /v1/me/apps` | `{"items": [...]}`: the person's signed-in member apps in every workspace, most recently used first. Each has `id`, `client_name`, `device_name`, `workspace_id`, `workspace_name`, `created_at`, `last_used_at` (absent before the first request) and `current`. |
+| `DELETE /v1/me/apps/{grantId}` | Signs one app out: `204`, or `404 not_found` when it is not the person's or is signed out already. |
 
-Removing a passkey (`DELETE /v1/me/passkeys/{passkeyId}`) ends the other sessions too. A session made through
-single sign-on lists only itself and cannot end the others (`403 sso_session_scope`).
+Removing a passkey (`DELETE /v1/me/passkeys/{passkeyId}`) ends the other sessions and the apps too. A session made
+through single sign-on lists only itself and the apps of its workspace, and cannot end the other sessions
+(`403 sso_session_scope`).
 
 ### Keys
 

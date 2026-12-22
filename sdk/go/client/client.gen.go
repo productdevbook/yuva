@@ -12229,7 +12229,11 @@ type Attributes map[string]interface{}
 //     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+//     `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+//     member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+//     it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+//     there were several.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -12405,7 +12409,11 @@ type AuditEntry struct {
 	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+	//   `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+	//   member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+	//   it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+	//   there were several.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -23937,6 +23945,30 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberApp A member app signed in on one device to one workspace.
+type MemberApp struct {
+	// ClientName The app, such as `Yuva for iOS`.
+	ClientName string    `json:"client_name"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// Current The app making this request.
+	Current bool `json:"current"`
+
+	// DeviceName The device the app named when it signed in; the app's name when it named none.
+	DeviceName string    `json:"device_name"`
+	Id         uuid.UUID `json:"id"`
+
+	// LastUsedAt Absent when the app has made no request yet.
+	LastUsedAt    *time.Time `json:"last_used_at,omitempty"`
+	WorkspaceId   uuid.UUID  `json:"workspace_id"`
+	WorkspaceName string     `json:"workspace_name"`
+}
+
+// MemberAppList defines model for MemberAppList.
+type MemberAppList struct {
+	Items []MemberApp `json:"items"`
+}
+
 // MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
 type MemberAppsSupport struct {
 	// Api The version of the member app contract, 1.
@@ -26250,6 +26282,9 @@ type OAuthGrant struct {
 	Client    OAuthClient `json:"client"`
 	CreatedAt time.Time   `json:"created_at"`
 
+	// DeviceName The device of a member app's sign-in; each device has its own grant. Absent for other clients.
+	DeviceName *string `json:"device_name,omitempty"`
+
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
 	DraftsOnly bool      `json:"drafts_only"`
 	Id         uuid.UUID `json:"id"`
@@ -26371,7 +26406,7 @@ type OAuthTokenResponse struct {
 	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
 	MemberId *uuid.UUID `json:"member_id,omitempty"`
 
-	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
+	// RefreshToken `yuva_rt_<secret>`, valid 30 days (90 for member apps) and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
@@ -27725,6 +27760,9 @@ type SessionList struct {
 
 // SessionsRevoked defines model for SessionsRevoked.
 type SessionsRevoked struct {
+	// AppsRevoked How many member apps were signed out, in every workspace.
+	AppsRevoked int `json:"apps_revoked"`
+
 	// Revoked How many sessions ended.
 	Revoked int `json:"revoked"`
 }
@@ -31197,6 +31235,9 @@ type DocsDays = int32
 
 // DocsSiteFilter Examples: https://docs.example.com
 type DocsSiteFilter = string
+
+// GrantId defines model for GrantId.
+type GrantId = uuid.UUID
 
 // HelpArticleId defines model for HelpArticleId.
 type HelpArticleId = uuid.UUID
@@ -52719,6 +52760,30 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddress(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListMyApps List signed-in member apps
+	//
+	// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+	// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+	// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+	// With a member session or a member app's token; `current` marks the app making this request.
+	// A session or app made through single sign-on lists only its workspace. API keys and other
+	// connected apps get `403 member_session_required`.
+	//
+	// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+	ListMyApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeMyApp Sign a member app out
+	//
+	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+	// member session or a member app's token, which may sign itself out. An app that is not the
+	// person's, is signed out already or, for a session or app made through single sign-on, is in
+	// another workspace is `404 not_found`. API keys and other connected apps get
+	// `403 member_session_required`.
+	//
+	// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+	RevokeMyApp(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	//
 	// Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -53064,8 +53129,8 @@ type ClientInterface interface {
 
 	// DeletePasskey Remove a passkey
 	//
-	// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-	// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+	// Removes the passkey, ends every other session of the signed-in person and signs their member
+	// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 	// through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Corresponds with DELETE /v1/me/passkeys/{passkeyId} (the `DeletePasskey` operationId).
@@ -53187,8 +53252,10 @@ type ClientInterface interface {
 	// DeleteOtherSessions Sign out everywhere else
 	//
 	// Ends every session of the signed-in person except the one making this request, with their
-	// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-	// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+	// push subscriptions and reader tokens, and signs their member apps out in every workspace
+	// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+	// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. Removing a passkey does the same.
 	// A session made through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Corresponds with DELETE /v1/me/sessions (the `DeleteOtherSessions` operationId).
@@ -53196,8 +53263,8 @@ type ClientInterface interface {
 
 	// ListSessions List sign-in sessions
 	//
-	// The signed-in person's live sessions in the panel and the member apps, most recently seen
-	// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+	// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+	// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 	// `403 member_session_required`. A session made through single sign-on lists only itself.
 	//
 	// Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
@@ -73218,6 +73285,50 @@ func (c *Client) VerifyMyAddress(ctx context.Context, memberAddressId MemberAddr
 	return c.Client.Do(req)
 }
 
+// ListMyApps List signed-in member apps
+//
+// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+// With a member session or a member app's token; `current` marks the app making this request.
+// A session or app made through single sign-on lists only its workspace. API keys and other
+// connected apps get `403 member_session_required`.
+//
+// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+func (c *Client) ListMyApps(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyAppsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeMyApp Sign a member app out
+//
+// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+// member session or a member app's token, which may sign itself out. An app that is not the
+// person's, is signed out already or, for a session or app made through single sign-on, is in
+// another workspace is `404 not_found`. API keys and other connected apps get
+// `403 member_session_required`.
+//
+// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+func (c *Client) RevokeMyApp(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeMyAppRequest(c.Server, grantId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteMyAvatar Remove the signed-in person's avatar
 //
 // Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -73843,8 +73954,8 @@ func (c *Client) BeginPasskeyRegistration(ctx context.Context, reqEditors ...Req
 
 // DeletePasskey Remove a passkey
 //
-// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+// Removes the passkey, ends every other session of the signed-in person and signs their member
+// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 // through single sign-on is refused with `403 sso_session_scope`.
 //
 // Corresponds with DELETE /v1/me/passkeys/{passkeyId} (the `DeletePasskey` operationId).
@@ -74066,8 +74177,10 @@ func (c *Client) SendReportSummary(ctx context.Context, params *SendReportSummar
 // DeleteOtherSessions Sign out everywhere else
 //
 // Ends every session of the signed-in person except the one making this request, with their
-// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+// push subscriptions and reader tokens, and signs their member apps out in every workspace
+// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+// `403 member_session_required`. Removing a passkey does the same.
 // A session made through single sign-on is refused with `403 sso_session_scope`.
 //
 // Corresponds with DELETE /v1/me/sessions (the `DeleteOtherSessions` operationId).
@@ -74085,8 +74198,8 @@ func (c *Client) DeleteOtherSessions(ctx context.Context, reqEditors ...RequestE
 
 // ListSessions List sign-in sessions
 //
-// The signed-in person's live sessions in the panel and the member apps, most recently seen
-// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 // `403 member_session_required`. A session made through single sign-on lists only itself.
 //
 // Corresponds with GET /v1/me/sessions (the `ListSessions` operationId).
@@ -108546,6 +108659,67 @@ func NewVerifyMyAddressRequestWithBody(server string, memberAddressId MemberAddr
 	return req, nil
 }
 
+// NewListMyAppsRequest constructs an http.Request for the ListMyApps method
+func NewListMyAppsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/apps")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRevokeMyAppRequest constructs an http.Request for the RevokeMyApp method
+func NewRevokeMyAppRequest(server string, grantId GrantId) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "grantId", grantId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/apps/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteMyAvatarRequest constructs an http.Request for the DeleteMyAvatar method
 func NewDeleteMyAvatarRequest(server string) (*http.Request, error) {
 	var err error
@@ -131484,6 +131658,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/me/addresses/{memberAddressId}/verify (the `VerifyMyAddress` operationId).
 	VerifyMyAddressWithResponse(ctx context.Context, memberAddressId MemberAddressId, params *VerifyMyAddressParams, body VerifyMyAddressJSONRequestBody, reqEditors ...RequestEditorFn) (*VerifyMyAddressResponse, error)
 
+	// ListMyAppsWithResponse List signed-in member apps
+	//
+	// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+	// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+	// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+	// With a member session or a member app's token; `current` marks the app making this request.
+	// A session or app made through single sign-on lists only its workspace. API keys and other
+	// connected apps get `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+	ListMyAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAppsResponse, error)
+
+	// RevokeMyAppWithResponse Sign a member app out
+	//
+	// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+	// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+	// member session or a member app's token, which may sign itself out. An app that is not the
+	// person's, is signed out already or, for a session or app made through single sign-on, is in
+	// another workspace is `404 not_found`. API keys and other connected apps get
+	// `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+	RevokeMyAppWithResponse(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*RevokeMyAppResponse, error)
+
 	// DeleteMyAvatarWithResponse Remove the signed-in person's avatar
 	//
 	// Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -131855,8 +132057,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeletePasskeyWithResponse Remove a passkey
 	//
-	// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-	// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+	// Removes the passkey, ends every other session of the signed-in person and signs their member
+	// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 	// through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -131990,8 +132192,10 @@ type ClientWithResponsesInterface interface {
 	// DeleteOtherSessionsWithResponse Sign out everywhere else
 	//
 	// Ends every session of the signed-in person except the one making this request, with their
-	// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-	// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+	// push subscriptions and reader tokens, and signs their member apps out in every workspace
+	// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+	// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+	// `403 member_session_required`. Removing a passkey does the same.
 	// A session made through single sign-on is refused with `403 sso_session_scope`.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -132001,8 +132205,8 @@ type ClientWithResponsesInterface interface {
 
 	// ListSessionsWithResponse List sign-in sessions
 	//
-	// The signed-in person's live sessions in the panel and the member apps, most recently seen
-	// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+	// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+	// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 	// `403 member_session_required`. A session made through single sign-on lists only itself.
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -165807,6 +166011,116 @@ func (r VerifyMyAddressResponse) ContentType() string {
 	return ""
 }
 
+type ListMyAppsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MemberAppList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyAppsResponse) GetJSON200() *MemberAppList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListMyAppsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListMyAppsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyAppsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyAppsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyAppsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyAppsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeMyAppResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r RevokeMyAppResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeMyAppResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeMyAppResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeMyAppResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeMyAppResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteMyAvatarResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -193372,6 +193686,46 @@ func (c *ClientWithResponses) VerifyMyAddressWithResponse(ctx context.Context, m
 	return ParseVerifyMyAddressResponse(rsp)
 }
 
+// ListMyAppsWithResponse List signed-in member apps
+//
+// The signed-in person's member apps in every workspace, most recently used first: Yuva's iOS and
+// Android apps and the clients the server's operator lists. Each sign-in on a device is its own
+// entry, at most 20 per member and workspace: the next one signs the least recently used out.
+// With a member session or a member app's token; `current` marks the app making this request.
+// A session or app made through single sign-on lists only its workspace. API keys and other
+// connected apps get `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/apps (the `ListMyApps` operationId).
+func (c *ClientWithResponses) ListMyAppsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListMyAppsResponse, error) {
+	rsp, err := c.ListMyApps(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyAppsResponse(rsp)
+}
+
+// RevokeMyAppWithResponse Sign a member app out
+//
+// Signs one of the signed-in person's member apps out: its tokens stop working at once and its
+// live updates close within a minute. Recorded as `oauth_grant.revoked` in its workspace. With a
+// member session or a member app's token, which may sign itself out. An app that is not the
+// person's, is signed out already or, for a session or app made through single sign-on, is in
+// another workspace is `404 not_found`. API keys and other connected apps get
+// `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/apps/{grantId} (the `RevokeMyApp` operationId).
+func (c *ClientWithResponses) RevokeMyAppWithResponse(ctx context.Context, grantId GrantId, reqEditors ...RequestEditorFn) (*RevokeMyAppResponse, error) {
+	rsp, err := c.RevokeMyApp(ctx, grantId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeMyAppResponse(rsp)
+}
+
 // DeleteMyAvatarWithResponse Remove the signed-in person's avatar
 //
 // Removes the avatar and deletes its file; `204` also when there is none. A session made
@@ -193911,8 +194265,8 @@ func (c *ClientWithResponses) BeginPasskeyRegistrationWithResponse(ctx context.C
 
 // DeletePasskeyWithResponse Remove a passkey
 //
-// Removes the passkey and ends every other session of the signed-in person, as `DELETE
-// /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
+// Removes the passkey, ends every other session of the signed-in person and signs their member
+// apps out, as `DELETE /v1/me/sessions` does. The person is e-mailed that a passkey was removed. A session made
 // through single sign-on is refused with `403 sso_session_scope`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -194106,8 +194460,10 @@ func (c *ClientWithResponses) SendReportSummaryWithResponse(ctx context.Context,
 // DeleteOtherSessionsWithResponse Sign out everywhere else
 //
 // Ends every session of the signed-in person except the one making this request, with their
-// push subscriptions and reader tokens; their live updates close within a minute. Needs a member
-// session: keys and tokens get `403 member_session_required`. Removing a passkey does the same.
+// push subscriptions and reader tokens, and signs their member apps out in every workspace
+// (`GET /v1/me/apps`); live updates close within a minute. Each workspace that loses an app
+// records one `oauth_grant.revoked`. Needs a member session: keys and tokens get
+// `403 member_session_required`. Removing a passkey does the same.
 // A session made through single sign-on is refused with `403 sso_session_scope`.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -194123,8 +194479,8 @@ func (c *ClientWithResponses) DeleteOtherSessionsWithResponse(ctx context.Contex
 
 // ListSessionsWithResponse List sign-in sessions
 //
-// The signed-in person's live sessions in the panel and the member apps, most recently seen
-// first. `current` marks the one making this request. Needs a member session: keys and tokens get
+// The signed-in person's live sessions in the panel, most recently seen first; `GET /v1/me/apps`
+// lists their signed-in member apps. `current` marks the one making this request. Needs a member session: keys and tokens get
 // `403 member_session_required`. A session made through single sign-on lists only itself.
 //
 // Returns a wrapper object for the known response body format(s).
@@ -223023,6 +223379,89 @@ func ParseVerifyMyAddressResponse(rsp *http.Response) (*VerifyMyAddressResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMyAppsResponse parses an HTTP response from a ListMyAppsWithResponse call
+func ParseListMyAppsResponse(rsp *http.Response) (*ListMyAppsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyAppsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberAppList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeMyAppResponse parses an HTTP response from a RevokeMyAppWithResponse call
+func ParseRevokeMyAppResponse(rsp *http.Response) (*RevokeMyAppResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeMyAppResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 

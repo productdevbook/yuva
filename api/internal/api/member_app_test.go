@@ -84,7 +84,17 @@ func (h *harness) tokenCall(form url.Values) (int, map[string]any) {
 // response.
 func (h *harness) memberApp(member *client, workspace, clientID string) (*client, map[string]any) {
 	h.t.Helper()
-	id := h.memberRequest(clientID, nil)
+	return h.memberAppOn(member, workspace, clientID, "")
+}
+
+// memberAppOn is memberApp on a named device.
+func (h *harness) memberAppOn(member *client, workspace, clientID, device string) (*client, map[string]any) {
+	h.t.Helper()
+	var extra map[string]string
+	if device != "" {
+		extra = map[string]string{"device_name": device}
+	}
+	id := h.memberRequest(clientID, extra)
 	approved := member.expect(http.StatusOK, "POST", "/v1/oauth/requests/"+id+"/approve",
 		map[string]any{"workspace_id": workspace, "scopes": []string{"conversations:read"}})
 	back, _ := url.Parse(approved.str("redirect_url"))
@@ -140,6 +150,7 @@ func memberAppCalls(tm team, person, conv, note, draft string) []struct {
 		{"SetMySignature", "PUT", "/v1/me/signatures/" + tm.inbox, map[string]any{"body": "Agent"}},
 		{"DeleteMySignature", "DELETE", "/v1/me/signatures/" + tm.inbox, nil},
 		{"ListMyAddresses", "GET", "/v1/me/addresses", nil},
+		{"ListMyApps", "GET", "/v1/me/apps", nil},
 	}
 }
 
@@ -253,7 +264,7 @@ func TestMemberAppOperations(t *testing.T) {
 	calls := memberAppCalls(tm, person, conv, note, draft)
 	app, session := api.MemberSessionOperations()
 	for _, op := range app {
-		if op != "SetMyAvatar" && op != "DeleteMyAvatar" && !slices.ContainsFunc(calls, func(c struct {
+		if op != "SetMyAvatar" && op != "DeleteMyAvatar" && op != "RevokeMyApp" && !slices.ContainsFunc(calls, func(c struct {
 			op, method, path string
 			body             any
 		}) bool {

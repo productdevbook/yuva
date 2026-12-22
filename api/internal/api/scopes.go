@@ -563,6 +563,9 @@ var memberAppOperations = map[string][]oas.ApiKeyScope{
 	"SetMySignature":             nil,
 	"DeleteMySignature":          nil,
 	"ListMyAddresses":            nil,
+
+	"ListMyApps":  nil,
+	"RevokeMyApp": nil,
 }
 
 func errInsufficientScope(scope oas.ApiKeyScope) *apiError {
