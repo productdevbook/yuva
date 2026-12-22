@@ -27,8 +27,12 @@ var (
 
 	aiMdImage  = regexp.MustCompile(`!\[[^\]]*\]\([^)]*\)`)
 	aiMdLink   = regexp.MustCompile(`\[([^\]]*)\]\(\s*<?([^)\s>]*)>?[^)]*\)`)
-	aiAutolink = regexp.MustCompile(`(?i)<([a-z][a-z0-9+.\-]*://[^\s<>]+)>`)
-	aiAddress  = regexp.MustCompile(`(?i)[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+|[a-z][a-z0-9+.\-]*://[^\s<>"。，、）】」]+|[\p{L}\p{N}][\p{L}\p{N}\-]*(?:\.[\p{L}\p{N}\-]+)+(?::[0-9]+)?(?:[/?#][^\s<>"。，、）】」]*)?`)
+	aiAutolink = regexp.MustCompile(`(?i)<((?:[a-z][a-z0-9+.\-]*://|mailto:)[^\s<>]+|[^\s<>@]+@[^\s<>@]+)>`)
+	aiHTMLCode = regexp.MustCompile(`(?is)<script\b[^>]*>.*?</script\s*>|<style\b[^>]*>.*?</style\s*>|<!--.*?-->|<!doctype\b[^>]*>`)
+	// aiHTMLTag has the names of HTML, so "<your-name>" and "a<b" stay.
+	aiHTMLTag = regexp.MustCompile(`(?i)</?(?:a|abbr|acronym|address|applet|area|article|aside|audio|b|base|bdi|bdo|big|blink|blockquote|body|br|button|canvas|caption|center|cite|code|col|colgroup|data|datalist|dd|del|details|dfn|dialog|dir|div|dl|dt|em|embed|fieldset|figcaption|figure|font|footer|form|frame|frameset|h[1-6]|head|header|hgroup|hr|html|i|iframe|img|input|ins|kbd|label|legend|li|link|main|map|mark|marquee|math|menu|meta|meter|nav|noframes|noscript|object|ol|optgroup|option|output|p|param|picture|pre|progress|q|rp|rt|ruby|s|samp|script|search|section|select|slot|small|source|span|strike|strong|style|sub|summary|sup|svg|table|tbody|td|template|textarea|tfoot|th|thead|time|title|tr|track|tt|u|ul|var|video|wbr)(?:[\s/](?:"[^"]*"|'[^']*'|[^<>"'])*)?>`)
+	aiEntity  = regexp.MustCompile(`&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);`)
+	aiAddress = regexp.MustCompile(`(?i)[\p{L}\p{N}._%+\-]+@[\p{L}\p{N}\-]+(?:\.[\p{L}\p{N}\-]+)+|[a-z][a-z0-9+.\-]*://[^\s<>"。，、）】」]+|[\p{L}\p{N}][\p{L}\p{N}\-]*(?:\.[\p{L}\p{N}\-]+)+(?::[0-9]+)?(?:[/?#][^\s<>"。，、）】」]*)?`)
 	// aiEnding is what a sentence hangs on an address without a space: "…/refunds'dan", "…/refundsで".
 	aiEnding    = regexp.MustCompile(`^(?:['’]\p{L}+|[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}\p{Thai}][^\s./:@]*)$`)
 	aiMailto    = regexp.MustCompile(`(?i)\bmailto:`)
@@ -238,30 +242,47 @@ scan:
 	return s
 }
 
-// isAddress tells an address from a number, a file name or two sentences without a space between them. Bare
-// names count when they start with www., have a path or end in one of the common endings of three letters and more.
+// aiSentenceStarts are country endings that are also words, as they stand after a full stop without a space.
+var aiSentenceStarts = []string{"Al", "Am", "As", "At", "Au", "Az", "Be", "By", "De", "Do", "Es", "Et", "Im", "In", "Is", "It", "Ki", "La", "Me", "My", "Ne", "No", "Se", "So", "Su", "To", "Us", "Ve"}
+
+// isAddress tells an address from a number, a file name with an ending of no country ("fatura.pdf") or two
+// sentences without a space between them ("Kapatın.Ve sonra").
 func isAddress(s string) bool {
 	if strings.Contains(s, "://") || strings.Contains(s, "@") {
 		return true
 	}
-	lower := strings.ToLower(s)
-	host, rest := lower, ""
-	if i := strings.IndexAny(lower, ":/?#"); i >= 0 {
-		host, rest = lower[:i], lower[i:]
+	host, rest := s, ""
+	if i := strings.IndexAny(s, ":/?#"); i >= 0 {
+		host, rest = s[:i], s[i:]
 	}
+	if before, last, _ := strings.Cut(host, "."); rest == "" && before != "" && slices.Contains(aiSentenceStarts, last) {
+		return false
+	}
+	host = strings.ToLower(host)
 	if strings.HasPrefix(host, "www.") {
 		return true
 	}
 	suffix, icann := publicsuffix.PublicSuffix(host)
-	return icann && suffix != host && (rest != "" || len(suffix) > 2)
+	return icann && suffix != host
 }
 
+// addressesIn are the addresses as they are written in texts and as a reader sees them, with "&amp;" as "&".
 func addressesIn(texts ...string) map[string]bool {
 	out := map[string]bool{}
 	for _, t := range texts {
-		addresses(t, func(a string) string { out[a] = true; return a })
+		addresses(t, func(a string) string { out[a], out[decodeEntities(a)] = true, true; return a })
 	}
 	return out
+}
+
+// decodeEntities reads only entities that end with a semicolon: HTML also takes "&section=" of an address for "&sect".
+func decodeEntities(s string) string {
+	return aiEntity.ReplaceAllStringFunc(s, func(entity string) string {
+		if r := html.UnescapeString(entity); r == ";" || !strings.HasSuffix(r, ";") {
+			return r
+		}
+		return entity
+	})
 }
 
 // cleanAIText makes the model's text the plain text a customer may get: without images and HTML, and with no
@@ -273,7 +294,8 @@ func cleanAIText(s string, known map[string]bool) string {
 		if !strings.ContainsAny(s, "<&") {
 			break
 		}
-		next := html.UnescapeString(plainText.Sanitize(aiAutolink.ReplaceAllString(s, "$1")))
+		next := aiAutolink.ReplaceAllString(s, "$1")
+		next = decodeEntities(aiHTMLTag.ReplaceAllString(aiHTMLCode.ReplaceAllString(next, " "), " "))
 		if next == s {
 			break
 		}

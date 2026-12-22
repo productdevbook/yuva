@@ -481,7 +481,14 @@ As built (Y-400):
 - The run is told whether the agent's last text was a question or a greeting (`asked`); then another `ask` or
   `greeting` is a handover (`unsure`). Y-403 and Y-411 set it; a try has no earlier agent text.
 - The fixed lines exist in English, Turkish and German; other languages get English until Y-411.
-- A bare address without `https://` counts as a link too, and an e-mail address must stand in the passages given.
+- A bare address without `https://` counts as a link too, with a country ending as well (`example.de`), and an e-mail
+  address must stand in the passages given. Two sentences without a space ("Kapatın.Ve sonra") are no address when the
+  second starts with one of a few capitalised words that are also country endings.
+- Only tags with the names of HTML are removed and only entities with a semicolon are read, so `<your-name>` and
+  `&section=` in a link stay.
+- Open: that step C makes a model refuse a true sentence about another platform is not shown yet. The fixture
+  `another_platform.json` is written by hand and shows only what the check reads and that its refusal hands over. The
+  answers of a real model are recorded with the owner's key in Y-406 and Y-407.
 - `busy` and `down` are tried two more times after 2 and 10 seconds or the time the provider names, an answer that
   breaks the schema once. A run ends after 90 seconds.
 
@@ -837,7 +844,7 @@ names only), `ai.document_added`, `ai.document_deleted` and `ai.document_audienc
 `YUVA_AI_MAX_DOCUMENTS`.
 
 As built (Y-400): Try it works as an automatic answer would, with what customers may be told and with step C; the text
-C refused comes as `refused_text`. Its answer names the `reason`, `knowledge` (`whole` or `search`) and
+C refused, or could not check before the budget ran out, comes as `refused_text`. Its answer names the `reason`, `knowledge` (`whole` or `search`) and
 `prompt_version` too. One try runs at a time in a workspace, a second gets `429`. An `Idempotency-Key` is ignored,
 since keeping the answer for it would store it. The budget spent before the first call is `409 ai_paused`, later in the run
 the reason `budget`; a provider that fails is the reason `provider`, not `502`.

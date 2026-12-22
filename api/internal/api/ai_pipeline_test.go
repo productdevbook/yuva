@@ -374,14 +374,15 @@ func TestAIGreetingsAndThanks(t *testing.T) {
 	}
 }
 
-func TestAIRefusesAnotherPlatform(t *testing.T) {
+// The answers are written by hand: this shows what the check reads and what a refusal does, not that a model refuses.
+func TestAIHandsOverWhatTheCheckRefuses(t *testing.T) {
 	t.Parallel()
 	raw, err := os.ReadFile("testdata/ai/another_platform.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var recorded map[string]any
-	if err := json.Unmarshal(raw, &recorded); err != nil {
+	var scripted map[string]any
+	if err := json.Unmarshal(raw, &scripted); err != nil {
 		t.Fatal(err)
 	}
 	fake := newStepAI()
@@ -393,7 +394,7 @@ func TestAIRefusesAnotherPlatform(t *testing.T) {
 	ct.aiDocument(ct.owner, "Sound on Android", "customers", "On Android open Settings, tap Sounds and turn off Reply sound.")
 	h.runAIIndex(ct.ws)
 	conv := ct.session(h, map[string]any{"client_info": map[string]any{"platform": "ios"}}).start("How do I turn off the sound?")
-	fake.script(func(step string, _ ai.Request) (any, error) { return recorded[step], nil })
+	fake.script(func(step string, _ ai.Request) (any, error) { return scripted[step], nil })
 	r := ct.try(map[string]any{"conversation_id": conv})
 	if r.body["outcome"] != "hand_over" || r.body["reason"] != "unsure" || r.body["text"] != nil || r.body["refused_text"] != "Open Settings, tap Sounds and turn off Reply sound." {
 		t.Fatalf("a true sentence about another platform: %s", r.raw)
@@ -551,7 +552,8 @@ func TestMaskPersonal(t *testing.T) {
 }
 
 func TestCleanAIText(t *testing.T) {
-	passage := "Open [Settings](https://app.acme.example/settings), see (https://acme.example/a_(b)), docs.acme.com/start or mail help@acme.example."
+	passage := "Open [Settings](https://app.acme.example/settings), see (https://acme.example/a_(b)), docs.acme.com/start or mail help@acme.example. " +
+		"https://app.acme.example/a?x=1&section=billing, https://app.acme.example/a?b=1&region=eu&copy=2, https://app.acme.example/b?x=1&amp;params=2, acme.de, setup.sh"
 	for in, want := range map[string]string{
 		"Open https://app.acme.example/settings.":                       "Open https://app.acme.example/settings.",
 		"Open [Settings](https://app.acme.example/settings).":           "Open Settings (https://app.acme.example/settings).",
@@ -564,6 +566,20 @@ func TestCleanAIText(t *testing.T) {
 		"[https://evil.example/a](https://app.acme.example/settings) x": "(https://app.acme.example/settings) x",
 		"https://app.acme.example/settings/other here":                  "here",
 		"Try evil.com, www.evil.io and evil.tr/x now":                   "Try , and now",
+		"Go to evil.io or bad-bank.de or phish.co or evil.com.tr now":   "Go to or or or now",
+		"Go to acme.de or run setup.sh":                                 "Go to acme.de or run setup.sh",
+		"Kapatın.Ve sonra açın. Fertig.Es geht, evil.Io":                "Kapatın.Ve sonra açın. Fertig.Es geht,",
+		"Open https://app.acme.example/a?x=1&section=billing now":       "Open https://app.acme.example/a?x=1&section=billing now",
+		"<p>https://app.acme.example/a?x=1&amp;section=billing</p>":     "https://app.acme.example/a?x=1&section=billing",
+		"[Bill](https://app.acme.example/a?b=1&region=eu&copy=2) <br/>": "Bill (https://app.acme.example/a?b=1&region=eu&copy=2)",
+		"https://app.acme.example/b?x=1&params=2":                       "https://app.acme.example/b?x=1&params=2",
+		"https://app.acme.example/a?x=1&section=other now":              "now",
+		"press <Ctrl> then a<b and c":                                   "press <Ctrl> then a<b and c",
+		"Enter <your-name> here, R&D &copy; 2026":                       "Enter <your-name> here, R&D © 2026",
+		"<a href=\"https://evil.example/?a>b\">Settings</a>":            "Settings",
+		"A <!-- hidden --><STYLE>p{}</STYLE>text":                       "A text",
+		"mail <help@acme.example> or <refund@evil.example>":             "mail help@acme.example or",
+		"&lt;https://evil.example&gt; &#60;b&#x3e;x":                    "x",
 		"mail refund@evil.example":                                      "mail",
 		"an ![image](https://app.acme.example/settings) here":           "an here",
 		"<b>Bold</b> &amp; <img src=x onerror=a()> text":                "Bold & text",

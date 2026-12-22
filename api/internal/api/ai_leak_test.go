@@ -63,6 +63,10 @@ func TestAIPromptsHoldNothingElse(t *testing.T) {
 	ct.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+narrowed, map[string]any{"audience": "team"})
 	fake.script(nil)
 	ask()
+	whole := fake.requests()
+	if len(whole) != 4 || !strings.Contains(prompts(fake), "[card number] sent to [e-mail]") {
+		t.Fatalf("%d prompts with all of the knowledge: %s", len(whole), prompts(fake))
+	}
 	// The search reads the same passages: a try with a scripted first step that finds every refund text.
 	for i := range 5 {
 		ct.aiDocument(ct.owner, fmt.Sprintf("Guide %d", i), "customers", sentences(50, "settings"))
@@ -78,12 +82,11 @@ func TestAIPromptsHoldNothingElse(t *testing.T) {
 		}
 		return checkPasses, nil
 	})
-	before := fake.requests()
-	if r := ct.try(map[string]any{"conversation_id": conv, "model": "stronger"}); r.body["knowledge"] != "search" || len(before) != 0 {
+	if r := ct.try(map[string]any{"conversation_id": conv, "model": "stronger"}); r.body["knowledge"] != "search" {
 		t.Fatalf("search: %s", r.raw)
 	}
 	fake.mu.Lock()
-	fake.asked = append(fake.asked, before...)
+	fake.asked = append(fake.asked, whole...)
 	fake.mu.Unlock()
 
 	all := prompts(fake)
