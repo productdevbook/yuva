@@ -32541,7 +32541,7 @@ export interface components {
             locale_cookie_domain?: string;
             /** @description Present only while analytics is on. */
             analytics_scripts?: components["schemas"]["AnalyticsScripts"];
-            /** @description Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`. */
+            /** @description Present only while Yuva's own apps can sign in, so only with `YUVA_MEMBER_APPS=on` and not with `YUVA_PANEL=off`. */
             member_apps?: components["schemas"]["MemberAppsSupport"];
         };
         /** @description What this server offers Yuva's own iOS and Android apps. */

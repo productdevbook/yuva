@@ -1232,13 +1232,13 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   (next), and a token never changes `bots_may_send`.
 - **Member apps (#364).** `yuva_client_ios` and `yuva_client_android` are built-in clients
   (`oauth_clients.kind = 'builtin'`, migration 00208, redirect `yuva://oauth/callback`), so a server needs no
-  setup and the cleanup of unused clients keeps them. Another app can claim the scheme and pose as Yuva's, so
-  the consent page names the device and warns to continue only for a sign-in just started (#368); it has no
-  scope, inbox or drafts-only controls for a member app. `YUVA_MEMBER_APPS=off` refuses them at authorize, approval
+  setup but `YUVA_MEMBER_APPS=on` and the cleanup of unused clients keeps them. The switch is off by default
+  until the consent page names the device and warns (#368): another app can claim the scheme and pose as
+  Yuva's, and only that page tells the member. Off refuses them at authorize, approval
   and the token endpoint and answers their tokens `403 member_apps_disabled`; a refused refresh token is not
   spent. They ask for `memberAppScopes` whatever `scope` says, none of them a manager scope: a phone's token
   never holds configuration rights. An approval that leaves one out is `400`, since the app cannot work with
-  part of them and the server grants no more than was allowed. The page approves a listed client with the scopes it asks for that the role allows. A `<YUVA_PUBLIC_URL>`
+  part of them and the server grants no more than was allowed. A listed client keeps the scopes chosen at consent. A `<YUVA_PUBLIC_URL>`
   token of either acts as the member like a session (`principal.memberApp`): it also calls
   `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
   signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its

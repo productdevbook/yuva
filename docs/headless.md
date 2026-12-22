@@ -667,14 +667,14 @@ A call without the needed scope answers `403 insufficient_scope`.
 ### Member apps
 
 A member app signs in as a member and acts as them: with their role and inboxes, and nothing it writes says
-`via`. Yuva's own iOS and Android apps are built-in member apps; they can sign in unless the operator
-sets [`YUVA_MEMBER_APPS=off`](configuration.md#server). The operator can list others in
+`via`. Yuva's own iOS and Android apps are built-in member apps; they can sign in once the operator
+sets [`YUVA_MEMBER_APPS=on`](configuration.md#server). The operator can list others in
 [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server).
 
 | Rule | Detail |
 |---|---|
 | Can the apps sign in? | `GET /v1/version` has `member_apps` (`api`, the contract version, and `push`) while the apps are on and the panel is served. |
-| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. They cannot work with fewer: an approval that leaves one out is refused with `400 validation_failed`. A listed client gets the scopes it asks for that the member's role allows; the consent page offers no choice. |
+| Built-in clients | `yuva_client_ios` and `yuva_client_android`, redirect `yuva://oauth/callback`. Whatever `scope` asks, they get `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` and `inboxes:read`. They cannot work with fewer: an approval that leaves one out is refused with `400 validation_failed`. A listed client keeps the scopes chosen at consent. |
 | `GET /oauth/authorize` | Also takes `device_name` (1 to 100 characters, shown on the consent page) and `workspace_id` (preselected there; ignored when the person is not a member of it). |
 | No limits | An approval with `drafts_only` or `inbox_ids` is refused with `400 validation_failed`. |
 | Token response | Also has `workspace_id` and `member_id`: the membership in `GET /v1/me` the token acts as. A token works in that workspace only; another one in `Yuva-Workspace` answers `403 workspace_mismatch`. |

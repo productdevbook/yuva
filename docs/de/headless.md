@@ -696,14 +696,14 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 
 Eine Mitglieds-App meldet sich als Mitglied an und handelt als dieses: mit seiner Rolle und seinen Posteingängen,
 und nichts, was sie schreibt, trägt `via`. Yuvas eigene iOS- und Android-Apps sind eingebaute
-Mitglieds-Apps; anmelden können sie sich, solange der Operator nicht
-[`YUVA_MEMBER_APPS=off`](configuration.md#server) setzt. Weitere kann der
+Mitglieds-Apps; anmelden können sie sich, sobald der Operator
+[`YUVA_MEMBER_APPS=on`](configuration.md#server) setzt. Weitere kann der
 Operator in [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server) listen.
 
 | Regel | Detail |
 |---|---|
 | Können sich die Apps anmelden? | `GET /v1/version` enthält `member_apps` (`api`, die Vertragsversion, und `push`), solange die Apps an sind und das Panel ausgeliefert wird. |
-| Eingebaute Clients | `yuva_client_ios` und `yuva_client_android`, Weiterleitung `yuva://oauth/callback`. Was auch immer `scope` anfordert, sie bekommen `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` und `inboxes:read`. Mit weniger funktionieren sie nicht: Eine Zustimmung, die einen auslässt, wird mit `400 validation_failed` abgelehnt. Ein gelisteter Client bekommt die angeforderten Scopes, die die Rolle des Mitglieds erlaubt; die Zustimmungsseite bietet keine Auswahl. |
+| Eingebaute Clients | `yuva_client_ios` und `yuva_client_android`, Weiterleitung `yuva://oauth/callback`. Was auch immer `scope` anfordert, sie bekommen `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` und `inboxes:read`. Mit weniger funktionieren sie nicht: Eine Zustimmung, die einen auslässt, wird mit `400 validation_failed` abgelehnt. Ein gelisteter Client behält die bei der Zustimmung gewählten Scopes. |
 | `GET /oauth/authorize` | Nimmt auch `device_name` (1 bis 100 Zeichen, auf der Zustimmungsseite gezeigt) und `workspace_id` (dort vorausgewählt; ignoriert, wenn die Person kein Mitglied ist). |
 | Keine Grenzen | Eine Zustimmung mit `drafts_only` oder `inbox_ids` wird mit `400 validation_failed` abgelehnt. |
 | Token-Antwort | Enthält auch `workspace_id` und `member_id`: die Mitgliedschaft in `GET /v1/me`, als die das Token handelt. Ein Token gilt nur in diesem Workspace; ein anderer in `Yuva-Workspace` ergibt `403 workspace_mismatch`. |
