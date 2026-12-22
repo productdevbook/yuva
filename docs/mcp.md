@@ -253,7 +253,7 @@ answers `insufficient_scope` with the scope to grant.
 | `list_inboxes` | `inboxes:read` |
 | `get_ai_agent`, `get_ai_report` ([AI agent](ai-agent.md)) | `inboxes:read` |
 | `search_ai_knowledge` | `inboxes:read` and `help:read` |
-| `save_ai_text` (adds or changes a text for the team only; a text customers may be told cannot be changed) | `inboxes:manage`; owners, admins and keys |
+| `save_ai_text` (adds or changes a text for the team only; a text customers may be told cannot be changed) | `inboxes:manage` and `help:read`; owners, admins and keys |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |

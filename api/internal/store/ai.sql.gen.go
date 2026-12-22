@@ -1511,7 +1511,7 @@ func (q *Queries) GetAiArticleTitle(ctx context.Context, arg GetAiArticleTitlePa
 }
 
 const getAiBudget = `-- name: GetAiBudget :one
-SELECT workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at FROM ai_budgets WHERE workspace_id = $1 AND month = $2::date
+SELECT workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at, stopped_micros, day_stopped_micros FROM ai_budgets WHERE workspace_id = $1 AND month = $2::date
 `
 
 type GetAiBudgetParams struct {
@@ -1531,6 +1531,8 @@ func (q *Queries) GetAiBudget(ctx context.Context, arg GetAiBudgetParams) (AiBud
 		&i.WarnedAt,
 		&i.StoppedAt,
 		&i.DayStoppedAt,
+		&i.StoppedMicros,
+		&i.DayStoppedMicros,
 	)
 	return i, err
 }
@@ -3379,8 +3381,9 @@ VALUES ($1, $2::date, 0, $3::date, 0)
 ON CONFLICT (workspace_id, month) DO UPDATE SET
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day)
-RETURNING workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at
+RETURNING workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at, stopped_micros, day_stopped_micros
 `
 
 type OpenAiBudgetParams struct {
@@ -3402,6 +3405,8 @@ func (q *Queries) OpenAiBudget(ctx context.Context, arg OpenAiBudgetParams) (AiB
 		&i.WarnedAt,
 		&i.StoppedAt,
 		&i.DayStoppedAt,
+		&i.StoppedMicros,
+		&i.DayStoppedMicros,
 	)
 	return i, err
 }
@@ -3594,6 +3599,7 @@ ON CONFLICT (workspace_id, month) DO UPDATE SET
     spent_micros = b.spent_micros + excluded.spent_micros,
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day), stopped_at = NULL
 WHERE $6::boolean OR EXISTS (
     SELECT 1 FROM ai_connections c WHERE c.workspace_id = $1
@@ -3663,7 +3669,8 @@ func (q *Queries) ResetAiDocumentParts(ctx context.Context, arg ResetAiDocumentP
 }
 
 const resumeAiBudget = `-- name: ResumeAiBudget :exec
-UPDATE ai_budgets SET stopped_at = NULL, day_stopped_at = NULL WHERE workspace_id = $1 AND month = $2::date
+UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = NULL, day_stopped_at = NULL, day_stopped_micros = NULL
+WHERE workspace_id = $1 AND month = $2::date
 `
 
 type ResumeAiBudgetParams struct {
@@ -4583,32 +4590,48 @@ func (q *Queries) StartAiQuestionRun(ctx context.Context, arg StartAiQuestionRun
 }
 
 const stopAiDay = `-- name: StopAiDay :exec
-UPDATE ai_budgets SET day_stopped_at = $1::timestamptz WHERE workspace_id = $2 AND month = $3::date
+UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, $1::timestamptz), day_stopped_micros = least(day_stopped_micros, $2::bigint)
+WHERE workspace_id = $3 AND month = $4::date
 `
 
 type StopAiDayParams struct {
 	Now         time.Time
+	Micros      int64
 	WorkspaceID uuid.UUID
 	Month       time.Time
 }
 
 func (q *Queries) StopAiDay(ctx context.Context, arg StopAiDayParams) error {
-	_, err := q.db.Exec(ctx, stopAiDay, arg.Now, arg.WorkspaceID, arg.Month)
+	_, err := q.db.Exec(ctx, stopAiDay,
+		arg.Now,
+		arg.Micros,
+		arg.WorkspaceID,
+		arg.Month,
+	)
 	return err
 }
 
 const stopAiMonth = `-- name: StopAiMonth :exec
-UPDATE ai_budgets SET stopped_at = $1::timestamptz WHERE workspace_id = $2 AND month = $3::date
+UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, $1::timestamptz), stopped_micros = least(stopped_micros, $2::bigint)
+WHERE workspace_id = $3 AND month = $4::date
 `
 
 type StopAiMonthParams struct {
 	Now         time.Time
+	Micros      *int64
 	WorkspaceID uuid.UUID
 	Month       time.Time
 }
 
+// StopAiMonth and StopAiDay keep when a call was refused first and the smallest that was. An answer or a draft
+// finds no room again until the sum leaves that much.
 func (q *Queries) StopAiMonth(ctx context.Context, arg StopAiMonthParams) error {
-	_, err := q.db.Exec(ctx, stopAiMonth, arg.Now, arg.WorkspaceID, arg.Month)
+	_, err := q.db.Exec(ctx, stopAiMonth,
+		arg.Now,
+		arg.Micros,
+		arg.WorkspaceID,
+		arg.Month,
+	)
 	return err
 }
 

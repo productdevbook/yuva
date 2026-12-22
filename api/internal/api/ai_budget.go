@@ -159,19 +159,20 @@ func (s *Server) refuseAI(ctx context.Context, h aiHold) error {
 		budget := int64(c.MonthlyBudgetUsd) * aiMicros
 		switch {
 		case b.SpentMicros+h.micros > budget:
-			if b.StoppedAt == nil {
-				if err := q.StopAiMonth(ctx, store.StopAiMonthParams{WorkspaceID: h.workspaceID, Month: h.month, Now: s.now()}); err != nil {
-					return err
-				}
+			stop := store.StopAiMonthParams{WorkspaceID: h.workspaceID, Month: h.month, Now: s.now()}
+			if h.purpose == aiForAnswer || h.purpose == aiForDraft {
+				stop.Micros = &h.micros
+			}
+			if err := q.StopAiMonth(ctx, stop); err != nil {
+				return err
 			}
 			return s.warnAI(ctx, q, events, h.workspaceID, h.month)
 		case h.customer && b.DayCustomerMicros+h.micros > budget/aiDayShare:
 			refusal = errAIDayStopped
-			if b.DayStoppedAt != nil {
-				return nil
+			if b.DayStoppedAt == nil {
+				events.job(AIBudgetArgs{WorkspaceID: h.workspaceID, Mail: aiDayMail, BudgetUsd: c.MonthlyBudgetUsd}, nil)
 			}
-			events.job(AIBudgetArgs{WorkspaceID: h.workspaceID, Mail: aiDayMail, BudgetUsd: c.MonthlyBudgetUsd}, nil)
-			return q.StopAiDay(ctx, store.StopAiDayParams{WorkspaceID: h.workspaceID, Month: h.month, Now: s.now()})
+			return q.StopAiDay(ctx, store.StopAiDayParams{WorkspaceID: h.workspaceID, Month: h.month, Micros: h.micros, Now: s.now()})
 		}
 		return nil
 	})
@@ -264,6 +265,24 @@ func (s *Server) inAISlot(ctx context.Context, ws uuid.UUID, purpose aiPurpose, 
 	return work(ctx)
 }
 
+func aiRoom(refused *int64) int64 {
+	if refused == nil {
+		return 1
+	}
+	return *refused
+}
+
+// aiMonthSpent says whether the month has no room for an answer: a call is refused before the sum reaches the budget,
+// so the room the smallest refused one needed counts.
+func aiMonthSpent(b store.AiBudget, budget int64) bool {
+	return b.SpentMicros+aiRoom(b.StoppedMicros) > budget
+}
+
+// aiDaySpent says the same of the share for what customers start on day.
+func aiDaySpent(b store.AiBudget, budget int64, day time.Time) bool {
+	return !b.Day.Before(day) && b.DayCustomerMicros+aiRoom(b.DayStoppedMicros) > budget/aiDayShare
+}
+
 func (s *Server) aiSpending(ctx context.Context, c store.AiConnection) (*oas.AiSpending, error) {
 	month, day := aiPeriod(s.now())
 	b, err := s.st.GetAiBudget(ctx, store.GetAiBudgetParams{WorkspaceID: c.WorkspaceID, Month: month})
@@ -278,13 +297,16 @@ func (s *Server) aiSpending(ctx context.Context, c store.AiConnection) (*oas.AiS
 	}
 	if b.SpentMicros*100 >= budget*80 {
 		out.State = oas.AiBudgetWarning
-		if b.StoppedAt != nil || b.SpentMicros >= budget {
+		if b.StoppedAt != nil {
 			out.State = oas.AiBudgetSpent
 		}
 	}
+	if aiMonthSpent(b, budget) {
+		out.State = oas.AiBudgetSpent
+	}
 	if !b.Day.Before(day) {
 		out.CustomerDaySpentUsd = usd(b.DayCustomerMicros)
-		if b.DayStoppedAt != nil {
+		if aiDaySpent(b, budget, day) {
 			out.CustomerRestUntil = new(b.Day.AddDate(0, 0, 1))
 		}
 	}

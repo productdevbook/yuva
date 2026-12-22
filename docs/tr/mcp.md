@@ -219,7 +219,7 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `list_inboxes` | `inboxes:read` |
 | `get_ai_agent`, `get_ai_report` ([Yapay zekâ temsilcisi](ai-agent.md)) | `inboxes:read` |
 | `search_ai_knowledge` | `inboxes:read` ve `help:read` |
-| `save_ai_text` (yalnızca ekip için bir metin ekler ya da değiştirir; müşterilere söylenebilen metin değiştirilemez) | `inboxes:manage`; sahipler, yöneticiler ve anahtarlar |
+| `save_ai_text` (yalnızca ekip için bir metin ekler ya da değiştirir; müşterilere söylenebilen metin değiştirilemez) | `inboxes:manage` ve `help:read`; sahipler, yöneticiler ve anahtarlar |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |

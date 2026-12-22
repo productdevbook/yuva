@@ -223,7 +223,7 @@ aufgelistet; ein Aufruf dennoch antwortet mit `insufficient_scope` und dem zu er
 | `list_inboxes` | `inboxes:read` |
 | `get_ai_agent`, `get_ai_report` ([KI-Agent](ai-agent.md)) | `inboxes:read` |
 | `search_ai_knowledge` | `inboxes:read` und `help:read` |
-| `save_ai_text` (legt einen Text nur für das Team an oder ändert ihn; ein Text, der Kunden gesagt werden darf, lässt sich nicht ändern) | `inboxes:manage`; Inhaber, Admins und Schlüssel |
+| `save_ai_text` (legt einen Text nur für das Team an oder ändert ihn; ein Text, der Kunden gesagt werden darf, lässt sich nicht ändern) | `inboxes:manage` und `help:read`; Inhaber, Admins und Schlüssel |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |

@@ -65,6 +65,7 @@ ON CONFLICT (workspace_id, month) DO UPDATE SET
     spent_micros = b.spent_micros + excluded.spent_micros,
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day), stopped_at = NULL
 WHERE @unlimited::boolean OR EXISTS (
     SELECT 1 FROM ai_connections c WHERE c.workspace_id = @workspace_id
@@ -80,17 +81,23 @@ VALUES (@workspace_id, @month::date, 0, @day::date, 0)
 ON CONFLICT (workspace_id, month) DO UPDATE SET
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day)
 RETURNING *;
 
+-- StopAiMonth and StopAiDay keep when a call was refused first and the smallest that was. An answer or a draft
+-- finds no room again until the sum leaves that much.
 -- name: StopAiMonth :exec
-UPDATE ai_budgets SET stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, @now::timestamptz), stopped_micros = least(stopped_micros, sqlc.narg(micros)::bigint)
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: StopAiDay :exec
-UPDATE ai_budgets SET day_stopped_at = @now::timestamptz WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, @now::timestamptz), day_stopped_micros = least(day_stopped_micros, @micros::bigint)
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: ResumeAiBudget :exec
-UPDATE ai_budgets SET stopped_at = NULL, day_stopped_at = NULL WHERE workspace_id = @workspace_id AND month = @month::date;
+UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = NULL, day_stopped_at = NULL, day_stopped_micros = NULL
+WHERE workspace_id = @workspace_id AND month = @month::date;
 
 -- name: SettleAiBudget :exec
 UPDATE ai_budgets SET spent_micros = spent_micros + @delta::bigint,

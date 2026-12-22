@@ -166,7 +166,7 @@ func (s *Server) aiSpent(ctx context.Context, q *store.Queries, conn store.AiCon
 		return false, err
 	}
 	budget := int64(conn.MonthlyBudgetUsd) * aiMicros
-	return b.SpentMicros >= budget || customer && !b.Day.Before(day) && b.DayCustomerMicros >= budget/aiDayShare, nil
+	return aiMonthSpent(b, budget) || customer && aiDaySpent(b, budget, day), nil
 }
 
 // claimAI gives a customer's message, just stored in the locked conversation c, to the agent where it answers, and

@@ -1526,7 +1526,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
   push token and URL once, for the person to put in their job.
 - **AI agent (M55).** `get_ai_agent` (`GetInboxAi`), `search_ai_knowledge` (`SearchAiKnowledge`, `inboxes:read` and
   `help:read`), `get_ai_report` (`GetAiReport`, never with the cost) and `save_ai_text` (`CreateAiDocument`,
-  `UpdateAiDocument`; `inboxes:manage`, owners, admins and keys). `save_ai_text` stores a typed text for the team and has no
+  `UpdateAiDocument`; `inboxes:manage` and `help:read`, owners, admins and keys). `save_ai_text` stores a typed text for the team and has no
   audience input; it refuses a text customers may be told, checked with the document locked in the transaction that writes, also for
   a key with `help:publish` that may change it through `/v1`. Reason: a customer's message that tricks an assistant must not
   become an answer for every customer. The key, budget, modes, tries and saved questions have no tool. `search_conversations`
