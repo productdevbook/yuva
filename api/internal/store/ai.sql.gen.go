@@ -3263,6 +3263,22 @@ func (q *Queries) SetAiConnectionOk(ctx context.Context, arg SetAiConnectionOkPa
 	return err
 }
 
+const setAiConsent = `-- name: SetAiConsent :exec
+UPDATE conversations SET ai_consent_at = coalesce(ai_consent_at, $1::timestamptz) WHERE workspace_id = $2 AND id = $3
+`
+
+type SetAiConsentParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// The customer agreed; the first time counts.
+func (q *Queries) SetAiConsent(ctx context.Context, arg SetAiConsentParams) error {
+	_, err := q.db.Exec(ctx, setAiConsent, arg.Now, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const setAiContextTokens = `-- name: SetAiContextTokens :exec
 UPDATE ai_contexts SET tokens = $1
 WHERE workspace_id = $2 AND inbox_id = $3 AND audience = $4 AND kind = $5 AND hash = $6 AND provider = $7

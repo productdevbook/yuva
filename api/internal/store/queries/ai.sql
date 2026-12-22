@@ -401,6 +401,10 @@ SELECT language FROM ai_runs
 WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND purpose <> 'summary'
 ORDER BY created_at DESC, id DESC LIMIT 1;
 
+-- The customer agreed; the first time counts.
+-- name: SetAiConsent :exec
+UPDATE conversations SET ai_consent_at = coalesce(ai_consent_at, @now::timestamptz) WHERE workspace_id = @workspace_id AND id = @id;
+
 -- name: SetConversationAiMessage :exec
 UPDATE conversations SET ai_message_id = @message_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
 

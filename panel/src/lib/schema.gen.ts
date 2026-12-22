@@ -14623,14 +14623,16 @@ export interface paths {
          *     was created and at most 1,000 events of the workspace; further back it gets
          *     `resync_required`. `typing`, `presence` and `inbox.updated` have no `id` and are not
          *     replayed. `message.*` carries only messages (no notes or internal events),
-         *     and `conversation.updated` only the status and a feedback's progress (a change to either
-         *     sends it; show a progress change as a line in the thread). `typing` with the author `bot` (the AI
+         *     and `conversation.updated` only the status, a feedback's progress and `ai_handling` (a change to one
+         *     of them sends it; show a progress change as a line in the thread). `typing` with the author `bot` (the AI
          *     agent writes an answer) comes for every inbox; `typing` of a member, `read` (how far
          *     members have read) and `presence` (whether someone is available; sent after `ready` and
          *     whenever it changes) come only for `live` inboxes. `inbox.updated` carries the inbox's
          *     public settings, the same `ClientInbox` as `GET /client/v1/channels/{channel_key}`, whenever
          *     a member changes the inbox (mode, business hours, branding, greeting) or the session's
-         *     channel, or the status of its published page changes; replace the settings shown with it.
+         *     channel, or the status of its published page changes; replace the settings shown with it. One follows
+         *     within half a minute when the AI agent stops or starts answering by itself (`ai`), at opening hours
+         *     for example.
          *     A connection resumed with `last_event_id` gets one `inbox.updated` right after `ready`
          *     with the current settings and status, since changes made while disconnected are not
          *     replayed; one opened without it starts from the settings fetched just before.
@@ -28852,6 +28854,11 @@ export interface components {
              */
             whats_new?: components["schemas"]["ClientInboxWhatsNew"];
             /**
+             * @description Absent unless the inbox's AI agent answers customers of the session's channel by itself, at all
+             *     hours or a part of them, and can work. An `inbox.updated` frame brings every change.
+             */
+            ai?: components["schemas"]["ClientInboxAi"];
+            /**
              * @description `app` channels only; absent for `chat` channels and from servers older than this field.
              *     An `inbox.updated` frame brings every change.
              */
@@ -28935,6 +28942,8 @@ export interface components {
             /** @description As on `ClientConversation`. */
             can_rate: boolean;
             rating?: components["schemas"]["Rating"];
+            /** @description As on `ClientConversation`. */
+            ai_handling?: boolean;
             /**
              * Format: date-time
              * @description As on `ClientConversation`.
@@ -28985,6 +28994,11 @@ export interface components {
             /** @description The contact's rating since the last close; absent when they have not rated it. */
             rating?: components["schemas"]["Rating"];
             /**
+             * @description The AI agent answers in this conversation now: offer "Talk to a person", which sends `ask_person`.
+             *     Turns `false` when the team takes over. Absent from servers older than this field.
+             */
+            ai_handling?: boolean;
+            /**
              * Format: date-time
              * @description When a member last moved messages out of it into a new conversation, or created it that
              *     way; absent otherwise. Load its messages again when it changes.
@@ -29005,6 +29019,8 @@ export interface components {
         };
         ClientMessageAuthor: {
             type: components["schemas"]["AuthorType"];
+            /** @description `true` for the inbox's AI agent (type `bot`): show the label "AI" beside the name; absent otherwise. */
+            ai?: boolean;
             /** @description `member` and `bot` only: the display name, possibly empty for a member. */
             name?: string;
             /** @description `member` and `bot` only. */
@@ -29066,6 +29082,17 @@ export interface components {
             /** @description The page's title; ignored without a kept `page_url`. */
             page_title?: string;
             /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -29078,6 +29105,17 @@ export interface components {
             page_url?: string;
             /** @description The page's title; ignored without a kept `page_url`. */
             page_title?: string;
+            /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -29106,6 +29144,17 @@ export interface components {
              */
             proactive_message_id?: string;
             /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -29129,6 +29178,17 @@ export interface components {
              * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
              */
             proactive_message_id?: string;
+            /**
+             * @description The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+             *     hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+             */
+            ask_person?: boolean;
+            /**
+             * @description The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+             *     asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+             *     where the agent is off.
+             */
+            ai_consent?: boolean;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -30793,6 +30853,23 @@ export interface components {
             id: string;
             name: string;
             slug: string;
+        };
+        /** @description The AI agent that answers first on the session's channel. */
+        ClientInboxAi: {
+            /** @description The name the team gave it, as on its messages. */
+            name: string;
+            /**
+             * @description It answers a new conversation at this moment. `false` outside the hours it answers in and while
+             *     the team's budget for it is used up; the team answers then.
+             */
+            now: boolean;
+            /**
+             * @description Ask the customer before the first message and send `ai_consent` once they agree. Without it the
+             *     message goes to the team and the agent reads nothing.
+             */
+            ask_consent: boolean;
+            /** @description The team's page about privacy, to link where the agent is named; absent when there is none. */
+            privacy_url?: string;
         };
         /**
          * @description The inbox's published status page: its overall state and what is open on it. Drafts,
@@ -35233,7 +35310,7 @@ export interface components {
             handover_translations: {
                 [key: string]: string;
             };
-            /** @description The page about privacy the agent's first message links; absent when there is none. */
+            /** @description The page about privacy client apps link where they name the agent; absent when there is none. */
             privacy_url?: string;
             /** @description Whether a customer has to agree before the agent answers. */
             ask_consent: boolean;

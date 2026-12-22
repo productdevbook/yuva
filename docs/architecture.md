@@ -2320,6 +2320,11 @@ inline thread inside a product's own panel.
   `inboxes:read`) when they see the inbox, never a webhook.
 - Contacts see their own conversations of the inbox, messages only (no notes, no internal events),
   conversation status, and of members only the display name and initials.
+- Where the AI agent answers by itself, `ClientInbox.ai` says so (its name, whether it answers now, whether to ask for a
+  consent first, the privacy page), `ai_handling` marks a conversation it handles and `ai` its messages and typing. A
+  message with `ask_person` hands the conversation to the team in the same transaction, without a model call;
+  `ai_consent` stores `conversations.ai_consent_at`, and with `ask_consent` on no text of the conversation reaches the
+  provider before it. Where the agent is off both are ignored. Handover reasons, documents and costs stay on `/v1`.
 - `live` inboxes show who is available: members with access to the inbox, with an open
   `/v1/realtime` connection, not set to `away`, while the inbox is within business hours. They also
   show members typing and how far members have read; the AI agent's typing (`bot`) shows in every mode.
@@ -2328,7 +2333,8 @@ inline thread inside a product's own panel.
   and time zone, and reads the settings again at that time. The shadcn chat block does the same in its header.
 - When a member changes the inbox or the session's chat or app channel, open client connections of
   that inbox get an `inbox.updated` frame with the same public settings as
-  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw).
+  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw). The agent's hours, budget and a refused key change
+  without an event, so its part is compared on each heartbeat too.
   The frame has no id and is not replayed (a channel change travels as a signal like typing), so
   a connection that resumes with `last_event_id` gets one `inbox.updated` frame with the current
   settings and status right after `ready`, whatever it missed while away.

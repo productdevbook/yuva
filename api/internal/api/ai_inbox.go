@@ -240,6 +240,7 @@ func (s *Server) UpdateInboxAi(ctx context.Context, req oas.UpdateInboxAiRequest
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.UpdateInboxAi200JSONResponse(out), nil
 }
 
@@ -327,5 +328,6 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	if !knows {
 		return nil, errAINoKnowledge
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.SetChannelAi200JSONResponse{ChannelId: ch.ID, Mode: oas.AiMode(next.Mode), ClosedMode: (*oas.AiMode)(next.ClosedMode)}, nil
 }

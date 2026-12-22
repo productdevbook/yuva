@@ -88,6 +88,8 @@ type messageInput struct {
 	undrafted bool
 	designID  *uuid.UUID
 	locale    *string
+	askPerson bool
+	aiConsent bool
 }
 
 var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids"}

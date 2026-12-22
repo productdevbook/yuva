@@ -172,7 +172,7 @@ ORDER BY coalesce(c.last_message_at, c.created_at) DESC, c.id DESC
 LIMIT @lim;
 
 -- name: ListContactConversationIDs :many
-SELECT id, status, feedback_progress, split_at FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
+SELECT id, status, feedback_progress, split_at, ai_state FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
   AND conversation_visible_to(draft_of, NULL);
 
 -- name: ListUnreadForContact :many

@@ -10637,7 +10637,7 @@ type AiInbox struct {
 	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
 	OtherLanguages bool `json:"other_languages"`
 
-	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	// PrivacyUrl The page about privacy client apps link where they name the agent; absent when there is none.
 	PrivacyUrl *string `json:"privacy_url,omitempty"`
 
 	// SetUp `false` until the agent is set up; the other fields are then the defaults.
@@ -16896,6 +16896,10 @@ type ClientContactUpdatedEventType string
 
 // ClientConversation defines model for ClientConversation.
 type ClientConversation struct {
+	// AiHandling The AI agent answers in this conversation now: offer "Talk to a person", which sends `ask_person`.
+	// Turns `false` when the team takes over. Absent from servers older than this field.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate The contact may rate it now with `POST /client/v1/conversations/{id}/rating`: the inbox
 	// asks for ratings (`ask_for_rating`), the conversation is not a `feedback` (feedback is
 	// never rated), it is closed, was closed at most 30
@@ -16933,6 +16937,15 @@ type ClientConversation struct {
 
 // ClientConversationCreate defines model for ClientConversationCreate.
 type ClientConversationCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body The first message. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -16959,8 +16972,16 @@ type ClientConversationCreate struct {
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
 type ClientConversationCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -17032,6 +17053,9 @@ type ClientConversationRemovedEventType string
 
 // ClientConversationStatus defines model for ClientConversationStatus.
 type ClientConversationStatus struct {
+	// AiHandling As on `ClientConversation`.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate As on `ClientConversation`.
 	CanRate bool `json:"can_rate"`
 
@@ -17389,6 +17413,10 @@ type ClientHelpSearchResults struct {
 // ClientInbox The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
 // show `expected_reply_minutes` instead.
 type ClientInbox struct {
+	// Ai Absent unless the inbox's AI agent answers customers of the session's channel by itself, at all
+	// hours or a part of them, and can work. An `inbox.updated` frame brings every change.
+	Ai *ClientInboxAi `json:"ai,omitempty"`
+
 	// AppUpdate `app` channels only; absent for `chat` channels and from servers older than this field.
 	// An `inbox.updated` frame brings every change.
 	AppUpdate *ClientAppUpdate `json:"app_update,omitempty"`
@@ -17465,6 +17493,23 @@ type ClientInbox struct {
 	// server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
 	// `inbox.updated` frame brings every change.
 	WhatsNew *ClientInboxWhatsNew `json:"whats_new,omitempty"`
+}
+
+// ClientInboxAi The AI agent that answers first on the session's channel.
+type ClientInboxAi struct {
+	// AskConsent Ask the customer before the first message and send `ai_consent` once they agree. Without it the
+	// message goes to the team and the agent reads nothing.
+	AskConsent bool `json:"ask_consent"`
+
+	// Name The name the team gave it, as on its messages.
+	Name string `json:"name"`
+
+	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
+	// the team's budget for it is used up; the team answers then.
+	Now bool `json:"now"`
+
+	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
 }
 
 // ClientInboxBranding defines model for ClientInboxBranding.
@@ -17628,6 +17673,9 @@ type ClientMessage struct {
 
 // ClientMessageAuthor defines model for ClientMessageAuthor.
 type ClientMessageAuthor struct {
+	// Ai `true` for the inbox's AI agent (type `bot`): show the label "AI" beside the name; absent otherwise.
+	Ai *bool `json:"ai,omitempty"`
+
 	// AvatarUrl `bot` only, when the bot has an avatar.
 	AvatarUrl *string `json:"avatar_url,omitempty"`
 
@@ -17643,6 +17691,15 @@ type ClientMessageAuthor struct {
 
 // ClientMessageCreate defines model for ClientMessageCreate.
 type ClientMessageCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body Plain text. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -17662,8 +17719,16 @@ type ClientMessageCreate struct {
 
 // ClientMessageCreateMultipart defines model for ClientMessageCreateMultipart.
 type ClientMessageCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.

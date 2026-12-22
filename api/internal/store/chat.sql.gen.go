@@ -1300,7 +1300,7 @@ func (q *Queries) ListContactClientInfo(ctx context.Context, arg ListContactClie
 }
 
 const listContactConversationIDs = `-- name: ListContactConversationIDs :many
-SELECT id, status, feedback_progress, split_at FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
+SELECT id, status, feedback_progress, split_at, ai_state FROM conversations WHERE workspace_id = $1 AND inbox_id = $2 AND contact_id = $3 AND trashed_at IS NULL
   AND conversation_visible_to(draft_of, NULL)
 `
 
@@ -1315,6 +1315,7 @@ type ListContactConversationIDsRow struct {
 	Status           string
 	FeedbackProgress *string
 	SplitAt          *time.Time
+	AiState          *string
 }
 
 func (q *Queries) ListContactConversationIDs(ctx context.Context, arg ListContactConversationIDsParams) ([]ListContactConversationIDsRow, error) {
@@ -1331,6 +1332,7 @@ func (q *Queries) ListContactConversationIDs(ctx context.Context, arg ListContac
 			&i.Status,
 			&i.FeedbackProgress,
 			&i.SplitAt,
+			&i.AiState,
 		); err != nil {
 			return nil, err
 		}

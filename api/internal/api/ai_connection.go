@@ -174,6 +174,7 @@ func (s *Server) UpdateAi(ctx context.Context, req oas.UpdateAiRequestObject) (o
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.UpdateAi200JSONResponse(out), nil
 }
 
@@ -314,6 +315,7 @@ func (s *Server) SetAiConnection(ctx context.Context, req oas.SetAiConnectionReq
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.SetAiConnection200JSONResponse(out), nil
 }
 
@@ -339,6 +341,7 @@ func (s *Server) DeleteAiConnection(ctx context.Context, _ oas.DeleteAiConnectio
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.DeleteAiConnection204Response{}, nil
 }
 
@@ -357,6 +360,7 @@ func (s *Server) TestAiConnection(ctx context.Context, _ oas.TestAiConnectionReq
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.TestAiConnection200JSONResponse(out), nil
 }
 

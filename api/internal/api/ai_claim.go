@@ -38,6 +38,10 @@ type aiArrival struct {
 	flooded bool
 	// mail: by e-mail, where the agent does not answer by itself.
 	mail bool
+	// person: the customer asks for a person.
+	person bool
+	// agreed: the customer lets the agent read the conversation.
+	agreed bool
 }
 
 // errAISilent ends a run that has nothing to do any more: it stores nothing and is no failure.
@@ -132,10 +136,21 @@ func (s *Server) claimAI(ctx context.Context, q *store.Queries, ev *eventBatch, 
 	if s.ai.Off || msg.Kind != string(oas.MessageKindMessage) || msg.ImportedAt != nil {
 		return c, nil
 	}
+	if how.agreed {
+		if err := s.agreeToAI(ctx, q, c); err != nil {
+			return c, err
+		}
+	}
 	// The caller read its copy before the message reopened the conversation.
 	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: c.WorkspaceID, ID: c.ID})
 	if err != nil {
 		return c, err
+	}
+	if how.person {
+		left, passed, err := s.askForPerson(ctx, q, ev, c, msg)
+		if err != nil || passed {
+			return left, err
+		}
 	}
 	st, why, err := s.aiTakes(ctx, q, c, msg, how)
 	if err != nil {

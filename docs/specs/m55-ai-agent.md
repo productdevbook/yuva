@@ -636,13 +636,16 @@ Up to 3 public articles named by the answer go as cards **[Exists]**, in the con
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
 The run keeps every source for the team.
 
-### 6.3 Asking for a person **[New]**
+### 6.3 Asking for a person: API **[Exists]**, buttons **[New]**
 
 - "Talk to a person" stands under the composer while the AI is handling, in the widget and mobile SDKs. It sends
   an ordinary customer message ("I'd like to talk to a person.", in their language) with `ask_person: true`.
   Being a normal message, it counts as waiting, starts the SLA clock and notifies like any other.
 - Written in words, step A or B recognises it. Either way it is granted at once: no question why, no attempt to
   persuade, no model call for the button.
+- As built (Y-412): `askForPerson` (`ai_client.go`) hands over (`asked`) with the message, in a conversation the AI
+  handles or would have taken with it, also without a consent or a budget. The summary for the team follows as after any
+  handover (5.3 D), and only with a consent where one is asked for.
 
 ### 6.4 Drafts **[Exists]**
 
@@ -814,9 +817,8 @@ As built (Y-398):
   `access.go` **[Exists]**), it belongs to the inbox whose knowledge is used, the inbox is a support inbox and not a
   personal mailbox, it is not trashed or spam, and consent is given where `ask_consent` is on. A mismatch is
   `404 not_found`, missing consent `409 ai_consent_missing`. As built (Y-400): `aiConversation`, asked again before
-  every call of a run, so a conversation trashed meanwhile is not sent on. Until clients can send a consent (D5),
-  `ask_consent` on means that it is missing. Try it, drafts and "Draft with AI" call it.
-  As built (Y-403): `conversations.ai_consent_at` is the consent; nothing sets it before Y-413.
+  every call of a run, so a conversation trashed meanwhile is not sent on. Try it, drafts and "Draft with AI" call it.
+  As built (Y-403): `conversations.ai_consent_at` is the consent, set by `ai_consent` (10.3).
 - **[Exists]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
   answers, drafts, tries and MCP. OpenAI cache keys are a hash of workspace and inbox; Claude caches belong to
   the key's workspace.
@@ -973,7 +975,7 @@ As built (Y-408), `ai_questions.go`:
 still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key. **[Exists]** for the
 routes above; a key or token gets the `404` too, before its rights are checked.
 
-### 10.3 Client API **[New]**
+### 10.3 Client API **[Exists]**
 
 - `ClientInbox.ai` `{name, now, ask_consent, privacy_url?}`: present when the session's channel is `automatic`
   at some hours and the AI can work; `now` says if it answers at this moment. `inbox.updated` **[Exists]**
@@ -982,6 +984,17 @@ routes above; a key or token gets the `404` too, before its rights are checked.
 - `ClientMessageCreate` and `ClientConversationCreate`, also multipart: `ask_person`, `ai_consent`. Ignored
   without an error when the AI is not on, so clients need no second path. Reasons, sources of documents and cost
   are never on `/client/v1`.
+
+As built (Y-412), `ai_client.go`:
+
+- `ai` is absent while the connection is failing; `now` is `false` outside the hours of `automatic` and while the budget
+  or the day's share is spent. A change of settings goes out at once; hours, the budget and a refused key change without
+  an event, so an open connection looks again with its heartbeat, every 30 seconds.
+- `ai_handling` is always sent, also in `conversation.updated`, which goes out when it changes. A typing AI has
+  `ai: true` as its messages do.
+- `ai_consent: true` is kept with the time of the first one, before the message is claimed, wherever the channel's mode
+  is not `off`, so drafts can be written too. `false` is as if it were not sent and takes nothing back.
+- In multipart a value other than true or false is `400`.
 
 ### 10.4 Events, webhooks, MCP
 
@@ -1102,6 +1115,7 @@ one the member may not see has neither title nor link.
 | `ai_leak_test.go` | Passages of another inbox, workspace, team-only or withdrawn text never reach a request (the stub records every prompt); another inbox's, unseen, personal, trashed or spam conversation in Try it and drafts; no contact data in it; masking; foreign links and images removed |
 | `ai_handover_test.go` | Each reason and each way out of `handling`, `YUVA_AI=off` included; notice in three languages; an agent of a live inbox with default settings is notified by a handover on the third message; waiting list, SLA, summary, trigger, webhook |
 | `ai_budget_test.go` | Warning once, stop, daily share and network limit in both modes, parallel calls never pass it, a timed-out call stays counted, month change, a flooded workspace does not delay another, a database error starts no paid call |
+| `ai_client_test.go` | `ClientInbox.ai` with each cause of a change, `ai_handling` and `ai` over HTTP and the socket, `ask_person` and `ai_consent` in JSON and multipart and where the AI is off, nothing private on `/client/v1` |
 | `ai_privacy_test.go` | Consent (Try it and drafts too), redaction with every stored copy and a run in flight, contact and document deletion, merge with and without consent, move, retention |
 | `sdk/js`, Swift and Kotlin tests | Label, line, button, consent card, typing by a bot, older server without the fields |
 
