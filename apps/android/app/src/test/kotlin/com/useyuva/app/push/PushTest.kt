@@ -1,6 +1,7 @@
 package com.useyuva.app.push
 
 import com.useyuva.app.Desk
+import com.useyuva.app.FakeYuva
 import com.useyuva.app.Fixture
 import com.useyuva.app.MemoryStore
 import com.useyuva.app.TestClock
@@ -71,7 +72,10 @@ class PushTest {
             shown.keys.filter(matches).forEach(shown::remove)
         }
 
+        val closed = mutableListOf<String>()
+
         override fun close(reply: QuickReply) {
+            closed += reply.notice
             shown.remove(reply.tag)
         }
     }
@@ -228,6 +232,42 @@ class PushTest {
         pushes.update()
         delay(20)
         assertEquals(Registration.Failed, pushes.registrations.values.single())
+    }
+
+    @Test
+    fun oneMemberOfAWorkspaceGetsItsPushes() = test {
+        yuva.members += FakeYuva.Member("w1", "m3", "Acme")
+        val first = accounts.items.single().id
+        signIn("m3")
+        val second = accounts.items.last().id
+        val pushes = pushes()
+        pushes.update()
+        until { pushes.registrations.size == 2 }
+        assertEquals(mapOf(first to Registration.Elsewhere, second to Registration.Registered), pushes.registrations)
+        assertEquals(1, bodies.size)
+        accounts.signOut(second)
+        until { pushes.registrations == mapOf(first to Registration.Registered) }
+        assertEquals(devices.key(first), bodies.last().text("key"))
+    }
+
+    @Test
+    fun aNewTokenIsToldAgainUntilTheServerHasIt() = test {
+        val pushes = registered()
+        service.token = "new-token"
+        yuva.offline = true
+        assertFalse(pushes.renew())
+        yuva.offline = false
+        yuva.answer(POSTED, "", 503)
+        assertFalse(pushes.renew())
+        yuva.answer(POSTED, """{"status":404,"code":"push_disabled","detail":"off"}""", 404)
+        assertTrue(pushes.renew())
+        yuva.answers.clear()
+        assertTrue(pushes.renew())
+        assertEquals("new-token", bodies.last().text("token"))
+        service.token = null
+        assertFalse(pushes.renew())
+        system.isAllowed = false
+        assertTrue(pushes.renew())
     }
 
     @Test
@@ -424,9 +464,39 @@ class PushTest {
         accounts.signOut(workspace.account.id)
         signIn("m2")
         pushes.reply("On its way", reply)
-        assertTrue(yuva.sent(SEND).isEmpty())
-        assertEquals("Not sent" to "On its way", system.notices.single().run { title to text })
-        assertNull(system.notices.single().route)
+        assertTrue(yuva.sent(SEND).isEmpty() && system.notices.isEmpty())
+    }
+
+    @Test
+    fun aQuickReplyRefusedWithTheMembershipKeepsItsText() = test {
+        val pushes = registered()
+        yuva.answer(SEND, """{"status":403,"code":"not_a_member","detail":"no"}""", 403)
+        pushes.receive(push())
+        pushes.receive(push(conversation = "d"))
+        val late = system.notices.last().reply()
+        pushes.reply("On its way", system.notices.first().reply())
+        assertTrue(accounts.items.isEmpty())
+        val notice = system.notices.single()
+        assertEquals("Not sent" to "On its way", notice.title to notice.text)
+        assertNull(notice.route)
+        pushes.reply("Later", late)
+        assertEquals(listOf("On its way", "Later"), system.notices.map { it.text })
+    }
+
+    @Test
+    fun signingOutWhileAnsweringShowsNothingMore() = test(TestClock()) {
+        val pushes = registered()
+        yuva.answer(SEND, Fixture.message("r", "c"), 201)
+        pushes.receive(push())
+        val reply = system.notices.single().reply()
+        yuva.offline = true
+        val sending = scope.async { pushes.reply("On its way", reply) }
+        until { workspace.outbox.isInterrupted }
+        accounts.signOut(workspace.account.id)
+        assertEquals(listOf(reply.notice), system.closed)
+        sending.await()
+        assertEquals(1, system.closed.size)
+        assertTrue(system.notices.isEmpty())
     }
 
     @Test

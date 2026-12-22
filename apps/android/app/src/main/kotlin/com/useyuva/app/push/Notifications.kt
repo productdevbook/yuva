@@ -12,7 +12,6 @@ import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.RemoteInput
-import com.useyuva.app.MainActivity
 import com.useyuva.app.R
 import com.useyuva.app.YuvaApp
 import kotlinx.coroutines.launch
@@ -99,12 +98,12 @@ class SystemNotifications(private val context: Context) : Notifications {
     // but not before it was shown.
     override fun close(reply: QuickReply) {
         val last = NotificationCompat.Builder(context, Notice.Kind.Message.channel).setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(reply.recipient).setSilent(true).setTimeoutAfter(500)
+            .setContentTitle(context.getString(R.string.app_name)).setSilent(true).setTimeoutAfter(500)
         post(reply.tag, last)
     }
 
     private fun opening(notice: Notice): PendingIntent {
-        val intent = Intent(context, MainActivity::class.java).setIdentifier(notice.tag).put(notice.route)
+        val intent = Intent(context, NoticeActivity::class.java).setIdentifier(notice.tag).put(notice.route)
         return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 

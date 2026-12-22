@@ -73,5 +73,5 @@ class PushReceiver : FirebaseMessagingService() {
     }
 
     @Suppress("OVERRIDE_DEPRECATION")
-    override fun onNewToken(token: String) = runBlocking(Dispatchers.Main) { pushes.update() }
+    override fun onNewToken(token: String) = RenewJob.schedule(this)
 }

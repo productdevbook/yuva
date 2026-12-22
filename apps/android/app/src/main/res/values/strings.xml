@@ -303,6 +303,7 @@
     <string name="notify_denied">Allow notifications in the settings to hear about new messages.</string>
     <string name="notify_not_built">This build of the app cannot receive notifications.</string>
     <string name="notify_not_offered">%1$s does not send notifications to the app.</string>
+    <string name="notify_elsewhere">Another member of this workspace who is signed in on this device gets them.</string>
     <string name="notify_failed_text">Yuva tries again when you open it with a connection.</string>
     <string name="channel_messages">Customer messages</string>
     <string name="channel_other">Assignments, mentions and alerts</string>

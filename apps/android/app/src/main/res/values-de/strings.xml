@@ -302,6 +302,7 @@
     <string name="notify_denied">Erlaube Benachrichtigungen in den Einstellungen, um von neuen Nachrichten zu erfahren.</string>
     <string name="notify_not_built">Dieser Build der App kann keine Benachrichtigungen empfangen.</string>
     <string name="notify_not_offered">%1$s sendet keine Benachrichtigungen an die App.</string>
+    <string name="notify_elsewhere">Sie gehen an ein anderes Mitglied dieses Arbeitsbereichs, das auf diesem Gerät angemeldet ist.</string>
     <string name="notify_failed_text">Yuva versucht es erneut, wenn du die App mit einer Verbindung öffnest.</string>
     <string name="channel_messages">Kundennachrichten</string>
     <string name="channel_other">Zuweisungen, Erwähnungen und Hinweise</string>

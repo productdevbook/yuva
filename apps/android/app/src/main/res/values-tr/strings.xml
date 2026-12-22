@@ -302,6 +302,7 @@
     <string name="notify_denied">Yeni mesajlardan haberdar olmak için ayarlarda bildirimlere izin verin.</string>
     <string name="notify_not_built">Uygulamanın bu derlemesi bildirim alamaz.</string>
     <string name="notify_not_offered">%1$s uygulamaya bildirim göndermiyor.</string>
+    <string name="notify_elsewhere">Bildirimler, bu çalışma alanının bu cihazda oturum açmış başka bir üyesine gidiyor.</string>
     <string name="notify_failed_text">Yuva, bağlantı varken açtığınızda yeniden dener.</string>
     <string name="channel_messages">Müşteri mesajları</string>
     <string name="channel_other">Atamalar, söz etmeler ve uyarılar</string>

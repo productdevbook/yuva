@@ -68,6 +68,7 @@ fun NotificationSection(account: Account, pushes: Pushes) {
         pushes.permission == Pushes.Permission.NotAsked -> R.string.notify_turn_on to null
         pushes.permission == Pushes.Permission.Denied -> R.string.notify_off to stringResource(R.string.notify_denied)
         registration == Pushes.Registration.Registered -> R.string.notify_on to null
+        registration == Pushes.Registration.Elsewhere -> R.string.notify_off to stringResource(R.string.notify_elsewhere)
         registration == Pushes.Registration.NotOffered ->
             R.string.notify_unavailable to stringResource(R.string.notify_not_offered, account.server.name)
         registration == Pushes.Registration.Failed -> R.string.notify_failed to stringResource(R.string.notify_failed_text)

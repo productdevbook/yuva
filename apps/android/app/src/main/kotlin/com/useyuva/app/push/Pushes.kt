@@ -40,7 +40,8 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
 
     enum class Permission { NotAsked, Denied, Allowed }
 
-    enum class Registration { Registered, NotOffered, Failed }
+    /** With [Elsewhere] the pushes of the workspace go to another of its members, who is signed in here too. */
+    enum class Registration { Registered, Elsewhere, NotOffered, Failed }
 
     private val service = dependencies.service
     private val notifications = dependencies.notifications
@@ -60,10 +61,15 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
     private var shown: Route? = null
     private var work: Job? = null
     private var isOutdated = false
+    private var isToRepeat = false
 
     // The notice that is shown with each tag, and those that were answered.
     private val latest = mutableMapOf<String, String>()
     private val answered = mutableSetOf<String>()
+
+    // The replies on their way, by their notice, and the accounts the server took away.
+    private val replying = mutableMapOf<String, QuickReply>()
+    private val takenAway = mutableSetOf<String>()
 
     init {
         accounts.onSignIn = ::signInChanged
@@ -120,11 +126,23 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
     // Registering
 
     private fun signInChanged(id: String, isSignedIn: Boolean) {
-        if (isSignedIn) return update()
+        if (isSignedIn) {
+            takenAway -= id
+            return update()
+        }
+        if (accounts.removed?.id == id) takenAway += id
         devices.remove(id)
         registrations -= id
         notifications.cancel { it.startsWith("$id ") }
-        if (signedIn().isEmpty()) registerAll()
+        replying.values.filter { it.account == id }.forEach(::close)
+        if (signedIn().isEmpty() || Registration.Elsewhere in registrations.values) registerAll()
+    }
+
+    /** Registers with a new token. False when it has to be tried again. */
+    suspend fun renew(): Boolean {
+        update()
+        work?.join()
+        return permission != Permission.Allowed || !isToRepeat
     }
 
     private fun registerAll() {
@@ -135,12 +153,14 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
             try {
                 while (isOutdated) {
                     isOutdated = false
+                    isToRepeat = false
                     if (signedIn().isEmpty()) service.deleteToken() else registerEach(service.token())
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
                 Log.e(TAG, "No push token: ${error.message}")
+                isToRepeat = true
                 registrations = signedIn().associate { it.id to Registration.Failed }
             } finally {
                 work = null
@@ -148,8 +168,12 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
         }
     }
 
+    /** A server sends the pushes of one workspace to one member on a phone: here to the last one who signed in. */
     private suspend fun registerEach(token: String) =
-        accounts.items.filter { it.state == Account.State.Active }.forEach { register(it.id, token) }
+        accounts.items.filter { it.state == Account.State.Active }.groupBy { it.server to it.workspaceId }.values.forEach { members ->
+            register(members.last().id, token)
+            members.dropLast(1).filter { accounts.account(it.id) != null }.forEach { registrations += it.id to Registration.Elsewhere }
+        }
 
     private suspend fun register(id: String, token: String) {
         val session = accounts.session(id) ?: return
@@ -164,7 +188,8 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
         } catch (error: Exception) {
             if (accounts.change(id) != change) return
             registrations += id to if ((error as? ApiException)?.status == 404) Registration.NotOffered else Registration.Failed
-            if (Accounts.concernsTheSignIn(error)) accounts.handle(error, id)
+            if (Accounts.concernsTheSignIn(error)) return accounts.handle(error, id)
+            if (error !is ApiException || error.status >= 500 || error.status in PASSING) isToRepeat = true
         }
     }
 
@@ -220,27 +245,36 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
     suspend fun reply(text: String, to: QuickReply) {
         if (!answered.add(to.notice)) return
         val reply = Reply(text = text)
-        val outbox = if (accounts.account(to.account) == null) null else accounts.outbox(to.account)
+        val outbox = accounts.outbox(to.account)
         var left: Outgoing? = null
+        replying[to.notice] = to
         if (outbox != null && !reply.isEmpty) {
             outbox.add(reply, to.conversation, to.recipient, undo = Duration.ZERO, id = to.notice)
             left = outbox.outcome(to.notice, dependencies.patience)
         }
-        // A later message may have taken its place.
-        if ((latest[to.tag] ?: to.notice) == to.notice) notifications.close(to)
-        if (reply.isEmpty || outbox != null && left == null) return
+        close(to)
+        if (reply.isEmpty) return
+        val isHere = outbox != null && accounts.outbox(to.account) === outbox
+        // Sent, or deleted with the rest of the outbox by a member who signed out.
+        if (if (isHere) left == null else to.account !in takenAway) return
         val texts = notifications.texts
         show(
             Notice(
-                newId(), tag(if (outbox == null) "" else to.account, unsent(to.notice)), Notice.Kind.Unsent,
+                newId(), tag(if (isHere) to.account else "", unsent(to.notice)), Notice.Kind.Unsent,
                 if (left?.state == Outgoing.State.Waiting) texts.unsentYet else texts.unsent, text, to.recipient,
-                if (outbox == null) null else Route(to.account, to.conversation),
+                if (isHere) Route(to.account, to.conversation) else null,
             ),
         )
     }
 
+    /** Takes away the notification that was answered, once and unless a later message has taken its place. */
+    private fun close(reply: QuickReply) {
+        if (replying.remove(reply.notice) != null && (latest[reply.tag] ?: reply.notice) == reply.notice) notifications.close(reply)
+    }
+
     private companion object {
         const val TAG = "Yuva"
+        val PASSING = setOf(408, 425, 429)
 
         fun newId() = UUID.randomUUID().toString()
 

@@ -301,9 +301,12 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   As built on Android: until there is a Settings screen the row is in the account screen. The Firebase values come from
   the build (Gradle properties `yuva.firebase.project`, `.app_id`, `.api_key` and `.sender_id`); without them the app
   works and the row says that notifications are not available. The device is registered again with the same key each time
-  the app opens. A conversation has one notification for each workspace, which a later push replaces and opening the
+  the app opens, and in the background when Google gives it a new token, with a job that waits for a connection. A server
+  sends the pushes of a workspace to one member on a phone: with two of them signed in it is the last who signed in, the
+  other one's row says so, and signing out gives them back at once. A conversation has one notification for each workspace, which a later push replaces and opening the
   conversation takes away; with several workspaces it names its own. Signing out takes away the workspace's
-  notifications and its key, and a push that comes after that is dropped. "Reply" is offered only when the push quotes a
+  notifications and its key, a push that comes after that is dropped, and a quick reply on its way shows nothing more; when
+  the server ended the membership instead, a notification keeps the text of the reply. "Reply" is offered only when the push quotes a
   customer, asks for a locked phone to be unlocked and goes through the outbox without the undo time, once, as the
   member the push was for; not sent after 8 seconds, a notification says so, and it goes away when the outbox has sent
   the reply. `badge` updates the unread count of that workspace in the list; there is no number on the app's icon.
