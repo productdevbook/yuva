@@ -13,6 +13,8 @@ struct Problem: Decodable, Error, Equatable {
     let status: Int
     let code: String
     let detail: String?
+    /// Where a conversation went that was merged into another.
+    var mergedIntoId: String?
 }
 
 enum APIError: Error, Equatable {
@@ -34,10 +36,30 @@ struct APIClient: Sendable {
     static let decoder: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
+        decoder.dateDecodingStrategy = .custom { decoder in
+            let value = try decoder.singleValueContainer()
+            guard let date = ServerDate.parse(try value.decode(String.self)) else {
+                throw DecodingError.dataCorruptedError(in: value, debugDescription: "not a date")
+            }
+            return date
+        }
         return decoder
     }()
 
     func send(_ request: APIRequest, accessToken: String) async throws -> Data {
+        let (data, response) = try await transport.send(authorized(request, accessToken))
+        guard (200..<300).contains(response.statusCode) else {
+            if let problem = try? Self.decoder.decode(Problem.self, from: data) { throw APIError.problem(problem) }
+            throw APIError.unreadable(status: response.statusCode)
+        }
+        return data
+    }
+
+    func connect(_ request: APIRequest, accessToken: String) async throws -> any Socket {
+        try await transport.connect(authorized(request, accessToken))
+    }
+
+    private func authorized(_ request: APIRequest, _ accessToken: String) -> URLRequest {
         var http = URLRequest(url: server.endpoint(request.path, query: request.query))
         http.httpMethod = request.method
         http.httpBody = request.body
@@ -45,11 +67,6 @@ struct APIClient: Sendable {
         if request.body != nil { http.setValue("application/json", forHTTPHeaderField: "Content-Type") }
         for (name, value) in request.headers { http.setValue(value, forHTTPHeaderField: name) }
         http.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
-        let (data, response) = try await transport.send(http)
-        guard (200..<300).contains(response.statusCode) else {
-            if let problem = try? Self.decoder.decode(Problem.self, from: data) { throw APIError.problem(problem) }
-            throw APIError.unreadable(status: response.statusCode)
-        }
-        return data
+        return http
     }
 }

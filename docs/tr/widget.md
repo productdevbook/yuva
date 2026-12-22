@@ -187,6 +187,14 @@ token'ını verene kadar bekler. `embedded` düzeni ekranı ve metni geri getiri
 başka bir sayfadan yazdığında altındaki "Son sayfa", en son mesajının sayfasına bağlantı verir; konuşma açıkken de
 güncellenir. Daha önceki sayfalar saklanmaz.
 
+## Yapay zekâ temsilcisi
+
+Sohbet kanalında [yapay zekâ temsilcisi](ai-agent.md) kendisi yanıtlıyorsa bileşen ilk mesajdan önce gizlilik
+bağlantınızla birlikte "Önce yapay zekâ temsilcisi yanıtlar." der ve temsilcinin mesajlarını "Yapay zekâ" diye işaretler.
+Önce müşteriye sorulması açıksa ziyaretçi "Yapay zekâ temsilcisine sor" ya da "Bir kişiyle görüş" seçer; seçim
+yapılmadan gönderilen mesaj ekibe gider. Temsilci yanıt verirken mesaj alanının altında "Bir kişiyle görüş" durur. Gömme
+kodunda ayarlanacak bir şey yoktur.
+
 ## Sohbet kapalıyken gelen yanıtlar
 
 Bir üyenin ya da botun yeni yanıtı, o sırada sohbete bakmayan ziyaretçiye de ulaşır:

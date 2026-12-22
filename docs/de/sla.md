@@ -63,6 +63,8 @@ startet nie ein Ziel vor dem Anlegen der Richtlinie.
 | `next_reply` | Eine Kontaktnachricht nach einer Antwort. | Die nächste öffentliche Antwort. |
 | `resolution` | Die Unterhaltung wird angelegt. | Das erste Schließen. |
 
+Eine Antwort des [KI-Agenten](ai-agent.md) ist die Antwort eines Bots: Sie erfüllt `first_reply` und `next_reply`. Sein Übergabehinweis ist eine Systemnachricht und erfüllt keines von beiden.
+
 Notizen, Entwürfe und automatische Antworten erreichen nie ein Ziel. Schließen beendet ein noch laufendes
 Antwortziel ohne Ergebnis. Eine wieder geöffnete Unterhaltung bekommt kein neues Lösungsziel; das erste
 Schließen gilt. Eine Kontaktnachricht nach dem Schließen startet ein Ziel für die nächste Antwort.

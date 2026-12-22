@@ -59,6 +59,8 @@ aus der Zuweisung genommene Unterhaltung bleibt unzugewiesen.
 In einem Kanal, in dem der KI-Agent selbst antwortet, wartet eine über die API ohne Nachricht angelegte
 Unterhaltung auf die erste Nachricht des Kunden: Der Agent übernimmt sie, sonst wird sie dann zugewiesen.
 
+Die Zuweisung überspringt eine Unterhaltung, solange der [KI-Agent](ai-agent.md) sie beantwortet, und wählt ein Mitglied, wenn er übergibt.
+
 ## 4. Wenn niemand verfügbar ist
 
 Die Unterhaltung wartet. Sie erhält das Feld `assign_waiting_since` (ein

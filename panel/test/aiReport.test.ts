@@ -17,7 +17,7 @@ const { keys } = await import("@/lib/keys")
 const { applyEvent } = await import("@/lib/live")
 const { fromViewFilters, toViewFilters } = await import("@/features/inbox/views/filters")
 const { AiReport: Page } = await import("@/features/reports/ai/AiReport")
-const { aiReportCsv, costDays, didNothing } = await import("@/features/reports/ai/data")
+const { aiReportCsv, askedIn, costDays, didNothing } = await import("@/features/reports/ai/data")
 const { articleLink, newTextLink } = await import("@/features/reports/ai/links")
 
 const ws = "ws_1"
@@ -81,7 +81,14 @@ function fail(qc: InstanceType<typeof QueryClient>, queryKey: readonly unknown[]
 
 async function page(
   data: AiReport,
-  { role = "owner", items = [] as object[], center = true, next = undefined as string | undefined, failed = "" } = {}
+  {
+    role = "owner",
+    items = [] as object[],
+    center = true,
+    next = undefined as string | undefined,
+    failed = "",
+    said = [] as object[],
+  } = {}
 ) {
   const membership = { member_id: "mb_1", role, workspace: { id: ws, name: "Test", timezone: report.timezone } }
   const qc = new QueryClient({
@@ -93,6 +100,7 @@ async function page(
     pages: [{ items, next_cursor: next }],
     pageParams: [undefined],
   })
+  if (said.length) qc.setQueryData(keys.messages(ws, "cv_1"), { pages: [{ items: said }], pageParams: [undefined] })
   if (failed === "list") fail(qc, keys.conversations(ws, unanswered))
   if (failed === "centers") fail(qc, keys.helpCenters(ws))
   qc.setQueryData(
@@ -175,6 +183,30 @@ test("each question without an answer offers to write it, where the member may",
   assert.match(await page(report, { items: [question], center: false }), write)
   assert.match(await page(report, { items: [question], role: "agent" }), write)
   assert.doesNotMatch(await page(report, { items: [question], role: "agent", center: false }), write)
+})
+
+test("a chat is named by what the customer asked last before the handover, a mail by its subject", async () => {
+  const say = (created_at: string, direction: string, body: string) => {
+    return { id: created_at, kind: "message", draft: false, direction, body, created_at }
+  }
+  const said = [
+    say("2026-12-01T10:02:00Z", "in", "Hello? Anybody?"),
+    say(at, "out", "I've passed this to the team."),
+    say("2026-12-01T09:59:00Z", "in", "Can I pay\n by invoice?"),
+    say("2026-12-01T09:58:00Z", "in", "Hi"),
+  ]
+  const last = { author_type: "bot", text: "I've passed this to the team.", created_at: at }
+  const chat = { ...question, subject: "", last_message: last }
+  const asked = (c: object, messages: object[]) => askedIn(c as ConversationListItem, messages as never)
+  assert.equal(asked(chat, said), "Can I pay by invoice?")
+  assert.equal(asked({ ...chat, subject: "Invoice" }, said), "Invoice")
+  assert.equal(asked(chat, []), "")
+  const long = asked(chat, [say("2026-12-01T09:59:00Z", "in", "word ".repeat(60))])
+  assert.match(long, /^(word )+word…$/)
+  assert.ok(long.length <= 121)
+  const html = await page(report, { items: [chat], said })
+  assert.match(html, /Can I pay by invoice\?/)
+  assert.doesNotMatch(html, /passed this to the team/)
 })
 
 test("the subject goes along to the article and the text, cut to what a title takes", () => {

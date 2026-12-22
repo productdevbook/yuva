@@ -1432,8 +1432,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   and `setup_live_chat` (site URL, framework, product name: find or create the inbox and the chat
   channel for the site's origin, get the snippet, add it to the code or show it; without
   `inboxes:manage` it says which scope to reconnect with); they only arrange tool calls and text.
-  Yuva supplies no model and runs none for them. The one exception is the planned AI agent (M55,
-  `docs/specs/m55-ai-agent.md`): it calls Claude or OpenAI with the key a workspace connects itself, and
+  Yuva supplies no model and runs none for them. The one exception is the [AI agent](#ai-agent): it calls Claude or OpenAI with the key a workspace connects itself, and
   the workspace pays the provider.
 - `init` is the entry prompt for adding Yuva to a project: the assistant reads the project locally
   and sends none of it to Yuva, calls `get_setup_state` (what the workspace has, the parts it cannot
@@ -6079,6 +6078,28 @@ server's: the message is kept and the part stays in the raw e-mail. `/client/v1`
 effective limits as `attachments` on the inbox's public settings so the widget and the SDKs refuse a
 file before uploading it. Imports through Moving to Yuva keep the server's limits by design, since
 they belong to no channel. (#136, migration 00095)
+
+## AI agent
+
+Design and decisions: `docs/specs/m55-ai-agent.md`; the user guide is `ai-agent.md`. The endpoints, events and fields are
+in `openapi.yaml`; this is what holds them together.
+
+- One connection per workspace, to Claude or OpenAI, with the workspace's own key; Yuva supplies no model. Only an owner
+  or admin in the panel sets the key, the budget and the channel modes. An agent belongs to a support inbox and reads
+  only that inbox's knowledge; mail inboxes and personal mailboxes have none.
+- A channel's mode is `off`, `drafts` or `automatic`, with another outside business hours. `conversations.ai_state` is
+  `handling`, `handed_over` or `stopped`; after the last two the agent stays out until a close.
+- A customer's message is claimed where it is stored (`claimAI`), after the rules and before assignment. While the agent
+  handles a conversation nobody is notified or assigned. Every end of `handling` goes through `leaveHandling`; a
+  handover also tells the customer and the team, runs the `ai_handed_over` rules, assigns and writes a summary note.
+  A sweep hands over what is past its deadline.
+- Automatic e-mail answers only proven mail to the channel alone; all else gets a draft.
+- The agent answers by itself only in the languages the release test passed for the model, or, where the team allows it,
+  in ones not tested. No model has passed any language yet.
+- Every call reserves its highest cost against the monthly budget before it is made.
+- `/client/v1` shows the agent's name, `ai`, `ai_handling` and takes `ai_consent` and `ask_person`, never reasons,
+  sources of documents or cost.
+- `YUVA_AI=off` removes the endpoints and hands over what is being handled.
 
 ## Privacy and data
 

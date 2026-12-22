@@ -221,6 +221,9 @@ aufgelistet; ein Aufruf dennoch antwortet mit `insufficient_scope` und dem zu er
 | `get_report`, `get_busiest_hours` ([Berichte](reports.md)) | `reports:read` |
 | `list_feedback` (mit `feedback_score`, 1 bis 5, wenn der Kontakt eine Bewertung gab; `without_idea` behält Feedback ohne Verknüpfung mit einer Idee) | `conversations:read` |
 | `list_inboxes` | `inboxes:read` |
+| `get_ai_agent`, `get_ai_report` ([KI-Agent](ai-agent.md)) | `inboxes:read` |
+| `search_ai_knowledge` | `inboxes:read` und `help:read` |
+| `save_ai_text` (legt einen Text nur für das Team an oder ändert ihn; ein Text, der Kunden gesagt werden darf, lässt sich nicht ändern) | `inboxes:manage`; Inhaber, Admins und Schlüssel |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |
@@ -301,6 +304,8 @@ Mit `inbox_id` und ohne `channel_id` verwendet `create_migration` den E-Mail-Kan
 `list_custom_fields` liefert die [benutzerdefinierten Felder](custom-fields.md) des Workspace (`object`, `key`, `name`, `type`, `options`, `required_on_close`), optional für `object` `conversation` oder `contact`. `set_conversation_fields` nimmt `conversation_id` und `fields`, Werte nach Schlüssel (`null` leert einen); ein Wert, der nicht passt, antwortet mit `field_invalid`. `search_conversations` nimmt `fields`, ein Objekt aus Schlüssel und Wert, und Unterhaltungen tragen `fields`. Schließen mit `set_status` oder `bulk_update`, während ein Pflichtfeld leer ist, antwortet mit `field_required`. Kein Tool definiert Felder.
 
 `search_conversations` nimmt außerdem `sla_breached_after`, `sla_breached_before` und `sla_policy_id` für Unterhaltungen, die ein Ziel verfehlt haben; `bulk_update` nimmt `inbox_id` allein, um Unterhaltungen zu verschieben. `search_conversations` nimmt `sla_state` (`on_track`, `due_soon`, `breached`, `met` oder `paused`) und `sort` (`last_activity` oder `sla_due` für die früheste [SLA](sla.md)-Fälligkeit zuerst); Unterhaltungen tragen `sla`, wenn eine Richtlinie gilt. Kein Werkzeug verwaltet Richtlinien. `search_conversations` nimmt außerdem `priority` (eine je Aufruf), `number` und `sort` `priority`; `bulk_update` nimmt `priority`, `team_id` und `remove_team` ([Support-Ablauf](support-workflow.md)).
+
+`search_conversations` nimmt außerdem `ai_state` und `ai_reason`, etwa `not_in_sources` für die Fragen, die der [KI-Agent](ai-agent.md) nicht beantworten konnte. Kein Werkzeug ändert Schlüssel, Budget oder Modi des Agenten.
 
 ### Ressourcen und Prompts
 

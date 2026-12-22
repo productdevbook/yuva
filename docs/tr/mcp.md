@@ -217,6 +217,9 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `get_report`, `get_busiest_hours` ([Raporlar](reports.md)) | `reports:read` |
 | `list_feedback` (kişi verdiyse `feedback_score`, 1 ile 5, ile; `without_idea` bir fikre bağlı olmayan geri bildirimleri tutar) | `conversations:read` |
 | `list_inboxes` | `inboxes:read` |
+| `get_ai_agent`, `get_ai_report` ([Yapay zekâ temsilcisi](ai-agent.md)) | `inboxes:read` |
+| `search_ai_knowledge` | `inboxes:read` ve `help:read` |
+| `save_ai_text` (yalnızca ekip için bir metin ekler ya da değiştirir; müşterilere söylenebilen metin değiştirilemez) | `inboxes:manage`; sahipler, yöneticiler ve anahtarlar |
 | `get_contact`, `lookup_contact` | `contacts:read` |
 | `draft_reply` | `messages:write` |
 | `preview_message_design` | `conversations:read` |
@@ -297,6 +300,8 @@ Hiçbir taşıma aracı şifre almaz: `create_migration`, uygulama şifresini gi
 `list_custom_fields`, çalışma alanının [özel alanlarını](custom-fields.md) döndürür (`object`, `key`, `name`, `type`, `options`, `required_on_close`); isteğe bağlı `object` olarak `conversation` veya `contact` verilebilir. `set_conversation_fields`, `conversation_id` ve `fields` alır, yani anahtara göre değerler (`null` birini temizler); uymayan bir değer `field_invalid` döner. `search_conversations`, anahtar ve değerden oluşan bir nesne olan `fields` alır ve konuşmalar `fields` taşır. Zorunlu bir alan boşken `set_status` veya `bulk_update` ile kapatmak `field_required` döner. Hiçbir araç alan tanımlamaz.
 
 `search_conversations` ayrıca bir hedefi kaçıran konuşmalar için `sla_breached_after`, `sla_breached_before` ve `sla_policy_id` alır; `bulk_update` konuşmaları taşımak için tek başına `inbox_id` alır. `search_conversations`, `sla_state` (`on_track`, `due_soon`, `breached`, `met` veya `paused`) ve `sort` alır (`last_activity` ya da en erken [SLA](sla.md) son tarihi önce gelsin diye `sla_due`); bir politika uygulandığında konuşmalar `sla` taşır. Politikaları yöneten bir araç yoktur. `search_conversations` ayrıca `priority` (çağrı başına bir tane), `number` ve `sort` olarak `priority` alır; `bulk_update` da `priority`, `team_id` ve `remove_team` alır ([Destek iş akışı](support-workflow.md)).
+
+`search_conversations` ayrıca `ai_state` ve `ai_reason` alır; örneğin [yapay zekâ temsilcisinin](ai-agent.md) yanıtlayamadığı sorular için `not_in_sources`. Temsilcinin anahtarını, bütçesini ya da modlarını değiştiren bir araç yoktur.
 
 ### Kaynaklar ve prompt'lar
 

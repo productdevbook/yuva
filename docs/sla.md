@@ -58,6 +58,8 @@ starts a target before the policy was created.
 | `next_reply` | A contact message that follows a reply. | The next public reply. |
 | `resolution` | The conversation is created. | The first close. |
 
+An answer of the [AI agent](ai-agent.md) is a bot's reply: it meets `first_reply` and `next_reply`. Its handover notice is a system message and meets neither.
+
 Notes, drafts and automatic replies never meet a target. Closing a conversation stops a reply target that
 is still running, without an outcome. A reopened conversation gets no new resolution target; the first
 close stands. A contact message after a close starts a next-reply target.

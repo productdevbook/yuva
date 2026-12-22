@@ -22,6 +22,8 @@ oder Monat, aufgeschlüsselt nach Posteingang, Kanal, Label, Team oder Mitglied,
 | `sla` | Eingehaltene und verfehlte Ziele für `first_reply`, `next_reply` und `resolution`. |
 | `ratings` | `good` und `bad`, gezählt an dem Tag, an dem die Kundschaft bewertet hat. Feedback wird nie bewertet. |
 
+Der [KI-Agent](ai-agent.md) hat einen eigenen Bericht (Berichte › KI-Agent); seine Antworten zählen hier nicht.
+
 Antworten, die Bots, [Automatisierungsregeln](automation.md) und automatische Antworten senden, werden nie
 gezählt, weder als Antwort noch als erste Antwort. Unterhaltungen im Papierkorb und importierter Verlauf
 sind ausgenommen. Ein Median oder p90 ohne Messwerte fehlt in der Antwort.

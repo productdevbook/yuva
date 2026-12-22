@@ -57,6 +57,7 @@ bütünüyle değiştirilir, `null` verilen `inbox_id` ve `idle_minutes` temizle
 | `message_received` | Kişi bir mesaj yazdı. İçe aktarılan mesajlar ve taslaklar sayılmaz. |
 | `status_changed` | Durum değişti; bir kişinin mesajı ya da erteleme süresinin dolması konuşmayı yeniden açtığında da. |
 | `idle` | Açık ya da bekleyen bir konuşmada `idle_minutes` boyunca hiçbir şey yazılmadı. |
+| `ai_handed_over` | [Yapay zekâ temsilcisi](ai-agent.md) konuşmayı ekibe devretti. |
 
 `idle` her 5 dakikada bir denetlenir; kural en fazla birkaç dakika geç çalışır ve sessiz dönem başına bir kez:
 bir sonraki dönem ancak biri yazdıktan sonra başlar. Bir kuralın kendi notu ya da yanıtı yeni bir sessiz dönem
@@ -81,10 +82,13 @@ Bir koşulun `field`, `operator` ve karşılaştırılacak değeri vardır: `in`
 | `label` | `in`, `not_in` | `in`: etiketlerden herhangi birine sahip. `not_in`: hiçbirine sahip değil. |
 | `team` | `in`, `not_in`, `is_set`, `is_not_set` | Ekip kimlikleri. |
 | `assignee` | `is_set`, `is_not_set` | Atanmış bir üye olup olmadığı. |
+| `ai_state` | `in`, `not_in` | [Yapay zekâ temsilcisinin](ai-agent.md) konuşmadaki durumu: `handling`, `handed_over` ya da `stopped`. `mail_received` için kullanılmaz. |
 | `business_hours` | `equals` | Gelen kutusunun mesai saatleri `inside` (içinde) ya da `outside` (dışında). Mesai saati olmayan gelen kutusu, [kapalı günleri](sla.md#kapalı-günler) dışında her zaman içindedir. |
 
 `equals`, `contact_email` dışında birebir eşleşir; `contains` büyük/küçük harfe bakmaz. Koşullar konuşmanın kural çalıştığı andaki hâline
 göre denetlenir; yani bir kural, öncekilerin değiştirdiğini görür.
+
+Kurallar [yapay zekâ temsilcisinden](ai-agent.md) önce çalışır; temsilcinin yazdıkları ve değiştirdikleri hiçbir kuralı tetiklemez.
 
 ### Kişinin e-postası
 

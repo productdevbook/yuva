@@ -251,6 +251,16 @@ Bir üyenin kaldırdığı mesaj, konuşmada ve liste önizlemesinde "Bu mesaj k
 değeri true, metin boştur; `events()` `YuvaEvent.messageRedacted(message)` gönderir (Kotlin
 `YuvaEvent.MessageRedacted(message)`).
 
+### Yapay zekâ temsilcisi
+
+Uygulama kanalında [yapay zekâ temsilcisi](ai-agent.md) kendisi yanıtlıyorsa `YuvaThreadView` mesajlarını "Yapay zekâ"
+diye işaretler, "Önce yapay zekâ temsilcisi yanıtlar." der, gelen kutusu istiyorsa onay sorar ve "Bir kişiyle görüş"
+sunar. Kendi ekranlarınız için: `YuvaInbox.ai` (ad, şu an yanıtlayıp yanıtlamadığı, `askConsent`, gizlilik bağlantısı),
+`YuvaConversation.aiHandling`, gönderme çağrılarının `askPerson` ve `aiConsent` seçenekleri ve `askPerson(...)`.
+
+Swift: `YuvaEvent.conversationUpdated` durumuna son değer olarak `aiHandling: Bool?` eklendi. Bu durumun her değerini
+adlandıran bir `switch` bunu da almalıdır.
+
 ### Sallayarak geri bildirim gönderme
 
 İsteğe bağlıdır. Tek bir çağrı açar; cihaz sallandığında SDK o anki ekranın ekran görüntüsünü alır,

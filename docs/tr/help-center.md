@@ -123,6 +123,7 @@ yalnızca onları gösterebilir. API ile makaleyi oluştururken `visibility` gö
   herkese açık ya da ekip içi bir makaleyi temsilciden uzak tutmak için `{"ai_use": "never"}` gönderin. Bunun için
   taslakta da yayınlama yetkisi gerekir; asistan ya da OAuth belirteci yapamaz. Ekip içi olan makale `answers`
   işaretini kaybeder. Denetim günlüğü `help.article_ai_use_changed` kaydeder.
+  Bkz. [Yapay zekâ temsilcisi](ai-agent.md).
 - **Görseller.** Ekip içi makalenin görsellerinin adresi tahmin edilemez, ama adresi bilen görseli açabilir.
 
 ## Diller ve çeviriler

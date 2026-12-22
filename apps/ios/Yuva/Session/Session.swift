@@ -52,13 +52,21 @@ actor Session {
     }
 
     func data(for request: APIRequest) async throws -> Data {
+        try await authorized { [api] in try await api.send(request, accessToken: $0) }
+    }
+
+    func connect(_ request: APIRequest) async throws -> any Socket {
+        try await authorized { [api] in try await api.connect(request, accessToken: $0) }
+    }
+
+    private func authorized<T: Sendable>(_ work: @Sendable (String) async throws -> T) async throws -> T {
         var tokens = try current()
         if tokens.expiresAt.timeIntervalSince(clock.now()) < 60 { tokens = try await refreshed(after: tokens) }
         do {
-            return try await api.send(request, accessToken: tokens.access)
+            return try await work(tokens.access)
         } catch let error as APIError where error.status == 401 {
             tokens = try await refreshed(after: tokens)
-            return try await api.send(request, accessToken: tokens.access)
+            return try await work(tokens.access)
         }
     }
 

@@ -245,6 +245,16 @@ A message a member removed shows as "This message was removed" in the thread and
 `redacted` is true with an empty text, and `events()` sends `YuvaEvent.messageRedacted(message)` (Kotlin
 `YuvaEvent.MessageRedacted(message)`).
 
+### AI agent
+
+Where the app channel's [AI agent](ai-agent.md) answers by itself, `YuvaThreadView` marks its messages "AI", says "An
+AI agent answers first.", asks for consent when the inbox requires it and offers "Talk to a person". For your own screens:
+`YuvaInbox.ai` (name, whether it answers now, `askConsent`, privacy link), `YuvaConversation.aiHandling`, the
+`askPerson` and `aiConsent` flags of the send calls and `askPerson(...)`.
+
+Swift: `YuvaEvent.conversationUpdated` has a new last value, `aiHandling: Bool?`. A `switch` that names every value of
+this case needs it.
+
 ### Shake to send feedback
 
 Opt-in. One call turns it on; shaking the device then captures a screenshot of the current screen,
