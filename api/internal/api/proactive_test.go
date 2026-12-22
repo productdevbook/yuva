@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strings"
@@ -362,5 +363,282 @@ func TestMCPProactiveMessages(t *testing.T) {
 	}
 	if out, errText := callTool(t, cs, "delete_proactive_message", ref); errText != "" || out["deleted"] != true {
 		t.Fatalf("delete_proactive_message: %v %s", out, errText)
+	}
+}
+
+func openAllDay(h *harness, open bool) map[string]any {
+	day := h.clock.Now().UTC()
+	if !open {
+		day = day.AddDate(0, 0, 2)
+	}
+	return map[string]any{"timezone": "UTC", "business_hours": map[string]any{"enabled": true, "intervals": []any{
+		map[string]any{"day": strings.ToLower(day.Weekday().String()[:3]), "start": "00:00", "end": "24:00"},
+	}}}
+}
+
+func TestClientProactiveMessages(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel + "/proactive-messages"
+	cs := ct.session(h, map[string]any{})
+	offered := func(inbox map[string]any) string {
+		t.Helper()
+		list, ok := inbox["chat"].(map[string]any)["proactive_messages"].([]any)
+		if !ok {
+			return "absent"
+		}
+		var texts []string
+		for _, m := range list {
+			m := m.(map[string]any)
+			if len(m) != 5 {
+				t.Fatalf("a visitor sees %v", m)
+			}
+			texts = append(texts, m["text"].(string))
+		}
+		return strings.Join(texts, ", ")
+	}
+	check := func(when, language, want string) {
+		t.Helper()
+		cs.language = language
+		c := h.client()
+		c.origin, c.language = ct.origin, language
+		started := c.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": ct.key})
+		for what, inbox := range map[string]map[string]any{
+			"channel":     c.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil).body,
+			"new session": started.body["inbox"].(map[string]any),
+			"session":     cs.expect(http.StatusOK, "GET", "/client/v1/session", nil).body["inbox"].(map[string]any),
+		} {
+			if got := offered(inbox); got != want {
+				t.Fatalf("%s, %s: %s, want %s", when, what, got, want)
+			}
+		}
+	}
+	check("none", "en", "absent")
+
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.close()
+	ws.ready()
+	plans := ct.owner.expect(http.StatusCreated, "POST", path, proactive(map[string]any{
+		"text": "Plans?", "translations": map[string]string{"tr": "Planlar?"}, "url_patterns": []string{"/pricing", "/billing/*"}, "delay_seconds": 20,
+	})).str("id")
+	if m := ws.nextNot("presence"); m.Type != "inbox.updated" || !strings.Contains(string(m.Data), "Plans?") {
+		t.Fatalf("frame after a create: %s %s", m.Type, m.Data)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", path+"/"+plans, map[string]any{"name": "Team only"})
+	ws.quiet(300*time.Millisecond, "presence")
+
+	cs.language = "en"
+	first := cs.expect(http.StatusOK, "GET", "/client/v1/session", nil).body["inbox"].(map[string]any)["chat"].(map[string]any)["proactive_messages"].([]any)[0].(map[string]any)
+	if first["id"] != plans || first["revision"] != 1.0 || fmt.Sprint(first["url_patterns"]) != "[/pricing /billing/*]" || first["delay_seconds"] != 20.0 {
+		t.Fatalf("offered: %v", first)
+	}
+
+	hours := ct.owner.expect(http.StatusCreated, "POST", path, proactive(map[string]any{"text": "We are here", "business_hours_only": true})).str("id")
+	off := ct.owner.expect(http.StatusCreated, "POST", path, proactive(map[string]any{"text": "Off", "enabled": false})).str("id")
+	check("no business hours", "tr-TR, en;q=0.5", "Planlar?, We are here")
+	ct.owner.expect(http.StatusOK, "PUT", path+"/order", map[string]any{"ids": []string{off, hours, plans}})
+	check("reordered", "de", "We are here, Plans?")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/inboxes/"+ct.chatInbox, openAllDay(h, false))
+	check("closed", "en", "Plans?")
+	ct.owner.expect(http.StatusOK, "PATCH", path+"/"+plans, map[string]any{"enabled": false})
+	check("closed and none left", "en", "absent")
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/inboxes/"+ct.chatInbox, openAllDay(h, true))
+	check("open", "en", "We are here")
+
+	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App"})
+	if got := offered(h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+app.body["app"].(map[string]any)["public_key"].(string), nil).body); got != "absent" {
+		t.Fatalf("app channel: %s", got)
+	}
+}
+
+func TestProactiveMessageStartsConversation(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	path := "/v1/channels/" + ct.channel + "/proactive-messages"
+	ct.policy(map[string]any{"name": "Fast", "first_reply_minutes": 30})
+	rcv := newReceiver(t)
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"message.created"}})
+	id := ct.owner.expect(http.StatusCreated, "POST", path, proactive(map[string]any{"text": "Questions?", "translations": map[string]string{"tr": "Sorunuz mu var?"}})).str("id")
+	disabled := ct.owner.expect(http.StatusCreated, "POST", path, proactive(map[string]any{"enabled": false})).str("id")
+	second := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{
+		"kind": "chat", "name": "Docs", "chat": map[string]any{"allowed_origins": []string{ct.origin}},
+	}).str("id")
+	elsewhere := ct.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+second+"/proactive-messages", proactive(nil)).str("id")
+	foreign := other.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+other.channel+"/proactive-messages", proactive(nil)).str("id")
+
+	cs := ct.session(h, map[string]any{})
+	cs.language = "tr"
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ws.close()
+	ws.ready()
+	after := lastEvent(ct.owner)
+	before := h.count("SELECT coalesce(sum(messages), 0)::int FROM usage_counters WHERE workspace_id = $1", ct.ws)
+	asked := h.clock.Now()
+	body := map[string]any{"body": "Yes, one", "client_id": "answer-1", "proactive_message_id": id}
+	r := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", body)
+	started := r.body["conversation"].(map[string]any)
+	conv := started["id"].(string)
+	if m := r.body["message"].(map[string]any); m["body"] != "Yes, one" || started["unread"] != false || started["last_message"].(map[string]any)["text"] != "Yes, one" || strings.Contains(string(r.raw), "proactive") {
+		t.Fatalf("started: %s", r.raw)
+	}
+	if again := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", body); again.body["conversation"].(map[string]any)["id"] != conv {
+		t.Fatalf("a retry started another conversation: %s", again.raw)
+	}
+
+	timeline := func() string {
+		t.Helper()
+		var out []string
+		for _, m := range messages(ct.owner, conv) {
+			if m["kind"] == "message" {
+				out = append(out, fmt.Sprint(m["author"].(map[string]any)["type"], " ", m["direction"], " ", m["body"]))
+				if m["delivery"] != nil || m["email"] != nil {
+					t.Fatalf("a chat message has a delivery: %v", m)
+				}
+			}
+		}
+		return strings.Join(out, ", ")
+	}
+	const want = "system out Sorunuz mu var?, contact in Yes, one"
+	if got := timeline(); got != want {
+		t.Fatalf("timeline: %s", got)
+	}
+	var seen []string
+	for _, m := range items(cs.expect(http.StatusOK, "GET", "/client/v1/conversations/"+conv+"/messages", nil)) {
+		seen = append(seen, fmt.Sprint(m["author"].(map[string]any)["type"], " ", m["direction"], " ", m["body"]))
+	}
+	if got := strings.Join(seen, ", "); got != want {
+		t.Fatalf("the visitor sees %s", got)
+	}
+	var frames []string
+	for len(frames) < 2 {
+		if m := ws.nextNot("presence"); m.Type == "message.created" {
+			var data map[string]any
+			_ = json.Unmarshal(m.Data, &data)
+			frames = append(frames, fmt.Sprint(data["body"]))
+		}
+	}
+	if fmt.Sprint(frames) != "[Sorunuz mu var? Yes, one]" {
+		t.Fatalf("frames: %v", frames)
+	}
+	created := eventsOf(ct.owner, after, "conversation.created")
+	if len(created) != 1 || created[0]["data"].(map[string]any)["proactive_message_id"] != id || len(eventsOf(ct.owner, after, "message.created")) != 2 {
+		t.Fatalf("events: %v", feed(ct.owner, after))
+	}
+	h.runWebhooks(ct.ws)
+	if hooks := rcv.take(); len(hooks) != 2 {
+		t.Fatalf("%d webhooks, want 2", len(hooks))
+	}
+	if n := h.count("SELECT coalesce(sum(messages), 0)::int FROM usage_counters WHERE workspace_id = $1", ct.ws); n != before+2 {
+		t.Fatalf("usage counts %d messages, want 2", n-before)
+	}
+
+	detail := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+	if detail.body["proactive_message_id"] != id || detail.body["assignee_id"] != nil {
+		t.Fatalf("conversation: %s", detail.raw)
+	}
+	if got := slaTarget(t, detail.body["sla"].(map[string]any), "first_reply"); got["state"] == "met" || got["met_at"] != nil {
+		t.Fatalf("the proactive message met the first reply: %v", got)
+	} else {
+		near(t, "first reply due", got["due_at"], asked.Add(30*time.Minute))
+	}
+	it := listed(ct.owner.expect(http.StatusOK, "GET", "/v1/conversations", nil), conv)
+	if it["proactive_message_id"] != id || it["waiting_since"] == nil {
+		t.Fatalf("list item: %v", it)
+	}
+	h.clock.Advance(time.Minute)
+	if _, err := h.srv.RollupReports(t.Context(), uuid.MustParse(ct.ws)); err != nil {
+		t.Fatal(err)
+	}
+	totals := reportOf(t, ct.owner, "from="+localDay(asked, time.UTC)+"&to="+localDay(asked, time.UTC))["totals"].(map[string]any)
+	if opened, replies := rnum(totals, "opened"), rnum(totals, "replies"); opened != 1 || replies != 0 {
+		t.Fatalf("reports count %d opened and %d replies, want 1 and 0", opened, replies)
+	}
+
+	for name, dropped := range map[string]string{"disabled": disabled, "another channel": elsewhere, "another workspace": foreign, "unknown": uuid.New().String()} {
+		made := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{"body": "Hi", "client_id": unique("c"), "proactive_message_id": dropped})
+		kept := made.body["conversation"].(map[string]any)["id"].(string)
+		if c := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+kept, nil); c.body["proactive_message_id"] != nil || len(messages(ct.owner, kept)) != 1 {
+			t.Fatalf("%s was kept: %s", name, c.raw)
+		}
+	}
+	for value, kept := range map[string]any{id: id, "not-an-id": nil} {
+		up := cs.upload("/client/v1/conversations", map[string]string{"body": "A file", "client_id": unique("c"), "proactive_message_id": value}, []file{{"a.txt", "text/plain", []byte("a")}})
+		if up.status != http.StatusCreated {
+			t.Fatalf("multipart: %d %s", up.status, up.raw)
+		}
+		sent := up.body["conversation"].(map[string]any)["id"].(string)
+		if c := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+sent, nil); c.body["proactive_message_id"] != kept {
+			t.Fatalf("multipart %s: %s", value, c.raw)
+		}
+		if kept != nil {
+			ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+sent, nil)
+		}
+	}
+	if n := listed(ct.owner.expect(http.StatusOK, "GET", path, nil), id)["conversations"]; n != 1.0 {
+		t.Fatalf("%v conversations, want 1 outside the trash", n)
+	}
+
+	ct.owner.expect(http.StatusOK, "PATCH", path+"/"+id, map[string]any{"text": "Changed", "translations": map[string]string{}})
+	ct.owner.expect(http.StatusNoContent, "DELETE", path+"/"+id, nil)
+	if c := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil); c.body["proactive_message_id"] != nil || timeline() != want {
+		t.Fatalf("after the delete: %s, %s", c.raw, timeline())
+	}
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/conversations/"+conv, nil)
+}
+
+func TestProactiveMessageNotifiesAsNewConversation(t *testing.T) {
+	t.Parallel()
+	h, fake := pushHarness(t)
+	for _, mode := range []string{"live", "async"} {
+		ct := newChatTeam(t, h, mode, true)
+		owner := fake.subscribe(ct.owner)
+		id := ct.owner.expect(http.StatusCreated, "POST", "/v1/channels/"+ct.channel+"/proactive-messages", proactive(nil)).str("id")
+		cs := ct.session(h, map[string]any{})
+		conv := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{"body": "Yes, one", "client_id": unique("c"), "proactive_message_id": id}).body["conversation"].(map[string]any)["id"].(string)
+		h.runNotifications(ct.ws)
+		if d := expectPushes(t, fake.take(), owner, "new_"+mode+"_conversation")[0]; d.payload["body"] != "Yes, one" {
+			t.Fatalf("payload %v", d.payload)
+		}
+		h.clock.Advance(time.Second)
+		cs.say(conv, "Still there?")
+		h.runNotifications(ct.ws)
+		expectPushes(t, fake.take(), owner, "message_in_unassigned_conversation")
+	}
+
+	nt := newNotifyTeam(t, h)
+	owner := fake.subscribe(nt.owner)
+	conv := nt.key.expect(http.StatusCreated, "POST", "/v1/conversations", map[string]any{"inbox_id": nt.live, "contact_id": nt.contact}).str("id")
+	post(nt.owner, conv, map[string]any{"kind": "message", "body": "We wrote first"})
+	nt.write(h, conv, "An answer")
+	h.runNotifications(nt.ws)
+	expectPushes(t, fake.take(), owner, "message_in_unassigned_conversation")
+}
+
+func TestRedactFirstMessageAfterProactiveMessage(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	in := h.ingest(et.address, []byte(fmt.Sprintf(attachmentMail, et.address, newMessageID())), nil)
+	conv := in.str("conversation_id")
+	if _, err := h.st.Pool.Exec(t.Context(), `INSERT INTO messages (id, workspace_id, conversation_id, kind, direction, author_type, body, created_at)
+		SELECT $1, workspace_id, conversation_id, 'message', 'out', 'system', 'Questions?', created_at - interval '1 microsecond' FROM messages WHERE id = $2`,
+		uuid.NewV7(), in.str("message_id")); err != nil {
+		t.Fatal(err)
+	}
+	if c := et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil); c.str("subject") != "Broken export" {
+		t.Fatalf("subject: %s", c.raw)
+	}
+	et.owner.expect(http.StatusOK, "POST", "/v1/messages/"+in.str("message_id")+"/redact", nil)
+	if c := et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil); c.str("subject") != "" {
+		t.Fatalf("subject of the redacted first message kept: %s", c.raw)
 	}
 }

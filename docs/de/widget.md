@@ -320,5 +320,11 @@ curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
 sie begonnen haben (ohne Papierkorb). Wird eine Nachricht angezeigt oder geschlossen, geht nichts an den Server, daher
 gibt es keine Anzeigezahlen. `PATCH` und `DELETE` auf `…/proactive-messages/{proactiveMessageId}` ändern und löschen
 eine; `PUT …/proactive-messages/order` mit `{"ids": [...]}`, das alle nennt, setzt die Reihenfolge. `revision` steigt,
-wenn sich der Text, eine Übersetzung oder ein Muster ändert. Anlegen, Ändern und Löschen stehen ohne den Text im
+wenn sich der Text, eine Übersetzung oder ein Muster ändert.
+
+Die Client-API bietet einem Besucher die aktivierten in `chat.proactive_messages` der Posteingangseinstellungen an, mit dem
+Text in seiner Sprache. Antwortet er auf eine, beginnt die Unterhaltung mit ihrem Text als Systemnachricht, damit Ihr Team
+sieht, worauf geantwortet wurde; die Aufrufe stehen unter [Headless](headless.md#auf-eine-proaktive-nachricht-antworten).
+Spätere Änderungen an der proaktiven Nachricht oder ihr Löschen lassen diesen Text unverändert. Anlegen, Ändern
+und Löschen stehen ohne den Text im
 [Audit-Log](operations.md#audit-log).

@@ -13568,6 +13568,10 @@ export interface paths {
          *     page. The page never refuses a conversation. It is shown as `page` on the conversation and
          *     counted per page, and never joined to a visitor of Analytics. It is also the conversation's
          *     first `latest_page`, which later messages move.
+         *
+         *     `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+         *     request's language, is stored as an outgoing `system` message right before the visitor's and
+         *     `message.created` is sent for both; the answer's `message` is the visitor's.
          */
         post: operations["createClientConversation"];
         delete?: never;
@@ -18688,6 +18692,13 @@ export interface components {
              * @description The help article the contact read just before starting the conversation from it; absent otherwise.
              */
             help_article_id?: string;
+            /**
+             * Format: uuid
+             * @description Read-only. The proactive message the visitor answered to start it; its text at that time is
+             *     the `system` message before the visitor's first one. Absent otherwise and once the proactive
+             *     message is deleted, which keeps that text.
+             */
+            readonly proactive_message_id?: string;
             /** @description The roadmap idea a `feedback` conversation is linked to; absent when it is not linked. */
             idea?: components["schemas"]["IdeaRef"];
             /** @description The GitHub and Linear issues a `feedback` conversation is linked to, oldest link first; absent when there are none. */
@@ -27470,6 +27481,32 @@ export interface components {
              *     Absent when both fields are `off` and always on `app` channels.
              */
             pre_chat?: components["schemas"]["ChatPreChat"];
+            /**
+             * @description Messages to offer a visitor on matching pages, the first in the team's order first. Only
+             *     enabled ones, without those for business hours while the inbox is closed; that it opens or
+             *     closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+             */
+            proactive_messages?: components["schemas"]["ClientProactiveMessage"][];
+        };
+        ClientProactiveMessage: {
+            /**
+             * Format: uuid
+             * @description Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+             */
+            id: string;
+            /**
+             * Format: int32
+             * @description Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+             */
+            revision: number;
+            url_patterns: components["schemas"]["ProactiveMessagePatterns"];
+            /**
+             * Format: int32
+             * @description How long the visitor sees a matching page before the message shows.
+             */
+            delay_seconds: number;
+            /** @description Plain text in the request's language, as `greeting`. */
+            text: string;
         };
         /**
          * @description The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
@@ -27786,6 +27823,11 @@ export interface components {
              */
             help_article_id?: string;
             /**
+             * Format: uuid
+             * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+             */
+            proactive_message_id?: string;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -27804,6 +27846,11 @@ export interface components {
              * @description The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
              */
             help_article_id?: string;
+            /**
+             * Format: uuid
+             * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+             */
+            proactive_message_id?: string;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.

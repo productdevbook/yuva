@@ -188,6 +188,31 @@ silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres deği
 başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
 başlarken gönderir, sonraki mesajlarla henüz göndermez.
 
+### Proaktif bir mesajı yanıtlama
+
+Gelen kutusu ayarlarındaki `chat.proactive_messages` (`GET /client/v1/channels/{key}`, oturum ve `inbox.updated`
+çerçevesi), şu anda sunulacak [proaktif mesajları](widget.md#proaktif-mesajlar) ekibin belirlediği sırayla listeler:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Planlarla ilgili sorunuz mu var?"}]
+```
+
+Yalnızca etkin olanlar, isteğin dilindeki metinle listelenir; yalnızca çalışma saatlerinde sunulanlar gelen kutusu
+açıkken yer alır. Hiç mesaj yoksa ve `app` kanallarında alan bulunmaz. Ne zaman gösterileceğine sayfanız karar verir:
+desenleri sayfanın yoluyla karşılaştırın ve ziyaretçinin neyi kapattığını hatırlamak için `id` ile `revision` kullanın.
+Çalışma saatlerinin başlaması ve bitmesi `inbox.updated` göndermez.
+
+Ziyaretçi yanıtladığında id'yi yeni konuşmayla birlikte gönderin (JSON ya da multipart):
+
+```json
+{"body": "Okullar için indirim var mı?", "proactive_message_id": "018f…"}
+```
+
+Konuşma, ziyaretçinin yanıtladığı metni taşıyan bir `system` mesajıyla (`direction: "out"`) başlar, ardından
+ziyaretçinin kendi mesajı gelir; ikisi için de `message.created` gönderilir. Bu metin e-postayla gönderilmez ve yanıt
+sayılmaz. Üyeler, proaktif mesaj silinene kadar konuşmada `proactive_message_id` alanını okur; metin kalır. Oturumun
+kanalındaki etkin bir mesajı göstermeyen bir id atılır ve konuşma onsuz başlar.
+
 Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanalları yalnızca izin verilen
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler
 [SDK README](../../sdk/js/README.md)'sinde.

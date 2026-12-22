@@ -146,6 +146,92 @@ func (q *Queries) GetProactiveMessage(ctx context.Context, arg GetProactiveMessa
 	return i, err
 }
 
+const holdEnabledProactiveMessage = `-- name: HoldEnabledProactiveMessage :one
+SELECT m.workspace_id, m.id, m.channel_id, m.name, m.text, m.translations, m.url_patterns, m.delay_seconds, m.business_hours_only, m.enabled, m.position, m.revision, m.created_at, m.updated_at FROM channels ch
+JOIN proactive_messages m ON m.workspace_id = ch.workspace_id AND m.channel_id = ch.id
+WHERE ch.workspace_id = $1 AND ch.id = $2 AND m.id = $3 AND m.enabled
+FOR KEY SHARE OF ch FOR KEY SHARE OF m
+`
+
+type HoldEnabledProactiveMessageParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+	ID          uuid.UUID
+}
+
+type HoldEnabledProactiveMessageRow struct {
+	ProactiveMessage ProactiveMessage
+}
+
+// Held until the conversation it starts is stored; the channel first, as deleting the channel locks them.
+func (q *Queries) HoldEnabledProactiveMessage(ctx context.Context, arg HoldEnabledProactiveMessageParams) (HoldEnabledProactiveMessageRow, error) {
+	row := q.db.QueryRow(ctx, holdEnabledProactiveMessage, arg.WorkspaceID, arg.ChannelID, arg.ID)
+	var i HoldEnabledProactiveMessageRow
+	err := row.Scan(
+		&i.ProactiveMessage.WorkspaceID,
+		&i.ProactiveMessage.ID,
+		&i.ProactiveMessage.ChannelID,
+		&i.ProactiveMessage.Name,
+		&i.ProactiveMessage.Text,
+		&i.ProactiveMessage.Translations,
+		&i.ProactiveMessage.UrlPatterns,
+		&i.ProactiveMessage.DelaySeconds,
+		&i.ProactiveMessage.BusinessHoursOnly,
+		&i.ProactiveMessage.Enabled,
+		&i.ProactiveMessage.Position,
+		&i.ProactiveMessage.Revision,
+		&i.ProactiveMessage.CreatedAt,
+		&i.ProactiveMessage.UpdatedAt,
+	)
+	return i, err
+}
+
+const listEnabledProactiveMessages = `-- name: ListEnabledProactiveMessages :many
+SELECT workspace_id, id, channel_id, name, text, translations, url_patterns, delay_seconds, business_hours_only, enabled, position, revision, created_at, updated_at FROM proactive_messages
+WHERE workspace_id = $1 AND channel_id = $2 AND enabled
+ORDER BY position, created_at, id
+`
+
+type ListEnabledProactiveMessagesParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ListEnabledProactiveMessages(ctx context.Context, arg ListEnabledProactiveMessagesParams) ([]ProactiveMessage, error) {
+	rows, err := q.db.Query(ctx, listEnabledProactiveMessages, arg.WorkspaceID, arg.ChannelID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ProactiveMessage
+	for rows.Next() {
+		var i ProactiveMessage
+		if err := rows.Scan(
+			&i.WorkspaceID,
+			&i.ID,
+			&i.ChannelID,
+			&i.Name,
+			&i.Text,
+			&i.Translations,
+			&i.UrlPatterns,
+			&i.DelaySeconds,
+			&i.BusinessHoursOnly,
+			&i.Enabled,
+			&i.Position,
+			&i.Revision,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listProactiveMessages = `-- name: ListProactiveMessages :many
 SELECT m.workspace_id, m.id, m.channel_id, m.name, m.text, m.translations, m.url_patterns, m.delay_seconds, m.business_hours_only, m.enabled, m.position, m.revision, m.created_at, m.updated_at, (
     SELECT count(*) FROM conversations c

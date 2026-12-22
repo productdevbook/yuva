@@ -662,15 +662,15 @@ const createConversation = `-- name: CreateConversation :one
 INSERT INTO conversations (id, workspace_id, inbox_id, contact_id, channel_id, subject, priority,
                            assignee_id, spam, email_token, related_conversation_id, kind, feedback,
                            email_address, page_url, page_title, latest_page_url, latest_page_title, latest_page_at,
-                           help_article_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
+                           help_article_id, proactive_message_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7,
         $8, $9, $10, $11,
         coalesce($12::text, 'conversation'), $13, $14,
         $15, $16, $17, $18, $19,
-        $20,
+        $20, $21,
         (SELECT ch.kind FROM channels ch WHERE ch.workspace_id = $2 AND ch.id = $5),
-        $21::bool AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = $2 AND mi.id = $3 AND mi.purpose = 'mail'),
-        $22, $22, $22)
+        $22::bool AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = $2 AND mi.id = $3 AND mi.purpose = 'mail'),
+        $23, $23, $23)
 RETURNING id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at, proactive_message_id
 `
 
@@ -695,6 +695,7 @@ type CreateConversationParams struct {
 	LatestPageTitle       *string
 	LatestPageAt          *time.Time
 	HelpArticleID         *uuid.UUID
+	ProactiveMessageID    *uuid.UUID
 	Automatic             bool
 	Now                   time.Time
 }
@@ -721,6 +722,7 @@ func (q *Queries) CreateConversation(ctx context.Context, arg CreateConversation
 		arg.LatestPageTitle,
 		arg.LatestPageAt,
 		arg.HelpArticleID,
+		arg.ProactiveMessageID,
 		arg.Automatic,
 		arg.Now,
 	)
@@ -1026,7 +1028,7 @@ func (q *Queries) GetConversation(ctx context.Context, arg GetConversationParams
 
 const getFirstPublicMessage = `-- name: GetFirstPublicMessage :one
 SELECT id FROM messages
-WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND NOT draft
+WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND NOT draft AND author_type <> 'system'
 ORDER BY created_at, id
 LIMIT 1
 `
@@ -1036,6 +1038,7 @@ type GetFirstPublicMessageParams struct {
 	ConversationID uuid.UUID
 }
 
+// The first message a person or bot wrote: a proactive message is stored as a system message before the visitor's.
 func (q *Queries) GetFirstPublicMessage(ctx context.Context, arg GetFirstPublicMessageParams) (uuid.UUID, error) {
 	row := q.db.QueryRow(ctx, getFirstPublicMessage, arg.WorkspaceID, arg.ConversationID)
 	var id uuid.UUID

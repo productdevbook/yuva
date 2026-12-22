@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"slices"
 	"strings"
+	"time"
 	"unicode"
 	"uuid"
 
@@ -88,6 +89,74 @@ func proactivePatterns(in []string) ([]string, error) {
 		}
 	}
 	return out, nil
+}
+
+// clientProactiveMessages lists what a chat channel offers visitors now, nil when that is nothing.
+func (s *Server) clientProactiveMessages(ctx context.Context, q *store.Queries, chat store.ChatChannel, accept string, open bool) (*[]oas.ClientProactiveMessage, error) {
+	rows, err := q.ListEnabledProactiveMessages(ctx, store.ListEnabledProactiveMessagesParams{WorkspaceID: chat.WorkspaceID, ChannelID: chat.ChannelID})
+	if err != nil {
+		return nil, err
+	}
+	var out []oas.ClientProactiveMessage
+	for _, m := range rows {
+		if m.BusinessHoursOnly && !open {
+			continue
+		}
+		out = append(out, oas.ClientProactiveMessage{
+			Id: m.ID, Revision: m.Revision, UrlPatterns: m.UrlPatterns, DelaySeconds: m.DelaySeconds, Text: proactiveTextIn(accept, m),
+		})
+	}
+	if len(out) == 0 {
+		return nil, nil
+	}
+	return &out, nil
+}
+
+func proactiveTextIn(accept string, m store.ProactiveMessage) string {
+	return greetingIn(accept, m.Text, languageTexts(m.Translations))
+}
+
+// answeredProactive is the proactive message a visitor answers, nil unless it is an enabled one of the
+// session's channel.
+func answeredProactive(ctx context.Context, q *store.Queries, cp contactPrincipal, id *uuid.UUID) (*store.ProactiveMessage, error) {
+	if id == nil {
+		return nil, nil
+	}
+	row, err := q.HoldEnabledProactiveMessage(ctx, store.HoldEnabledProactiveMessageParams{WorkspaceID: cp.workspaceID, ChannelID: cp.channelID, ID: *id})
+	if store.IsNotFound(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	return &row.ProactiveMessage, nil
+}
+
+// addProactiveMessage stores the text the visitor answers before their message, which is written at or
+// after now, and marks it read: they saw it before the conversation existed.
+func (s *Server) addProactiveMessage(ctx context.Context, q *store.Queries, c store.Conversation, m store.ProactiveMessage, now time.Time) (store.Conversation, messageRow, error) {
+	var accept string
+	if r := requestFrom(ctx); r != nil {
+		accept = r.Header.Get("Accept-Language")
+	}
+	direction := string(oas.Out)
+	msg, err := q.CreateMessage(ctx, store.CreateMessageParams{
+		ID: newID(), WorkspaceID: c.WorkspaceID, ConversationID: c.ID, Kind: string(oas.MessageKindMessage), Direction: &direction,
+		AuthorType: string(oas.AuthorTypeSystem), Body: proactiveTextIn(accept, m), CreatedAt: now.Add(-time.Microsecond),
+	})
+	if err != nil {
+		return c, msg, err
+	}
+	read, err := q.MarkContactRead(ctx, store.MarkContactReadParams{
+		WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: msg.ID, MessageAt: msg.CreatedAt, Now: now,
+	})
+	if err != nil {
+		return c, msg, err
+	}
+	if c, err = q.SetConversationContactRead(ctx, store.SetConversationContactReadParams{WorkspaceID: c.WorkspaceID, ID: c.ID, ReadAt: &read.LastReadAt}); err != nil {
+		return c, msg, err
+	}
+	return c, msg, s.addUsage(ctx, q, c.WorkspaceID, 0, 1, 0)
 }
 
 func (s *Server) proactiveChannel(ctx context.Context, p principal, id uuid.UUID) (store.Channel, error) {

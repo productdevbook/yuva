@@ -10,6 +10,18 @@ FROM proactive_messages m
 WHERE m.workspace_id = @workspace_id AND m.channel_id = @channel_id
 ORDER BY m.position, m.created_at, m.id;
 
+-- name: ListEnabledProactiveMessages :many
+SELECT * FROM proactive_messages
+WHERE workspace_id = @workspace_id AND channel_id = @channel_id AND enabled
+ORDER BY position, created_at, id;
+
+-- Held until the conversation it starts is stored; the channel first, as deleting the channel locks them.
+-- name: HoldEnabledProactiveMessage :one
+SELECT sqlc.embed(m) FROM channels ch
+JOIN proactive_messages m ON m.workspace_id = ch.workspace_id AND m.channel_id = ch.id
+WHERE ch.workspace_id = @workspace_id AND ch.id = @channel_id AND m.id = @id AND m.enabled
+FOR KEY SHARE OF ch FOR KEY SHARE OF m;
+
 -- name: GetProactiveMessage :one
 SELECT sqlc.embed(m), (
     SELECT count(*) FROM conversations c

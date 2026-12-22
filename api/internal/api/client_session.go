@@ -544,6 +544,12 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 	if web && (chat.PreChatName != string(oas.PreChatOff) || chat.PreChatEmail != string(oas.PreChatOff)) {
 		out.Chat.PreChat = new(preChatBody(chat))
 	}
+	var err error
+	if web {
+		if out.Chat.ProactiveMessages, err = s.clientProactiveMessages(ctx, q, chat, accept, out.OpenNow); err != nil {
+			return out, err
+		}
+	}
 	out.FeedbackCategories, out.FeedbackCategoryItems = clientCategories(inboxCategories(in), accept, in.DefaultLocale)
 	if out.Chat.Greeting == "" && out.Branding.Greeting != nil {
 		out.Chat.Greeting = *out.Branding.Greeting
@@ -558,7 +564,6 @@ func (s *Server) clientInbox(ctx context.Context, q *store.Queries, in store.Inb
 		out.ExpectedReplyMinutes = in.ExpectedReplyMinutes
 	}
 	out.Attachments = clientAttachmentLimits(limits)
-	var err error
 	if out.Presence, err = s.presence(ctx, q, in); err != nil {
 		return out, err
 	}

@@ -311,5 +311,10 @@ Aynı yola `GET`, mesajları sırasıyla ve her biri için başlattığı konuş
 hariç) listeler. Bir mesaj gösterildiğinde ya da kapatıldığında sunucuya hiçbir şey gönderilmez, bu yüzden görüntülenme
 sayısı yoktur. `…/proactive-messages/{proactiveMessageId}` üzerinde `PATCH` ve `DELETE` birini değiştirir ve siler;
 hepsini sayan `{"ids": [...]}` ile `PUT …/proactive-messages/order` sırayı belirler. Metin, bir çeviri ya da bir desen
-değişince `revision` artar. Oluşturma, değiştirme ve silme, metin olmadan
+değişince `revision` artar.
+
+İstemci API'si, etkin olanları gelen kutusu ayarlarının `chat.proactive_messages` alanında ziyaretçinin dilindeki
+metinle sunar. Ziyaretçi birini yanıtladığında konuşma o metni taşıyan bir sistem mesajıyla başlar, böylece ekibiniz neyin
+yanıtlandığını görür; çağrılar [Headless](headless.md#proaktif-bir-mesajı-yanıtlama) sayfasındadır. Proaktif mesajı
+sonradan değiştirmek ya da silmek bu metni değiştirmez. Oluşturma, değiştirme ve silme, metin olmadan
 [denetim günlüğüne](operations.md#denetim-günlüğü) yazılır.

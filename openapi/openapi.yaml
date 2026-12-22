@@ -22511,6 +22511,10 @@ paths:
         page. The page never refuses a conversation. It is shown as `page` on the conversation and
         counted per page, and never joined to a visitor of Analytics. It is also the conversation's
         first `latest_page`, which later messages move.
+
+        `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+        request's language, is stored as an outgoing `system` message right before the visitor's and
+        `message.created` is sent for both; the answer's `message` is the visitor's.
       tags: [client]
       security:
         - contactSession: []
@@ -30712,6 +30716,14 @@ components:
           type: string
           format: uuid
           description: The help article the contact read just before starting the conversation from it; absent otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: |
+            Read-only. The proactive message the visitor answered to start it; its text at that time is
+            the `system` message before the visitor's first one. Absent otherwise and once the proactive
+            message is deleted, which keeps that text.
         idea:
           $ref: "#/components/schemas/IdeaRef"
           description: The roadmap idea a `feedback` conversation is linked to; absent when it is not linked.
@@ -43537,6 +43549,39 @@ components:
           description: |
             Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
             Absent when both fields are `off` and always on `app` channels.
+        proactive_messages:
+          type: array
+          maxItems: 20
+          description: |
+            Messages to offer a visitor on matching pages, the first in the team's order first. Only
+            enabled ones, without those for business hours while the inbox is closed; that it opens or
+            closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+          items:
+            $ref: "#/components/schemas/ClientProactiveMessage"
+    ClientProactiveMessage:
+      type: object
+      required: [id, revision, url_patterns, delay_seconds, text]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long the visitor sees a matching page before the message shows.
+        text:
+          type: string
+          description: Plain text in the request's language, as `greeting`.
     ClientInbox:
       type: object
       description: |
@@ -43996,6 +44041,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -44026,6 +44075,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |

@@ -304,5 +304,10 @@ curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
 (without the trash). Nothing is sent to the server when a message is shown or dismissed, so there are no view counts.
 `PATCH` and `DELETE` on `…/proactive-messages/{proactiveMessageId}` change and delete one;
 `PUT …/proactive-messages/order` with `{"ids": [...]}` naming all of them sets the order. `revision` rises when
-the text, a translation or a pattern changes. Creating, changing and deleting them is in the
+the text, a translation or a pattern changes.
+
+The client API offers a visitor the enabled ones in `chat.proactive_messages` of the inbox settings, with the text in
+their language. When the visitor answers one, the conversation starts with its text as a system message, so your team
+sees what was answered; [Headless](headless.md#answering-a-proactive-message) has the calls. Later changes to the
+proactive message, or deleting it, leave that text as it was. Creating, changing and deleting them is in the
 [audit log](operations.md#audit-log), without the text.

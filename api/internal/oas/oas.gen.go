@@ -15102,6 +15102,11 @@ type ClientChatSettings struct {
 	// Absent when both fields are `off` and always on `app` channels.
 	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
 
+	// ProactiveMessages Messages to offer a visitor on matching pages, the first in the team's order first. Only
+	// enabled ones, without those for business hours while the inbox is closed; that it opens or
+	// closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+	ProactiveMessages *[]ClientProactiveMessage `json:"proactive_messages,omitempty"`
+
 	// ReplyPreview Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplyPreview *bool `json:"reply_preview,omitempty"`
@@ -15208,7 +15213,10 @@ type ClientConversationCreate struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
@@ -15229,7 +15237,10 @@ type ClientConversationCreateMultipart struct {
 
 	// PageUrl The page the conversation starts on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
 	PageUrl *string `json:"page_url,omitempty"`
-	Subject *string `json:"subject,omitempty"`
+
+	// ProactiveMessageId The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+	Subject            *string    `json:"subject,omitempty"`
 }
 
 // ClientConversationCreated defines model for ClientConversationCreated.
@@ -15964,6 +15975,29 @@ type ClientPresenceEvent struct {
 
 // ClientPresenceEventType defines model for ClientPresenceEvent.Type.
 type ClientPresenceEventType string
+
+// ClientProactiveMessage defines model for ClientProactiveMessage.
+type ClientProactiveMessage struct {
+	// DelaySeconds How long the visitor sees a matching page before the message shows.
+	DelaySeconds int32 `json:"delay_seconds"`
+
+	// Id Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+	Id uuid.UUID `json:"id"`
+
+	// Revision Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+	Revision int32 `json:"revision"`
+
+	// Text Plain text in the request's language, as `greeting`.
+	Text string `json:"text"`
+
+	// UrlPatterns The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+	// query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+	// are stored once.
+	//
+	//
+	// Examples: ["/pricing","/billing/*"]
+	UrlPatterns ProactiveMessagePatterns `json:"url_patterns"`
+}
 
 // ClientPushDevice defines model for ClientPushDevice.
 type ClientPushDevice struct {
@@ -17149,6 +17183,11 @@ type Conversation struct {
 	Page     *SourcePage `json:"page,omitempty"`
 	Priority Priority    `json:"priority"`
 
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
+
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
 	// has it as a `rated` event message whose body is the comment.
@@ -17653,6 +17692,11 @@ type ConversationListItem struct {
 	// PinnedAt When the calling member pinned it; absent when they did not, and for API keys.
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
+
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
 
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also
@@ -28295,6 +28339,11 @@ type StatusIncidentConversation struct {
 	// PinnedAt When the calling member pinned it; absent when they did not, and for API keys.
 	PinnedAt *time.Time `json:"pinned_at,omitempty"`
 	Priority Priority   `json:"priority"`
+
+	// ProactiveMessageId Read-only. The proactive message the visitor answered to start it; its text at that time is
+	// the `system` message before the visitor's first one. Absent otherwise and once the proactive
+	// message is deleted, which keeps that text.
+	ProactiveMessageId *uuid.UUID `json:"proactive_message_id,omitempty"`
 
 	// Rating The contact's latest rating. A conversation can be rated once each time it is closed, so
 	// this may belong to an earlier close (compare `rated_at` with `closed_at`). The thread also

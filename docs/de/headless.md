@@ -193,6 +193,32 @@ sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere.
 wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
 Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
 
+### Auf eine proaktive Nachricht antworten
+
+`chat.proactive_messages` in den Einstellungen des Posteingangs (`GET /client/v1/channels/{key}`, die Sitzung und der
+Frame `inbox.updated`) listet die [proaktiven Nachrichten](widget.md#proaktive-nachrichten), die jetzt angeboten werden,
+in der Reihenfolge des Teams:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Fragen zu einem Tarif?"}]
+```
+
+Nur aktivierte sind enthalten, mit dem Text in der Sprache der Anfrage, und solche nur für die Geschäftszeiten, solange der
+Posteingang geöffnet ist. Gibt es keine, fehlt das Feld, ebenso bei `app`-Kanälen. Wann eine erscheint, entscheidet Ihre
+Seite: Vergleichen Sie die Muster mit dem Pfad der Seite und merken Sie sich mit `id` und `revision`, was ein Besucher
+geschlossen hat. Beginn und Ende der Geschäftszeiten senden kein `inbox.updated`.
+
+Antwortet der Besucher, senden Sie die ID mit der neuen Konversation (JSON oder Multipart):
+
+```json
+{"body": "Gibt es einen Rabatt für Schulen?", "proactive_message_id": "018f…"}
+```
+
+Die Konversation beginnt dann mit dem beantworteten Text als `system`-Nachricht (`direction: "out"`), gefolgt von der des
+Besuchers; `message.created` wird für beide gesendet. Der Text wird nicht per E-Mail verschickt und zählt nicht als Antwort.
+Mitglieder lesen `proactive_message_id` an der Konversation, bis die proaktive Nachricht gelöscht wird; der Text bleibt. Eine
+ID, die keine aktivierte Nachricht des Kanals der Sitzung nennt, wird verworfen, und die Konversation beginnt ohne sie.
+
 Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat`-Kanäle akzeptieren
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der
 [SDK-README](../../sdk/js/README.md).

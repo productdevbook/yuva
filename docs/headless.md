@@ -185,6 +185,31 @@ keeps the newer one. `conversation.updated` is sent when the address changes, no
 page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
 with later messages yet.
 
+### Answering a proactive message
+
+`chat.proactive_messages` of the inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated`
+frame) lists the [proactive messages](widget.md#proactive-messages) to offer now, the first in the team's order first:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Questions about a plan?"}]
+```
+
+Only enabled ones are listed, with the text in the request's language, and those for business hours only while the inbox is
+open; the field is absent when there are none and on `app` channels. Your page decides when to show one: compare the
+patterns with the page's path, and use `id` and `revision` to remember what a visitor dismissed. Opening and closing
+hours send no `inbox.updated`.
+
+When the visitor answers, send the id with the new conversation (JSON or multipart):
+
+```json
+{"body": "Is there a discount for schools?", "proactive_message_id": "018f…"}
+```
+
+The conversation then starts with the text the visitor answered as a `system` message (`direction: "out"`), followed by
+the visitor's own; `message.created` is sent for both. It is not e-mailed and does not count as a reply. Members read
+`proactive_message_id` on the conversation until the proactive message is deleted; the text stays. An id that is not an
+enabled message of the session's channel is dropped and the conversation starts without it.
+
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
 

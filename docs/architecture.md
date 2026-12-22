@@ -2141,7 +2141,14 @@ inline thread inside a product's own panel.
   order hold under concurrent requests. `revision` rises when the text, translations or patterns change.
   `conversations.proactive_message_id` (set to null when the message is deleted) counts the conversations each one
   started; showing one reaches the server in no way. A change sends no webhook or member event, only the
-  `channel.updated` signal on which open widgets read their settings again. The widget does not receive them yet.
+  `channel.updated` signal on which open widgets read their settings again.
+  `ClientChatSettings.proactive_messages` offers the enabled ones in order, the text by `Accept-Language` like the
+  greeting, without `business_hours_only` ones while the inbox is closed. `proactive_message_id` on
+  `POST /client/v1/conversations` is kept for an enabled message of the session's channel and dropped silently
+  otherwise. Kept, its text is stored as an outgoing `system` message just before the visitor's, a snapshot that
+  outlives edits and deletion: read by the contact, never e-mailed, and no reply for SLA, reports or assignment.
+  `GetFirstPublicMessage` skips `system` messages, so the visitor's first message still notifies as a new
+  conversation. The widget does not show proactive messages yet.
 - Widget origins seen: `channel_origins (workspace_id, channel_id, origin, allowed, first_seen_at,
   last_seen_at)` keeps the origins a chat channel's widget was loaded from, and nothing about the
   visitor. An allowed origin is recorded when the widget reads its channel or starts a session; a
