@@ -188,6 +188,9 @@ func TestSplitIncludesLaterAndRetries(t *testing.T) {
 	if b := bodiesOf(ct.owner, id); !slices.Equal(b, []string{"second question", "On it.", "a note"}) {
 		t.Fatalf("moved messages: %q", b)
 	}
+	if n := h.count("SELECT count(*) FROM conversations c JOIN contact_reads r ON r.conversation_id = c.id WHERE c.workspace_id = $1 AND c.id = ANY($2::uuid[]) AND c.last_read_by_contact_at = r.last_read_at", ct.ws, []string{conv, id}); n != 2 {
+		t.Errorf("%d of the two conversations show how far the contact has read", n)
+	}
 	if n := h.count("SELECT count(*) FROM messages WHERE workspace_id = $1 AND conversation_id = $2 AND id = $3 AND draft", ct.ws, conv, draft); n != 1 {
 		t.Error("the draft did not stay")
 	}
@@ -195,6 +198,7 @@ func TestSplitIncludesLaterAndRetries(t *testing.T) {
 	if m := ws.nextOf("conversation.updated"); m.ConversationID != conv || !strings.Contains(string(m.Data), `"split_at"`) {
 		t.Errorf("updated frame: %+v %s", m, m.Data)
 	}
+	ws.nextOf("resync_required")
 	if m := ws.nextOf("conversation.created"); m.ConversationID != id || !strings.Contains(string(m.Data), `"split_at"`) {
 		t.Errorf("created frame: %+v %s", m, m.Data)
 	}
@@ -364,6 +368,12 @@ func TestSplitRunsNoRulesAndReachesWebhooks(t *testing.T) {
 	}
 	if n := len(h.jobs("auto_assign", ct.ws)); n != assign {
 		t.Errorf("a split queued %d automatic assignments", n-assign)
+	}
+	preview := func() any {
+		return ct.owner.expect(http.StatusOK, "POST", "/v1/automation-rules/preview", map[string]any{"inbox_id": ct.chatInbox, "trigger": "conversation_created"}).body["count"]
+	}
+	if n := preview(); n != float64(1) {
+		t.Errorf("the preview of conversation_created counts %v, want the original alone", n)
 	}
 	h.runNotifications(ct.ws)
 	if n := h.count("SELECT count(*) FROM member_feed WHERE workspace_id = $1", ct.ws); n != feedItems {
@@ -564,5 +574,180 @@ func TestSplitThenScrubReachesSlackSLAPosts(t *testing.T) {
 		if got := fake.take("chat.update"); len(got) != 1 || !strings.Contains(got[0].Get("text"), c.text) || !strings.Contains(got[0].Get("text"), "/conversations/"+linked) {
 			t.Errorf("%s: updates %v", c.name, got)
 		}
+	}
+}
+
+func TestSplitSLAGivesBackOnlyTimeThatRan(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.policy(map[string]any{"name": "Chat", "first_reply_minutes": 60, "warn_minutes": 0})
+	cs := ct.session(h, map[string]any{})
+	for _, paused := range []bool{false, true} {
+		conv := cs.start("moved question")
+		h.clock.Advance(5 * time.Minute)
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"status": "pending"})
+		h.clock.Advance(3 * time.Hour)
+		cs.say(conv, "kept question")
+		kept := h.clock.Now()
+		h.clock.Advance(10 * time.Minute)
+		if paused {
+			ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"status": "pending"})
+			h.clock.Advance(time.Hour)
+		}
+		ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(messageWith(t, ct.owner, conv, "moved question"), false))
+		target := slaTarget(t, slaOf(t, ct.owner, conv), "first_reply")
+		if !paused {
+			near(t, "first reply counted from the message that stayed", target["due_at"], kept.Add(time.Hour))
+		} else if left, _ := target["remaining_seconds"].(float64); left != 50*60 {
+			t.Errorf("a paused target after the split: %v", target)
+		}
+	}
+}
+
+func TestReadingWaitsForASplit(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	cs := ct.session(h, map[string]any{})
+	for _, c := range []struct {
+		name, table string
+		read        func(conv string) response
+	}{
+		{"contact", "contact_reads", func(conv string) response {
+			return cs.do("POST", "/client/v1/conversations/"+conv+"/read", nil)
+		}},
+		{"member", "conversation_reads", func(conv string) response {
+			return ct.agent.do("POST", "/v1/conversations/"+conv+"/read", nil)
+		}},
+	} {
+		conv, other := cs.start("kept question"), cs.start("elsewhere")
+		h.clock.Advance(time.Second)
+		cs.say(conv, "moved question")
+		moved := messageWith(t, ct.owner, conv, "moved question")
+		tx := h.begin()
+		execTx(t, tx, "lock the conversation", "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", conv)
+		done := behind(h, tx, func() response { return c.read(conv) })
+		execTx(t, tx, "move the message", "UPDATE messages SET conversation_id = $1 WHERE id = $2", other, moved)
+		commitTx(t, tx)
+		if r := <-done; r.status != http.StatusOK {
+			t.Fatalf("%s: %d %s", c.name, r.status, r.raw)
+		}
+		if n := h.count("SELECT count(*) FROM "+c.table+" r JOIN messages m ON m.id = r.last_read_message_id AND m.conversation_id = r.conversation_id WHERE r.conversation_id = $1", conv); n != 1 {
+			t.Errorf("the %s's place is not on a message of the conversation", c.name)
+		}
+	}
+}
+
+func TestSplitThenRedactReachesAnswersToOurQuotes(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	secret := "zq" + unique("split")[5:]
+	first, third := newMessageID(), newMessageID()
+	toFirst := map[string]string{"In-Reply-To": "<" + first + ">", "References": "<" + first + ">"}
+	conv := h.mailIn(et, "Access", first, "I cannot sign in", nil)
+	h.mailIn(et, "Re: Access", newMessageID(), "My password is "+secret, toFirst)
+	h.mailIn(et, "Re: Access", third, "Any news?", toFirst)
+	h.clock.Advance(time.Second)
+	text, _ := et.answer(t, h, conv, "We are looking.", nil)
+	if !strings.Contains(text, secret) {
+		t.Fatalf("our reply does not quote the earlier mail: %s", text)
+	}
+	ours := lastOf(messages(et.owner, conv), "message")["email"].(map[string]any)["message_id"].(string)
+	quote := "\n\nOn Monday Support wrote:\n> We are looking.\n>\n> My password is " + secret + "\n"
+	h.mailIn(et, "Re: Access", newMessageID(), "Thank you."+quote, map[string]string{"In-Reply-To": "<" + ours + ">", "References": "<" + ours + ">"})
+	quoting, moved := messageWith(t, et.owner, conv, "Thank you."), messageWith(t, et.owner, conv, secret)
+	h.clock.Advance(time.Second)
+	et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(moved, false))
+
+	h.clock.Advance(time.Second)
+	unrelated := h.mailIn(et, "Something else", newMessageID(), "A new matter", nil)
+	h.clock.Advance(time.Second)
+	et.answer(t, h, unrelated, "Noted.", nil)
+	later := lastOf(messages(et.owner, unrelated), "message")["email"].(map[string]any)["message_id"].(string)
+	h.mailIn(et, "Re: Something else", newMessageID(), "Fine."+quote, map[string]string{"In-Reply-To": "<" + later + ">", "References": "<" + later + ">"})
+	kept := messageWith(t, et.owner, unrelated, "Fine.")
+
+	et.owner.expect(http.StatusOK, "POST", "/v1/messages/"+moved+"/redact", nil)
+	full := et.owner.expect(http.StatusOK, "GET", "/v1/messages/"+quoting+"/email", nil)
+	if strings.Contains(string(full.raw), secret) || !strings.Contains(full.str("full_text"), "Thank you.") {
+		t.Errorf("answer to our reply after the redaction: %s", full.raw)
+	}
+	et.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/messages/"+quoting+"/raw", nil)
+	if full := et.owner.expect(http.StatusOK, "GET", "/v1/messages/"+kept+"/email", nil); !strings.Contains(full.str("full_text"), "We are looking.") {
+		t.Errorf("an answer to mail sent after the split lost its history: %s", full.raw)
+	}
+}
+
+func TestSlackPostOfAMessageThatLeftWhileItWasPosted(t *testing.T) {
+	t.Parallel()
+	fake := newFakeSlack(t)
+	h := slackHarness(t, fake)
+	ct := newChatTeam(t, h, "live", true)
+	ct.policy(map[string]any{"name": "Chat", "first_reply_minutes": 30, "warn_minutes": 5})
+	if got := connectSlack(t, h, ct.owner, ct.owner, "good"); got != "connected" {
+		t.Fatalf("install: %s", got)
+	}
+	ct.owner.expect(http.StatusOK, "PUT", "/v1/inboxes/"+ct.chatInbox+"/slack", map[string]any{"sla_channel_id": "G0MENTIONS", "include_content": true})
+	for _, c := range []struct {
+		name, text string
+		split      bool
+		leave      func(id string) func()
+	}{
+		{name: "split off, trash finished", split: true, text: "in the trash", leave: func(id string) func() {
+			ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+id, nil)
+			return nil
+		}},
+		{name: "split off, deleted for good", split: true, text: "was deleted", leave: func(id string) func() {
+			h.count("WITH d AS (DELETE FROM conversations WHERE id = $1 RETURNING 1) SELECT count(*) FROM d", id)
+			return nil
+		}},
+		{name: "split off, trash in progress", split: true, text: "in the trash", leave: func(id string) func() {
+			return trashInProgress(t, h, id)
+		}},
+		{name: "original, trash in progress", text: "in the trash", leave: func(id string) func() {
+			return trashInProgress(t, h, id)
+		}},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("plain question")
+		h.clock.Advance(time.Minute)
+		cs.say(conv, "secret order 4711")
+		message := messageWith(t, ct.owner, conv, "4711")
+		h.clock.Advance(32 * time.Minute)
+		h.runSLAChecks(ct.ws)
+		linked := conv
+		fake.posting = func() {
+			fake.posting = nil
+			if c.split {
+				linked = ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(message, false)).str("id")
+			}
+			if finish := c.leave(linked); finish != nil {
+				go finish()
+			}
+		}
+		h.runSlackSLAPosts(ct.ws)
+		if posts := fake.take("chat.postMessage"); len(posts) != 1 || !strings.Contains(posts[0].Get("text"), "4711") {
+			t.Fatalf("%s: posts %v", c.name, posts)
+		}
+		h.runSlackScrubs(ct.ws)
+		if got := fake.take("chat.update"); len(got) != 1 || !strings.Contains(got[0].Get("text"), c.text) || strings.Contains(got[0].Get("text"), "4711") {
+			t.Errorf("%s: updates %v", c.name, got)
+		}
+		if n := h.count("SELECT count(*) FROM slack_posts WHERE workspace_id = $1", ct.ws); n != 0 {
+			t.Errorf("%s: %d posts still recorded", c.name, n)
+		}
+	}
+}
+
+// trashInProgress has looked for the conversation's posts already and commits once something waits for it.
+func trashInProgress(t *testing.T, h *harness, id string) func() {
+	tx := h.begin()
+	execTx(t, tx, "lock the conversation", "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", id)
+	execTx(t, tx, "trash it", "UPDATE conversations SET trashed_at = now() WHERE id = $1", id)
+	return func() {
+		h.waitBehind(tx)
+		commitTx(t, tx)
 	}
 }

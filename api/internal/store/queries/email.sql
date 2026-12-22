@@ -198,12 +198,17 @@ LIMIT @lim;
 -- name: ListAddressContacts :many
 SELECT email, contact_id FROM contact_emails WHERE workspace_id = @workspace_id AND email = ANY(@emails::text[]);
 
--- Mail we sent in the contact's other conversations counts only when it names one of header_ids.
+-- Mail we sent in the contact's other conversations counts when it names one of header_ids, or when
+-- one of their conversations was split after it: it may have quoted the message while both were in one.
 -- name: ListLaterOutboundEmailIDs :many
 SELECT e.header_message_id, e.relay_message_id FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
 WHERE e.workspace_id = @workspace_id AND e.direction = 'out'
-  AND (c.id = @conversation_id OR (c.contact_id = @contact_id AND (e.in_reply_to = ANY(@header_ids::text[]) OR e.references_ids && @header_ids::text[])))
+  AND (c.id = @conversation_id OR (c.contact_id = @contact_id AND (e.in_reply_to = ANY(@header_ids::text[]) OR e.references_ids && @header_ids::text[]
+      OR EXISTS (
+          SELECT 1 FROM messages s JOIN conversations sc ON sc.workspace_id = s.workspace_id AND sc.id = s.conversation_id
+          WHERE s.workspace_id = e.workspace_id AND sc.contact_id = @contact_id AND s.kind = 'event'
+            AND s.event->>'type' IN ('split_from', 'split_to') AND s.created_at >= e.created_at))))
   AND e.message_id <> @message_id AND e.created_at >= @since::timestamptz;
 
 -- name: FindOutboundEmailByHeader :one

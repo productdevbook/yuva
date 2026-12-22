@@ -329,3 +329,32 @@ func TestHoursChangeReclocksRunningTargets(t *testing.T) {
 	set(paused, map[string]any{"status": "open"})
 	near(t, "a resumed target counts on the new calendar", target(paused, "first_reply")["due_at"], h.clock.Now().Add(24*time.Hour))
 }
+
+// A conversation whose target starts between the update's first look and its lock on the inbox.
+func TestHoursChangeNeverWaitsForAConversationWithTheInboxLocked(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	h.clock.Set(time.Date(2027, 4, 22, 12, 0, 0, 0, time.UTC))
+	ct := newChatTeam(t, h, "live", true)
+	ct.policy(map[string]any{"name": "Chat", "first_reply_minutes": 24 * 60, "warn_minutes": 0})
+	cs := ct.session(h, map[string]any{})
+	seen := cs.start("Seen at first")
+	first := h.begin()
+	execTx(t, first, "lock the first conversation", "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", seen)
+	done := behind(h, first, func() response {
+		return ct.owner.do("PATCH", "/v1/inboxes/"+ct.chatInbox, map[string]any{"business_hours": hoursOff(closedOn("2027-04-23", "2027-04-23"))})
+	})
+	late := cs.start("Started meanwhile")
+	writer := h.begin()
+	execTx(t, writer, "lock the second conversation", "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", late)
+	commitTx(t, first)
+	h.waitBehind(writer)
+	execTx(t, writer, "share the inbox", "SELECT 1 FROM inboxes WHERE id = $1 FOR SHARE", ct.chatInbox)
+	commitTx(t, writer)
+	if r := <-done; r.status != http.StatusOK {
+		t.Fatalf("hours: %d %s", r.status, r.raw)
+	}
+	for _, conv := range []string{seen, late} {
+		near(t, "first reply after the closed day", slaTarget(t, slaOf(t, ct.owner, conv), "first_reply")["due_at"], h.clock.Now().Add(48*time.Hour))
+	}
+}
