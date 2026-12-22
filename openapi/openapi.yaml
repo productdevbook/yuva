@@ -5087,7 +5087,8 @@ paths:
         Each item carries `activity`, counted over the inboxes the caller can see, and, for callers
         with `lists:read`, `list_ids`, and `online`.
         `product_inbox_id` keeps the contacts of a support inbox and of the mail inboxes that
-        belong to it; `inbox_id` stays one inbox.
+        belong to it; `inbox_id` stays one inbox. `blocked` and `undeliverable` keep the contacts
+        with or without that mark.
 
         `attribute.<key>=<value>` keeps the contacts whose attribute `<key>` holds exactly
         `<value>` (plan and country are attributes the host app sends; Yuva keeps no country of
@@ -5125,6 +5126,8 @@ paths:
             type: string
             format: uuid
         - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ContactBlocked"
+        - $ref: "#/components/parameters/ContactUndeliverable"
         - name: sort
           in: query
           schema:
@@ -5303,8 +5306,8 @@ paths:
       summary: Count contacts by kind
       description: |
         The counts behind the contacts list's tabs, under the list's filters (`q`, `inbox_id`,
-        `product_inbox_id` and `attribute.<key>=<value>`, as on `GET /v1/contacts`) and the same
-        rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
+        `product_inbox_id`, `blocked`, `undeliverable` and `attribute.<key>=<value>`, as on
+        `GET /v1/contacts`) and the same rule for which contacts the caller sees: `total`, `known` (an e-mail address or an
         external id), `visitor` (neither) and `has_open` (an open conversation the caller can
         see). Each count stops after one second; a count that did not finish is absent and
         `count_unavailable` is `true`.
@@ -5321,6 +5324,8 @@ paths:
             type: string
             format: uuid
         - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ContactBlocked"
+        - $ref: "#/components/parameters/ContactUndeliverable"
       responses:
         "200":
           description: The counts.
@@ -5328,6 +5333,92 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ContactCounts"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/export:
+    get:
+      operationId: exportContacts
+      summary: Export contacts as CSV
+      description: |
+        Every contact that matches the filters of `GET /v1/contacts` (`attribute.<key>=<value>`
+        included) and, with `id`, is one of those named, newest first, as one CSV streamed to the
+        end. `sort`, `cursor` and `limit` do not apply. An `id` that is not a contact the caller
+        sees is left out.
+
+        Columns: `id`, `name`, `emails` (space separated), `external_ids`
+        (`<inbox name>:<external id>`, separated by `; `), `inboxes`, `locale`, `blocked`,
+        `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists` (the names of
+        the lists the contact is `subscribed` or `pending` on; the column is there only for callers
+        with `lists:read`), `field_<key>` for each contact custom field in field order,
+        `attr_<key>` for each other attribute key the matching contacts hold (sorted, at most 200)
+        and `other_attributes` (a JSON object of the attributes that have no column, empty when there
+        are none). Names in one cell are separated by `; `, times are RFC 3339 in UTC, and an
+        attribute that is not text is written as JSON. `external_ids`, `inboxes`, `lists` and the
+        counts cover only the inboxes the caller can see.
+
+        Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+        a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+        the connection is cut: check that the download finished, and discard a partial file.
+        Recorded in the audit log as
+        `contacts.exported` once the last row is written. Not offered through MCP.
+
+        Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/Search"
+        - name: kind
+          in: query
+          description: As on `GET /v1/contacts`.
+          schema:
+            type: string
+            enum: [known, visitor]
+            x-enum-varnames: [ExportContactsKnown, ExportContactsVisitor]
+        - name: has_open
+          in: query
+          description: As on `GET /v1/contacts`.
+          schema:
+            type: boolean
+        - name: inbox_id
+          in: query
+          description: As on `GET /v1/contacts`.
+          schema:
+            type: string
+            format: uuid
+        - $ref: "#/components/parameters/ProductInboxScope"
+        - $ref: "#/components/parameters/ContactBlocked"
+        - $ref: "#/components/parameters/ContactUndeliverable"
+        - name: id
+          in: query
+          description: |
+            Only these contacts, among those the other filters keep. Repeat the parameter
+            (`id=…&id=…`), at most 100 times.
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 100
+            items:
+              type: string
+              format: uuid
+      responses:
+        "200":
+          description: The contacts.
+          headers:
+            Content-Disposition:
+              description: An attachment named `contacts-YYYY-MM-DD.csv`, the day in UTC.
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
         "400":
           $ref: "#/components/responses/Problem"
         "401":
@@ -5677,6 +5768,7 @@ paths:
       summary: Update a contact
       description: |
         `emails`, `external_ids` and `attributes` replace the stored values when given.
+        `set_attributes` changes only the attributes it names.
 
         Scope: `contacts:write`.
       tags: [contacts]
@@ -9523,8 +9615,8 @@ paths:
 
         `object` is set here and never changes: a `conversation` view (the default) holds the
         filters of `GET /v1/conversations`, a `contact` view those of `GET /v1/contacts`
-        (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `sort` and
-        `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
+        (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `blocked`, `undeliverable`, `sort`
+        and `attribute.<key>`). `filters` are checked as that list checks its query parameters, for
         the caller: an unknown parameter, `cursor`, `limit`, or a value the list refuses answers
         `400 validation_failed` with `field` naming the parameter. A member keeps at most 50
         personal views, a workspace 50 workspace views and each team 50 team views of each
@@ -12938,6 +13030,58 @@ paths:
           $ref: "#/components/responses/Problem"
         "409":
           $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/duplicate:
+    post:
+      operationId: duplicateBroadcast
+      summary: Copy a broadcast into a new draft
+      description: |
+        A new draft from a broadcast or triggered e-mail in any state, named `name` or
+        "<name> (copy)" cut to 200 characters. Copied: `kind`, `trigger`, the inbox and channel,
+        subject, preheader, translations, audience, pace, time zone, sending hours,
+        `click_tracking`, `utm` and `goal_id`. `utm_campaign` is made from the new name, unless the
+        original's is not the one its own name gives; then it is kept.
+
+        The copy gets a design of its own, named like it: made from the document the original
+        froze when it was scheduled, else from its design as saved now. A paused triggered e-mail
+        gives its design as saved now, which resuming it would send. Without either the copy has
+        no design.
+
+        Left out: a channel that can no longer send, lists that are gone or take only incident
+        notices, and a goal the caller cannot read. A trigger keeps a list that is gone and the
+        review's `trigger` item is `blocking` until another is chosen; a `marketing` triggered
+        e-mail may be left without lists, which blocks `audience_nonempty`. Not copied: the
+        schedule, sign-off, activity, comments, deliveries, enrollments, service confirmation,
+        `trigger.backfill_days` (0), `changelog_entry_id` and counts.
+
+        `409 limit_reached` with `YUVA_BROADCASTS=approval` at 1,000 broadcasts. No event is sent,
+        as for a new draft. Owners, admins and API keys. Scope: `broadcasts:write`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BroadcastDuplicate"
+      responses:
+        "201":
+          description: The new draft.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Broadcast"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/broadcasts/{broadcastId}/audience:
     post:
       operationId: countBroadcastAudience
@@ -13531,6 +13675,75 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/BroadcastDeliveryPage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/broadcasts/{broadcastId}/deliveries/export:
+    get:
+      operationId: exportBroadcastDeliveries
+      summary: Export a broadcast's recipients as CSV
+      description: |
+        Every delivery that matches the filters of `GET /v1/broadcasts/{broadcastId}/deliveries`, in
+        the same order, as one CSV streamed to the end; `cursor` and `limit` do not apply. A draft
+        gives the header only, and deliveries are kept 400 days.
+
+        Columns: `email`, `name`, `list` (the name of the list the mail went out under, empty when it
+        came from none or the list was deleted), `language` (the version of the design sent),
+        `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`, `complained_at`,
+        `unsubscribed_at`, `replied_at` and, only when the broadcast has click tracking on or
+        recorded a click, `clicked_at`. Times are RFC 3339 in UTC.
+
+        Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
+        a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
+        the connection is cut: check that the download finished, and discard a partial file.
+        Recorded in the audit log as
+        `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and
+        `contacts:read`.
+      tags: [broadcasts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/BroadcastId"
+        - name: state
+          in: query
+          description: As on the deliveries.
+          schema:
+            $ref: "#/components/schemas/BroadcastDeliveryState"
+        - name: q
+          in: query
+          description: As on the deliveries.
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 320
+        - name: replied
+          in: query
+          description: As on the deliveries.
+          schema:
+            type: boolean
+        - name: locale
+          in: query
+          description: As on the deliveries.
+          schema:
+            $ref: "#/components/schemas/LanguageTag"
+      responses:
+        "200":
+          description: The recipients.
+          headers:
+            Content-Disposition:
+              description: An attachment named `broadcast-recipients-YYYY-MM-DD.csv`, the day in UTC.
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
         "400":
           $ref: "#/components/responses/Problem"
         "401":
@@ -24731,6 +24944,20 @@ components:
       schema:
         type: string
         format: uuid
+    ContactBlocked:
+      name: blocked
+      in: query
+      description: Only contacts that are (`true`) or are not (`false`) blocked.
+      schema:
+        type: boolean
+    ContactUndeliverable:
+      name: undeliverable
+      in: query
+      description: |
+        Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+        must not be mailed.
+      schema:
+        type: boolean
     ProductInboxScope:
       name: product_inbox_id
       in: query
@@ -25408,6 +25635,9 @@ components:
         - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
           (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
           `started` (the entry is written when the export starts streaming).
+        - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+          contacts the file holds, and `filters`, the names of the parameters used, never their
+          values. The target is the workspace.
         - `list.consent_exported`: `name`, `format`, `started`.
         - `analytics_export.created`: `property_id`, `kind`, `format`.
         - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -25471,6 +25701,9 @@ components:
           `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
           `reviewer_id` when one was named, `recipients` when approved.
         - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+        - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+          when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+          parameters used, never their values. The target is the broadcast.
 
         Details never make an action fail: when they would be too long, lists are replaced by
         `<name>_count` and `truncated` is `true`.
@@ -25523,6 +25756,7 @@ components:
         - contact.deleted
         - contact.merged
         - contact.consent_exported
+        - contacts.exported
         - list.consent_exported
         - analytics_export.created
         - workspace.retention_changed
@@ -25575,12 +25809,13 @@ components:
         - broadcast.signoff_changes_requested
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged]
+        - broadcast.recipients_exported
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactsExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
-      description: "`conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's."
-      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
-      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
+      description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
+      enum: [workspace, member, invite, inbox, channel, api_key, oauth_grant, webhook, contact, contacts, list, analytics_export, conversation, conversations, trash, message, team, sso, sso_domain, issue_integration, automation_rule, mailbox, email_design, broadcast, audit_log]
+      x-enum-varnames: [AuditTargetWorkspace, AuditTargetMember, AuditTargetInvite, AuditTargetInbox, AuditTargetChannel, AuditTargetApiKey, AuditTargetOAuthGrant, AuditTargetWebhook, AuditTargetContact, AuditTargetContacts, AuditTargetList, AuditTargetAnalyticsExport, AuditTargetConversation, AuditTargetConversations, AuditTargetTrash, AuditTargetMessage, AuditTargetTeam, AuditTargetSso, AuditTargetSsoDomain, AuditTargetIssueIntegration, AuditTargetAutomationRule, AuditTargetMailbox, AuditTargetEmailDesign, AuditTargetBroadcast, AuditTargetAuditLog]
     AuditTarget:
       type: object
       required: [type, id]
@@ -29017,6 +29252,16 @@ components:
             $ref: "#/components/schemas/ExternalId"
         attributes:
           $ref: "#/components/schemas/Attributes"
+        set_attributes:
+          type: object
+          maxProperties: 50
+          additionalProperties: true
+          description: |
+            Sets each attribute it names; `null` removes one, and attributes it does not name stay, also
+            those written since the contact was read. Keys are letters, digits, `_`, `.` or `-`, at most
+            64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
+            naming the key in `field`), and the result is at most 16 KiB. Not together with
+            `attributes` (`400 validation_failed`).
         blocked:
           type: boolean
         skip_triggers:
@@ -38854,6 +39099,13 @@ components:
           description: |
             An Analytics goal the report measures (`BroadcastReport.goal`): a goal of a property the
             caller sees, with the scope `analytics:read`; otherwise `404 goal_not_found`.
+    BroadcastDuplicate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
     BroadcastUpdate:
       type: object
       minProperties: 1

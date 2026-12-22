@@ -670,7 +670,7 @@ siler. Çalışma alanı hemen kullanılamaz hâle gelir; ardından bir arka pla
 Denetim günlüğü, bir çalışma alanının erişimini, kimlik bilgilerini ve verilerini kimin değiştirdiğini
 kaydeder: kimin katıldığı, ayrıldığı veya rol değiştirdiği; davetler; oluşturulan veya iptal edilen API
 anahtarları ve bağlı uygulamalar; webhook'lar ve gizli anahtarları; e-posta kanalı kimlik bilgileri ve
-anahtarları; kanıtlanan ya da kaybedilen e-posta adresleri; gelen kutusu erişimi ve silinmeleri; Çöp kutusuna taşınan, geri alınan veya silinen konuşmalar; kaldırılan mesajlar (`message.redacted`: konuşma, mesaj mı not mu, kaç dosya; metin asla); kişi silmeleri; onay ve analitik verisi dışa
+anahtarları; kanıtlanan ya da kaybedilen e-posta adresleri; gelen kutusu erişimi ve silinmeleri; Çöp kutusuna taşınan, geri alınan veya silinen konuşmalar; kaldırılan mesajlar (`message.redacted`: konuşma, mesaj mı not mu, kaç dosya; metin asla); kişi silmeleri; onay ve analitik verisi, kişi ve bülten alıcısı dışa
 aktarmaları; saklama değişiklikleri; API anahtarlarının ve asistanların müşterilere doğrudan gönderip gönderemeyeceği ya da bülten zamanlayıp zamanlayamayacağı; ve operatörün bültenlerle ilgili yanıtları. Her kayıtta işlemi yapan
 (bir üye, bir API anahtarı, bağlı bir uygulama üzerinden bir üye veya sunucunun komut satırı),
 `api_key.created` gibi eylem, hedefi, birkaç ayrıntı ve zaman bulunur. Kayıt, değişiklikle aynı adımda
@@ -683,6 +683,10 @@ bunu bildirir.
 
 Ayarlar `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed` ve
 `sso_domain.join_changed` olarak, bir dışa aktarma ise girdi sayısıyla `audit_log.exported` olarak kaydedilir.
+
+İndirilen kişi listesi `contacts.exported`, bir bültenin alıcıları `broadcast.recipients_exported` olarak, dosya
+tamamlandığında kaydedilir; ikisinde de `count` (dosyadaki satır sayısı) ve `filters` (kullanılan filtrelerin adları,
+değerleri asla) bulunur.
 
 Ekip değişiklikleri `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` ve `team.inbox_access_revoked` olarak kaydedilir.

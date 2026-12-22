@@ -452,6 +452,11 @@ type listBroadcastsIn struct {
 	Limit   int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
+type duplicateBroadcastIn struct {
+	BroadcastID uuid.UUID `json:"broadcast_id"`
+	Name        string    `json:"name,omitempty" jsonschema:"the copy's name; the original's name with (copy) when empty"`
+}
+
 type broadcastIn struct {
 	BroadcastID uuid.UUID `json:"broadcast_id"`
 }
@@ -1252,6 +1257,18 @@ var mcpBroadcastTools = []mcpTool{
 				return mcpBroadcast{}, err
 			}
 			return c.broadcastOut(oas.Broadcast(res.(oas.CreateBroadcast201JSONResponse))), nil
+		}),
+	defineTool("duplicate_broadcast", "Duplicate a broadcast",
+		"Copies a broadcast or triggered e-mail in any state into a new draft, such as last month's newsletter as the start of this month's: subject, languages, audience, channel, pace, sending hours, trigger, goal and options, with its own copy of the design, so changing it changes nothing else. A channel that can no longer send, deleted lists and a goal you cannot read are left out; the schedule, sign-off, comments, recipients and counts are not copied. Nothing is sent; check it with get_broadcast. Owners, admins and keys only. Maps to POST /v1/broadcasts/{id}/duplicate.",
+		additive, nil,
+		mcpTool{ops: []string{"DuplicateBroadcast"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in duplicateBroadcastIn) (mcpBroadcast, error) {
+			body := oas.BroadcastDuplicate{Name: optString[string](strings.TrimSpace(in.Name))}
+			res, err := c.s.DuplicateBroadcast(ctx, oas.DuplicateBroadcastRequestObject{BroadcastId: in.BroadcastID, Body: &body})
+			if err != nil {
+				return mcpBroadcast{}, err
+			}
+			return c.broadcastOut(oas.Broadcast(res.(oas.DuplicateBroadcast201JSONResponse))), nil
 		}),
 	defineTool("update_broadcast", "Change a draft broadcast",
 		"Changes the fields you pass on a draft: name, subject, preheader, the e-mail channel (the sender), the design, the audience (list_ids with optional locales and conditions, replacing the whole audience), click tracking, UTM tags, the Analytics goal the report counts (any state; remove_goal drops it), the pace (the pace fields replace the whole pace; remove_pace drops it), the time zone and the sending hours (remove_send_window drops them), and a triggered e-mail's delay and back-fill days. While a broadcast is scheduled or sending only the pace, time zone and sending hours can change; a started triggered e-mail also takes a new delay, and while paused its design, subjects and conditions (with the same list_ids). Returns the broadcast with the review again, so you see what still blocks it. Nothing is sent. Owners, admins and keys only. Maps to PATCH /v1/broadcasts/{id}.",

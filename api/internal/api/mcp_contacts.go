@@ -41,14 +41,16 @@ type mcpMember struct {
 type listMembersIn struct{}
 
 type searchContactsIn struct {
-	Query      string            `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
-	Kind       string            `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
-	HasOpen    *bool             `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
-	InboxID    *uuid.UUID        `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
-	Sort       string            `json:"sort,omitempty" jsonschema:"created or last_seen"`
-	Attributes map[string]string `json:"attributes,omitempty" jsonschema:"attribute key (such as plan or country) to the exact value it must hold; at most 10, all must match"`
-	Cursor     string            `json:"cursor,omitempty"`
-	Limit      int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+	Query         string            `json:"query,omitempty" jsonschema:"full-text search over names, addresses and external ids"`
+	Kind          string            `json:"kind,omitempty" jsonschema:"known has an address or external id; visitor has neither"`
+	HasOpen       *bool             `json:"has_open,omitempty" jsonschema:"true lists only contacts with an open conversation you can see, false only those without"`
+	InboxID       *uuid.UUID        `json:"inbox_id,omitempty" jsonschema:"only contacts with a conversation or an external id in this inbox"`
+	Blocked       *bool             `json:"blocked,omitempty" jsonschema:"true lists only blocked contacts, false only the others"`
+	Undeliverable *bool             `json:"undeliverable,omitempty" jsonschema:"true lists only contacts with an address that bounced or complained or was suppressed by hand, false only those without"`
+	Sort          string            `json:"sort,omitempty" jsonschema:"created or last_seen"`
+	Attributes    map[string]string `json:"attributes,omitempty" jsonschema:"attribute key (such as plan or country) to the exact value it must hold; at most 10, all must match"`
+	Cursor        string            `json:"cursor,omitempty"`
+	Limit         int32             `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
 }
 
 type createContactIn struct {
@@ -59,9 +61,10 @@ type createContactIn struct {
 }
 
 type updateContactIn struct {
-	ContactID  uuid.UUID      `json:"contact_id"`
-	Name       *string        `json:"name,omitempty"`
-	Attributes map[string]any `json:"attributes,omitempty" jsonschema:"replaces all the contact's attributes, so send the whole object; an empty object clears them"`
+	ContactID     uuid.UUID      `json:"contact_id"`
+	Name          *string        `json:"name,omitempty"`
+	SetAttributes map[string]any `json:"set_attributes,omitempty" jsonschema:"attributes to set by key, at most 50; null removes one and the others stay"`
+	Attributes    map[string]any `json:"attributes,omitempty" jsonschema:"replaces all the contact's attributes, so send the whole object; an empty object clears them; not together with set_attributes"`
 }
 
 type contactNotesIn struct {
@@ -337,6 +340,7 @@ var mcpContactTools = []mcpTool{
 			ctx = withAttributeFilter(ctx, in.Attributes)
 			res, err := c.s.ListContacts(ctx, oas.ListContactsRequestObject{Params: oas.ListContactsParams{
 				Q: optString[string](in.Query), Kind: optString[oas.ListContactsParamsKind](in.Kind), HasOpen: in.HasOpen, InboxId: in.InboxID,
+				Blocked: in.Blocked, Undeliverable: in.Undeliverable,
 				Sort: optString[oas.ListContactsParamsSort](in.Sort), Cursor: optString[string](in.Cursor), Limit: optLimit(in.Limit),
 			}})
 			if err != nil {
@@ -382,13 +386,16 @@ var mcpContactTools = []mcpTool{
 			return contactOut(oas.Contact(res.(oas.CreateContact201JSONResponse))), nil
 		}),
 	defineTool("update_contact", "Update a contact",
-		"Changes a contact's name and attributes. Attributes are replaced as a whole. Addresses, locale and blocking stay as they are. Maps to PATCH /v1/contacts/{id}.",
+		"Changes a contact's name and attributes. Prefer set_attributes: it changes only the keys it names, while attributes replaces them all and drops what the host app wrote meanwhile. Addresses, locale and blocking stay as they are. Maps to PATCH /v1/contacts/{id}.",
 		idempotent, nil, mcpTool{ops: []string{"UpdateContact"}},
 		func(ctx context.Context, c *mcpCall, in updateContactIn) (mcpContact, error) {
 			body := oas.ContactUpdate{Name: in.Name}
 			if in.Attributes != nil {
 				attrs := oas.Attributes(in.Attributes)
 				body.Attributes = &attrs
+			}
+			if in.SetAttributes != nil {
+				body.SetAttributes = &in.SetAttributes
 			}
 			if reflect.DeepEqual(body, oas.ContactUpdate{}) {
 				return mcpContact{}, errNothingToUpdate

@@ -1199,6 +1199,7 @@ const (
 	AuditAutomationRuleCreated                   AuditAction = "automation_rule.created"
 	AuditAutomationRuleDeleted                   AuditAction = "automation_rule.deleted"
 	AuditAutomationRuleUpdated                   AuditAction = "automation_rule.updated"
+	AuditBroadcastRecipientsExported             AuditAction = "broadcast.recipients_exported"
 	AuditBroadcastScheduled                      AuditAction = "broadcast.scheduled"
 	AuditBroadcastSignoffApproved                AuditAction = "broadcast.signoff_approved"
 	AuditBroadcastSignoffChangesRequested        AuditAction = "broadcast.signoff_changes_requested"
@@ -1216,6 +1217,7 @@ const (
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
@@ -1307,6 +1309,8 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditAutomationRuleUpdated:
 		return true
+	case AuditBroadcastRecipientsExported:
+		return true
 	case AuditBroadcastScheduled:
 		return true
 	case AuditBroadcastSignoffApproved:
@@ -1340,6 +1344,8 @@ func (e AuditAction) Valid() bool {
 	case AuditContactDeleted:
 		return true
 	case AuditContactMerged:
+		return true
+	case AuditContactsExported:
 		return true
 	case AuditConversationDeleted:
 		return true
@@ -1526,6 +1532,7 @@ const (
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
 	AuditTargetContact          AuditTargetType = "contact"
+	AuditTargetContacts         AuditTargetType = "contacts"
 	AuditTargetConversation     AuditTargetType = "conversation"
 	AuditTargetConversations    AuditTargetType = "conversations"
 	AuditTargetEmailDesign      AuditTargetType = "email_design"
@@ -1561,6 +1568,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetChannel:
 		return true
 	case AuditTargetContact:
+		return true
+	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
 		return true
@@ -9095,6 +9104,24 @@ func (e ListContactsParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for ExportContactsParamsKind.
+const (
+	ExportContactsKnown   ExportContactsParamsKind = "known"
+	ExportContactsVisitor ExportContactsParamsKind = "visitor"
+)
+
+// Valid indicates whether the value is a known member of the ExportContactsParamsKind enum.
+func (e ExportContactsParamsKind) Valid() bool {
+	switch e {
+	case ExportContactsKnown:
+		return true
+	case ExportContactsVisitor:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ExportContactConsentParamsFormat.
 const (
 	ExportContactConsentParamsFormatCsv  ExportContactConsentParamsFormat = "csv"
@@ -11692,6 +11719,9 @@ type Attributes map[string]interface{}
 //   - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 //     (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 //     `started` (the entry is written when the export starts streaming).
+//   - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+//     contacts the file holds, and `filters`, the names of the parameters used, never their
+//     values. The target is the workspace.
 //   - `list.consent_exported`: `name`, `format`, `started`.
 //   - `analytics_export.created`: `property_id`, `kind`, `format`.
 //   - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11755,6 +11785,9 @@ type Attributes map[string]interface{}
 //     `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 //     `reviewer_id` when one was named, `recipients` when approved.
 //   - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+//   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+//     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+//     parameters used, never their values. The target is the broadcast.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -11850,6 +11883,9 @@ type AuditEntry struct {
 	// - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 	//   (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 	//   `started` (the entry is written when the export starts streaming).
+	// - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
+	//   contacts the file holds, and `filters`, the names of the parameters used, never their
+	//   values. The target is the workspace.
 	// - `list.consent_exported`: `name`, `format`, `started`.
 	// - `analytics_export.created`: `property_id`, `kind`, `format`.
 	// - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11913,6 +11949,9 @@ type AuditEntry struct {
 	//   `broadcast.signoff_changes_requested`, `broadcast.signoff_withdrawn`: `name`, `revision`,
 	//   `reviewer_id` when one was named, `recipients` when approved.
 	// - `workspace.broadcasts_signoff_policy_changed`: `from`, `to`.
+	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
+	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
+	//   parameters used, never their values. The target is the broadcast.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -11946,11 +11985,11 @@ type AuditTarget struct {
 	// Id The target, which may no longer exist.
 	Id uuid.UUID `json:"id"`
 
-	// Type `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
+	// Type `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
 	Type AuditTargetType `json:"type"`
 }
 
-// AuditTargetType `conversations`, `trash` and `audit_log` name the workspace's conversations, its trash and its audit log; their id is the workspace's.
+// AuditTargetType `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
 type AuditTargetType string
 
 // AuthStatus A result as the receiving server reported it (RFC 8601); `unknown` until it is read or
@@ -12855,6 +12894,11 @@ type BroadcastDeliveryPage struct {
 // `complained`; `skipped` when the recipient left before their mail went out or the broadcast
 // was cancelled.
 type BroadcastDeliveryState string
+
+// BroadcastDuplicate defines model for BroadcastDuplicate.
+type BroadcastDuplicate struct {
+	Name *string `json:"name,omitempty"`
+}
 
 // BroadcastEvent `broadcast.updated`: the broadcast changed state, its pace, time zone or send window.
 // Delivered to callers who hold `broadcasts:read` and can see its inbox.
@@ -16452,6 +16496,13 @@ type ContactUpdate struct {
 	Emails             *[]Email      `json:"emails,omitempty"`
 	ExternalIds        *[]ExternalId `json:"external_ids,omitempty"`
 	Name               *string       `json:"name,omitempty"`
+
+	// SetAttributes Sets each attribute it names; `null` removes one, and attributes it does not name stay, also
+	// those written since the contact was read. Keys are letters, digits, `_`, `.` or `-`, at most
+	// 64. A key that is a contact custom field must hold a value of its type (`400 field_invalid`
+	// naming the key in `field`), and the result is at most 16 KiB. Not together with
+	// `attributes` (`400 validation_failed`).
+	SetAttributes *map[string]interface{} `json:"set_attributes,omitempty"`
 
 	// SkipTriggers The write enrolls nobody in triggered e-mails: neither new external ids that are the
 	// contact's first in their inbox (`contact_identified`) nor attributes that newly match a
@@ -29760,8 +29811,14 @@ type ClientWhatsNewLocale = LanguageTag
 // ConsentFormat defines model for ConsentFormat.
 type ConsentFormat string
 
+// ContactBlocked defines model for ContactBlocked.
+type ContactBlocked = bool
+
 // ContactId defines model for ContactId.
 type ContactId = uuid.UUID
+
+// ContactUndeliverable defines model for ContactUndeliverable.
+type ContactUndeliverable = bool
 
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
@@ -30826,6 +30883,33 @@ type ListBroadcastDeliveriesParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ExportBroadcastDeliveriesParams defines parameters for ExportBroadcastDeliveries.
+type ExportBroadcastDeliveriesParams struct {
+	// State As on the deliveries.
+	State *BroadcastDeliveryState `form:"state,omitempty" json:"state,omitempty"`
+
+	// Q As on the deliveries.
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Replied As on the deliveries.
+	Replied *bool `form:"replied,omitempty" json:"replied,omitempty"`
+
+	// Locale As on the deliveries.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DuplicateBroadcastParams defines parameters for DuplicateBroadcast.
+type DuplicateBroadcastParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListBroadcastEnrollmentsParams defines parameters for ListBroadcastEnrollments.
 type ListBroadcastEnrollmentsParams struct {
 	State *TriggeredEnrollmentState `form:"state,omitempty" json:"state,omitempty"`
@@ -31290,8 +31374,15 @@ type ListContactsParams struct {
 	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
 	// counted like the support inbox. An id none of whose inboxes the caller can see answers
 	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
-	ProductInboxId *ProductInboxScope      `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
-	Sort           *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable   `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+	Sort          *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -31341,6 +31432,13 @@ type GetContactCountsParams struct {
 	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
 	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
 
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -31380,6 +31478,44 @@ type DismissContactDuplicateParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
+
+// ExportContactsParams defines parameters for ExportContacts.
+type ExportContactsParams struct {
+	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
+	Q *Search `form:"q,omitempty" json:"q,omitempty"`
+
+	// Kind As on `GET /v1/contacts`.
+	Kind *ExportContactsParamsKind `form:"kind,omitempty" json:"kind,omitempty"`
+
+	// HasOpen As on `GET /v1/contacts`.
+	HasOpen *bool `form:"has_open,omitempty" json:"has_open,omitempty"`
+
+	// InboxId As on `GET /v1/contacts`.
+	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
+	// ProductInboxId Only this product: this support inbox and the mail inboxes that belong to it
+	// (`Inbox.product_inbox_id`), in those of them the caller can see, with the mail inboxes
+	// counted like the support inbox. An id none of whose inboxes the caller can see answers
+	// `404`. A mail inbox's id stands for that inbox alone. Combined with `inbox_id`, both apply.
+	ProductInboxId *ProductInboxScope `form:"product_inbox_id,omitempty" json:"product_inbox_id,omitempty"`
+
+	// Blocked Only contacts that are (`true`) or are not (`false`) blocked.
+	Blocked *ContactBlocked `form:"blocked,omitempty" json:"blocked,omitempty"`
+
+	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
+	// must not be mailed.
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// Id Only these contacts, among those the other filters keep. Repeat the parameter
+	// (`id=…&id=…`), at most 100 times.
+	Id *[]uuid.UUID `form:"id,omitempty" json:"id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ExportContactsParamsKind defines parameters for ExportContacts.
+type ExportContactsParamsKind string
 
 // LookupContactParams defines parameters for LookupContact.
 type LookupContactParams struct {
@@ -35451,6 +35587,9 @@ type UpdateBroadcastJSONRequestBody = BroadcastUpdate
 
 // CreateBroadcastCommentJSONRequestBody defines body for CreateBroadcastComment for application/json ContentType.
 type CreateBroadcastCommentJSONRequestBody = BroadcastCommentCreate
+
+// DuplicateBroadcastJSONRequestBody defines body for DuplicateBroadcast for application/json ContentType.
+type DuplicateBroadcastJSONRequestBody = BroadcastDuplicate
 
 // ScheduleBroadcastJSONRequestBody defines body for ScheduleBroadcast for application/json ContentType.
 type ScheduleBroadcastJSONRequestBody = BroadcastSchedule
@@ -40773,6 +40912,12 @@ type ServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastDeliveriesParams)
+	// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+	// (GET /v1/broadcasts/{broadcastId}/deliveries/export)
+	ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ExportBroadcastDeliveriesParams)
+	// DuplicateBroadcast Copy a broadcast into a new draft
+	// (POST /v1/broadcasts/{broadcastId}/duplicate)
+	DuplicateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DuplicateBroadcastParams)
 	// ListBroadcastEnrollments List a triggered e-mail's contacts
 	// (GET /v1/broadcasts/{broadcastId}/enrollments)
 	ListBroadcastEnrollments(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastEnrollmentsParams)
@@ -40965,6 +41110,9 @@ type ServerInterface interface {
 	// DismissContactDuplicate Dismiss a pair of likely duplicates
 	// (PUT /v1/contacts/duplicates/dismissals)
 	DismissContactDuplicate(w http.ResponseWriter, r *http.Request, params DismissContactDuplicateParams)
+	// ExportContacts Export contacts as CSV
+	// (GET /v1/contacts/export)
+	ExportContacts(w http.ResponseWriter, r *http.Request, params ExportContactsParams)
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(w http.ResponseWriter, r *http.Request, params LookupContactParams)
@@ -48921,6 +49069,177 @@ func (siw *ServerInterfaceWrapper) ListBroadcastDeliveries(w http.ResponseWriter
 	handler.ServeHTTP(w, r)
 }
 
+// ExportBroadcastDeliveries operation middleware
+func (siw *ServerInterfaceWrapper) ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportBroadcastDeliveriesParams
+
+	// ------------- Optional query parameter "state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "state", r.URL.Query(), &params.State, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "replied" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "replied", r.URL.Query(), &params.Replied, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "replied"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "replied", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "locale" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "locale", r.URL.Query(), &params.Locale, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "locale"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "locale", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportBroadcastDeliveries(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DuplicateBroadcast operation middleware
+func (siw *ServerInterfaceWrapper) DuplicateBroadcast(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "broadcastId" -------------
+	var broadcastId BroadcastId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "broadcastId", r.PathValue("broadcastId"), &broadcastId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "broadcastId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DuplicateBroadcastParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DuplicateBroadcast(w, r, broadcastId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListBroadcastEnrollments operation middleware
 func (siw *ServerInterfaceWrapper) ListBroadcastEnrollments(w http.ResponseWriter, r *http.Request) {
 
@@ -52469,6 +52788,32 @@ func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.R
 		return
 	}
 
+	// ------------- Optional query parameter "blocked" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "blocked", r.URL.Query(), &params.Blocked, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "blocked"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "blocked", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "undeliverable" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "undeliverable", r.URL.Query(), &params.Undeliverable, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "undeliverable"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "undeliverable", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "sort" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "sort", r.URL.Query(), &params.Sort, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
@@ -52711,6 +53056,32 @@ func (siw *ServerInterfaceWrapper) GetContactCounts(w http.ResponseWriter, r *ht
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "blocked" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "blocked", r.URL.Query(), &params.Blocked, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "blocked"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "blocked", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "undeliverable" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "undeliverable", r.URL.Query(), &params.Undeliverable, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "undeliverable"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "undeliverable", Err: err})
 		}
 		return
 	}
@@ -52973,6 +53344,151 @@ func (siw *ServerInterfaceWrapper) DismissContactDuplicate(w http.ResponseWriter
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.DismissContactDuplicate(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportContacts operation middleware
+func (siw *ServerInterfaceWrapper) ExportContacts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportContactsParams
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "kind" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "kind", r.URL.Query(), &params.Kind, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "kind"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "kind", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "has_open" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "has_open", r.URL.Query(), &params.HasOpen, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "has_open"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "has_open", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_inbox_id", r.URL.Query(), &params.ProductInboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_inbox_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "blocked" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "blocked", r.URL.Query(), &params.Blocked, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "blocked"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "blocked", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "undeliverable" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "undeliverable", r.URL.Query(), &params.Undeliverable, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "undeliverable"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "undeliverable", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "id", r.URL.Query(), &params.Id, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportContacts(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -77073,6 +77589,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/by-external-id", wrapper.DeleteContactByExternalId)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/delete", wrapper.DeleteContacts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/counts", wrapper.GetContactCounts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/export", wrapper.ExportContacts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/duplicates", wrapper.ListContactDuplicates)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/duplicates/dismissals", wrapper.RestoreContactDuplicate)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/contacts/duplicates/dismissals", wrapper.DismissContactDuplicate)
@@ -77260,6 +77777,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.DeleteBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.GetBroadcast)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.UpdateBroadcast)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/duplicate", wrapper.DuplicateBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/audience", wrapper.CountBroadcastAudience)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/review", wrapper.ReviewBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/activity", wrapper.ListBroadcastActivity)
@@ -77276,6 +77794,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/resume", wrapper.ResumeBroadcast)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/cancel", wrapper.CancelBroadcast)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/deliveries", wrapper.ListBroadcastDeliveries)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/deliveries/export", wrapper.ExportBroadcastDeliveries)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/report", wrapper.GetBroadcastReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/enrollments", wrapper.ListBroadcastEnrollments)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}/enrollments/{contactId}", wrapper.RemoveBroadcastEnrollment)
@@ -92412,6 +92931,197 @@ func (response ListBroadcastDeliveries404ApplicationProblemPlusJSONResponse) Vis
 	return err
 }
 
+type ExportBroadcastDeliveriesRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      ExportBroadcastDeliveriesParams
+}
+
+type ExportBroadcastDeliveriesResponseObject interface {
+	VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error
+}
+
+type ExportBroadcastDeliveries200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportBroadcastDeliveries200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportBroadcastDeliveries200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportBroadcastDeliveries200TextcsvResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportBroadcastDeliveries400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportBroadcastDeliveries400ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries401ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries403ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportBroadcastDeliveries404ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportBroadcastDeliveries404ApplicationProblemPlusJSONResponse) VisitExportBroadcastDeliveriesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcastRequestObject struct {
+	BroadcastId BroadcastId `json:"broadcastId"`
+	Params      DuplicateBroadcastParams
+	Body        *DuplicateBroadcastJSONRequestBody
+}
+
+type DuplicateBroadcastResponseObject interface {
+	VisitDuplicateBroadcastResponse(w http.ResponseWriter) error
+}
+
+type DuplicateBroadcast201JSONResponse Broadcast
+
+func (response DuplicateBroadcast201JSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DuplicateBroadcast400ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast401ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast401ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast403ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast403ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast404ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast404ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DuplicateBroadcast409ApplicationProblemPlusJSONResponse Problem
+
+func (response DuplicateBroadcast409ApplicationProblemPlusJSONResponse) VisitDuplicateBroadcastResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListBroadcastEnrollmentsRequestObject struct {
 	BroadcastId BroadcastId `json:"broadcastId"`
 	Params      ListBroadcastEnrollmentsParams
@@ -97755,6 +98465,100 @@ func (response DismissContactDuplicate403ApplicationProblemPlusJSONResponse) Vis
 type DismissContactDuplicate404ApplicationProblemPlusJSONResponse Problem
 
 func (response DismissContactDuplicate404ApplicationProblemPlusJSONResponse) VisitDismissContactDuplicateResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportContactsRequestObject struct {
+	Params ExportContactsParams
+}
+
+type ExportContactsResponseObject interface {
+	VisitExportContactsResponse(w http.ResponseWriter) error
+}
+
+type ExportContacts200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportContacts200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportContacts200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportContacts200TextcsvResponse) VisitExportContactsResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportContacts400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ExportContacts400ApplicationProblemPlusJSONResponse) VisitExportContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportContacts401ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportContacts401ApplicationProblemPlusJSONResponse) VisitExportContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportContacts403ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportContacts403ApplicationProblemPlusJSONResponse) VisitExportContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportContacts404ApplicationProblemPlusJSONResponse Problem
+
+func (response ExportContacts404ApplicationProblemPlusJSONResponse) VisitExportContactsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -129851,6 +130655,12 @@ type StrictServerInterface interface {
 	// ListBroadcastDeliveries List a broadcast's deliveries
 	// (GET /v1/broadcasts/{broadcastId}/deliveries)
 	ListBroadcastDeliveries(ctx context.Context, request ListBroadcastDeliveriesRequestObject) (ListBroadcastDeliveriesResponseObject, error)
+	// ExportBroadcastDeliveries Export a broadcast's recipients as CSV
+	// (GET /v1/broadcasts/{broadcastId}/deliveries/export)
+	ExportBroadcastDeliveries(ctx context.Context, request ExportBroadcastDeliveriesRequestObject) (ExportBroadcastDeliveriesResponseObject, error)
+	// DuplicateBroadcast Copy a broadcast into a new draft
+	// (POST /v1/broadcasts/{broadcastId}/duplicate)
+	DuplicateBroadcast(ctx context.Context, request DuplicateBroadcastRequestObject) (DuplicateBroadcastResponseObject, error)
 	// ListBroadcastEnrollments List a triggered e-mail's contacts
 	// (GET /v1/broadcasts/{broadcastId}/enrollments)
 	ListBroadcastEnrollments(ctx context.Context, request ListBroadcastEnrollmentsRequestObject) (ListBroadcastEnrollmentsResponseObject, error)
@@ -130043,6 +130853,9 @@ type StrictServerInterface interface {
 	// DismissContactDuplicate Dismiss a pair of likely duplicates
 	// (PUT /v1/contacts/duplicates/dismissals)
 	DismissContactDuplicate(ctx context.Context, request DismissContactDuplicateRequestObject) (DismissContactDuplicateResponseObject, error)
+	// ExportContacts Export contacts as CSV
+	// (GET /v1/contacts/export)
+	ExportContacts(ctx context.Context, request ExportContactsRequestObject) (ExportContactsResponseObject, error)
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(ctx context.Context, request LookupContactRequestObject) (LookupContactResponseObject, error)
@@ -135408,6 +136221,70 @@ func (sh *strictHandler) ListBroadcastDeliveries(w http.ResponseWriter, r *http.
 	}
 }
 
+// ExportBroadcastDeliveries operation middleware
+func (sh *strictHandler) ExportBroadcastDeliveries(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ExportBroadcastDeliveriesParams) {
+	var request ExportBroadcastDeliveriesRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportBroadcastDeliveries(ctx, request.(ExportBroadcastDeliveriesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportBroadcastDeliveries")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportBroadcastDeliveriesResponseObject); ok {
+		if err := validResponse.VisitExportBroadcastDeliveriesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DuplicateBroadcast operation middleware
+func (sh *strictHandler) DuplicateBroadcast(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params DuplicateBroadcastParams) {
+	var request DuplicateBroadcastRequestObject
+
+	request.BroadcastId = broadcastId
+	request.Params = params
+
+	var body DuplicateBroadcastJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DuplicateBroadcast(ctx, request.(DuplicateBroadcastRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DuplicateBroadcast")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DuplicateBroadcastResponseObject); ok {
+		if err := validResponse.VisitDuplicateBroadcastResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListBroadcastEnrollments operation middleware
 func (sh *strictHandler) ListBroadcastEnrollments(w http.ResponseWriter, r *http.Request, broadcastId BroadcastId, params ListBroadcastEnrollmentsParams) {
 	var request ListBroadcastEnrollmentsRequestObject
@@ -137310,6 +138187,32 @@ func (sh *strictHandler) DismissContactDuplicate(w http.ResponseWriter, r *http.
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(DismissContactDuplicateResponseObject); ok {
 		if err := validResponse.VisitDismissContactDuplicateResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ExportContacts operation middleware
+func (sh *strictHandler) ExportContacts(w http.ResponseWriter, r *http.Request, params ExportContactsParams) {
+	var request ExportContactsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ExportContacts(ctx, request.(ExportContactsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportContacts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportContactsResponseObject); ok {
+		if err := validResponse.VisitExportContactsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

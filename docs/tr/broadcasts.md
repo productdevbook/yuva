@@ -100,6 +100,24 @@ gitmez, abonelikten çıkma bağlantısı da bunun bir deneme olduğunu söyler.
 değerlerle ya da bir kişinin değerleriyle doldurabilirsiniz (deneme yine yalnızca seçtiğiniz üyelere
 gider). Çalışma alanı başına saatte en fazla 20 deneme.
 
+### Bir bülteni çoğaltma
+
+`POST /v1/broadcasts/{broadcastId}/duplicate` ya da bir [asistan](mcp.md#listeleri-tasarımları-ve-kurulumu-bir-asistanla-yapın) üzerinden
+`duplicate_broadcast`, durumu ne olursa olsun herhangi bir bültenden ya da tetiklenen e-postadan yeni bir taslak yapar:
+geçen ayın bülteni bu ayınkinin başlangıcı olur. Bir `name` verin; vermezseniz adı "October news (copy)" gibi olur.
+
+- **Kopyalananlar:** gelen kutusu ve kanal, konu, önizleme metni ve dilleri, alıcılar, hız, saat dilimi ve gönderim
+  saatleri, tıklama takibi, kampanya parametreleri, hedef ve tetiklenen e-postada tetik, gecikme ve dayanak.
+  [Kampanya](#kampanya-takibi-utm) yeni addan yapılır; elle verdiğiniz kampanya korunur.
+- **Kendi tasarımı.** Kopya, gönderilmiş içerikle yeni bir tasarım alır (taslakta ve duraklatılmış tetiklenen e-postada
+  tasarımın şu anki hâliyle). Onu değiştirmek ne aslını ne de başka bir taslağı değiştirir.
+- **Kopyalanmayanlar:** zamanlama, onay, etkinlik ve yorumlar, alıcı listesi, raporlar, hizmet e-postasının onayı ve
+  geriye dönük kaydı (0 gün).
+- **Dışarıda bırakılanlar:** artık gönderemeyen kanal, silinmiş listeler ve okuma yetkiniz olmayan hedef. Bir e-postayı
+  tetikleyen liste silinmişse, başka bir liste seçene kadar gözden geçirme engeller.
+
+Sahipler, yöneticiler ve `broadcasts:write` kapsamlı anahtarlar çoğaltabilir; hiçbir şey gönderilmez.
+
 ## 3. Gözden geçirin ve gönderin
 
 "Gözden geçir ve gönder", zamanladığınızda sunucunun çalıştırdığı kontrol listesini gösterir. Engelleyen
@@ -322,6 +340,35 @@ Oranlar, gönderilen e-postaların payıdır. Zaman çizelgesi, gönderim başla
 saatlik, sonra günlüktür. Alıcı listesi her kişinin durumunu ve başarısızlıklar için SMTP yanıtını
 gösterir; duruma göre süzebilir, adres ya da adla arayabilir ya da yalnızca yanıtlayanları
 gösterebilirsiniz. Alıcı listesi, bülten bittikten 400 gün sonra silinir; sayılar kalır.
+
+### Alıcıları indirme
+
+`GET /v1/broadcasts/{broadcastId}/deliveries/export`, bir bültenin ya da tetiklenen e-postanın alıcılarını tek bir CSV
+dosyası, `broadcast-recipients-YYYY-MM-DD.csv`, olarak indirir. Alıcı listesinin filtrelerini (`state`, `q`, `replied`,
+`locale`) alır; `cursor` ve `limit` yoktur.
+
+```sh
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://support.example.com/v1/broadcasts/BROADCAST-ID/deliveries/export?state=bounced"
+```
+
+| Sütun | İçeriği |
+|---|---|
+| `email`, `name` | E-postanın gittiği adres ve kişinin adı. |
+| `list` | Alıcının alındığı liste; liste yoksa ya da silindiyse boştur. |
+| `language` | Gönderilen tasarım sürümü; tasarımın sürümleri yoksa boştur. |
+| `state`, `skip_reason`, `error` | `queued`, `sent`, `failed`, `bounced`, `complained` ya da `skipped`, neden atlandığı ve SMTP yanıtı. |
+| `sent_at`, `bounced_at`, `complained_at`, `unsubscribed_at`, `replied_at` | UTC olarak RFC 3339; gerçekleşmediyse boştur. |
+| `clicked_at` | İlk tıklama. Yalnızca tıklama takibi açıksa ya da bir tıklama kaydedildiyse. |
+
+Taslak yalnızca başlık satırını, tetiklenen e-posta son 400 günün e-postalarını verir. `=`, `+`, `-`, `@`, sekme ya da
+satır başı ile başlayan bir hücrenin başına `'` eklenir; böylece hesap tablosu onu formül olarak çalıştırmaz. Sunucu
+sonraki bir sayfayı okuyamazsa bağlantı kesilir: indirmenin tamamlandığını kontrol edin, yarım kalan dosyayı atın.
+
+Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar `broadcasts:read` ve `contacts:read` ile dışa
+aktarabilir; diğerleri `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
+`broadcast.recipients_exported` olarak, alıcı sayısı ve kullanılan filtrelerin adlarıyla yer alır, değerleriyle asla.
+Asistanlar alıcıları dışa aktaramaz.
 
 ### Hedef
 
@@ -588,6 +635,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 |---|---|
 | `GET`, `POST /v1/broadcasts` | Taslakları listeler (`inbox_id`, `state`, `kind`) ve taslak ya da [tetiklenen e-posta](#8-tetiklenen-e-postalar) oluşturur (`kind: "triggered"`, `trigger`). |
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Okur, taslağı (ya da zamanlanmış veya çalışan bir bültenin yalnızca hızını) değiştirir, taslağı ya da bitmiş bülteni siler. |
+| `POST /v1/broadcasts/{broadcastId}/duplicate` | Herhangi bir bülteni ya da tetiklenen e-postayı yeni bir taslağa [kopyalar](#bir-bülteni-çoğaltma) (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Alıcıları sayar: alıcılar, kimin neden dışarıda kaldığı, boş kalacak birleştirme alanları. |
 | `GET /v1/broadcasts/{broadcastId}/review` | Kontrol listesi. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Üyelere deneme gönderir (`member_ids`, `contact_id`). |
@@ -601,6 +649,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET /v1/workspace/broadcast-rates` | Son 30 günün [gönderim oranları](#gönderim-oranlarınız) ve sınırları. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Çalışan bülteni yönetir. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Alıcılar (`state`, `q`, `replied`). |
+| `GET /v1/broadcasts/{broadcastId}/deliveries/export` | Alıcılar [CSV](#alıcıları-indirme) olarak, aynı filtreler ve `locale` ile. |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Tetiklenen e-postanın kişileri (`state`): kim ne zaman bekliyor, kime gönderildi, kim atlandı. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Bekleyen bir kişiyi tetiklenen e-postadan çıkarır. |
 | `GET /v1/broadcasts/{broadcastId}/report` | Sayılar, oranlar, zaman çizelgesi, bağlantılar ve yanıtlar. |

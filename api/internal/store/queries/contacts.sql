@@ -70,6 +70,11 @@ WHERE c.workspace_id = @workspace_id
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[])))
   AND (sqlc.narg(attributes)::jsonb IS NULL
        OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements(sqlc.narg(attributes)::jsonb))))
+  AND (sqlc.narg(blocked)::bool IS NULL OR c.blocked = sqlc.narg(blocked)::bool)
+  AND (sqlc.narg(undeliverable)::bool IS NULL OR sqlc.narg(undeliverable)::bool = EXISTS (
+      SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
+      WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (c.created_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY c.created_at DESC, c.id DESC
@@ -117,6 +122,11 @@ WHERE c.workspace_id = @workspace_id
        OR EXISTS (SELECT 1 FROM contact_external_ids x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id AND x.inbox_id = ANY(sqlc.narg(inbox_ids)::uuid[])))
   AND (sqlc.narg(attributes)::jsonb IS NULL
        OR c.attributes @> ANY(ARRAY(SELECT jsonb_array_elements(sqlc.narg(attributes)::jsonb))))
+  AND (sqlc.narg(blocked)::bool IS NULL OR c.blocked = sqlc.narg(blocked)::bool)
+  AND (sqlc.narg(undeliverable)::bool IS NULL OR sqlc.narg(undeliverable)::bool = EXISTS (
+      SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
+      WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (coalesce(c.last_active_at, c.created_at), c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
 ORDER BY coalesce(c.last_active_at, c.created_at) DESC, c.id DESC
@@ -273,7 +283,7 @@ SELECT (
 ) AS has_hidden_conversations;
 
 -- name: ListContactListIDs :many
-SELECT DISTINCT s.contact_id, s.list_id FROM list_subscriptions s
+SELECT DISTINCT s.contact_id, s.list_id, l.name FROM list_subscriptions s
 JOIN mailing_lists l ON l.workspace_id = s.workspace_id AND l.id = s.list_id
 WHERE s.workspace_id = @workspace_id AND s.contact_id = ANY(@contact_ids::uuid[]) AND s.state IN ('subscribed', 'pending')
   AND ((@all_inboxes::bool AND NOT EXISTS (SELECT 1 FROM inboxes pmb WHERE pmb.workspace_id = l.workspace_id AND pmb.id = l.inbox_id AND pmb.personal)) OR EXISTS (

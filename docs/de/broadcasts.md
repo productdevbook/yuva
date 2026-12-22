@@ -107,6 +107,26 @@ an eine andere Adresse, und ihr Abmeldelink sagt, dass es ein Test war. Die Merg
 Beispielwerten oder mit den Werten eines Kontakts (der Test geht trotzdem nur an die gewählten
 Mitglieder). Höchstens 20 Tests pro Stunde und Workspace.
 
+### Einen Broadcast duplizieren
+
+`POST /v1/broadcasts/{broadcastId}/duplicate`, oder `duplicate_broadcast` über einen
+[Assistenten](mcp.md#listen-designs-und-einrichtung-über-einen-assistenten), macht aus jedem Broadcast und jeder
+ausgelösten E-Mail in jedem Status einen neuen Entwurf: der Newsletter vom letzten Monat als Anfang für diesen. Geben
+Sie einen `name` an, sonst heißt er etwa „October news (copy)“.
+
+- **Kopiert werden:** Posteingang und Kanal, Betreff, Vorschautext und ihre Sprachen, Zielgruppe, Tempo, Zeitzone und
+  Versandzeiten, Klick-Tracking, Kampagnenparameter, Ziel und bei einer ausgelösten E-Mail Auslöser, Verzögerung und
+  Grundlage. Die [Kampagne](#kampagnen-tracking-utm) wird aus dem neuen Namen gebildet; eine von Hand gesetzte bleibt.
+- **Ein eigenes Design.** Die Kopie bekommt ein neues Design mit dem gesendeten Inhalt (bei einem Entwurf oder einer
+  pausierten ausgelösten E-Mail mit dem Design, wie es jetzt ist). Es zu ändern ändert weder das Original noch einen
+  anderen Entwurf.
+- **Nicht kopiert werden:** Planung, Sign-off, Aktivität und Kommentare, Empfänger, Berichte, die Bestätigung einer
+  Service-Mail und ihre Rückwirkung (0 Tage).
+- **Weggelassen werden:** ein Kanal, der nicht mehr senden kann, gelöschte Listen und ein Ziel, das Sie nicht lesen
+  dürfen. Wurde die Liste gelöscht, die eine E-Mail auslöst, blockiert die Prüfung, bis Sie eine andere wählen.
+
+Owner, Admins und Keys mit `broadcasts:write` können duplizieren; gesendet wird nichts.
+
 ## 3. Prüfen und senden
 
 „Review and send“ zeigt die Checkliste, die der Server beim Planen ausführt. Blockierende Punkte stoppen
@@ -337,6 +357,36 @@ Raten sind Anteile der gesendeten Mails. Die Zeitleiste ist stündlich für die 
 Start, danach täglich. Die Empfängerliste zeigt den Status jeder Person und bei Fehlern die SMTP-Antwort;
 filtern Sie nach Status, suchen Sie nach Adresse oder Name oder zeigen Sie nur die, die geantwortet
 haben. Die Empfängerliste wird 400 Tage nach dem Ende des Broadcasts gelöscht; die Zahlen bleiben.
+
+### Die Empfänger herunterladen
+
+`GET /v1/broadcasts/{broadcastId}/deliveries/export` lädt die Empfänger eines Broadcasts oder einer ausgelösten E-Mail als
+eine CSV-Datei, `broadcast-recipients-YYYY-MM-DD.csv`, herunter. Es nimmt die Filter der Empfängerliste (`state`, `q`,
+`replied`, `locale`); `cursor` und `limit` gibt es nicht.
+
+```sh
+curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
+  "https://support.example.com/v1/broadcasts/BROADCAST-ID/deliveries/export?state=bounced"
+```
+
+| Spalte | Inhalt |
+|---|---|
+| `email`, `name` | Die Adresse, an die die Mail ging, und der Name des Kontakts. |
+| `list` | Die Liste, aus der der Empfänger stammt; leer ohne Liste oder wenn sie gelöscht wurde. |
+| `language` | Die gesendete Version des Designs; leer, wenn das Design keine Versionen hat. |
+| `state`, `skip_reason`, `error` | `queued`, `sent`, `failed`, `bounced`, `complained` oder `skipped`, der Grund fürs Auslassen und die SMTP-Antwort. |
+| `sent_at`, `bounced_at`, `complained_at`, `unsubscribed_at`, `replied_at` | RFC 3339 in UTC; leer, wenn es nicht geschah. |
+| `clicked_at` | Der erste Klick. Nur wenn Klick-Tracking an ist oder ein Klick erfasst wurde. |
+
+Ein Entwurf liefert nur die Kopfzeile, eine ausgelöste E-Mail die Mails der letzten 400 Tage. Eine Zelle, die mit `=`,
+`+`, `-`, `@`, Tabulator oder Wagenrücklauf beginnt, bekommt ein `'` vorangestellt, damit eine Tabellenkalkulation sie
+nicht als Formel ausführt. Kann der Server eine spätere Seite nicht lesen, wird die Verbindung getrennt:
+Prüfen Sie, ob der Download abgeschlossen ist, und verwerfen Sie eine unvollständige Datei.
+
+Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen mit `broadcasts:read` und `contacts:read` exportieren;
+andere erhalten `403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als
+`broadcast.recipients_exported`, mit der Zahl der Empfänger und den Namen der benutzten Filter, nie mit deren Werten.
+Assistenten können Empfänger nicht exportieren.
 
 ### Ziel
 
@@ -612,6 +662,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 |---|---|
 | `GET`, `POST /v1/broadcasts` | Entwürfe auflisten (`inbox_id`, `state`, `kind`) und Entwürfe oder [ausgelöste E-Mails](#8-ausgelöste-e-mails) anlegen (`kind: "triggered"`, `trigger`). |
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Lesen, einen Entwurf ändern (oder nur das Tempo eines geplanten oder laufenden), einen Entwurf oder beendeten Broadcast löschen. |
+| `POST /v1/broadcasts/{broadcastId}/duplicate` | Einen beliebigen Broadcast oder eine ausgelöste E-Mail in einen neuen Entwurf [kopieren](#einen-broadcast-duplizieren) (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Die Zielgruppe zählen: Empfänger, wer warum ausgelassen wird, Merge-Felder, die leer wären. |
 | `GET /v1/broadcasts/{broadcastId}/review` | Die Checkliste. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Einen Test an Mitglieder senden (`member_ids`, `contact_id`). |
@@ -625,6 +676,7 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET /v1/workspace/broadcast-rates` | Die [Versandraten](#ihre-versandraten) der letzten 30 Tage und ihre Grenzen. |
 | `POST /v1/broadcasts/{broadcastId}/pause`, `resume`, `cancel` | Einen laufenden Broadcast steuern. |
 | `GET /v1/broadcasts/{broadcastId}/deliveries` | Die Empfänger (`state`, `q`, `replied`). |
+| `GET /v1/broadcasts/{broadcastId}/deliveries/export` | Die Empfänger als [CSV](#die-empfänger-herunterladen), mit denselben Filtern und `locale`. |
 | `GET /v1/broadcasts/{broadcastId}/enrollments` | Die Kontakte einer ausgelösten E-Mail (`state`): wer wann wartet, wer die Mail bekam, wer übersprungen wurde. |
 | `DELETE /v1/broadcasts/{broadcastId}/enrollments/{contactId}` | Einen wartenden Kontakt aus einer ausgelösten E-Mail nehmen. |
 | `GET /v1/broadcasts/{broadcastId}/report` | Zahlen, Raten, Zeitleiste, Links und Antworten. |

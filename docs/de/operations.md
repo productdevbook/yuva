@@ -693,7 +693,7 @@ Workspace löschen.
 Das Audit-Log hält fest, wer Zugriff, Zugangsdaten und Daten eines Workspace geändert hat: wer beigetreten
 ist, gegangen ist oder die Rolle gewechselt hat; Einladungen; erstellte oder widerrufene API-Schlüssel und
 verbundene Apps; Webhooks und ihre Geheimnisse; Zugangsdaten und Schlüssel von E-Mail-Kanälen; nachgewiesene oder verlorene E-Mail-Adressen;
-Postfachzugriff und Löschungen; in den Papierkorb gelegte, wiederhergestellte oder gelöschte Unterhaltungen; entfernte Nachrichten (`message.redacted`: die Unterhaltung, ob Nachricht oder Notiz, wie viele Dateien, nie der Text); gelöschte Kontakte; Exporte von Einwilligungs- und Analytics-Daten;
+Postfachzugriff und Löschungen; in den Papierkorb gelegte, wiederhergestellte oder gelöschte Unterhaltungen; entfernte Nachrichten (`message.redacted`: die Unterhaltung, ob Nachricht oder Notiz, wie viele Dateien, nie der Text); gelöschte Kontakte; Exporte von Einwilligungs- und Analytics-Daten, Kontakten und Broadcast-Empfängern;
 Änderungen der Aufbewahrung; ob API-Schlüssel und Assistenten direkt an Kunden senden oder Broadcasts planen dürfen; und die Antworten des Betreibers zu Broadcasts. Jeder Eintrag hat den Akteur
 (ein Mitglied, einen API-Schlüssel, ein Mitglied über eine verbundene App oder die Befehlszeile des
 Servers), die Aktion wie `api_key.created`, ihr Ziel, einige Details und die Zeit. Ein Eintrag wird im
@@ -706,6 +706,10 @@ gesetzt ist.
 
 Einstellungen werden als `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed` und
 `sso_domain.join_changed` erfasst, ein Export als `audit_log.exported` mit der Zahl der Einträge.
+
+Eine heruntergeladene Kontaktliste wird als `contacts.exported` erfasst, die Empfänger eines Broadcasts als
+`broadcast.recipients_exported`, jeweils mit `count` (Zeilen in der Datei) und `filters` (Namen der benutzten Filter,
+nie deren Werte), sobald die Datei vollständig ist.
 
 Team-Änderungen werden als `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` und `team.inbox_access_revoked` erfasst.

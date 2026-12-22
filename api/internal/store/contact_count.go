@@ -3,6 +3,7 @@ package store
 import (
 	"context"
 	"errors"
+	"slices"
 	"strconv"
 	"time"
 
@@ -49,4 +50,21 @@ func (s *Store) CountListContactsWithin(ctx context.Context, arg ListContactsPar
 		return err
 	})
 	return n, timedOut, err
+}
+
+// ContactAttributeKeys lists the attribute keys the rows ListContacts returns for arg hold, in byte
+// order and at most lim of them, leaving out those in except. It wraps that query's own statement, as
+// CountListContacts does.
+func (q *Queries) ContactAttributeKeys(ctx context.Context, arg ListContactsParams, except []string, lim int) ([]string, error) {
+	c := &statementCapture{}
+	if _, err := New(c).ListContacts(ctx, arg); !errors.Is(err, errStatementCaptured) {
+		return nil, errors.New("ListContacts did not run its statement")
+	}
+	n := len(c.args)
+	rows, err := q.db.Query(ctx, "SELECT DISTINCT k.key COLLATE \"C\" AS key FROM (\n"+c.sql+"\n) listed CROSS JOIN LATERAL jsonb_object_keys(listed.attributes) AS k(key)"+
+		" WHERE k.key <> ALL($"+strconv.Itoa(n+1)+"::text[]) ORDER BY key LIMIT $"+strconv.Itoa(n+2), append(slices.Clone(c.args), except, lim)...)
+	if err != nil {
+		return nil, err
+	}
+	return pgx.CollectRows(rows, pgx.RowTo[string])
 }

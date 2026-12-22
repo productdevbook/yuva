@@ -19,8 +19,8 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] CSV: every cell quoted, a leading `=`, `+`, `-`, `@`, tab or CR gets an apostrophe (`csvCell`), CRLF,
   `Cache-Control: no-store`, `Content-Disposition: attachment`, rows read by keyset pages, never held whole.
 - [Exists] Exports are not MCP tools (architecture, MCP coverage). No open tracking, no journeys, no A/B tests.
-- [New] No part adds a client API, widget or app SDK surface. Only `sdk/go` is regenerated. Tags, audiences and
-  exports are team data and never reach a contact.
+- [New] No part adds a client API, widget or app SDK surface. Only `sdk/go` and the `schema.gen.ts` type
+  files are regenerated. Tags, audiences and exports are team data and never reach a contact.
 - [New] Panel strings are in all 47 panel languages. Every new screen and dialog has loading, empty and error
   states and works at 390 px, by keyboard, in light and dark.
 
@@ -29,7 +29,7 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] `PATCH /v1/contacts/{id}` replaces `attributes` as a whole and validates contact custom fields
   (`400 field_invalid`, `field` = the key). `emails` replaces the list. The panel dialog edits the name and only
   adds an address; `PersonFacts` and the conversation's `Person` section only display values.
-- [New] `ContactUpdate.set_attributes`: object, up to 50 keys. Each key is set; `null` removes it; keys not named
+- [Exists] `ContactUpdate.set_attributes`: object, up to 50 keys. Each key is set; `null` removes it; keys not named
   stay. Applied under the contact's row lock, so a host app's write between a member's read and save is kept.
   Reason: a whole-object replace from the panel would drop attributes the host app wrote meanwhile.
   - With `attributes` in the same request: `400 validation_failed`, "send attributes or set_attributes, not both".
@@ -37,7 +37,9 @@ Tags: [New], [Change] (with the reason), [Exists].
   - A non-null value of a custom field must fit its type: `400 field_invalid` with `field`.
   - Result over 16 KiB: `400 validation_failed`, "attributes must be at most 16 KiB" [Exists message].
   - Triggers `attribute_changed` and `contact.updated` exactly as `attributes` does; `skip_triggers` applies.
-- [Change] MCP `update_contact` takes `set_attributes`, and its description prefers it. Reason: same race.
+  - As built: more than 50 keys is `400 validation_failed`, "set_attributes takes at most 50 keys". The key rule
+    holds for `null` too, so a stored key with other characters is removed only by replacing `attributes`.
+- [Exists] MCP `update_contact` takes `set_attributes`, and its description prefers it. Reason: same race.
 - [Exists] Who: whoever has the contacts write rule (`contacts:write`; agents for visible contacts; an agent's
   e-mail change on a contact also in a hidden inbox stays `403 forbidden`, with its current message).
 - [New] Panel, person page "About" and conversation "Person" section: every contact custom field is listed in
@@ -51,23 +53,28 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 3. Export all contacts
 
-- [New] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
+- [Exists] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
   `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `attribute.<key>`, `blocked`,
   `undeliverable`, `tag_id` once tags land) and `id` (repeatable, at most 100: the selected people).
   No `sort`, `cursor` or `limit`. File `contacts-YYYY-MM-DD.csv`.
-- [New] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
+  - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
+    100 is `400 validation_failed`, "at most 100 id".
+- [Exists] `blocked` and `undeliverable` (booleans) also on `GET /v1/contacts`, `/counts`, contact views and MCP
   `search_contacts`. Reason: the panel filters these two over the loaded rows only, so counts and an export
   "of all matching" would be wrong.
-- [New] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
+- [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
   (names; column absent without `lists:read`), `tags` (names, `; `, once tags land), `field_<key>` per contact
   custom field in field order, `attr_<key>` per other attribute key in the set (sorted, at most 200), and
   `other_attributes` (JSON of the keys past 200). Times RFC 3339 UTC. Headers are stable English.
   `inboxes`, counts and `external_ids` cover only what the caller sees.
-- [New] Who: owners, admins and API keys or grants not limited to inboxes (`requireManagerOrFullKey`), scope
+  - As built: `other_attributes` is always there and empty when nothing is left over, so the headers do not depend
+    on the number of keys and a key written while the file streams is not lost. `inboxes` and `lists` are `; `
+    separated, `lists` holds what `list_ids` does (subscribed and pending), and an attribute that is not text is JSON.
+- [Exists] Who: owners, admins and API keys or grants not limited to inboxes (`requireManagerOrFullKey`), scope
   `contacts:read`. Agents and limited keys: `403 forbidden`. Errors as the list (`400 validation_failed` with
   `field`, `404` for an inbox). Personal-mailbox-only contacts follow the list's visibility rule.
-- [New] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
+- [Exists] Audit: `contacts.exported`, target type `contacts` (id = workspace), details `count`, `filters` (names of
   the parameters used, never their values), written when the last row is out.
 - [New] Panel: People page bar "Export all matching" (hidden from agents), disabled while the request runs,
   toast on error; the selection bar's Export calls the same endpoint with `id`. `exportPeople.ts` is removed.
@@ -200,31 +207,43 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 7. Duplicate a broadcast
 
-- [New] `POST /v1/broadcasts/{id}/duplicate` `{name?}` → `201 Broadcast` draft, any state and both kinds.
+- [Exists] `POST /v1/broadcasts/{id}/duplicate` `{name?}` → `201 Broadcast` draft, any state and both kinds.
   Scope `broadcasts:write`; as creating: owners, admins, keys; agents `403 forbidden`; foreign `404 no such
   broadcast`; `403 broadcasts_disabled`; `409 limit_reached` in approval mode; Idempotency-Key.
-- [New] Copied: `kind`, `trigger`, `inbox_id`, `channel_id`, subject, preheader, translations, audience with
+  - As built: `409 too_many_triggered` is not checked here, only when the copy starts: a draft is not live.
+- [Exists] Copied: `kind`, `trigger`, `inbox_id`, `channel_id`, subject, preheader, translations, audience with
   rules, pace, time zone, send window, `click_tracking`, `utm`, `goal_id` (if the caller can read it).
   `utm_campaign` is derived from the new name unless the source's was set by hand. Name: `name`, else
   "<source> (copy)" cut to 200.
-- [New] Design: the copy gets its own new design made from the source's frozen document, else from its design;
+  - As built: "set by hand" means it differs from the campaign the source's current name gives, as nothing records
+    who set it; a source renamed after creation therefore keeps its campaign in the copy. `rules` are
+    copied once Y-347 adds them to the stored audience.
+- [Exists] Design: the copy gets its own new design made from the source's frozen document, else from its design;
   neither: none. So editing the new newsletter changes no other draft.
-- [New] Not copied: schedule, sign-off, activity and comments, deliveries, clicks, enrollments, service
+- [Change] A paused triggered e-mail gives its design as saved, not the frozen document. Reason: its design and
+  subject can change while paused and resuming freezes the design again, so the frozen document is outdated.
+- [Exists] Not copied: schedule, sign-off, activity and comments, deliveries, clicks, enrollments, service
   confirmation, backfill days (0), changelog entry, states and counts.
-- [New] A channel that can no longer send, a list that is gone or became a status list, and a goal are left out;
+- [Exists] A channel that can no longer send, a list that is gone or became a status list, and a goal are left out;
   a trigger's missing list is kept in `trigger` and the review's `trigger` key is `blocking`.
-- [New] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
+  - As built: a `marketing` copy can end up without lists (`audience_nonempty` blocks), so `PATCH` answers
+    `400 basis_lists` only when it sends `audience` or `trigger`; before, any change of such a draft was refused.
+- [Exists] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
 - [New] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
   new draft; error toast.
 
 ## 8. Recipients as CSV
 
-- [New] `GET /v1/broadcasts/{id}/deliveries/export` with `state`, `q`, `replied`, `locale` as the list. Scopes
-  `broadcasts:read` and `contacts:read`; owners, admins, keys; agents `403 forbidden`. `broadcast-recipients-<date>.csv`.
-- [New] Columns: `email`, `name`, `list`, `language`, `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`,
+- [Exists] `GET /v1/broadcasts/{id}/deliveries/export` (`exportBroadcastDeliveries`) with `state`, `q`, `replied`, `locale` as the list. Scopes
+  `broadcasts:read` and `contacts:read`; owners, admins and keys not limited to inboxes (§15); agents and limited keys
+  `403 forbidden`. `broadcast-recipients-<date>.csv`, the day in UTC.
+- [Exists] Columns: `email`, `name`, `list`, `language`, `state`, `skip_reason`, `error`, `sent_at`, `bounced_at`,
   `complained_at`, `unsubscribed_at`, `replied_at`, and `clicked_at` only when the broadcast had click tracking.
   Triggered e-mails export the deliveries still kept (400 days). A draft: header only.
-- [New] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names).
+  - As built: `clicked_at` is there while click tracking is on or once a click was recorded, since a paused
+    triggered e-mail may turn tracking off after clicks came in. `list` is empty when the list was deleted.
+- [Exists] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names), written when
+  the last row is out.
 - [New] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters.
 
 ## 9. Busiest hours

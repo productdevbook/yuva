@@ -1213,7 +1213,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
 
 - **Left out on purpose:** credentials and access (API keys, OAuth grants, members' roles, invites,
   passkeys, push subscriptions, webhooks, rotating any secret, key or token), workspace settings and
-  deletion, every delete beyond the existing `remove_migration_history`, consent and analytics
+  deletion, every delete beyond the existing `remove_migration_history`, contact, recipient, consent and analytics
   exports and analytics data deletion, migration file uploads, typing and read markers, raw message and
   attachment downloads, SMTP and other passwords, and every publish a milestone keeps for members
   (help articles, What's new entries, incidents under the draft rule). Unsubscribing is a state
@@ -1245,7 +1245,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
   private and reserved addresses, 10 seconds, the upload's size and type limits) or `data_base64`;
   the answer is the image id `update_design` takes. Owners, admins and keys, `broadcasts:write`.
 - **Designs and broadcasts.** `list_designs`, `get_design` (`ListEmailDesigns`, `GetEmailDesign`,
-  `broadcasts:read`), `duplicate_design` (`broadcasts:write`); `pause_broadcast`, `resume_broadcast`,
+  `broadcasts:read`), `duplicate_design` and `duplicate_broadcast` (`broadcasts:write`); `pause_broadcast`, `resume_broadcast`,
   `unschedule_broadcast` and `cancel_broadcast` (`destructiveHint`, needs `confirm_name` equal to the
   broadcast's name) with `broadcasts:send`, listed under the same rule as `schedule_broadcast`.
   `request_broadcast_approval` (`RequestBroadcastApproval`) is listed only to an owner's OAuth
@@ -1256,7 +1256,7 @@ writes that only owners and admins may make through `/v1` are listed only to the
   the owner's address.
 - **Team, contacts, conversations.** `list_members` (`ListMembers`: id, name, role; addresses only to
   owners and admins), so `assign` has ids. `search_contacts` (`ListContacts`), `create_contact`,
-  `update_contact` (names and attributes; `contacts:write`), `list_contact_notes`,
+  `update_contact` (names and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_notes`,
   `add_contact_note`, `list_contact_subscriptions`. `start_conversation` (`CreateConversation`): the
   first outgoing message is a draft unless the caller may deliver and `send: true` is given.
   `list_drafts` (`ListDrafts`) lists drafts waiting for review. `create_label`, `create_canned_reply`,
@@ -3323,6 +3323,17 @@ Decisions:
   sends, scheduling, unscheduling, member and automatic pauses, resumes, cancel, sign-off steps) and
   team-only comments, newest first at `GET /v1/broadcasts/{id}/activity`; the creation is shown from
   `broadcasts.created_at`. Comments never change `updated_at` and emit no event.
+- **Duplicate (M52).** `POST /v1/broadcasts/{id}/duplicate` makes a draft from a broadcast of any state and
+  kind, with a design of its own made from the frozen document, else from the design as saved; a paused
+  triggered e-mail gives its design as saved, since resuming freezes it again. A channel that cannot send,
+  gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
+  blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
+  when it changes the audience or the trigger. No event and no audit entry, as for creating.
+- **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
+  keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
+  inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
+  on or a click was recorded (a paused triggered e-mail may turn it off). A failed page cuts the connection; the last
+  row writes the audit entry `broadcast.recipients_exported` (`count` and `filters`, the parameter names without values).
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the
@@ -3385,6 +3396,10 @@ have an open conversation, with search over names, addresses and external ids.
 - `GET /v1/contacts/{id}/summary` counts first replies with their median time and the latest
   rating of each conversation, over the same conversations, computed on request.
 - A contact's conversations are `GET /v1/conversations?contact_id=` with the usual filters.
+- `ContactUpdate.set_attributes` (up to 50 keys, `null` removes one) merges into the stored attributes
+  under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
+  the contact; `attributes` still replaces the whole object, and the two are never sent together.
+  Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -3397,11 +3412,20 @@ have an open conversation, with search over names, addresses and external ids.
   `attribute.<key>=<value>` (repeatable, at most 10) filters the list, counts, views and MCP
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
+  `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
+  `Contact.undeliverable`) filter the same four.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
   inboxes the caller sees. `ExternalId.verified` is true only for ids set by an identity token; ids from
   `/v1`, imports and earlier rows are not.
+- **Export.** `GET /v1/contacts/export` streams every contact the list's filters keep (and, with `id`, at most
+  100 named ones) as CSV with formula-safe cells, newest first, read by keyset pages. Owners, admins and keys
+  or grants not limited to inboxes, `contacts:read`; not an MCP tool. The attribute columns (`attr_<key>`, at
+  most 200) come from one query over the same filtered set before the first row; `other_attributes` holds the
+  keys past them and any key written while the file streams. `lists` needs `lists:read`. A failed page cuts the
+  connection; the last row writes the audit entry `contacts.exported` (target type `contacts`, the workspace's
+  id; `count` and `filters`, the parameter names without values).
 - **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
   name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
   the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.
@@ -5647,7 +5671,7 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `analytics_export.created`, `workspace.retention_changed`,
+  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`

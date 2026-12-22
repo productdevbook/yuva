@@ -665,7 +665,7 @@ author. A workspace's only owner must hand over ownership or delete the workspac
 The audit log records who changed a workspace's access, credentials and data: who joined, left or
 changed role; invites; API keys and connected apps created or revoked; webhooks and their secrets;
 e-mail channel credentials and keys; e-mail addresses proven or lost; inbox access and deletions; conversations moved to the Trash, restored or deleted; messages removed (`message.redacted`: the conversation, whether it was a message or note, how many files, never the text); contact deletions; exports of
-consent data and analytics; retention changes; whether API keys and assistants may send to customers or schedule broadcasts; and the operator's answers about broadcasts. Each
+consent data, analytics, contacts and broadcast recipients; retention changes; whether API keys and assistants may send to customers or schedule broadcasts; and the operator's answers about broadcasts. Each
 entry has the actor (a member, an API key, a member through a connected app, or the server's command
 line), the action such as `api_key.created`, its target and a few details, and the time. An entry is
 written in the same step as the change.
@@ -676,6 +676,10 @@ operator's digest names it when [`YUVA_OPERATOR_EMAIL`](configuration.md) is set
 
 Settings are recorded as `workspace.renamed`, `workspace.join_role_changed`, `workspace.broadcasts_signoff_policy_changed`
 and `sso_domain.join_changed`, and an export as `audit_log.exported` with the number of entries.
+
+A downloaded contact list is recorded as `contacts.exported` and a broadcast's recipients as
+`broadcast.recipients_exported`, each with `count` (the rows in the file) and `filters` (the names of the filters
+used, never their values), once the file is complete.
 
 Team changes are recorded as `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` and `team.inbox_access_revoked`.

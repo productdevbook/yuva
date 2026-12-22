@@ -22,6 +22,7 @@ import (
 
 const (
 	maxAttributesBytes = 16 << 10
+	maxSetAttributes   = 50
 
 	externalIDToken  = "token"
 	externalIDAPI    = "api"
@@ -207,6 +208,31 @@ func contactAttributes(a *oas.Attributes) ([]byte, error) {
 		return []byte("{}"), nil
 	}
 	b := mustJSON(*a)
+	if len(b) > maxAttributesBytes {
+		return nil, errValidation("attributes must be at most 16 KiB")
+	}
+	return b, nil
+}
+
+func mergeAttributes(stored []byte, set map[string]any) ([]byte, error) {
+	if len(set) > maxSetAttributes {
+		return nil, errValidation("set_attributes takes at most 50 keys")
+	}
+	merged := map[string]json.RawMessage{}
+	if err := json.Unmarshal(stored, &merged); err != nil {
+		return nil, err
+	}
+	for k, v := range set {
+		if !attributeName.MatchString(k) {
+			return nil, errValidation("set_attributes keys are letters, digits, _, . or -, at most 64")
+		}
+		if v == nil {
+			delete(merged, k)
+		} else {
+			merged[k] = mustJSON(v)
+		}
+	}
+	b := mustJSON(merged)
 	if len(b) > maxAttributesBytes {
 		return nil, errValidation("attributes must be at most 16 KiB")
 	}
@@ -517,6 +543,7 @@ func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principa
 	return store.ListContactsParams{
 		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: text, Prefix: prefixQuery(text), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen,
 		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), CreatorID: p.sightCreator(), Attributes: attributes,
+		Blocked: prm.Blocked, Undeliverable: prm.Undeliverable,
 	}, nil
 }
 
@@ -629,7 +656,8 @@ func contactOfListItem(c oas.ContactListItem) oas.Contact {
 
 func (s *Server) GetContactCounts(ctx context.Context, req oas.GetContactCountsRequestObject) (oas.GetContactCountsResponseObject, error) {
 	p := principalFrom(ctx)
-	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId}
+	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId,
+		Blocked: req.Params.Blocked, Undeliverable: req.Params.Undeliverable}
 	arg, err := s.contactFilter(ctx, s.st.Queries, p, prm, attributeFilterPairs(ctx))
 	if err != nil {
 		return nil, plainParamError(err)
@@ -909,6 +937,17 @@ func (s *Server) UpdateContact(ctx context.Context, req oas.UpdateContactRequest
 				return err
 			}
 		}
+		if b.SetAttributes != nil {
+			if b.Attributes != nil {
+				return errValidation("send attributes or set_attributes, not both")
+			}
+			if in.attributes, err = mergeAttributes(cur.Attributes, *b.SetAttributes); err != nil {
+				return err
+			}
+			if err := checkContactFields(ctx, q, p.workspaceID, *b.SetAttributes); err != nil {
+				return err
+			}
+		}
 		if b.Blocked != nil {
 			in.blocked = *b.Blocked
 		}
@@ -942,7 +981,7 @@ func (s *Server) UpdateContact(ctx context.Context, req oas.UpdateContactRequest
 		if err := s.writeContactKeys(ctx, q, events, p.workspaceID, cur.ID, in, b.Emails != nil, b.ExternalIds != nil, !boolOr(b.SkipTriggers, false)); err != nil {
 			return err
 		}
-		if b.Attributes != nil && !boolOr(b.SkipTriggers, false) {
+		if (b.Attributes != nil || b.SetAttributes != nil) && !boolOr(b.SkipTriggers, false) {
 			if err := s.attributesWritten(ctx, q, events, p.workspaceID, cur.ID, nil, cur.Attributes, r.Attributes); err != nil {
 				return err
 			}

@@ -60,7 +60,9 @@ mit `400 field_invalid`.
 ## 3. Kontakte
 
 Ein Kontakt hält seine Werte in `attributes`. Ein Schlüssel mit einem Kontaktfeld wird gegen das Feld
-geprüft; alle anderen Schlüssel bleiben frei.
+geprüft; alle anderen Schlüssel bleiben frei. Um ein Feld zu setzen oder zu leeren, ohne die anderen
+Attribute zu berühren, senden Sie es in [`set_attributes`](contacts.md#6-ein-einzelnes-attribut-ändern);
+`null` leert es.
 
 | Wo | Ein Wert, der nicht passt |
 |---|---|
