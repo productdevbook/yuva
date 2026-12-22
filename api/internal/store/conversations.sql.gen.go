@@ -2309,6 +2309,15 @@ func (q *Queries) LockConversationIDs(ctx context.Context, arg LockConversationI
 	return items, nil
 }
 
+const lockInboxAPIChannel = `-- name: LockInboxAPIChannel :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_api_channel:' || $1::uuid::text, 0))
+`
+
+func (q *Queries) LockInboxAPIChannel(ctx context.Context, inboxID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, lockInboxAPIChannel, inboxID)
+	return err
+}
+
 const lockSpamSender = `-- name: LockSpamSender :exec
 SELECT pg_advisory_xact_lock(hashtextextended('yuva_spam_sender:' || $1::uuid::text || ':' || $2::uuid::text, 0))
 `
