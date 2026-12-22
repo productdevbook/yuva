@@ -386,7 +386,8 @@ class YuvaClient internal constructor(
         session = info
         sessionLanguage = Locale.getDefault().toLanguageTag()
         updates.apply(info.inbox.appUpdate)
-        if (pushJob?.isActive != true) schedulePush()
+        // Unlocked, the registration job can read pushJob before it is assigned and register itself twice.
+        synchronized(pushLock) { if (pushJob?.isActive != true) schedulePush() }
         store.save(
             stored.copy(
                 token = newToken,
