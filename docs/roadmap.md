@@ -878,7 +878,7 @@ Accept: the Accept section of the spec.
 
 ## M48 — Fixes and proof
 
-Status: planned. Design `docs/specs/m48-fixes.md`; 15 items in `backlog.md`, GitHub milestone "M48 · Fixes and proof".
+Status: in progress. Design `docs/specs/m48-fixes.md`; 15 items in `backlog.md`, GitHub milestone "M48 · Fixes and proof".
 
 Everything already shipped is correct, measured and proven on a running server: open bugs, red nightly
 checks, stale versions and unproven Accept lines.
@@ -894,7 +894,7 @@ Accept:
 
 ## M49 — Support workflow
 
-Status: planned. Design `docs/specs/m49-support-workflow.md`; 28 items in `backlog.md`, GitHub milestone "M49 · Support workflow".
+Status: built; the check on a running server is open. Design `docs/specs/m49-support-workflow.md`; 28 items in `backlog.md`, GitHub milestone "M49 · Support workflow".
 
 A support team misses nothing and routes work faster: priority, follow, snooze return, delivery failures,
 numbers, split, transcripts, holidays and export.
@@ -918,7 +918,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M50 — Live chat
 
-Status: in progress. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
+Status: built; the check on a running server is open. Design `docs/specs/m50-live-chat.md`; 26 items in `backlog.md`, GitHub milestone "M50 · Live chat".
 Built in the panel: reply notifications and pre-chat fields on the chat channel page (#313), greetings by language
 on the channel and the inbox (#314), proactive messages on the channel (#315), the
 visitor's latest page in the conversation details (#316).
@@ -930,7 +930,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M51 — Mobile SDKs
 
-Status: planned. Design `docs/specs/m51-mobile-sdks.md`; 16 items in `backlog.md`, GitHub milestone "M51 · Mobile SDKs".
+Status: built; the check on a running server is open. Design `docs/specs/m51-mobile-sdks.md`; 16 items in `backlog.md`, GitHub milestone "M51 · Mobile SDKs".
 
 The Swift and Kotlin SDKs offer what the web widget offers: files, unread badge, e-mail capture, help
 center, What's new and roadmap.
@@ -939,7 +939,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M52 — Contacts, campaigns and reports
 
-Status: planned. Design `docs/specs/m52-contacts-campaigns.md`; 18 items in `backlog.md`, GitHub milestone "M52 · Contacts, campaigns and reports".
+Status: built; the check on a running server is open. Design `docs/specs/m52-contacts-campaigns.md`; 18 items in `backlog.md`, GitHub milestone "M52 · Contacts, campaigns and reports".
 
 Teams manage people and recurring campaigns without leaving Yuva: editing, tags, exports, activity audiences
 and busiest hours.
@@ -948,7 +948,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M53 — Public content
 
-Status: planned. Design `docs/specs/m53-public-content.md`; 11 items in `backlog.md`, GitHub milestone "M53 · Public content".
+Status: built; the check on a running server is open. Design `docs/specs/m53-public-content.md`; 11 items in `backlog.md`, GitHub milestone "M53 · Public content".
 
 Public pages speak the reader's language and feed what readers say back to the team.
 
@@ -956,7 +956,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M54 — Member apps
 
-Status: planned. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
+Status: in progress. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
 
 Members work from native iOS and Android apps with any Yuva server (M10): the server parts first, then the
 apps.
@@ -965,7 +965,7 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 ## M55 — AI agent
 
-Status: planned. Design `docs/specs/m55-ai-agent.md`; 29 items in `backlog.md`, GitHub milestone "M55 · AI agent".
+Status: in progress. Design `docs/specs/m55-ai-agent.md`; 29 items in `backlog.md`, GitHub milestone "M55 · AI agent".
 
 A built-in agent answers customers from the team's help center and documents, or writes drafts for members, and
 hands over to a person when it is unsure or asked. Every workspace connects its own Claude or OpenAI key and pays

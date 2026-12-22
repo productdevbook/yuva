@@ -264,7 +264,8 @@ curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
 - Zaman çizelgesi kimin hangi adrese gönderdiğini gösterir; denetim günlüğü bunu adres olmadan kaydeder.
 - Bir konuşma için saatte en çok 3 döküm gönderilir.
 
-Panelde bunun için henüz bir düğme yok. Sohbet ziyaretçileri dökümü kendileri de isteyebilir:
+Panelde konuşmanın menüsünden **Dökümü e-postayla gönder…** seçeneğini seçin
+([Destek iş akışı](support-workflow.md#döküm-gönderme)). Sohbet ziyaretçileri dökümü kendileri de isteyebilir:
 [Konuşma dökümleri](widget.md#konuşma-dökümleri).
 
 ## Kanal gönderemediğinde

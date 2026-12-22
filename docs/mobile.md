@@ -1,7 +1,7 @@
 # Mobile SDKs
 
 Native SDKs for iOS (SwiftUI) and Android (Jetpack Compose) give your app a conversation list, a
-thread with attachments and a feedback form.
+thread with attachments, a feedback form, your help center, What's new and roadmap, and an unread count.
 
 ## 1. Create an app channel
 
@@ -91,6 +91,25 @@ no push reaches it until the app calls `setPushToken` again. The same calls exis
 The push carries `yuva_conversation_id` like a host-sent one, so `Yuva.handleNotification(...)` opens
 the conversation.
 
+### Unread badge
+
+`client.unread` counts what the user has not read: `messages` is the number of conversations with a reply not
+read, `whatsNew` the number of new [What's new](whats-new.md) entries.
+
+```swift
+Text("\(yuva.unread.messages)")          // observable, updates by itself
+await yuva.unread.refresh()              // when your push arrives
+```
+
+```kotlin
+val messages by yuva.unread.messages.collectAsState()   // StateFlow<Int>
+yuva.unread.refresh()                                   // in a coroutine, when your push arrives
+```
+
+While the app is in the foreground and the user has a session, the count moves live. Reading a count never
+creates a visitor, and `signOut()` sets both to 0. The What's new mark is kept on the device; before the user
+has opened anything, entries of the last 30 days count, and at most 10 are counted.
+
 ## 5. Newsletter subscriptions
 
 Signed-in users can manage [mailing list](lists.md) subscriptions in your app. The session must be
@@ -179,6 +198,8 @@ Good to know:
 | `YuvaConversationsView` | The user's conversations; opens and starts threads. Messages and Feedback as tabs, or one of them alone with `section` (`.messages` / `.feedback`, Kotlin `YuvaConversationsSection.MESSAGES` / `FEEDBACK`); the Feedback section's + opens the feedback form. |
 | `YuvaThreadView` (iOS) | One thread. |
 | `YuvaHelpView` | The inbox's [help center](help-center.md): search, collections and articles. Opens one article with `article` (its id) or a search with `query`. Needs no signed-in user. On Android `onClose` adds a close button. |
+| `YuvaWhatsNewView` | The inbox's [What's new](whats-new.md) entries, newest first; opens one with `entry` (its id). Needs no signed-in user. |
+| `YuvaRoadmapView` | The inbox's [roadmap board](roadmap-board.md): ideas by stage and votes, replies and Suggest; opens one idea with `idea`. Voting and suggesting need an identified user; others are told to sign in, and `onSignInRequired` lets your app start its sign-in. |
 | `YuvaFeedbackView` | Feedback with a category, optional screenshots or files and device details. Takes `screen` and `onDone`. |
 
 Closed conversations show a rating card when the inbox asks for ratings.
@@ -213,8 +234,9 @@ curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
 
 The key needs the scope `inboxes:manage`. While it is off, `setContactEmail` fails with `403`.
 
-`YuvaConversationsView` shows a Help center row above the conversations when the inbox has a published
-[help center](help-center.md) and no `section` is set. People search and read articles in their device's language,
+`YuvaConversationsView` shows rows for Help center, What's new (with its unread count) and Roadmap above the
+conversations, each when the inbox has a published [help center](help-center.md), [What's new](whats-new.md) or
+public [roadmap board](roadmap-board.md), and only while no `section` is set. People search and read articles in their device's language,
 or in the center's when it does not offer that one, and answer "Was this helpful?". "Message us" under an article
 starts a conversation that tells your team which article was read. Articles your team sends as cards open inside
 the app. Links in an article open in the browser, and scripts in it never run.
@@ -289,6 +311,10 @@ If your identity token carries `name`, add **Name** to your app's own manifest a
 | `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` | Send a Yes or No, with the earlier answer as `previous` when it changes, and the result a user opened. Pass the article's own `locale`. |
 | `YuvaMessage.cards` | The articles sent with a message: `title`, `excerpt`, `url` and `articleId`. |
 | `events()` | Live updates (`AsyncStream` / `SharedFlow`). |
+| `unread` | The [unread counts](#unread-badge). |
+| `whatsNew(locale:, cursor:)`, `whatsNewEntry(id:)`, `markWhatsNewSeen(publishedAt)` | Read What's new for your own screens, without a session, and mark it read. |
+| `roadmap()`, `ideas(stage:, query:, sort:, cursor:)`, `idea(id:)` | Read the public roadmap board. |
+| `suggestIdea(title:, body:)`, `replyToIdea(id:, body:)`, `voteIdea(idea, voted:)` | Write on it. They need an identified user (`canJoinRoadmap`), else `403 sign_in_required`. |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter subscriptions of the signed-in user. |
 
 Feedback from your own backend, without the SDK: `POST /v1/feedback` with an API key holding
