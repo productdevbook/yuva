@@ -162,7 +162,7 @@ const styles = `
 const chatIcon = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>`
 const closeIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`
 
-const scriptSrc = document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : ""
+export const scriptSrc = document.currentScript instanceof HTMLScriptElement ? document.currentScript.src : ""
 
 export class YuvaChatElement extends HTMLElement {
   static observedAttributes = [
@@ -178,8 +178,7 @@ export class YuvaChatElement extends HTMLElement {
     "build",
     "client-info",
   ]
-  static loadPanel: () => Promise<PanelModule> = () =>
-    import(/* @vite-ignore */ new URL("yuva-chat.js", scriptSrc || location.href).href)
+  static loadPanel: () => Promise<PanelModule>
 
   #root: ShadowRoot
   #launcher: HTMLButtonElement | null = null
