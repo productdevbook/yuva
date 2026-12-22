@@ -82,8 +82,6 @@ function KindIcon({ ch }: { ch: Channel }) {
 }
 
 function Body({ ch }: { ch: Channel }) {
-  const { canManage } = useSession()
-  if (!canManage) return <ChatSettings channel={ch} />
   return (
     <>
       <StateNote ch={ch} />
@@ -142,8 +140,7 @@ export function ChannelPage() {
   useEffect(() => {
     if (loaded && anchor) document.getElementById(anchor)?.scrollIntoView()
   }, [loaded, anchor])
-  if (ch && (ch.inbox_id !== inboxId || !(canManage || ch.chat)))
-    return <Navigate to={`/settings/inboxes/${inboxId}`} replace />
+  if (!canManage || (ch && ch.inbox_id !== inboxId)) return <Navigate to={`/settings/inboxes/${inboxId}`} replace />
   return (
     <SettingsPage
       part="products"

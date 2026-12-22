@@ -54,7 +54,6 @@ export function InboxRedirect({ from }: { from?: "mail" | "feedback" | "mentions
   if (!from) {
     rename(params, "box", "view")
     rename(params, "inbox_id", "product")
-    rename(params, "message_id", "m")
     params.delete("status")
   }
   const to = apps

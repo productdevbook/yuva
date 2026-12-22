@@ -54,7 +54,6 @@ msgstr "添加附件"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "附件"
 
@@ -119,10 +118,6 @@ msgstr "对话已关闭"
 msgid "Could not load this. Try again."
 msgstr "无法加载，请重试。"
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "无法保存您的信息。请重试。"
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "无法保存您的电子邮件地址。请重试。"
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "性能下降"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "关闭"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "松开即可添加附件"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "电子邮件地址"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "电子邮件地址(选填)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "请输入有效的电子邮件地址。"
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "请输入您的姓名。"
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "团队的更多内容"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "将回复提示音静音"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "新对话"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "新回复"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "路线图"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "保存"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "请登录后与我们聊天。"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "跳过"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "发送"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "尝试次数过多。请稍等片刻后重试。"
 
@@ -487,14 +460,6 @@ msgstr "您:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "您的姓名"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "您的姓名(选填)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

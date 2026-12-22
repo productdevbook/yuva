@@ -1,7 +1,6 @@
 import { Plural, useLingui } from "@lingui/react/macro"
 import { ClockIcon, ExternalLinkIcon } from "lucide-react"
 
-import { ReturnedMark } from "@/components/ReturnedMark"
 import { SlaBadge } from "@/components/SlaBadge"
 import { useContactPresence } from "@/features/contact/queries"
 import { firstName } from "@/features/conversation/actions"
@@ -62,7 +61,6 @@ export function Facts({ waiting, count, compact }: { waiting?: string; count?: n
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2 text-sm text-muted-foreground">
       <span className="shrink-0 font-medium tabular-nums">#{c.number}</span>
-      {c.snooze_returned_at && <ReturnedMark className="px-2.5 leading-7 font-medium" />}
       {waited && (
         <span className={`${pill} border-late/30 bg-late/10 text-late`}>
           <ClockIcon aria-hidden className="size-3.5" />

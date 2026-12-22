@@ -105,7 +105,7 @@ function conditionComplete(c: CondDraft, mail = false) {
     const n = c.value.trim().length
     if (n < MIN_MAIL_TEXT || n > MAX_MAIL_TEXT) return false
   }
-  if (c.field === "contact_email" || (mail && c.field === "subject")) {
+  if (mail && c.field === "subject") {
     const n = c.value.trim().length
     if (n < MIN_MAIL_TEXT || n > MAX_MAIL_TEXT) return false
   }
@@ -164,9 +164,7 @@ export function isComplete(d: Draft, personal = false) {
 }
 
 export function conditionFields(trigger: AutomationTrigger): AutomationConditionField[] {
-  return CONDITION_FIELDS.filter((f) =>
-    trigger === "mail_received" ? f !== "contact_email" : !MAIL_FIELDS.includes(f)
-  )
+  return CONDITION_FIELDS.filter((f) => trigger === "mail_received" || !MAIL_FIELDS.includes(f))
 }
 
 export function actionTypes(trigger: AutomationTrigger, personal: boolean): AutomationActionType[] {

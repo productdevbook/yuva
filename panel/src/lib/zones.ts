@@ -110,13 +110,6 @@ export function dayLabel(date: string, locale: string) {
   return formatter("day", locale, { timeZone: "UTC", dateStyle: "medium" }).format(new Date(Date.UTC(y, m - 1, d)))
 }
 
-export function monthDayLabel(date: string, locale: string) {
-  const [y, m, d] = date.split("-").map(Number)
-  return formatter("day", locale, { timeZone: "UTC", day: "numeric", month: "short" }).format(
-    new Date(Date.UTC(y, m - 1, d))
-  )
-}
-
 export function utcLine(iso: string, locale: string) {
   return formatter("utc", locale, { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(iso))
 }

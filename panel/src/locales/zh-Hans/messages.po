@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} 正在等待回复"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} 给了一次对话差评"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} 在你关注的对话中写了消息"
 
@@ -699,10 +695,6 @@ msgstr "{contact} 的对话推迟结束，已返回"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} 的对话已分配给你"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} 的对话已分配给你的团队"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "已复制 {name}"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "除休息日外，{name}始终视为在线；休息日聊天窗口会显示你不在，自动分配也会暂停。"
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name}仅在以下时段（{zone}）视为在线；其余时间聊天窗口会显示你不在，自动分配也会暂停。"
 
@@ -1885,10 +1873,6 @@ msgstr "{who} 请你批准这次群发。批准后即会排期。"
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} 将 {contact} 的对话分配给了你"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} 将 {contact} 的对话分配给了你的团队"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}关闭了“{title}”"
@@ -2223,17 +2207,9 @@ msgstr "对话计入当前所分配到的团队。一位成员可以属于多个
 msgid "A conversation is assigned to me"
 msgstr "分配给我的对话"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "分配给我的团队的对话"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "对话处于闲置状态"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "对话被评为差评"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "一个工作区最多有 100 条 SLA 策略。请先删除一条。"
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "工作区包含你的团队、收件箱和对话。你是它的所有者,之后可以邀请其他人。"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "一个 ZIP 文件，包含你们保存的有关此人的所有内容。"
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "我关注的对话有动态时"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "添加"
@@ -3039,10 +3010,6 @@ msgstr "添加对文件中所有人都相同的属性，例如他们注册时的
 msgid "Add an e-mail address"
 msgstr "添加邮箱地址"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "请添加邮件渠道，以便回复能送达此地址。"
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "添加渠道"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "为网站添加聊天"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "添加休息日"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "设置新的转发地址后，发往旧地址的邮件会被拒收。"
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "合并后"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "第一条消息之后"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "另一个状态页已在使用此地址。"
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "另一个状态页面已验证此域名。一个名称只能由一个页面占有。"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "另一个团队"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "另一个团队地址"
@@ -4300,10 +4255,6 @@ msgstr "使用该宏发送消息时应用于对话；客服可以先移除任何
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "按你的选择应用；仅保存在此浏览器中。"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "立即生效；之前的对话保持不变。"
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "适用于你所有的工作区和所有设备，以及登录和通知邮件。"
@@ -4458,7 +4409,7 @@ msgstr "关闭后请求评分"
 msgid "Ask for a sign-off"
 msgstr "请求审批"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "离线时请求电子邮件地址"
 
@@ -4470,14 +4421,6 @@ msgstr "要求审核"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "要求修改"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "询问电子邮件"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "询问姓名"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "已分配给你"
 msgid "Assigned to you automatically"
 msgstr "已自动分配给你"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "已分配给你的团队"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "最多 10 个地址；你现在有 {count} 个。"
 msgid "At most 100 characters."
 msgstr "最多 100 个字符。"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "最多 100 个休息日或时段。公共假期不会自动填入。"
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "最多 20 个类别；已移除类别中的反馈会在你保存时移至“其他”。"
@@ -4717,17 +4652,9 @@ msgstr "最多 20 个条件。"
 msgid "At most 200 characters."
 msgstr "最多 200 个字符。"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "每年重复时最多 31 天。"
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "最多 320 个字符；不能选择其他渠道接收的地址。"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "一次最多 366 天。"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "最多 50 个字段。删除字段后，其值会从每个对话中清�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "最多 50 个字段。联系人会将已删除字段的值保留为普通属性。"
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "最多 50 名成员；无法访问该收件箱的成员会被跳过。"
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "返回"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "推迟结束，已返回"
@@ -4940,7 +4863,6 @@ msgstr "差"
 msgid "Bad only"
 msgstr "仅差评"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "差评"
@@ -4976,10 +4898,6 @@ msgstr "此前 {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "目标耗尽前会发出警告，超时后会发出通知：发给已分配的成员，无人分配时发给其团队。"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "第一条消息之前"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "机器人头像"
 msgid "Both"
 msgstr "两者"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "两天都按全天计算，时区为 {zoneName}。"
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "请检查转发地址是否与上面的地址完全一致。"
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "请检查上方字段。"
 
@@ -6010,7 +5926,6 @@ msgstr "时钟将在 {date} 调整；发送时段仍为当地时间 {start}–{e
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "关闭窗口"
 msgid "Closed"
 msgstr "已关闭"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "无论办公时间如何设置都全天休息的日子，例如公共假期；回复时间目标会暂停计时。"
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "在回复前已关闭"
@@ -6084,10 +5995,6 @@ msgstr "已关闭的对话保留 <0>{0} 天</0>。"
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "已关闭的对话会一直保留，直到有人删除。"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "休息日"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "联系人"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "联系人属性"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "联系人电子邮件"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "创建了分析导出"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "创建了一位联系人数据的导出"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "创建了一份对话导出"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "创建者"
@@ -6938,10 +6833,6 @@ msgstr "创建了 API 密钥 {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "创建了自动化规则 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "创建了联系人标签 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7163,7 +7054,6 @@ msgstr "代理人"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7180,7 +7070,6 @@ msgstr "代理人"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7202,7 +7091,6 @@ msgstr "删除 {0}?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7480,7 +7368,6 @@ msgstr "删除你在{name}中的个人邮箱？"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7504,10 +7391,6 @@ msgstr "一个对话已被永久删除"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "删除了一个 DKIM 密钥"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "删除了一份对话导出"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7564,10 +7447,6 @@ msgstr "已删除的团队"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "删除了自动化规则 {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "删除了联系人标签 {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7705,10 +7584,6 @@ msgstr "直接"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "目录(租户)ID,可选"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "停用了指向 {host} 的 Webhook：{reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7923,10 +7798,6 @@ msgstr "故障"
 msgid "Down since {since}"
 msgstr "自 {since} 起宕机"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "下载"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7950,14 +7821,6 @@ msgstr "下载原始邮件(.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "下载被排除的行"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "下载了一位联系人数据的导出"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "下载了一份对话导出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8243,10 +8106,6 @@ msgstr "每行显示消息预览"
 msgid "Each sender gets the message once per absence."
 msgstr "每次外出期间，每位发件人只会收到一次该消息。"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "每位访客都可以将声音静音。"
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "每个都包含其所有消息和备注"
@@ -8289,7 +8148,6 @@ msgstr "更早的会话线程"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8306,7 +8164,6 @@ msgstr "编辑 {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "编辑{name}"
 
@@ -8657,10 +8514,6 @@ msgstr "每一步都已通过。"
 msgid "Every type"
 msgstr "所有类型"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "每年"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8776,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends}已过期"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "{expires} 过期"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "有效期"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "导出"
@@ -8797,15 +8645,6 @@ msgstr "导出所有匹配项（CSV）"
 msgid "Export all matching"
 msgstr "导出所有匹配项"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "导出对话及其消息"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "导出数据"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8814,10 +8653,6 @@ msgstr "导出文件"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "导出一次为 .zip 文件。准备好后 Google 会用邮件发给你链接;邮箱很大时可能需要一天或更久。"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "不带附件导出"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8836,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9086,7 +8920,6 @@ msgstr "触发的告警会让监控失败，已解决的告警会让它恢复。
 msgid "First {shown} shown"
 msgstr "显示前 {shown} 个"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "第一天"
@@ -9198,15 +9031,6 @@ msgstr "未选择或从未读取的文件夹"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml 文件的文件夹、Maildir 或 Proton Mail 的导出:把文件夹放进 .zip 并上传。其文件夹会变成标签。"
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "关注"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "自动关注对话"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "跟随重定向"
@@ -9219,17 +9043,8 @@ msgstr "跟随系统外观"
 msgid "Followed conversations"
 msgstr "关注的对话"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "关注者"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
-msgid "Following"
-msgstr "关注中"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
 msgid "Following"
 msgstr "关注中"
 
@@ -9287,10 +9102,6 @@ msgstr "对于非常大的邮箱,或 Yuva 无法登录的邮箱:使用 Google Ta
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "适用于分配给我的会话，无人分配时适用于我的团队。"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "针对分配给我的对话，或由我最后回复且无人分配的对话。"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9703,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "问候语"
@@ -9921,7 +9732,7 @@ msgstr "有帮助"
 msgid "Hi! Ask us anything."
 msgstr "你好!有问题尽管问我们。"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "你好!有什么可以帮你?"
 
@@ -10161,10 +9972,6 @@ msgstr "离开方式"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "如何发送邮件"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "聊天窗口关闭时，访客如何注意到回复。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10658,14 +10465,9 @@ msgstr "收件箱会截断超过 80 个字符的主题。"
 msgid "Incident"
 msgstr "事件"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "包含附件"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "包含内部备注"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11081,10 +10883,6 @@ msgstr "其文字和文件将被永久删除，对话中会显示是你移除的
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "其值会在后台从每个对话中清除。此操作无法撤销。"
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com 或 example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11417,7 +11215,6 @@ msgstr "最近检查于{checked}；新记录可能需要一段时间才会出现
 msgid "Last checked {last}."
 msgstr "上次检查：{last}。"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "最后一天"
@@ -12989,7 +12786,6 @@ msgstr "我的门票邮件没收到，什么时候能收到？"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13594,10 +13390,6 @@ msgstr "没有检查记录"
 msgid "No checks in this range yet."
 msgstr "此时间范围内还没有检查记录。"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "没有休息日"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "还没有公司"
@@ -14126,10 +13918,6 @@ msgstr "没有其他人阅读此邮箱。"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "其他人看不到它。"
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "还没有人关注此对话"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14722,7 +14510,6 @@ msgstr "通知设置"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "通知"
 
@@ -14771,11 +14558,6 @@ msgstr "通知成员"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "通知订阅者"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "无人负责时通知"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14832,7 +14614,6 @@ msgstr "关"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15114,10 +14895,6 @@ msgstr "只有所有者可以邀请所有者。"
 msgid "Only an owner can make someone an owner."
 msgstr "只有所有者可以将他人设为所有者。"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "只询问匿名访客，且只询问尚不知道的信息。"
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "仅作为联系人，不添加到列表"
@@ -15323,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "只有你的团队可见，在你发布之前它不会更改任何组件。"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "仅团队可见。"
 
@@ -15646,7 +15422,6 @@ msgstr "可选"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16482,7 +16257,6 @@ msgstr "请选择要导入的文件。"
 msgid "Pick the file, or drop it here"
 msgstr "选择文件,或拖到这里"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "请选择第一天和最后一天。"
@@ -16589,10 +16363,6 @@ msgstr "平台"
 msgid "Platforms"
 msgstr "平台"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "收到新回复时播放声音"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "播放声音"
@@ -16674,7 +16444,6 @@ msgstr "偏好设置"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "推荐:提供商轮换证书后,Yuva 会重新读取。"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "准备中"
@@ -18129,10 +17898,6 @@ msgstr "请求正文"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "必填"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18836,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "搜索"
 
@@ -19656,18 +19420,6 @@ msgstr "已从此地址发送 1 条消息"
 msgid "sent a test"
 msgstr "发送了测试"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "发送了对话记录"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "发送了一个对话的记录"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "将对话记录发送到了 {email}"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "发送了一个附件"
@@ -19955,10 +19707,6 @@ msgstr "显示"
 msgid "Show a message when a newer version is out"
 msgstr "有更新的版本时显示消息"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "显示新回复的预览"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "显示动态"
@@ -20112,7 +19860,7 @@ msgstr "在大多数收件箱中显示在主题之后。留空则使用设计自
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "显示在对话开头；最多 500 个字符。聊天渠道可以有自己的问候语。"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "显示在第一条消息之前。留空则使用产品的问候语。"
 
@@ -20879,21 +20627,9 @@ msgstr "SPF 在 {spfDomain} 上通过,而不是发送域名 {from},因此 DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} 的 SPF 已通过。"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "一个对话已被拆分"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "拆分方式"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "从另一个对话拆分而来"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "已将消息拆分到新对话"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21568,7 +21304,6 @@ msgstr "TCP 检查"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22184,10 +21919,6 @@ msgstr "你选择的事件发生时会发送到此地址。"
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "他们在复选框或签名旁看到的原话。"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "服务器上的导出失败了。"
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "导出文件"
@@ -22237,7 +21968,6 @@ msgstr "文件大于 20 MB。请拆分成更小的文件。"
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "文件大于此服务器接受的单个导出文件大小。请拆分导出,或联系服务器运维人员。"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "文件太大。"
@@ -22250,18 +21980,10 @@ msgstr "文件被拒绝。"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "该文件的各部分已被删除。请选择修正后的文件重新上传。"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "这些文件将对所有人删除。"
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "文件超过了一封邮件可携带的 {max}。请移除一些再发送。"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "文件太大。请不带附件导出。"
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22466,7 +22188,6 @@ msgstr "上次检查的测试邮件没有在 10 分钟内返回。请再次检�
 msgid "The last day has already passed."
 msgstr "最后一天已经过去。"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "最后一天早于第一天。"
@@ -23596,7 +23317,6 @@ msgstr "此操作无法撤销；请输入“{name}”确认。"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "此操作无法撤销。"
 
@@ -23756,10 +23476,6 @@ msgstr "这封第一封邮件带有退订链接。"
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "此目标是漏斗的一个步骤。请先把它从漏斗中移除,或删除该漏斗。"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "此问候语有翻译，因此不能为空。"
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24205,10 +23921,6 @@ msgstr "只有你团队邮件的会话串"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "最后一条消息在此日期当天或之后的会话串"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "此工作区已有三个导出正在运行。请等其中一个完成后再试。"
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25181,7 +24893,7 @@ msgstr "使用其他地址"
 msgid "Use at most 200 characters."
 msgstr "最多使用 200 个字符。"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "最多使用 500 个字符。"
 
@@ -25880,10 +25592,6 @@ msgstr "用户从你的应用和页面发送反馈时可以选择的分类"
 msgid "What people wrote"
 msgstr "人们写了什么"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "你会收到哪些通知，在“{label}”中设置。"
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "读者搜索的内容"
@@ -26037,10 +25745,6 @@ msgstr "他们是什么时候同意的?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "讨论重新开放后，你可以用同一个按钮连接。"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "我回复或写备注时"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "变为必需后，受影响的成员需要重新登录，并重新批准其已连接的应用。"
@@ -26050,11 +25754,7 @@ msgstr "变为必需后，受影响的成员需要重新登录，并重新批准
 msgid "When it goes down"
 msgstr "出现故障时"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "对话交给我所在的团队且无人分配时。"
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "无人在线时，窗口会询问把回复发到哪里。"
 
@@ -26094,10 +25794,6 @@ msgstr "当其他人把它分配给你时。"
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "有人在备注中提及我时"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "有人首次登录、加入列表或开始符合某个条件时，会在你选择的延迟之后向其发送一封邮件。"
@@ -26117,10 +25813,6 @@ msgstr "当分配给我的对话，或由我推迟且无人分配的对话推迟
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "到时间后会再次检查条件，不再符合的人会被跳过。你移除的人绝不会收到这封邮件。"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "何时询问"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26277,10 +25969,6 @@ msgstr "谁有多少未处理的对话"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "等待最久的在最上面；团队最近回复过的对话在最下面。{next} {previous} 移动，{enter} 打开。"
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "当对话既没有负责人也没有团队时，目标即将到期或已超时会通知谁。"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "它面向谁?"
@@ -26365,14 +26053,9 @@ msgstr "有待处理对话"
 msgid "With an open conversation · {waiting}"
 msgstr "有未处理对话 · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "含附件"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "含内部备注"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26381,10 +26064,6 @@ msgstr "连同其会话和访客 ID。已连接的应用会收到带 merged_into
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "未选择收件箱和渠道时，适用于所有收件箱和渠道。"
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "如果未选择任何人，将通知所有能访问该收件箱的人。"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26452,7 +26131,6 @@ msgstr "没有自己的主题，将使用{base}主题的语言：{languages}。"
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "没有匿名访客时，只有使用身份令牌登录的用户才能写信。"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "不含附件"
@@ -26568,10 +26246,6 @@ msgstr "改为在聊天或应用中撰写"
 msgid "Write in Markdown…"
 msgstr "用 Markdown 撰写…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "请勿包含空格或逗号。"
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "撰写消息和草稿"
@@ -26662,7 +26336,6 @@ msgstr "是，在文档中"
 msgid "Yesterday"
 msgstr "昨天"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26718,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "你还不在任何工作区中"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "因为你关注了此对话，所以这里的消息、回复和备注都会通知你。"
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "有人提到你或将其分配给你时,会在这里通知你。"
 
@@ -26760,10 +26429,6 @@ msgstr "你可以关闭此标签页并返回应用。"
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "你可以关闭此窗口并回到 {host}。"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "可以关闭此窗口；文件会保留 7 天。"
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26829,10 +26494,6 @@ msgstr "你之前已从此浏览器连接到此站点；窗口稍后会自动关
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "你没有关注任何讨论。你会关注自己发起或回复过的讨论。"
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "你已关注此对话"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "你只会获得一次新密钥。24 小时内,每次投递都带有两个签名,一个用新密钥、一个用旧密钥,这样你可以在不丢失事件的情况下更新接收端。"
@@ -26892,10 +26553,6 @@ msgstr "你已离开{name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "你将立即失去对其对话的访问权限，你在那里的私人草稿会被删除。只有再次受邀才能回来。"
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "你已不再关注此对话"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

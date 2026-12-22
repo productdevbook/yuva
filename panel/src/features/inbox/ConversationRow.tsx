@@ -5,7 +5,6 @@ import { Suspense } from "react"
 import { useIsPhone } from "@/app/frame"
 import { LabelPill } from "@/components/LabelPill"
 import { PersonAvatar } from "@/components/PersonAvatar"
-import { ReturnedMark } from "@/components/ReturnedMark"
 import { SlaBadge } from "@/components/SlaBadge"
 import { Wait } from "@/components/Wait"
 import { Badge } from "@/components/ui/badge"
@@ -159,7 +158,6 @@ export function ConversationRow({
         <>
           {c.pinned_at && <PinIcon className={mark} aria-label={t`Pinned`} />}
           {c.starred && <StarIcon className={mark} aria-label={t`Starred`} />}
-          {c.snooze_returned_at && <ReturnedMark />}
           {c.broadcast_id && <MegaphoneIcon className={mark} aria-label={t`Reply to a broadcast`} />}
           {c.labels.map((id) => {
             const l = labels.find((x) => x.id === id)
@@ -225,7 +223,6 @@ export function ConversationRow({
       }
       phoneSub={
         <>
-          {c.snooze_returned_at && <ReturnedMark icon />}
           {c.sla && !c.trashed_at && <SlaBadge sla={c.sla} />}
           <RowNumber n={c.number} />
           <span className="min-w-0 flex-1 truncate">{snippet}</span>

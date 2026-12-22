@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} जवाब का इंतज़ार कर रहे हैं"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} ने एक बातचीत को खराब रेटिंग दी"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact} ने आपकी फ़ॉलो की गई बातचीत में लिखा"
 
@@ -699,10 +695,6 @@ msgstr "{contact} की बातचीत स्नूज़ से वाप�
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} की बातचीत आपको असाइन की गई"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} की बातचीत आपकी टीम को असाइन की गई"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} कॉपी हो गया"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} बंद दिनों को छोड़कर खुला माना जाता है; उन दिनों चैट विंडो कहती है कि आप दूर हैं और स्वचालित असाइनमेंट रुका रहता है।"
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} केवल नीचे दिए घंटों ({zone}) में खुला माना जाता है; इनके बाहर चैट विंडो कहती है कि आप दूर हैं और स्वचालित असाइनमेंट रुका रहता है।"
 
@@ -1885,10 +1873,6 @@ msgstr "{who} आपसे इस ब्रॉडकास्ट को अन�
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who} ने {contact} की बातचीत आपको असाइन की"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who} ने {contact} की बातचीत आपकी टीम को असाइन की"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who} ने “{title}” बंद किया"
@@ -2223,17 +2207,9 @@ msgstr "बातचीत उसी टीम के लिए गिनी ज
 msgid "A conversation is assigned to me"
 msgstr "एक बातचीत मुझे असाइन है"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "एक बातचीत मेरी टीम को असाइन है"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "बातचीत निष्क्रिय है"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "किसी बातचीत को खराब रेटिंग मिलती है"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "एक कार्यक्षेत्र में अधिकतम
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "वर्कस्पेस में आपकी टीम, इनबॉक्स और बातचीत होती हैं। आप इसके ओनर हैं और बाद में दूसरों को आमंत्रित कर सकते हैं।"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "इस व्यक्ति के बारे में आपके पास मौजूद सब कुछ वाली ZIP फ़ाइल।"
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "मेरी फ़ॉलो की गई बातचीत में 
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "जोड़ें"
@@ -3039,10 +3010,6 @@ msgstr "फ़ाइल में सबके लिए एक जैसी व
 msgid "Add an e-mail address"
 msgstr "ईमेल पता जोड़ें"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "ई-मेल चैनल जोड़ें ताकि जवाब इस पते तक पहुँच सकें।"
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "चैनल जोड़ें"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "अपनी वेबसाइट में चैट जोड़ें"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "बंद दिन जोड़ें"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "नया फ़ॉरवर्डिंग पता बनने क�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "मर्ज करने के बाद"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "पहले संदेश के बाद"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "कोई दूसरा स्टेटस पेज यह पता 
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "किसी दूसरे स्टेटस पेज ने यह डोमेन पहले ही सत्यापित कर लिया है। एक नाम केवल एक पेज रख सकता है।"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "दूसरी टीम"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "दूसरा टीम पता"
@@ -4300,10 +4255,6 @@ msgstr "मैक्रो से संदेश भेजने पर बा�
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "आपके चुनते ही लागू होता है; केवल इसी ब्राउज़र में रखा जाता है।"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "तुरंत लागू होता है; पहले की बातचीत जैसी है वैसी रहती है।"
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "आपके सभी वर्कस्पेस और सभी डिवाइस पर, और साइन-इन व सूचना ईमेल पर लागू होता है।"
@@ -4458,7 +4409,7 @@ msgstr "बंद करने के बाद रेटिंग माँग�
 msgid "Ask for a sign-off"
 msgstr "अनुमोदन माँगें"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ऑफ़लाइन होने पर ई-मेल पता माँगें"
 
@@ -4470,14 +4421,6 @@ msgstr "अनुमोदन माँगें"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "बदलाव माँगें"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "ई-मेल माँगें"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "नाम माँगें"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "आपको सौंपा गया"
 msgid "Assigned to you automatically"
 msgstr "आपको अपने-आप सौंपा गया"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "आपकी टीम को सौंपा गया"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "अधिकतम 10 पते; अभी आपके पास {count
 msgid "At most 100 characters."
 msgstr "अधिकतम 100 अक्षर।"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "अधिकतम 100 बंद दिन या अवधियाँ। सार्वजनिक छुट्टियाँ अपने आप नहीं जुड़तीं।"
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "अधिकतम 20 श्रेणियाँ; हटाई गई श्रेणी का फ़ीडबैक सहेजने पर अन्य में चला जाता है।"
@@ -4717,17 +4652,9 @@ msgstr "अधिकतम 20 शर्तें।"
 msgid "At most 200 characters."
 msgstr "अधिकतम 200 अक्षर।"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "हर साल दोहराए जाने पर अधिकतम 31 दिन।"
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "अधिकतम 320 अक्षर; जिस पते पर कोई और चैनल मेल पाता है, उसे चुना नहीं जा सकता।"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "एक बार में अधिकतम 366 दिन।"
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "अधिकतम 50 फ़ील्ड। हटाए गए फ़�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "अधिकतम 50 फ़ील्ड। कॉन्टैक्ट हटाए गए फ़ील्ड के मान सामान्य एट्रिब्यूट के रूप में रखते हैं।"
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "अधिकतम 50 सदस्य; जिसकी इनबॉक्स तक पहुँच नहीं है, उसे छोड़ दिया जाता है।"
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "वापस"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "स्नूज़ से वापस"
@@ -4940,7 +4863,6 @@ msgstr "खराब"
 msgid "Bad only"
 msgstr "सिर्फ़ खराब"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "खराब रेटिंग"
@@ -4976,10 +4898,6 @@ msgstr "{0} से पहले"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "लक्ष्य खत्म होने से पहले चेतावनी जाती है, और चूकने पर सूचना: असाइन किए गए सदस्य को, या किसी को असाइन न होने पर उनकी टीम को।"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "पहले संदेश से पहले"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "बॉट की तस्वीर"
 msgid "Both"
 msgstr "दोनों"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "दोनों दिन पूरे गिने जाते हैं, समय क्षेत्र {zoneName} में।"
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "जाँचें कि फ़ॉरवर्डिंग का पता ठीक वही है जो ऊपर है।"
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "ऊपर के फ़ील्ड जाँचें।"
 
@@ -6010,7 +5926,6 @@ msgstr "घड़ियाँ {date} को बदलती हैं; घंट
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "विंडो बंद करें"
 msgid "Closed"
 msgstr "बंद"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "कार्यालय समय कुछ भी हो, पूरे दिन बंद, जैसे सार्वजनिक छुट्टियाँ; जवाब के समय के लक्ष्य रुके रहते हैं।"
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "जवाब से पहले बंद हुई"
@@ -6084,10 +5995,6 @@ msgstr "बंद बातचीतें <0>{0} दिन</0> तक रखी
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "बंद बातचीतें तब तक रखी जाती हैं जब तक कोई उन्हें हटा न दे।"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "बंद दिन"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "कॉन्टैक्ट"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "संपर्क का एट्रिब्यूट"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "कॉन्टैक्ट का ई-मेल"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "एक विश्लेषण एक्सपोर्ट बनाया"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "एक संपर्क के डेटा का एक्सपोर्ट बनाया"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "बातचीत का एक्सपोर्ट बनाया"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "बनाने वाले"
@@ -6938,10 +6833,6 @@ msgstr "API कुंजी {name} बनाई"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "ऑटोमेशन नियम {name} बनाया"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "संपर्क टैग {name} बनाया"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7163,7 +7054,6 @@ msgstr "प्रतिनिधि"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7180,7 +7070,6 @@ msgstr "प्रतिनिधि"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7202,7 +7091,6 @@ msgstr "{0} हटाएँ?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7480,7 +7368,6 @@ msgstr "{name} में अपने निजी मेलबॉक्स ह�
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7504,10 +7391,6 @@ msgstr "एक बातचीत हमेशा के लिए हटा द
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "एक DKIM कुंजी हटाई"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "बातचीत का एक्सपोर्ट हटाया"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7564,10 +7447,6 @@ msgstr "हटाई गई टीम"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "ऑटोमेशन नियम {name} हटाया"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "संपर्क टैग {name} हटाया"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7705,10 +7584,6 @@ msgstr "सीधा"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, वैकल्पिक"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} का वेबहुक बंद किया: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7923,10 +7798,6 @@ msgstr "बंद"
 msgid "Down since {since}"
 msgstr "{since} से बंद"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "डाउनलोड"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7950,14 +7821,6 @@ msgstr "मूल ई-मेल डाउनलोड करें (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "छोड़ी गई पंक्तियाँ डाउनलोड करें"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "एक संपर्क के डेटा का एक्सपोर्ट डाउनलोड किया"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "बातचीत का एक्सपोर्ट डाउनलोड किया"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8243,10 +8106,6 @@ msgstr "हर पंक्ति संदेश का पूर्वाव�
 msgid "Each sender gets the message once per absence."
 msgstr "हर भेजने वाले को एक अनुपस्थिति में संदेश एक बार मिलता है।"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "हर विज़िटर आवाज़ बंद कर सकता है।"
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "हर एक अपने सभी संदेशों और नोट के साथ"
@@ -8289,7 +8148,6 @@ msgstr "पुराना थ्रेड"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8306,7 +8164,6 @@ msgstr "{0} बदलें"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} बदलें"
 
@@ -8657,10 +8514,6 @@ msgstr "हर चरण सफल रहा।"
 msgid "Every type"
 msgstr "हर प्रकार"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "हर साल"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8776,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} को खत्म हुआ"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "समाप्ति: {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "समाप्ति"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "एक्सपोर्ट"
@@ -8797,15 +8645,6 @@ msgstr "सभी मेल खाते नतीजे एक्सपोर�
 msgid "Export all matching"
 msgstr "सभी मेल खाते नतीजे एक्सपोर्ट करें"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "बातचीत को उनके संदेशों के साथ एक्सपोर्ट करें"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "डेटा एक्सपोर्ट करें"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8814,10 +8653,6 @@ msgstr "एक्सपोर्ट फ़ाइल"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "एक बार .zip फ़ाइल के रूप में एक्सपोर्ट करें। तैयार होने पर Google आपको लिंक मेल करता है; बड़े मेलबॉक्स के लिए इसमें एक दिन या ज़्यादा लग सकता है।"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "अटैचमेंट के बिना एक्सपोर्ट करें"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8836,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9086,7 +8920,6 @@ msgstr "सक्रिय अलर्ट मॉनिटर को विफ�
 msgid "First {shown} shown"
 msgstr "पहले {shown} दिखाए गए"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "पहला दिन"
@@ -9198,15 +9031,6 @@ msgstr "फ़ोल्डर जो चुने नहीं गए या क
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml फ़ाइलों के फ़ोल्डर, Maildir या Proton Mail का एक्सपोर्ट: फ़ोल्डर को .zip में रखें और अपलोड करें। इसके फ़ोल्डर लेबल बन जाते हैं।"
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "फ़ॉलो करें"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "बातचीत अपने आप फ़ॉलो करें"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "रीडायरेक्ट का पालन करें"
@@ -9219,17 +9043,8 @@ msgstr "सिस्टम की दिखावट के अनुसार �
 msgid "Followed conversations"
 msgstr "फ़ॉलो की गई बातचीत"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "फ़ॉलोअर"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
-msgid "Following"
-msgstr "फ़ॉलो कर रहे हैं"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
 msgid "Following"
 msgstr "फ़ॉलो कर रहे हैं"
 
@@ -9287,10 +9102,6 @@ msgstr "बहुत बड़े मेलबॉक्स के लिए, य
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "मुझे सौंपी गई बातचीत के लिए, या मेरी टीम के लिए जब किसी को न सौंपी गई हो।"
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "मुझे सौंपी गई बातचीत के लिए, या जहाँ आखिरी जवाब मेरा था और किसी को न सौंपी गई हो।"
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9703,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "अभिवादन"
@@ -9921,7 +9732,7 @@ msgstr "उपयोगी"
 msgid "Hi! Ask us anything."
 msgstr "नमस्ते! हमसे कुछ भी पूछें।"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "नमस्ते! हम कैसे मदद करें?"
 
@@ -10161,10 +9972,6 @@ msgstr "वे कैसे गए"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "मेल कैसे भेजें"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "चैट विंडो बंद होने पर विज़िटर को जवाब का पता कैसे चलता है।"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10658,14 +10465,9 @@ msgstr "इनबॉक्स 80 अक्षरों से लंबे व�
 msgid "Incident"
 msgstr "घटना"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "अटैचमेंट शामिल करें"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "आंतरिक नोट शामिल करें"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11081,10 +10883,6 @@ msgstr "इसका टेक्स्ट और फ़ाइलें हम�
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "इसके मान पृष्ठभूमि में हर बातचीत से साफ़ कर दिए जाते हैं। इसे पहले जैसा नहीं किया जा सकता।"
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com या example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11417,7 +11215,6 @@ msgstr "आख़िरी जाँच {checked}; नया रिकॉर्�
 msgid "Last checked {last}."
 msgstr "आख़िरी जाँच {last}।"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "आखिरी दिन"
@@ -12989,7 +12786,6 @@ msgstr "मेरा टिकट ईमेल नहीं आया; कब �
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13594,10 +13390,6 @@ msgstr "कोई जाँच नहीं"
 msgid "No checks in this range yet."
 msgstr "इस अवधि में अभी कोई जाँच नहीं।"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "कोई बंद दिन नहीं"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "अभी कोई कंपनी नहीं"
@@ -14126,10 +13918,6 @@ msgstr "इस मेलबॉक्स को कोई और नहीं प
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "इसे और कोई नहीं देखता।"
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "इस बातचीत को कोई फ़ॉलो नहीं कर रहा"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14722,7 +14510,6 @@ msgstr "सूचना सेटिंग"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "नोटिफ़िकेशन"
 
@@ -14771,11 +14558,6 @@ msgstr "सदस्य को सूचित करें"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "सब्सक्राइबर को सूचित करें"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "ज़िम्मेदार व्यक्ति न होने पर सूचित करें"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14832,7 +14614,6 @@ msgstr "बंद"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15114,10 +14895,6 @@ msgstr "ओनर को केवल कोई ओनर आमंत्रि�
 msgid "Only an owner can make someone an owner."
 msgstr "किसी को ओनर केवल कोई ओनर बना सकता है।"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "सिर्फ़ अनाम विज़िटर से पूछा जाता है, और सिर्फ़ वही जो अभी पता नहीं है।"
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "केवल लोगों के रूप में, उन्हें किसी सूची में जोड़े बिना"
@@ -15323,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "इसे केवल आपकी टीम देखती है, और प्रकाशित करने तक यह किसी कॉम्पोनेंट को नहीं बदलता।"
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "केवल आपकी टीम को दिखता है।"
 
@@ -15646,7 +15422,6 @@ msgstr "वैकल्पिक"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16482,7 +16257,6 @@ msgstr "इम्पोर्ट करने की फ़ाइल चुन�
 msgid "Pick the file, or drop it here"
 msgstr "फ़ाइल चुनें, या यहाँ छोड़ें"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "पहला और आखिरी दिन चुनें।"
@@ -16589,10 +16363,6 @@ msgstr "प्लेटफ़ॉर्म"
 msgid "Platforms"
 msgstr "प्लेटफ़ॉर्म"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "नए जवाबों पर आवाज़ बजाएँ"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "आवाज़ बजाएँ"
@@ -16674,7 +16444,6 @@ msgstr "पसंद"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "पसंदीदा: प्रोवाइडर के सर्टिफ़िकेट बदलने पर Yuva इसे फिर से पढ़ता है।"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "तैयारी हो रही है"
@@ -18129,10 +17898,6 @@ msgstr "रिक्वेस्ट बॉडी"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "ज़रूरी"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18836,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "खोजें"
 
@@ -19656,18 +19420,6 @@ msgstr "इस पते से 1 संदेश भेजा गया"
 msgid "sent a test"
 msgstr "टेस्ट भेजा"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "बातचीत की प्रतिलिपि भेजी"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "एक बातचीत की प्रतिलिपि भेजी गई"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "{email} पर बातचीत की प्रतिलिपि भेजी"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "अटैचमेंट भेजा"
@@ -19955,10 +19707,6 @@ msgstr "दिखाएँ"
 msgid "Show a message when a newer version is out"
 msgstr "नया वर्शन आने पर संदेश दिखाएँ"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "नए जवाबों की झलक दिखाएँ"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "गतिविधि दिखाएँ"
@@ -20112,7 +19860,7 @@ msgstr "ज़्यादातर इनबॉक्स में विषय
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "बातचीत की शुरुआत में दिखता है; अधिकतम 500 अक्षर। चैट चैनल का अपना भी हो सकता है।"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "पहले संदेश से पहले दिखता है। खाली होने पर उत्पाद का अभिवादन दिखता है।"
 
@@ -20879,21 +20627,9 @@ msgstr "SPF {spfDomain} के लिए पास होता है, भे�
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} के लिए पास होता है।"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "एक बातचीत विभाजित की गई"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "इसके अनुसार बाँटें"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "दूसरी बातचीत से अलग की गई"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "संदेश नई बातचीत में अलग किए गए"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21568,7 +21304,6 @@ msgstr "TCP जाँच"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22184,10 +21919,6 @@ msgstr "आपके चुने इवेंट होते ही इस प
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "चेकबॉक्स या हस्ताक्षर के पास उन्होंने जो ठीक-ठीक शब्द देखे।"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "एक्सपोर्ट सर्वर पर विफल रहा।"
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "एक्सपोर्ट फ़ाइल"
@@ -22237,7 +21968,6 @@ msgstr "फ़ाइल 20 MB से बड़ी है। उसे छोट�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "फ़ाइल एक एक्सपोर्ट फ़ाइल के लिए इस सर्वर की सीमा से बड़ी है। एक्सपोर्ट को बाँटें, या सर्वर के ऑपरेटर से पूछें।"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "फ़ाइल बहुत बड़ी है।"
@@ -22250,18 +21980,10 @@ msgstr "फ़ाइल अस्वीकार की गई।"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "फ़ाइल के हिस्से हटा दिए गए। अपलोड करने के लिए सुधारी हुई फ़ाइल चुनें।"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "फ़ाइलें सबके लिए हट गई हैं।"
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "फ़ाइलें एक ईमेल की {max} की सीमा से बड़ी हैं। भेजने के लिए कुछ हटाएँ।"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "फ़ाइलें बहुत बड़ी हैं। अटैचमेंट के बिना एक्सपोर्ट करें।"
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22466,7 +22188,6 @@ msgstr "पिछली जाँच का टेस्ट मेल 10 मि�
 msgid "The last day has already passed."
 msgstr "आखिरी दिन बीत चुका है।"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "आखिरी दिन पहले दिन से पहले है।"
@@ -23596,7 +23317,6 @@ msgstr "इसे पूर्ववत नहीं किया जा सक�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "इसे पूर्ववत नहीं किया जा सकता।"
 
@@ -23756,10 +23476,6 @@ msgstr "इस पहले मेल में सदस्यता रद्�
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "यह गोल फ़नल का एक चरण है। पहले इसे फ़नल से निकालें, या फ़नल हटाएँ।"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "इस अभिवादन के अनुवाद मौजूद हैं, इसलिए इसे खाली नहीं छोड़ा जा सकता।"
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24205,10 +23921,6 @@ msgstr "केवल आपकी टीम के मेल वाले थ्
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "वे थ्रेड जिनका आख़िरी संदेश इस तारीख़ को या उसके बाद है"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "इस वर्कस्पेस में तीन एक्सपोर्ट पहले से चल रहे हैं। एक के खत्म होने पर फिर कोशिश करें।"
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25181,7 +24893,7 @@ msgstr "दूसरा पता इस्तेमाल करें"
 msgid "Use at most 200 characters."
 msgstr "अधिकतम 200 अक्षर इस्तेमाल करें।"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "अधिकतम 500 अक्षर इस्तेमाल करें।"
 
@@ -25880,10 +25592,6 @@ msgstr "आपके ऐप और पेज से फ़ीडबैक भे
 msgid "What people wrote"
 msgstr "लोगों ने क्या लिखा"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "इनसे आप तक क्या पहुँचे, यह “{label}” में तय होता है।"
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "पाठक क्या खोजते हैं"
@@ -26037,10 +25745,6 @@ msgstr "वे कब सहमत हुए?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "चर्चाएँ फिर खुलने पर आप उसी बटन से जुड़ सकते हैं।"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "जब मैं जवाब दूँ या नोट लिखूँ"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "ज़रूरी होने पर शामिल सदस्य फिर साइन इन करते हैं और अपने जुड़े ऐप फिर मंज़ूर करते हैं।"
@@ -26050,11 +25754,7 @@ msgstr "ज़रूरी होने पर शामिल सदस्य �
 msgid "When it goes down"
 msgstr "जब बंद हो"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "जब यह मेरी किसी टीम को दी जाए और किसी को न सौंपी गई हो।"
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "जब कोई उपलब्ध नहीं होता, विंडो पूछती है कि जवाब कहाँ भेजें।"
 
@@ -26094,10 +25794,6 @@ msgstr "जब कोई और इसे आपको असाइन करत
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "जब कोई मुझे नोट में मेंशन करे"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "जब कोई पहली बार साइन इन करता है, किसी लिस्ट में जुड़ता है या किसी शर्त से मेल खाने लगता है, आपके चुने विलंब के बाद उसे एक ईमेल जाता है।"
@@ -26117,10 +25813,6 @@ msgstr "जब मुझे सौंपी गई बातचीत का स
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "समय आने पर शर्तें फिर जाँची जाती हैं और जो अब मेल नहीं खाता उसे छोड़ दिया जाता है। जिसे आप हटाते हैं उसे यह ईमेल कभी नहीं जाता।"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "कब पूछें"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26277,10 +25969,6 @@ msgstr "किसके पास कितनी खुली बातची�
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "जिसने सबसे ज़्यादा इंतज़ार किया वह ऊपर है; जिन बातचीत का जवाब टीम ने सबसे हाल में दिया वे नीचे हैं। चलने के लिए {next} {previous}, खोलने के लिए {enter}।"
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "जब बातचीत का न कोई ज़िम्मेदार व्यक्ति हो और न टीम, तब लक्ष्य की समय-सीमा पास आने या चूकने की सूचना किसे मिले।"
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "यह किसके लिए है?"
@@ -26365,14 +26053,9 @@ msgstr "खुली बातचीत के साथ"
 msgid "With an open conversation · {waiting}"
 msgstr "खुली बातचीत वाले · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "अटैचमेंट सहित"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "आंतरिक नोट सहित"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26381,10 +26064,6 @@ msgstr "इसके सेशन और विज़िटर आईडी क�
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "कोई इनबॉक्स या चैनल न चुना हो तो यह सभी में लागू होता है।"
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "किसी को न चुनने पर इनबॉक्स तक पहुँच वाले हर व्यक्ति को सूचना मिलती है।"
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26452,7 +26131,6 @@ msgstr "अपना विषय न होने से इन्हें {ba
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "अनाम विज़िटर न हों तो केवल आइडेंटिटी टोकन से साइन इन यूज़र ही लिख सकते हैं।"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "अटैचमेंट के बिना"
@@ -26568,10 +26246,6 @@ msgstr "इसके बजाय चैट या ऐप में लिखे
 msgid "Write in Markdown…"
 msgstr "Markdown में लिखें…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "इसे बिना खाली जगह या अल्पविराम के लिखें।"
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "संदेश और ड्राफ़्ट लिखें"
@@ -26662,7 +26336,6 @@ msgstr "हाँ, दस्तावेज़ों में"
 msgid "Yesterday"
 msgstr "कल"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26718,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "आप अभी किसी वर्कस्पेस में नहीं हैं"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "आपको यहाँ संदेशों, जवाबों और नोट की सूचना मिलती है क्योंकि आप इस बातचीत को फ़ॉलो करते हैं।"
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "जब कोई आपको मेंशन करता है या इसे आपको असाइन करता है तो आपको यहाँ सूचना मिलती है।"
 
@@ -26760,10 +26429,6 @@ msgstr "आप यह टैब बंद करके ऐप पर लौट �
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "आप यह विंडो बंद करके {host} पर लौट सकते हैं।"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "आप इसे बंद कर सकते हैं; फ़ाइल 7 दिन रहती है।"
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26829,10 +26494,6 @@ msgstr "आप पहले इस ब्राउज़र से इस सा
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "आप कोई चर्चा फ़ॉलो नहीं करते। आप वे फ़ॉलो करते हैं जो आप शुरू करते हैं या जिनमें जवाब देते हैं।"
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "आप इस बातचीत को फ़ॉलो कर रहे हैं"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "आपको नया सीक्रेट एक बार मिलता है। 24 घंटे तक हर डिलीवरी दो सिग्नेचर के साथ आती है, एक नए और एक पुराने सीक्रेट से, ताकि आप इवेंट खोए बिना अपना रिसीवर अपडेट कर सकें।"
@@ -26892,10 +26553,6 @@ msgstr "आपने {name} छोड़ दिया"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "आपकी वहाँ की बातचीत तक पहुँच तुरंत खत्म हो जाती है और वहाँ के आपके निजी ड्राफ़्ट हटा दिए जाते हैं। आप तभी लौट सकते हैं जब कोई आपको फिर आमंत्रित करे।"
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "आप अब इस बातचीत को फ़ॉलो नहीं कर रहे हैं"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

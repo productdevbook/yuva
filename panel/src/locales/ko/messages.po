@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact}님이 답장을 기다리고 있습니다"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact}님이 대화를 나쁨으로 평가했습니다"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact}님이 팔로우 중인 대화에 메시지를 보냈습니다"
 
@@ -699,10 +695,6 @@ msgstr "{contact}님의 대화가 다시 알림에서 돌아왔습니다"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact}님의 대화가 나에게 배정되었습니다"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact}님의 대화가 내 팀에 배정되었습니다"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name}을(를) 복사했습니다"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name}은(는) 휴무일을 제외하고 운영 중으로 집계됩니다. 휴무일에는 채팅 창에 부재 중이라고 표시되고 자동 배정이 대기합니다."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name}은(는) 아래 시간대({zone})에만 운영 중으로 집계됩니다. 그 외 시간에는 채팅 창에 부재 중이라고 표시되고 자동 배정이 대기합니다."
 
@@ -1885,10 +1873,6 @@ msgstr "{who}님이 이 일괄 발송의 승인을 요청합니다. 승인하면
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who}님이 {contact}님의 대화를 나에게 배정했습니다"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who}님이 {contact}님의 대화를 내 팀에 배정했습니다"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}님이 “{title}”을(를) 종료했습니다"
@@ -2223,17 +2207,9 @@ msgstr "대화는 현재 배정된 팀의 집계에 포함됩니다. 멤버는 �
 msgid "A conversation is assigned to me"
 msgstr "나에게 배정된 대화"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "내 팀에 배정된 대화"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "대화가 비활성 상태일 때"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "대화가 나쁨으로 평가됨"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "워크스페이스에는 SLA 정책을 최대 100개까지 만들 수 �
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "워크스페이스에는 팀, 받은 편지함, 대화가 들어 있습니다. 당신이 소유자이며 나중에 다른 사람을 초대할 수 있습니다."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "이 사람에 대해 보관 중인 모든 내용을 담은 ZIP 파일입니다."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "팔로우 중인 대화에 활동이 있을 때"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "추가"
@@ -3039,10 +3010,6 @@ msgstr "파일의 모든 사람에게 같은 속성(예: 가입한 행사)을 �
 msgid "Add an e-mail address"
 msgstr "이메일 주소 추가"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "답장이 이 주소에 도착할 수 있도록 이메일 채널을 추가하세요."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "채널 추가"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "웹사이트에 채팅 추가"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "휴무일 추가"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "새 전달 주소를 설정하면 이전 주소로 온 메일은 거부�
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "병합 후"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "첫 메시지 뒤"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "다른 상태 페이지가 이미 이 주소를 사용하고 있습니�
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "다른 상태 페이지가 이미 이 도메인을 확인했습니다. 하나의 이름은 한 페이지만 보유할 수 있습니다."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "다른 팀"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "다른 팀 주소"
@@ -4300,10 +4255,6 @@ msgstr "매크로로 메시지를 보낼 때 대화에 적용되며, 상담원�
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "선택하는 즉시 적용되며, 이 브라우저에만 저장됩니다."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "바로 적용되며, 이전 대화는 그대로 유지됩니다."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "모든 워크스페이스와 모든 기기, 로그인 및 알림 이메일에 적용됩니다."
@@ -4458,7 +4409,7 @@ msgstr "종료 후 평가 요청"
 msgid "Ask for a sign-off"
 msgstr "승인 요청"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "오프라인일 때 이메일 주소 요청"
 
@@ -4470,14 +4421,6 @@ msgstr "승인 요청"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "수정 요청"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "이메일 요청"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "이름 요청"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "나에게 배정됨"
 msgid "Assigned to you automatically"
 msgstr "나에게 자동으로 배정됨"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "내 팀에 배정됨"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "주소는 최대 10개이며 현재 {count}개입니다."
 msgid "At most 100 characters."
 msgstr "최대 100자입니다."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "휴무일 또는 기간은 최대 100개입니다. 공휴일은 자동으로 채워지지 않습니다."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "카테고리는 최대 20개이며, 삭제한 카테고리의 피드백은 저장할 때 기타로 이동합니다."
@@ -4717,17 +4652,9 @@ msgstr "조건은 최대 20개입니다."
 msgid "At most 200 characters."
 msgstr "최대 200자입니다."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "매년 반복하는 경우 최대 31일입니다."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "최대 320자이며, 다른 채널이 받는 주소는 선택할 수 없습니다."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "한 번에 최대 366일입니다."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "필드는 최대 50개입니다. 삭제한 필드의 값은 모든 대�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "필드는 최대 50개입니다. 연락처는 삭제한 필드의 값을 일반 속성으로 유지합니다."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "최대 50명이며, 받은 편지함에 접근할 수 없는 멤버는 건너뜁니다."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "뒤로"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "다시 알림에서 돌아옴"
@@ -4940,7 +4863,6 @@ msgstr "나쁨"
 msgid "Bad only"
 msgstr "나쁨만"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "나쁜 평가"
@@ -4976,10 +4898,6 @@ msgstr "{0} 이전"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "목표가 소진되기 전에 경고가, 초과되면 알림이 배정된 멤버에게 발송되며, 배정된 사람이 없으면 해당 팀에게 발송됩니다."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "첫 메시지 전"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "봇 사진"
 msgid "Both"
 msgstr "둘 다"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "두 날 모두 하루 전체가 포함됩니다(시간대: {zoneName})."
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "전달 주소가 위의 주소와 정확히 같은지 확인하세요."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "위 필드를 확인하세요."
 
@@ -6010,7 +5926,6 @@ msgstr "{date}에 시계가 바뀝니다. 발송 시간은 현지 시간으로 {
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "창 닫기"
 msgid "Closed"
 msgstr "종료됨"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "공휴일처럼 근무 시간과 관계없이 종일 쉬는 날입니다. 응답 시간 목표는 대기합니다."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "답변 전에 종료됨"
@@ -6084,10 +5995,6 @@ msgstr "종료된 대화는 <0>{0}일</0>간 보관됩니다."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "종료된 대화는 누군가 삭제할 때까지 보관됩니다."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "휴무일"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "연락처"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "연락처 속성"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "연락처 이메일"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,14 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "분석 내보내기를 만들었습니다"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 만들었습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "대화 내보내기를 만들었습니다"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "만든 사람"
@@ -6938,10 +6833,6 @@ msgstr "API 키 {name}을(를) 만들었습니다"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 만들었습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 만들었습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7163,7 +7054,6 @@ msgstr "대리인"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7180,7 +7070,6 @@ msgstr "대리인"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7202,7 +7091,6 @@ msgstr "{0}을(를) 삭제할까요?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7480,7 +7368,6 @@ msgstr "{name}의 개인 메일함을 삭제할까요?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7504,10 +7391,6 @@ msgstr "대화가 영구적으로 삭제되었습니다"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "DKIM 키를 삭제했습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "대화 내보내기를 삭제했습니다"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7564,10 +7447,6 @@ msgstr "삭제된 팀"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "자동화 규칙 {name}을(를) 삭제했습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "연락처 태그 {name}을(를) 삭제했습니다"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7705,10 +7584,6 @@ msgstr "직접"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "디렉터리(테넌트) ID(선택)"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host}(으)로 가는 웹훅을 비활성화했습니다: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7923,10 +7798,6 @@ msgstr "다운"
 msgid "Down since {since}"
 msgstr "{since}부터 중단됨"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "다운로드"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7950,14 +7821,6 @@ msgstr "원본 이메일(.eml) 다운로드"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "제외된 행 다운로드"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "연락처 데이터의 내보내기를 다운로드했습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "대화 내보내기를 다운로드했습니다"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8243,10 +8106,6 @@ msgstr "각 행에 메시지 미리보기가 표시됩니다"
 msgid "Each sender gets the message once per absence."
 msgstr "보낸 사람마다 부재 기간에 한 번만 메시지를 받습니다."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "방문자마다 소리를 끌 수 있습니다."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "각각 모든 메시지와 메모 포함"
@@ -8289,7 +8148,6 @@ msgstr "이전 스레드"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8306,7 +8164,6 @@ msgstr "{0} 편집"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "{name} 편집"
 
@@ -8657,10 +8514,6 @@ msgstr "모든 단계를 통과했습니다."
 msgid "Every type"
 msgstr "모든 유형"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "매년"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8776,15 +8629,10 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} 만료됨"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "{expires}에 만료"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "만료"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "내보내기"
@@ -8797,15 +8645,6 @@ msgstr "일치하는 항목 모두 내보내기(CSV)"
 msgid "Export all matching"
 msgstr "일치하는 항목 모두 내보내기"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "대화와 메시지 내보내기"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "데이터 내보내기"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8814,10 +8653,6 @@ msgstr "내보내기 파일"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip 파일로 한 번 내보내세요. 준비되면 Google이 링크를 메일로 보내 주며, 큰 메일함은 하루 이상 걸릴 수 있습니다."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "첨부 파일 없이 내보내기"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8836,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9086,7 +8920,6 @@ msgstr "발생한 알림은 모니터를 다운시키고 해결된 알림은 복
 msgid "First {shown} shown"
 msgstr "처음 {shown}개 표시"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "첫 번째 날"
@@ -9198,15 +9031,6 @@ msgstr "선택하지 않았거나 읽지 않은 폴더"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml 파일 폴더, Maildir 또는 Proton Mail 내보내기: 폴더를 .zip으로 묶어 업로드하세요. 폴더는 레이블이 됩니다."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "팔로우"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "대화 자동 팔로우"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "리디렉션 따라가기"
@@ -9219,17 +9043,8 @@ msgstr "시스템 모양 따르기"
 msgid "Followed conversations"
 msgstr "팔로우 중인 대화"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "팔로워"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
-msgid "Following"
-msgstr "팔로우 중"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
 msgid "Following"
 msgstr "팔로우 중"
 
@@ -9287,10 +9102,6 @@ msgstr "매우 큰 메일함이나 Yuva가 로그인할 수 없는 메일함에�
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "나에게 배정된 대화, 또는 아무도 배정되지 않은 경우 내 팀의 대화에 해당합니다."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "나에게 배정된 대화 또는 담당자가 없고 내가 마지막으로 답장한 대화가 대상입니다."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9703,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "인사말"
@@ -9921,7 +9732,7 @@ msgstr "도움이 됨"
 msgid "Hi! Ask us anything."
 msgstr "안녕하세요! 무엇이든 물어보세요."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "안녕하세요! 무엇을 도와드릴까요?"
 
@@ -10161,10 +9972,6 @@ msgstr "떠난 방식"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "메일 보내는 방법"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "채팅 창이 닫혀 있을 때 방문자가 답장을 알아차리는 방법입니다."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10658,14 +10465,9 @@ msgstr "받은 편지함은 80자를 넘는 제목을 잘라냅니다."
 msgid "Incident"
 msgstr "인시던트"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "첨부 파일 포함"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "내부 메모 포함"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11081,10 +10883,6 @@ msgstr "텍스트와 파일이 영구적으로 삭제되고, 대화에는 삭제
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "값이 백그라운드에서 모든 대화에서 지워집니다. 이 작업은 되돌릴 수 없습니다."
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com 또는 example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11417,7 +11215,6 @@ msgstr "마지막 확인 {checked}. 새 레코드가 나타나기까지 시간�
 msgid "Last checked {last}."
 msgstr "마지막 확인: {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "마지막 날"
@@ -12989,7 +12786,6 @@ msgstr "티켓 이메일이 오지 않았습니다. 언제 오나요?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13594,10 +13390,6 @@ msgstr "점검 없음"
 msgid "No checks in this range yet."
 msgstr "이 기간에는 아직 검사 기록이 없습니다."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "휴무일 없음"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "아직 회사가 없습니다"
@@ -14126,10 +13918,6 @@ msgstr "이 메일함을 읽는 사람은 아무도 없습니다."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "다른 사람은 볼 수 없습니다."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "이 대화를 팔로우하는 사람이 없습니다"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14722,7 +14510,6 @@ msgstr "알림 설정"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "알림"
 
@@ -14771,11 +14558,6 @@ msgstr "멤버에게 알림"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "구독자에게 알리기"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "담당자가 없을 때 알림"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14832,7 +14614,6 @@ msgstr "끔"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15114,10 +14895,6 @@ msgstr "소유자만 소유자를 초대할 수 있습니다."
 msgid "Only an owner can make someone an owner."
 msgstr "소유자만 다른 사람을 소유자로 지정할 수 있습니다."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "익명 방문자에게만, 아직 모르는 정보만 묻습니다."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "리스트에 추가하지 않고 사람으로만"
@@ -15323,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "팀만 볼 수 있으며, 게시하기 전에는 어떤 구성 요소도 변경하지 않습니다."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "팀만 볼 수 있습니다."
 
@@ -15646,7 +15422,6 @@ msgstr "선택 사항"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16482,7 +16257,6 @@ msgstr "가져올 파일을 선택하세요."
 msgid "Pick the file, or drop it here"
 msgstr "파일을 선택하거나 여기에 놓으세요"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "첫 번째 날과 마지막 날을 선택하세요."
@@ -16589,10 +16363,6 @@ msgstr "플랫폼"
 msgid "Platforms"
 msgstr "플랫폼"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "새 답장이 오면 소리 재생"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "소리 재생"
@@ -16674,7 +16444,6 @@ msgstr "환경설정"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "권장: 공급자가 인증서를 교체하면 Yuva가 다시 읽습니다."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "준비 중"
@@ -18129,10 +17898,6 @@ msgstr "요청 본문"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "필수"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18836,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "검색"
 
@@ -19656,18 +19420,6 @@ msgstr "이 주소에서 메시지 1개를 보냈습니다"
 msgid "sent a test"
 msgstr "테스트를 보냈습니다"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "대화 기록을 보냈습니다"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "대화의 기록을 보냈습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "{email}(으)로 대화 기록을 보냈습니다"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "첨부 파일을 보냈습니다"
@@ -19955,10 +19707,6 @@ msgstr "보기"
 msgid "Show a message when a newer version is out"
 msgstr "새 버전이 나오면 메시지 표시"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "새 답장 미리보기 표시"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "활동 표시"
@@ -20112,7 +19860,7 @@ msgstr "대부분의 받은 편지함에서 제목 뒤에 표시됩니다. 비�
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "대화 시작 부분에 표시되며 최대 500자입니다. 채팅 채널마다 따로 지정할 수 있습니다."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "첫 메시지 앞에 표시됩니다. 비어 있으면 제품의 인사말이 사용됩니다."
 
@@ -20879,21 +20627,9 @@ msgstr "SPF가 발송 도메인 {from}이(가) 아니라 {spfDomain}에서 통�
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}의 SPF가 통과합니다."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "대화가 분할되었습니다"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "나누기"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "다른 대화에서 분할했습니다"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "메시지를 새 대화로 분할했습니다"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21568,7 +21304,6 @@ msgstr "TCP 확인"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22184,10 +21919,6 @@ msgstr "선택한 이벤트가 발생하는 즉시 이 주소로 전송됩니다
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "체크박스나 서명 옆에 표시된 정확한 문구."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "서버에서 내보내기에 실패했습니다."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "내보내기 파일"
@@ -22237,7 +21968,6 @@ msgstr "파일이 20MB보다 큽니다. 더 작은 파일로 나누세요."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "파일이 이 서버가 내보내기 파일 하나로 받는 크기보다 큽니다. 내보내기를 나누거나 서버 운영자에게 문의하세요."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "파일이 너무 큽니다."
@@ -22250,18 +21980,10 @@ msgstr "파일이 거부되었습니다."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "파일의 부분이 삭제되었습니다. 수정된 파일을 선택해 업로드하세요."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "파일이 모든 사람에게서 사라집니다."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "파일이 메일에 담을 수 있는 {max}보다 큽니다. 보내려면 일부를 제거하세요."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "파일이 너무 큽니다. 첨부 파일 없이 내보내세요."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22466,7 +22188,6 @@ msgstr "마지막 확인의 테스트 메일이 10분 안에 돌아오지 않았
 msgid "The last day has already passed."
 msgstr "마지막 날이 이미 지났습니다."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "마지막 날이 첫 번째 날보다 빠릅니다."
@@ -23596,7 +23317,6 @@ msgstr "이 작업은 되돌릴 수 없으며, 확인하려면 “{name}”을(�
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "이 작업은 되돌릴 수 없습니다."
 
@@ -23756,10 +23476,6 @@ msgstr "이 첫 메일에는 수신 거부 링크가 들어갑니다."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "이 목표는 퍼널의 한 단계입니다. 먼저 퍼널에서 빼거나 퍼널을 삭제하세요."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "이 인사말에는 번역이 있어 비워 둘 수 없습니다."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24205,10 +23921,6 @@ msgstr "팀 메일만 있는 스레드"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "마지막 메시지가 다음 날짜 이후인 스레드"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "이 워크스페이스에서 이미 내보내기 세 건이 실행 중입니다. 하나가 끝난 뒤 다시 시도하세요."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25181,7 +24893,7 @@ msgstr "다른 주소 사용"
 msgid "Use at most 200 characters."
 msgstr "200자 이내로 쓰세요."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "500자 이내로 쓰세요."
 
@@ -25880,10 +25592,6 @@ msgstr "앱과 페이지에서 피드백을 보낼 때 사람들이 고를 수 �
 msgid "What people wrote"
 msgstr "사람들이 쓴 내용"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "받을 알림은 ‘{label}’에서 설정합니다."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "독자가 검색하는 내용"
@@ -26037,10 +25745,6 @@ msgstr "언제 동의했나요?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "토론이 다시 열리면 같은 버튼으로 연결할 수 있습니다."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "내가 답장하거나 메모를 쓸 때"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "필수가 되면 해당 멤버는 다시 로그인하고 연결된 앱을 다시 승인해야 합니다."
@@ -26050,11 +25754,7 @@ msgstr "필수가 되면 해당 멤버는 다시 로그인하고 연결된 앱�
 msgid "When it goes down"
 msgstr "다운될 때"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "내가 속한 팀에 배정되고 담당자가 없을 때 알립니다."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "응대 가능한 사람이 없으면 창에서 답장을 보낼 곳을 묻습니다."
 
@@ -26094,10 +25794,6 @@ msgstr "다른 사람이 나에게 배정했을 때."
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "누군가 메모에서 나를 멘션할 때"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "처음 로그인하거나 리스트에 가입하거나 조건에 해당하기 시작하면, 선택한 지연 시간 후 이메일이 한 통 발송됩니다."
@@ -26117,10 +25813,6 @@ msgstr "나에게 배정된 대화, 또는 내가 다시 알림을 설정했고 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "때가 되면 조건을 다시 확인하여 더 이상 해당하지 않는 사람은 건너뜁니다. 제거한 사람에게는 이 이메일이 발송되지 않습니다."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "묻는 시점"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26277,10 +25969,6 @@ msgstr "누가 열린 대화를 몇 개 갖고 있는지"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "가장 오래 기다린 사람이 맨 위에 있고, 팀이 마지막으로 답한 대화는 맨 아래에 있습니다. {next} {previous}로 이동, {enter}로 열기."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "대화에 담당자도 팀도 없는 동안 목표 기한이 임박했거나 지났음을 알릴 사람입니다."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "누구를 위한 것인가요?"
@@ -26365,14 +26053,9 @@ msgstr "열린 대화가 있음"
 msgid "With an open conversation · {waiting}"
 msgstr "열린 대화 있음 · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "첨부 파일 포함"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "내부 메모 포함"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26381,10 +26064,6 @@ msgstr "세션과 방문자 ID와 함께 삭제됩니다. 연결된 앱은 merge
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "받은 편지함과 채널을 선택하지 않으면 모든 곳에 적용됩니다."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "아무도 선택하지 않으면 받은 편지함에 접근할 수 있는 모든 사람에게 알립니다."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26452,7 +26131,6 @@ msgstr "자체 제목이 없어 {base} 제목을 받는 언어: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "익명 방문자가 없으면 ID 토큰으로 로그인한 사용자만 작성할 수 있습니다."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "첨부 파일 없음"
@@ -26568,10 +26246,6 @@ msgstr "대신 채팅이나 앱에서 작성"
 msgid "Write in Markdown…"
 msgstr "Markdown으로 작성…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "공백이나 쉼표 없이 입력하세요."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "메시지와 초안 쓰기"
@@ -26662,7 +26336,6 @@ msgstr "예, 문서에서"
 msgid "Yesterday"
 msgstr "어제"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26718,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "아직 워크스페이스에 속해 있지 않습니다"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "이 대화를 팔로우하고 있어 메시지, 답장, 메모를 알림으로 받습니다."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "누군가 나를 멘션하거나 나에게 배정하면 여기서 알려 드립니다."
 
@@ -26760,10 +26429,6 @@ msgstr "이 탭을 닫고 앱으로 돌아가도 됩니다."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "이 창을 닫고 {host}(으)로 돌아가도 됩니다."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "이 창을 닫아도 됩니다. 파일은 7일 동안 보관됩니다."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26829,10 +26494,6 @@ msgstr "이전에 이 브라우저에서 이 사이트에 연결했으며, 창�
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "팔로우하는 토론이 없습니다. 내가 시작했거나 답글을 단 토론을 팔로우합니다."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "이 대화를 팔로우합니다"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "새 시크릿은 한 번만 발급됩니다. 24시간 동안 모든 전송에는 새 시크릿과 이전 시크릿으로 만든 서명 두 개가 붙으므로, 이벤트를 잃지 않고 수신 측을 업데이트할 수 있습니다."
@@ -26892,10 +26553,6 @@ msgstr "{name}에서 나갔습니다"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "대화에 대한 접근 권한이 즉시 사라지고 그곳의 비공개 초안이 삭제됩니다. 누군가 다시 초대해야만 돌아올 수 있습니다."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "이 대화를 더 이상 팔로우하지 않습니다"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

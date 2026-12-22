@@ -19,9 +19,8 @@ export function SeenOrigins({ channel }: { channel: Channel }) {
   if (!seen) return null
   const allowed = channel.chat?.allowed_origins ?? []
   const allow = (origin: string) => {
-    const stored = latest().chat
-    const f = chatForm(stored)
-    const input = chatChannelInput({ ...f, origins: `${f.origins}\n${origin}` }, stored)
+    const f = chatForm(latest().chat)
+    const input = chatChannelInput({ ...f, origins: `${f.origins}\n${origin}` })
     if (input.ok) patch.mutate({ chat: input.value })
   }
   return (

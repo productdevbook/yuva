@@ -681,10 +681,6 @@ msgid "{contact} is waiting for a reply"
 msgstr "{contact} yanıt bekliyor"
 
 #: src/features/notifications/feedText.ts
-msgid "{contact} rated a conversation bad"
-msgstr "{contact} bir konuşmayı kötü olarak değerlendirdi"
-
-#: src/features/notifications/feedText.ts
 msgid "{contact} wrote in a conversation you follow"
 msgstr "{contact}, takip ettiğiniz bir konuşmada yazdı"
 
@@ -699,10 +695,6 @@ msgstr "{contact} ile konuşma ertelemeden döndü"
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
 msgstr "{contact} ile konuşma size atandı"
-
-#: src/features/notifications/feedText.ts
-msgid "{contact}’s conversation was assigned to your team"
-msgstr "{contact} ile konuşma ekibinize atandı"
 
 #: src/features/contact/PersonDuplicate.tsx
 msgid "{conversations, plural, =0 {No conversations.} one {# conversation.} other {# conversations.}}"
@@ -1313,10 +1305,6 @@ msgid "{name} copied"
 msgstr "{name} kopyalandı"
 
 #: src/features/settings/products/HoursTab.tsx
-msgid "{name} counts as open except on its closed days; then the chat window says you are away and automatic assignment waits."
-msgstr "{name} kapalı günleri dışında açık sayılır; o günlerde sohbet penceresi uzakta olduğunuzu söyler ve otomatik atama bekler."
-
-#: src/features/settings/products/HoursTab.tsx
 msgid "{name} counts as open only in the hours below ({zone}); outside them the chat window says you are away and automatic assignment waits."
 msgstr "{name} yalnızca aşağıdaki saatlerde ({zone}) açık sayılır; bu saatlerin dışında sohbet penceresi uzakta olduğunuzu söyler ve otomatik atama bekler."
 
@@ -1885,10 +1873,6 @@ msgstr "{who}, bu bülteni onaylamanızı istiyor. Onaylarsanız bülten zamanla
 msgid "{who} assigned {contact}’s conversation to you"
 msgstr "{who}, {contact} ile konuşmayı size atadı"
 
-#: src/features/notifications/feedText.ts
-msgid "{who} assigned {contact}’s conversation to your team"
-msgstr "{who}, {contact} ile konuşmayı ekibinize atadı"
-
 #: src/features/overview/RecentActivity.tsx
 msgid "{who} closed “{title}”"
 msgstr "{who}, “{title}” konuşmasını kapattı"
@@ -2223,17 +2207,9 @@ msgstr "Bir konuşma, şu an verildiği ekip için sayılır. Bir üye birden fa
 msgid "A conversation is assigned to me"
 msgstr "Bir konuşma bana atandığında"
 
-#: src/features/settings/you/events.ts
-msgid "A conversation is assigned to my team"
-msgstr "Bir konuşma ekibime atandığında"
-
 #: src/features/settings/rules/text.ts
 msgid "A conversation is idle"
 msgstr "Bir konuşma hareketsiz"
-
-#: src/features/settings/you/events.ts
-msgid "A conversation is rated bad"
-msgstr "Bir konuşma kötü olarak değerlendirildiğinde"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "A conversation is taken whole when it was last updated in the range."
@@ -2799,10 +2775,6 @@ msgstr "Bir çalışma alanında en fazla 100 SLA politikası olabilir. Önce bi
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Çalışma alanı ekibinizi, gelen kutularınızı ve konuşmalarınızı bir arada tutar. Sahibi sizsiniz; başkalarını sonra davet edebilirsiniz."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "A ZIP file with everything you hold about this person."
-msgstr "Bu kişi hakkında tuttuğunuz her şeyi içeren bir ZIP dosyası."
-
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -2907,7 +2879,6 @@ msgstr "Takip ettiğim bir konuşmada hareket"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
 msgid "Add"
 msgstr "Ekle"
@@ -3039,10 +3010,6 @@ msgstr "Dosyadaki herkes için aynı olan bir özellik ekleyin; örneğin kayıt
 msgid "Add an e-mail address"
 msgstr "E-posta adresi ekle"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Add an e-mail channel so replies can reach this address."
-msgstr "Yanıtların bu adrese ulaşabilmesi için bir e-posta kanalı ekleyin."
-
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Add an internal note"
@@ -3074,10 +3041,6 @@ msgstr "Kanal ekle"
 #: src/features/overview/Aside.tsx
 msgid "Add chat to your website"
 msgstr "Sitenize sohbet ekleyin"
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Add closed days"
-msgstr "Kapalı gün ekle"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/Components.tsx
@@ -3396,10 +3359,6 @@ msgstr "Yeni bir yönlendirme adresinden sonra eski adrese gelen e-postalar redd
 #: src/features/contact/merge/ContactMergePage.tsx
 msgid "After merging"
 msgstr "Birleştirmeden sonra"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "After the first message"
-msgstr "İlk mesajdan sonra"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "After the other rules have run, the conversation goes to the team's pool, or the product's when it has no team."
@@ -4070,10 +4029,6 @@ msgstr "Başka bir durum sayfası bu adresi kullanıyor."
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Bu alan adını başka bir durum sayfası zaten doğruladı. Bir adı yalnızca tek sayfa tutabilir."
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Another team"
-msgstr "Başka bir ekip"
-
 #: src/features/migrations/TeamAddresses.tsx
 msgid "Another team address"
 msgstr "Başka bir ekip adresi"
@@ -4300,10 +4255,6 @@ msgstr "Makroyla mesaj gönderildiğinde konuşmaya uygulanır; temsilci önce i
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Seçtiğiniz anda uygulanır; yalnızca bu tarayıcıda saklanır."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "Applies at once; earlier conversations stay as they are."
-msgstr "Hemen geçerli olur; önceki konuşmalar olduğu gibi kalır."
-
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Tüm çalışma alanlarınızda ve tüm cihazlarınızda, ayrıca oturum açma ve bildirim e-postalarında geçerlidir."
@@ -4458,7 +4409,7 @@ msgstr "Bitince değerlendirme iste"
 msgid "Ask for a sign-off"
 msgstr "Onay iste"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Çevrimdışıyken e-posta adresi iste"
 
@@ -4470,14 +4421,6 @@ msgstr "Onay iste"
 #: src/features/broadcasts/signoff/AnswerDialog.tsx
 msgid "Ask for changes"
 msgstr "Değişiklik iste"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for e-mail"
-msgstr "E-posta iste"
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Ask for name"
-msgstr "Ad iste"
 
 #: src/features/broadcasts/ReviewDialog.tsx
 msgid "Ask for sign-off"
@@ -4622,10 +4565,6 @@ msgstr "Size atandı"
 msgid "Assigned to you automatically"
 msgstr "Size otomatik olarak atandı"
 
-#: src/features/notifications/feedText.ts
-msgid "Assigned to your team"
-msgstr "Ekibinize atandı"
-
 #: src/features/conversation/details/Settings.tsx
 #: src/features/discussions/AssigneeSide.tsx
 #: src/features/inbox/filters/useChoices.ts
@@ -4701,10 +4640,6 @@ msgstr "En fazla 10 adres; şu an {count} adresiniz var."
 msgid "At most 100 characters."
 msgstr "En fazla 100 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 100 closed days or ranges. Public holidays are not filled in for you."
-msgstr "En fazla 100 kapalı gün veya aralık. Resmî tatiller sizin yerinize eklenmez."
-
 #: src/features/settings/products/ChatTab.tsx
 msgid "At most 20 categories; feedback in a removed one moves to Other when you save."
 msgstr "En fazla 20 kategori; kaldırılan bir kategorideki geri bildirimler, kaydettiğinizde Diğer'e taşınır."
@@ -4717,17 +4652,9 @@ msgstr "En fazla 20 koşul."
 msgid "At most 200 characters."
 msgstr "En fazla 200 karakter."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 31 days when they repeat every year."
-msgstr "Her yıl tekrarlanıyorsa en fazla 31 gün."
-
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most 320 characters; an address another channel receives cannot be chosen."
 msgstr "En fazla 320 karakter; başka bir kanalın e-posta aldığı bir adres seçilemez."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "At most 366 days at once."
-msgstr "Tek seferde en fazla 366 gün."
 
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -4738,10 +4665,6 @@ msgstr "En fazla 50 alan. Silinen bir alanın değerleri tüm konuşmalardan tem
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "En fazla 50 alan. Kişiler, silinen bir alanın değerlerini düz öznitelik olarak tutar."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "At most 50 members; one without access to the inbox is passed over."
-msgstr "En fazla 50 üye; gelen kutusuna erişimi olmayan üye atlanır."
 
 #: src/features/settings/products/EmailSettings.tsx
 msgid "At most once per contact every (hours)"
@@ -4896,7 +4819,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Geri"
 
-#: src/components/ReturnedMark.tsx
+#: src/features/notifications/FeedRows.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Ertelemeden döndü"
@@ -4940,7 +4863,6 @@ msgstr "Kötü"
 msgid "Bad only"
 msgstr "Yalnızca kötü"
 
-#: src/features/notifications/feedText.ts
 #: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Kötü değerlendirmeler"
@@ -4976,10 +4898,6 @@ msgstr "önceki dönem: {0}"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
 msgstr "Bir hedefin süresi dolmadan önce uyarı, aşıldığında da bildirim gönderilir: atanan üyeye ya da kimse atanmamışsa ekibine."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "Before the first message"
-msgstr "İlk mesajdan önce"
 
 #: src/features/migrations/ImapStep.tsx
 msgid "Before you connect"
@@ -5095,7 +5013,6 @@ msgstr "Bot görseli"
 msgid "Both"
 msgstr "İkisi de"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Both days count in full, in the time zone {zoneName}."
 msgstr "İki gün de tam sayılır; saat dilimi {zoneName}."
@@ -5776,7 +5693,6 @@ msgid "Check that the forwarding address is exactly the one above."
 msgstr "Yönlendirme adresinin tam olarak yukarıdaki adres olduğunu kontrol edin."
 
 #: src/components/SettingsCard.tsx
-#: src/features/settings/rules/ruleError.ts
 msgid "Check the fields above."
 msgstr "Yukarıdaki alanları kontrol edin."
 
@@ -6010,7 +5926,6 @@ msgstr "Saatler {date} tarihinde değişiyor; gönderim saatleri yerel saatle {s
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -6059,10 +5974,6 @@ msgstr "Pencereyi kapat"
 msgid "Closed"
 msgstr "Kapalı"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed all day whatever the office hours say, such as public holidays; reply time targets wait."
-msgstr "Resmî tatiller gibi, çalışma saatleri ne olursa olsun tüm gün kapalı günler; yanıt süresi hedefleri bekler."
-
 #: src/features/conversation/details/Sla.tsx
 msgid "Closed before a reply"
 msgstr "Yanıttan önce kapatıldı"
@@ -6084,10 +5995,6 @@ msgstr "Kapatılan konuşmalar <0>{0} gün</0> saklanır."
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Closed conversations are kept until someone deletes them."
 msgstr "Kapatılan konuşmalar biri silene kadar saklanır."
-
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Closed days"
-msgstr "Kapalı günler"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "Closed to new replies"
@@ -6449,10 +6356,6 @@ msgstr "Kişi"
 #: src/features/settings/rules/text.ts
 msgid "Contact attribute"
 msgstr "Kişi özelliği"
-
-#: src/features/settings/rules/text.ts
-msgid "Contact e-mail"
-msgstr "Kişinin e-postası"
 
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Contact fields"
@@ -6915,14 +6818,6 @@ msgstr "{key} oluşturuldu"
 msgid "Created an analytics export"
 msgstr "Bir analiz dışa aktarması oluşturdu"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Bir kişinin verilerinin dışa aktarmasını oluşturdu"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of conversations"
-msgstr "Konuşmaların dışa aktarmasını oluşturdu"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Oluşturan"
@@ -6938,10 +6833,6 @@ msgstr "{name} API anahtarını oluşturdu"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "{name} otomasyon kuralını oluşturdu"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "{name} kişi etiketini oluşturdu"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7163,7 +7054,6 @@ msgstr "Vekiller"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7180,7 +7070,6 @@ msgstr "Vekiller"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -7202,7 +7091,6 @@ msgstr "{0} silinsin mi?"
 
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/public/DeletePart.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
@@ -7480,7 +7368,6 @@ msgstr "{name} çalışma alanındaki kişisel posta kutularınız silinsin mi?"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "Delete…"
@@ -7504,10 +7391,6 @@ msgstr "Bir konuşma kalıcı olarak silindi"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted a DKIM key"
 msgstr "Bir DKIM anahtarını sildi"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted an export of conversations"
-msgstr "Konuşmaların dışa aktarmasını sildi"
 
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
@@ -7564,10 +7447,6 @@ msgstr "Silinmiş ekip"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
 msgstr "{name} otomasyon kuralını sildi"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "{name} kişi etiketini sildi"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
@@ -7705,10 +7584,6 @@ msgstr "Doğrudan"
 #: src/features/migrations/SignInStep.tsx
 msgid "Directory (tenant) ID, optional"
 msgstr "Directory (tenant) ID, isteğe bağlı"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Disabled the webhook to {host}: {reason}"
-msgstr "{host} adresindeki webhook'u devre dışı bıraktı: {reason}"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Additions.tsx
@@ -7923,10 +7798,6 @@ msgstr "Çalışmıyor"
 msgid "Down since {since}"
 msgstr "{since} saatinden beri kapalı"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Download"
-msgstr "İndir"
-
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
 msgid "Download {0}"
@@ -7950,14 +7821,6 @@ msgstr "Özgün e-postayı indir (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Dışarıda kalan satırları indir"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Bir kişinin verilerinin dışa aktarmasını indirdi"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of conversations"
-msgstr "Konuşmaların dışa aktarmasını indirdi"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -8243,10 +8106,6 @@ msgstr "Her satır mesajın önizlemesini gösterir"
 msgid "Each sender gets the message once per absence."
 msgstr "Her gönderen mesajı bir yokluk boyunca bir kez alır."
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Each visitor can mute the sound."
-msgstr "Her ziyaretçi sesi kapatabilir."
-
 #: src/features/migrations/ReviewStep.tsx
 msgid "Each with all its messages and notes"
 msgstr "Her biri tüm mesajları ve notlarıyla"
@@ -8289,7 +8148,6 @@ msgstr "Önceki yazışma"
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8306,7 +8164,6 @@ msgstr "Düzenle: {0}"
 
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Edit {name}"
 msgstr "Düzenle: {name}"
 
@@ -8657,10 +8514,6 @@ msgstr "Tüm adımlar geçti."
 msgid "Every type"
 msgstr "Tüm türler"
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "Every year"
-msgstr "Her yıl"
-
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
@@ -8776,15 +8629,10 @@ msgstr "Süresi doldu"
 msgid "Expired {ends}"
 msgstr "{ends} tarihinde sona erdi"
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "Expires {expires}"
-msgstr "Bitiş: {expires}"
-
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Son geçerlilik"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Dışa aktar"
@@ -8797,15 +8645,6 @@ msgstr "Tüm eşleşenleri dışa aktar (CSV)"
 msgid "Export all matching"
 msgstr "Tüm eşleşenleri dışa aktar"
 
-#: src/features/settings/connections/apiText.ts
-msgid "Export conversations with their messages"
-msgstr "Konuşmaları mesajlarıyla birlikte dışa aktarma"
-
-#: src/features/contact/ContactPage.tsx
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export data"
-msgstr "Verileri dışa aktar"
-
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8814,10 +8653,6 @@ msgstr "Dışa aktarma dosyası"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Bir kez, .zip dosyası olarak dışa aktarın. Hazır olduğunda Google size bir bağlantı gönderir; büyük bir posta kutusu için bu bir gün ya da daha uzun sürebilir."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Export without attachments"
-msgstr "Ekler olmadan dışa aktar"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8836,7 +8671,6 @@ msgid "Extra scopes"
 msgstr "Ek kapsamlar"
 
 #: src/features/broadcasts/lists/import/importText.ts
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -9086,7 +8920,6 @@ msgstr "Tetiklenen uyarılar monitörü düşürür, çözülenler düzeltir."
 msgid "First {shown} shown"
 msgstr "İlk {shown} gösteriliyor"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "First day"
 msgstr "İlk gün"
@@ -9198,15 +9031,6 @@ msgstr "Seçilmeyen ya da hiç okunmayan klasörler"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml dosyalarından oluşan klasörler, bir Maildir ya da Proton Mail dışa aktarımı: klasörü .zip yapıp yükleyin. Klasörleri etiket olur."
 
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Follow"
-msgstr "Takip et"
-
-#: src/features/settings/you/FollowCard.tsx
-msgid "Follow conversations automatically"
-msgstr "Konuşmaları otomatik takip et"
-
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Yönlendirmeleri izle"
@@ -9219,19 +9043,10 @@ msgstr "Sistem temasını izle"
 msgid "Followed conversations"
 msgstr "Takip edilen konuşmalar"
 
-#: src/features/conversation/details/Followers.tsx
-msgid "Followers"
-msgstr "Takip edenler"
-
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "Takip edilenler"
-
-#: src/features/conversation/useActions.ts
-msgctxt "a conversation"
-msgid "Following"
-msgstr "Takip ediliyor"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -9287,10 +9102,6 @@ msgstr "Çok büyük bir posta kutusu ya da Yuva'nın oturum açamadığı bir k
 #: src/features/settings/you/events.ts
 msgid "For conversations assigned to me, or to my team when nobody is assigned."
 msgstr "Bana atanan görüşmeler için; kimse atanmadıysa ekibime."
-
-#: src/features/settings/you/events.ts
-msgid "For conversations assigned to me, or where I replied last and nobody is assigned."
-msgstr "Bana atanan konuşmalar ya da kimse atanmamışken son yanıtı benim yazdığım konuşmalar için."
 
 #: src/features/auth/CreateWorkspace.tsx
 msgid "For example Acme"
@@ -9703,7 +9514,7 @@ msgstr "Google Takeout"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/ChatTab.tsx
 msgid "Greeting"
 msgstr "Karşılama mesajı"
@@ -9921,7 +9732,7 @@ msgstr "Yararlı"
 msgid "Hi! Ask us anything."
 msgstr "Merhaba! Bize her şeyi sorabilirsiniz."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Hi! How can we help?"
 msgstr "Merhaba! Size nasıl yardımcı olabiliriz?"
 
@@ -10161,10 +9972,6 @@ msgstr "Nasıl ayrıldı"
 #: src/features/migrations/SwitchStep.tsx
 msgid "How to send the mail"
 msgstr "E-postaları gönderme yolu"
-
-#: src/features/settings/products/ChatSettings.tsx
-msgid "How visitors notice a reply while the chat window is closed."
-msgstr "Sohbet penceresi kapalıyken ziyaretçilerin yanıtı nasıl fark edeceği."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "How your team and customers see it"
@@ -10658,14 +10465,9 @@ msgstr "Gelen kutuları 80 karakterden uzun konuları keser."
 msgid "Incident"
 msgstr "Olay"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Ekleri dahil et"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Include internal notes"
-msgstr "Dahili notları dahil et"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -11081,10 +10883,6 @@ msgstr "Metni ve dosyaları kalıcı olarak silinir ve konuşmada sizin kaldırd
 msgid "Its values are cleared from every conversation, in the background. This cannot be undone."
 msgstr "Değerleri arka planda tüm konuşmalardan temizlenir. Bu işlem geri alınamaz."
 
-#: src/features/settings/rules/ConditionRow.tsx
-msgid "jane@example.com or example.com"
-msgstr "jane@example.com ya da example.com"
-
 #: src/features/settings/team/MemberPage.tsx
 #: src/features/settings/you/ProfilePage.tsx
 msgid "Job title"
@@ -11417,7 +11215,6 @@ msgstr "Son kontrol: {checked}; yeni bir kaydın görünmesi biraz zaman alabili
 msgid "Last checked {last}."
 msgstr "Son kontrol: {last}."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Son gün"
@@ -12989,7 +12786,6 @@ msgstr "Bilet e-postam gelmedi; ne zaman gelecek?"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/rules/FilterEditor.tsx
@@ -13594,10 +13390,6 @@ msgstr "Kontrol yok"
 msgid "No checks in this range yet."
 msgstr "Bu aralıkta henüz kontrol yok."
 
-#: src/features/settings/products/ClosedDays.tsx
-msgid "No closed days"
-msgstr "Kapalı gün yok"
-
 #: src/features/contact/Companies.tsx
 msgid "No companies yet"
 msgstr "Henüz şirket yok"
@@ -14126,10 +13918,6 @@ msgstr "Bu posta kutusunu başka kimse okumuyor."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Başka kimse görmez."
-
-#: src/features/conversation/details/Followers.tsx
-msgid "Nobody follows this conversation"
-msgstr "Bu konuşmayı kimse takip etmiyor"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -14722,7 +14510,6 @@ msgstr "Bildirim tercihleri"
 #: src/features/notifications/NotificationsPage.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
-#: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
 msgstr "Bildirimler"
 
@@ -14771,11 +14558,6 @@ msgstr "Bir üyeyi bilgilendir"
 #: src/features/status/NotifyField.tsx
 msgid "Notify subscribers"
 msgstr "Abonelere bildir"
-
-#: src/features/settings/inbox/PolicyCards.tsx
-#: src/features/settings/inbox/PolicyPage.tsx
-msgid "Notify when unassigned"
-msgstr "Atanmamışken bildir"
 
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "now"
@@ -14832,7 +14614,6 @@ msgstr "kapalı"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 #: src/features/settings/rules/RuleCards.tsx
@@ -15114,10 +14895,6 @@ msgstr "Bir sahibi yalnızca başka bir sahip davet edebilir."
 msgid "Only an owner can make someone an owner."
 msgstr "Birini yalnızca bir sahip, sahip yapabilir."
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Only anonymous visitors are asked, and only for what is not known yet."
-msgstr "Yalnızca anonim ziyaretçilere, yalnızca henüz bilinmeyen bilgiler sorulur."
-
 #: src/features/contact/ContactImportPage.tsx
 msgid "Only as people, without adding them to a list"
 msgstr "Yalnızca kişi olarak, bir listeye eklemeden"
@@ -15323,7 +15100,6 @@ msgid "Only your team sees it, and it changes no component until you publish it.
 msgstr "Bunu yalnızca ekibiniz görür; siz yayınlayana kadar hiçbir bileşeni değiştirmez."
 
 #: src/features/broadcasts/NewBroadcastDialog.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Only your team sees it."
 msgstr "Yalnızca ekibiniz görür."
 
@@ -15646,7 +15422,6 @@ msgstr "isteğe bağlı"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
-#: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Optional"
@@ -16482,7 +16257,6 @@ msgstr "İçe aktarılacak dosyayı seçin."
 msgid "Pick the file, or drop it here"
 msgstr "Dosyayı seçin ya da buraya bırakın"
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Pick the first and the last day."
 msgstr "İlk ve son günü seçin."
@@ -16589,10 +16363,6 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platformlar"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Play a sound for new replies"
-msgstr "Yeni yanıtlarda ses çal"
-
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Play the sound"
 msgstr "Sesi çal"
@@ -16674,7 +16444,6 @@ msgstr "Tercihler"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Önerilen: sağlayıcı sertifikasını yenilediğinde Yuva bunu yeniden okur."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Hazırlanıyor"
@@ -18129,10 +17898,6 @@ msgstr "İstek gövdesi"
 msgid "Require single sign-on"
 msgstr "Tek oturum açmayı zorunlu kıl"
 
-#: src/features/settings/products/ChatFields.tsx
-msgid "Required"
-msgstr "Zorunlu"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Required to close"
@@ -18836,7 +18601,6 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Ara"
 
@@ -19656,18 +19420,6 @@ msgstr "Bu adresten 1 mesaj gönderilmiş"
 msgid "sent a test"
 msgstr "test gönderdi"
 
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript"
-msgstr "Konuşmanın dökümünü gönderdi"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Sent a transcript of a conversation"
-msgstr "Bir konuşmanın dökümü gönderildi"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Sent a transcript to {email}"
-msgstr "Konuşmanın dökümünü {email} adresine gönderdi"
-
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Bir dosya gönderdi"
@@ -19955,10 +19707,6 @@ msgstr "Göster"
 msgid "Show a message when a newer version is out"
 msgstr "Daha yeni bir sürüm çıktığında mesaj göster"
 
-#: src/features/settings/products/ChatSettings.tsx
-msgid "Show a preview of new replies"
-msgstr "Yeni yanıtların önizlemesini göster"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show activity"
 msgstr "Etkinliği göster"
@@ -20112,7 +19860,7 @@ msgstr "Çoğu gelen kutusunda konudan sonra görünür. Boş bırakılırsa tas
 msgid "Shown at the start of a conversation; at most 500 characters. A chat channel can have its own."
 msgstr "Konuşmanın başında gösterilir; en fazla 500 karakter. Bir sohbet kanalının kendine ait karşılaması olabilir."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Shown before the first message. The product's greeting when empty."
 msgstr "İlk mesajdan önce gösterilir. Boşsa ürünün karşılama mesajı kullanılır."
 
@@ -20879,21 +20627,9 @@ msgstr "SPF gönderen alan adı {from} için değil, {spfDomain} için geçiyor;
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF {spfDomain} için geçiyor."
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Split a conversation"
-msgstr "Bir konuşma bölündü"
-
 #: src/features/reports/ReportFilters.tsx
 msgid "Split by"
 msgstr "Dilimle"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split from another conversation"
-msgstr "Başka bir konuşmadan ayırdı"
-
-#: src/features/conversation/messages/Events.tsx
-msgid "Split messages into a new conversation"
-msgstr "Mesajları yeni bir konuşmaya ayırdı"
 
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Spread among the online teammates"
@@ -21568,7 +21304,6 @@ msgstr "TCP kontrolü"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
-#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -22184,10 +21919,6 @@ msgstr "Seçtiğiniz olaylar gerçekleştikçe bu adrese gönderilir."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Onay kutusunun ya da imzanın yanında gördükleri metnin aynısı."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The export failed on the server."
-msgstr "Dışa aktarma sunucuda başarısız oldu."
-
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Dışa aktarım dosyası"
@@ -22237,7 +21968,6 @@ msgstr "Dosya 20 MB'tan büyük. Daha küçük dosyalara bölün."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Dosya, bu sunucunun tek bir dışa aktarım dosyası için kabul ettiğinden büyük. Dışa aktarımı bölün ya da sunucunun yöneticisine sorun."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Dosya çok büyük."
@@ -22250,18 +21980,10 @@ msgstr "Dosya reddedildi."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Dosyanın parçaları silindi. Yüklemek için düzeltilmiş bir dosya seçin."
 
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are gone for everyone."
-msgstr "Dosyalar herkes için silinir."
-
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Dosyalar bir e-postanın taşıyabileceği {max} sınırını aşıyor. Göndermek için birkaçını çıkar."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "The files are too large. Export without attachments."
-msgstr "Dosyalar çok büyük. Ekler olmadan dışa aktarın."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -22466,7 +22188,6 @@ msgstr "Son denetimin deneme e-postası 10 dakika içinde geri gelmedi. Yeniden 
 msgid "The last day has already passed."
 msgstr "Son gün geçmiş."
 
-#: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "The last day is before the first day."
 msgstr "Son gün, ilk günden önce."
@@ -23596,7 +23317,6 @@ msgstr "Bu işlem geri alınamaz; onaylamak için “{name}” yazmanız gerekir
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/connections/WebhookPage.tsx
-#: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
 msgstr "Bu işlem geri alınamaz."
 
@@ -23756,10 +23476,6 @@ msgstr "Bu ilk e-posta bir abonelikten çıkma bağlantısı taşır."
 #: src/lib/errors.ts
 msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the funnel, first."
 msgstr "Bu hedef bir huninin adımı. Önce onu huniden çıkarın ya da huniyi silin."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "This greeting has translations, so it cannot be empty."
-msgstr "Bu karşılama mesajının çevirileri var, bu yüzden boş bırakılamaz."
 
 #: src/lib/errors.ts
 msgid "This idea was merged into another one and takes no changes."
@@ -24205,10 +23921,6 @@ msgstr "Yalnızca ekibinizin e-postalarından oluşan yazışmalar"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Son mesajı şu tarihte ya da sonrasında olan yazışmalar"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "Three exports are already running in this workspace. Try again when one finishes."
-msgstr "Bu çalışma alanında zaten üç dışa aktarma çalışıyor. Biri bitince yeniden deneyin."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -25181,7 +24893,7 @@ msgstr "Başka bir adres kullanın"
 msgid "Use at most 200 characters."
 msgstr "En fazla 200 karakter girin."
 
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "Use at most 500 characters."
 msgstr "En fazla 500 karakter kullanın."
 
@@ -25880,10 +25592,6 @@ msgstr "Uygulamalarınızdan ve sayfalarınızdan geri bildirim gönderirken ki�
 msgid "What people wrote"
 msgstr "İnsanların yazdıkları"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "What reaches you from them is set under “{label}”."
-msgstr "Bu konuşmalardan size neyin ulaşacağı “{label}” satırında ayarlanır."
-
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Okurların aradıkları"
@@ -26037,10 +25745,6 @@ msgstr "Ne zaman izin verdiler?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Tartışmalar yeniden açıldığında aynı düğmeyle bağlanabilirsiniz."
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When I reply or write a note"
-msgstr "Yanıt verdiğimde ya da not yazdığımda"
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Zorunlu hâle geldiğinde kapsamdaki üyeler yeniden oturum açar ve bağlı uygulamalarını yeniden onaylar."
@@ -26050,11 +25754,7 @@ msgstr "Zorunlu hâle geldiğinde kapsamdaki üyeler yeniden oturum açar ve ba�
 msgid "When it goes down"
 msgstr "Düştüğünde"
 
-#: src/features/settings/you/events.ts
-msgid "When it is given to a team I am in and nobody is assigned."
-msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."
-
-#: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatSettings.tsx
 msgid "When nobody is available, the window asks where to send the reply."
 msgstr "Kimse müsait değilken pencere, yanıtın nereye gönderileceğini sorar."
 
@@ -26094,10 +25794,6 @@ msgstr "Başka biri onu sana atadığında."
 msgid "when someone first signs in to {inbox}"
 msgstr "biri {inbox} ürününe ilk kez giriş yaptığında"
 
-#: src/features/settings/you/FollowCard.tsx
-msgid "When someone mentions me in a note"
-msgstr "Biri beni bir notta andığında"
-
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
 msgstr "Biri ilk kez oturum açtığında, bir listeye katıldığında ya da bir koşula uymaya başladığında, seçtiğiniz gecikmeden sonra ona bir e-posta gider."
@@ -26117,10 +25813,6 @@ msgstr "Bana atanmış bir konuşmanın ya da kimseye atanmamışken benim ertel
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Zamanı geldiğinde koşullar yeniden kontrol edilir ve artık uymayanlar atlanır. Çıkardığınız kişi bu e-postayı asla almaz."
-
-#: src/features/settings/products/ChatFields.tsx
-msgid "When to ask"
-msgstr "Ne zaman sorulsun"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "When to notify me"
@@ -26277,10 +25969,6 @@ msgstr "Kimde kaç açık konuşma var"
 msgid "Who has waited longest is on top; conversations the team answered last are at the bottom. {next} {previous} to move, {enter} to open."
 msgstr "En uzun bekleyen en üstte; ekibin en son yanıtladığı konuşmalar en altta. Gezinmek için {next} {previous}, açmak için {enter}."
 
-#: src/features/settings/inbox/PolicyCards.tsx
-msgid "Who hears that a target is due soon or missed while the conversation has neither an assignee nor a team."
-msgstr "Konuşmanın ne atanan kişisi ne de ekibi varken bir hedefin süresinin dolmak üzere olduğunu ya da kaçırıldığını kimler öğrenir."
-
 #: src/features/compose/NewConversation.tsx
 msgid "Who is it for?"
 msgstr "Kimin için?"
@@ -26365,14 +26053,9 @@ msgstr "Açık konuşması olan"
 msgid "With an open conversation · {waiting}"
 msgstr "Açık konuşması olan · {waiting}"
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "eklerle birlikte"
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "with internal notes"
-msgstr "dahili notlarla birlikte"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26381,10 +26064,6 @@ msgstr "Oturumları ve ziyaretçi kimlikleriyle birlikte. Bağlı uygulamalar me
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "With no inbox and no channel picked, it applies in all of them."
 msgstr "Hiçbir gelen kutusu ve kanal seçilmezse tümünde geçerli olur."
-
-#: src/features/settings/inbox/policyForm.tsx
-msgid "With nobody picked, everyone with access to the inbox is notified."
-msgstr "Kimse seçilmezse gelen kutusuna erişimi olan herkese bildirilir."
 
 #. placeholder {0}: list(s.priorities.map((p) => enums.priority[p]))
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -26452,7 +26131,6 @@ msgstr "Kendi konusu olmayan bu diller {base} konuyu alır: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Anonim ziyaretçiler kapalıyken yalnızca kimlik belirteciyle oturum açmış kullanıcılar yazabilir."
 
-#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ek olmadan"
@@ -26568,10 +26246,6 @@ msgstr "Bunun yerine sohbette veya uygulamada yazın"
 msgid "Write in Markdown…"
 msgstr "Markdown ile yazın…"
 
-#: src/features/settings/rules/ruleError.ts
-msgid "Write it without spaces or commas."
-msgstr "Boşluk ve virgül kullanmadan yazın."
-
 #: src/features/settings/connections/apiText.ts
 msgid "Write messages and drafts"
 msgstr "Mesaj ve taslak yazma"
@@ -26662,7 +26336,6 @@ msgstr "evet, dokümanlarda"
 msgid "Yesterday"
 msgstr "Dün"
 
-#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26718,10 +26391,6 @@ msgid "You are not in a workspace yet"
 msgstr "Henüz bir çalışma alanında değilsiniz"
 
 #: src/features/conversation/details/Notifications.tsx
-msgid "You are notified here of messages, replies and notes because you follow this conversation."
-msgstr "Bu konuşmayı takip ettiğiniz için mesajlarda, yanıtlarda ve notlarda bildirim alırsınız."
-
-#: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
 msgstr "Biri sizden bahsettiğinde ya da bu konuşmayı size atadığında bildirim alırsınız."
 
@@ -26760,10 +26429,6 @@ msgstr "Bu sekmeyi kapatıp uygulamaya dönebilirsiniz."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Bu pencereyi kapatıp {host} sitesine dönebilirsiniz."
-
-#: src/features/contact/DataExportDialog.tsx
-msgid "You can close this; the file stays for 7 days."
-msgstr "Bunu kapatabilirsiniz; dosya 7 gün kalır."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
@@ -26829,10 +26494,6 @@ msgstr "Bu siteye daha önce bu tarayıcıdan bağlandınız; pencere birazdan k
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Takip ettiğiniz tartışma yok. Başlattığınız ya da yanıt yazdığınız tartışmaları takip edersiniz."
 
-#: src/features/conversation/follow.ts
-msgid "You follow this conversation"
-msgstr "Bu konuşmayı takip ediyorsunuz"
-
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Yeni anahtar yalnızca bir kez gösterilir. 24 saat boyunca her gönderim biri yeni, biri eski anahtarla olmak üzere iki imza taşır; böylece alıcınızı olay kaybetmeden güncelleyebilirsiniz."
@@ -26892,10 +26553,6 @@ msgstr "{name} çalışma alanından ayrıldınız"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Konuşmalarına erişiminizi hemen kaybedersiniz ve oradaki özel taslaklarınız silinir. Ancak biri sizi yeniden davet ederse dönebilirsiniz."
-
-#: src/features/conversation/follow.ts
-msgid "You no longer follow this conversation"
-msgstr "Bu konuşmayı artık takip etmiyorsunuz"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

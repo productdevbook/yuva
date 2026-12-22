@@ -63,7 +63,6 @@ function setup() {
   const attempts: number[] = []
   const realtime = new Realtime("https://yuva.example", FakeSocket as unknown as typeof WebSocket, {
     token: () => "t1",
-    locale: () => null,
     event: (message) => events.push(message),
     sessionEnded: () => undefined,
     reconnecting: (attempt) => attempts.push(attempt),
@@ -145,16 +144,4 @@ test("a drop between resync_required and ready reconnects without a replay posit
   socket.drop()
   advance(200_000)
   expect(FakeSocket.all[1]!.url.searchParams.has("last_event_id")).toBe(false)
-})
-
-test("a restart replaces an open socket but does not cut a wait short", () => {
-  const { realtime } = setup()
-  realtime.restart()
-  expect(FakeSocket.all.length).toBe(2)
-  FakeSocket.all[1]!.drop(1013, "too_many_connections;retry_after=45")
-  realtime.restart()
-  expect(FakeSocket.all.length).toBe(2)
-  realtime.stop()
-  realtime.restart()
-  expect(FakeSocket.all.length).toBe(2)
 })
