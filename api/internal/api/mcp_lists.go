@@ -23,7 +23,7 @@ var (
 	errNotListManager     = problem(http.StatusForbidden, "forbidden", "only owners, admins and API keys change mailing lists, subscribers and imports")
 	errImportCountChanged = problem(http.StatusConflict, "count_mismatch", "confirm_count is not the import's counts.valid; show the person get_list_import's counts.valid and start only after they confirm that number")
 	errConsentNotStated   = errValidation("confirmed needs consent_text and consent_where, both as the person stated them; leave confirmed false to mail the subscriber a confirmation instead")
-	importFields          = []any{"email", "name", "first_name", "last_name", "locale", "external_id", "attribute", "skip"}
+	importFields          = []any{"email", "name", "first_name", "last_name", "locale", "external_id", "tags", "attribute", "skip"}
 	subscriptionStates    = []any{"pending", "subscribed", "unsubscribed"}
 )
 
@@ -307,7 +307,7 @@ type importIn struct {
 
 type importColumnIn struct {
 	Index     int32  `json:"index" jsonschema:"the column's position, from 0"`
-	Field     string `json:"field"`
+	Field     string `json:"field" jsonschema:"tags: names of the workspace's contact tags separated by ; to add to the people, never to remove"`
 	Attribute string `json:"attribute,omitempty" jsonschema:"with field attribute: the contact attribute to fill"`
 }
 
@@ -384,7 +384,7 @@ type mcpListImport struct {
 	Reconfirm       bool                 `json:"reconfirm"`
 	RowsTotal       int32                `json:"rows_total"`
 	RowsDone        int32                `json:"rows_done"`
-	Counts          oas.ListImportCounts `json:"counts" jsonschema:"valid is how many rows would be added: start_list_import needs it as confirm_count; the rest are refused rows by reason"`
+	Counts          oas.ListImportCounts `json:"counts" jsonschema:"valid is how many rows would be added: start_list_import needs it as confirm_count; the rest are refused rows by reason, and unknown_tags the names in a tags column that no contact tag has"`
 	Columns         []mcpImportColumn    `json:"columns"`
 	Constants       []mcpImportConstant  `json:"constants" jsonschema:"attributes every row gets where the contact lacks the key"`
 	SizeBytes       *int64               `json:"size_bytes,omitempty" jsonschema:"the uploaded file's size"`

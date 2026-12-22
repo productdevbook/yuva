@@ -301,22 +301,24 @@ func checkCondition(ctx context.Context, q *store.Queries, ws uuid.UUID, c *oas.
 }
 
 var automationActionFields = map[oas.AutomationActionType]string{
-	oas.AutomationActionAddLabels:       "label_ids",
-	oas.AutomationActionRemoveLabels:    "label_ids",
-	oas.AutomationActionAssignMember:    "member_id",
-	oas.AutomationActionAssignTeam:      "team_id",
-	oas.AutomationActionAssignPool:      "",
-	oas.AutomationActionUnassign:        "",
-	oas.AutomationActionSetPriority:     "priority",
-	oas.AutomationActionSetStatus:       "status",
-	oas.AutomationActionSnooze:          "snooze_minutes",
-	oas.AutomationActionAddNote:         "body",
-	oas.AutomationActionSendReply:       "canned_reply_id",
-	oas.AutomationActionSendWebhook:     "webhook_id",
-	oas.AutomationActionStar:            "member_ids",
-	oas.AutomationActionArchive:         "",
-	oas.AutomationActionTrash:           "",
-	oas.AutomationActionForwardToMember: "member_id",
+	oas.AutomationActionAddLabels:         "label_ids",
+	oas.AutomationActionRemoveLabels:      "label_ids",
+	oas.AutomationActionAssignMember:      "member_id",
+	oas.AutomationActionAssignTeam:        "team_id",
+	oas.AutomationActionAssignPool:        "",
+	oas.AutomationActionUnassign:          "",
+	oas.AutomationActionSetPriority:       "priority",
+	oas.AutomationActionSetStatus:         "status",
+	oas.AutomationActionSnooze:            "snooze_minutes",
+	oas.AutomationActionAddNote:           "body",
+	oas.AutomationActionSendReply:         "canned_reply_id",
+	oas.AutomationActionSendWebhook:       "webhook_id",
+	oas.AutomationActionStar:              "member_ids",
+	oas.AutomationActionArchive:           "",
+	oas.AutomationActionTrash:             "",
+	oas.AutomationActionForwardToMember:   "member_id",
+	oas.AutomationActionAddContactTags:    "tag_ids",
+	oas.AutomationActionRemoveContactTags: "tag_ids",
 }
 
 func actionFieldsSet(a oas.AutomationAction) []string {
@@ -325,6 +327,7 @@ func actionFieldsSet(a oas.AutomationAction) []string {
 		"label_ids": a.LabelIds != nil, "member_id": a.MemberId != nil, "team_id": a.TeamId != nil, "priority": a.Priority != nil,
 		"status": a.Status != nil, "snooze_minutes": a.SnoozeMinutes != nil, "body": a.Body != nil,
 		"canned_reply_id": a.CannedReplyId != nil, "webhook_id": a.WebhookId != nil, "member_ids": a.MemberIds != nil,
+		"tag_ids": a.TagIds != nil,
 	} {
 		if set {
 			out = append(out, name)
@@ -395,6 +398,15 @@ func checkActions(ctx context.Context, q *store.Queries, ws uuid.UUID, actions [
 				return nil, err
 			}
 			a.LabelIds = &ids
+		case oas.AutomationActionAddContactTags, oas.AutomationActionRemoveContactTags:
+			ids := uniqueIDs(*a.TagIds)
+			if len(ids) == 0 || len(ids) > maxTagsPerContact {
+				return nil, errValidation(at + ".tag_ids must name 1 to 20 tags")
+			}
+			if err := lockContactTags(ctx, q, ws, ids, at+".tag_ids"); err != nil {
+				return nil, err
+			}
+			a.TagIds = &ids
 		case oas.AutomationActionAssignMember:
 			found, err := q.LockMemberShared(ctx, store.LockMemberSharedParams{WorkspaceID: ws, ID: *a.MemberId})
 			if err != nil {
@@ -491,7 +503,23 @@ func checkActions(ctx context.Context, q *store.Queries, ws uuid.UUID, actions [
 	if slices.ContainsFunc(add, func(l uuid.UUID) bool { return slices.Contains(remove, l) }) {
 		return nil, errValidation("actions: a label cannot be both added and removed")
 	}
+	add, remove = ruleContactTags(actions)
+	if slices.ContainsFunc(add, func(t uuid.UUID) bool { return slices.Contains(remove, t) }) {
+		return nil, errValidation("actions: a tag cannot be both added and removed")
+	}
 	return hosts, nil
+}
+
+func ruleContactTags(actions []oas.AutomationAction) (add, remove []uuid.UUID) {
+	for _, a := range actions {
+		switch a.Type {
+		case oas.AutomationActionAddContactTags:
+			add = *a.TagIds
+		case oas.AutomationActionRemoveContactTags:
+			remove = *a.TagIds
+		}
+	}
+	return add, remove
 }
 
 // behaviourChanged reports a change of what the rule does, which makes the caller its author; a
@@ -641,7 +669,7 @@ type rulePreviewTrigger struct {
 }
 
 // PreviewAutomationRule evaluates conditions with ruleMatches on past triggers of one inbox, as a
-// rule would have run on them now; it writes nothing.
+// rule would have run on them now, and what actions would change there; it writes nothing.
 func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutomationRuleRequestObject) (oas.PreviewAutomationRuleResponseObject, error) {
 	p := principalFrom(ctx)
 	b := req.Body
@@ -681,6 +709,13 @@ func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutom
 			return nil, err
 		}
 	}
+	actions := listOf(b.Actions)
+	if len(actions) > maxAutomationActions {
+		return nil, errValidation("a rule has 1 to 10 actions")
+	}
+	if _, err := checkActions(ctx, q, p.workspaceID, actions, &in, mail); err != nil {
+		return nil, err
+	}
 	if ok, wait := s.limits.takeAll(ctx, s.st.Queries, "rule_preview:"+p.workspaceID.String()+":"+p.viewerID().String(), limitRulePreview, 1); !ok {
 		return nil, rateLimited(wait)
 	}
@@ -718,6 +753,7 @@ func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutom
 		}
 	}
 	out := oas.PreviewAutomationRule200JSONResponse{Items: []oas.AutomationRulePreviewMatch{}}
+	var matched []store.Conversation
 	for _, t := range triggers {
 		out.Scanned++
 		c := convs[t.conversation]
@@ -746,6 +782,76 @@ func (s *Server) PreviewAutomationRule(ctx context.Context, req oas.PreviewAutom
 		out.Count++
 		if len(out.Items) < rulePreviewItems {
 			out.Items = append(out.Items, oas.AutomationRulePreviewMatch{ConversationId: c.ID, MessageId: t.message, At: t.at})
+			matched = append(matched, *c)
+		}
+	}
+	if len(actions) == 0 {
+		return out, nil
+	}
+	results, err := previewActions(ctx, q, p.workspaceID, matched, actions)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out.Items {
+		out.Items[i].Actions = &results[i]
+	}
+	return out, nil
+}
+
+// previewActions tells for each conversation which actions would change it as it is now.
+func previewActions(ctx context.Context, q *store.Queries, ws uuid.UUID, convs []store.Conversation, actions []oas.AutomationAction) ([][]oas.AutomationRunAction, error) {
+	ids, contacts := make([]uuid.UUID, len(convs)), make([]uuid.UUID, len(convs))
+	for i, c := range convs {
+		ids[i], contacts[i] = c.ID, c.ContactID
+	}
+	labels, err := conversationLabels(ctx, q, ws, ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: ws, ContactIds: contacts})
+	if err != nil {
+		return nil, err
+	}
+	tags := map[uuid.UUID][]store.ListTagsOfContactsRow{}
+	for _, r := range rows {
+		tags[r.ContactID] = append(tags[r.ContactID], r)
+	}
+	add, remove := ruleContactTags(actions)
+	starred := map[uuid.UUID]int{}
+	stars := 0
+	for _, a := range actions {
+		if a.Type != oas.AutomationActionStar {
+			continue
+		}
+		stars = len(*a.MemberIds)
+		for _, m := range *a.MemberIds {
+			found, err := q.ListStarredConversations(ctx, store.ListStarredConversationsParams{WorkspaceID: ws, MemberID: m, ConversationIds: ids})
+			if err != nil {
+				return nil, err
+			}
+			for _, id := range found {
+				starred[id]++
+			}
+		}
+	}
+	out := make([][]oas.AutomationRunAction, len(convs))
+	for i, c := range convs {
+		missing, gone := contactTagChanges(tags[c.ContactID], add, remove)
+		out[i] = make([]oas.AutomationRunAction, len(actions))
+		for j, a := range actions {
+			unchanged := unchangedBy(a, c, labels[c.ID])
+			switch a.Type {
+			case oas.AutomationActionAddContactTags:
+				unchanged = len(missing) == 0
+			case oas.AutomationActionRemoveContactTags:
+				unchanged = len(gone) == 0
+			case oas.AutomationActionStar:
+				unchanged = starred[c.ID] == stars
+			}
+			out[i][j] = oas.AutomationRunAction{Type: a.Type, Result: oas.AutomationResultApplied}
+			if unchanged {
+				out[i][j].Result = oas.AutomationResultUnchanged
+			}
 		}
 	}
 	return out, nil

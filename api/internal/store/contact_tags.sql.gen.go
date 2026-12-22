@@ -79,6 +79,24 @@ func (q *Queries) CountContactTags(ctx context.Context, workspaceID uuid.UUID) (
 	return count, err
 }
 
+const countUnknownContactTags = `-- name: CountUnknownContactTags :one
+SELECT count(DISTINCT lower(n.name))
+FROM unnest($1::text[]) AS n(name)
+WHERE NOT EXISTS (SELECT 1 FROM contact_tags t WHERE t.workspace_id = $2 AND lower(t.name) = lower(n.name))
+`
+
+type CountUnknownContactTagsParams struct {
+	Names       []string
+	WorkspaceID uuid.UUID
+}
+
+func (q *Queries) CountUnknownContactTags(ctx context.Context, arg CountUnknownContactTagsParams) (int64, error) {
+	row := q.db.QueryRow(ctx, countUnknownContactTags, arg.Names, arg.WorkspaceID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createContactTag = `-- name: CreateContactTag :one
 INSERT INTO contact_tags (id, workspace_id, name, color, created_at) VALUES ($1, $2, $3, $4, $5)
 RETURNING id, workspace_id, name, color, created_at
@@ -228,6 +246,44 @@ func (q *Queries) LockContactTags(ctx context.Context, arg LockContactTagsParams
 			return nil, err
 		}
 		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const lockContactTagsByName = `-- name: LockContactTagsByName :many
+SELECT n.name::text AS name, t.id
+FROM unnest($1::text[]) AS n(name)
+JOIN contact_tags t ON t.workspace_id = $2 AND lower(t.name) = lower(n.name)
+ORDER BY t.id
+FOR KEY SHARE OF t
+`
+
+type LockContactTagsByNameParams struct {
+	Names       []string
+	WorkspaceID uuid.UUID
+}
+
+type LockContactTagsByNameRow struct {
+	Name string
+	ID   uuid.UUID
+}
+
+func (q *Queries) LockContactTagsByName(ctx context.Context, arg LockContactTagsByNameParams) ([]LockContactTagsByNameRow, error) {
+	rows, err := q.db.Query(ctx, lockContactTagsByName, arg.Names, arg.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []LockContactTagsByNameRow
+	for rows.Next() {
+		var i LockContactTagsByNameRow
+		if err := rows.Scan(&i.Name, &i.ID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

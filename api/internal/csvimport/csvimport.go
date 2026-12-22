@@ -193,6 +193,7 @@ const (
 	FieldLastName   = "last_name"
 	FieldLocale     = "locale"
 	FieldExternalID = "external_id"
+	FieldTags       = "tags"
 	FieldAttribute  = "attribute"
 	FieldSkip       = "skip"
 )
@@ -207,6 +208,7 @@ var headerFields = map[string]string{
 	"family name": FieldLastName, "soyad": FieldLastName, "soyadı": FieldLastName,
 	"locale": FieldLocale, "language": FieldLocale, "lang": FieldLocale, "dil": FieldLocale,
 	"external_id": FieldExternalID, "external id": FieldExternalID, "user_id": FieldExternalID, "user id": FieldExternalID,
+	"tags": FieldTags, "etiketler": FieldTags,
 }
 
 // GuessField maps a header to a field; ok is false for headers it does not know.

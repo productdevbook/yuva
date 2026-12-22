@@ -3160,6 +3160,11 @@ msgstr "Dodaj sudionika"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Dodaj oznake osobi"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Ljudi se pretplaćuju na vašem web-mjestu; masovne poruke idu na popis."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Oznake osoba"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Ljudi koji nisu prijavljeni u vašu aplikaciju mogu pisati bez identitetskog tokena iz vaše pozadine."
@@ -17655,6 +17664,11 @@ msgstr "Ukloni oznaku {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Ukloni oznake"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Ukloni oznake osobi"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

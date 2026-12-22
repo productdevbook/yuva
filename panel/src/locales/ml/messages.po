@@ -3160,6 +3160,11 @@ msgstr "പങ്കാളിയെ ചേർക്കുക"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ ചേർക്കുക"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ആളുകൾ നിങ്ങളുടെ സൈറ്റിൽ സബ്സ്ക്രൈബ് ചെയ്യുന്നു; ബ്രോഡ്കാസ്റ്റുകൾ ലിസ്റ്റിലേക്ക് പോകുന്നു."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "നിങ്ങളുടെ ആപ്പിൽ സൈൻ ഇൻ ചെയ്യാത്ത ആളുകൾക്ക് നിങ്ങളുടെ ബാക്കെൻഡിൽ നിന്നുള്ള ഐഡന്റിറ്റി ടോക്കൺ ഇല്ലാതെ എഴുതാം."
@@ -17655,6 +17664,11 @@ msgstr "ലേബൽ {labelName} നീക്കുക"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "ലേബലുകൾ നീക്കുക"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "വ്യക്തിയുടെ ടാഗുകൾ നീക്കുക"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

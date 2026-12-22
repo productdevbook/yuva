@@ -108,6 +108,13 @@ are not, because nothing is sent. An `external_id` column is ignored, since an e
 Contacts are written 1,000 to a transaction, with no `contact.updated` events or webhooks per row and no
 [triggered e-mails](broadcasts.md#8-triggered-e-mails); poll the import for its progress.
 
+A `tags` column, here and when [importing subscribers](importing.md), holds names of your [tags](#9-tags) separated by
+`;`, such as `vip; partner`. Upper and lower case do not matter. New and existing contacts get these tags and keep the
+ones they have; an empty cell removes nothing. Only existing tags are added: a name no tag has is ignored, and
+`counts.unknown_tags` says how many different names that were. Create the missing tags before you start the import, and
+they are added too. A contact has at most 20 tags: once it does, the rest of its row's tags are left out. In the `mapping`
+the column's `field` is `tags`.
+
 ## 6. Change one attribute
 
 `PATCH /v1/contacts/{contactId}` with `attributes` replaces them all. To change some and keep the rest, also what
@@ -236,5 +243,8 @@ The answer has `changed`, how many contacts changed, and `failed`, a list of `co
 for a contact you do not see, `limit_reached` for one that would pass 20 tags. The others are written. Naming a tag
 that does not exist, or the same tag in `add` and `remove`, is `400 validation_failed` and changes nothing.
 
-Each contact whose tags change sends `contact.updated`; deleting a tag does not. Merging two contacts keeps the tags
+[Automation rules](automation.md#4-actions) and [imports](#5-import-contacts) can tag people too. A rule that names a deleted
+tag is not changed, and its runs fail.
+
+Each contact whose tags change sends `contact.updated`, except in an import; deleting a tag does not. Merging two contacts keeps the tags
 of both, even over 20. Assistants use `list_contact_tags` and `tag_contacts` through [MCP](mcp.md).

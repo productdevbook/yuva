@@ -3160,6 +3160,11 @@ msgstr "Tambahkan peserta"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Tambah tag orang"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Orang berlangganan di situs Anda; siaran massal dikirim ke milis."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Tag orang"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Orang yang belum masuk ke aplikasi Anda dapat menulis tanpa token identitas dari backend Anda."
@@ -17655,6 +17664,11 @@ msgstr "Hapus label {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Hapus label"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Hapus tag orang"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

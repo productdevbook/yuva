@@ -390,7 +390,9 @@ while it is on; a reopened conversation gets no new resolution target.
   is still open or pending and not spam. `conversations.snooze_rule_id` records the rule that set a
   snooze, and its wake triggers no rule. The idle sweep runs every 5 minutes over open and pending
   conversations quiet for the rule's minutes (a window of 15 minutes, 2000 per value per sweep).
-  Inside one rule: note, reply, one conversation change, then the webhook. The rate limit is taken
+  Inside one rule: note, reply, the contact's tags, one conversation change, then the webhook. A rule with
+  `add_contact_tags` or `remove_contact_tags` (#345; not in a personal mailbox's filter) locks the conversation's
+  contact before the conversation, and starts over when the conversation has moved to another contact by then. The rate limit is taken
   per rule before its transaction, all or nothing, only for rules that will apply; a refused job
   snoozes until the window ends and resumes from that rule. Deleted references are not stripped:
   an action needing one fails the run; deleting an inbox deletes its rules. Conditions include
@@ -565,7 +567,7 @@ body, the changes it would apply and what it would skip, and writes nothing.
 
 **Automation preview (M45 API, package L).** `AutomationRule.runs` (last run and outcome, applied and failed
 in 30 days) is one grouped read over the 30-day run log. `POST /v1/automation-rules/preview` evaluates a
-trigger and conditions with the rule engine's own code on the last 30 days of trigger messages in one
+trigger and conditions, and what `actions` would change on each match, with the rule engine's own code on the last 30 days of trigger messages in one
 inbox, newest first, at most 1,000 scanned and 50 returned, with the access of creating that rule (a
 personal mailbox: its owner only; `automations:read`). It returns counts and conversation and message ids,
 never customer text, and writes nothing and runs no action.
@@ -3672,7 +3674,9 @@ have an open conversation, with search over names, addresses and external ids.
   and lists the refused ones. Each contact whose set changes sends `contact.updated`. A merge, also of a visitor
   into an identified contact, keeps the union, even over 20; removing still works there. Deleting a tag cascades
   to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
-  deletion comes before or after them, never between.
+  deletion comes before or after them, never between. Automation rules add and remove tags through the same code. A
+  CSV import's `tags` column adds the existing tags it names, ignoring case, up to 20 on a contact and without events;
+  `counts.unknown_tags` counts the different names no tag has.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only

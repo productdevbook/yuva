@@ -3160,6 +3160,11 @@ msgstr "参加者を追加"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "人のタグを追加"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "サイトで登録してもらい、一斉配信はリストに送信します。"
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "人のタグ"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "アプリにサインインしていない人は、バックエンドからの ID トークンなしで書き込めます。"
@@ -17655,6 +17664,11 @@ msgstr "ラベル「{labelName}」を外す"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "ラベルを削除"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "人のタグを削除"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

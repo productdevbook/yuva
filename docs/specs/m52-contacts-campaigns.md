@@ -175,19 +175,27 @@ Tags: [New], [Change] (with the reason), [Exists].
   automation actions naming it to report it (below). Creating and deleting a tag is audited
   (`contact_tag.created`, `contact_tag.deleted`, detail `name`; target type `contact_tag`).
   - As built: a view of several tags loses only the deleted one. Webhooks have their own contact schema
-    (`WebhookContact`), which got `tag_ids` too. The audience and automation parts come with Y-345 and Y-348.
+    (`WebhookContact`), which got `tag_ids` too. The audience part comes with Y-348.
 - [Exists] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
   - As built: a visitor's tags also move when an identity token merges them into a known contact.
 - [Exists] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
   both FK cascade.
-- [New] Automation actions `add_contact_tags`, `remove_contact_tags` (`tag_ids`, 1-20) on the conversation's
+- [Exists] Automation actions `add_contact_tags`, `remove_contact_tags` (`tag_ids`, 1-20) on the conversation's
   contact, for workspace and inbox rules and shared mail filters, not personal mailbox filters
   (`400 validation_failed`, as other actions they do not take). The two share no id. A deleted tag fails the
   run with `tag_gone` "a tag the rule adds or removes was deleted"; passing 20 tags fails it with
   `limit_reached`; no change is `unchanged`. Saving a rule with an unknown tag is `400 validation_failed`.
   Rule writes queue no rules [Exists].
-- [New] CSV contact and list imports take a `tags` column (names, `;` separated): tags are added to new and
+  - As built (#345): the tags change after the note and reply and before the conversation; `contact.updated` is sent. The
+    preview takes the rule's `actions` (optional, checked as on save), and each match lists them as `applied` or
+    `unchanged`; it had returned ids only, so there was nowhere to show an action. What makes a run fail is not tried.
+- [Exists] CSV contact and list imports take a `tags` column (names, `;` separated): tags are added to new and
   existing contacts, never removed; unknown names are counted in `counts.unknown_tags` and ignored.
+  - As built (#345): the column's `field` is `tags`, guessed from the header `tags`. Names match ignoring case.
+    `unknown_tags` counts different names, not rows, at most 10,000, at validation and again with the last rows, so tags
+    created in between count. A contact gets tags in the cell's order until it has 20; the rest are left out and the row is
+    not refused. The panel offers the column as "People tags" and keeps a rule's tag actions when the rule is
+    edited; the unknown count and the picker come with Y-346 and Y-349.
 - [New] Panel: tag chips on the person page and conversation "Person" section with an add/remove picker; People
   selection bar "Add tag" and "Remove tag" (result toast "N changed, M failed"); a Tags group in the People
   filter and a column in the table; Settings › People tags (list, create, rename, colour, delete with a confirmation

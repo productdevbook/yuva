@@ -37,7 +37,9 @@ var limitAutomationActions = limit{600, time.Minute}
 var (
 	errRuleSkip         = errors.New("automation rule does not apply")
 	errRuleUncharged    = errors.New("automation rule matched before the rate limit counted it")
+	errRuleContactMoved = errors.New("the conversation moved to another contact while an automation rule ran")
 	errRuleLabelGone    = problem(http.StatusConflict, "label_gone", "a label the rule adds or removes was deleted")
+	errRuleTagGone      = problem(http.StatusConflict, "tag_gone", "a tag the rule adds or removes was deleted")
 	errRuleCannedGone   = problem(http.StatusConflict, "canned_reply_gone", "the rule's canned reply was deleted")
 	errRuleWebhookGone  = problem(http.StatusConflict, "webhook_unavailable", "the rule's webhook endpoint was deleted, is turned off or is limited to another inbox")
 	errRuleBotsMaySend  = problem(http.StatusForbidden, "bot_sending_disabled", "the rule was last saved by an API key or a connected app, and the workspace does not let bots deliver messages")
@@ -373,7 +375,11 @@ func (s *Server) runAutomationRules(ctx context.Context, a AutomationRunArgs) er
 			if err := charge(); err != nil {
 				return err
 			}
-			err = s.runRule(ctx, w, a, r.ID, true, job)
+			match = true
+			err = s.runRule(ctx, w, a, r.ID, match, job)
+		}
+		if errors.Is(err, errRuleContactMoved) {
+			err = s.runRule(ctx, w, a, r.ID, match, job)
 		}
 		if err != nil {
 			return err
@@ -426,12 +432,21 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 				return err
 			}
 		}
+		var contact *store.LockContactRow
+		if add, remove := ruleContactTags(planned); len(add)+len(remove) > 0 {
+			if contact, err = lockRuleContact(ctx, q, a); err != nil {
+				return err
+			}
+		}
 		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
 		if store.IsNotFound(err) {
 			return errRuleSkip
 		}
 		if err != nil {
 			return err
+		}
+		if contact != nil && c.ContactID != contact.ID {
+			return errRuleContactMoved
 		}
 		if c.TrashedAt != nil || c.InboxID != job.in.ID || (r.InboxID != nil && *r.InboxID != c.InboxID) || (r.InboxID == nil && isPersonal(job.in)) {
 			return errRuleSkip
@@ -461,7 +476,7 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 			return errRuleUncharged
 		}
 		p := ruleMailbox(principal{workspaceID: a.WorkspaceID, rule: ev.rule, botsMaySend: w.BotsMaySend}, job.in)
-		results, err := s.applyRule(ctx, q, ev, p, w, r, job.in, c, a, planned, now)
+		results, err := s.applyRule(ctx, q, ev, p, w, r, job.in, c, contact, a, planned, now)
 		if err != nil {
 			return err
 		}
@@ -479,7 +494,7 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 	if err == nil || errors.Is(err, errRuleSkip) {
 		return nil
 	}
-	if errors.Is(err, errRuleUncharged) {
+	if errors.Is(err, errRuleUncharged) || errors.Is(err, errRuleContactMoved) {
 		return err
 	}
 	var ae *apiError
@@ -487,6 +502,23 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 		return err
 	}
 	return s.recordFailedRun(ctx, a, rule, planned, ae)
+}
+
+// lockRuleContact locks the conversation's contact before the conversation, as every transaction
+// that locks both does.
+func lockRuleContact(ctx context.Context, q *store.Queries, a AutomationRunArgs) (*store.LockContactRow, error) {
+	c, err := q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+	if store.IsNotFound(err) {
+		return nil, errRuleSkip
+	}
+	if err != nil {
+		return nil, err
+	}
+	contact, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: a.WorkspaceID, ID: c.ContactID})
+	if store.IsNotFound(err) {
+		return nil, errRuleContactMoved
+	}
+	return &contact, err
 }
 
 // recordFailedRun takes the conversation's lock first, as the rule's transaction does, so it never
@@ -700,9 +732,10 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 }
 
 // applyRule applies every action of the rule through the code /v1 uses, or fails as a whole:
-// notes and the reply first, then one conversation change, then the webhook with the result.
+// notes and the reply first, then the contact's tags and one conversation change, then the webhook
+// with the result.
 func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, w store.Workspace, r store.AutomationRule,
-	in store.Inbox, c store.Conversation, a AutomationRunArgs, actions []oas.AutomationAction, now time.Time) ([]oas.AutomationRunAction, error) {
+	in store.Inbox, c store.Conversation, contact *store.LockContactRow, a AutomationRunArgs, actions []oas.AutomationAction, now time.Time) ([]oas.AutomationRunAction, error) {
 	results := make([]oas.AutomationRunAction, len(actions))
 	var (
 		upd           oas.ConversationUpdate
@@ -806,6 +839,11 @@ func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch
 			return nil, err
 		}
 	}
+	if contact != nil {
+		if err := s.ruleTags(ctx, q, ev, p, *contact, actions, results); err != nil {
+			return nil, err
+		}
+	}
 	if change {
 		before := c
 		labels, err := conversationLabels(ctx, q, c.WorkspaceID, []uuid.UUID{c.ID})
@@ -844,6 +882,30 @@ func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch
 		}
 	}
 	return results, nil
+}
+
+// ruleTags adds and removes the tags of the conversation's contact and marks the actions that
+// changed nothing.
+func (s *Server) ruleTags(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, contact store.LockContactRow, actions []oas.AutomationAction, results []oas.AutomationRunAction) error {
+	add, remove := ruleContactTags(actions)
+	named := slices.Concat(add, remove)
+	found, err := q.LockContactTags(ctx, store.LockContactTagsParams{WorkspaceID: p.workspaceID, Ids: named})
+	if err != nil {
+		return err
+	}
+	if len(found) != len(named) {
+		return errRuleTagGone
+	}
+	added, removed, err := s.changeContactTags(ctx, q, ev, p, contact, add, remove)
+	if err != nil {
+		return err
+	}
+	for i, act := range actions {
+		if (act.Type == oas.AutomationActionAddContactTags && !added) || (act.Type == oas.AutomationActionRemoveContactTags && !removed) {
+			results[i].Result = oas.AutomationResultUnchanged
+		}
+	}
+	return nil
 }
 
 func unchangedBy(act oas.AutomationAction, before store.Conversation, labels []uuid.UUID) bool {

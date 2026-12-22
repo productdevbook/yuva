@@ -2509,13 +2509,14 @@ export interface paths {
          *     evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
          *     conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
          *     conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-         *     validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-         *     customer text.
+         *     validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+         *     what they would change; what makes a run fail (a required field, a held-back reply, a
+         *     contact's 20 tags) is not tried. Only ids are returned, never customer text.
          *
          *     The same access as creating a rule in that inbox: owners, admins and API keys not limited
-         *     to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-         *     checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-         *     rate_limited`).
+         *     to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+         *     actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+         *     (`429 rate_limited`).
          *
          *     Scopes: `automations:read` and `conversations:read`.
          */
@@ -3344,8 +3345,9 @@ export interface paths {
          *     (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
          *     the same file rules, limits and one import per workspace at a time (`409
          *     import_running`). Rows are found by e-mail address: an address that belongs to a contact
-         *     counts as `existing` and only fills that contact's missing name, locale and attributes;
-         *     any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+         *     counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+         *     the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+         *     `added` and `created_contacts`).
          *     Invalid, repeated and role addresses and domains that take no mail are refused as in a
          *     list import; suppressed and opted-out addresses are not refused, since nothing is sent.
          *     An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -23462,6 +23464,10 @@ export interface components {
          *       automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
          *       for `bots_may_send`.
          *     - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+         *     - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+         *       conversation's contact, who keeps their other tags. A contact whose tags change sends
+         *       `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+         *       would pass 20 tags with `limit_reached`.
          *     - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
          *       mailbox it may be left out and then means its owner), `archive` (status `closed`, the
          *       Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -23472,13 +23478,13 @@ export interface components {
          *       longer reads the inbox when it runs fails the run with `no_access`.
          * @enum {string}
          */
-        AutomationActionType: "add_labels" | "remove_labels" | "assign_member" | "assign_team" | "assign_pool" | "unassign" | "set_priority" | "set_status" | "snooze" | "add_note" | "send_reply" | "send_webhook" | "star" | "archive" | "trash" | "forward_to_member";
+        AutomationActionType: "add_labels" | "remove_labels" | "assign_member" | "assign_team" | "assign_pool" | "unassign" | "set_priority" | "set_status" | "snooze" | "add_note" | "send_reply" | "send_webhook" | "star" | "archive" | "trash" | "forward_to_member" | "add_contact_tags" | "remove_contact_tags";
         /**
          * @description Each type at most once per rule, and only the fields its type uses (`400
          *     validation_failed` otherwise); `set_status` and `snooze` exclude each other, as do
          *     `assign_member`, `assign_pool` and `unassign`, `archive` excludes `set_status` and
-         *     `snooze`, `forward_to_member` excludes `trash`, and `add_labels` and `remove_labels`
-         *     share no label.
+         *     `snooze`, `forward_to_member` excludes `trash`, `add_labels` and `remove_labels`
+         *     share no label, and `add_contact_tags` and `remove_contact_tags` share no tag.
          */
         AutomationAction: {
             type: components["schemas"]["AutomationActionType"];
@@ -23497,6 +23503,7 @@ export interface components {
             canned_reply_id?: string;
             /** Format: uuid */
             webhook_id?: string;
+            tag_ids?: string[];
         };
         /** @enum {string} */
         AutomationRuleAuthorType: "member" | "api_key" | "oauth_grant";
@@ -23573,6 +23580,8 @@ export interface components {
             inbox_id: string;
             trigger: components["schemas"]["AutomationTrigger"];
             conditions?: components["schemas"]["AutomationCondition"][];
+            /** @description The rule's actions, to see on each match what they would change. */
+            actions?: components["schemas"]["AutomationAction"][];
         };
         AutomationRulePreviewMatch: {
             /** Format: uuid */
@@ -23587,6 +23596,11 @@ export interface components {
              * @description When the trigger happened.
              */
             at: string;
+            /**
+             * @description Only when the request has `actions`: each of them in the same order, `applied` or
+             *     `unchanged` as on the conversation and its contact now.
+             */
+            actions?: components["schemas"]["AutomationRunAction"][];
         };
         AutomationRulePreviewResult: {
             /**
@@ -23657,7 +23671,7 @@ export interface components {
         AutomationRunAction: {
             type: components["schemas"]["AutomationActionType"];
             /**
-             * @description `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+             * @description `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
              *     failed run. `skipped` is not used any more; runs written before automatic assignment
              *     existed list `assign_pool` with it.
              * @enum {string}
@@ -23680,8 +23694,8 @@ export interface components {
              *     customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
              *     contact, spam, a rule reply in the last hour or three in the last day),
              *     `bot_sending_disabled` (see
-             *     `AutomationRuleAuthor`), `label_gone`,
-             *     `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+             *     `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
+             *     pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
              *     conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
              *     assigns or notifies no longer reads the inbox).
              */
@@ -27044,11 +27058,13 @@ export interface components {
         ListImportEncoding: "utf-8" | "utf-16le" | "utf-16be" | "windows-1254" | "windows-1252";
         /**
          * @description What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-         *     it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-         *     column.
+         *     it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+         *     added to new and existing contacts and none is removed; a name no tag has is ignored and
+         *     counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+         *     contact attribute named by `attribute`; `skip` ignores the column.
          * @enum {string}
          */
-        ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "attribute" | "skip";
+        ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "tags" | "attribute" | "skip";
         ListImportColumn: {
             /**
              * Format: int32
@@ -27094,7 +27110,7 @@ export interface components {
          *     importing, `added` and `created_contacts`. In a contact import `valid` counts new
          *     contacts, `existing` addresses that already belong to a contact, and `added` and
          *     `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-         *     stay 0.
+         *     stay 0. `unknown_tags` counts names, not rows.
          */
         ListImportCounts: {
             /** Format: int64 */
@@ -27131,6 +27147,12 @@ export interface components {
             added: number;
             /** Format: int64 */
             created_contacts: number;
+            /**
+             * Format: int64
+             * @description Different names in the `tags` column that no contact tag has, at most 10,000: found by the
+             *     validation and counted again when the import ends.
+             */
+            unknown_tags: number;
         };
         ListImport: {
             /** Format: uuid */

@@ -3160,6 +3160,11 @@ msgstr "شریک شامل کریں"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "فرد کے ٹیگ شامل کریں"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "لوگ آپ کی سائٹ پر سبسکرائب کرتے ہیں؛ براڈکاسٹس لسٹ کو جاتے ہیں۔"
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "افراد کے ٹیگ"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "جو لوگ آپ کی ایپ میں سائن ان نہیں وہ آپ کے بیک اینڈ کے شناختی ٹوکن کے بغیر لکھ سکتے ہیں۔"
@@ -17655,6 +17664,11 @@ msgstr "لیبل {labelName} ہٹائیں"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "لیبل ہٹائیں"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "فرد کے ٹیگ ہٹائیں"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

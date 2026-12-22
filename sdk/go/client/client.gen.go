@@ -1832,27 +1832,31 @@ func (e AuthorType) Valid() bool {
 
 // Defines values for AutomationActionType.
 const (
-	AutomationActionAddLabels       AutomationActionType = "add_labels"
-	AutomationActionAddNote         AutomationActionType = "add_note"
-	AutomationActionArchive         AutomationActionType = "archive"
-	AutomationActionAssignMember    AutomationActionType = "assign_member"
-	AutomationActionAssignPool      AutomationActionType = "assign_pool"
-	AutomationActionAssignTeam      AutomationActionType = "assign_team"
-	AutomationActionForwardToMember AutomationActionType = "forward_to_member"
-	AutomationActionRemoveLabels    AutomationActionType = "remove_labels"
-	AutomationActionSendReply       AutomationActionType = "send_reply"
-	AutomationActionSendWebhook     AutomationActionType = "send_webhook"
-	AutomationActionSetPriority     AutomationActionType = "set_priority"
-	AutomationActionSetStatus       AutomationActionType = "set_status"
-	AutomationActionSnooze          AutomationActionType = "snooze"
-	AutomationActionStar            AutomationActionType = "star"
-	AutomationActionTrash           AutomationActionType = "trash"
-	AutomationActionUnassign        AutomationActionType = "unassign"
+	AutomationActionAddContactTags    AutomationActionType = "add_contact_tags"
+	AutomationActionAddLabels         AutomationActionType = "add_labels"
+	AutomationActionAddNote           AutomationActionType = "add_note"
+	AutomationActionArchive           AutomationActionType = "archive"
+	AutomationActionAssignMember      AutomationActionType = "assign_member"
+	AutomationActionAssignPool        AutomationActionType = "assign_pool"
+	AutomationActionAssignTeam        AutomationActionType = "assign_team"
+	AutomationActionForwardToMember   AutomationActionType = "forward_to_member"
+	AutomationActionRemoveContactTags AutomationActionType = "remove_contact_tags"
+	AutomationActionRemoveLabels      AutomationActionType = "remove_labels"
+	AutomationActionSendReply         AutomationActionType = "send_reply"
+	AutomationActionSendWebhook       AutomationActionType = "send_webhook"
+	AutomationActionSetPriority       AutomationActionType = "set_priority"
+	AutomationActionSetStatus         AutomationActionType = "set_status"
+	AutomationActionSnooze            AutomationActionType = "snooze"
+	AutomationActionStar              AutomationActionType = "star"
+	AutomationActionTrash             AutomationActionType = "trash"
+	AutomationActionUnassign          AutomationActionType = "unassign"
 )
 
 // Valid indicates whether the value is a known member of the AutomationActionType enum.
 func (e AutomationActionType) Valid() bool {
 	switch e {
+	case AutomationActionAddContactTags:
+		return true
 	case AutomationActionAddLabels:
 		return true
 	case AutomationActionAddNote:
@@ -1866,6 +1870,8 @@ func (e AutomationActionType) Valid() bool {
 	case AutomationActionAssignTeam:
 		return true
 	case AutomationActionForwardToMember:
+		return true
+	case AutomationActionRemoveContactTags:
 		return true
 	case AutomationActionRemoveLabels:
 		return true
@@ -5566,6 +5572,7 @@ const (
 	ListImportFieldLocale     ListImportField = "locale"
 	ListImportFieldName       ListImportField = "name"
 	ListImportFieldSkip       ListImportField = "skip"
+	ListImportFieldTags       ListImportField = "tags"
 )
 
 // Valid indicates whether the value is a known member of the ListImportField enum.
@@ -5586,6 +5593,8 @@ func (e ListImportField) Valid() bool {
 	case ListImportFieldName:
 		return true
 	case ListImportFieldSkip:
+		return true
+	case ListImportFieldTags:
 		return true
 	default:
 		return false
@@ -12568,8 +12577,8 @@ type AuthorType string
 // AutomationAction Each type at most once per rule, and only the fields its type uses (`400
 // validation_failed` otherwise); `set_status` and `snooze` exclude each other, as do
 // `assign_member`, `assign_pool` and `unassign`, `archive` excludes `set_status` and
-// `snooze`, `forward_to_member` excludes `trash`, and `add_labels` and `remove_labels`
-// share no label.
+// `snooze`, `forward_to_member` excludes `trash`, `add_labels` and `remove_labels`
+// share no label, and `add_contact_tags` and `remove_contact_tags` share no tag.
 type AutomationAction struct {
 	Body          *string             `json:"body,omitempty"`
 	CannedReplyId *uuid.UUID          `json:"canned_reply_id,omitempty"`
@@ -12579,6 +12588,7 @@ type AutomationAction struct {
 	Priority      *Priority           `json:"priority,omitempty"`
 	SnoozeMinutes *int32              `json:"snooze_minutes,omitempty"`
 	Status        *ConversationStatus `json:"status,omitempty"`
+	TagIds        *[]uuid.UUID        `json:"tag_ids,omitempty"`
 	TeamId        *uuid.UUID          `json:"team_id,omitempty"`
 
 	// Type - `add_labels`, `remove_labels` (`label_ids`).
@@ -12594,6 +12604,10 @@ type AutomationAction struct {
 	//   automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 	//   for `bots_may_send`.
 	// - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+	// - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+	//   conversation's contact, who keeps their other tags. A contact whose tags change sends
+	//   `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+	//   would pass 20 tags with `limit_reached`.
 	// - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 	//   mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 	//   Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -12619,6 +12633,10 @@ type AutomationAction struct {
 //     automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 //     for `bots_may_send`.
 //   - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+//   - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+//     conversation's contact, who keeps their other tags. A contact whose tags change sends
+//     `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+//     would pass 20 tags with `limit_reached`.
 //   - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 //     mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 //     Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -12792,6 +12810,8 @@ type AutomationRuleOrder struct {
 
 // AutomationRulePreview defines model for AutomationRulePreview.
 type AutomationRulePreview struct {
+	// Actions The rule's actions, to see on each match what they would change.
+	Actions    *[]AutomationAction    `json:"actions,omitempty"`
 	Conditions *[]AutomationCondition `json:"conditions,omitempty"`
 	InboxId    uuid.UUID              `json:"inbox_id"`
 
@@ -12809,6 +12829,10 @@ type AutomationRulePreview struct {
 
 // AutomationRulePreviewMatch defines model for AutomationRulePreviewMatch.
 type AutomationRulePreviewMatch struct {
+	// Actions Only when the request has `actions`: each of them in the same order, `applied` or
+	// `unchanged` as on the conversation and its contact now.
+	Actions *[]AutomationRunAction `json:"actions,omitempty"`
+
 	// At When the trigger happened.
 	At             time.Time `json:"at"`
 	ConversationId uuid.UUID `json:"conversation_id"`
@@ -12886,8 +12910,8 @@ type AutomationRun struct {
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
 	// contact, spam, a rule reply in the last hour or three in the last day),
 	// `bot_sending_disabled` (see
-	// `AutomationRuleAuthor`), `label_gone`,
-	// `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
+	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
+	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the
 	// conversation's inbox), `webhook_unavailable`, `no_access` (a member a filter stars for,
 	// assigns or notifies no longer reads the inbox).
 	Error   *string              `json:"error,omitempty"`
@@ -12909,7 +12933,7 @@ type AutomationRun struct {
 
 // AutomationRunAction defines model for AutomationRunAction.
 type AutomationRunAction struct {
-	// Result `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+	// Result `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
 	// failed run. `skipped` is not used any more; runs written before automatic assignment
 	// existed list `assign_pool` with it.
 	Result AutomationRunActionResult `json:"result"`
@@ -12927,6 +12951,10 @@ type AutomationRunAction struct {
 	//   automatic reply (`Auto-Submitted: auto-replied` by e-mail); see `AutomationRuleAuthor`
 	//   for `bots_may_send`.
 	// - `send_webhook` (`webhook_id`): `automation.triggered` to that endpoint.
+	// - `add_contact_tags`, `remove_contact_tags` (`tag_ids`, contact tags): on the
+	//   conversation's contact, who keeps their other tags. A contact whose tags change sends
+	//   `contact.updated`. A tag deleted since fails the run with `tag_gone`, a contact who
+	//   would pass 20 tags with `limit_reached`.
 	// - `mail_received` only: `star` (`member_ids`, members who read the inbox; on a personal
 	//   mailbox it may be left out and then means its owner), `archive` (status `closed`, the
 	//   Archive folder), `trash` (as `POST /v1/conversations/{id}/trash`), `forward_to_member`
@@ -12938,7 +12966,7 @@ type AutomationRunAction struct {
 	Type AutomationActionType `json:"type"`
 }
 
-// AutomationRunActionResult `applied`; `unchanged` when the conversation already was that way; `not_run` in a
+// AutomationRunActionResult `applied`; `unchanged` when the conversation or its contact already was that way; `not_run` in a
 // failed run. `skipped` is not used any more; runs written before automatic assignment
 // existed list `assign_pool` with it.
 type AutomationRunActionResult string
@@ -23192,7 +23220,7 @@ type ListImport struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0.
+	// stay 0. `unknown_tags` counts names, not rows.
 	Counts    ListImportCounts `json:"counts"`
 	CreatedAt time.Time        `json:"created_at"`
 
@@ -23244,8 +23272,10 @@ type ListImportColumn struct {
 	Attribute *string `json:"attribute,omitempty"`
 
 	// Field What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-	// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-	// column.
+	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+	// added to new and existing contacts and none is removed; a name no tag has is ignored and
+	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+	// contact attribute named by `attribute`; `skip` ignores the column.
 	Field ListImportField `json:"field"`
 
 	// Header The column's name in the header row.
@@ -23261,8 +23291,10 @@ type ListImportColumnMapping struct {
 	Attribute *string `json:"attribute,omitempty"`
 
 	// Field What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-	// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-	// column.
+	// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+	// added to new and existing contacts and none is removed; a name no tag has is ignored and
+	// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+	// contact attribute named by `attribute`; `skip` ignores the column.
 	Field ListImportField `json:"field"`
 	Index int32           `json:"index"`
 }
@@ -23282,7 +23314,7 @@ type ListImportConstant struct {
 // importing, `added` and `created_contacts`. In a contact import `valid` counts new
 // contacts, `existing` addresses that already belong to a contact, and `added` and
 // `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-// stay 0.
+// stay 0. `unknown_tags` counts names, not rows.
 type ListImportCounts struct {
 	Added           int64 `json:"added"`
 	CreatedContacts int64 `json:"created_contacts"`
@@ -23299,6 +23331,10 @@ type ListImportCounts struct {
 	// RoleAddress Such as `postmaster@`, `abuse@`, `noreply@`.
 	RoleAddress int64 `json:"role_address"`
 	Suppressed  int64 `json:"suppressed"`
+
+	// UnknownTags Different names in the `tags` column that no contact tag has, at most 10,000: found by the
+	// validation and counted again when the import ends.
+	UnknownTags int64 `json:"unknown_tags"`
 
 	// Unsubscribed The address unsubscribed from this list.
 	Unsubscribed int64 `json:"unsubscribed"`
@@ -23324,8 +23360,10 @@ type ListImportEvent struct {
 type ListImportEventType string
 
 // ListImportField What a column holds. `name` is the full name; `first_name` and `last_name` are joined into
-// it. `attribute` fills the contact attribute named by `attribute`; `skip` ignores the
-// column.
+// it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
+// added to new and existing contacts and none is removed; a name no tag has is ignored and
+// counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
+// contact attribute named by `attribute`; `skip` ignores the column.
 type ListImportField string
 
 // ListImportLimits The server's limits on imports.
@@ -23375,7 +23413,7 @@ type ListImportProgress struct {
 	// importing, `added` and `created_contacts`. In a contact import `valid` counts new
 	// contacts, `existing` addresses that already belong to a contact, and `added` and
 	// `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-	// stay 0.
+	// stay 0. `unknown_tags` counts names, not rows.
 	Counts    ListImportCounts `json:"counts"`
 	Id        uuid.UUID        `json:"id"`
 	ListId    uuid.UUID        `json:"list_id"`
@@ -45362,13 +45400,14 @@ type ClientInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -45386,13 +45425,14 @@ type ClientInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -47033,8 +47073,9 @@ type ClientInterface interface {
 	// (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 	// the same file rules, limits and one import per workspace at a time (`409
 	// import_running`). Rows are found by e-mail address: an address that belongs to a contact
-	// counts as `existing` and only fills that contact's missing name, locale and attributes;
-	// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+	// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+	// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+	// `added` and `created_contacts`).
 	// Invalid, repeated and role addresses and domains that take no mail are refused as in a
 	// list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 	// An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -61609,13 +61650,14 @@ func (c *Client) OrderAutomationRules(ctx context.Context, params *OrderAutomati
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -61643,13 +61685,14 @@ func (c *Client) PreviewAutomationRuleWithBody(ctx context.Context, params *Prev
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -64310,8 +64353,9 @@ func (c *Client) ListContactImports(ctx context.Context, params *ListContactImpo
 // (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 // the same file rules, limits and one import per workspace at a time (`409
 // import_running`). Rows are found by e-mail address: an address that belongs to a contact
-// counts as `existing` and only fills that contact's missing name, locale and attributes;
-// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+// `added` and `created_contacts`).
 // Invalid, repeated and role addresses and domains that take no mail are refused as in a
 // list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 // An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -123670,13 +123714,14 @@ type ClientWithResponsesInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -123694,13 +123739,14 @@ type ClientWithResponsesInterface interface {
 	// evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 	// conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 	// conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-	// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-	// customer text.
+	// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+	// what they would change; what makes a run fail (a required field, a held-back reply, a
+	// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 	//
 	// The same access as creating a rule in that inbox: owners, admins and API keys not limited
-	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-	// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-	// rate_limited`).
+	// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+	// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+	// (`429 rate_limited`).
 	//
 	// Scopes: `automations:read` and `conversations:read`.
 	//
@@ -125433,8 +125479,9 @@ type ClientWithResponsesInterface interface {
 	// (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 	// the same file rules, limits and one import per workspace at a time (`409
 	// import_running`). Rows are found by e-mail address: an address that belongs to a contact
-	// counts as `existing` and only fills that contact's missing name, locale and attributes;
-	// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+	// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+	// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+	// `added` and `created_contacts`).
 	// Invalid, repeated and role addresses and domains that take no mail are refused as in a
 	// list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 	// An `external_id` column is ignored: an external id belongs to an inbox and a contact
@@ -182941,13 +182988,14 @@ func (c *ClientWithResponses) OrderAutomationRulesWithResponse(ctx context.Conte
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -182971,13 +183019,14 @@ func (c *ClientWithResponses) PreviewAutomationRuleWithBodyWithResponse(ctx cont
 // evaluated (`scanned`) and the first 50 matches returned. Each is evaluated on the
 // conversation as it is now and, for `business_hours`, at the moment of the trigger; trashed
 // conversations are left out. `status_changed` and `idle` have no past triggers to try (`400
-// validation_failed`). Nothing is written and no action runs. Only ids are returned, never
-// customer text.
+// validation_failed`). Nothing is written and no action runs. With `actions`, each match lists
+// what they would change; what makes a run fail (a required field, a held-back reply, a
+// contact's 20 tags) is not tried. Only ids are returned, never customer text.
 //
 // The same access as creating a rule in that inbox: owners, admins and API keys not limited
-// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions are
-// checked as for a rule (`400 validation_failed`). 10 previews a minute per caller (`429
-// rate_limited`).
+// to inboxes; a personal mailbox only its owner (anyone else gets `404`). The conditions and
+// actions are checked as for a rule (`400 validation_failed`). 10 previews a minute per caller
+// (`429 rate_limited`).
 //
 // Scopes: `automations:read` and `conversations:read`.
 //
@@ -185322,8 +185371,9 @@ func (c *ClientWithResponses) ListContactImportsWithResponse(ctx context.Context
 // (`validating`, then `ready` with `counts`, `columns` and `preview`, then `/start`), with
 // the same file rules, limits and one import per workspace at a time (`409
 // import_running`). Rows are found by e-mail address: an address that belongs to a contact
-// counts as `existing` and only fills that contact's missing name, locale and attributes;
-// any other valid address creates a contact (`valid`, then `added` and `created_contacts`).
+// counts as `existing`, only fills that contact's missing name, locale and attributes and adds
+// the tags of a `tags` column; any other valid address creates a contact (`valid`, then
+// `added` and `created_contacts`).
 // Invalid, repeated and role addresses and domains that take no mail are refused as in a
 // list import; suppressed and opted-out addresses are not refused, since nothing is sent.
 // An `external_id` column is ignored: an external id belongs to an inbox and a contact

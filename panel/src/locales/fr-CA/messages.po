@@ -3160,6 +3160,11 @@ msgstr "Ajouter un participant"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Ajouter des étiquettes à la personne"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Les gens s’abonnent sur votre site ; les envois en masse vont à la liste."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Étiquettes des personnes"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Les personnes qui ne sont pas connectées à votre app peuvent écrire sans jeton d’identité de votre backend."
@@ -17655,6 +17664,11 @@ msgstr "Retirer l'étiquette {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Retirer des libellés"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Retirer des étiquettes de la personne"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

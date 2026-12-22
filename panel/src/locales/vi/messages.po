@@ -3160,6 +3160,11 @@ msgstr "Thêm người tham gia"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Thêm thẻ cho người"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Mọi người đăng ký trên trang web của bạn; thư hàng loạt gửi đến danh sách."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Thẻ của người"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Những người chưa đăng nhập vào ứng dụng của bạn có thể viết mà không cần token danh tính từ backend của bạn."
@@ -17655,6 +17664,11 @@ msgstr "Gỡ nhãn {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Xóa nhãn"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Xóa thẻ của người"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

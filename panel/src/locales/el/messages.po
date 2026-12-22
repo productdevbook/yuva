@@ -3160,6 +3160,11 @@ msgstr "Προσθήκη συμμετέχοντα"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Προσθήκη ετικετών στο άτομο"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Τα άτομα εγγράφονται στον ιστότοπό σας· οι μαζικές αποστολές πηγαίνουν στη λίστα."
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "Ετικέτες ατόμων"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Άτομα που δεν έχουν συνδεθεί στην εφαρμογή σας μπορούν να γράφουν χωρίς διακριτικό ταυτότητας από το backend σας."
@@ -17655,6 +17664,11 @@ msgstr "Αφαίρεση ετικέτας {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Αφαίρεση ετικετών"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Αφαίρεση ετικετών από το άτομο"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

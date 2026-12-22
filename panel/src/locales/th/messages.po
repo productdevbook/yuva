@@ -3160,6 +3160,11 @@ msgstr "เพิ่มผู้เข้าร่วม"
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
 
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "เพิ่มแท็กให้บุคคล"
+
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
 msgid "Add person"
@@ -16165,6 +16170,10 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ผู้คนสมัครรับบนไซต์ของคุณ บรอดคาสต์ส่งถึงรายชื่อ"
 
+#: src/features/broadcasts/lists/import/importText.ts
+msgid "People tags"
+msgstr "แท็กของบุคคล"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "ผู้ที่ยังไม่ได้ลงชื่อเข้าใช้แอปของคุณเขียนได้โดยไม่ต้องมีโทเค็นตัวตนจากแบ็กเอนด์ของคุณ"
@@ -17655,6 +17664,11 @@ msgstr "เอาป้ายกำกับ {labelName} ออก"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "เอาป้ายกำกับออก"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "เอาแท็กของบุคคลออก"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"

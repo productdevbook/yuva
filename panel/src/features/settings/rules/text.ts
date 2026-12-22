@@ -42,6 +42,7 @@ export const CONDITION_FIELDS: AutomationConditionField[] = [
 
 export const MAIL_FIELDS: AutomationConditionField[] = ["from", "to", "cc", "list_id", "has_attachment"]
 export const MAIL_ACTIONS: AutomationActionType[] = ["star", "archive", "trash", "forward_to_member"]
+export const CONTACT_TAG_ACTIONS: AutomationActionType[] = ["add_contact_tags", "remove_contact_tags"]
 export const PERSONAL_ACTIONS: AutomationActionType[] = [
   "add_labels",
   "remove_labels",
@@ -185,6 +186,8 @@ export function useAutomationText() {
     archive: t`Archive`,
     trash: t`Move to the Trash`,
     forward_to_member: t`Notify a member`,
+    add_contact_tags: t`Add people tags`,
+    remove_contact_tags: t`Remove people tags`,
   }
   const outcome: Record<AutomationRunOutcome, string> = {
     applied: t`Applied`,
