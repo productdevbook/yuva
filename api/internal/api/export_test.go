@@ -61,6 +61,10 @@ func SetMaxContactDataExportBytes(n int64) (restore func()) {
 	return func() { maxContactDataExportBytes = old }
 }
 
+func ExportedFilePath(used map[string]bool, messageID uuid.UUID, name string) string {
+	return exportedFilePath(used, messageID, name)
+}
+
 func SetStatusReplyBatchSize(n int) (restore func()) {
 	old := statusReplyBatchSize
 	statusReplyBatchSize = n

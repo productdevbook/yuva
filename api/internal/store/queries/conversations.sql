@@ -452,6 +452,9 @@ WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'message' AND NOT dr
 ORDER BY created_at, id
 LIMIT 1;
 
+-- name: LockInboxAPIChannel :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_api_channel:' || sqlc.arg(inbox_id)::uuid::text, 0));
+
 -- name: InboxAPIChannel :one
 SELECT * FROM channels WHERE workspace_id = $1 AND inbox_id = $2 AND kind = 'api' ORDER BY created_at, id LIMIT 1;
 

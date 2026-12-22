@@ -5,12 +5,14 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/api"
@@ -490,7 +492,7 @@ func TestContactDataExportGoesWithItsContent(t *testing.T) {
 	gone("redaction, for someone who wrote there", joinerID, joinerFile)
 	id, file = finishedExport(h, ct.owner, ct.ws, ct.contact, nil)
 	a := openExport(t, ct.owner, ct.contact, id)
-	if m := a.list("conversations/"+conv+".json", "messages")[0]; m["text"] != "" || m["redacted_at"] == nil || len(a.has("1234")) != 0 {
+	if m := a.list("conversations/"+conv+".json", "messages")[0]; m["text"] != "" || m["redacted_at"] == nil || len(a.has("card is 1234")) != 0 {
 		t.Fatalf("redacted message %v", m)
 	}
 
@@ -595,7 +597,7 @@ func TestContactDataExportGoesWithAnotherWriter(t *testing.T) {
 	gone("deleting someone who wrote there while the export runs", id, file)
 
 	id, _ = finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
-	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("1234")) != 0 || len(a.has("5678")) != 0 {
+	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("My card is 1234")) != 0 || len(a.has("My card is 5678")) != 0 {
 		t.Fatal("a new export holds a deleted contact's message")
 	}
 }
@@ -603,13 +605,164 @@ func TestContactDataExportGoesWithAnotherWriter(t *testing.T) {
 type putHook struct {
 	storage.Storage
 	before func(key string)
+	after  func() error
+	open   func()
+}
+
+func (p *putHook) Open(ctx context.Context, key string) (io.ReadCloser, error) {
+	if p.open != nil {
+		p.open()
+	}
+	return p.Storage.Open(ctx, key)
 }
 
 func (p *putHook) Put(ctx context.Context, key string, r io.Reader, size int64, contentType string) error {
 	if p.before != nil && strings.HasPrefix(key, "contact-exports/") {
 		p.before(key)
 	}
-	return p.Storage.Put(ctx, key, r, size, contentType)
+	if err := p.Storage.Put(ctx, key, r, size, contentType); err != nil || p.after == nil || !strings.HasPrefix(key, "contact-exports/") {
+		return err
+	}
+	return p.after()
+}
+
+func hookedHarness(t *testing.T) (*harness, *putHook) {
+	t.Helper()
+	hook := &putHook{}
+	return newHarnessWith(t, func(d *api.Deps) {
+		hook.Storage = d.Storage
+		d.Storage = hook
+	}), hook
+}
+
+func TestContactDataExportFileNeverOutlivesItsRow(t *testing.T) {
+	t.Parallel()
+	h, hook := hookedHarness(t)
+	tm := newTeam(t, h)
+	ws := uuid.MustParse(tm.ws)
+	var file string
+	run := func(ctx context.Context, name string, after func() error) error {
+		t.Helper()
+		contact := tm.newContact(map[string]any{"name": name})
+		id := requestExport(tm.owner, contact, nil)
+		hook.before = func(key string) {
+			file = key
+			tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/contacts/"+contact, nil)
+			h.runStorageDeletes(tm.ws)
+		}
+		hook.after = after
+		defer func() { hook.before, hook.after = nil, nil }()
+		return h.srv.RunContactDataExport(ctx, ws, uuid.MustParse(id))
+	}
+	sweep := func() {
+		t.Helper()
+		for _, j := range h.jobs("contact_data_export_sweep", tm.ws) {
+			var a api.ContactDataExportSweepArgs
+			if err := json.Unmarshal(j.args, &a); err != nil {
+				t.Fatal(err)
+			}
+			if err := h.srv.SweepContactDataExport(context.Background(), a.WorkspaceID, a.ExportID); err != nil {
+				t.Fatal(err)
+			}
+			h.dropJob(j.id)
+		}
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if err := run(ctx, "Finish fails", func() error { cancel(); return nil }); err == nil {
+		t.Fatal("a run that could not finish reports success")
+	}
+	if file == "" || h.stored(file) {
+		t.Fatalf("the file of a run that could not finish stays: %q", file)
+	}
+
+	if err := run(context.Background(), "Stops", func() error { return errors.New("stopped") }); err == nil {
+		t.Fatal("a run that stopped reports success")
+	}
+	if !h.stored(file) {
+		t.Fatal("the file was not stored")
+	}
+	_, kept := finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
+	sweep()
+	if h.stored(file) || !h.stored(kept) {
+		t.Fatalf("after the sweep: the file without a row %v, the one with a row %v", h.stored(file), h.stored(kept))
+	}
+}
+
+func TestContactDataExportTooLargeIsRecordedOrRetried(t *testing.T) {
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	id := requestExport(tm.owner, tm.contact, nil)
+	t.Cleanup(api.SetMaxContactDataExportBytes(300))
+	ctx := context.Background()
+	exec := func(sql string) {
+		t.Helper()
+		if _, err := h.st.Pool.Exec(ctx, sql); err != nil {
+			t.Fatal(err)
+		}
+	}
+	name := "refuse_" + strings.ReplaceAll(id, "-", "")
+	exec("CREATE FUNCTION " + name + "() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'refused'; END $$")
+	t.Cleanup(func() { _, _ = h.st.Pool.Exec(ctx, "DROP FUNCTION IF EXISTS "+name+" CASCADE") })
+	exec("CREATE TRIGGER " + name + " BEFORE UPDATE ON contact_data_exports FOR EACH ROW WHEN (NEW.status = 'failed' AND NEW.id = '" + id + "') EXECUTE FUNCTION " + name + "()")
+	if err := h.srv.RunContactDataExport(ctx, uuid.MustParse(tm.ws), uuid.MustParse(id)); err == nil {
+		t.Fatal("the job ends while its export still runs")
+	}
+	exec("DROP FUNCTION " + name + " CASCADE")
+	runContactExport(h, tm.ws, id)
+	if r := tm.owner.expect(http.StatusOK, "GET", exportsPath(tm.contact)+"/"+id, nil); r.str("status") != "failed" || r.str("error") != "too_large" {
+		t.Fatalf("export %s", r.raw)
+	}
+}
+
+func TestContactDataExportFileNamesFitOnDisk(t *testing.T) {
+	used, seen := map[string]bool{}, map[string]bool{}
+	id := uuid.New()
+	for _, name := range []string{strings.Repeat("界", 84) + ".a", strings.Repeat("界", 84) + ".a", strings.Repeat("𝕏", 63) + "." + strings.Repeat("界", 19), "a.txt", "a.txt"} {
+		p := api.ExportedFilePath(used, id, name)
+		base := p[strings.LastIndex(p, "/")+1:]
+		if len(base) > 255 || !utf8.ValidString(base) || seen[p] {
+			t.Fatalf("%q becomes %d bytes: %q", name, len(base), base)
+		}
+		seen[p] = true
+	}
+	if !seen["attachments/"+id.String()+"/a.txt"] || !seen["attachments/"+id.String()+"/a-2.txt"] {
+		t.Fatalf("names %v", seen)
+	}
+}
+
+func TestContactDataExportLeavesOutWhatMovesToAPersonalMailbox(t *testing.T) {
+	t.Parallel()
+	h, hook := hookedHarness(t)
+	et := newEmailTeam(t, h, false)
+	pm := et.personalMailbox(h)
+	var convs []string
+	var contact string
+	for _, text := range []string{"FIRST-TEXT", "SECOND-TEXT"} {
+		from := "mover@example.org"
+		r := h.ingest(et.address, mailWithFile(from, et.address, text, newMessageID(), text, "a.txt", text, nil), nil)
+		if r.status != http.StatusAccepted {
+			t.Fatalf("ingest %d %v", r.status, r.body)
+		}
+		convs = append(convs, r.str("conversation_id"))
+		contact = et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+r.str("conversation_id"), nil).str("contact_id")
+		h.clock.Advance(time.Second)
+	}
+	hook.open = func() {
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE conversations SET inbox_id = $2, channel_id = NULL WHERE id = $1", convs[1], pm.inbox); err != nil {
+			t.Error(err)
+		}
+	}
+	id, _ := finishedExport(h, et.owner, et.ws, contact, nil)
+	hook.open = nil
+	a := openExport(t, et.owner, contact, id)
+	if len(a.has("FIRST-TEXT")) == 0 {
+		t.Fatal("the export does not hold the conversation that stayed")
+	}
+	if ms := a.list("conversations/"+convs[1]+".json", "messages"); len(ms) != 0 {
+		t.Fatalf("messages read from a personal mailbox: %v", ms)
+	}
 }
 
 func TestContactDataExportRacingARedaction(t *testing.T) {

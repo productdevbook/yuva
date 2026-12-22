@@ -290,13 +290,9 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 			return contactRow{}, err
 		}
 	}
-	addExternal, fillOnly, created := false, false, false
+	addExternal, verify, fillOnly, created := false, false, false, false
 	id, err := q.GetContactIDByExternalID(ctx, store.GetContactIDByExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub})
-	if err == nil {
-		if verr := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); verr != nil {
-			return contactRow{}, verr
-		}
-	}
+	verify = err == nil
 	if store.IsNotFound(err) && c.emailVerified {
 		owner, oerr := q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: ws, Email: c.email})
 		if oerr != nil && !store.IsNotFound(oerr) {
@@ -325,23 +321,44 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	if err != nil {
 		return contactRow{}, err
 	}
+	merge := visitorContact != nil && *visitorContact != id
+	var visitorName string
+	if merge {
+		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
+			return contactRow{}, err
+		}
+		if visitorContact.Compare(id) < 0 {
+			v, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact})
+			if err != nil && !store.IsNotFound(err) {
+				return contactRow{}, err
+			}
+			visitorName = v.Name
+		}
+	}
+	held, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: id})
+	if err != nil {
+		return contactRow{}, err
+	}
+	cur := store.LockContactRow(held)
+	if merge && visitorContact.Compare(id) > 0 {
+		v, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: ws, ID: *visitorContact})
+		if err != nil && !store.IsNotFound(err) {
+			return contactRow{}, err
+		}
+		visitorName = v.Name
+	}
+	if verify {
+		if err := q.VerifyContactExternalID(ctx, store.VerifyContactExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: c.sub}); err != nil {
+			return contactRow{}, err
+		}
+	}
 	if addExternal {
 		if err := s.addExternalID(ctx, q, events, ws, inbox.ID, id, c.sub, externalIDToken, visitorContact == nil || id != *visitorContact); err != nil {
 			return contactRow{}, err
 		}
 	}
-	if visitorContact != nil && *visitorContact != id {
-		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
-			return contactRow{}, err
-		}
-	}
-	cur, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
-	if err != nil {
-		return contactRow{}, err
-	}
-	var visitorName string
-	if visitorContact != nil && *visitorContact != id {
-		if visitorName, err = s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
+	if merge {
+		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
 	} else if visitorContact != nil {
@@ -446,64 +463,59 @@ func externalIDPlaces(ctx context.Context, q *store.Queries, ws, inboxID, contac
 }
 
 // mergeContact moves an anonymous visitor's conversations, messages and verified addresses to the
-// identified contact, deletes the visitor's contact and returns its name.
-func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) (string, error) {
+// identified contact and deletes the visitor's contact.
+func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) error {
 	now := s.now()
 	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: now})
 	if err != nil {
-		return "", err
-	}
-	// After the conversations, as a message of the visitor does: its foreign key locks the contact.
-	visitor, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from})
-	if err != nil && !store.IsNotFound(err) {
-		return "", err
+		return err
 	}
 	if err := q.MoveContactMessages(ctx, store.MoveContactMessagesParams{WorkspaceID: ws, FromContact: &from, ToContact: &to}); err != nil {
-		return "", err
+		return err
 	}
 	if err := q.MoveContactEmails(ctx, store.MoveContactEmailsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	if err := q.MoveContactPushDevices(ctx, store.MoveContactPushDevicesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	for _, row := range moved {
 		c := store.Conversation(row)
 		body, err := oneConversation(ctx, q, c)
 		if err != nil {
-			return "", err
+			return err
 		}
 		events.conversation(realtime.ConversationUpdated, c, body)
 	}
 	if err := moveDiscussions(ctx, q, ws, from, to); err != nil {
-		return "", err
+		return err
 	}
 	if _, err := q.CopyContactTags(ctx, store.CopyContactTagsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	if err := moveContactAnalytics(ctx, q, ws, from, to); err != nil {
-		return "", err
+		return err
 	}
 	if err := mergeContactCopies(ctx, q, ws, from, to); err != nil {
-		return "", err
+		return err
 	}
 	if err := dropContactDataExports(ctx, q, events, ws, from); err != nil {
-		return "", err
+		return err
 	}
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return "", err
+		return err
 	}
 	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
-		return "", err
+		return err
 	}
 	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
-	return visitor.Name, nil
+	return nil
 }
 
 func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c contactRow, identified bool) (oas.ClientContact, error) {

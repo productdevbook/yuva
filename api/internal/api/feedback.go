@@ -238,6 +238,9 @@ func (s *Server) CreateClientFeedback(ctx context.Context, req oas.CreateClientF
 		confirm       *typedConfirmation
 	)
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil {
+			return err
+		}
 		if err := s.requireInboxCategory(ctx, q, cp.workspaceID, cp.inboxID, fb.Category); err != nil {
 			return err
 		}
@@ -431,7 +434,11 @@ func (s *Server) inboxAPIChannel(ctx context.Context, q *store.Queries, inbox st
 	if !store.IsNotFound(err) {
 		return ch, err
 	}
-	locked, err := q.LockInbox(ctx, store.LockInboxParams{WorkspaceID: inbox.WorkspaceID, ID: inbox.ID})
+	// Not the inbox row: two callers already share it through the external ids they added.
+	if err := q.LockInboxAPIChannel(ctx, inbox.ID); err != nil {
+		return ch, err
+	}
+	purpose, err := q.ShareInboxPurpose(ctx, store.ShareInboxPurposeParams{WorkspaceID: inbox.WorkspaceID, ID: inbox.ID})
 	if err != nil {
 		if store.IsNotFound(err) {
 			return ch, errInboxGone
@@ -442,7 +449,7 @@ func (s *Server) inboxAPIChannel(ctx context.Context, q *store.Queries, inbox st
 	if !store.IsNotFound(err) {
 		return ch, err
 	}
-	if locked.Purpose == purposeMail {
+	if purpose == purposeMail {
 		return ch, errPurposeMismatch("a mail inbox cannot have an api channel, only e-mail channels")
 	}
 	return q.CreateChannel(ctx, store.CreateChannelParams{
@@ -460,8 +467,19 @@ func (s *Server) feedbackContact(ctx context.Context, q *store.Queries, events *
 	if store.IsNotFound(err) && addr != "" {
 		id, err = q.GetContactIDByEmail(ctx, store.GetContactIDByEmailParams{WorkspaceID: ws, Email: addr})
 		if err == nil {
-			err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, externalIDAPI, false)
-			changed = true
+			_, err = q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: id})
+		}
+		if err == nil {
+			known, kerr := q.GetContactIDByExternalID(ctx, store.GetContactIDByExternalIDParams{WorkspaceID: ws, InboxID: inbox.ID, ExternalID: externalID})
+			switch {
+			case kerr == nil:
+				id = known
+			case store.IsNotFound(kerr):
+				err = s.addExternalID(ctx, q, events, ws, inbox.ID, id, externalID, externalIDAPI, false)
+				changed = true
+			default:
+				return contactRow{}, kerr
+			}
 		}
 	}
 	if store.IsNotFound(err) {

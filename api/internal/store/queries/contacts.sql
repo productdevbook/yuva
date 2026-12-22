@@ -11,6 +11,11 @@ FROM contacts WHERE workspace_id = $1 AND id = $2;
 SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR UPDATE;
 
+-- Keeps other writers of the contact out, but lets through a message, whose foreign key locks its author.
+-- name: HoldContact :one
+SELECT id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
+FROM contacts WHERE workspace_id = $1 AND id = $2 FOR NO KEY UPDATE;
+
 -- name: UpdateContact :one
 UPDATE contacts SET name = @name, typed_name = CASE WHEN name = @name THEN typed_name END,
     attributes = @attributes, blocked = @blocked, updated_at = @now
