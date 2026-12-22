@@ -20,8 +20,8 @@ type AiBudget struct {
 	WarnedAt          *time.Time
 	StoppedAt         *time.Time
 	DayStoppedAt      *time.Time
-	StoppedMicros     *int64
-	DayStoppedMicros  *int64
+	StoppedMicros     []byte
+	DayStoppedMicros  []byte
 }
 
 type AiChannel struct {

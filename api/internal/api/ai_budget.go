@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -54,6 +55,8 @@ type aiCall struct {
 	purpose     aiPurpose
 	// customer says that a customer's message started the run, so the daily share applies.
 	customer bool
+	// stops is the model of the inbox whose new runs rest once the call is refused; empty when none do.
+	stops string
 }
 
 // aiHold is what the budget holds for a call under way.
@@ -159,11 +162,7 @@ func (s *Server) refuseAI(ctx context.Context, h aiHold) error {
 		budget := int64(c.MonthlyBudgetUsd) * aiMicros
 		switch {
 		case b.SpentMicros+h.micros > budget:
-			stop := store.StopAiMonthParams{WorkspaceID: h.workspaceID, Month: h.month, Now: s.now()}
-			if h.purpose == aiForAnswer || h.purpose == aiForDraft {
-				stop.Micros = &h.micros
-			}
-			if err := q.StopAiMonth(ctx, stop); err != nil {
+			if err := q.StopAiMonth(ctx, store.StopAiMonthParams{WorkspaceID: h.workspaceID, Month: h.month, Model: h.stops, Micros: h.micros, Now: s.now()}); err != nil {
 				return err
 			}
 			return s.warnAI(ctx, q, events, h.workspaceID, h.month)
@@ -172,7 +171,7 @@ func (s *Server) refuseAI(ctx context.Context, h aiHold) error {
 			if b.DayStoppedAt == nil {
 				events.job(AIBudgetArgs{WorkspaceID: h.workspaceID, Mail: aiDayMail, BudgetUsd: c.MonthlyBudgetUsd}, nil)
 			}
-			return q.StopAiDay(ctx, store.StopAiDayParams{WorkspaceID: h.workspaceID, Month: h.month, Micros: h.micros, Now: s.now()})
+			return q.StopAiDay(ctx, store.StopAiDayParams{WorkspaceID: h.workspaceID, Month: h.month, Model: h.stops, Micros: h.micros, Now: s.now()})
 		}
 		return nil
 	})
@@ -265,22 +264,20 @@ func (s *Server) inAISlot(ctx context.Context, ws uuid.UUID, purpose aiPurpose, 
 	return work(ctx)
 }
 
-func aiRoom(refused *int64) int64 {
-	if refused == nil {
-		return 1
+// aiNoRoom says whether the sum leaves less of the limit than the smallest call of model that was refused needed: a call
+// is refused before the sum reaches the limit. Any model counts when model is empty.
+func aiNoRoom(sum, limit int64, refused []byte, model string) (bool, error) {
+	var smallest map[string]int64
+	if err := json.Unmarshal(refused, &smallest); err != nil {
+		return false, fmt.Errorf("refused ai calls: %w", err)
 	}
-	return *refused
-}
-
-// aiMonthSpent says whether the month has no room for an answer: a call is refused before the sum reaches the budget,
-// so the room the smallest refused one needed counts.
-func aiMonthSpent(b store.AiBudget, budget int64) bool {
-	return b.SpentMicros+aiRoom(b.StoppedMicros) > budget
-}
-
-// aiDaySpent says the same of the share for what customers start on day.
-func aiDaySpent(b store.AiBudget, budget int64, day time.Time) bool {
-	return !b.Day.Before(day) && b.DayCustomerMicros+aiRoom(b.DayStoppedMicros) > budget/aiDayShare
+	room := int64(1)
+	for m, micros := range smallest {
+		if model == "" || m == model {
+			room = max(room, micros)
+		}
+	}
+	return sum+room > limit, nil
 }
 
 func (s *Server) aiSpending(ctx context.Context, c store.AiConnection) (*oas.AiSpending, error) {
@@ -301,12 +298,19 @@ func (s *Server) aiSpending(ctx context.Context, c store.AiConnection) (*oas.AiS
 			out.State = oas.AiBudgetSpent
 		}
 	}
-	if aiMonthSpent(b, budget) {
+	if b.Month.IsZero() {
+		return out, nil
+	}
+	if spent, err := aiNoRoom(b.SpentMicros, budget, b.StoppedMicros, ""); err != nil {
+		return nil, err
+	} else if spent {
 		out.State = oas.AiBudgetSpent
 	}
 	if !b.Day.Before(day) {
 		out.CustomerDaySpentUsd = usd(b.DayCustomerMicros)
-		if aiDaySpent(b, budget, day) {
+		if spent, err := aiNoRoom(b.DayCustomerMicros, budget/aiDayShare, b.DayStoppedMicros, ""); err != nil {
+			return nil, err
+		} else if spent {
 			out.CustomerRestUntil = new(b.Day.AddDate(0, 0, 1))
 		}
 	}

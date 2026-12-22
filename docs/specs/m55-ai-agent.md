@@ -942,10 +942,11 @@ As built (Y-398):
   raised after it. `spending.state` is worked out on each read: `ok`, `warning` from 80%, `spent` from 80% once a
   call was refused. For that `ai_budgets` has a column more than planned, `stopped_at`: a call is refused before the
   sum reaches the budget, so the sum alone cannot tell that the agent stands still.
-- **[Exists]** Whether a new conversation goes to the agent, `now` of the widget, "Draft with AI" and
-  `customer_rest_until` ask the same: `stopped_micros` and `day_stopped_micros` (migration 00237) keep the most the
-  smallest refused answer or draft could have cost (for the day, also a summary), and the agent rests while the sum
-  leaves less than that. It goes on by itself on a new day, in a new month, after a raise, and when calls that ran beside
+- **[Exists]** Whether a customer's message goes to the agent and `now` of the widget ask the same: `stopped_micros` and
+  `day_stopped_micros` (migration 00237) keep, for each model, the most the smallest refused call of a customer's run
+  could have cost, and inboxes with that model rest while the sum leaves less than that. A model that was not refused
+  tries, and so does what a member asks for: the reservation guards the budget. An answer already written goes out. The
+  setup page shows the stop of any model. The agent goes on by itself on a new day, in a new month, after a raise, and when calls that ran beside
   the refused one cost less than they held.
 - The daily mail goes out at the first refused run of a day; raising the budget opens the share again, and a second
   mail follows if that is spent too. Runs that had started and still fit the share go on.

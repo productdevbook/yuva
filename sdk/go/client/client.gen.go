@@ -11472,7 +11472,8 @@ type AiSpending struct {
 	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
 
 	// CustomerRestUntil Set when the rest of today's share does not cover an answer: customers' messages start no run
-	// until then. What members start themselves goes on.
+	// until then, except in inboxes whose model costs less and still fits. What members start
+	// themselves goes on.
 	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
 
 	// Month The first day of the calendar month (UTC).

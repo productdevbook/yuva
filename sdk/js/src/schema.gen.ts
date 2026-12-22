@@ -35606,7 +35606,8 @@ export interface components {
             /**
              * Format: date-time
              * @description Set when the rest of today's share does not cover an answer: customers' messages start no run
-             *     until then. What members start themselves goes on.
+             *     until then, except in inboxes whose model costs less and still fits. What members start
+             *     themselves goes on.
              */
             customer_rest_until?: string;
         };

@@ -166,7 +166,27 @@ func (s *Server) aiSpent(ctx context.Context, q *store.Queries, conn store.AiCon
 		return false, err
 	}
 	budget := int64(conn.MonthlyBudgetUsd) * aiMicros
-	return aiMonthSpent(b, budget) || customer && aiDaySpent(b, budget, day), nil
+	return b.SpentMicros >= budget || customer && !b.Day.Before(day) && b.DayCustomerMicros >= budget/aiDayShare, nil
+}
+
+// aiRests says whether a customer's message may start no run in the inbox, because the budget is spent or has no room
+// for what its model was refused before. A run under way goes on: its calls reserve what they need.
+func (s *Server) aiRests(ctx context.Context, q *store.Queries, conn store.AiConnection, agent store.AiInbox) (bool, error) {
+	model, err := ai.ModelOf(conn.Provider, aiChoice(agent, conn))
+	if err != nil {
+		return false, err
+	}
+	month, day := aiPeriod(s.now())
+	b, err := q.GetAiBudget(ctx, store.GetAiBudgetParams{WorkspaceID: conn.WorkspaceID, Month: month})
+	if err != nil {
+		return false, unlessNotFound(err)
+	}
+	budget := int64(conn.MonthlyBudgetUsd) * aiMicros
+	rests, err := aiNoRoom(b.SpentMicros, budget, b.StoppedMicros, model.ID)
+	if err != nil || rests || b.Day.Before(day) {
+		return rests, err
+	}
+	return aiNoRoom(b.DayCustomerMicros, budget/aiDayShare, b.DayStoppedMicros, model.ID)
 }
 
 // claimAI gives a customer's message, just stored in the locked conversation c, to the agent where it answers, and
@@ -345,8 +365,8 @@ func (s *Server) aiTakes(ctx context.Context, q *store.Queries, c store.Conversa
 	if how.flooded {
 		return st, oas.AiHandoverLimit, nil
 	}
-	spent, err := s.aiSpent(ctx, q, st.conn, true)
-	if err != nil || !spent {
+	rests, err := s.aiRests(ctx, q, st.conn, st.agent)
+	if err != nil || !rests {
 		return st, "", err
 	}
 	return st, oas.AiHandoverBudget, nil

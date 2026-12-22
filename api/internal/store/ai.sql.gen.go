@@ -3381,7 +3381,7 @@ VALUES ($1, $2::date, 0, $3::date, 0)
 ON CONFLICT (workspace_id, month) DO UPDATE SET
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
-    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day)
 RETURNING workspace_id, month, spent_micros, day, day_customer_micros, warned_at, stopped_at, day_stopped_at, stopped_micros, day_stopped_micros
 `
@@ -3599,7 +3599,7 @@ ON CONFLICT (workspace_id, month) DO UPDATE SET
     spent_micros = b.spent_micros + excluded.spent_micros,
     day_customer_micros = CASE WHEN b.day < excluded.day THEN 0 ELSE b.day_customer_micros END + excluded.day_customer_micros,
     day_stopped_at = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_at END,
-    day_stopped_micros = CASE WHEN b.day < excluded.day THEN NULL ELSE b.day_stopped_micros END,
+    day_stopped_micros = CASE WHEN b.day < excluded.day THEN '{}' ELSE b.day_stopped_micros END,
     day = greatest(b.day, excluded.day), stopped_at = NULL
 WHERE $6::boolean OR EXISTS (
     SELECT 1 FROM ai_connections c WHERE c.workspace_id = $1
@@ -3669,7 +3669,7 @@ func (q *Queries) ResetAiDocumentParts(ctx context.Context, arg ResetAiDocumentP
 }
 
 const resumeAiBudget = `-- name: ResumeAiBudget :exec
-UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = NULL, day_stopped_at = NULL, day_stopped_micros = NULL
+UPDATE ai_budgets SET stopped_at = NULL, stopped_micros = '{}', day_stopped_at = NULL, day_stopped_micros = '{}'
 WHERE workspace_id = $1 AND month = $2::date
 `
 
@@ -4590,12 +4590,14 @@ func (q *Queries) StartAiQuestionRun(ctx context.Context, arg StartAiQuestionRun
 }
 
 const stopAiDay = `-- name: StopAiDay :exec
-UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, $1::timestamptz), day_stopped_micros = least(day_stopped_micros, $2::bigint)
-WHERE workspace_id = $3 AND month = $4::date
+UPDATE ai_budgets SET day_stopped_at = coalesce(day_stopped_at, $1::timestamptz), day_stopped_micros = CASE WHEN $2::text = '' THEN day_stopped_micros
+    ELSE day_stopped_micros || jsonb_build_object($2::text, least((day_stopped_micros ->> $2::text)::bigint, $3::bigint)) END
+WHERE workspace_id = $4 AND month = $5::date
 `
 
 type StopAiDayParams struct {
 	Now         time.Time
+	Model       string
 	Micros      int64
 	WorkspaceID uuid.UUID
 	Month       time.Time
@@ -4604,6 +4606,7 @@ type StopAiDayParams struct {
 func (q *Queries) StopAiDay(ctx context.Context, arg StopAiDayParams) error {
 	_, err := q.db.Exec(ctx, stopAiDay,
 		arg.Now,
+		arg.Model,
 		arg.Micros,
 		arg.WorkspaceID,
 		arg.Month,
@@ -4612,22 +4615,25 @@ func (q *Queries) StopAiDay(ctx context.Context, arg StopAiDayParams) error {
 }
 
 const stopAiMonth = `-- name: StopAiMonth :exec
-UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, $1::timestamptz), stopped_micros = least(stopped_micros, $2::bigint)
-WHERE workspace_id = $3 AND month = $4::date
+UPDATE ai_budgets SET stopped_at = coalesce(stopped_at, $1::timestamptz), stopped_micros = CASE WHEN $2::text = '' THEN stopped_micros
+    ELSE stopped_micros || jsonb_build_object($2::text, least((stopped_micros ->> $2::text)::bigint, $3::bigint)) END
+WHERE workspace_id = $4 AND month = $5::date
 `
 
 type StopAiMonthParams struct {
 	Now         time.Time
-	Micros      *int64
+	Model       string
+	Micros      int64
 	WorkspaceID uuid.UUID
 	Month       time.Time
 }
 
-// StopAiMonth and StopAiDay keep when a call was refused first and the smallest that was. An answer or a draft
-// finds no room again until the sum leaves that much.
+// StopAiMonth and StopAiDay keep when a call was refused first and, for each model that customers' runs use, the
+// smallest that was. An empty model keeps only the time.
 func (q *Queries) StopAiMonth(ctx context.Context, arg StopAiMonthParams) error {
 	_, err := q.db.Exec(ctx, stopAiMonth,
 		arg.Now,
+		arg.Model,
 		arg.Micros,
 		arg.WorkspaceID,
 		arg.Month,
