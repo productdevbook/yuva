@@ -6397,7 +6397,7 @@ they belong to no channel. (#136, migration 00095)
   the article and before a document.
 - A file added for the AI agent is hostile input. Its kind comes from its bytes; at most 10 MiB, 100 PDF pages and
   400,000 characters of text; a Word file under limits on entries, unpacked size, ratio, tags and depth, HTML on tags,
-  depth, table size and work, a PDF on what it unpacks to and the memory it takes; two files at a time per process, 30
+  depth, table size and work, a PDF on what it unpacks to and the memory it takes; two files at a time per process and one PDF, 30
   seconds each, no longer than the request. Nothing in it is run and nothing it links to is fetched.
   The original lies in object storage, is served only as a download to people with access to the inbox, and is deleted
   with the document, the inbox or the workspace, or when it is replaced. The text a model wrote out from a PDF serves

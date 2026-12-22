@@ -232,7 +232,8 @@ As built (Y-416), files:
 - The kind of a file is `pdf`, `docx`, `html` or `markdown`; Markdown and plain text cannot be told apart and are both kept
   as they are. A file that is not accepted answers `422 document_unreadable` and is not stored; one over 10 MiB
   `413 file_too_large`. Text has to be UTF-8, or UTF-16 with its mark; HTML also in the encoding it names.
-- Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`.
+- Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`,
+  which takes the `base_version` the sender saw: a file never lands under an audience that was changed meanwhile.
   Replacing takes the passages of the old file out at once and discards drafts made from it, unlike a corrected text: the
   old text is gone, so nobody could look up what the agent still says.
 - The dialog cannot count the pages of a PDF, so the server does: without a `confirm_cost_usd` that covers the longest
@@ -286,8 +287,10 @@ As built (Y-416): `ai_read.go`, migrations 00231 and 00232.
   or table style, by a style these are based on or by the document's defaults.
 - Every parser counts while it reads and ends with the request. DOCX: tokens, depth, cells, definitions and the size
   of one tag. HTML: no tree is built; the page is read tag by tag into the few elements `HTMLToMarkdown` needs, with
-  limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, and the parsing
-  stops when the process has come to hold 768 MiB more, since the objects of a small PDF can take gigabytes.
+  limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, one PDF at a time,
+  and the parsing stops before the process holds 384 MiB more, or a third of `GOMEMLIMIT` when that is less, since the
+  objects of a small PDF can take gigabytes. A PDF of 100 pages needs about 20 to 45 MiB. One object of a PDF can have
+  2 MiB and the content of a page 8 MiB, unpacked.
   Pictures in HTML are left out, links stay.
 
 ### 3.4 Team-only content **[Exists]**
@@ -1147,10 +1150,13 @@ answer, `3` Wrong answer. A run that ends without a draft sends no event, so the
 every 2 seconds after a request and every 5 seconds after a customer's message in a channel with drafts, for 3 minutes at
 most. The line above the reply box also tells that the budget is spent or the key fails; before a request, a spent budget
 is known only to owners and admins. "Use this reply" puts the draft under what the member already wrote; only the
-untouched text of an earlier draft is replaced. The marks stay while the text is in the reply box, and a warning appears
-when its draft was discarded or sent meanwhile. A draft from before the customer's last message says so, and the reason
-the newer run made none stands beside it. Replies by rules do not count as answers. Sources are linked where they are now;
-one the member may not see has neither title nor link.
+untouched text of an earlier draft is replaced. In e-mail the reply box then saves its text as the member's own draft, as
+it saves anything typed: the agent's draft stays as it was, and only this member sees the edits. Sending puts the text on
+the screen into the agent's draft and sends that, or, with the signature switched off, sends the member's own draft; the
+other one is deleted. The marks stay while the text is in the reply box, and a warning appears when its draft was
+discarded or sent meanwhile; until the member decides, the saved draft is kept without that text. A draft from before the
+customer's last message says so, and the reason the newer run made none stands beside it. Replies by rules do not count
+as answers. Sources are linked where they are now; one the member may not see has neither title nor link.
 
 ## 12. Tests
 

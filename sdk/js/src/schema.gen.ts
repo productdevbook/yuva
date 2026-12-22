@@ -15250,6 +15250,9 @@ export interface paths {
          *     audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
          *     customers has to be confirmed again. `404 not_found` for a typed text.
          *
+         *     `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+         *     they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+         *
          *     Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
          *     `inboxes:manage`.
          */
@@ -35682,6 +35685,8 @@ export interface components {
         AiDocumentFileUpload: {
             /** Format: binary */
             file: string;
+            /** @description The `version` of the document that gets the file. */
+            base_version: string;
             /**
              * Format: double
              * @description The most reading the PDF may cost. Ignored for other files, which cost nothing.

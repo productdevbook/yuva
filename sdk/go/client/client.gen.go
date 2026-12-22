@@ -10662,6 +10662,9 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
+	// BaseVersion The `version` of the document that gets the file.
+	BaseVersion string `json:"base_version"`
+
 	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
@@ -46782,6 +46785,9 @@ type ClientInterface interface {
 	// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
 	// customers has to be confirmed again. `404 not_found` for a typed text.
 	//
+	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
@@ -63395,6 +63401,9 @@ func (c *Client) DownloadAiDocumentFile(ctx context.Context, documentId AiDocume
 // Makes the text again from another file, under the rules of `createAiDocument`; title, language and
 // audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
 // customers has to be confirmed again. `404 not_found` for a typed text.
+//
+// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.
@@ -130951,6 +130960,9 @@ type ClientWithResponsesInterface interface {
 	// audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
 	// customers has to be confirmed again. `404 not_found` for a typed text.
 	//
+	// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+	// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
+	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
@@ -194405,6 +194417,9 @@ func (c *ClientWithResponses) DownloadAiDocumentFileWithResponse(ctx context.Con
 // Makes the text again from another file, under the rules of `createAiDocument`; title, language and
 // audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
 // customers has to be confirmed again. `404 not_found` for a typed text.
+//
+// `base_version` is the `version` of the document the sender saw, so no file lands under an audience
+// they did not see: `409 version_conflict` with the document in `document` when it was changed since.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.

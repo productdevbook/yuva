@@ -16,6 +16,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"runtime/debug"
 	"runtime/metrics"
 	"slices"
 	"strconv"
@@ -49,9 +50,11 @@ const (
 	aiPDFPagesMax  = 100
 	aiPDFPart      = 3
 	aiPDFOutput    = 12_000
-	aiPDFDecodeMax = 16 << 20
+	aiPDFDecodeMax = 8 << 20
+	aiPDFObjectMax = 2 << 20
 	aiConfirmMax   = 1_000_000
-	aiPDFMemory    = 768 << 20
+	aiPDFMemory    = 384 << 20
+	aiPDFGarbage   = 64 << 20
 	aiPartAttempts = 2
 	aiPartWait     = time.Minute
 	aiPartWaitMax  = 10 * time.Minute
@@ -260,16 +263,19 @@ func aiFileType(kind oas.AiDocumentKind) string {
 	return "text/plain"
 }
 
-// aiFileGate bounds the memory that hostile files can take: few are unpacked at once.
-var aiFileGate = make(chan struct{}, 2)
+// These bound the memory that hostile files can take: few are unpacked at once, and of PDFs only one.
+var (
+	aiFileGate = make(chan struct{}, 2)
+	aiPDFGate  = make(chan struct{}, 1)
+)
 
-func inAIFileGate(ctx context.Context, work func(context.Context) error) (err error) {
+func inAIFileGate(ctx context.Context, gate chan struct{}, work func(context.Context) error) (err error) {
 	select {
-	case aiFileGate <- struct{}{}:
+	case gate <- struct{}{}:
 	case <-ctx.Done():
 		return ctx.Err()
 	}
-	defer func() { <-aiFileGate }()
+	defer func() { <-gate }()
 	timed, cancel := context.WithTimeout(ctx, aiFileTime)
 	defer cancel()
 	defer func() {
@@ -286,16 +292,18 @@ func inAIFileGate(ctx context.Context, work func(context.Context) error) (err er
 }
 
 func parseAIFile(ctx context.Context, data []byte, name string) (f aiFile, err error) {
-	err = inAIFileGate(ctx, func(ctx context.Context) error {
-		if f.kind, err = sniffAIFile(data, name); err != nil {
+	if f.kind, err = sniffAIFile(data, name); err != nil {
+		return f, err
+	}
+	if f.kind == oas.AiDocumentPdf {
+		err = inPDFGate(ctx, func(ctx context.Context) (err error) {
+			f.pages, err = checkPDF(ctx, data)
 			return err
-		}
+		})
+		return f, err
+	}
+	err = inAIFileGate(ctx, aiFileGate, func(ctx context.Context) error {
 		switch f.kind {
-		case oas.AiDocumentPdf:
-			return inPDFMemory(ctx, func(ctx context.Context) (err error) {
-				f.pages, err = checkPDF(ctx, data)
-				return err
-			})
 		case oas.AiDocumentDocx:
 			f.text, err = readDocx(ctx, data)
 		case oas.AiDocumentHtml:
@@ -1488,39 +1496,53 @@ func (d *docxReader) block(text string, list bool) {
 	d.inList = list
 }
 
-// inPDFMemory stops work when the process has come to hold much more memory since it began. The objects of a PDF can
-// take a thousand times the room of the file, and pdfcpu only limits what one stream unpacks to.
-func inPDFMemory(ctx context.Context, work func(context.Context) error) error {
+// pdfMemory is how much more memory the process may come to hold before it stops parsing a PDF, under the memory limit
+// of the process. A third of what is allowed is left for the object it is at: pdfcpu does not stop within one.
+func pdfMemory(limit int64) uint64 {
+	return uint64(min(aiPDFMemory, limit/3) / 3 * 2)
+}
+
+// inPDFGate parses one PDF at a time and stops when the process has come to hold much more memory since it began. The
+// objects of a PDF can take a thousand times the room of the file, and pdfcpu only limits what one stream unpacks to.
+func inPDFGate(ctx context.Context, work func(context.Context) error) error {
 	used := func() uint64 {
 		sample := []metrics.Sample{{Name: "/memory/classes/heap/objects:bytes"}}
 		metrics.Read(sample)
 		return sample[0].Value.Uint64()
 	}
-	ctx, cancel := context.WithCancel(ctx)
-	defer cancel()
-	most := used() + aiPDFMemory
-	go func() {
-		tick := time.NewTicker(20 * time.Millisecond)
-		defer tick.Stop()
-		for {
-			select {
-			case <-ctx.Done():
-				return
-			case <-tick.C:
-				if used() > most {
-					cancel()
+	return inAIFileGate(ctx, aiPDFGate, func(ctx context.Context) error {
+		ctx, cancel := context.WithCancel(ctx)
+		defer cancel()
+		before := used()
+		most := before + pdfMemory(debug.SetMemoryLimit(-1))
+		go func() {
+			tick := time.NewTicker(5 * time.Millisecond)
+			defer tick.Stop()
+			for {
+				select {
+				case <-ctx.Done():
 					return
+				case <-tick.C:
+					if used() > most {
+						cancel()
+						return
+					}
 				}
 			}
+		}()
+		err := work(ctx)
+		if used() > before+aiPDFGarbage {
+			// The next PDF must not come on top of what this one left.
+			debug.FreeOSMemory()
 		}
-	}()
-	return work(ctx)
+		return err
+	})
 }
 
 func openPDF(ctx context.Context, data []byte) (*model.Context, error) {
 	conf := model.NewStatelessConfiguration()
 	conf.Cmd, conf.Offline = model.TRIM, true
-	conf.Limits.MaxInputBytes, conf.Limits.MaxStreamBytes, conf.Limits.MaxDecodeBytes = aiFileMax, aiFileMax, aiPDFDecodeMax
+	conf.Limits.MaxInputBytes, conf.Limits.MaxStreamBytes, conf.Limits.MaxObjectBytes, conf.Limits.MaxDecodeBytes = aiFileMax, aiFileMax, aiPDFObjectMax, aiPDFObjectMax
 	conf.Limits.MaxObjectCount, conf.Limits.MaxXRefEntries, conf.Limits.MaxObjectStreamCount = 500_000, 500_000, 100_000
 	doc, err := pdfcpu.Read(ctx, bytes.NewReader(data), conf)
 	if errors.Is(err, pdfcpu.ErrWrongPassword) || err == nil && doc.Encrypt != nil {
@@ -1529,6 +1551,8 @@ func openPDF(ctx context.Context, data []byte) (*model.Context, error) {
 	if err != nil || doc.EnsurePageCount() != nil {
 		return nil, errAIFileBroken
 	}
+	// What was read keeps the limit for objects, which are parsed without a stop; the content of a page is only copied.
+	doc.Configuration.Limits.MaxDecodeBytes = aiPDFDecodeMax
 	return doc, nil
 }
 
@@ -1656,14 +1680,12 @@ func (s *Server) ReadAIDocument(ctx context.Context, a AIReadDocumentArgs) error
 			return err
 		}
 		var pages []byte
-		err = inAIFileGate(ctx, func(ctx context.Context) error {
-			return inPDFMemory(ctx, func(ctx context.Context) error {
-				doc, err := openPDF(ctx, data)
-				if err == nil {
-					pages, err = cutPDF(ctx, doc, int(part.FirstPage), int(part.Pages))
-				}
-				return err
-			})
+		err = inPDFGate(ctx, func(ctx context.Context) error {
+			doc, err := openPDF(ctx, data)
+			if err == nil {
+				pages, err = cutPDF(ctx, doc, int(part.FirstPage), int(part.Pages))
+			}
+			return err
 		})
 		if ctx.Err() != nil {
 			return ctx.Err()

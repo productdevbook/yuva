@@ -450,9 +450,13 @@ func (s *Server) ReplaceAiDocumentFile(ctx context.Context, req oas.ReplaceAiDoc
 			return nil, err
 		}
 	}
-	up, err := readAIUpload(req.Body, "confirm_cost_usd")
+	up, err := readAIUpload(req.Body, "base_version", "confirm_cost_usd")
 	if err != nil {
 		return nil, err
+	}
+	base := up.fields["base_version"]
+	if base == "" {
+		return nil, errValidation("base_version is required")
 	}
 	if err := s.takeAIFile(ctx, p.workspaceID, up); err != nil {
 		return nil, err
@@ -462,6 +466,9 @@ func (s *Server) ReplaceAiDocumentFile(ctx context.Context, req oas.ReplaceAiDoc
 		cur, err := lockAIDocument(ctx, q, p, req.DocumentId)
 		if err != nil {
 			return err
+		}
+		if base != aiDocumentVersion(cur) {
+			return aiDocumentConflict(p, cur)
 		}
 		if err := s.withdrawAISources(ctx, q, ev, cur.WorkspaceID, cur.InboxID, []uuid.UUID{cur.ID}); err != nil {
 			return err
