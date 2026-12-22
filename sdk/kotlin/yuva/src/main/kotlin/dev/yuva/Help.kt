@@ -10,7 +10,6 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonDecoder
-import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.decodeFromJsonElement
 
 @Serializable
@@ -20,21 +19,7 @@ data class YuvaInboxHelp(
     val defaultLocale: String = "",
 )
 
-internal object LossyInboxHelpSerializer : KSerializer<YuvaInboxHelp?> {
-    private val inner = YuvaInboxHelp.serializer()
-    override val descriptor: SerialDescriptor = inner.descriptor
-
-    override fun serialize(encoder: Encoder, value: YuvaInboxHelp?) {
-        if (value != null) encoder.encodeSerializableValue(inner, value)
-    }
-
-    override fun deserialize(decoder: Decoder): YuvaInboxHelp? {
-        val input = decoder as? JsonDecoder ?: return decoder.decodeSerializableValue(inner)
-        val element = input.decodeJsonElement()
-        if (element is JsonNull) return null
-        return runCatching { input.json.decodeFromJsonElement(inner, element) }.getOrDefault(YuvaInboxHelp())
-    }
-}
+internal object LossyInboxHelpSerializer : LossySerializer<YuvaInboxHelp>(YuvaInboxHelp.serializer(), YuvaInboxHelp())
 
 @Serializable
 data class YuvaHelpCenter(
@@ -195,7 +180,5 @@ internal val YuvaMessage.bodyWithoutCards: String
         val kept = lines.dropLastWhile { it.isBlank() || it.trim() in repeated }
         return if (lines.drop(kept.size).all { it.isBlank() }) body else kept.joinToString("\n")
     }
-
-internal val YuvaException.isHelpOff: Boolean get() = code == "help_off"
 
 internal val YuvaException.isNotFound: Boolean get() = status == 404 && code == "not_found"

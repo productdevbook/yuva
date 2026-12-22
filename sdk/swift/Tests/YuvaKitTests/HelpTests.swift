@@ -2,15 +2,6 @@ import Foundation
 import Testing
 @testable import YuvaKit
 
-@MainActor
-private func until(_ condition: @MainActor () async -> Bool) async -> Bool {
-    for _ in 0..<500 {
-        if await condition() { return true }
-        try? await Task.sleep(for: .milliseconds(20))
-    }
-    return false
-}
-
 private let off = #"{"status":404,"code":"help_off"}"#
 
 private func summary(_ id: String, _ extra: String = "") -> String {
@@ -83,14 +74,14 @@ private let card = #"{"kind":"article","article_id":"a1","locale":"en","title":"
         let model = ConversationsModel(client: client())
         server.acceptsMessages = true
         await model.load()
-        #expect(!model.showsHelp(in: nil))
+        #expect(model.pages(in: nil).isEmpty)
 
         server.inboxExtra = published
         let offering = ConversationsModel(client: client())
         await offering.load()
-        #expect(offering.showsHelp(in: nil))
-        #expect(!offering.showsHelp(in: .messages))
-        #expect(!offering.showsHelp(in: .feedback))
+        #expect(offering.pages(in: nil) == [.help])
+        #expect(offering.pages(in: .messages).isEmpty)
+        #expect(offering.pages(in: .feedback).isEmpty)
     }
 
     @Test func aCenterThatIsOffFailsAndTheRowGoesAway() async throws {
@@ -102,13 +93,13 @@ private let card = #"{"kind":"article","article_id":"a1","locale":"en","title":"
         await list.load()
         let listening = Task { await list.listen() }
         defer { listening.cancel() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         server.inboxExtra = ""
         let home = HelpLoader(client: client) { try await $0.help() }
         await home.load()
         #expect(home.notice == .failed)
-        #expect(await until { !list.showsHelp(in: nil) })
+        #expect(await until { list.pages(in: nil).isEmpty })
     }
 
     @Test func aCenterThatIsOffStartsNoSession() async {

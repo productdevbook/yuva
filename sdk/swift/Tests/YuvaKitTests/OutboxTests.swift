@@ -2,15 +2,6 @@ import Foundation
 import Testing
 @testable import YuvaKit
 
-@MainActor
-private func until(_ condition: @MainActor () async -> Bool) async -> Bool {
-    for _ in 0..<500 {
-        if await condition() { return true }
-        try? await Task.sleep(for: .milliseconds(20))
-    }
-    return false
-}
-
 private func token(_ subject: String) -> String {
     let payload = Data(#"{"sub":"\#(subject)"}"#.utf8).base64EncodedString()
         .replacingOccurrences(of: "=", with: "").replacingOccurrences(of: "+", with: "-")
@@ -234,7 +225,7 @@ private extension YuvaClient {
         _ = try await pausedOffline(client)
         switch moment {
         case "start": try await client.start()
-        case "foreground": NotificationCenter.default.post(name: ForegroundObserver.notification, object: nil)
+        case "foreground": client.foreground.center.post(name: ForegroundObserver.entered, object: nil)
         case "reconnect": _ = await client.handle(Data(#"{"type":"ready","last_event_id":1}"#.utf8))
         default: await ThreadModel(client: client, conversationId: "c1").load()
         }
@@ -367,7 +358,7 @@ private extension YuvaClient {
         await model.restoreDraft()
         let listening = Task { await model.listen() }
         defer { listening.cancel() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         identity.token = token("u2")
         try await client.identify()
@@ -426,7 +417,7 @@ private extension YuvaClient {
     @Test func changesAreEvents() async throws {
         let client = client()
         let stream = client.events()
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
         try await client.outbox.send(conversationId: "c1", body: "hi")
         var seen: String?
         for await event in stream {

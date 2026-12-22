@@ -305,6 +305,44 @@ internal object YuvaIcons {
         }
     }
 
+    val Sparkle: ImageVector by lazy {
+        outline("Sparkle") {
+            moveTo(12f, 3.5f)
+            curveTo(12.6f, 8.6f, 15.4f, 11.4f, 20.5f, 12f)
+            curveTo(15.4f, 12.6f, 12.6f, 15.4f, 12f, 20.5f)
+            curveTo(11.4f, 15.4f, 8.6f, 12.6f, 3.5f, 12f)
+            curveTo(8.6f, 11.4f, 11.4f, 8.6f, 12f, 3.5f)
+            close()
+        }
+    }
+
+    val Map: ImageVector by lazy {
+        outline("Map") {
+            moveTo(3.5f, 6.8f)
+            lineTo(9f, 4.5f)
+            lineTo(15f, 6.8f)
+            lineTo(20.5f, 4.5f)
+            verticalLineTo(17.2f)
+            lineTo(15f, 19.5f)
+            lineTo(9f, 17.2f)
+            lineTo(3.5f, 19.5f)
+            close()
+            moveTo(9f, 4.5f)
+            verticalLineTo(17.2f)
+            moveTo(15f, 6.8f)
+            verticalLineTo(19.5f)
+        }
+    }
+
+    val Vote: ImageVector by lazy {
+        outline("Vote") {
+            moveTo(12f, 7f)
+            lineTo(18.5f, 16.5f)
+            horizontalLineTo(5.5f)
+            close()
+        }
+    }
+
     private fun outline(name: String, block: PathBuilder.() -> Unit): ImageVector =
         ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
             path(

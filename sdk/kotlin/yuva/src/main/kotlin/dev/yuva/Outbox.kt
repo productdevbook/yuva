@@ -3,6 +3,7 @@ package dev.yuva
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import java.lang.ref.WeakReference
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.FileOutputStream
@@ -494,11 +495,22 @@ internal class OutboxQueue(
 
 internal object Foreground : Application.ActivityLifecycleCallbacks {
     private val clients: MutableSet<YuvaClient> = Collections.newSetFromMap(WeakHashMap())
+    private val current = mutableMapOf<String, WeakReference<YuvaClient>>()
+    private var visible = false
     private var started = 0
 
     @Synchronized
     fun add(client: YuvaClient) {
         clients += client
+        use(client)
+    }
+
+    // A client the host has replaced must not keep its connection open next to the new one.
+    @Synchronized
+    fun use(client: YuvaClient) {
+        val former = current.put(client.configuration.channelKey, WeakReference(client))?.get()
+        if (former !== client) former?.holdRealtime(false)
+        client.holdRealtime(visible)
     }
 
     @Synchronized
@@ -509,10 +521,21 @@ internal object Foreground : Application.ActivityLifecycleCallbacks {
     @Synchronized
     override fun onActivityStopped(activity: Activity) {
         started = maxOf(0, started - 1)
+        if (started == 0) left()
     }
 
     @Synchronized
-    fun entered() = clients.toList().forEach { it.flushOutbox() }
+    fun entered() {
+        visible = true
+        clients.toList().forEach { it.flushOutbox() }
+        current.values.mapNotNull { it.get() }.forEach { it.enteredForeground() }
+    }
+
+    @Synchronized
+    fun left() {
+        visible = false
+        current.values.forEach { it.get()?.holdRealtime(false) }
+    }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
     override fun onActivityResumed(activity: Activity) = Unit

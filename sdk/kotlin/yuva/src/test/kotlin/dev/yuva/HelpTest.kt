@@ -7,6 +7,7 @@ import dev.yuva.ui.HelpNotice
 import dev.yuva.ui.HelpSearch
 import dev.yuva.ui.HelpVerdict
 import dev.yuva.ui.HtmlPage
+import dev.yuva.ui.InboxPage
 import dev.yuva.ui.ThreadState
 import dev.yuva.ui.YuvaConversationsSection
 import dev.yuva.ui.marked
@@ -122,13 +123,13 @@ class HelpTest {
         withContext(ui) {
             val without = ConversationsState(client())
             without.load()
-            assertFalse(without.showsHelp(null))
+            assertTrue(without.pages(null).isEmpty())
 
             server.inboxExtra = PUBLISHED
             val offering = ConversationsState(client())
             offering.load()
-            assertTrue(offering.showsHelp(null))
-            YuvaConversationsSection.entries.forEach { assertFalse(offering.showsHelp(it)) }
+            assertEquals(listOf(InboxPage.HELP), offering.pages(null))
+            YuvaConversationsSection.entries.forEach { assertTrue(offering.pages(it).isEmpty()) }
         }
     }
 
@@ -140,14 +141,14 @@ class HelpTest {
         val client = client()
         val list = ConversationsState(client)
         withContext(ui) { list.load() }
-        assertTrue(list.showsHelp(null))
+        assertEquals(listOf(InboxPage.HELP), list.pages(null))
         scope.launch(start = CoroutineStart.UNDISPATCHED) { list.listen() }
 
         server.inboxExtra = ""
         val home = HelpLoader(client) { it.help() }
         withContext(ui) { home.load() }
         assertEquals(HelpNotice.FAILED, home.notice)
-        until { withContext(ui) { !list.showsHelp(null) } }
+        until { withContext(ui) { list.pages(null).isEmpty() } }
     }
 
     @Test

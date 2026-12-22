@@ -49,6 +49,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.put
+import okhttp3.CacheControl
 import okhttp3.Call
 import okhttp3.Callback
 import okhttp3.HttpUrl
@@ -88,6 +89,8 @@ class YuvaClient internal constructor(
         AttachmentStore(context?.let { File(it.cacheDir, "yuva/${configuration.channelKey}") }),
     outboxStore: OutboxStore =
         OutboxStore(context?.let { File(it.noBackupFilesDir, "yuva/${configuration.channelKey}/outbox") }),
+    internal val whatsNewMark: WhatsNewMark =
+        WhatsNewMark(context?.getSharedPreferences("yuva.whatsNew", Context.MODE_PRIVATE), configuration.channelKey),
 ) {
     constructor(context: Context, configuration: YuvaConfiguration, httpClient: OkHttpClient = OkHttpClient()) : this(
         configuration,
@@ -102,13 +105,19 @@ class YuvaClient internal constructor(
     internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val sessionLock = Mutex()
     private val shared = MutableSharedFlow<YuvaEvent>(extraBufferCapacity = 256, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    private val realtimeLock = Any()
     private var realtime: Job? = null
+    @Volatile private var holdsRealtime = false
+    @Volatile private var realtimeFailed = false
     private var pushJob: Job? = null
     private val pushLock = Any()
 
     val updates: YuvaUpdates = YuvaUpdates(context, scope, clock) {
         decode<ChannelSettings>(publicRequest("GET", "")).appUpdate
     }
+
+    val unread: YuvaUnread = YuvaUnread(scope, ::countUnread, ::countWhatsNew)
+    @Volatile private var whatsNewCounted: WhatsNewCount? = null
 
     internal val outboxQueue = OutboxQueue(
         outboxStore,
@@ -144,19 +153,31 @@ class YuvaClient internal constructor(
         scope.launch { files.clearFormerLayout() }
         scope.launch {
             shared.subscriptionCount.map { it > 0 }.distinctUntilChanged().collect { active ->
-                if (active) startRealtime() else stopRealtime()
+                if (active && realtimeFailed) stopRealtime()
+                updateRealtime()
             }
         }
     }
 
     suspend fun start(): YuvaSession {
         flushOutbox()
+        Foreground.use(this)
         sessionToken()
-        return session ?: refreshSession()
+        unread.schedule()
+        val current = session ?: return refreshSession()
+        if (sessionLanguage == language()) return current
+        restartRealtime()
+        return try {
+            refreshSession()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            current
+        }
     }
 
     suspend fun refreshSession(): YuvaSession =
-        Locale.getDefault().toLanguageTag().let { language ->
+        language().let { language ->
             request<YuvaSession>("GET", "client/v1/session").also {
                 session = it
                 sessionLanguage = language
@@ -173,6 +194,7 @@ class YuvaClient internal constructor(
     }
 
     suspend fun signOut() {
+        unread.clear()
         sessionLock.withLock {
             stopRealtime()
             identityEnabled = false
@@ -189,9 +211,10 @@ class YuvaClient internal constructor(
             helpRatings.clear()
             outboxQueue.signedOut()
             store.save(StoredSession(pendingRevoke = pending))
+            unread.clear()
             revoke(pending)
         }
-        if (shared.subscriptionCount.value > 0) startRealtime()
+        updateRealtime()
     }
 
     fun setPushToken(token: String) {
@@ -250,7 +273,8 @@ class YuvaClient internal constructor(
     )
 
     suspend fun markRead(conversationId: String, messageId: String? = null): YuvaReadState =
-        request("POST", "client/v1/conversations/$conversationId/read", body = Body(mapOf("message_id" to messageId)))
+        request<YuvaReadState>("POST", "client/v1/conversations/$conversationId/read", body = Body(mapOf("message_id" to messageId)))
+            .also { unread.schedule() }
 
     suspend fun rate(conversationId: String, rating: YuvaRating, comment: String? = null): YuvaConversation =
         request(
@@ -375,7 +399,72 @@ class YuvaClient internal constructor(
         publicRequest("POST", "/help/searches/click", body = Body(fields))
     }
 
-    private fun helpLocale(locale: String?) = listOf("locale" to (locale ?: Locale.getDefault().toLanguageTag()))
+    // What's new
+
+    suspend fun whatsNew(locale: String? = null, cursor: String? = null, limit: Int? = null): YuvaWhatsNew =
+        decode(publicRequest("GET", "/whats-new", helpLocale(locale) + paging(cursor, limit), fresh = true))
+
+    suspend fun whatsNewEntry(id: String, locale: String? = null): YuvaWhatsNewEntry =
+        decode(publicRequest("GET", "/whats-new/$id", helpLocale(locale)))
+
+    suspend fun markWhatsNewSeen(publishedAt: Instant) {
+        if (publishedAt > whatsNewMark.since) whatsNewMark.seen = publishedAt
+        unread.countWhatsNew()
+    }
+
+    private suspend fun countWhatsNew(): Int? {
+        val since = whatsNewMark.since
+        val latest = session?.inbox?.whatsNew?.latestPublishedAt
+        if (latest == null || latest <= since) {
+            whatsNewCounted = null
+            return 0
+        }
+        val wanted = WhatsNewCount(latest, whatsNewMark.seen, unread.generation)
+        if (whatsNewCounted == wanted) return null
+        return try {
+            whatsNew(limit = 10).items.count { it.publishedAt > since }.also { whatsNewCounted = wanted }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: YuvaException) {
+            if (error.isOff) 0 else null
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    // Roadmap
+
+    val canJoinRoadmap: Boolean get() = session?.contact?.identified == true
+
+    internal val roadmapReader: String? get() = session?.contact?.takeIf { it.identified }?.id
+
+    suspend fun roadmap(): YuvaRoadmap = decode(publicRequest("GET", "/roadmap", fresh = true))
+
+    suspend fun ideas(
+        stage: YuvaIdeaStage? = null,
+        query: String? = null,
+        sort: YuvaIdeaSort = YuvaIdeaSort.TOP,
+        cursor: String? = null,
+        limit: Int? = null,
+    ): YuvaPage<YuvaIdea> {
+        val filter = listOfNotNull("kind" to "idea", "sort" to sort.wire, stage?.let { "stage" to it.wire }, query?.let { "q" to it })
+        return decode(readerRequest("/discussions", filter + paging(cursor, limit)))
+    }
+
+    suspend fun idea(id: String): YuvaIdeaDetail = decode(readerRequest("/discussions/$id"))
+
+    suspend fun suggestIdea(title: String, body: String, idempotencyKey: String = UUID.randomUUID().toString()): YuvaIdea {
+        val fields = mapOf("kind" to "idea", "title" to title, "body" to body)
+        return decode(memberRequest("POST", "client/v1/discussions", Body(fields, idempotencyKey = idempotencyKey)))
+    }
+
+    suspend fun replyToIdea(id: String, body: String, idempotencyKey: String = UUID.randomUUID().toString()): YuvaIdeaPost =
+        decode(memberRequest("POST", "client/v1/discussions/$id/posts", Body(mapOf("body" to body), idempotencyKey = idempotencyKey)))
+
+    suspend fun voteIdea(idea: YuvaIdea, voted: Boolean): YuvaIdeaPost =
+        decode(memberRequest(if (voted) "PUT" else "DELETE", "client/v1/discussion-posts/${idea.openingPostId}/vote"))
+
+    private fun helpLocale(locale: String?) = listOf("locale" to (locale ?: language()))
 
     internal fun helpRating(article: YuvaHelpArticle): YuvaHelpRating? = helpRatings[ratingKey(article)]
 
@@ -385,7 +474,7 @@ class YuvaClient internal constructor(
 
     private fun ratingKey(article: YuvaHelpArticle) = article.id + " " + article.locale
 
-    internal suspend fun refreshAfterHelpWentOff() {
+    internal suspend fun refreshAfterPageWentOff() {
         if (session != null) refetchInbox()
     }
 
@@ -434,11 +523,11 @@ class YuvaClient internal constructor(
 
     // Session
 
-    private suspend fun sessionToken(fresh: Boolean = false): String {
+    private suspend fun sessionToken(fresh: Boolean = false, creates: Boolean = true): String {
         if (!fresh) token?.let { return it }
         return sessionLock.withLock {
             if (!fresh) token?.let { return@withLock it }
-            beginSession(fresh)
+            beginSession(fresh, creates)
         }
     }
 
@@ -459,12 +548,20 @@ class YuvaClient internal constructor(
         false
     }
 
-    private suspend fun beginSession(fresh: Boolean): String {
+    private suspend fun currentIdentity(): String? = if (identityEnabled) configuration.identityToken?.invoke() else null
+
+    private suspend fun beginSession(fresh: Boolean, creates: Boolean): String {
+        val known = if (creates) null else currentIdentity()
+        if (!creates && known == null && (fresh || store.load().token == null)) throw NothingStored()
         store.load().pendingRevoke.takeIf { it.isNotEmpty() }?.let { revoke(it) }
         val stored = store.load()
-        val identity = if (identityEnabled) configuration.identityToken?.invoke() else null
+        val identity = if (creates) currentIdentity() else known
         val subject = identity?.let(IdentityToken::subject)
-        if (subject != null) outboxQueue.adopt(subject)
+        if (subject != null) {
+            outboxQueue.adopt(subject)
+            if (stored.isAnotherUser(subject)) unread.clear()
+        }
+        var refused = false
         val saved = stored.token
         if (!fresh && saved != null && stored.subject == subject &&
             (stored.expiresAt ?: Instant.EPOCH).isAfter(Instant.now().plusSeconds(60))
@@ -475,8 +572,10 @@ class YuvaClient internal constructor(
                 return saved
             } catch (error: YuvaException) {
                 if (error.status != 401 && error.status != 403) throw error
+                refused = true
             }
         }
+        if (!creates && identity == null && (refused || stored.visitorId == null)) throw NothingStored()
         val created = decode<SessionResponse>(
             send(
                 "POST",
@@ -506,11 +605,12 @@ class YuvaClient internal constructor(
         if (stored.isAnotherUser(subject)) {
             files.clear()
             helpRatings.clear()
+            unread.clear()
         }
         outboxQueue.adopt(subject)
         access = Access(newToken, subject)
         session = info
-        sessionLanguage = Locale.getDefault().toLanguageTag()
+        sessionLanguage = language()
         updates.apply(info.inbox.appUpdate)
         // Unlocked, the registration job can read pushJob before it is assigned and register itself twice.
         synchronized(pushLock) { if (pushJob?.isActive != true) schedulePush() }
@@ -522,6 +622,7 @@ class YuvaClient internal constructor(
                 visitorId = info.visitorId ?: if (info.contact.identified) null else stored.visitorId,
             ),
         )
+        updateRealtime()
     }
 
     private fun schedulePush() = synchronized(pushLock) {
@@ -597,6 +698,7 @@ class YuvaClient internal constructor(
         val json: JsonElement? = null,
         val clientInfo: JsonElement? = null,
         val stored: List<StoredUpload> = emptyList(),
+        val idempotencyKey: String? = null,
     ) {
         fun toRequestBody(): RequestBody {
             if (files.isEmpty() && stored.isEmpty()) {
@@ -655,12 +757,63 @@ class YuvaClient internal constructor(
         }
     }
 
+    private suspend fun countUnread(): UnreadAnswer {
+        suspend fun ask(token: String): UnreadAnswer {
+            val generation = unread.generation
+            val count = decode<UnreadCount>(send("GET", "client/v1/unread", emptyList(), null, token))
+            return UnreadAnswer(count.conversations, generation)
+        }
+        val current = sessionToken(creates = false)
+        return try {
+            ask(current)
+        } catch (error: YuvaException) {
+            if (error.status != 401) throw error
+            if (token == current) dropSession()
+            val renewed = sessionToken(fresh = true, creates = false)
+            restartRealtime()
+            ask(renewed)
+        }
+    }
+
     private suspend fun publicRequest(
         method: String,
         path: String,
         query: List<Pair<String, String>> = emptyList(),
         body: Body? = null,
-    ): ByteArray = send(method, "client/v1/channels/${configuration.channelKey}$path", query, body, null)
+        fresh: Boolean = false,
+    ): ByteArray = send(method, channelPath(path), query, body, null, fresh)
+
+    private fun channelPath(path: String) = "client/v1/channels/${configuration.channelKey}$path"
+
+    private suspend fun readerRequest(path: String, query: List<Pair<String, String>> = emptyList()): ByteArray {
+        suspend fun reader(fresh: Boolean = false): String? = try {
+            sessionToken(fresh, creates = false)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            null
+        }
+        val current = reader()
+        return try {
+            send("GET", channelPath(path), query, null, current, fresh = true)
+        } catch (error: YuvaException) {
+            if (error.status != 401 || current == null) throw error
+            if (token == current) dropSession()
+            val renewed = reader(fresh = true)
+            restartRealtime()
+            send("GET", channelPath(path), query, null, renewed, fresh = true)
+        }
+    }
+
+    private suspend fun memberRequest(method: String, path: String, body: Body? = null): ByteArray {
+        try {
+            sessionToken(creates = false)
+        } catch (_: NothingStored) {
+            throw signInRequired()
+        }
+        if (!canJoinRoadmap) throw signInRequired()
+        return requestRaw(method, path, body = body)
+    }
 
     private suspend fun send(
         method: String,
@@ -668,13 +821,18 @@ class YuvaClient internal constructor(
         query: List<Pair<String, String>>,
         body: Body?,
         bearer: String?,
+        fresh: Boolean = false,
     ): ByteArray {
         val request = Request.Builder()
             .url(url(path, query))
             .header("Accept", "application/json")
-            .header("Accept-Language", Locale.getDefault().toLanguageTag())
+            .header("Accept-Language", language())
             .method(method, body?.toRequestBody() ?: if (method == "GET" || method == "DELETE") null else "{}".toRequestBody(JSON_TYPE))
-            .apply { if (bearer != null) bearer(bearer) }
+            .apply {
+                if (bearer != null) bearer(bearer)
+                if (fresh) cacheControl(CacheControl.FORCE_NETWORK)
+                body?.idempotencyKey?.let { header("Idempotency-Key", it) }
+            }
             .build()
         return execute(request)
     }
@@ -710,18 +868,36 @@ class YuvaClient internal constructor(
 
     // Realtime
 
-    private fun startRealtime() {
-        if (realtime?.isActive == true) return
+    internal val isRealtimeRunning: Boolean get() = synchronized(realtimeLock) { realtime?.isActive == true }
+
+    internal fun enteredForeground() {
+        unread.schedule()
+        holdRealtime(true)
+    }
+
+    internal fun holdRealtime(holds: Boolean) {
+        holdsRealtime = holds
+        updateRealtime()
+    }
+
+    private fun updateRealtime() = synchronized(realtimeLock) {
+        if (shared.subscriptionCount.value > 0 || holdsRealtime && token != null) startRealtime() else stopRealtime()
+    }
+
+    private fun startRealtime() = synchronized(realtimeLock) {
+        if (realtime?.isActive == true) return@synchronized
+        realtimeFailed = false
         realtime = scope.launch { runRealtime() }
     }
 
-    private fun stopRealtime() {
+    private fun stopRealtime() = synchronized(realtimeLock) {
         realtime?.cancel()
         realtime = null
+        realtimeFailed = false
     }
 
-    private fun restartRealtime() {
-        if (realtime == null) return
+    private fun restartRealtime() = synchronized(realtimeLock) {
+        if (realtime == null) return@synchronized
         stopRealtime()
         startRealtime()
     }
@@ -731,13 +907,8 @@ class YuvaClient internal constructor(
         val connectedBefore = AtomicBoolean(false)
         while (scope.isActive) {
             try {
-                val current = sessionToken()
-                val query = if (lastEventId > 0) listOf("last_event_id" to lastEventId.toString()) else emptyList()
-                val request = Request.Builder()
-                    .url(url("client/v1/realtime", query))
-                    .header("Sec-WebSocket-Protocol", "yuva, yuva.token.$current")
-                    .header("Accept-Language", Locale.getDefault().toLanguageTag())
-                    .build()
+                val current = sessionToken(creates = shared.subscriptionCount.value > 0)
+                val request = realtimeRequest(current)
                 val closed = CompletableDeferred<Int>()
                 val socket = http.newWebSocket(
                     request,
@@ -768,20 +939,38 @@ class YuvaClient internal constructor(
                 } finally {
                     socket.cancel()
                 }
+                realtimeFailed = true
                 shared.tryEmit(YuvaEvent.ConnectionChanged(false))
                 if (code == 1008) {
                     lastEventId = 0
                     dropSession()
+                    unread.schedule()
                     shared.tryEmit(YuvaEvent.ResyncRequired)
                 }
             } catch (error: CancellationException) {
                 throw error
+            } catch (_: NothingStored) {
+                if (shared.subscriptionCount.value == 0) return
             } catch (_: Exception) {
+                realtimeFailed = true
                 shared.tryEmit(YuvaEvent.ConnectionChanged(false))
             }
             val wait = min(30.0, 2.0.pow(attempt.getAndIncrement().toDouble())) * Random.nextDouble(0.75, 1.25)
             delay((wait * 1000).toLong())
         }
+    }
+
+    internal fun realtimeRequest(token: String): Request {
+        val language = language()
+        val query = listOfNotNull(
+            if (lastEventId > 0) "last_event_id" to lastEventId.toString() else null,
+            if (language.length <= 35 && language.matches(LOCALE)) "locale" to language else null,
+        )
+        return Request.Builder()
+            .url(url("client/v1/realtime", query))
+            .header("Sec-WebSocket-Protocol", "yuva, yuva.token.$token")
+            .header("Accept-Language", language)
+            .build()
     }
 
     private suspend fun refetchInbox() {
@@ -797,8 +986,10 @@ class YuvaClient internal constructor(
         val event: YuvaEvent? = when (message["type"]?.jsonPrimitive?.contentOrNull) {
             "ready" -> {
                 message["last_event_id"]?.jsonPrimitive?.longOrNull?.let { lastEventId = maxOf(lastEventId, it) }
+                realtimeFailed = false
                 shared.tryEmit(YuvaEvent.ConnectionChanged(true))
                 flushOutbox()
+                unread.schedule()
                 return true
             }
             "resync_required" -> YuvaEvent.ResyncRequired
@@ -825,7 +1016,11 @@ class YuvaClient internal constructor(
                 val typing = json.decodeFromJsonElement<TypingData>(it)
                 YuvaEvent.Typing(typing.conversationId, typing.typing, typing.author)
             }
-            "presence" -> payload { YuvaEvent.Presence(json.decodeFromJsonElement(it)) }
+            "presence" -> payload {
+                val presence = json.decodeFromJsonElement<YuvaPresence>(it)
+                session = session?.let { current -> current.copy(inbox = current.inbox.copy(presence = presence)) }
+                YuvaEvent.Presence(presence)
+            }
             "inbox.updated" -> payload {
                 val inbox = json.decodeFromJsonElement<YuvaInbox>(it)
                 session = session?.copy(inbox = inbox)
@@ -839,9 +1034,13 @@ class YuvaClient internal constructor(
             }
             else -> null
         }
+        if (message["type"]?.jsonPrimitive?.contentOrNull in COUNTED) unread.schedule()
         event?.let(shared::tryEmit)
         return false
     }
+
+    @kotlinx.serialization.Serializable
+    private data class UnreadCount(val conversations: Int)
 
     @kotlinx.serialization.Serializable
     private data class RemovedData(val id: String, val mergedIntoId: String? = null)
@@ -866,6 +1065,12 @@ class YuvaClient internal constructor(
 
     internal companion object {
         val JSON_TYPE = "application/json".toMediaType()
+
+        private val LOCALE = Regex("[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*")
+
+        private val COUNTED = setOf("message.created", "conversation.created", "conversation.removed", "resync_required", "inbox.updated")
+
+        fun language(): String = Locale.getDefault().toLanguageTag()
 
         @OptIn(ExperimentalSerializationApi::class)
         val json = Json {
