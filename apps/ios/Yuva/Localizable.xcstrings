@@ -116,6 +116,22 @@
         }
       }
     },
+    "%@ does not send notifications to the app." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sendet keine Mitteilungen an die App."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ uygulamaya bildirim göndermiyor."
+          }
+        }
+      }
+    },
     "%@ forwarded to %@" : {
       "localizations" : {
         "de" : {
@@ -671,6 +687,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tüm Gelen Kutuları"
+          }
+        }
+      }
+    },
+    "Allow notifications in Settings to hear about new messages." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube Mitteilungen in den Einstellungen, um von neuen Nachrichten zu erfahren."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yeni mesajlardan haberdar olmak için Ayarlar’da bildirimlere izin verin."
           }
         }
       }
@@ -1731,6 +1763,22 @@
         }
       }
     },
+    "Know When Customers Write" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erfahren, wenn Kunden schreiben"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Müşteriler Yazdığında Haberiniz Olsun"
+          }
+        }
+      }
+    },
     "Labels" : {
       "localizations" : {
         "de" : {
@@ -2355,6 +2403,22 @@
         }
       }
     },
+    "Not Available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanılamıyor"
+          }
+        }
+      }
+    },
     "Not Delivered" : {
       "localizations" : {
         "de" : {
@@ -2383,6 +2447,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yapılamadı"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Şimdi Değil"
           }
         }
       }
@@ -2431,6 +2511,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spam Değil"
+          }
+        }
+      }
+    },
+    "Not Turned On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht aktiviert"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılamadı"
           }
         }
       }
@@ -2611,6 +2707,38 @@
         }
       }
     },
+    "Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimler"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kapalı"
+          }
+        }
+      }
+    },
     "Offline. Last updated %@." : {
       "localizations" : {
         "de" : {
@@ -2639,6 +2767,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tamam"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açık"
           }
         }
       }
@@ -2703,6 +2847,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Konuşmayı Aç"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayarları Aç"
           }
         }
       }
@@ -2783,6 +2943,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Öncelik"
+          }
+        }
+      }
+    },
+    "push_fallback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Aktivität in Yuva"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New activity in Yuva"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva'da yeni etkinlik var"
           }
         }
       }
@@ -2975,6 +3158,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıt"
+          }
+        }
+      }
+    },
+    "Reply Not Sent" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort nicht gesendet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt Gönderilmedi"
+          }
+        }
+      }
+    },
+    "Reply Not Sent Yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwort noch nicht gesendet"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yanıt Henüz Gönderilmedi"
           }
         }
       }
@@ -4115,6 +4330,38 @@
         }
       }
     },
+    "Turn On Notifications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen aktivieren"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildirimleri Aç"
+          }
+        }
+      }
+    },
+    "Turning On…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wird aktiviert …"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Açılıyor…"
+          }
+        }
+      }
+    },
     "Unable to Load" : {
       "localizations" : {
         "de" : {
@@ -4575,6 +4822,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yanıtınız teslim edilmedi"
+          }
+        }
+      }
+    },
+    "Yuva can tell you about new messages and about conversations that need you. Only this device can read what your server sends." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva kann dich über neue Nachrichten und über Unterhaltungen informieren, die dich brauchen. Nur dieses Gerät kann lesen, was dein Server sendet."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva yeni mesajları ve sizi bekleyen konuşmaları size bildirebilir. Sunucunuzun gönderdiklerini yalnızca bu aygıt okuyabilir."
+          }
+        }
+      }
+    },
+    "Yuva tries again when you open it with a connection." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva versucht es erneut, wenn du die App mit einer Verbindung öffnest."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuva, bağlantı varken açtığınızda yeniden dener."
           }
         }
       }

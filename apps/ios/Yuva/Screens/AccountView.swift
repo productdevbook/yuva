@@ -21,6 +21,8 @@ struct AccountView: View {
                 TroubleFooter(trouble: accounts.troubles[account.id], updatedAt: account.updatedAt)
             }
 
+            NotificationSection(account: account)
+
             Section {
                 Button("Sign Out", role: .destructive) { signingOut = account }
             }

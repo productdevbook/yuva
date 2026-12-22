@@ -89,6 +89,9 @@ actor FakeYuva: Transport {
             let answer = me(request)
             if meDelay > .zero { try? await Task.sleep(for: meDelay) }
             return answer
+        case "/v1/me/devices" where answers["POST /v1/me/devices"] == nil:
+            guard let grant = grants.first(where: { $0.access == access(of: request) }) else { return expired(request) }
+            return answer(request, 201, #"{"id":"device-\#(grant.member)","platform":"ios"}"#)
         case let path:
             guard let known = answers["\(request.httpMethod!) \(path)"] else { return answer(request, 404, "<html>") }
             guard isSignedIn(request) else { return expired(request) }
@@ -109,10 +112,11 @@ actor FakeYuva: Transport {
         return socket
     }
 
-    private func isSignedIn(_ request: URLRequest) -> Bool {
-        let access = request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
-        return grants.contains { $0.access == access }
+    private func access(of request: URLRequest) -> String? {
+        request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
     }
+
+    private func isSignedIn(_ request: URLRequest) -> Bool { grants.contains { $0.access == access(of: request) } }
 
     private func expired(_ request: URLRequest) -> (Data, HTTPURLResponse) {
         answer(request, 401, #"{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}"#)

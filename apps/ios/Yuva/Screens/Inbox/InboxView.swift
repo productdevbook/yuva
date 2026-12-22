@@ -74,6 +74,7 @@ struct InboxView: View {
                 }
             }
         }
+        .onChange(of: conversation) { if conversation != nil { sheet = nil } }
         .task { await list.follow() }
         .task(id: filter) { await list.show(filter) }
         .task(id: search) {

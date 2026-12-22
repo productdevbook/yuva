@@ -45,11 +45,13 @@ struct Desk {
     let workspace: Workspace
     private let dependencies: Accounts.Dependencies
 
-    init(clock: Session.Clock = TestClock().session) async throws {
+    init(clock: Session.Clock = TestClock().session, members: [String] = ["m1"]) async throws {
         dependencies = .init(transport: yuva, tokens: MemoryStore(), revocations: MemoryStore(), file: file, clock: clock)
         accounts = Accounts(dependencies)
         let yuva = yuva
-        try await accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0) }
+        for member in members {
+            try await accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0, member: member) }
+        }
         let account = accounts.items[0]
         workspace = accounts.workspace(account.id)!
     }

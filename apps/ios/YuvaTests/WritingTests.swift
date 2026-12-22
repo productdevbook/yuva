@@ -252,7 +252,9 @@ struct OutboxTests {
         let handle = try FileHandle(forWritingTo: source)
         try handle.truncate(atOffset: UInt64(Reply.largestFiles))
         try handle.close()
-        await #expect(throws: Failure.self) { try await composer.attach(contentsOf: source, name: "b.txt", type: .plainText, to: .message) }
+        // The first URL may still remember the size it was asked for.
+        let grown = URL(filePath: source.path())
+        await #expect(throws: Failure.self) { try await composer.attach(contentsOf: grown, name: "b.txt", type: .plainText, to: .message) }
         #expect(composer.reply.files.count == 1)
     }
 

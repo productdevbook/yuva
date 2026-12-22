@@ -62,7 +62,7 @@ jobs:
           part site "^(site|docs|sdk/js|sdk/shadcn|templates/email|api/internal/mail/design/icons)/|^openapi/openapi\.yaml$|^CHANGELOG\.md\$$ts"
           part sdk_swift '^sdk/swift/|^Package\.(swift|resolved)$'
           part sdk_kotlin '^sdk/kotlin/|^jitpack\.yml$'
-          part apps_ios '^apps/ios/'
+          part apps_ios '^apps/ios/|^api/internal/api/testdata/device_push\.json$'
           part helm '^deploy/helm/'
 
   versions:

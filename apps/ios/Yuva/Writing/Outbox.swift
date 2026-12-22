@@ -10,7 +10,9 @@ final class Outbox {
     static let longestWait: TimeInterval = 20 * 3600
     static let undoTime: TimeInterval = 6
 
-    private(set) var items: [Outgoing] = []
+    private(set) var items: [Outgoing] = [] {
+        didSet { for item in oldValue where !items.contains(where: { $0.id == item.id }) { onGone(item.id) } }
+    }
     /// The one the server is getting now.
     private(set) var sending: Outgoing.ID?
     /// The last attempt found no connection, or a server that could not answer.
@@ -19,6 +21,8 @@ final class Outbox {
 
     /// Called with what the server stored.
     @ObservationIgnored var onSent: (Message) -> Void = { _ in }
+    /// Called when one has left: sent, taken back or deleted.
+    @ObservationIgnored var onGone: (Outgoing.ID) -> Void = { _ in }
     @ObservationIgnored private let folder: URL
     @ObservationIgnored private let send: @MainActor (APIRequest) async throws -> Data
     @ObservationIgnored private let clock: Session.Clock
@@ -115,14 +119,28 @@ final class Outbox {
 
     // MARK: Sending
 
-    func add(_ reply: Reply, to conversation: Conversation.ID, recipient: String, closes: Bool = false, at time: Date? = nil) {
-        let now = clock.now()
+    @discardableResult
+    func add(
+        _ reply: Reply, to conversation: Conversation.ID, recipient: String, closes: Bool = false, at time: Date? = nil,
+        undo: TimeInterval = undoTime
+    ) -> Outgoing.ID {
+        let now = clock.now(), id = UUID().uuidString
         items.append(Outgoing(
-            id: UUID().uuidString, conversationID: conversation, recipient: recipient, reply: reply, closes: closes, sendAt: time,
-            key: UUID().uuidString, queuedAt: now, notBefore: now.addingTimeInterval(Self.undoTime)
+            id: id, conversationID: conversation, recipient: recipient, reply: reply, closes: closes, sendAt: time,
+            key: UUID().uuidString, queuedAt: now, notBefore: now.addingTimeInterval(undo)
         ))
         save()
         start()
+        return id
+    }
+
+    /// Waits until one is sent, stopped or `limit` is over, and says what is left of it. It stays here either way.
+    func outcome(of id: Outgoing.ID, within limit: Duration) async -> Outgoing? {
+        let end = ContinuousClock.now + limit
+        while work != nil, items.first(where: { $0.id == id })?.state == .waiting, .now < end {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        return items.first { $0.id == id }
     }
 
     /// Whether taking it back is sure to stop it. What the server may have can only be sent again as it is: written

@@ -32,6 +32,11 @@ final class Accounts {
         didSet { if selection != oldValue { save() } }
     }
 
+    /// Called when an account was signed in, or signed out or removed.
+    @ObservationIgnored var onSignIn: (Account.ID, Bool) -> Void = { _, _ in }
+    /// Called when something written has left an outbox.
+    @ObservationIgnored var onGone: (Outgoing.ID) -> Void = { _ in }
+
     // One for each account for as long as the app runs, also after a sign-out: see Session.
     @ObservationIgnored private var sessions: [Account.ID: Session] = [:]
     @ObservationIgnored private var outboxes: [Account.ID: Outbox] = [:]
@@ -74,6 +79,17 @@ final class Accounts {
 
     func account(_ id: Account.ID?) -> Account? { items.first { $0.id == id } }
 
+    /// A number that is another one after each sign-in and sign-out of the account.
+    func change(of id: Account.ID) -> Int { changes[id, default: 0] }
+
+    var unread: Int { items.reduce(0) { $0 + ($1.state == .active ? $1.unread : 0) } }
+
+    func setUnread(_ unread: Int, of id: Account.ID) {
+        guard let index = items.firstIndex(where: { $0.id == id }), items[index].unread != unread else { return }
+        items[index].unread = unread
+        save()
+    }
+
     /// Sends the requests of one workspace.
     func session(_ id: Account.ID) -> Session? {
         if let session = sessions[id] { return session }
@@ -101,6 +117,7 @@ final class Accounts {
                 throw error
             }
         }
+        outbox.onGone = { [weak self] in self?.onGone($0) }
         outboxes[id] = outbox
         return outbox
     }
@@ -192,6 +209,7 @@ final class Accounts {
         selection = account.id
         save()
         outbox(account.id)?.start()
+        onSignIn(account.id, true)
         return replaced
     }
 
@@ -217,6 +235,7 @@ final class Accounts {
         dependencies.file.deleteData(of: id)
         if selection == id { selection = nil }
         save()
+        onSignIn(id, false)
     }
 
     /// The note stays until the server has answered, so signing out offline still ends the grant.
@@ -312,6 +331,7 @@ final class Accounts {
         items[index].state = state
         troubles[id] = nil
         save()
+        if state == .signedOut { onSignIn(id, false) }
     }
 
     private func leave(_ id: Account.ID) async {

@@ -2,13 +2,13 @@ import SwiftUI
 
 @main
 struct YuvaApp: App {
-    @State private var accounts = Accounts()
+    @UIApplicationDelegateAdaptor private var delegate: AppDelegate
 
     init() { AttachmentFiles.deleteAll() }
 
     var body: some Scene {
         WindowGroup {
-            RootView().environment(accounts)
+            RootView().environment(delegate.accounts).environment(delegate.pushes)
         }
     }
 }

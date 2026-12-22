@@ -34,7 +34,7 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
-  As built: `apps/ios` signs in, holds the workspaces (#369), reads their conversations live (#370) and answers and sorts them (#371); `apps/android` is still **[New]**.
+  As built: `apps/ios` signs in, holds the workspaces (#369), reads their conversations live (#370), answers and sorts them (#371) and shows their pushes (#372); `apps/android` is still **[New]**.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -116,12 +116,12 @@ as the member (`callerMember`), so a retry after signing in again does not send 
   Its last tokens end with it and a refresh is `invalid_grant`.
 - **[Exists]** First-party only: reusing a refresh token within 60 seconds of its use, while its
   successor is unused, replaces the successor pair and issues a new one, so one lost response on a mobile
-  network, or the notification extension refreshing beside the app, does not sign the member out. Later
+  network does not sign the member out. Later
   reuse still revokes (#365). As built: the window runs from the first use, however often it is repeated,
   and a repeat with another `resource` is `invalid_target` and changes nothing. The replaced access token stops
   working and the replaced refresh token counts as spent without a successor: presenting it, even within the
   60 seconds, is reuse and revokes the grant, so a stolen token replayed in the window is found out by the
-  phone's next refresh. The app and its extension must refresh one at a time.
+  phone's next refresh. The app refreshes one at a time, and its notification extension never does.
 - **[Exists]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
   `oauth_tokens.successor_id` (`oauth_requests.device_name` and `workspace_hint` came with
   `member_app_clients`); the unique index
@@ -293,10 +293,15 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
 - **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
-- **Push:** permission is asked after the first sign-in with a short reason; denied shows a row in
+- **Push** (iOS **[Exists]**, #372)**:** permission is asked after the first sign-in with a short reason; denied shows a row in
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
+  As built on iOS: until there is a Settings screen the row is in the account sheet. The device is registered again
+  with the same key each time the app opens. "Reply" is offered only when the push quotes a customer, asks for the
+  phone to be unlocked and goes through the outbox without the undo time; not sent after 20 seconds, the local
+  notification says so, and it goes away when the outbox has sent the reply. The badge adds the last known count of
+  every workspace.
 - **Large screens** (iOS **[Exists]**, #370)**:** list and detail side by side on iPad, tablets and unfolded phones.
 
 ## Data on the device
@@ -307,12 +312,13 @@ repeated with the same token when the answer is lost, for less than the server's
 is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
 a grant to revoke is noted in the Keychain before the account is forgotten; one that cannot be noted keeps its tokens
 until it can. A new grant is noted for revocation until its workspace is on the list, and tokens without a workspace are
-revoked at the next start. The access group, and a lock so that the app and the extension do not refresh at
-once, come with the extension. The cache holds lists and conversations opened in the last 30 days, in
+revoked at the next start. The push keys
+**[Exists]** (#372) are in an access group of their own, the only one the notification extension can read: it
+decrypts without a request, never holds a token and never refreshes, so the two need no lock. The cache holds lists and conversations opened in the last 30 days, in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
-`DELETE /v1/me/devices/{id}` and `/oauth/revoke`), `invalid_grant` and `not_a_member`. Redaction,
+`/oauth/revoke`, where the server removes the device with the grant), `invalid_grant` and `not_a_member`. Redaction,
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
-(events are kept 7 days **[Exists]**) reloads from the server. On iOS **[Exists]** (#371) without the devices call,
+(events are kept 7 days **[Exists]**) reloads from the server. On iOS **[Exists]** (#371),
 as built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
 is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages.
 No third-party crash or analytics SDK.
@@ -358,7 +364,9 @@ webhook: devices and grants are private to the person.
   (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain; and for
   reading (#370): values of a later server, the mail page's policy, paging, live changes, reconnecting, lost access;
   for the outbox and the cache (#371): order, one key for each item, a lost answer, a restart, undo, 20 hours, refusals,
-  sign-out, and what each event purges.
+  sign-out, and what each event purges; for push (#372): the payload in `api/internal/api/testdata/device_push.json`,
+  which `TestDevicePushFixture` opens on the server, registration, the badge, taps and quick replies. The simulator
+  runs no notification extension for `simctl push`, so the whole path needs a phone.
 
 ## Docs
 
