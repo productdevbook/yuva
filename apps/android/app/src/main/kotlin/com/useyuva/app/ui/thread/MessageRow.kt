@@ -110,7 +110,7 @@ fun MessageRow(message: Message, starts: Boolean, ends: Boolean, context: Thread
             message.isLetter -> Letter(message, context)
             message.body.isNotEmpty() -> Bubble(message, starts, ends)
         }
-        AttachmentList(message.listed, context.workspace, context.pictures, context.changes, alignment)
+        AttachmentList(message, context, alignment)
         if (ends || state != null) Footer(message, state)
         Actions(message, context)
     }
@@ -122,7 +122,7 @@ private fun Actions(message: Message, context: ThreadContext) {
     val timeline = context.timeline
     var isEditing by rememberSaveable { mutableStateOf(false) }
     if (isEditing) DraftEditor(message, context) { isEditing = false }
-    if (message.redactedAt != null) return
+    if (message.redactedAt != null || timeline.inbox?.isWritable != true) return
     val isMine = message.author.memberId == context.workspace.account.memberId && message.kind == Message.Kind.MESSAGE
     Row {
         when {
@@ -222,7 +222,7 @@ private fun Removed(message: Message, context: ThreadContext) {
 }
 
 /** Pictures the letter shows in its text are not listed again. */
-private val Message.listed: List<Attachment>
+val Message.listed: List<Attachment>
     get() = attachments.filterNot { file -> file.inline && file.contentId != null && html?.contains("cid:${file.contentId}") == true }
 
 @Composable

@@ -219,6 +219,28 @@ class ReadingTest {
     }
 
     @Test
+    fun whatMayBeGoneIsNotShownWhileTheServerCannotBeAsked() = listOf(
+        RealtimeEvent.Gone("a"), RealtimeEvent.Moved("a"), RealtimeEvent.ContactGone("c1"), RealtimeEvent.InboxAccess("i1", granted = false),
+    ).forEach { event ->
+        folder.delete()
+        folder.create()
+        test {
+            val timeline = timeline(Fixture.message("1"))
+            yuva.offline = true
+            timeline.apply(event)
+            assertEquals("$event", Timeline.State.Failed(Failure.Offline), timeline.state)
+            assertTrue(timeline.messages.isEmpty())
+            assertNull(timeline.conversation)
+            assertNull(timeline.contact)
+            assertNull(workspace.cache.thread("a"))
+            yuva.offline = false
+            timeline.apply(RealtimeEvent.Ready(1))
+            assertEquals(Timeline.State.Ready, timeline.state)
+            assertEquals(1, timeline.messages.size)
+        }
+    }
+
+    @Test
     fun earlierMessagesStayWhenTheNewestLoadAgain() = test {
         yuva.answer("GET /v1/conversations/a", Fixture.conversation("a"))
         yuva.answer("GET /v1/conversations/a/messages", Fixture.page(Fixture.message("3", at = 3), Fixture.message("2", at = 2), next = "n"))
@@ -317,12 +339,14 @@ class ReadingTest {
     fun aDownloadThatEndsAfterTheSignOutIsNotKept() = test {
         val cache = workspace.cache
         val attachment = Attachment("f1", "a.pdf", "application/pdf", 1, null, false)
-        val kept = cache.keep(attachment, ByteArray(1))
+        val message = Fixture.read<Message>(Fixture.message("1"))
+        val conversation = Fixture.read<Conversation>(Fixture.conversation("a"))
+        val kept = cache.file(attachment, message, conversation) { ByteArray(1) }
         assertTrue(kept.exists())
         accounts.signOut(workspace.account.id)
         assertFalse(kept.exists())
         try {
-            cache.keep(attachment, ByteArray(1))
+            cache.file(attachment, message, conversation) { ByteArray(1) }
             fail("expected a refusal")
         } catch (_: IOException) {
             assertFalse(kept.exists())

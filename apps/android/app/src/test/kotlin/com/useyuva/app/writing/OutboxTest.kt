@@ -5,7 +5,9 @@ import com.useyuva.app.Fixture
 import com.useyuva.app.TestClock
 import com.useyuva.app.accounts.Account
 import com.useyuva.app.api.AppJson
+import com.useyuva.app.api.CannedReply
 import com.useyuva.app.api.Message
+import com.useyuva.app.api.SavedFile
 import com.useyuva.app.text
 import com.useyuva.app.until
 import com.useyuva.app.workspace.Failure
@@ -357,6 +359,20 @@ class OutboxTest {
         }
         assertEquals(1, composer.reply.files.size)
         assertEquals(1, data.walk().count { it.extension == "txt" })
+    }
+
+    @Test
+    fun takingBackMoreFilesThanAMessageHoldsLosesNone() = test {
+        val composer = composer()
+        repeat(Reply.MOST_FILES) { composer.attach("$it.txt", "text/plain", null, Kind.Message) { "hello".byteInputStream() } }
+        composer.send()
+        composer.attach("more.txt", "text/plain", null, Kind.Message) { "hello".byteInputStream() }
+        outbox.edit(outbox.items[0].id)
+        assertEquals(Reply.MOST_FILES + 1, composer.reply.files.size)
+        assertFalse(composer.canAttach)
+        composer.insert(CannedReply("1", "hi", "Hi", "Hello", listOf(SavedFile("s", "b"))))
+        assertEquals("Hello", composer.reply.text)
+        assertTrue(composer.reply.savedFiles.isEmpty())
     }
 
     @Test

@@ -3,6 +3,9 @@ package com.useyuva.app.workspace
 import com.useyuva.app.Desk
 import com.useyuva.app.Fixture
 import com.useyuva.app.Fixture.CONTACT
+import com.useyuva.app.api.Attachment
+import com.useyuva.app.api.Conversation
+import com.useyuva.app.api.Message
 import com.useyuva.app.until
 import com.useyuva.app.workspace.ConversationList.Filter
 import java.io.File
@@ -18,6 +21,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -85,6 +89,65 @@ class CacheTest {
             assertTrue("$event", list.items.isEmpty() && timeline.messages.isEmpty())
             assertEquals(Timeline.State.Failed(Failure.Offline), timeline.state)
         }
+    }
+
+    // Files
+
+    private val file = Attachment("f1", "a.pdf", "application/pdf", 1, null, false)
+    private val message = Fixture.read<Message>(Fixture.message("1"))
+    private val conversation = Fixture.read<Conversation>(Fixture.conversation("a"))
+    private val removals = listOf(
+        RealtimeEvent.Written(Fixture.read(Fixture.message("1", body = "", extra = ""","redacted_at":"${Fixture.time(9)}""""))),
+        RealtimeEvent.Gone("a"), RealtimeEvent.Moved("a"), RealtimeEvent.ContactGone("c1"), RealtimeEvent.InboxAccess("i1", false),
+        RealtimeEvent.Reload,
+    )
+
+    private fun files() = File(folder.root, "attachments").walk().filter { it.isFile }.toList()
+
+    private fun eachRemoval(body: suspend Desk.(RealtimeEvent) -> Unit) = removals.forEach { event ->
+        folder.delete()
+        folder.create()
+        test { body(event) }
+    }
+
+    @Test
+    fun filesGoWithWhatTheyBelongTo() = eachRemoval { event ->
+        // Of a message that was loaded as an earlier one and is not among those kept.
+        val earlier = message.copy(id = "0")
+        workspace.cache.file(file, earlier, conversation) { ByteArray(1) }
+        workspace.cache.file(file, message, conversation) { ByteArray(1) }
+        workspace.tell(if (event is RealtimeEvent.Written) RealtimeEvent.Written(event.message.copy(id = "0")) else event)
+        workspace.cache.position()
+        assertEquals("$event", if (event is RealtimeEvent.Written) listOf("1") else emptyList(), files().map { it.parentFile?.parentFile?.name })
+    }
+
+    @Test
+    fun aDownloadThatWasOvertakenAsksTheServerAgain() = eachRemoval { event ->
+        var asked = 0
+        try {
+            workspace.cache.file(file, message, conversation) {
+                if (++asked == 2) throw FailureException(Failure.NotFound)
+                workspace.tell(event)
+                ByteArray(1)
+            }
+            fail("expected a refusal")
+        } catch (error: FailureException) {
+            assertEquals(Failure.NotFound, error.failure)
+        }
+        assertEquals("$event", emptyList<File>(), files())
+    }
+
+    @Test
+    fun aDownloadGoesOnWhenSomethingElseIsRemoved() = test {
+        var asked = 0
+        workspace.cache.file(file, message, conversation) {
+            asked++
+            workspace.tell(RealtimeEvent.Gone("b"))
+            workspace.tell(RealtimeEvent.InboxAccess("i2", false))
+            ByteArray(1)
+        }
+        assertEquals(1, asked)
+        assertEquals(1, files().size)
     }
 
     @Test

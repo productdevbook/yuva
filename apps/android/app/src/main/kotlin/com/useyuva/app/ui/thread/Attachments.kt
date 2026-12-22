@@ -38,8 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.useyuva.app.api.Attachment
+import com.useyuva.app.api.Message
 import com.useyuva.app.api.Requests
-import com.useyuva.app.ui.Changes
 import com.useyuva.app.ui.Icons
 import com.useyuva.app.workspace.Workspace
 import com.useyuva.app.workspace.quietly
@@ -80,27 +80,25 @@ class Pictures(private val workspace: Workspace) {
 }
 
 @Composable
-fun AttachmentList(
-    attachments: List<Attachment>, workspace: Workspace, pictures: Pictures, changes: Changes, alignment: Alignment.Horizontal,
-) {
+fun AttachmentList(message: Message, context: ThreadContext, alignment: Alignment.Horizontal) {
+    val attachments = message.listed
     if (attachments.isEmpty()) return
     Column(horizontalAlignment = alignment, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        attachments.forEach { AttachmentView(it, workspace, pictures, changes) }
+        attachments.forEach { AttachmentView(it, message, context) }
     }
 }
 
 @Composable
-private fun AttachmentView(attachment: Attachment, workspace: Workspace, pictures: Pictures, changes: Changes) {
+private fun AttachmentView(attachment: Attachment, message: Message, thread: ThreadContext) {
     val context = LocalContext.current
-    var picture by remember(attachment.id) { mutableStateOf(pictures.known(attachment)) }
+    var picture by remember(attachment.id) { mutableStateOf(thread.pictures.known(attachment)) }
     var isLoading by remember { mutableStateOf(false) }
-    LaunchedEffect(attachment.id) { if (picture == null) picture = pictures.load(attachment) }
+    LaunchedEffect(attachment.id) { if (picture == null) picture = thread.pictures.load(attachment) }
     val open = {
         isLoading = true
-        changes.run {
+        thread.changes.run {
             try {
-                val data = workspace.send(Requests.attachment(attachment.id))
-                context.show(workspace.cache.keep(attachment, data), attachment)
+                context.show(thread.timeline.file(attachment, message), attachment)
             } finally {
                 isLoading = false
             }

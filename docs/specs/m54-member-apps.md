@@ -270,9 +270,9 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
   server's `detail`. Delegates who only read get no composer.
   As built on Android: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits
-  or was refused back into the composer. A reply and a note never mix: only the text of a reply goes along when
-  switching to a note, a note stays a note, and a file belongs to the one it was chosen for, also when it arrives after
-  switching. A draft the server keeps is changed in place, so it keeps its recipients, sender, design and files; one
+  or was refused back into the composer. What was written as a note never reaches a reply: the text and files of a reply
+  go along, in sight, when switching to a note for the first time, a note stays a note, and a file that arrives after
+  switching stays with the one it was chosen for. A draft the server keeps is changed in place, so it keeps its recipients, sender, design and files; one
   with HTML of its own is edited in the panel. Files of one message are at most 100 MiB together, whatever the server
   allows. A mentioned team is sent as its members. The signature is offered where the answer goes out by e-mail and can
   be left out. What is being written is kept for each conversation, also when the app is stopped. A scheduled reply
@@ -319,7 +319,9 @@ deletion and inbox access events purge what they name; `410 cursor_expired` or `
 (events are kept 7 days **[Exists]**) reloads from the server. On Android **[Exists]** (#376) without the devices call,
 as built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
 is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages,
-and after signing out nothing more is written for the account. No third-party crash or analytics SDK.
+and a download that a removal overtakes is asked for again. A conversation that is open when it is removed, moved or its
+inbox is taken away shows nothing until the server has answered. After signing out nothing more is written for the
+account. No third-party crash or analytics SDK.
 
 ## Realtime, webhooks, audit
 

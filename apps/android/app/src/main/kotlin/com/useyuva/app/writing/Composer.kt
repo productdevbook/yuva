@@ -15,6 +15,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.max
 import kotlinx.coroutines.launch
 
 /** The reply or note being written in one conversation. What is written stays on the device until it is sent. */
@@ -110,10 +111,12 @@ class Composer(private val timeline: Timeline) {
     fun insert(canned: CannedReply) = change {
         val reply = it.current
         val text = canned.text(values())
+        // What was taken back may have brought more files than one message holds.
+        val room = max(0, Reply.MOST_FILES - reply.fileCount)
         it.copy(
             current = reply.copy(
                 text = if (reply.text.isBlank()) text else reply.text.spaced() + text,
-                savedFiles = reply.savedFiles + (canned.files - reply.savedFiles.toSet()).take(Reply.MOST_FILES - reply.fileCount),
+                savedFiles = reply.savedFiles + (canned.files - reply.savedFiles.toSet()).take(room),
             ),
         )
     }

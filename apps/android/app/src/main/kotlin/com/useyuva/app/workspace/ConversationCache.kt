@@ -44,6 +44,13 @@ class ConversationCache(
         val updatedAt: ServerTime,
     )
 
+    /** A file on its way to this device. */
+    private class Download(val conversation: Conversation, val message: String) {
+        /** What it belongs to was removed since it was asked for. */
+        @Volatile var isOutdated = false
+    }
+
+    private val downloads = mutableListOf<Download>()
     private val queue = Dispatchers.IO.limitedParallelism(1)
     private val lists = File(folder, "lists")
     private val threads = File(folder, "threads")
@@ -53,8 +60,12 @@ class ConversationCache(
 
     init {
         enqueue {
-            (files(lists) + files(threads)).filter { Duration.between(Instant.ofEpochMilli(it.lastModified()), now) > LONGEST_STAY }
-                .forEach { it.delete() }
+            fun old(folder: File) = files(folder).filter { Duration.between(Instant.ofEpochMilli(it.lastModified()), now) > LONGEST_STAY }
+            old(lists).forEach { it.delete() }
+            old(threads).forEach {
+                attachments.delete(conversation = it.name)
+                it.delete()
+            }
         }
     }
 
@@ -71,7 +82,7 @@ class ConversationCache(
     fun save(position: Long) = enqueue { store(Long.serializer(), position, File(folder, "position.json")) }
 
     private fun place(filter: ConversationList.Filter) = File(lists, "${filter.view.name}-${filter.inboxId.orEmpty()}".sha256())
-    private fun place(conversation: String) = File(threads, conversation.sha256())
+    private fun place(conversation: String) = File(threads, AttachmentFiles.name(conversation))
     private fun files(folder: File) = folder.listFiles().orEmpty().toList()
 
     private fun enqueue(work: () -> Unit) {
@@ -97,21 +108,42 @@ class ConversationCache(
         Unit
     }
 
-    /** Keeps a downloaded file to show it, unless the sign-in it was asked for with is over. */
-    suspend fun keep(attachment: Attachment, data: ByteArray): File = withContext(Dispatchers.IO) { attachments.keep(attachment, data) }
+    /**
+     * Keeps what [load] downloads. When its message or conversation was removed meanwhile, the server is asked again
+     * whether the member may still have it.
+     */
+    suspend fun file(attachment: Attachment, message: Message, conversation: Conversation, load: suspend () -> ByteArray): File {
+        while (true) {
+            val download = Download(conversation, message.id)
+            downloads += download
+            try {
+                val data = load()
+                // In the queue, so that what is removed from now on takes the file with it.
+                withContext(queue) { if (download.isOutdated) null else attachments.keep(attachment, message, data) }?.let { return it }
+            } finally {
+                downloads -= download
+            }
+        }
+    }
 
     /** Removes what an event says must no longer be here. */
     fun apply(event: RealtimeEvent) {
         when (event) {
-            is RealtimeEvent.Written -> if (event.message.redactedAt != null) enqueue { redact(event.message) }
+            is RealtimeEvent.Written -> if (event.message.redactedAt != null) {
+                outdate { it.message == event.message.id }
+                enqueue { redact(event.message) }
+            }
             is RealtimeEvent.Gone -> remove { it.id == event.conversation }
             is RealtimeEvent.Moved -> remove { it.id == event.conversation }
             is RealtimeEvent.ContactGone -> remove { it.contactId == event.contact }
             is RealtimeEvent.InboxAccess -> if (!event.granted) remove { it.inboxId == event.inbox }
             // The events that were missed may have named anything.
-            RealtimeEvent.Reload -> enqueue {
-                attachments.deleteAll()
-                folder.deleteRecursively()
+            RealtimeEvent.Reload -> {
+                outdate { true }
+                enqueue {
+                    attachments.deleteAll()
+                    folder.deleteRecursively()
+                }
             }
             else -> Unit
         }
@@ -125,22 +157,28 @@ class ConversationCache(
         folder.deleteRecursively()
     }
 
-    private fun remove(matches: (Conversation) -> Boolean) = enqueue {
-        files(threads).forEach { file ->
-            val thread = decode(KeptThread.serializer(), file)
-            if (thread != null && !matches(thread.conversation)) return@forEach
-            thread?.let { attachments.delete(it.messages.flatMap(Message::attachments)) }
-            file.delete()
+    fun forget(conversation: String) = remove { it.id == conversation }
+
+    private fun outdate(matches: (Download) -> Boolean) = downloads.filter(matches).forEach { it.isOutdated = true }
+
+    private fun remove(matches: (Conversation) -> Boolean) {
+        outdate { matches(it.conversation) }
+        enqueue {
+            files(threads).forEach { file ->
+                val thread = decode(KeptThread.serializer(), file)
+                if (thread != null && !matches(thread.conversation)) return@forEach
+                attachments.delete(conversation = file.name)
+                file.delete()
+            }
+            changeLists { items -> items.filterNot(matches) }
         }
-        changeLists { items -> items.filterNot(matches) }
     }
 
     private fun redact(message: Message) {
+        attachments.delete(message)
         val file = place(message.conversationId)
         val thread = decode(KeptThread.serializer(), file)
-        val old = thread?.messages?.firstOrNull { it.id == message.id }
-        if (thread != null && old != null) {
-            attachments.delete(old.attachments)
+        if (thread != null && thread.messages.any { it.id == message.id }) {
             store(KeptThread.serializer(), thread.copy(messages = thread.messages.map { if (it.id == message.id) message else it }), file)
         }
         changeLists { items -> items.map { if (it.lastMessage?.id == message.id) it.copy(lastMessage = null) else it } }

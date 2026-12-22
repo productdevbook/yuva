@@ -5,12 +5,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.useyuva.app.api.ApiException
 import com.useyuva.app.api.ApiRequest
+import com.useyuva.app.api.Attachment
 import com.useyuva.app.api.Conversation
 import com.useyuva.app.api.FullEmail
 import com.useyuva.app.api.Inbox
 import com.useyuva.app.api.Message
 import com.useyuva.app.api.Page
 import com.useyuva.app.api.Requests
+import java.io.File
 import java.time.Instant
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -44,6 +46,8 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
     var updatedAt by mutableStateOf<Instant?>(null)
         private set
 
+    /** Counts how often what was shown had to go: an answer from before that is not shown. */
+    private var round = 0
     private var isLoadingEarlier = false
     private var isReading = false
     private var read: String? = null
@@ -53,12 +57,14 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
     // Loading
 
     suspend fun load() {
+        val asked = round
         try {
             val (latest, page) = coroutineScope {
                 val latest = async { workspace.send(Requests.conversation(id)) }
                 val page = async { workspace.send(Requests.messages(id, null, PAGE)) }
                 latest.await() to page.await()
             }
+            if (asked != round) return
             conversation = conversation?.updated(latest) ?: latest
             show(page)
             state = State.Ready
@@ -68,7 +74,7 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
             loadContact()
             keep()
         } catch (error: Exception) {
-            fail(error)
+            if (asked == round) fail(error)
         }
     }
 
@@ -111,7 +117,7 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
     private suspend fun loadContact() {
         val conversation = conversation
         if (contact != null || conversation == null) return
-        quietly { workspace.send(Requests.contact(conversation.contactId)) }?.let { contact = it.person }
+        quietly { workspace.send(Requests.contact(conversation.contactId)) }?.let { if (this.conversation != null) contact = it.person }
     }
 
     private fun fail(error: Exception) {
@@ -134,6 +140,7 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
         isLoadingEarlier = true
         try {
             val page = workspace.send(Requests.messages(id, cursor, PAGE))
+            if (earlier != cursor) return
             val known = messages.map { it.id }.toSet()
             messages = page.items.reversed().filter { it.id !in known } + messages
             earlier = page.nextCursor
@@ -176,15 +183,32 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
             is RealtimeEvent.ContactRead -> if (event.conversation == id) {
                 conversation = conversation?.copy(lastReadByContactAt = event.at)
             }
-            is RealtimeEvent.Moved -> if (event.conversation == id) load()
-            is RealtimeEvent.Gone -> if (event.conversation == id && state !is State.Gone) load()
+            is RealtimeEvent.Moved -> if (event.conversation == id) loadAnew()
+            is RealtimeEvent.Gone -> if (event.conversation == id && state !is State.Gone) loadAnew()
             is RealtimeEvent.ContactChanged -> if (event.contact.id == contactId) contact = event.contact.person
-            is RealtimeEvent.ContactGone -> if (event.contact == contactId) load()
-            is RealtimeEvent.InboxAccess -> if (event.inbox == conversation?.inboxId) load()
+            is RealtimeEvent.ContactGone -> if (event.contact == contactId) loadAnew()
+            is RealtimeEvent.InboxAccess -> if (event.inbox == conversation?.inboxId) {
+                if (event.granted) load() else loadAnew()
+            }
             is RealtimeEvent.Ready -> if (failure != null || state != State.Ready) load()
             RealtimeEvent.Reload -> load()
             else -> Unit
         }
+    }
+
+    /** Shows nothing until the server says that the member may still see it, also when it cannot be asked now. */
+    private suspend fun loadAnew() {
+        round++
+        // An answer that was on its way when the event came may have been kept after it.
+        workspace.cache.forget(id)
+        messages = emptyList()
+        conversation = null
+        contact = null
+        earlier = null
+        failure = null
+        updatedAt = null
+        state = State.Loading
+        load()
     }
 
     private fun put(message: Message) {
@@ -222,6 +246,12 @@ class Timeline(val id: String, known: Conversation?, val workspace: Workspace) {
     suspend fun edit(draft: Message, text: String) = tell(Requests.editDraft(draft.id, text))
 
     private suspend fun tell(request: ApiRequest<Message>) = workspace.tell(RealtimeEvent.Written(workspace.send(request)))
+
+    /** Downloads a file to show it. */
+    suspend fun file(attachment: Attachment, message: Message): File {
+        val conversation = conversation ?: throw FailureException(Failure.NotFound)
+        return workspace.cache.file(attachment, message, conversation) { workspace.send(Requests.attachment(attachment.id)) }
+    }
 
     suspend fun fullEmail(message: Message): FullEmail = workspace.send(Requests.fullEmail(message.id))
 
