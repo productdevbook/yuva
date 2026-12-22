@@ -411,6 +411,11 @@ msgstr "{0, plural, one {Показати # продукт} few {Показат�
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Хтось чекає відповіді # день} few {Хтось чекає відповіді # дні} many {Хтось чекає відповіді # днів} other {Хтось чекає відповіді # дня}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.} few {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.} many {Агент знову відповість на # запитань. Клієнтам нічого не надсилається.} other {Агент знову відповість на # запитання. Клієнтам нічого не надсилається.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# продукт} few {# продукти} many {# продуктів} other {# продукту}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# запитання ще чекає на відповідь.} few {# запитання ще чекають на відповідь.} many {# запитань ще чекають на відповідь.} other {# запитання ще чекають на відповідь.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "Доступна нова версія застосунку з оста�
 msgid "A new version of Yuva is ready."
 msgstr "Готова нова версія Yuva."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "На це запитання відповів новіший запуск. Спершу перегляньте нову відповідь."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "Сторінка з’явиться тут разом із першою оцінкою чи запитанням."
@@ -3300,6 +3313,11 @@ msgstr "Додати людину"
 msgid "Add product"
 msgstr "Додати продукт"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Додати запитання"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "Додайте оцінки й запитання під документацією на власному сайті. Вони надходять сюди разом зі сторінкою, до якої стосуються."
@@ -3979,6 +3997,10 @@ msgstr "Відповіді, нотатки й призначені розмов�
 msgid "An analytics property of the inbox raised an alert"
 msgstr "Ресурс аналітики скриньки спрацював як сповіщення"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Відповідь"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "У <0>{title}</0> прийнято відповідь"
@@ -4045,6 +4067,10 @@ msgstr "Файл у zip розпаковується в обсяг, що біл�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Знак оклику та від 1 до 20 малих літер."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "Використано очікуване джерело."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "Адреса зображення https."
@@ -4056,6 +4082,10 @@ msgstr "Зображення за https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "В цьому центрі допомоги вже триває імпорт."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "У скриньці може бути не більше ніж {most} збережених запитань. Спершу видаліть одне."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "Інший робочий простір підтвердив адрес
 msgid "Another workspace proved this address later"
 msgstr "Інший робочий простір підтвердив цю адресу пізніше"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Відповідь"
 
@@ -5585,6 +5615,10 @@ msgstr "Командою"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Надійшло"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Результат зараз"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Копіювання продовжиться з місця зупинки, щойно з’єднання відновиться."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Вартість"
@@ -7500,6 +7535,7 @@ msgstr "Делеговані"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "Видалити"
 msgid "Delete “{name}”?"
 msgstr "Видалити «{name}»?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Видалити «{title}»?"
@@ -7819,6 +7856,7 @@ msgstr "Видалити ваші особисті поштові скриньк
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "E-mail"
 msgid "E-mail address"
 msgstr "Адреса електронної пошти"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "Під час збереження адреси ел. пошти, номери карток та IBAN замінюються."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "Економний"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "ТОВ «Приклад»"
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "Очікується кожні"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Очікуваний результат"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Очікувані джерела"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "лист отримано, кліків не було"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "Передати {name}"
 msgid "Hand over to {who}"
 msgstr "Передати {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Передача команді"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "Передано"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Передано команді"
 
@@ -11336,6 +11393,10 @@ msgstr "одне з"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "задано"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Ця відповідь правильна?"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "Мобільний застосунок"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Модель"
@@ -14386,6 +14448,10 @@ msgstr "Жоден запис не відповідає цим фільтрам.
 msgid "No events recorded."
 msgstr "Подій не записано."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Жодного очікуваного джерела не використано."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Експортів ще немає."
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "Заблокованих обговорень немає."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Більше недоступно"
 
@@ -14643,6 +14710,10 @@ msgstr "За останні 30 днів запусків не було."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Збережених аудиторій ще немає"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Збережених запитань ще немає"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "Не адміністратор"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Не джерело: {notOrigins}. Вказуйте лише схему й хост, наприклад https://www.example.com."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Без відповіді під час останнього запуску: не вдалося використати агента або розмову клієнта."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Без відповіді під час останнього запуску: бюджет витрачено."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Без відповіді під час останнього запуску: провайдер не відповів."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Не так, як очікувалося"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Зовсім ні"
@@ -15083,6 +15170,10 @@ msgstr "не виконано"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "Не запускалося"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Ще не запускалося"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Розмістіть ці два елементи під кожною сторінкою. Читачі оцінюють сторінку й ставлять там запитання, а ви відповідаєте тут."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Питання"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Зустрічне запитання"
 
@@ -18920,7 +19012,7 @@ msgstr "Відповідь на розсилку"
 msgid "Reply to everyone"
 msgstr "Відповісти всім"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Відповідь на подяку"
 
@@ -19275,6 +19367,11 @@ msgstr "Відкликання одразу припиняє доступ; що�
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Відкликання одразу припиняє доступ; щоб використовувати знову, підключіть заново."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Правильно"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Одразу після підписки люди отримують короткий лист із підтвердженням і посиланням для відписки."
@@ -19403,10 +19500,18 @@ msgstr "Правила виконуються в цьому порядку, ко
 msgid "Run a check"
 msgstr "Запустити перевірку"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Запустити знову"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Порядок виконання"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Запустіть їх знову після зміни, щоб побачити, що стало інакше."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "Субота"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "Зберегти нотатку"
 msgid "Save now"
 msgstr "Зберегти зараз"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Зберегти запитання"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Зберегти цілі"
@@ -19553,6 +19666,10 @@ msgstr "Зберігайте відповіді, які часто пишете,
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Збережіть відповіді, які часто пишете; агенти вставляють їх у редактор через / і скорочення."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Збережіть запитання, щоб поставити його знову після зміни."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "Зберегти цю аудиторію"
 msgid "Save this filter"
 msgstr "Зберегти цей фільтр"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Зберігайте те, про що питають клієнти, тут або на вкладці «Спробувати». Запустіть запитання знову після зміни, щоб побачити, що стало інакше."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "Зберегти цей фільтр"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Збережено"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Збережені запитання"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Збережено; залишається в чернетках, доки ви не надішлете."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Збережено."
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Пошук"
@@ -21803,6 +21932,7 @@ msgstr "Джерело"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Джерела"
 
@@ -22875,6 +23005,10 @@ msgstr "ШІ-агент працює з вашим власним ключем. 
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Відповідь не пройшла перевірку або була непридатна."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Відповідь має використовувати принаймні одне з них."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "Відповідь була непридатна"
@@ -23180,6 +23314,10 @@ msgstr "Клієнт надіслав лише файли."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Клієнт натискає «палець угору» або «вниз», коли розмову закрито."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Повідомлення клієнта видалено або переміщено, тому це запитання більше не можна зберегти."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Штрихова частина ще не повна, порівнювані дні повні."
@@ -23309,6 +23447,10 @@ msgstr "Вибрані події надсилаються на цю адрес�
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Точні слова, які вони бачили поруч із прапорцем чи підписом."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Очікувана вартість зросла відтоді, як ви її бачили. Перевірте її та підтвердьте знову."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24534,10 @@ msgstr "Лист із квитком не надійшов; коли він на
 msgid "The ticket mail is late; I opened an issue."
 msgstr "Лист із квитком затримується; я відкрив(-ла) задачу."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Попередній результат"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "Час, який попросив автор, уже минув. Виберіть новий час."
@@ -24818,6 +24964,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Цю дію не можна скасувати; для підтвердження введіть «{name}»."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25218,10 @@ msgstr "Це вище за версію в магазині. Усіх було �
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Це ключ адміністратора. Створіть звичайний ключ API."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Очікувана вартість — приблизно {cost}, вона зараховується до бюджету."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26421,7 @@ msgstr "До завтрашнього ранку"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Без назви"
 
@@ -26880,6 +27032,7 @@ msgstr "очікує"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Очікування"
@@ -28029,6 +28182,11 @@ msgstr "Якщо написати @{shown} у нотатці, сповіщенн
 msgid "Written by"
 msgstr "Автор"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Неправильно"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28779,10 @@ msgstr "Цю назву та колір бачить ваша команда н�
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Ваша команда входить до Yuva через постачальника посвідчень вашої компанії."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Оцінка вашої команди"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

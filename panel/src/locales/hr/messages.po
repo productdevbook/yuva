@@ -411,6 +411,11 @@ msgstr "{0, plural, one {Prikaži # proizvod} few {Prikaži sva # proizvoda} oth
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Netko čeka odgovor # dan} few {Netko čeka odgovor # dana} other {Netko čeka odgovor # dana}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {Agent ponovno odgovara na # pitanje. Kupcima se ništa ne šalje.} few {Agent ponovno odgovara na # pitanja. Kupcima se ništa ne šalje.} other {Agent ponovno odgovara na # pitanja. Kupcima se ništa ne šalje.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# pitanje još čeka odgovor.} few {# pitanja još čekaju odgovor.} other {# pitanja još čeka odgovor.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "Dostupna je nova verzija aplikacije s najnovijim poboljšanjima i isprav
 msgid "A new version of Yuva is ready."
 msgstr "Nova verzija Yuve je spremna."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "Novije pokretanje odgovorilo je na ovo pitanje. Prvo pogledajte novi odgovor."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "Stranica se ovdje pojavljuje s prvom ocjenom ili pitanjem."
@@ -3300,6 +3313,11 @@ msgstr "Dodaj osobu"
 msgid "Add product"
 msgstr "Dodaj proizvod"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Dodaj pitanje"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "Dodajte ocjene i pitanja ispod dokumentacije na svojem web-mjestu. Ovdje stižu sa stranicom na koju se odnose."
@@ -3979,6 +3997,10 @@ msgstr "Odgovori, bilješke i dodijeljeni razgovori agenta postaju članovi. Bez
 msgid "An analytics property of the inbox raised an alert"
 msgstr "Analitičko svojstvo pretinca podiglo je upozorenje"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Odgovor"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "Odgovor je prihvaćen u <0>{title}</0>"
@@ -4045,6 +4067,10 @@ msgstr "Unos u zip arhivi raspakira se na više od 100 puta svoje veličine pa j
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Uskličnik i 1 do 20 malih slova."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "Korišten je očekivani izvor."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "https adresa slike."
@@ -4056,6 +4082,10 @@ msgstr "Slika https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Uvoz je već u tijeku u ovom centru za pomoć."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "Pretinac može imati najviše {most} spremljenih pitanja. Prvo izbrišite jedno."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "Drugi je radni prostor potvrdio adresu za {name}"
 msgid "Another workspace proved this address later"
 msgstr "Drugi radni prostor potvrdio je ovu adresu kasnije"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Odgovor"
 
@@ -5585,6 +5615,10 @@ msgstr "Od tima"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Stiglo"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Rezultat sada"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopiranje se nastavlja gdje je stalo čim se ponovno poveže."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Trošak"
@@ -7500,6 +7535,7 @@ msgstr "Opunomoćenici"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "Izbriši"
 msgid "Delete “{name}”?"
 msgstr "Izbrisati „{name}”?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Izbrisati „{title}”?"
@@ -7819,6 +7856,7 @@ msgstr "Izbrisati vaše osobne poštanske sandučiće u {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "E-pošta"
 msgid "E-mail address"
 msgstr "E-adresa"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "Adrese e-pošte, brojevi kartica i IBAN-ovi zamjenjuju se pri spremanju."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "Štedljivi"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Primjer d.o.o."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "Očekuje se svakih"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Očekivani rezultat"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Očekivani izvori"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "primio/la ju je i nije ništa kliknuo/la"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "Predaj {name}"
 msgid "Hand over to {who}"
 msgstr "Predaj: {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Predaja timu"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "Predano"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Predano timu"
 
@@ -11336,6 +11393,10 @@ msgstr "je jedno od"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "je postavljeno"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Je li ovaj odgovor točan?"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "Mobilna aplikacija"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Model"
@@ -14386,6 +14448,10 @@ msgstr "Nijedan zapis ne odgovara ovim filtrima."
 msgid "No events recorded."
 msgstr "Nema zabilježenih događaja."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Nije korišten nijedan očekivani izvor."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Još nema izvoza."
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "Nema zaključanih rasprava."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Više nije dostupno"
 
@@ -14643,6 +14710,10 @@ msgstr "Nema pokretanja u posljednjih 30 dana."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Još nema spremljenih publika"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Još nema spremljenih pitanja"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "Nije administrator"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Nije origin: {notOrigins}. Koristite samo shemu i host, kao https://www.example.com."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Bez odgovora u zadnjem pokretanju: agent ili razgovor kupca nije se mogao koristiti."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Bez odgovora u zadnjem pokretanju: proračun je potrošen."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Bez odgovora u zadnjem pokretanju: pružatelj nije odgovorio."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Nije prema očekivanju"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Uopće ne"
@@ -15083,6 +15170,10 @@ msgstr "nije izvedeno"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "Nije pokrenuto"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Još nije pokrenuto"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Stavite ova dva elementa ispod svake stranice. Čitatelji tamo ocjenjuju stranicu i postavljaju pitanja, a vi odgovarate ovdje."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Pitanje"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Povratno pitanje"
 
@@ -18920,7 +19012,7 @@ msgstr "Odgovori na masovnu poruku"
 msgid "Reply to everyone"
 msgstr "Odgovori svima"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Odgovor na zahvalu"
 
@@ -19275,6 +19367,11 @@ msgstr "Opoziv odmah prekida pristup; da ga ponovno koristite, povežite ga pono
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Opoziv odmah prekida pristup; da ga ponovno koristite, povežite ga ponovno."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Točno"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Odmah nakon pretplate ljudi dobivaju kratku poruku koja je potvrđuje, s poveznicom za odjavu."
@@ -19403,10 +19500,18 @@ msgstr "Pravila se izvršavaju ovim redoslijedom, svako najviše jednom po okida
 msgid "Run a check"
 msgstr "Pokreni provjeru"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Pokreni ponovno"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Redoslijed izvršavanja"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Pokrenite ih ponovno nakon promjene da vidite što je drukčije."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "Subota"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "Spremi bilješku"
 msgid "Save now"
 msgstr "Spremi sada"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Spremi pitanje"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Spremi ciljeve"
@@ -19553,6 +19666,10 @@ msgstr "Spremite odgovore koje često pišete, a zatim ih umećite u uređivač 
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Spremite odgovore koje često pišete; agenti ih umeću u uređivač pomoću / i prečice."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Spremite pitanje da ga ponovno postavite nakon promjene."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "Spremi ovu publiku"
 msgid "Save this filter"
 msgstr "Spremi ovaj filtar"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Spremite ono što kupci pitaju, ovdje ili na kartici „Isprobaj”. Pokrenite pitanja ponovno nakon promjene da vidite što je drukčije."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "Spremi ovaj filtar"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Spremljeno"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Spremljena pitanja"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Spremljeno; ostaje u skicama dok ne pošaljete."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Spremljeno."
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Traži"
@@ -21803,6 +21932,7 @@ msgstr "Izvor"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Izvori"
 
@@ -22875,6 +23005,10 @@ msgstr "AI agent radi s vašim vlastitim ključem. Pružatelj naplaćuje izravno
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Odgovor nije prošao provjeru ili nije bio upotrebljiv."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Odgovor bi trebao koristiti barem jedan od njih."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "Odgovor nije bio upotrebljiv"
@@ -23180,6 +23314,10 @@ msgstr "Kupac je poslao samo datoteke."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Klijent dodirne palac gore ili dolje kad se razgovor zatvori."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Kupčeva poruka uklonjena je ili premještena, pa se ovo pitanje više ne može spremiti."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Isprekidani dio još nije potpun, dani s kojima se uspoređuje jesu."
@@ -23309,6 +23447,10 @@ msgstr "Odabrani događaji šalju se na ovu adresu kako se događaju."
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Točne riječi koje su vidjeli pokraj potvrdnog okvira ili potpisa."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Očekivani trošak porastao je otkad ste ga pogledali. Provjerite ga i ponovno potvrdite."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24534,10 @@ msgstr "E-poruka s kartom nije stigla; kada će stići?"
 msgid "The ticket mail is late; I opened an issue."
 msgstr "E-poruka s kartom kasni; otvorio/otvorila sam zadatak."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Prethodni rezultat"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "Vrijeme koje je autor zatražio je prošlo. Odaberite novo vrijeme."
@@ -24818,6 +24964,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Ovo se ne može poništiti; za potvrdu upišite „{name}“."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25218,10 @@ msgstr "To je više od verzije u trgovini. Svi bi bili blokirani, a novije verzi
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Ovo je administratorski ključ. Izradite običan API ključ."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Očekivani trošak je oko {cost} i računa se u proračun."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26421,7 @@ msgstr "Do sutra ujutro"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Bez naslova"
 
@@ -26880,6 +27032,7 @@ msgstr "čeka"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Čeka"
@@ -28029,6 +28182,11 @@ msgstr "Pisanjem @{shown} u bilješci obavještava se svaki član tima."
 msgid "Written by"
 msgstr "Autor"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Netočno"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28779,10 @@ msgstr "Ovaj naziv i boju vidi vaš tim na ploči, a klijenti u prozoru chata."
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Vaš tim prijavljuje se u Yuvu putem pružatelja identiteta vaše tvrtke."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Ocjena vašeg tima"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

@@ -411,6 +411,11 @@ msgstr "{0, plural, other {製品 # 件を表示}}"
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, other {返信を # 日待っている人がいます}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, other {エージェントが # 件の質問にもう一度回答します。お客様には何も送信されません。}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, other {# 件の製品}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, other {まだ回答されていない質問が # 件あります。}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "最新の改善と修正を含むアプリの新しいバージョンを
 msgid "A new version of Yuva is ready."
 msgstr "Yuva の新しいバージョンが利用できます。"
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "この質問には新しい実行で回答が出ています。先に新しい回答を確認してください。"
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "最初の評価または質問が届くと、ページがここに表示されます。"
@@ -3300,6 +3313,11 @@ msgstr "人を追加"
 msgid "Add product"
 msgstr "製品を追加"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "質問を追加"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "自社サイトのドキュメントの下に評価と質問を追加します。対象のページとともにここに届きます。"
@@ -3979,6 +3997,10 @@ msgstr "エージェントの返信、メモ、割り当て済みの会話はメ
 msgid "An analytics property of the inbox raised an alert"
 msgstr "受信トレイのアナリティクスプロパティがアラートを発生させたとき"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "回答"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "<0>{title}</0> で回答が承認されました"
@@ -4045,6 +4067,10 @@ msgstr "zip 内のエントリが元のサイズの 100 倍を超えて展開さ
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "感嘆符と、小文字 1～20 文字。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "想定した情報源が使われました。"
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "https の画像アドレス。"
@@ -4056,6 +4082,10 @@ msgstr "https の画像。"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "このヘルプセンターではすでにインポートが実行中です。"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "1 つの受信トレイに保存できる質問は {most} 件までです。先に 1 件削除してください。"
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "別のワークスペースが {name} のアドレスを証明済みで�
 msgid "Another workspace proved this address later"
 msgstr "別のワークスペースが後からこのアドレスを証明しました"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "回答"
 
@@ -5585,6 +5615,10 @@ msgstr "チームによる"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "受信"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "今回の結果"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "再接続されると、中断した位置からコピーを再開します。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "費用"
@@ -7500,6 +7535,7 @@ msgstr "代理人"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "削除"
 msgid "Delete “{name}”?"
 msgstr "「{name}」を削除しますか?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "「{title}」を削除しますか？"
@@ -7819,6 +7856,7 @@ msgstr "{name} の個人用メールボックスを削除しますか？"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "メール"
 msgid "E-mail address"
 msgstr "メールアドレス"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "メールアドレス、カード番号、IBAN は保存時に置き換えられます。"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "エコノミー"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "Example Ltd."
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "想定間隔"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "想定する結果"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "想定する情報源"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "受け取ったが何もクリックしていない"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "{name}を引き継ぐ"
 msgid "Hand over to {who}"
 msgstr "{who} に引き継ぐ"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "チームへの引き継ぎ"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "引き継ぎました"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "チームに引き継ぎました"
 
@@ -11336,6 +11393,10 @@ msgstr "が次のいずれか"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "が設定済み"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "この回答は正しいですか？"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "モバイルアプリ"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "モデル"
@@ -14386,6 +14448,10 @@ msgstr "この条件に一致する項目はありません。"
 msgid "No events recorded."
 msgstr "記録されたイベントはありません。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "想定した情報源は使われませんでした。"
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "エクスポートはまだありません。"
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "ロックされたディスカッションはありません。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "現在は利用できません"
 
@@ -14643,6 +14710,10 @@ msgstr "過去30日間に実行はありません。"
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "保存した配信対象はまだありません"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "保存した質問はまだありません"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "管理者ではありません"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "オリジンではありません: {notOrigins}。https://www.example.com のように、スキームとホストのみを指定してください。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "前回の実行で回答されませんでした：エージェントまたはお客様の会話を使用できませんでした。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "前回の実行で回答されませんでした：予算を使い切りました。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "前回の実行で回答されませんでした：プロバイダーが応答しませんでした。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "想定と異なります"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "まったくない"
@@ -15083,6 +15170,10 @@ msgstr "未実行"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
 msgstr "未実行"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "まだ実行していません"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "この 2 つの要素をすべてのページの下に置きます。読者はそこでページを評価し質問でき、回答はここで行います。"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "質問"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "聞き返し"
 
@@ -18920,7 +19012,7 @@ msgstr "一斉配信への返信"
 msgid "Reply to everyone"
 msgstr "全員に返信"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "お礼への返信"
 
@@ -19275,6 +19367,11 @@ msgstr "失効するとアクセスはただちに終了します。再び使う
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "失効するとアクセスはただちに終了します。再び使うには、もう一度接続してください。"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "正しい"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "登録直後に、確認用の短いメールが配信停止リンク付きで届きます。"
@@ -19403,10 +19500,18 @@ msgstr "ルールはこの順に、トリガーごとに最大 1 回ずつ実行
 msgid "Run a check"
 msgstr "チェックを実行"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "もう一度実行"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "実行順序"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "変更後にもう一度実行すると、結果の違いを確認できます。"
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "土曜日"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "メモを保存"
 msgid "Save now"
 msgstr "今すぐ保存"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "質問を保存"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "目標を保存"
@@ -19553,6 +19666,10 @@ msgstr "よく書く返信を保存して、ショートカットで入力欄に
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "よく書く回答を保存します。エージェントは / とショートカットで作成画面に挿入できます。"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "質問を保存すると、変更後にもう一度試せます。"
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "この配信対象を保存"
 msgid "Save this filter"
 msgstr "このフィルターを保存"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "お客様からの質問を、ここか「試す」で保存します。変更後に質問をもう一度実行すると、結果の違いを確認できます。"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "このフィルターを保存"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "保存しました"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "保存した質問"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "保存しました。送信するまで下書きに残ります。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "保存しました。"
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "検索"
@@ -21803,6 +21932,7 @@ msgstr "ソース"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "流入元"
 
@@ -22875,6 +23005,10 @@ msgstr "AI エージェントは自分のキーで動作します。料金はプ
 msgid "The answer did not pass the check, or was not usable."
 msgstr "回答が確認を通らなかったか、使えないものでした。"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "回答では、このうち少なくとも 1 つが使われる必要があります。"
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "回答が使えないものでした"
@@ -23180,6 +23314,10 @@ msgstr "顧客はファイルだけを送信しました。"
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "会話がクローズされると、お客様が高評価または低評価をタップします。"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "顧客のメッセージが削除または移動されたため、この質問は保存できなくなりました。"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "破線部分はまだ完全ではありません。比較対象の日は完全です。"
@@ -23309,6 +23447,10 @@ msgstr "選択したイベントは、発生するたびにこのアドレスへ
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "チェックボックスまたは署名の隣に表示されていた正確な文言。"
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "確認後に見込み費用が上がりました。確認して、もう一度承認してください。"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24534,10 @@ msgstr "チケットのメールが届きません。いつ届きますか？"
 msgid "The ticket mail is late; I opened an issue."
 msgstr "チケットのメールが遅れています。課題を作成しました。"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "前回の結果"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "作成者が希望した時間を過ぎました。新しい時間を選んでください。"
@@ -24818,6 +24964,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "この操作は元に戻せません。確認のため「{name}」と入力してください。"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25218,10 @@ msgstr "ストアのバージョンより新しい番号です。全員が締め
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "これは管理者キーです。通常の API キーを作成してください。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "費用は約 {cost} の見込みで、予算に加算されます。"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26421,7 @@ msgstr "明日の朝まで"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "無題"
 
@@ -26880,6 +27032,7 @@ msgstr "待機中"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "待機中"
@@ -28029,6 +28182,11 @@ msgstr "メモに @{shown} と書くと、チームの全メンバーに通知�
 msgid "Written by"
 msgstr "作成者"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "誤り"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28779,10 @@ msgstr "チームにはパネルで、お客様にはチャットウィンドウ
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "チームは、会社の ID プロバイダー経由で Yuva にサインインします。"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "チームの評価"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
