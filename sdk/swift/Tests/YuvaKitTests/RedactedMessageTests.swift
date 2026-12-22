@@ -8,7 +8,7 @@ import Testing
     @Test func aRedactedFrameBecomesAnEventWithTheRedactedMessage() async throws {
         let client = makeClient(FakeServer(), store: MemoryStore())
         let stream = client.events()
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
 
         _ = await client.handle(Data(#"{"type":"message.redacted","id":9,"conversation_id":"c1","data":\#(Self.message)}"#.utf8))
 
@@ -41,17 +41,15 @@ import Testing
         let original = Self.message.replacingOccurrences(of: #""body":"","#, with: #""body":"secret","#)
             .replacingOccurrences(of: #""redacted":true,"#, with: "")
         let listening = Task { await model.listen() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
         _ = await client.handle(Data(#"{"type":"message.created","conversation_id":"c1","data":\#(original)}"#.utf8))
-        try await Task.sleep(for: .milliseconds(100))
-        #expect(model.items.first?.body == "secret")
+        #expect(await until { model.items.first?.body == "secret" })
 
         _ = await client.handle(Data(#"{"type":"message.redacted","conversation_id":"c1","data":\#(Self.message)}"#.utf8))
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await until { model.items.first?.message?.redacted == true })
         listening.cancel()
 
         #expect(model.items.count == 1)
-        #expect(model.items.first?.message?.redacted == true)
         #expect(model.items.first?.body == "")
     }
 }

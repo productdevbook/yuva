@@ -35,13 +35,19 @@ public enum YuvaOrder: String, Sendable {
     case asc, desc
 }
 
+struct NothingStored: Error {}
+
 public actor YuvaClient {
     public nonisolated let configuration: YuvaConfiguration
     public nonisolated let updates: YuvaUpdates
+    public nonisolated let unread = YuvaUnread()
     nonisolated let files: AttachmentStore
     nonisolated let outboxStore: OutboxStore
-    private nonisolated let foreground = ForegroundObserver()
+    nonisolated let foreground: ForegroundObserver
     var outboxRuntime = OutboxRuntime()
+    var unreadRuntime = UnreadRuntime()
+    nonisolated let whatsNewMark: WhatsNewMark
+    var whatsNewCounted: WhatsNewCount?
     private let urlSession: URLSession
     private let store: any SessionStorage
     private var token: String?
@@ -50,8 +56,11 @@ public actor YuvaClient {
     private var cachedClientInfo: YuvaClientInfo?
     private var sessionBusy = false
     private var sessionWaiters: [CheckedContinuation<Void, Never>] = []
-    private var subscribers: [UUID: AsyncStream<YuvaEvent>.Continuation] = [:]
+    private(set) var subscribers: [UUID: AsyncStream<YuvaEvent>.Continuation] = [:]
+    private var isForeground: Bool
+    private var selfWhileSubscribed: YuvaClient?
     private var realtimeTask: Task<Void, Never>?
+    private var realtimeFailed = false
     private var lastEventId: Int64 = 0
     private let appId: String?
     private var pushToken: String?
@@ -69,8 +78,10 @@ public actor YuvaClient {
     init(
         configuration: YuvaConfiguration, urlSession: URLSession, store: any SessionStorage,
         appId: String? = Bundle.main.bundleIdentifier, files: AttachmentStore? = nil,
-        outbox: OutboxStore? = nil
+        outbox: OutboxStore? = nil, foreground: ForegroundObserver = ForegroundObserver(), isForeground: Bool? = nil,
+        whatsNewMark: WhatsNewMark? = nil
     ) {
+        self.whatsNewMark = whatsNewMark ?? WhatsNewMark(channelKey: configuration.channelKey)
         self.appId = appId
         self.files = files ?? AttachmentStore(channelKey: configuration.channelKey)
         outboxStore = outbox ?? OutboxStore(channelKey: configuration.channelKey)
@@ -78,25 +89,41 @@ public actor YuvaClient {
         self.urlSession = urlSession
         self.store = store
         updates = YuvaUpdates(fetch: { try await YuvaClient.appUpdate(configuration, urlSession) })
-        foreground.observe { [weak self] in
-            Task { await self?.flushOutbox() }
+        self.foreground = foreground
+        self.isForeground = isForeground ?? false
+        unread.client = self
+        foreground.observe { [weak self] foreground in
+            Task { await foreground ? self?.enterForeground() : self?.enterBackground() }
+        }
+        if isForeground == nil {
+            Task { @MainActor [weak self] in
+                if ForegroundObserver.isForeground { await self?.holdRealtime() }
+            }
         }
         if let pending = PushRegistry.shared.add(self) {
             Task { await self.setPushToken(pending) }
         }
     }
 
+    deinit {
+        realtimeTask?.cancel()
+        unreadRuntime.scheduled?.cancel()
+    }
+
     @discardableResult
     public func start() async throws -> YuvaSession {
         flushOutbox()
         _ = try await sessionToken()
-        if let session { return session }
-        return try await refreshSession()
+        scheduleUnread()
+        guard let session else { return try await refreshSession() }
+        if sessionLanguage == Self.language { return session }
+        restartRealtime()
+        return (try? await refreshSession()) ?? session
     }
 
     @discardableResult
     public func refreshSession() async throws -> YuvaSession {
-        let language = Locale.preferredLanguages.first
+        let language = Self.language
         let info: YuvaSession = try await request("GET", "client/v1/session")
         session = info
         sessionLanguage = language
@@ -114,6 +141,7 @@ public actor YuvaClient {
     }
 
     public func signOut() async {
+        await unread.clear(generation: forgetUnread())
         await lockSession()
         stopRealtime()
         identityEnabled = false
@@ -136,9 +164,10 @@ public actor YuvaClient {
         clearOutbox()
         outboxRuntime.subject = .some(nil)
         store.save(StoredSession(pendingRevoke: pending))
+        await unread.clear(generation: forgetUnread())
         await revoke(pending)
         unlockSession()
-        if !subscribers.isEmpty { startRealtime() }
+        updateRealtime()
     }
 
     public func setPushToken(_ deviceToken: Data) {
@@ -197,8 +226,10 @@ public actor YuvaClient {
     public func markRead(conversationId: String, messageId: String? = nil) async throws -> YuvaReadState {
         var fields: [String: String] = [:]
         fields["message_id"] = messageId
-        return try await request(
+        let state: YuvaReadState = try await request(
             "POST", "client/v1/conversations/\(conversationId)/read", body: Body(fields: fields, files: []))
+        scheduleUnread()
+        return state
     }
 
     public func rate(conversationId: String, rating: YuvaRating, comment: String? = nil) async throws -> YuvaConversation {
@@ -281,13 +312,18 @@ public actor YuvaClient {
     }
 
     private func subscribe(_ id: UUID, _ continuation: AsyncStream<YuvaEvent>.Continuation) {
+        let first = subscribers.isEmpty
         subscribers[id] = continuation
-        startRealtime()
+        selfWhileSubscribed = self
+        if first, realtimeFailed { stopRealtime() }
+        updateRealtime()
     }
 
     private func unsubscribe(_ id: UUID) {
         subscribers[id] = nil
-        if subscribers.isEmpty { stopRealtime() }
+        guard subscribers.isEmpty else { return }
+        updateRealtime()
+        selfWhileSubscribed = nil
     }
 
     func broadcast(_ event: YuvaEvent) {
@@ -365,12 +401,12 @@ public actor YuvaClient {
         }
     }
 
-    private func sessionToken(fresh: Bool = false) async throws -> String {
+    private func sessionToken(fresh: Bool = false, creates: Bool = true) async throws -> String {
         if !fresh, let token { return token }
         await lockSession()
         defer { unlockSession() }
         if !fresh, let token { return token }
-        return try await beginSession(fresh: fresh)
+        return try await beginSession(fresh: fresh, creates: creates)
     }
 
     private func revoke(_ tokens: [String]) async {
@@ -398,20 +434,36 @@ public actor YuvaClient {
         }
     }
 
-    private func beginSession(fresh: Bool) async throws -> String {
+    private func currentIdentity() async throws -> String? {
+        identityEnabled ? try await configuration.identityToken?() : nil
+    }
+
+    private func beginSession(fresh: Bool, creates: Bool) async throws -> String {
+        var known: String?
+        if !creates {
+            known = try await currentIdentity()
+            if known == nil, fresh || store.load().token == nil { throw NothingStored() }
+        }
         if let pending = store.load().pendingRevoke, !pending.isEmpty { await revoke(pending) }
         var stored = store.load()
-        let identity = identityEnabled ? try await configuration.identityToken?() : nil
+        var refused = false
+        let identity = creates ? try await currentIdentity() : known
         let subject = identity.flatMap(IdentityToken.subject(of:))
-        if let subject { adoptOutbox(subject) }
+        if let subject {
+            adoptOutbox(subject)
+            if stored.isAnotherUser(subject) { clearUnread() }
+        }
         if !fresh, let saved = stored.token, stored.subject == subject,
            let expires = stored.expiresAt, expires > Date().addingTimeInterval(60) {
             do {
                 let info: YuvaSession = try await decode(raw("GET", "client/v1/session", query: [], body: nil, token: saved))
                 apply(info, token: saved, subject: subject, stored: &stored)
                 return saved
-            } catch let error as YuvaError where error.status == 401 || error.status == 403 {}
+            } catch let error as YuvaError where error.status == 401 || error.status == 403 {
+                refused = true
+            }
         }
+        if !creates, identity == nil, refused || stored.visitorId == nil { throw NothingStored() }
         let clientInfo = await clientInfo()
         let request = SessionRequest(
             channelKey: configuration.channelKey, identityToken: identity, visitorId: stored.visitorId, clientInfo: clientInfo)
@@ -426,12 +478,13 @@ public actor YuvaClient {
         if stored.isAnotherUser(subject) {
             files.clear()
             helpRatings = [:]
+            clearUnread()
         }
         adoptOutbox(subject)
         self.token = token
         tokenSubject = subject
         session = info
-        sessionLanguage = Locale.preferredLanguages.first
+        sessionLanguage = Self.language
         publish(info.inbox)
         stored.token = token
         stored.expiresAt = info.expiresAt
@@ -442,6 +495,7 @@ public actor YuvaClient {
             stored.visitorId = nil
         }
         store.save(stored)
+        updateRealtime()
         if pushTask == nil { schedulePush() }
     }
 
@@ -449,6 +503,12 @@ public actor YuvaClient {
         guard let current = session, current.contact.id == contact.id else { return }
         session = YuvaSession(
             expiresAt: current.expiresAt, visitorId: current.visitorId, contact: contact, inbox: current.inbox)
+    }
+
+    private func updateSession(_ inbox: YuvaInbox) {
+        guard let current = session else { return }
+        session = YuvaSession(
+            expiresAt: current.expiresAt, visitorId: current.visitorId, contact: current.contact, inbox: inbox)
     }
 
     private func publish(_ inbox: YuvaInbox) {
@@ -512,6 +572,7 @@ public actor YuvaClient {
         var json: Data?
         var fields: [String: String] = [:]
         var files: [YuvaUpload] = []
+        var idempotencyKey: String?
 
         init(json: some Encodable) {
             self.json = try? YuvaJSON.encoder.encode(json)
@@ -553,7 +614,7 @@ public actor YuvaClient {
         return url
     }
 
-    private func paging(_ cursor: String?, _ limit: Int?) -> [URLQueryItem] {
+    func paging(_ cursor: String?, _ limit: Int?) -> [URLQueryItem] {
         var items: [URLQueryItem] = []
         if let cursor { items.append(URLQueryItem(name: "cursor", value: cursor)) }
         if let limit { items.append(URLQueryItem(name: "limit", value: String(limit))) }
@@ -567,11 +628,39 @@ public actor YuvaClient {
     }
 
     func publicRequest<T: Decodable>(
-        _ method: String, _ path: String, query: [URLQueryItem] = [], fields: [String: String]? = nil
+        _ method: String, _ path: String, query: [URLQueryItem] = [], fields: [String: String]? = nil, fresh: Bool = false
     ) async throws -> T {
         let body = fields.map { Body(fields: $0, files: []) }
-        return try decode(
-            try await raw(method, "client/v1/channels/\(configuration.channelKey)" + path, query: query, body: body, token: nil))
+        return try decode(try await raw(method, channelPath(path), query: query, body: body, token: nil, fresh: fresh))
+    }
+
+    private func channelPath(_ path: String) -> String { "client/v1/channels/\(configuration.channelKey)" + path }
+
+    func readerRequest<T: Decodable>(_ path: String, query: [URLQueryItem] = []) async throws -> T {
+        let path = channelPath(path)
+        let token = try? await sessionToken(creates: false)
+        do {
+            return try decode(try await raw("GET", path, query: query, body: nil, token: token, fresh: true))
+        } catch let error as YuvaError where error.status == 401 && token != nil {
+            if self.token == token { dropSession() }
+            let renewed = try? await sessionToken(fresh: true, creates: false)
+            restartRealtime()
+            return try decode(try await raw("GET", path, query: query, body: nil, token: renewed, fresh: true))
+        }
+    }
+
+    func memberRequest<T: Decodable>(
+        _ method: String, _ path: String, fields: [String: String]? = nil, key: String? = nil
+    ) async throws -> T {
+        do {
+            _ = try await sessionToken(creates: false)
+        } catch is NothingStored {
+            throw YuvaError.signInRequired
+        }
+        guard canJoinRoadmap else { throw YuvaError.signInRequired }
+        var body = fields.map { Body(fields: $0, files: []) }
+        body?.idempotencyKey = key
+        return try await request(method, path, body: body)
     }
 
     private func raw(_ method: String, _ path: String, query: [URLQueryItem], body: Body?) async throws -> (Data, Int) {
@@ -594,13 +683,29 @@ public actor YuvaClient {
         }
     }
 
+    func storedRequest<T: Decodable>(_ path: String) async throws -> (T, generation: Int) {
+        let token = try await sessionToken(creates: false)
+        do {
+            let generation = unreadRuntime.generation
+            return (try decode(try await raw("GET", path, query: [], body: nil, token: token)), generation)
+        } catch let error as YuvaError where error.status == 401 {
+            if self.token == token { dropSession() }
+            let renewed = try await sessionToken(fresh: true, creates: false)
+            restartRealtime()
+            let generation = unreadRuntime.generation
+            return (try decode(try await raw("GET", path, query: [], body: nil, token: renewed)), generation)
+        }
+    }
+
     private func raw(
-        _ method: String, _ path: String, query: [URLQueryItem], body: Body?, token: String?
+        _ method: String, _ path: String, query: [URLQueryItem], body: Body?, token: String?, fresh: Bool = false
     ) async throws -> (Data, Int) {
         var request = URLRequest(url: url(path, query: query))
+        if fresh { request.cachePolicy = .reloadIgnoringLocalCacheData }
         request.httpMethod = method
         if let token { request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization") }
         if let body {
+            request.setValue(body.idempotencyKey, forHTTPHeaderField: "Idempotency-Key")
             if body.files.isEmpty {
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
                 request.httpBody = body.json
@@ -619,8 +724,17 @@ public actor YuvaClient {
         return try YuvaJSON.decoder.decode(ChannelSettings.self, from: data).appUpdate
     }
 
+    static var language: String? { Locale.preferredLanguages.first }
+
+    static func realtimeLocale(_ language: String?) -> String? {
+        guard let language, language.utf8.count <= 35,
+              language.wholeMatch(of: /[A-Za-z]{2,3}(-([A-Za-z0-9]-)?[A-Za-z0-9]{2,8})*/) != nil
+        else { return nil }
+        return language
+    }
+
     private static func setLanguage(_ request: inout URLRequest) {
-        guard let language = Locale.preferredLanguages.first else { return }
+        guard let language else { return }
         request.setValue(language, forHTTPHeaderField: "Accept-Language")
     }
 
@@ -675,14 +789,68 @@ public actor YuvaClient {
 
     // MARK: Realtime
 
+    var isRealtimeRunning: Bool { realtimeTask != nil }
+
+    private func enterForeground() {
+        isForeground = true
+        flushOutbox()
+        scheduleUnread()
+        updateRealtime()
+    }
+
+    private func enterBackground() {
+        isForeground = false
+        updateRealtime()
+    }
+
+    private func holdRealtime() {
+        isForeground = true
+        updateRealtime()
+    }
+
+    private func updateRealtime() {
+        if !subscribers.isEmpty || isForeground && token != nil { startRealtime() } else { stopRealtime() }
+    }
+
     private func startRealtime() {
         guard realtimeTask == nil else { return }
-        realtimeTask = Task { await runRealtime() }
+        realtimeFailed = false
+        realtimeTask = Task { [weak self] in
+            var attempt = 0
+            var connectedBefore = false
+            while !Task.isCancelled {
+                guard let opening = await self?.openSocket() else { return }
+                switch opening {
+                case .unwanted:
+                    return
+                case .failed:
+                    if Task.isCancelled { return }
+                    await self?.disconnected(nil)
+                case .opened(let socket):
+                    await withTaskCancellationHandler {
+                        while let message = try? await socket.receive() {
+                            guard case .string(let text) = message, await self?.handle(Data(text.utf8)) == true else { continue }
+                            attempt = 0
+                            if connectedBefore { await self?.reconnected() }
+                            connectedBefore = true
+                        }
+                    } onCancel: {
+                        socket.cancel(with: .normalClosure, reason: nil)
+                    }
+                    if Task.isCancelled { return }
+                    await self?.disconnected(socket.closeCode.rawValue)
+                }
+                let delay = min(30.0, pow(2.0, Double(attempt))) * Double.random(in: 0.75...1.25)
+                attempt += 1
+                try? await Task.sleep(for: .seconds(delay))
+            }
+        }
     }
 
     private func stopRealtime() {
         realtimeTask?.cancel()
         realtimeTask = nil
+        realtimeFailed = false
     }
 
     private func restartRealtime() {
@@ -691,52 +859,48 @@ public actor YuvaClient {
         startRealtime()
     }
 
-    private func runRealtime() async {
-        var attempt = 0
-        var connectedBefore = false
-        while !Task.isCancelled {
-            var socket: URLSessionWebSocketTask?
-            do {
-                let token = try await sessionToken()
-                var query: [URLQueryItem] = []
-                if lastEventId > 0 { query.append(URLQueryItem(name: "last_event_id", value: String(lastEventId))) }
-                var components = URLComponents(url: url("client/v1/realtime", query: query), resolvingAgainstBaseURL: false)!
-                components.scheme = components.scheme == "https" ? "wss" : "ws"
-                let task = urlSession.webSocketTask(with: Self.handshake(components.url!, token: token))
-                socket = task
-                task.resume()
-                try await withTaskCancellationHandler {
-                    while true {
-                        let message = try await task.receive()
-                        if case .string(let text) = message, handle(Data(text.utf8)) {
-                            attempt = 0
-                            if connectedBefore { Task { await refetchInbox() } }
-                            connectedBefore = true
-                        }
-                    }
-                } onCancel: {
-                    task.cancel(with: .normalClosure, reason: nil)
-                }
-            } catch {
-                if Task.isCancelled { break }
-                broadcast(.connectionChanged(connected: false))
-                if socket?.closeCode.rawValue == 1008 {
-                    lastEventId = 0
-                    dropSession()
-                    broadcast(.resyncRequired)
-                }
-            }
-            if Task.isCancelled { break }
-            let delay = min(30.0, pow(2.0, Double(attempt))) * Double.random(in: 0.75...1.25)
-            attempt += 1
-            try? await Task.sleep(for: .seconds(delay))
+    private enum SocketOpening {
+        case opened(URLSessionWebSocketTask), failed, unwanted
+    }
+
+    private func openSocket() async -> SocketOpening {
+        do {
+            let token = try await sessionToken(creates: !subscribers.isEmpty)
+            if Task.isCancelled { return .unwanted }
+            let socket = urlSession.webSocketTask(with: realtimeRequest(token: token))
+            socket.resume()
+            return .opened(socket)
+        } catch is NothingStored where subscribers.isEmpty {
+            if !Task.isCancelled { realtimeTask = nil }
+            return .unwanted
+        } catch {
+            return .failed
         }
     }
 
-    static func handshake(_ url: URL, token: String) -> URLRequest {
-        var request = URLRequest(url: url)
+    private func disconnected(_ closeCode: Int?) {
+        realtimeFailed = true
+        broadcast(.connectionChanged(connected: false))
+        guard closeCode == 1008 else { return }
+        lastEventId = 0
+        dropSession()
+        scheduleUnread()
+        broadcast(.resyncRequired)
+    }
+
+    private func reconnected() {
+        Task { await refetchInbox() }
+    }
+
+    func realtimeRequest(token: String) -> URLRequest {
+        var query: [URLQueryItem] = []
+        if lastEventId > 0 { query.append(URLQueryItem(name: "last_event_id", value: String(lastEventId))) }
+        if let locale = Self.realtimeLocale(Self.language) { query.append(URLQueryItem(name: "locale", value: locale)) }
+        var components = URLComponents(url: url("client/v1/realtime", query: query), resolvingAgainstBaseURL: false)!
+        components.scheme = components.scheme == "https" ? "wss" : "ws"
+        var request = URLRequest(url: components.url!)
         request.setValue("yuva, yuva.token.\(token)", forHTTPHeaderField: "Sec-WebSocket-Protocol")
-        setLanguage(&request)
+        Self.setLanguage(&request)
         return request
     }
 
@@ -745,7 +909,7 @@ public actor YuvaClient {
         broadcast(.inboxUpdated(info.inbox))
     }
 
-    func refreshAfterHelpWentOff() async {
+    func refreshAfterPageWentOff() async {
         if session != nil { await refetchInbox() }
     }
 
@@ -794,17 +958,22 @@ public actor YuvaClient {
         switch envelope.type {
         case "ready":
             lastEventId = max(lastEventId, envelope.lastEventId ?? 0)
+            realtimeFailed = false
             broadcast(.connectionChanged(connected: true))
             flushOutbox()
+            scheduleUnread()
             return true
         case "resync_required":
+            scheduleUnread()
             broadcast(.resyncRequired)
         case "conversation.created":
+            scheduleUnread()
             if let conversation = payload(YuvaConversation.self) { broadcast(.conversationCreated(conversation)) }
         case "conversation.removed":
             let removed = payload(RemovedData.self)
             if let id = removed?.id ?? envelope.conversationId {
                 removeFromOutbox(id, mergedInto: removed?.mergedIntoId)
+                scheduleUnread()
                 broadcast(.conversationRemoved(id: id))
             }
         case "conversation.updated":
@@ -815,6 +984,7 @@ public actor YuvaClient {
                     feedbackProgress: status.feedbackProgress.flatMap(YuvaFeedbackProgress.init(rawValue:))))
             }
         case "message.created":
+            scheduleUnread()
             if let message = payload(YuvaMessage.self) { broadcast(.messageCreated(message)) }
         case "message.updated":
             if let message = payload(YuvaMessage.self) { broadcast(.messageUpdated(message)) }
@@ -829,14 +999,18 @@ public actor YuvaClient {
                 broadcast(.typing(conversationId: typing.conversationId, typing: typing.typing, author: typing.author))
             }
         case "presence":
-            if let presence = payload(YuvaPresence.self) { broadcast(.presence(presence)) }
+            if let presence = payload(YuvaPresence.self) {
+                if var inbox = session?.inbox {
+                    inbox.presence = presence
+                    updateSession(inbox)
+                }
+                broadcast(.presence(presence))
+            }
         case "inbox.updated":
             if let inbox = payload(YuvaInbox.self) {
-                if let current = session {
-                    session = YuvaSession(
-                        expiresAt: current.expiresAt, visitorId: current.visitorId, contact: current.contact, inbox: inbox)
-                }
+                updateSession(inbox)
                 publish(inbox)
+                scheduleUnread()
                 broadcast(.inboxUpdated(inbox))
             }
         case "contact.updated":

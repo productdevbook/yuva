@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -77,6 +78,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -159,21 +162,30 @@ internal fun HelpNavigator(
     }
     val actions = remember(client, article, query) { HelpActions(client) { stack = stack + it } }
     val back: () -> Unit = { if (stack.size > 1) stack = stack.dropLast(1) }
-    BackHandler(enabled = stack.size > 1, onBack = back)
-    AnimatedContent(
-        targetState = stack,
-        transitionSpec = { routeTransition(forward = targetState.size > initialState.size) },
-        contentKey = { it.last() },
-        label = "help",
-    ) { current ->
-        val navigation: (@Composable () -> Unit)? = if (current.size > 1) ({ BackButton(back) }) else leave
-        when (val screen = current.last()) {
+    ScreenStack(stack, back, leave) { screen, navigation ->
+        when (screen) {
             is HelpScreen.Home -> HelpHome(screen, actions, navigation, modifier)
             is HelpScreen.Collection -> HelpCollection(screen, actions, navigation, modifier)
             is HelpScreen.Article -> HelpArticle(client, screen, actions, navigation, modifier)
             is HelpScreen.Ask -> ThreadScreen(client, null, modifier, onBack = back, helpArticleId = screen.articleId)
         }
     }
+}
+
+@Composable
+internal fun <S : Any> ScreenStack(
+    stack: List<S>,
+    onBack: () -> Unit,
+    leave: (@Composable () -> Unit)?,
+    content: @Composable (S, navigation: (@Composable () -> Unit)?) -> Unit,
+) {
+    BackHandler(enabled = stack.size > 1, onBack = onBack)
+    AnimatedContent(
+        targetState = stack,
+        transitionSpec = { routeTransition(forward = targetState.size > initialState.size) },
+        contentKey = { it.last() },
+        label = "screens",
+    ) { current -> content(current.last(), if (current.size > 1) ({ BackButton(onBack) }) else leave) }
 }
 
 @Composable
@@ -185,16 +197,20 @@ internal fun CloseButton(onClose: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HelpPage(
+internal fun HelpPage(
     title: String,
     navigation: (@Composable () -> Unit)?,
     modifier: Modifier,
+    snackbars: @Composable () -> Unit = {},
+    action: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = pageColor,
+        snackbarHost = snackbars,
+        floatingActionButton = action,
         topBar = {
             LargeTopAppBar(
                 scrollBehavior = scrollBehavior,
@@ -501,7 +517,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, onSearch: () -
 }
 
 @Composable
-private fun HelpNoticeView(notice: HelpNotice?, onRetry: () -> Unit) {
+internal fun HelpNoticeView(notice: HelpNotice?, gone: Int = R.string.yuva_help_gone, onRetry: () -> Unit) {
     when (notice) {
         HelpNotice.LOADING, null -> Column(
             Modifier.fillMaxSize(),
@@ -522,15 +538,20 @@ private fun HelpNoticeView(notice: HelpNotice?, onRetry: () -> Unit) {
             modifier = Modifier.testTag("yuva.help.failed"),
         )
         HelpNotice.GONE -> Placeholder(
-            title = stringResource(R.string.yuva_help_gone),
+            title = stringResource(gone),
             icon = YuvaIcons.File,
             modifier = Modifier.testTag("yuva.help.gone"),
+        )
+        HelpNotice.OFF -> Placeholder(
+            title = stringResource(R.string.yuva_whats_new_empty),
+            icon = YuvaIcons.Folder,
+            modifier = Modifier.testTag("yuva.page.empty"),
         )
     }
 }
 
 @Composable
-private fun SectionTitle(text: String) {
+internal fun SectionTitle(text: String) {
     Text(
         text,
         style = MaterialTheme.typography.titleSmall,
@@ -565,17 +586,45 @@ private fun HelpTile(
 }
 
 @Composable
-internal fun HelpCenterRow(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    HelpTile(groupShape(0, 1), modifier.testTag("yuva.conversations.help"), onClick = onClick) {
-        HelpIcon(YuvaIcons.Help, RowAvatar)
+internal fun InboxPageRow(page: InboxPage, shape: Shape, modifier: Modifier = Modifier, unread: Int = 0, onClick: () -> Unit) {
+    HelpTile(shape, modifier.testTag(page.tag), onClick = onClick) {
+        HelpIcon(page.icon, RowAvatar)
         Spacer(Modifier.size(16.dp))
         Text(
-            stringResource(R.string.yuva_help_title),
+            stringResource(page.title),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
         )
+        if (unread > 0) {
+            val count = countText(unread)
+            val label = stringResource(R.string.yuva_conversations_unread) + ", " + count
+            Badge(
+                Modifier.padding(start = 12.dp).clearAndSetSemantics { contentDescription = label },
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary,
+            ) { Text(count) }
+        }
     }
+}
+
+internal enum class InboxPage(val title: Int, val tag: String) {
+    HELP(R.string.yuva_help_title, "yuva.conversations.help"),
+    WHATS_NEW(R.string.yuva_whats_new_title, "yuva.conversations.whatsNew"),
+    ROADMAP(R.string.yuva_roadmap_title, "yuva.conversations.roadmap");
+
+    val icon: ImageVector
+        get() = when (this) {
+            HELP -> YuvaIcons.Help
+            WHATS_NEW -> YuvaIcons.Sparkle
+            ROADMAP -> YuvaIcons.Map
+        }
+}
+
+@Composable
+internal fun countText(count: Int): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(count, locale) { NumberFormat.getIntegerInstance(locale).format(count) }
 }
 
 @Composable
@@ -585,9 +634,8 @@ private fun CollectionTile(collection: YuvaHelpCollection, shape: Shape, modifie
         Spacer(Modifier.size(16.dp))
         TileText(AnnotatedString(collection.name), AnnotatedString(collection.description), Modifier.weight(1f))
         Spacer(Modifier.size(12.dp))
-        val locale = LocalConfiguration.current.locales[0]
         Text(
-            remember(collection.articleCount, locale) { NumberFormat.getIntegerInstance(locale).format(collection.articleCount) },
+            countText(collection.articleCount),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

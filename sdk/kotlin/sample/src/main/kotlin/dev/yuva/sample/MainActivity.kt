@@ -1,15 +1,21 @@
 package dev.yuva.sample
 
+import android.Manifest
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -28,15 +34,21 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Badge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
@@ -50,6 +62,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -65,7 +79,9 @@ import dev.yuva.ui.YuvaConversationsSection
 import dev.yuva.ui.YuvaConversationsView
 import dev.yuva.ui.YuvaFeedbackView
 import dev.yuva.ui.YuvaHelpView
+import dev.yuva.ui.YuvaRoadmapView
 import dev.yuva.ui.YuvaUpdatePrompt
+import dev.yuva.ui.YuvaWhatsNewView
 import java.io.ByteArrayOutputStream
 import java.net.URL
 import java.net.URLEncoder
@@ -104,13 +120,27 @@ class MainActivity : ComponentActivity() {
             intent.getStringExtra("yuva_open"),
             intent.getStringExtra("yuva_article"),
             intent.getStringExtra("yuva_query"),
+            intent.getStringExtra("yuva_entry"),
+            intent.getStringExtra("yuva_idea"),
         )
     }
 }
 
 private class Server(val url: String, val channelKey: String)
 
-private class Request(val conversation: String?, val screen: String?, val article: String?, val query: String?)
+// Android 17 drops an app's connections to the emulator's host until this permission is granted.
+private fun needsLocalNetwork(context: Context, server: Server) =
+    Build.VERSION.SDK_INT >= 37 && Uri.parse(server.url).host == "10.0.2.2" &&
+        context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+
+private class Request(
+    val conversation: String?,
+    val screen: String?,
+    val article: String?,
+    val query: String?,
+    val entry: String?,
+    val idea: String?,
+)
 
 private fun client(context: Context, server: Server, identified: Boolean, userId: String): YuvaClient {
     val tokenUrl = BuildConfig.IDENTITY_TOKEN_URL
@@ -140,6 +170,7 @@ private fun Sample(context: Context, server: Server, request: Request?) {
     var yuva by remember { mutableStateOf<YuvaClient?>(client(context, server, identified, userId)) }
     var screenshot by remember { mutableStateOf<YuvaUpload?>(null) }
     var launch by remember(request) { mutableStateOf(request) }
+    var asksSignIn by remember { mutableStateOf(false) }
     val current = yuva
     val view = LocalView.current
     val scope = rememberCoroutineScope()
@@ -156,6 +187,12 @@ private fun Sample(context: Context, server: Server, request: Request?) {
         }
     }
 
+    var asksLocalNetwork by remember { mutableStateOf(needsLocalNetwork(context, server)) }
+    val localNetwork = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        asksLocalNetwork = !granted
+        if (granted) replaceClient(false)
+    }
+
     val currentScreen by rememberUpdatedState(screen)
     DisposableEffect(current) {
         if (current != null) {
@@ -169,6 +206,8 @@ private fun Sample(context: Context, server: Server, request: Request?) {
         onDispose { Yuva.disableShakeToFeedback() }
     }
 
+    LaunchedEffect(current) { current?.unread?.refresh() }
+
     LaunchedEffect(identified, userId) {
         prefs.edit().putBoolean("identified", identified).putString("user_id", userId).apply()
     }
@@ -178,6 +217,7 @@ private fun Sample(context: Context, server: Server, request: Request?) {
         return
     }
     if (current != null) YuvaUpdatePrompt(current)
+    if (asksSignIn) SignInDialog(onDismiss = { asksSignIn = false })
     val shown = screen.takeIf { it == "analytics" || current != null }
     AnimatedContent(
         targetState = shown,
@@ -209,11 +249,23 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                 query = launch?.query,
                 onClose = { screen = null },
             )
+            "whats-new" -> if (current != null) YuvaWhatsNewView(current, entry = launch?.entry, onClose = { screen = null })
+            "roadmap" -> if (current != null) YuvaRoadmapView(
+                current,
+                idea = launch?.idea,
+                onSignInRequired = { asksSignIn = true },
+                onClose = { screen = null },
+            )
             else -> Home(
                 serverUrl = server.url,
                 identified = identified,
                 userId = userId,
                 client = current,
+                onLocalNetwork = if (asksLocalNetwork) {
+                    { localNetwork.launch(Manifest.permission.ACCESS_LOCAL_NETWORK) }
+                } else {
+                    null
+                },
                 onIdentified = { value ->
                     val signOut = identified && !value
                     identified = value
@@ -239,13 +291,29 @@ private fun Home(
     identified: Boolean,
     userId: String,
     client: YuvaClient?,
+    onLocalNetwork: (() -> Unit)?,
     onIdentified: (Boolean) -> Unit,
     onUserId: (String) -> Unit,
     onOpen: (String) -> Unit,
 ) {
     TrackScreen("Home")
     val colors = MaterialTheme.colorScheme
+    val unread = client?.unread?.messages?.collectAsState()?.value ?: 0
+    val unreadNews = client?.unread?.whatsNew?.collectAsState()?.value ?: 0
     SamplePage("Yuva Sample") {
+        if (onLocalNetwork != null) {
+            item {
+                Tile(
+                    "Allow local network access",
+                    groupShape(0, 1),
+                    supporting = "Android blocks this server until you do",
+                    icon = Icons.Default.Info,
+                    tint = colors.error,
+                    onClick = onLocalNetwork,
+                    modifier = Modifier.testTag("sample.localNetwork"),
+                )
+            }
+        }
         item { SectionLabel("Mode") }
         item {
             ConnectedToggle(
@@ -275,12 +343,15 @@ private fun Home(
             }
         }
         item { SectionLabel("Support") }
+        val badges = mapOf("messages" to unread, "whats-new" to unreadNews)
         val screens = listOf(
             HomeRow("messages", "Messages and feedback", "Everything in one place", Icons.Default.Home, colors.primary),
             HomeRow("messages-only", "Messages only", "Conversations with the team", Icons.Default.Email, colors.secondary),
             HomeRow("feedback-list", "Feedback only", "Bugs, ideas and praise you sent", Icons.AutoMirrored.Filled.List, colors.tertiary),
             HomeRow("feedback", "Send feedback", "With a screenshot of this screen", Icons.AutoMirrored.Filled.Send, colors.error),
             HomeRow("help", "Help center", "Search and read articles", Icons.Default.Search, colors.primary),
+            HomeRow("whats-new", "What's new", "The latest releases", Icons.Default.Notifications, colors.secondary),
+            HomeRow("roadmap", "Roadmap", "Vote on ideas and suggest your own", Icons.Default.ThumbUp, colors.tertiary),
         )
         screens.forEachIndexed { index, row ->
             item(key = row.screen) {
@@ -294,6 +365,7 @@ private fun Home(
                     opensScreen = true,
                     onClick = { onOpen(row.screen) },
                     modifier = Modifier.testTag("sample.open.${row.screen}"),
+                    trailing = badges[row.screen]?.takeIf { it > 0 }?.let { count -> { UnreadBadge(count) } },
                 )
             }
         }
@@ -325,6 +397,21 @@ private fun Home(
             )
         }
     }
+}
+
+@Composable
+private fun SignInDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Your sign-in goes here") },
+        text = { Text("Choose Identified on the first screen to vote, suggest and reply.") },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("OK") } },
+    )
+}
+
+@Composable
+private fun UnreadBadge(count: Int) {
+    Badge(Modifier.semantics { contentDescription = "$count unread" }) { Text("$count") }
 }
 
 private class HomeRow(
