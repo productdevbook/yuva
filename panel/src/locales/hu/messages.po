@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Ma a csapat # beszélgetést zárt le.} other {Ma 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} választ vár"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} írt egy beszélgetésben, amelyet követsz"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} ezt írta: „{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} beszélgetése visszatért az elhalasztásból"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} válaszolt itt: <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} írt {contact} beszélgetésében"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} írt a(z) {title} helyen"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} válasza nem lett kézbesítve {contact} számára"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "A sablon egyik egyesítő mezőjének nincs tartalék értéke, és enn�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "A tartalék érték nélküli egyesítési mező néhány címzettnél üres lenne. Adj neki tartalék értéket."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Egy üzenetet nem sikerült kézbesíteni"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "A kontakt üzenete, vagy valaki más válasza vagy jegyzete."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Egy üzenet legfeljebb 3 cikket fogad."
@@ -2570,6 +2594,14 @@ msgstr "Egy elutasított webhely megpróbálta megnyitni a csevegést, de nincs 
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "A(z) {client} által írt válasz így vár a beszélgetésben"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Egy választ nem sikerült kézbesíteni"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Egy válasz nem lett kézbesítve {contact} számára"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Elkészült a válasz azoknak, akik kérdeztek. Nyitott beszélgetések: {open}"
@@ -2643,6 +2675,10 @@ msgstr "A jóváhagyáshoz második tulajdonos vagy adminisztrátor kell. Előbb
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Egy elhalasztott beszélgetés visszatér"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Aktív"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Tevékenység"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Tevékenység egy beszélgetésben, amelyet követek"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Vissza"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Visszatért az elhalasztásból"
 
@@ -8997,6 +9038,10 @@ msgstr "Átirányítások követése"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "A rendszer megjelenését követi"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Követett beszélgetések"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Amikor egy levelezőfiók szűrője téged nevez meg egy beérkezett levélhez."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Amikor egy általam küldött üzenet sikertelen vagy visszapattan, vagy egy olyan beszélgetésben lévő, amelyért én felelek."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Amikor egy ütemezett üzenet piszkozat marad, mert elutasították."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Amikor a kontakt újra ír"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Amikor véget ér egy hozzám rendelt beszélgetés elhalasztása, vagy egy olyané, amelyet én halasztottam el, és senki sincs hozzárendelve."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

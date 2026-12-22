@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {ഇന്ന് ടീം # സംഭാഷണം 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} മറുപടിക്കായി കാത്തിരിക്കുന്നു"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} നിങ്ങൾ പിന്തുടരുന്ന സംഭാഷണത്തിൽ എഴുതി"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} എഴുതി: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact}-ന്റെ സംഭാഷണം സ്നൂസിൽ നിന്ന് തിരിച്ചെത്തി"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0>-ൽ മറുപടി നൽകി"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact}-ന്റെ സംഭാഷണത്തിൽ എഴുതി"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title}-ൽ എഴുതി"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact}-ന് {who} നൽകിയ മറുപടി എത്തിയില്ല"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "ഈ ഡിസൈനിലെ ലയന ഫീൽഡിന് ബദൽ �
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ഫാൾബാക്ക് ഇല്ലാത്ത ഒരു മെർജ് ഫീൽഡ് ചില സ്വീകർത്താക്കൾക്ക് ശൂന്യമായിരിക്കും. അതിന് ഒരു ഫാൾബാക്ക് നൽകുക."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ഒരു സന്ദേശം എത്തിക്കാനായില്ല"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "കോൺടാക്റ്റിൽ നിന്നുള്ള സന്ദേശം, അല്ലെങ്കിൽ മറ്റൊരാളുടെ മറുപടി അല്ലെങ്കിൽ കുറിപ്പ്."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ഒരു സന്ദേശത്തിൽ പരമാവധി 3 ലേഖനങ്ങൾ പോകാം."
@@ -2570,6 +2594,14 @@ msgstr "നിരസിക്കപ്പെട്ട ഒരു സൈറ്റ�
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} എഴുതുന്ന മറുപടി സംഭാഷണത്തിൽ ഇങ്ങനെ കാത്തിരിക്കുന്നു"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "ഒരു മറുപടി എത്തിക്കാനായില്ല"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact}-നുള്ള ഒരു മറുപടി എത്തിയില്ല"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "ചോദിച്ചവർക്കുള്ള മറുപടി തയ്യാറാണ്. തുറന്ന സംഭാഷണങ്ങൾ: {open}"
@@ -2643,6 +2675,10 @@ msgstr "അംഗീകാരത്തിന് രണ്ടാമതൊരു �
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "സ്നൂസ് ചെയ്ത സംഭാഷണം തിരിച്ചെത്തുന്നു"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "സജീവം"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "പ്രവർത്തനം"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "ഞാൻ പിന്തുടരുന്ന സംഭാഷണത്തിലെ പ്രവർത്തനം"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "തിരികെ"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "സ്നൂസിൽ നിന്ന് തിരിച്ചെത്തി"
 
@@ -8997,6 +9038,10 @@ msgstr "റീഡയറക്ടുകൾ പിന്തുടരുക"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "സിസ്റ്റം രൂപം പിന്തുടരുക"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "പിന്തുടരുന്ന സംഭാഷണങ്ങൾ"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "ഒരു മെയിൽ ഇൻബോക്സിന്റെ ഫിൽട്ടർ വന്ന മെയിലിനായി നിങ്ങളെ പേരെടുത്തു പറയുമ്പോൾ."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "ഞാൻ അയച്ച സന്ദേശം പരാജയപ്പെടുകയോ മടങ്ങിവരികയോ ചെയ്യുമ്പോൾ, അല്ലെങ്കിൽ എനിക്ക് ഉത്തരവാദിത്തമുള്ള സംഭാഷണത്തിലെ ഒന്ന്."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "ഷെഡ്യൂൾ ചെയ്ത സന്ദേശം നിരസിക്കപ്പെട്ടതിനാൽ ഡ്രാഫ്റ്റായി തുടരുമ്പോൾ."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "കോൺടാക്റ്റ് വീണ്ടും എഴുതുമ്പോൾ"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "എനിക്ക് നൽകിയ സംഭാഷണത്തിന്റെ സ്നൂസ് അവസാനിക്കുമ്പോൾ, അല്ലെങ്കിൽ ആർക്കും നൽകാത്തപ്പോൾ ഞാൻ സ്നൂസ് ചെയ്ത സംഭാഷണത്തിന്റേത്."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

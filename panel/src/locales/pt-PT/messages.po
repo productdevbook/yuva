@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Hoje a equipa encerrou # conversa.} other {Hoje a 
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} está à espera de uma resposta"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} escreveu numa conversa que segue"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} escreveu: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "A conversa de {contact} voltou do adiamento"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} respondeu em <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} escreveu na conversa de {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} escreveu em {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "A resposta de {who} a {contact} não foi entregue"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Um campo de mesclagem deste design não tem valor alternativo e está va
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Um campo de mesclagem sem valor alternativo ficaria vazio para alguns destinatários. Dê a ele um valor alternativo."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Não foi possível entregar uma mensagem"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Uma mensagem do contacto, ou uma resposta ou nota de outra pessoa."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Uma mensagem aceita no máximo 3 artigos."
@@ -2570,6 +2594,14 @@ msgstr "Um site recusado tentou abrir o chat, mas não está nos endereços do s
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Uma resposta que {client} escreve fica à espera na conversa assim"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Não foi possível entregar uma resposta"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Uma resposta a {contact} não foi entregue"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Está pronta uma resposta para quem perguntou. Conversas abertas: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Uma aprovação exige um segundo proprietário ou administrador. Convide
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Uma conversa adiada volta"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Ativo"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Atividade"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Atividade numa conversa que sigo"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Voltar"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "De volta do adiamento"
 
@@ -8997,6 +9038,10 @@ msgstr "Seguir redirecionamentos"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Seguir a aparência do sistema"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Conversas seguidas"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Quando um filtro de uma caixa de e-mail o nomeia para um e-mail recebido."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Quando uma mensagem que enviei falha ou é devolvida, ou uma mensagem de uma conversa pela qual sou responsável."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Quando uma mensagem agendada continua como rascunho por ter sido recusada."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Quando o contacto voltar a escrever"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Quando termina o adiamento de uma conversa atribuída a mim, ou de uma que adiei e que não está atribuída a ninguém."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

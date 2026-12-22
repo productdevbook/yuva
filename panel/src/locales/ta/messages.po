@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {இன்று குழு # உரையாட�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} பதிலுக்காகக் காத்திருக்கிறார்"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} நீங்கள் பின்தொடரும் உரையாடலில் எழுதினார்"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} எழுதினார்: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} இன் உரையாடல் உறக்கநிலையிலிருந்து திரும்பியது"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} <0>{title}</0>-இல் பதிலளித்தார்"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} {contact} இன் உரையாடலில் எழுதினார்"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} {title} இல் எழுதினார்"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact} க்கு {who} அனுப்பிய பதில் சென்றடையவில்லை"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "இந்த வடிவமைப்பில் உள்ள இணை
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "மாற்று மதிப்பு இல்லாத இணைப்புப் புலம் சில பெறுநர்களுக்குக் காலியாக இருக்கும். அதற்கு மாற்று மதிப்பைக் கொடுங்கள்."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "ஒரு செய்தியைக் கொண்டு சேர்க்க முடியவில்லை"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "தொடர்பிடமிருந்து வரும் செய்தி, அல்லது வேறொருவரின் பதில் அல்லது குறிப்பு."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ஒரு செய்தியில் அதிகபட்சம் 3 கட்டுரைகள் செல்லலாம்."
@@ -2570,6 +2594,14 @@ msgstr "நிராகரிக்கப்பட்ட தளம் அரட�
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} எழுதும் பதில் உரையாடலில் இவ்வாறு காத்திருக்கிறது"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "ஒரு பதிலைக் கொண்டு சேர்க்க முடியவில்லை"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} க்கான ஒரு பதில் சென்றடையவில்லை"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "கேட்டவர்களுக்கான பதில் தயார். திறந்த உரையாடல்கள்: {open}"
@@ -2643,6 +2675,10 @@ msgstr "ஒப்புதலுக்கு இரண்டாவது உர�
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "உறக்கநிலையில் வைத்த உரையாடல் திரும்பும்போது"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "செயலில்"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "செயல்பாடு"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "நான் பின்தொடரும் உரையாடலில் செயல்பாடு"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "பின்"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "உறக்கநிலையிலிருந்து திரும்பியவை"
 
@@ -8997,6 +9038,10 @@ msgstr "திசைமாற்றங்களைப் பின்தொட�
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "அமைப்பின் தோற்றத்தைப் பின்பற்று"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "பின்தொடரும் உரையாடல்கள்"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "மின்னஞ்சல் இன்பாக்ஸின் வடிகட்டி வந்த மின்னஞ்சலுக்கு உங்களைக் குறிப்பிடும்போது."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "நான் அனுப்பிய செய்தி தோல்வியடையும்போது அல்லது திரும்பி வரும்போது, அல்லது நான் பொறுப்பேற்ற உரையாடலில் உள்ள ஒன்று."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "திட்டமிட்ட செய்தி நிராகரிக்கப்பட்டதால் வரைவாகவே இருக்கும்போது."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "தொடர்பு மீண்டும் எழுதும்போது"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "எனக்கு ஒதுக்கப்பட்ட உரையாடலின் உறக்கநிலை முடியும்போது, அல்லது யாருக்கும் ஒதுக்கப்படாத, நான் உறக்கநிலையில் வைத்த உரையாடலின் உறக்கநிலை முடியும்போது."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

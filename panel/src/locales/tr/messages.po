@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Ekip bugün # konuşma kapattı.} other {Ekip bug�
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} yanıt bekliyor"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact}, takip ettiğiniz bir konuşmada yazdı"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} yazdı: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} ile konuşma ertelemeden döndü"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who}, <0>{title}</0> tartışmasına yanıt verdi"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}, {contact} ile olan konuşmaya yazdı"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}, {title} tartışmasına yazdı"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} adlı kişinin {contact} için yanıtı teslim edilemedi"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Bu tasarımdaki bir birleştirme alanının yedek değeri yok ve bu kiş
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Yedek metni olmayan bir birleştirme alanı bazı alıcılarda boş kalacak. Bir yedek metin ekleyin."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Bir mesaj teslim edilemedi"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Kişiden gelen bir mesaj ya da başka birinin yanıtı veya notu."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Bir mesaja en fazla 3 makale eklenebilir."
@@ -2570,6 +2594,14 @@ msgstr "Reddedilen bir site sohbeti açmaya çalıştı ama web sitesi adresleri
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} tarafından yazılan bir yanıt konuşmada böyle bekler"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Bir yanıt teslim edilemedi"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} için bir yanıt teslim edilemedi"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Soranlara yanıt hazır. Açık konuşmalar: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Onay için ikinci bir sahip veya yönetici gerekir. Önce ekip ayarları
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "Bir imza sertifikasının süresi 30 gün içinde doluyor. Sağlayıcınız meta verisinde daha yeni bir sertifika yayınlamadıysa, süre dolunca girişler çalışmaz."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Ertelenen bir konuşma geri döner"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Etkin"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Etkinlik"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Takip ettiğim bir konuşmada hareket"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Geri"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Ertelemeden döndü"
 
@@ -8997,6 +9038,10 @@ msgstr "Yönlendirmeleri izle"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Sistem temasını izle"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Takip edilen konuşmalar"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Bir posta gelen kutusunun filtresi, gelen bir posta için sizi seçtiğinde."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Gönderdiğim ya da sorumlu olduğum bir konuşmadaki bir mesaj başarısız olduğunda veya geri döndüğünde."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Zamanladığınız bir ileti reddedildiği için taslak olarak kaldığında."
 
@@ -25756,6 +25805,10 @@ msgstr "biri {match} koşuluna uymaya başladığında"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Kişi yeniden yazdığında"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Bana atanmış bir konuşmanın ya da kimseye atanmamışken benim ertelediğim bir konuşmanın ertelemesi bittiğinde."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

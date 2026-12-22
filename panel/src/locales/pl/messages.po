@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Dziś zespół zamknął # rozmowę.} few {Dziś z
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} czeka na odpowiedź"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} napisał(a) w rozmowie, którą obserwujesz"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} napisał(a): „{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "Rozmowa kontaktu {contact} wróciła z odłożenia"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} odpowiedział(a) w <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} napisał(a) w rozmowie kontaktu {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} napisał(a) w {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Odpowiedź do {contact}, którą napisał(a) {who}, nie została dostarczona"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Pole scalania w tym projekcie nie ma wartości zastępczej i jest puste 
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Pole scalania bez wartości zastępczej byłoby puste dla niektórych odbiorców. Podaj wartość zastępczą."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Nie udało się dostarczyć wiadomości"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Wiadomość od kontaktu albo odpowiedź lub notatka innej osoby."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Wiadomość przyjmuje najwyżej 3 artykuły."
@@ -2570,6 +2594,14 @@ msgstr "Odrzucona witryna próbowała otworzyć czat, ale nie ma jej w adresach 
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Odpowiedź, którą pisze {client}, czeka w rozmowie tak"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Nie udało się dostarczyć odpowiedzi"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Odpowiedź do {contact} nie została dostarczona"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Odpowiedź dla osób, które pytały, jest gotowa. Otwarte rozmowy: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Akceptacja wymaga drugiego właściciela lub administratora. Najpierw za
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Wraca odłożona rozmowa"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Aktywny"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktywność"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktywność w rozmowie, którą obserwuję"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Wstecz"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Wróciło z odłożenia"
 
@@ -8997,6 +9038,10 @@ msgstr "Podążaj za przekierowaniami"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Zgodnie z wyglądem systemu"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Obserwowane rozmowy"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Gdy filtr skrzynki pocztowej wskazuje Ciebie dla nowej wiadomości."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Gdy wysłana przeze mnie wiadomość się nie powiedzie lub zostanie odbita, albo wiadomość w rozmowie, za którą odpowiadam."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Gdy zaplanowana wiadomość zostaje szkicem, bo ją odrzucono."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Gdy kontakt napisze ponownie"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Gdy kończy się odłożenie rozmowy przypisanej do mnie albo rozmowy odłożonej przeze mnie, do której nikt nie jest przypisany."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

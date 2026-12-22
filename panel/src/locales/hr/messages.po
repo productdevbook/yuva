@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Danas je tim zatvorio # razgovor.} few {Danas je t
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} čeka odgovor"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} je napisao/napisala u razgovoru koji pratite"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} je napisao/napisala: „{message}“"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "Razgovor kontakta {contact} vratio se iz odgode"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} je odgovorio/la u <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} je napisao/napisala u razgovoru kontakta {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} je napisao/napisala u „{title}“"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Odgovor za {contact} koji je poslao/la {who} nije isporučen"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Polje za spajanje u ovom dizajnu nema zamjensku vrijednost i prazno je z
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Polje za spajanje bez zamjenske vrijednosti bilo bi prazno za neke primatelje. Dodajte mu zamjensku vrijednost."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Poruku nije bilo moguće isporučiti"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Poruka kontakta ili odgovor ili bilješka nekog drugog."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Poruka prima najviše 3 članka."
@@ -2570,6 +2594,14 @@ msgstr "Odbijeno web-mjesto pokušalo je otvoriti chat, ali nije među adresama 
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Odgovor koji piše {client} čeka u razgovoru ovako"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Odgovor nije bilo moguće isporučiti"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Odgovor za {contact} nije isporučen"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Odgovor osobama koje su pitale je spreman. Otvoreni razgovori: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Odobrenje zahtijeva drugog vlasnika ili administratora. Najprije ga pozo
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Vraća se odgođeni razgovor"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Aktivno"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivnost"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivnost u razgovoru koji pratim"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Natrag"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Vraćeno iz odgode"
 
@@ -8997,6 +9038,10 @@ msgstr "Slijedi preusmjeravanja"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Prati izgled sustava"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Praćeni razgovori"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Kad vas filtar poštanskog sandučića navede za pristiglu e-poštu."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Kada poruka koju sam poslao ne uspije ili se vrati, ili poruka u razgovoru za koji sam odgovoran."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Kada zakazana poruka ostane skica jer je odbijena."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Kad kontakt ponovno napiše"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Kad završi odgoda razgovora dodijeljenog meni ili razgovora koji sam odgodio/la, a nitko nije dodijeljen."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

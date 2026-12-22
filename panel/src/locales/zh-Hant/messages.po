@@ -680,9 +680,17 @@ msgstr "{closed, plural, other {今天團隊已關閉 # 個對話。}}"
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} 正在等待回覆"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} 在你關注的對話中寫了訊息"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} 寫道：“{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} 的對話推遲結束，已返回"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} 在 <0>{title}</0> 中回覆了"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}在 {contact} 的對話中寫道"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}在{title}中寫道"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}：{targets}。"
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{who} 給 {contact} 的回覆未能送達"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "此設計中的合併欄位沒有備用值，對此人為空。"
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "沒有備用值的合併欄位對部分收件人會顯示為空。請為它設定備用值。"
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "訊息無法送達時"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "聯絡人發來的訊息，或其他人的回覆或備註。"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "一則訊息最多可附 3 篇文章。"
@@ -2570,6 +2594,14 @@ msgstr "一個被拒絕的站點嘗試開啟聊天，但不在網站地址中。
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} 寫的回覆會這樣等待在對話中"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "回覆無法送達時"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "給 {contact} 的一則回覆未能送達"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "給提問者的回覆已準備好。待處理對話:{open}"
@@ -2643,6 +2675,10 @@ msgstr "簽核需要另一位擁有者或管理員。請先在團隊設定中邀
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "推遲的對話返回時"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "已啟用"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "動態"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "我關注的對話有動態時"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "返回"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "推遲結束，已返回"
 
@@ -8997,6 +9038,10 @@ msgstr "跟隨重新導向"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "跟隨系統外觀"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "關注的對話"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "當信箱的篩選器針對收到的郵件指定你時。"
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "當我傳送的訊息，或我負責的對話中的訊息傳送失敗或被退回時。"
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "當已排程的訊息因被拒絕而保留為草稿時。"
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "聯絡人再次來信時"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "當指派給我的對話，或由我推遲且無人指派的對話推遲結束時。"
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

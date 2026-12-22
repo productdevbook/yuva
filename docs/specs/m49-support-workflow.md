@@ -13,12 +13,13 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
    values, automation `set_priority`, SLA matching and the row badge.
 3. [Exists] Bulk change takes `team_id` and `priority`. Reason: triage of many conversations needs both.
    This replaces the "no `team_id`" of #138 as built.
-4. [New] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
+4. [Exists] A snooze that ends by time notifies one member: the assignee, else the member who snoozed. A
    reopen by a customer message does not.
-5. [New] Members follow conversations. Following is personal; only the member adds or removes it.
+5. [Exists] Members follow conversations. Following is personal; only the member adds or removes it.
    Both auto-follow settings are off by default.
-6. [New] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
-   the inbox's members.
+6. [Exists] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
+   the inbox's members. As built (#266): automatic mail (system messages, replies of rules) notifies
+   nobody, only the webhook reports it; its bounces are mostly forged senders.
 7. [Change] A conversation given to a team with no member assigned notifies the team, and its later
    messages reach the team instead of everyone with access. Reason: today team assignment notifies
    nobody (`classify` in `api/internal/api/notifications.go` reads only `assignee_id`, and
@@ -78,24 +79,30 @@ All lists, objects and errors follow the existing problem format. Another worksp
 
 ### 2.3 Snooze return
 
-- [New] `Conversation.snooze_returned_at` (date-time, absent otherwise): set by the wake job, cleared by
+- [Exists] `Conversation.snooze_returned_at` (date-time, absent otherwise): set by the wake job, cleared by
   the next status change or the next sent reply.
-- [New] `MessageEvent.reason` `snooze_ended` on the wake's `status_changed`.
-- [New] Member who snoozed is stored (`snoozed_by`); keys and rules store none.
+- [Exists] `MessageEvent.reason` `snooze_ended` on the wake's `status_changed`.
+- [Exists] Member who snoozed is stored (`snoozed_by_member_id`, not in the API); keys and rules store none.
+
+As built (#264): a reply of a member or key clears `snooze_returned_at`, an automatic reply of a rule does
+not. A merge that takes over a source's snooze takes over who set it.
 
 ### 2.4 Follow
 
-- [New] `PUT` and `DELETE /v1/conversations/{id}/follow`, `204`, idempotent. Member session or OAuth
+- [Exists] `PUT` and `DELETE /v1/conversations/{id}/follow`, `204`, idempotent. Member session or OAuth
   token with `conversations:read`; a key gets `403 member_session_required`. Following needs read
   access, so delegates of a mailbox may follow it. The operations are `accessMemberOrKey` in
   `operationAccess` with `conversations:read` in `operationScopes` (a token cannot call any other
   kind today), and the handler refuses a key.
-- [New] `Conversation.follower_ids` (array, required, may be empty), in every payload that carries a
+- [Exists] `Conversation.follower_ids` (array, required, may be empty), in every payload that carries a
   conversation. `GET /v1/conversations?following=true|false` (member sessions and tokens; a key gets
   `400 validation_failed` "following needs a member session").
-- [New] `NotificationSettings.follow_on_reply`, `follow_on_mention` (booleans, default false), writable
+- [Exists] `NotificationSettings.follow_on_reply`, `follow_on_mention` (booleans, default false), writable
   with `PATCH /v1/me/notifications`. They apply to the member's own sent replies and notes, and to
   being mentioned, after that moment.
+
+As built (#265): `follow_on_reply` also covers a new conversation the member writes and a draft they send;
+mentioning oneself follows nothing. A follow or its end sends `conversation.updated`.
 
 ### 2.5 Notification kinds and webhooks
 
@@ -104,17 +111,28 @@ All lists, objects and errors follow the existing problem format. Another worksp
 | Key | Default push / e-mail | Feed event | Body (en) |
 |---|---|---|---|
 | `snooze_returned` | on / off | yes | "Snooze ended" |
-| `followed_activity` | on / off | yes | start of the message |
+| `followed_activity` | on / off | yes | start of the message, after the author's name for a reply or note |
 | `reply_failed` | on / on | yes | "Your reply was not delivered: <error>" |
 | `assigned_to_my_team` | on / off | yes | "Assigned to <team>" |
 | `rated_bad` | on / on | yes | the rating comment, else "Rated bad" |
 
+[Exists] `snooze_returned`. As built (#264): it also reaches an `away` member, and `FeedEvent` has it. The
+database already accepts all five feed events; the API names each with its own item.
+
+[Exists] `followed_activity`.
+
+[Exists] `reply_failed`. As built (#266): the author is also the member who sent a key's draft. Author and
+assignee are told while `away`; an `away` member of the team or inbox gets the feed item only. The feed
+item's `text` is the error, its `actor` the author unless the reader is.
+
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
 
-- [New] Webhook type `message.failed`: `data` = `{conversation_id, message_id, reason: smtp|bounce,
+- [Exists] Webhook type `message.failed`: `data` = `{conversation_id, message_id, reason: smtp|bounce,
   error, message}`, on every change of an outgoing message or forward to `failed`, system mail
-  included. `sdk/go/webhook` gets the type.
+  included. `sdk/go/webhook` gets the type. As built (#266): derived from the stored `message.updated` event;
+  a forward's goes only to endpoints with `include_notes`, like its `message.created`, because a forward
+  is internal; a second report about the same failure sends nothing.
 - [New] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent).
 
 ### 2.6 Rule conditions and SLA recipients
@@ -270,12 +288,12 @@ Every new table has `workspace_id` and every query filters by it.
 - **priority sort** [Exists]: index `(workspace_id, priority rank DESC, last_activity_at DESC, id DESC)`. As built
   (migration 00177): the rank is the place in `{low,normal,high,urgent}`, descending like the other columns, so
   a cursor is one index range.
-- **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
+- [Exists] **snooze return and feed events**: `conversations.snoozed_by_member_id` (`SET NULL`),
   `snooze_returned_at`; `member_feed_event_check` gains all five events of 2.5 at once.
-- **failed replies**: `messages.failure_notified` (the one push was given out, also after the feed item was
+- [Exists] **failed replies**: `messages.failure_notified` (the one push was given out, also after the feed item was
   deleted) and `notification_emails.failed_through` (the e-mail fallback's progress over failures, apart
   from `through` over messages).
-- **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
+- [Exists] **followers**: `conversation_followers (workspace_id, conversation_id, member_id, created_at,
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - **sla recipients**: `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
 - **closures**: none; they live in `inboxes.business_hours` jsonb.
@@ -289,21 +307,26 @@ Every new table has `workspace_id` and every query filters by it.
 
 ## 4. Jobs, events, deletion
 
-- Snooze: [Change] `snooze_wake` sets `snooze_returned_at`, marks the conversation unread for the
+- Snooze: [Exists] `snooze_wake` sets `snooze_returned_at`, marks the conversation unread for the
   responsible member (`conversation_member_states.marked_unread_at` [Exists]), writes the feed item
-  and queues the push. No assignee and no snoozer, or lost access: nobody.
-- Followers: the `notify` job [Exists] adds followers for contact messages, member and bot replies and
+  and queues the push. No assignee and no snoozer, or lost access: nobody. As built (#264): the member is
+  picked in the wake's transaction and the `notify` job sends to whoever the feed item names.
+- [Exists] Followers: the `notify` job adds followers for contact messages, member and bot replies and
   notes (not system or automatic ones, not events). One kind per member per message: mentioned, then
   the assignee's kind, then `followed_activity`, then the unassigned or new kinds. The actor and a
   member viewing get none; away followers get none. At most one unread followed feed item per
   conversation: a merge and the end of an item's snooze drop the others, keeping the one that came back.
   Access is checked at send time; revoking access, moving a conversation and removing a
-  member delete the rows in the same transaction. Merge unions followers.
-- Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
+  member delete the rows in the same transaction. Merge unions followers. As built (#265): lowering a role and
+  removing a delegate end follows too; the member who sends another author's draft is an actor as well; an
+  away or viewing follower still gets the feed item, only push and e-mail are left out; an unread item that
+  is snoozed also counts as the one item.
+- [Exists] Failed reply: queued in the transaction of `setDeliveryTx` when the state becomes `failed`, from
   both `SendEmails` and `recordBounce`. Retries in progress queue nothing. One feed item and push
   per message (unique on message and event); the push URL adds `&message_id=`. A later `sent`
   (`retry`, [Exists]) deletes the item. Scheduled messages that never queued keep
-  `scheduled_send_failed` [Exists].
+  `scheduled_send_failed` [Exists]. As built (#266): when a message sent again fails again, its item comes
+  back unread and the e-mail may follow, without a second push.
 - Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
   members with access, minus the actor. An unassigned conversation's later messages go to them; a team
   with none falls back to everyone.
@@ -373,7 +396,7 @@ no change; they ignore unknown fields.
 | Action | Owner, admin | Agent | API key | OAuth, MCP |
 |---|---|---|---|---|
 | Priority, team, bulk, split | yes | own inboxes, write | `conversations:write` | same scope; no split tool |
-| Follow | yes | own inboxes | no | token yes, no tool |
+| Follow [Exists] | yes | own inboxes | no | token yes, no tool |
 | Saved files | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
 | Transcript | yes | write access | `messages:write`, bots may send | same, no tool |
 | Export | yes | no | `conversations:export` | token with scope, no tool |

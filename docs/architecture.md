@@ -180,7 +180,7 @@ so identity tokens and mail for its keys find the target.
   write access to the inbox, because nothing is lost). Sources must be visible, in the target's inbox and
   of the same contact and channel kind (`409 inbox_mismatch`, `contact_mismatch`, `channel_mismatch`), and
   neither trashed, spam nor a private draft. One transaction moves messages, attachments, participants,
-  labels, notes, feed items and SLA outcomes to the target, drops the sources' read cursors, stars, pins
+  labels, notes, followers, feed items and SLA outcomes to the target, drops the sources' read cursors, stars, pins
   and SLA state, re-evaluates the target's SLA, deletes each source through the batch delete path and
   writes `conversation_redirects`; a lookup of a source id by e-mail threading, `/client/v1` or
   `GET /v1/conversations/{id}` (`404` with `merged_into_id`) follows one redirect. The timeline gets a
@@ -275,7 +275,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **What meets a target.** A member's or a bot's sent public reply meets first and next reply. Notes, drafts, system auto-replies and rule replies never do. Resolution is met at the first close.
 - **Reopen.** A reopened conversation runs no new resolution target: the outcome of the first close stands. Only next reply applies. 
 - **Pausing.** `pending` and `snoozed` pause every running target: `t_remaining_s` is stored and `t_due_at` cleared. `open` resumes them with `t_due_at = addBusinessSeconds(now, t_remaining_s)`.
-- **Snooze wake.** New per-minute job `snooze_wake`. Per workspace it runs `UPDATE … SET status='open' WHERE status='snoozed' AND snooze_until <= now() … FOR UPDATE SKIP LOCKED LIMIT 500`. Each change emits `conversation.updated` and a `status_changed` event and resumes the clock.
+- **Snooze wake.** New per-minute job `snooze_wake`. Per workspace it runs `UPDATE … SET status='open' WHERE status='snoozed' AND snooze_until <= now() … FOR UPDATE SKIP LOCKED LIMIT 500`. Each change emits `conversation.updated` and a `status_changed` event with the reason `snooze_ended`, sets `snooze_returned_at`, resumes the clock and notifies one member (see Member notifications).
 - **Re-evaluation.** A change of priority, labels or inbox (move) picks the policy again. A different policy recomputes due times from the original start instants; outcomes already met or breached stay as they are.
 - **Exclusions.** Spam and trash drop the row. `mail` inboxes (M34) never get one.
 - **Breach detection.**
@@ -802,7 +802,7 @@ scoped API keys, and every key-authored message names its bot.
 
 | Scope | Operations |
 |---|---|
-| `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies |
+| `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies; follow a conversation (tokens only) |
 | `conversations:write` | create, update (status, assignee, snooze, priority, labels), move and bulk-update conversations |
 | `messages:write` | outgoing and incoming messages, drafts: create, edit, discard |
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
@@ -2151,13 +2151,16 @@ as `whsec_<base64>`, stored encrypted under the master key, rotatable. After a r
 secret keeps signing next to the new one for 24 hours.
 
 Events: `conversation.created`, `conversation.updated`, `conversation.rated`, `message.created`,
-`feedback.created`, `contact.updated`, `contact.deleted`, `subscription.created`, `subscription.updated`,
+`message.failed`, `feedback.created`, `contact.updated`, `contact.deleted`, `subscription.created`, `subscription.updated`,
 `broadcast.updated`, `discussion.stage_changed`, `changelog.entry.published`,
 `changelog.entry.unpublished`, `changelog.entry.deleted`, `issue_link.created`, `issue_link.updated`,
 `issue_link.deleted`. Payloads follow Standard Webhooks: `{type, timestamp,
 workspace_id, inbox_id, data}`, with the conversation, message and contact in `data`; the contact
 carries `external_ids` (so the host maps it to its own user) and `online`. `contact.deleted`
-carries the external ids the contact had.
+carries the external ids the contact had. `message.failed` (#266) goes out when an outgoing message or
+forward turns `failed`, automatic mail included, with `{conversation_id, message_id, reason: smtp|bounce,
+error, message}`; it is built from the stored `message.updated` event, so the realtime stream has no new
+type. A forward's follows the `include_notes` rule, like its `message.created`.
 
 Delivery: the transaction that writes an event also queues a River fan-out job when the workspace
 has an enabled endpoint; the job builds the payload once and creates a delivery per matching
@@ -2593,11 +2596,56 @@ their open panel shows: the panel reports it with a `viewing` frame on `/v1/real
 connection's row and trusted while the connection is fresh (75 seconds). A member set to `away` gets
 only the events about conversations assigned to them and mentions.
 
+Members follow conversations (#265): `PUT` and `DELETE /v1/conversations/{id}/follow` (`204`, idempotent)
+for a member session or an OAuth token with `conversations:read`; an API key gets `403
+member_session_required`, because a key is nobody who could be notified. Following needs read access only,
+is personal and never set by somebody else. `conversation_followers` holds the rows,
+`Conversation.follower_ids` shows them in every payload, oldest follow first, a change sends
+`conversation.updated`, and `GET /v1/conversations?following=true|false` filters by the caller's own. Two
+settings of a member, both off by default, follow by themselves: `follow_on_reply` when they send a message
+or write a note, `follow_on_mention` when someone else mentions them; neither looks back. A follower hears
+`followed_activity` (push on, e-mail off by default) about the contact's messages and about replies and notes
+that a member or an API key wrote; automatic and system messages, forwards and timeline events concern no
+follower. A message notifies a member once, with the first that fits: mentioned, the assignee's event,
+`followed_activity`, then the new or unassigned conversation. Its author and the member who sent it as a
+draft are left out; a follower who is `away` or has the conversation open gets no push and no e-mail. The
+feed keeps the item for them, at most one unread per member and conversation, on the first message not yet
+read. A follow ends with the access: revoking an inbox, a team or a delegate, lowering a role and moving the
+conversation delete the rows in the same transaction, removing the member cascades, and getting the access
+back does not restore them. A merge gives the target the followers of its sources and leaves each member one
+unread followed item.
+
+A snooze that ends by itself notifies one member (`snooze_returned`, #264): the assignee, else the
+member who snoozed the conversation, because a snooze is somebody's promise to come back and nothing
+else says that the time has come. `conversations.snoozed_by_member_id` keeps who set the current
+`snooze_until`, on every path (a change, a bulk change, a macro, an assistant acting for a member; the
+snooze a merge takes over keeps its own); a key or a rule stores nobody. `snooze_wake` picks the member in
+the transaction that reopens the conversation, only when they can still see the inbox: it marks the
+conversation unread for them and writes the feed item on the `status_changed` message, and the notify job
+sends push and e-mail to whoever that item names, so automatic assignment in between changes nothing. It
+reaches an `away` member too. Push is on and e-mail off by default. A contact's message that reopens a
+snoozed conversation is an ordinary message and sends no `snooze_returned`. `snooze_returned_at` marks the
+conversation as returned until its next change of status or the next reply a member or key sends;
+automatic replies do not clear it, and a return cleared before the notify job ran is not pushed.
+
+A reply that is not delivered notifies its author (`reply_failed`, #266), because nothing else says that the
+customer never got it. The change to `failed` queues the job in its own transaction, from the send job (a
+permanent SMTP error or the last attempt) and from a bounce (SES or a DSN); an attempt that will be repeated
+and a second report about the same failure queue nothing. The recipient is the author, or the member who
+sent a key's draft; when that is nobody with access to the inbox, the assignee, else the members of the
+conversation's team, else every member with access. Author and assignee are told while `away`, a team or a
+whole inbox only gets the feed item then. Automatic mail (system messages and replies of rules) notifies nobody: its
+bounces are mostly forged senders, and the webhook still reports them. Spam and trashed conversations
+notify nobody. Push and e-mail are on by default; the push opens the conversation at the message
+(`&message_id=`), and the e-mail is the ordinary one for what is still unread. There is one feed item and
+one push per message: when a message sent again fails again, its item comes back unread and the e-mail may
+follow, without another push. A later `sent` deletes the item in the same transaction.
+
 Each member chooses push and e-mail per event, and can override events per inbox. Defaults by
 role: push for everything, except that agents get no push for new `async` conversations and for
 messages in unassigned conversations (owners and admins triage those); e-mail only for messages
-in conversations assigned to the member, for assignments and for mentions, for every role, since
-being assigned or asked makes anyone responsible.
+in conversations assigned to the member, for assignments, for mentions and for replies that were not
+delivered, for every role, since being assigned or asked makes anyone responsible.
 
 `GET /v1/me/mentions` lists the notes that mention the calling member, written by someone else,
 newest first, in the conversations the member can see now (losing an inbox hides its mentions), each
@@ -2611,13 +2659,14 @@ member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
 assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
-assigned to them, their scheduled message not sent, and mail a filter forwarded to them. An item is
+assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
+back from its snooze, activity in a conversation they follow, and a reply that was not delivered. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever
 their push and e-mail settings. Items carry the conversation and, where there is one, the message;
 the list shows only conversations the member can see now. An item is read when the member reads or
 writes in its conversation past it (the same cursor as `unread`; one already read past when it is
 written is stored read), when the member marks it with `POST /v1/me/feed/read` (some ids, one
-conversation or all), or, for an SLA miss or a failed scheduled send, when the member next reads
+conversation or all), or, for an SLA miss, a failed scheduled send or a failed reply, when the member next reads
 that conversation. `unread` counts all unread items. A repeated SLA miss in a conversation adds no
 second item while the first is unread. The feed needs a member session, like mentions. Items are
 deleted after 90 days. There is no realtime event for it: the panel polls the unread count every
@@ -2662,7 +2711,8 @@ each other instead of stacking.
 
 E-mail fallback: an event with e-mail on schedules one check per member and conversation after the
 member's delay (15 minutes by default). If the conversation still has contact messages (or an
-assignment, or notes mentioning the member while they have e-mail on for mentions) newer than the member's read position and the previous notification e-mail, one
+assignment, or notes mentioning the member while they have e-mail on for mentions, or the end of its
+snooze while they have e-mail on for that) newer than the member's read position and the previous notification e-mail, one
 e-mail through the server's own mailer, in the member's locale, lists them and links to the
 conversation and to the notification settings; at most one per member and conversation per hour. A
 member's own message or note moves their read position to it, so the e-mail never lists what

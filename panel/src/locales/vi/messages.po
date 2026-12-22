@@ -680,9 +680,17 @@ msgstr "{closed, plural, other {Hôm nay nhóm đã đóng # cuộc trò chuyệ
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} đang chờ trả lời"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} đã viết trong một cuộc trò chuyện bạn theo dõi"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} đã viết: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "Cuộc trò chuyện của {contact} đã trở lại từ tạm hoãn"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} đã trả lời trong <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} đã viết trong cuộc trò chuyện của {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} đã viết trong {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Phản hồi của {who} cho {contact} không đến được nơi nhận"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Một trường hợp nhất trong thiết kế này không có giá tr�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Trường hợp nhất không có giá trị dự phòng sẽ để trống với một số người nhận. Hãy đặt giá trị dự phòng cho nó."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Không thể gửi một tin nhắn đến nơi nhận"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Một tin nhắn từ liên hệ, hoặc trả lời hay ghi chú của người khác."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Một tin nhắn nhận tối đa 3 bài viết."
@@ -2570,6 +2594,14 @@ msgstr "Một trang web bị từ chối đã cố mở chat nhưng không có t
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Câu trả lời {client} viết chờ trong cuộc trò chuyện như thế này"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Không thể gửi một phản hồi đến nơi nhận"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Một phản hồi cho {contact} không đến được nơi nhận"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Câu trả lời cho những người đã hỏi đã sẵn sàng. Cuộc trò chuyện đang mở: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Việc phê duyệt cần thêm một chủ sở hữu hoặc quản tr�
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Một cuộc trò chuyện tạm hoãn trở lại"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Đang hoạt động"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Hoạt động"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Quay lại"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Trở lại từ tạm hoãn"
 
@@ -8997,6 +9038,10 @@ msgstr "Theo chuyển hướng"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Theo giao diện của hệ thống"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Cuộc trò chuyện đang theo dõi"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Khi bộ lọc của hộp thư nêu tên bạn cho một thư đã đến."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Khi tin nhắn tôi đã gửi bị lỗi hoặc bị trả lại, hoặc tin nhắn trong cuộc hội thoại tôi phụ trách."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Khi tin nhắn đã hẹn giờ vẫn là thư nháp vì bị từ chối."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Khi liên hệ viết lại"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Khi hết thời gian tạm hoãn của cuộc trò chuyện được giao cho tôi, hoặc cuộc trò chuyện tôi đã tạm hoãn mà chưa giao cho ai."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

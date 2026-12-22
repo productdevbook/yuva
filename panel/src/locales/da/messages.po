@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {I dag lukkede teamet # samtale.} other {I dag lukk
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} venter på et svar"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact} skrev i en samtale, du følger"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact} skrev: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact}s samtale er tilbage fra udsættelse"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} svarede i <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who} skrev i {contact}s samtale"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who} skrev i {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Svaret fra {who} til {contact} blev ikke leveret"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Et flettefelt i dette design har ingen reserveværdi og er tomt for denn
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Et flettefelt uden reserveværdi ville være tomt for nogle modtagere. Giv det en reserveværdi."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "En besked kunne ikke leveres"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "En besked fra kontakten eller et svar eller en note fra en anden."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "En besked tager højst 3 artikler."
@@ -2570,6 +2594,14 @@ msgstr "Et afvist websted forsøgte at åbne chatten, men er ikke i webstedsadre
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Sådan venter et svar fra {client} i samtalen"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Et svar kunne ikke leveres"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Et svar til {contact} blev ikke leveret"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Et svar til dem, der spurgte, er klar. Åbne samtaler: {open}"
@@ -2643,6 +2675,10 @@ msgstr "En godkendelse kræver en anden ejer eller administrator. Inviter en i t
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "En udsat samtale kommer tilbage"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Aktiv"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Aktivitet"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Aktivitet i en samtale, jeg følger"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Tilbage"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Tilbage fra udsættelse"
 
@@ -8997,6 +9038,10 @@ msgstr "Følg omdirigeringer"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Følg systemets udseende"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Fulgte samtaler"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Når et filter i en mailindbakke udpeger dig til en mail, der er kommet."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Når en besked, jeg har sendt, mislykkes eller kommer retur, eller en i en samtale, jeg er ansvarlig for."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Når en planlagt besked bliver en kladde, fordi den blev afvist."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Når kontakten skriver igen"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Når udsættelsen slutter for en samtale tildelt mig, eller for en jeg har udsat, mens ingen er tildelt."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

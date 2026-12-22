@@ -17,6 +17,9 @@ export const EVENTS: EventName[] = [
   "forward_answer",
   "scheduled_send_failed",
   "mail_forwarded",
+  "snooze_returned",
+  "followed_activity",
+  "reply_failed",
 ]
 
 export const DELAYS = [5, 15, 30, 60, 120, 240, 1440]
@@ -61,6 +64,18 @@ export function useEventText(): Record<EventName, { label: string; hint: string 
     mail_forwarded: {
       label: t`A mail filter notifies me`,
       hint: t`When a filter of a mail inbox names you for a mail that arrived.`,
+    },
+    snooze_returned: {
+      label: t`A snoozed conversation comes back`,
+      hint: t`When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned.`,
+    },
+    followed_activity: {
+      label: t`Activity in a conversation I follow`,
+      hint: t`A message from the contact, or a reply or note from someone else.`,
+    },
+    reply_failed: {
+      label: t`A reply could not be delivered`,
+      hint: t`When a message I sent fails or bounces, or one in a conversation I am responsible for.`,
     },
   }
 }

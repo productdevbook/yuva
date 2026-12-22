@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {أغلق الفريق اليوم محادثة وا
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} ينتظر الرد"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "كتب {contact} في محادثة تتابعها"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "كتب {contact}: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "عادت محادثة {contact} من الغفوة"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "ردّ {who} في <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "كتب {who} في محادثة {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "كتب {who} في {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "لم يُسلَّم ردّ {who} إلى {contact}"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "حقل الدمج في هذا التصميم بلا قيمة بديلة 
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "الحقل الدمجي بلا قيمة بديلة سيكون فارغًا لدى بعض المستلمين. أعطه قيمة بديلة."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "تعذّر تسليم رسالة"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "رسالة من جهة الاتصال، أو رد أو ملاحظة من شخص آخر."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "تقبل الرسالة 3 مقالات على الأكثر."
@@ -2570,6 +2594,14 @@ msgstr "حاول موقع مرفوض فتح الدردشة لكنه ليس ضم�
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "هكذا ينتظر رد يكتبه {client} في المحادثة"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "تعذّر تسليم ردّ"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "لم يُسلَّم ردّ إلى {contact}"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "ردّ على من سألوا جاهز. المحادثات المفتوحة: {open}"
@@ -2643,6 +2675,10 @@ msgstr "تحتاج الموافقة إلى مالك أو مشرف آخر. ادع
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "تعود محادثة كانت في غفوة"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "نشط"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "النشاط"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "نشاط في محادثة أتابعها"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "رجوع"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "العودة من الغفوة"
 
@@ -8997,6 +9038,10 @@ msgstr "اتباع إعادة التوجيه"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "اتباع مظهر النظام"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "المحادثات المتابَعة"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "عندما يذكرك مرشّح صندوق بريد في بريد وصل."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "عندما تفشل رسالة أرسلتُها أو ترتدّ، أو رسالة في محادثة أنا مسؤول عنها."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "عندما تبقى رسالة مجدولة مسودة لأنها رُفضت."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "عندما تكتب جهة الاتصال مجددًا"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "عندما تنتهي غفوة محادثة مسندة إليّ، أو محادثة وضعتُها في غفوة ولا أحد مسند إليها."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

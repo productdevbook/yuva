@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {આજે ટીમે # વાતચીત બં
 msgid "{contact} is waiting for a reply"
 msgstr "{contact} જવાબની રાહ જુએ છે"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "{contact}એ તમે અનુસરો છો તે વાતચીતમાં લખ્યું"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "{contact}એ લખ્યું: “{message}”"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "{contact} ની વાતચીત સ્નૂઝમાંથી પાછી આવી"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "{who} એ <0>{title}</0> માં જવાબ આપ્યો"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "{who}એ {contact} ની વાતચીતમાં લખ્યું"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "{who}એ {title}માં લખ્યું"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "{contact} ને {who} નો જવાબ પહોંચ્યો નથી"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "આ ડિઝાઇનના મર્જ ફીલ્ડની કો�
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "ફૉલબૅક વિનાનું મર્જ ફીલ્ડ કેટલાક પ્રાપ્તકર્તાઓ માટે ખાલી રહેશે. તેને ફૉલબૅક આપો."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "સંદેશ પહોંચાડી શકાયો નહીં"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "સંપર્ક તરફથી સંદેશ, અથવા બીજા કોઈનો જવાબ કે નોંધ."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "એક સંદેશમાં વધુમાં વધુ 3 લેખ જઈ શકે."
@@ -2570,6 +2594,14 @@ msgstr "નકારાયેલી સાઇટે ચેટ ખોલવાન
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "{client} લખેલો જવાબ વાતચીતમાં આ રીતે રાહ જુએ છે"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "જવાબ પહોંચાડી શકાયો નહીં"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "{contact} ને એક જવાબ પહોંચ્યો નથી"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "પૂછનારાઓ માટે જવાબ તૈયાર છે. ખુલ્લી વાતચીતો: {open}"
@@ -2643,6 +2675,10 @@ msgstr "મંજૂરી માટે બીજા ઓનર અથવા એ�
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "સ્નૂઝ કરેલી વાતચીત પાછી આવે"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "સક્રિય"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "પ્રવૃત્તિ"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "હું અનુસરું છું તે વાતચીતમાં પ્રવૃત્તિ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "પાછળ"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "સ્નૂઝમાંથી પાછી આવી"
 
@@ -8997,6 +9038,10 @@ msgstr "રીડાયરેક્ટને અનુસરો"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "સિસ્ટમના દેખાવને અનુસરો"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "અનુસરેલી વાતચીતો"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "જ્યારે મેલ ઇનબૉક્સનું ફિલ્ટર આવેલા મેલ માટે તમને નામ આપે."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "જ્યારે મેં મોકલેલો સંદેશ નિષ્ફળ જાય અથવા પાછો આવે, અથવા હું જવાબદાર છું તે વાતચીતનો કોઈ સંદેશ."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "જ્યારે શેડ્યૂલ કરેલો સંદેશ નકારાવાથી ડ્રાફ્ટ રહી જાય."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "જ્યારે સંપર્ક ફરી લખે"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "જ્યારે મને સોંપેલી વાતચીતનું સ્નૂઝ પૂરું થાય, અથવા કોઈને ન સોંપી હોય ત્યારે મેં સ્નૂઝ કરેલી વાતચીતનું."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."

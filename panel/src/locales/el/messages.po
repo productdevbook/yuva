@@ -680,9 +680,17 @@ msgstr "{closed, plural, one {Σήμερα η ομάδα έκλεισε # συν
 msgid "{contact} is waiting for a reply"
 msgstr "Ο/Η {contact} περιμένει απάντηση"
 
+#: src/features/notifications/feedText.ts
+msgid "{contact} wrote in a conversation you follow"
+msgstr "Ο/Η {contact} έγραψε σε μια συνομιλία που παρακολουθείτε"
+
 #: src/features/settings/you/NotificationPreviews.tsx
 msgid "{contact} wrote: “{message}”"
 msgstr "Ο/Η {contact} έγραψε: «{message}»"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation is back from snooze"
+msgstr "Η συνομιλία του/της {contact} επέστρεψε από αναβολή"
 
 #: src/features/notifications/feedText.ts
 msgid "{contact}’s conversation was assigned to you"
@@ -1900,12 +1908,20 @@ msgid "{who} replied in <0>{title}</0>"
 msgstr "Ο/Η {who} απάντησε στο <0>{title}</0>"
 
 #: src/features/notifications/feedText.ts
+msgid "{who} wrote in {contact}’s conversation"
+msgstr "Ο/Η {who} έγραψε στη συνομιλία του/της {contact}"
+
+#: src/features/notifications/feedText.ts
 msgid "{who} wrote in {title}"
 msgstr "Ο/Η {who} έγραψε στο {title}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "{who}: {targets}."
 msgstr "{who}: {targets}."
+
+#: src/features/notifications/feedText.ts
+msgid "{who}’s reply to {contact} was not delivered"
+msgstr "Η απάντηση του/της {who} προς τον/την {contact} δεν παραδόθηκε"
 
 #: src/features/account/InvitesBox.tsx
 msgid "{workspace} invited you"
@@ -2422,6 +2438,14 @@ msgstr "Ένα πεδίο συγχώνευσης σε αυτό το σχέδιο
 msgid "A merge field without a fallback would be empty for some recipients. Give it a fallback."
 msgstr "Ένα πεδίο συγχώνευσης χωρίς εφεδρική τιμή θα ήταν κενό για ορισμένους παραλήπτες. Δώστε του εφεδρική τιμή."
 
+#: src/features/settings/connections/apiText.ts
+msgid "A message could not be delivered"
+msgstr "Ένα μήνυμα δεν μπόρεσε να παραδοθεί"
+
+#: src/features/settings/you/events.ts
+msgid "A message from the contact, or a reply or note from someone else."
+msgstr "Ένα μήνυμα από την επαφή, ή μια απάντηση ή σημείωση από κάποιον άλλο."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Ένα μήνυμα δέχεται το πολύ 3 άρθρα."
@@ -2570,6 +2594,14 @@ msgstr "Ένας ιστότοπος που απορρίφθηκε προσπάθ
 msgid "A reply {client} writes waits in the conversation like this"
 msgstr "Μια απάντηση που γράφει το {client} περιμένει στη συνομιλία έτσι"
 
+#: src/features/settings/you/events.ts
+msgid "A reply could not be delivered"
+msgstr "Μια απάντηση δεν μπόρεσε να παραδοθεί"
+
+#: src/features/notifications/feedText.ts
+msgid "A reply to {contact} was not delivered"
+msgstr "Μια απάντηση προς τον/την {contact} δεν παραδόθηκε"
+
 #: src/features/linked/LinkedConversations.tsx
 msgid "A reply to the people who asked is ready. Open conversations: {open}"
 msgstr "Μια απάντηση για όσους ρώτησαν είναι έτοιμη. Ανοιχτές συνομιλίες: {open}"
@@ -2643,6 +2675,10 @@ msgstr "Για μια έγκριση χρειάζεται δεύτερος ιδ�
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
 msgstr "A signing certificate expires within 30 days. Sign-ins stop working when it does, unless your provider has published a newer one in its metadata."
+
+#: src/features/settings/you/events.ts
+msgid "A snoozed conversation comes back"
+msgstr "Μια συνομιλία σε αναβολή επιστρέφει"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2834,6 +2870,10 @@ msgstr "Ενεργό"
 #: src/features/contact/PersonActivity.tsx
 msgid "Activity"
 msgstr "Δραστηριότητα"
+
+#: src/features/settings/you/events.ts
+msgid "Activity in a conversation I follow"
+msgstr "Δραστηριότητα σε συνομιλία που παρακολουθώ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -4780,6 +4820,7 @@ msgid "Back"
 msgstr "Πίσω"
 
 #: src/features/notifications/FeedRows.tsx
+#: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Επιστροφή από αναβολή"
 
@@ -8997,6 +9038,10 @@ msgstr "Ακολούθηση ανακατευθύνσεων"
 #: src/app/CommandMenu.tsx
 msgid "Follow the system appearance"
 msgstr "Ακολούθηση της εμφάνισης του συστήματος"
+
+#: src/features/notifications/feedText.ts
+msgid "Followed conversations"
+msgstr "Συνομιλίες που παρακολουθείτε"
 
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
@@ -25657,6 +25702,10 @@ msgid "When a filter of a mail inbox names you for a mail that arrived."
 msgstr "Όταν ένα φίλτρο γραμματοκιβωτίου σας ορίζει για ένα μήνυμα που έφτασε."
 
 #: src/features/settings/you/events.ts
+msgid "When a message I sent fails or bounces, or one in a conversation I am responsible for."
+msgstr "Όταν ένα μήνυμα που έστειλα αποτυγχάνει ή επιστρέφεται, ή ένα σε συνομιλία για την οποία είμαι υπεύθυνος."
+
+#: src/features/settings/you/events.ts
 msgid "When a message you scheduled stays a draft because it was refused."
 msgstr "Όταν ένα προγραμματισμένο μήνυμα μένει πρόχειρο επειδή απορρίφθηκε."
 
@@ -25756,6 +25805,10 @@ msgstr "when someone starts to match {match}"
 #: src/features/notifications/FeedSnooze.tsx
 msgid "When the contact writes again"
 msgstr "Όταν η επαφή γράψει ξανά"
+
+#: src/features/settings/you/events.ts
+msgid "When the snooze of a conversation assigned to me ends, or of one I snoozed while nobody is assigned."
+msgstr "Όταν λήγει η αναβολή συνομιλίας που μου έχει ανατεθεί, ή συνομιλίας που ανέβαλα εγώ και δεν έχει ανατεθεί σε κανέναν."
 
 #: src/features/broadcasts/Waiting.tsx
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
