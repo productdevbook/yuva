@@ -382,16 +382,21 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
     }
 
     suspend fun syncOutbox(queued: YuvaOutboxMessage? = null) = outboxLock.withLock {
-        val unsent = items.filter { it.message == null }
-        val delivered = withContext(Dispatchers.IO) { unsent.mapNotNull { client.outboxQueue.delivery(it.id) } }
-        delivered.forEach {
-            join(it)
-            upsert(it.message)
-        }
-        val id = conversationId
-        val loaded = unsent.associate { it.id to it.uploads } + listOfNotNull(queued).associate { it.clientId to it.attachments }
-        val waiting = withContext(Dispatchers.IO) { client.outboxQueue.waiting(id, loaded) }
-        if (id != conversationId) return@withLock
+        val loaded = items.filter { it.message == null }.associate { it.id to it.uploads } +
+            listOfNotNull(queued).associate { it.clientId to it.attachments }
+        var id: String?
+        var waiting: List<YuvaOutboxMessage>
+        do {
+            val delivered = deliveries()
+            delivered.values.forEach {
+                join(it)
+                upsert(it.message)
+            }
+            items.removeAll { it.message == null && it.id in delivered }
+            id = conversationId
+            waiting = withContext(Dispatchers.IO) { client.outboxQueue.waiting(id, loaded) }
+            if (id != conversationId) return@withLock
+        } while (deliveries().isNotEmpty())
         val known = items.mapNotNull { it.message?.clientId }.toSet()
         val synced = items.filter { it.message != null } +
             waiting.filter { it.clientId !in known }.map { ThreadItem.of(it) }
@@ -400,6 +405,13 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
             items.addAll(synced)
         }
         if (items.isNotEmpty()) failed = false
+    }
+
+    private suspend fun deliveries(): Map<String, OutboxDelivery> {
+        val unsent = items.filter { it.message == null }.map { it.id }
+        return withContext(Dispatchers.IO) {
+            unsent.mapNotNull { id -> client.outboxQueue.delivery(id)?.let { id to it } }.toMap()
+        }
     }
 
     private fun join(delivery: OutboxDelivery) {
