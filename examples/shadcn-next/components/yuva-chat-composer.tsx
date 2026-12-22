@@ -57,8 +57,8 @@ export function YuvaChatComposer({
   className,
 }: YuvaChatComposerProps) {
   const labels = React.useMemo(() => ({ ...defaultYuvaChatLabels, ...custom }), [custom])
-  const [body, setBody] = React.useState("")
-  const [files, setFiles] = React.useState<File[]>([])
+  const { activeId, setDraft } = chat
+  const { body, files } = chat.draft
   const [error, setError] = React.useState<unknown>(null)
   const picker = React.useRef<HTMLInputElement>(null)
   const field = React.useRef<HTMLTextAreaElement>(null)
@@ -79,7 +79,7 @@ export function YuvaChatComposer({
   const attachable = !limits || canAttach(limits)
   const takesFiles = attachable && !disabled && !details.busy
 
-  const addFiles = (incoming: File[]) => {
+  const addFiles = (incoming: File[], conversationId = activeId) => {
     let note = ""
     const accepted = limits
       ? incoming.filter((file) => {
@@ -92,7 +92,7 @@ export function YuvaChatComposer({
       : incoming
     if (files.length + accepted.length > maxFiles) note ||= labels.tooManyFiles(maxFiles)
     setFileNote(note)
-    setFiles((list) => [...list, ...accepted].slice(0, maxFiles))
+    setDraft((draft) => ({ files: [...draft.files, ...accepted].slice(0, maxFiles) }), conversationId)
   }
 
   React.useEffect(() => {
@@ -132,10 +132,9 @@ export function YuvaChatComposer({
     if (empty || disabled || details.busy) return
     const input = { body, files }
     if (chat.asking?.before || chat.asking?.required) {
-      if (!(await details.save()) || latest.current?.activeId !== chat.activeId) return
+      if (!(await details.save()) || latest.current?.activeId !== activeId) return
     }
-    setBody("")
-    setFiles((list) => list.filter((file) => !input.files.includes(file)))
+    setDraft((draft) => ({ body: "", files: draft.files.filter((file) => !input.files.includes(file)) }), activeId)
     setError(null)
     setFileNote("")
     chat.setTyping(false)
@@ -143,8 +142,7 @@ export function YuvaChatComposer({
     try {
       await chat.send(input)
     } catch (failure) {
-      setBody(input.body)
-      setFiles(input.files)
+      setDraft(input, activeId)
       setError(failure)
     }
   }
@@ -161,7 +159,7 @@ export function YuvaChatComposer({
     setCapturing(true)
     try {
       const shot = await onCapture()
-      if (shot) addFiles([shot])
+      if (shot) addFiles([shot], activeId)
     } catch (failure) {
       setError(failure)
     } finally {
@@ -197,7 +195,7 @@ export function YuvaChatComposer({
             aria-label={labels.placeholder}
             className="max-h-40 min-h-14 [field-sizing:content]"
             onChange={(event) => {
-              setBody(event.target.value)
+              setDraft({ body: event.target.value })
               chat.setTyping(event.target.value.trim() !== "")
             }}
             onBlur={() => chat.setTyping(false)}
@@ -222,7 +220,7 @@ export function YuvaChatComposer({
                         type="button"
                         aria-label={`${labels.remove}: ${file.name}`}
                         disabled={details.busy}
-                        onClick={() => setFiles((list) => list.filter((_, at) => at !== index))}
+                        onClick={() => setDraft((draft) => ({ files: draft.files.filter((_, at) => at !== index) }))}
                       >
                         <XIcon />
                       </AttachmentAction>

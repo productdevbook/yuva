@@ -9,12 +9,13 @@ import { defaultYuvaChatLabels, isEmail, type YuvaChatLabels } from "@/lib/yuva-
 
 type Field = "name" | "email"
 
-export function useYuvaChatDetails(chat: Pick<YuvaChatState, "asking" | "saveDetails">) {
-  const { asking, saveDetails } = chat
+export function useYuvaChatDetails(
+  chat: Pick<YuvaChatState, "asking" | "saveDetails" | "activeId" | "draft" | "setDraft">
+) {
+  const { asking, saveDetails, activeId, setDraft } = chat
+  const { name, email } = chat.draft
   const nameField = React.useRef<HTMLInputElement>(null)
   const emailField = React.useRef<HTMLInputElement>(null)
-  const [name, setName] = React.useState("")
-  const [email, setEmail] = React.useState("")
   const [invalid, setInvalid] = React.useState({ name: false, email: false })
   const [failure, setFailure] = React.useState<"failed" | "limited" | null>(null)
   const [busy, setBusy] = React.useState(false)
@@ -24,8 +25,7 @@ export function useYuvaChatDetails(chat: Pick<YuvaChatState, "asking" | "saveDet
     !!asking && ((asking.name === "required" && !name.trim()) || (asking.email === "required" && !validEmail))
 
   const change = (field: Field, value: string) => {
-    if (field === "name") setName(value)
-    else setEmail(value)
+    setDraft(field === "name" ? { name: value } : { email: value })
     setInvalid((current) => ({ ...current, [field]: false }))
     setFailure(null)
   }
@@ -56,8 +56,7 @@ export function useYuvaChatDetails(chat: Pick<YuvaChatState, "asking" | "saveDet
     setBusy(true)
     try {
       await saveDetails(details)
-      setName("")
-      setEmail("")
+      setDraft({ name: "", email: "" }, activeId)
       return true
     } catch (error) {
       const status = error instanceof ApiError ? error.status : 0

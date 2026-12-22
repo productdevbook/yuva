@@ -50,6 +50,7 @@ import {
   type Rating,
   type Request,
 } from "./api"
+import { freshConversation, freshConversations, freshMessage, freshMessages } from "./fresh"
 import { Realtime } from "./realtime"
 import { openReaderPopup, type ReaderSession, type ReaderSignInOptions } from "./reader"
 import { jwtSubject } from "./subject"
@@ -265,6 +266,7 @@ export class YuvaClient {
   #starting: Promise<ClientSessionInfo> | null = null
   #renewing: Promise<void> | null = null
   #realtime: Realtime | null = null
+  #answers = new Set<ClientRealtimeMessage[]>()
   #reader: ReaderSession | null | undefined
   #handlers = new Map<keyof YuvaClientEvents, Set<(value: never) => void>>()
 
@@ -438,6 +440,7 @@ export class YuvaClient {
         if (message.type === "inbox.updated" && this.#session) this.#session = { ...this.#session, inbox: message.data }
         if (message.type === "contact.updated" && this.#session)
           this.#session = { ...this.#session, contact: message.data }
+        for (const frames of this.#answers) frames.push(message)
         this.#emit("event", message)
         if (message.type === "conversation.removed") this.#emit("conversationRemoved", { id: message.data.id })
       },
@@ -460,28 +463,69 @@ export class YuvaClient {
     this.#realtime?.nudge()
   }
 
+  // An answer is a snapshot: what realtime brought while it was on its way is newer and stays.
+  async #fresh<T>(answer: () => Promise<T>, update: (value: T, frames: ClientRealtimeMessage[]) => T): Promise<T> {
+    const frames: ClientRealtimeMessage[] = []
+    this.#answers.add(frames)
+    try {
+      return update(await answer(), frames)
+    } finally {
+      this.#answers.delete(frames)
+    }
+  }
+
+  #freshStart(answer: () => Promise<ClientConversationCreated>): Promise<ClientConversationCreated> {
+    return this.#fresh(answer, (created, frames) =>
+      frames.length === 0
+        ? created
+        : {
+            ...created,
+            conversation: freshConversation(created.conversation, frames),
+            message: freshMessage(created.message, frames),
+          }
+    )
+  }
+
   listConversations(page: Page = {}): Promise<ClientConversationPage> {
-    return this.#authed(`/client/v1/conversations${query({ ...page })}`)
+    return this.#fresh<ClientConversationPage>(
+      () => this.#authed(`/client/v1/conversations${query({ ...page })}`),
+      (answer, frames) =>
+        frames.length === 0 ? answer : { ...answer, items: freshConversations(answer.items, frames, !page.cursor) }
+    )
   }
 
   getConversation(id: string): Promise<ClientConversation> {
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(id)}`)
+    return this.#fresh<ClientConversation>(
+      () => this.#authed(`/client/v1/conversations/${encodeURIComponent(id)}`),
+      freshConversation
+    )
   }
 
   startConversation(input: ConversationInput): Promise<ClientConversationCreated> {
     const request = input.page_url === undefined ? { ...input, ...currentPage() } : input
-    return this.#authed("/client/v1/conversations", this.#messageRequest(request))
+    const sent = this.#messageRequest(request)
+    return this.#freshStart(() => this.#authed("/client/v1/conversations", sent))
   }
 
   listMessages(conversationId: string, page: Page & { order?: "asc" | "desc" } = {}): Promise<ClientMessagePage> {
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages${query({ ...page })}`)
+    return this.#fresh<ClientMessagePage>(
+      () =>
+        this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages${query({ ...page })}`),
+      (answer, frames) => {
+        if (frames.length === 0) return answer
+        const newest =
+          page.order === "desc" ? (page.cursor ? undefined : "first") : answer.next_cursor ? undefined : "last"
+        return { ...answer, items: freshMessages(answer.items, frames, conversationId, newest) }
+      }
+    )
   }
 
   sendMessage(conversationId: string, input: MessageInput): Promise<ClientMessage> {
     const page = this.#clientInfo === false || input.page_url !== undefined ? {} : currentPage()
-    return this.#authed(
-      `/client/v1/conversations/${encodeURIComponent(conversationId)}/messages`,
-      this.#messageRequest({ ...input, ...page })
+    const sent = this.#messageRequest({ ...input, ...page })
+    return this.#fresh<ClientMessage>(
+      () => this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages`, sent),
+      freshMessage
     )
   }
 
@@ -494,10 +538,14 @@ export class YuvaClient {
 
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation> {
     const body: ClientRatingCreate = { rating, comment: comment?.trim() || undefined }
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/rating`, {
-      method: "POST",
-      json: body,
-    })
+    return this.#fresh<ClientConversation>(
+      () =>
+        this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/rating`, {
+          method: "POST",
+          json: body,
+        }),
+      freshConversation
+    )
   }
 
   sendTranscript(conversationId: string, email?: string): Promise<ClientTranscript> {
@@ -532,17 +580,16 @@ export class YuvaClient {
     const client_id = fields.client_id ?? randomId()
     const headers = this.#idempotency(client_id)
     if (files.length === 0)
-      return this.#authed("/client/v1/feedback", { method: "POST", headers, json: { ...fields, client_id } })
+      return this.#freshStart(() =>
+        this.#authed("/client/v1/feedback", { method: "POST", headers, json: { ...fields, client_id } })
+      )
     const scalars = Object.entries({ ...fields, client_id })
       .filter(([, value]) => value !== undefined && value !== null)
       .map(([name, value]): [string, string] => [name, String(value)])
     const boundary = `yuva-${client_id.replace(/[^\w-]/g, "").slice(0, 60)}-${client_id.length}`
     headers["Content-Type"] = `multipart/form-data; boundary=${boundary}`
-    return this.#authed("/client/v1/feedback", {
-      method: "POST",
-      headers,
-      body: multipart(scalars, files, boundary),
-    })
+    const body = multipart(scalars, files, boundary)
+    return this.#freshStart(() => this.#authed("/client/v1/feedback", { method: "POST", headers, body }))
   }
 
   get reader(): ReaderSession | null {

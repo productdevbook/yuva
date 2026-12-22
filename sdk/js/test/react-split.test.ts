@@ -1,13 +1,11 @@
 import { afterEach, beforeEach, expect, test } from "bun:test"
-import { mkdtemp, rm } from "node:fs/promises"
-import { tmpdir } from "node:os"
-import { join } from "node:path"
 import * as React from "react"
 import { act, createElement } from "react"
 import { createRoot, type Root } from "react-dom/client"
 import { ApiError, type ClientConversation, type ClientRealtimeMessage } from "../src/client/api"
 import type { YuvaClient } from "../src/client/client"
 import { useConversations, useMessages, YuvaProvider } from "../src/react"
+import { registryModule } from "./shadcn"
 
 const at = "2026-10-13T10:00:00Z"
 const split = "2026-10-13T11:00:00Z"
@@ -82,39 +80,8 @@ test("useMessages and useConversations load again when split_at changes", async 
   expect(document.querySelector("p")!.textContent).toBe(`${split} Hello`)
 })
 
-async function shadcnHook() {
-  const registry = join(import.meta.dir, "../../shadcn/registry/yuva")
-  const outdir = await mkdtemp(join(tmpdir(), "yuva-hook-"))
-  try {
-    const built = await Bun.build({
-      entrypoints: [join(registry, "hooks/use-yuva-chat.tsx")],
-      outdir,
-      target: "bun",
-      plugins: [
-        {
-          name: "registry",
-          setup(build) {
-            build.onResolve({ filter: /^react$/ }, () => ({
-              path: Bun.resolveSync("react", import.meta.dir),
-              external: true,
-            }))
-            build.onResolve({ filter: /^useyuva$/ }, () => ({
-              path: join(import.meta.dir, "../src/index.ts"),
-              external: true,
-            }))
-            build.onResolve({ filter: /^@\/lib\// }, ({ path }) => ({ path: join(registry, `${path.slice(2)}.ts`) }))
-          },
-        },
-      ],
-    })
-    return (await import(built.outputs[0]!.path)).useYuvaChat
-  } finally {
-    await rm(outdir, { recursive: true })
-  }
-}
-
 test("the shadcn chat hook loads a split conversation again once and keeps an unsent message", async () => {
-  const useYuvaChat = await shadcnHook()
+  const { useYuvaChat } = await registryModule("hooks/use-yuva-chat.tsx")
 
   const calls: string[] = []
   let bodies = ["Hello", "Another question"]

@@ -291,7 +291,8 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
         if (!comment.error) return
         comment.phase = "form"
         comment.error = ""
-        render()
+        send.textContent = t(msg`Send`)
+        send.form?.querySelector('[role="alert"]')?.remove()
       })
     comments.set(id, comment)
     return comment
@@ -417,19 +418,19 @@ export function helpApp(context: AppContext, t: Translate, root: HTMLElement): (
     return nodes
   }
 
+  function screenNodes(): Node[] {
+    if (screen.kind === "home") return homeNodes()
+    return [
+      backRow(),
+      ...(screen.kind === "collection" ? collectionNodes(screen.id) : articleNodes(screen.id, screen.search)),
+    ]
+  }
+
   function render(): void {
     if (destroyed) return
-    const nodes: Node[] = []
-    if (screen.kind === "home") nodes.push(...homeNodes())
-    else {
-      nodes.push(backRow())
-      nodes.push(
-        ...(screen.kind === "collection" ? collectionNodes(screen.id) : articleNodes(screen.id, screen.search))
-      )
-    }
     const top = drawn === screen && screen.kind === "article" ? root.scrollTop : 0
     drawn = screen
-    focus.draw(() => root.replaceChildren(...nodes))
+    focus.draw(() => root.replaceChildren(...screenNodes()))
     root.scrollTop = top
   }
 

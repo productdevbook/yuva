@@ -1099,7 +1099,9 @@ export class Chat implements PanelController {
         .then((c) => {
           this.#conversations.set(c.id, c)
           this.#syncUnread()
-          if (created) this.#replies.arrived(message)
+          const last = c.last_message
+          if (!created) this.#replies.updated(message)
+          else if (last?.id !== message.id || !last.redacted) this.#replies.arrived(message)
           this.#render()
         })
         .catch(() => undefined)

@@ -29,7 +29,7 @@ npx shadcn@latest add https://useyuva.com/r/yuva-discussions.json
 | `yuva-idea` | component | One idea with its stage, vote and replies, built on `yuva-discussion-thread`. |
 | `yuva-idea-suggest` | component | The suggest form with similar ideas while the title is typed, built on `yuva-discussion-composer`. |
 | `use-yuva-roadmap` | hook | `useRoadmap` and `useIdeas` on the discussion hooks, plus labels in `lib/yuva-roadmap-utils.ts`. |
-| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files, the details the pre-chat form asks for. |
+| `use-yuva-chat` | hook | `useYuvaChat`: session, conversations, one thread over realtime, typing, read state, sending text and files, the details the pre-chat form asks for, and what is typed and not sent yet, kept per conversation in memory (`draft`, `setDraft()`). |
 | `use-yuva-subscribe` | hook | `useYuvaSubscribe`: public lists, form subscribing and the signed-in user's subscriptions. |
 | `use-yuva-discussions` | hook | `YuvaDiscussionsProvider` and the hooks, plus labels and helpers in `lib/yuva-utils.ts`. |
 

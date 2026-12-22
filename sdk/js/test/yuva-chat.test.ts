@@ -871,8 +871,12 @@ describe("<yuva-chat> realtime", () => {
       expect(shadow(element).activeElement).toBe(email(element))
       expect(sent).toEqual([])
 
+      let blurs = 0
+      email(element)!.addEventListener("blur", () => blurs++)
       type(email(element)!, "ada@example.com")
       expect(error(element)).toBeUndefined()
+      expect(shadow(element).activeElement).toBe(email(element))
+      expect(blurs).toBe(0)
       button(element, "Send")!.click()
       expect(button(element, "Sending…")!.disabled).toBe(true)
       await until(() => status(element) === "Thank you. The team will read it.")
@@ -3195,6 +3199,7 @@ describe("<yuva-chat> realtime", () => {
     let saving: Promise<void> | undefined
     let conversations: ClientConversation[] = []
     let answered: ClientMessage[] = []
+    let answering: Promise<void> | undefined
 
     const withOffers = (offers: Offer[], chat: Partial<ClientInbox["chat"]> = {}): ClientInbox => ({
       ...inbox,
@@ -3214,6 +3219,7 @@ describe("<yuva-chat> realtime", () => {
       sent = []
       conversations = []
       answered = []
+      answering = undefined
       saving = undefined
       globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
       globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -3235,7 +3241,10 @@ describe("<yuva-chat> realtime", () => {
           sent.push(body)
           return reply(201, { ...created, message: { ...created.message, client_id: String(body.client_id) } })
         }
-        if (route.endsWith("/messages")) return reply(200, { items: answered })
+        if (route.endsWith("/messages")) {
+          await answering
+          return reply(200, { items: answered })
+        }
         if (route.endsWith("/lists")) return reply(200, { lists: [] })
         return reply(204, {})
       }) as typeof fetch
@@ -3395,6 +3404,31 @@ describe("<yuva-chat> realtime", () => {
       })
       expect(element.unread).toBe(0)
       expect(said(element)).toEqual(["Questions about a plan?", "Yes please"])
+    })
+
+    test("an answer redacted while its history loads stays redacted", async () => {
+      settings = () => withOffers([offer("p1", { text: "Questions about a plan?" })])
+      const element = await visit()
+      click(element, "open")
+      await until(() => said(element).length > 0)
+      answered = [message("m1", "Yes please", "contact")]
+      let answer = () => {}
+      answering = new Promise((resolve) => (answer = resolve))
+      const textarea = panel(element).querySelector("textarea")!
+      textarea.value = "Yes please"
+      textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+      await until(() => requests.includes("GET /client/v1/conversations/c1/messages") && sockets.length > 0)
+      sockets.at(-1)!.receive({
+        id: 1,
+        type: "message.redacted",
+        conversation_id: "c1",
+        created_at: at,
+        data: { ...message("m1", "", "contact"), redacted: true },
+      })
+      answer()
+      await settled()
+      expect(said(element)).not.toContain("Yes please")
+      expect(panel(element).textContent).toContain("This message was removed")
     })
 
     test("a page load keeps the message being answered, and Home drops it", async () => {
