@@ -4859,7 +4859,8 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
       `Conversation` carries `idea` (`id`, `title`, `stage`) when linked.
     - Replies: `POST /v1/discussions/{id}/linked-replies` and `GET …/linked-replies/{replyId}`, the
       incident schemas made shared (`LinkedReplyCreate`, `LinkedReply`, `LinkedReplyTarget`).
-  - **Client**, for `chat` keys:
+  - **Client**, for `chat` and `app` keys (an `app` key needs no `Origin` and reads ideas only: a page
+    thread is `404 not_found`, and page ratings and reader tokens stay `chat` only):
     - `GET /client/v1/channels/{channel_key}/roadmap` returns the board: name, description, URL,
       `suggestions` and counts per public stage.
     - The existing `GET …/discussions` and `…/discussions/{id}` take `kind=idea` with `stage`, `sort`
@@ -5013,8 +5014,13 @@ posts, votes, follows, moderation, reader accounts, rendering and notifications 
   `roadmap:stage`, and it answers `409 confirm_mismatch` unless `confirm_linked` equals the
   `would_change` count for that stage), resource `yuva://roadmap/{board_id}`, prompt
   `link_feedback_to_ideas`; `list_feedback` takes `without_idea`. Idea text is under `customer_content`.
-- **Not in M21.** Merging duplicate ideas, a `<yuva-roadmap>` web component, the roadmap in the Swift and
-  Kotlin SDKs, own domains, and private boards visible to signed-in customers.
+- **Not in M21.** Merging duplicate ideas, a `<yuva-roadmap>` web component, own domains, and
+  private boards visible to signed-in customers.
+- **In apps (M51).** M21 left the roadmap out of the Swift and Kotlin SDKs, and the client reads refused an
+  `app` key. Reversed: `ClientInbox.roadmap` was already sent to app sessions, so an app was told of a board
+  it could not read. The three reads now take an `app` key; the SDK screens are in
+  `docs/specs/m51-mobile-sdks.md`. Writing needs a session with an identity token
+  (`403 sign_in_required` otherwise), since the SDKs have no reader sign-in window.
 - **Order of work.**
   Each step is one agent. Changes to the contract, the migration and permissions go through
   `/code-review` before commit.
@@ -5255,8 +5261,10 @@ appear in help search. Writing, rendering and translating are M20's.
   `announce_updates` to the chat channel settings. Add `/changelog/{slug}` to the API surfaces table.
   Under "Images", say entries keep their images.
 - **Not in M22.** Reactions or comments on entries, per-contact read state on the server, linking entries
-  to shipped ideas, What's new screens in the Swift and Kotlin SDKs, own domains, and mailing without the
-  broadcast composer.
+  to shipped ideas, own domains, and mailing without the broadcast composer.
+- **In apps (M51).** M22 left What's new screens out of the Swift and Kotlin SDKs. Reversed:
+  `ClientInbox.whats_new` and both client reads already serve `app` keys, so only the screens are missing;
+  they are in `docs/specs/m51-mobile-sdks.md`.
 - **As built (steps 1 and 2).** Where the build differs from the text above, this wins.
   - **Contract.** `renderMarkdown` at `POST /v1/markdown/render` is new and shared (any member, key with
     `help:write` or `changelog:write`); `renderHelpMarkdown` stays because the panel uses it. The

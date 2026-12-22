@@ -12958,14 +12958,17 @@ export interface paths {
          *     title search (at most 200 characters, 30 a minute per address and channel). It answers
          *     `404 roadmap_off` without a public board, whatever the channel's `discussions` setting.
          *
+         *     An `app` channel's key reads ideas only and needs no origin; without `kind=idea` it answers
+         *     `404 not_found`, since apps have no pages.
+         *
          *     Authors are shown by display name and initials only. Without `Authorization` the answer may
          *     be cached for a minute (`Cache-Control: public, max-age=60`). With a reader token or a contact
          *     session of this channel the caller's own threads still waiting for a member are included and
          *     `mine`, `voted` and `following` are filled in; that answer is not cached (`private, no-store`).
          *     An unknown or expired token answers `401`.
          *
-         *     Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
-         *     Rate limited per IP address (`429 rate_limited`). An `app` channel's key answers `404`.
+         *     For a `chat` channel, browsers must call from one of its allowed origins
+         *     (`403 origin_not_allowed`). Rate limited per IP address (`429 rate_limited`).
          */
         get: operations["listClientDiscussions"];
         put?: never;
@@ -12990,7 +12993,9 @@ export interface paths {
          *     replies: the accepted answer first, then oldest first; replies to replies carry
          *     `parent_post_id`. Deleted posts that still have replies stay as `deleted: true` without a
          *     body. Caching, authentication and errors as for the list; with a token the caller's own
-         *     pending posts (and their own pending thread) are included.
+         *     pending posts (and their own pending thread) are included. An `app` channel's key reads ideas
+         *     only; a page thread answers it `404`. An idea answers `404 roadmap_off` while its board is not
+         *     public.
          */
         get: operations["getClientDiscussion"];
         put?: never;
@@ -13059,15 +13064,15 @@ export interface paths {
         };
         /**
          * The inbox's roadmap board
-         * @description The public roadmap board of the inbox of a `chat` channel, without a session: its name,
+         * @description The public roadmap board of the inbox of a `chat` or `app` channel, without a session: its name,
          *     description, public URL, whether and how readers may suggest ideas, and how many ideas sit in
          *     each public stage (`closed` ideas are not listed publicly). Read the ideas with
          *     `listClientDiscussions` and `kind=idea`. Nothing is created.
          *
-         *     Browsers must call from one of the channel's allowed origins (`403 origin_not_allowed`).
+         *     For a `chat` channel, browsers must call from one of its allowed origins
+         *     (`403 origin_not_allowed`); an `app` channel's key needs no origin.
          *     `404 roadmap_off` when the inbox has no public board (also on a server with
-         *     `YUVA_ROADMAP=off`) and for an `app` channel's key. Rate limited per IP address
-         *     (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
+         *     `YUVA_ROADMAP=off`). Rate limited per IP address (`429 rate_limited`). Sent with `Cache-Control: public, max-age=60`.
          */
         get: operations["getClientRoadmap"];
         put?: never;

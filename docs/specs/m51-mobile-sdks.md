@@ -12,11 +12,10 @@ code and used as is.
 1. The badge counts unread conversations, as the widget's `unread` does, not unread messages. The server
    counts them in one request **[Exists]**, so an app does not page through every conversation; the SDKs'
    `unread` is **[New]**.
-2. **[Change]** The roadmap reads accept an `app` channel's key. Reason: `ClientInbox.roadmap` is already sent
-   to app sessions, but the three reads answer `404` for an app key, so an app cannot show what it is told
-   exists. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
-   "What's new screens in the Swift and Kotlin SDKs" in "Not in M22" is reversed too. Both notes are edited in
-   the commit that does it.
+2. **[Exists]** The roadmap reads accept an `app` channel's key. Reason: `ClientInbox.roadmap` was already sent
+   to app sessions, but the three reads answered `404` for an app key, so an app could not show what it was told
+   existed. This reverses "Not in M21: the roadmap in the Swift and Kotlin SDKs" in `docs/architecture.md`, and
+   "What's new screens in the Swift and Kotlin SDKs" in "Not in M22" is reversed too. Both notes say so.
 3. **[Change]** `ask_email_offline` becomes a setting of `app` channels. Reason: it is stored for them, always
    `true`, and no API, MCP tool or panel control can turn it off. Harmless while no app screen asked; not once
    the SDKs ask.
@@ -60,7 +59,7 @@ As built: `GetClientUnread` in `api/internal/api/client_conversations.go` runs `
 are the same; `chat.sql` has no second one. As with every contact request, a session not used for a while has
 its last use and expiry moved.
 
-### Roadmap reads for app channels [Change]
+### Roadmap reads for app channels [Exists]
 
 - `GET /client/v1/channels/{channel_key}/roadmap`
 - `GET /client/v1/channels/{channel_key}/discussions?kind=idea` (`stage`, `q`, `sort`, `cursor`, `limit`)
@@ -82,7 +81,17 @@ Writes already work for an app session **[Exists]**, under the session's inbox:
 | `POST /client/v1/discussions/{id}/posts`, `Idempotency-Key` | `403 sign_in_required`; `403 discussion_locked` `the thread is locked`; `404 not_found` `no such discussion` |
 | `PUT`, `DELETE /client/v1/discussion-posts/{postId}/vote` | `403 sign_in_required`; `403 forbidden` `you cannot vote for your own post`; `409 idea_closed` `this idea is shipped or closed and takes no new votes` |
 
-The implementer confirms with a test that an anonymous app session gets `sign_in_required` on votes too.
+An anonymous app session gets `sign_in_required` on votes too.
+
+As built: `discussionChannel` in `api/internal/api/discussions_client.go` takes both kinds of key, and
+`pageDiscussionsOn` keeps page threads from an app key.
+
+- With `YUVA_ROADMAP=off` the idea list says `this inbox has no public roadmap board` like the other two reads,
+  also to a chat key; before it said `roadmap boards are off on this server`.
+- A reply by an app session to an idea that is gone answered `403 discussions_off`; it is `404 not_found` as in
+  the table now. A chat session on a channel with discussions off still gets `403 discussions_off`.
+- Identified users publish at once, so waiting posts are those of a contact marked as spam, or ones the same
+  contact wrote elsewhere before (as a reader on a page).
 
 ### App channel e-mail setting [Change]
 
