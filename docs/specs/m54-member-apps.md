@@ -34,8 +34,8 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[Exists]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
-  As built: `apps/ios` (#369) and `apps/android` (#374) sign in and hold the workspaces; the rest of the screens
-  is **[New]** where nothing else is said.
+  As built: `apps/ios` (#369) and `apps/android` (#374) sign in and hold the workspaces, and
+  `apps/android` reads their conversations live (#375); the rest of the screens is **[New]** where nothing else is said.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -251,13 +251,19 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   `invalid_grant` and shows "You were signed out"; the workspace is removed on `not_a_member` or when `GET /v1/me`
   no longer lists the membership the token is for. While the operator has the apps off, the workspace says so and
   keeps its tokens. Signing out without a connection takes the workspace off the device at once; the refresh
-  token waits in the Keychain or the encrypted store until `/oauth/revoke` answers. Until the inbox (#370) a workspace opens on its
-  unread count and who is signed in.
-- **Inbox:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox filter; search; pull to refresh;
+  token waits in the Keychain or the encrypted store until `/oauth/revoke` answers. A workspace opens on its
+  inbox (iOS #370, Android #375); on Android who is signed in and "Sign out" are behind the account button.
+- **Inbox** (Android **[Exists]**, #375, but for the swipes)**:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox filter; search; pull to refresh;
   swipe to close, snooze, assign. Agents see only their inboxes **[Exists]**.
-- **Conversation:** timeline with messages, notes, events, typing and who else is viewing;
+  As built on Android: Mine and Unassigned show open conversations, like the counts beside them, and Unassigned leaves
+  out automatic mail; All is open and pending; Starred is any status. A search looks in every status, within the inbox
+  filter. A list that failed loads again when the live connection is back.
+- **Conversation** (Android **[Exists]**, #375)**:** timeline with messages, notes, events, typing and who else is viewing;
   attachments; e-mail HTML in a web view with scripts off, remote content blocked until "Load
   images", links opening in the browser. `404` shows "This conversation is gone".
+  As built on Android: the web view has no JavaScript, storage or file access; the page's policy and the web view both
+  refuse other servers, and "Load images" lets only pictures through. HTML, SVG and unknown files are offered to
+  share, never shown. A merged conversation offers the one it went to.
 - **Composer:** reply or note, mentions, canned replies, signature, attachments from camera, photos
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
   server's `detail`. Delegates who only read get no composer.
@@ -267,7 +273,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
 - **Actions:** assign (member, team), status, snooze, priority, labels, spam. No trash, merge,
   delete or export.
 - **Contact:** details, earlier conversations, notes; edit name and attributes.
-- **Activity:** feed and mentions with read, snooze, done.
+- **Activity** (Android **[Exists]**, #375)**:** feed and mentions with read, snooze, done.
 - **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
@@ -275,8 +281,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
-- **Large screens:** list and detail side by side on iPad, tablets and unfolded phones. Android **[Exists]** (#374)
-  for the workspaces: from 600 dp.
+- **Large screens:** list and detail side by side on iPad, tablets and unfolded phones. Android **[Exists]** (#374,
+  #375): from 600 dp.
 
 ## Data on the device
 
@@ -300,7 +306,7 @@ deletion and inbox access events purge what they name; `410 cursor_expired` or `
 
 **[Exists]** One socket for the workspace on screen, with the bearer token, `viewing` frames and
 `last_event_id`; the server closes it when the access token expires, so the app refreshes and
-reconnects. Entering the background sends `viewing: null` and closes it. No new realtime event or
+reconnects. Entering the background sends `viewing: null` and closes it (Android **[Exists]**, #375). No new realtime event or
 webhook: devices and grants are private to the person.
 
 ## Panel
@@ -336,7 +342,8 @@ webhook: devices and grants are private to the person.
   builds both (`apps-ios`, `apps-android` jobs, path-filtered). **[Exists]** for sign-in and refresh on iOS
   (`apps/ios/YuvaTests`, #369) and Android (`apps/android/app/src/test`, #374): requests sharing one refresh, a lost
   answer, revocation, SSO, the Keychain or the encrypted store. The Keystore itself is tested on an emulator
-  (`src/androidTest`), not in CI.
+  (`src/androidTest`), not in CI. Reading on Android (#375): values of a later server, the mail page's policy, paging,
+  live changes, reconnecting, lost access.
 
 ## Docs
 

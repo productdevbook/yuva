@@ -13,10 +13,15 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 
-class Answer(val status: Int, val body: String)
+class Answer(val status: Int, val bytes: ByteArray) {
+    constructor(status: Int, body: String) : this(status, body.toByteArray())
+
+    val body: String get() = bytes.decodeToString()
+}
 
 interface Transport {
     suspend fun send(request: Request): Answer
+    suspend fun connect(request: Request): Socket
 }
 
 class HttpTransport : Transport {
@@ -31,11 +36,16 @@ class HttpTransport : Transport {
     // A request that carries a token or a code is never sent on to another address.
     private val plain = client.newBuilder().followRedirects(true).build()
 
+    // A ping that is not answered ends a connection that broke without a word.
+    private val live = client.newBuilder().pingInterval(PING).build()
+
     override suspend fun send(request: Request): Answer {
         val isPlain = request.method == "GET" && request.header("Authorization") == null
         val response = (if (isPlain) plain else client).newCall(request).await()
-        return withContext(Dispatchers.IO) { response.use { Answer(it.code, it.body.string()) } }
+        return withContext(Dispatchers.IO) { response.use { Answer(it.code, it.body.bytes()) } }
     }
+
+    override suspend fun connect(request: Request): Socket = OpenSocket.open(live, request)
 
     private suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
         continuation.invokeOnCancellation { cancel() }
@@ -49,5 +59,6 @@ class HttpTransport : Transport {
 
     private companion object {
         val TIMEOUT: Duration = Duration.ofSeconds(15)
+        val PING: Duration = Duration.ofSeconds(30)
     }
 }
