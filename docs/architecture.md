@@ -2063,6 +2063,17 @@ inline thread inside a product's own panel.
   attachments in one temporary directory per channel and delete it, with the images in memory, at `signOut()`
   and when `identify()` starts a session for another user.
 - `sdk/kotlin`: the same for Android, Compose UI.
+- Unsent messages (`client.outbox` in both): the screens store a message before sending it and keep it until it is
+  sent or the user deletes it. It always goes with the `client_id` it was stored with, so the server stores it
+  once, in order within a conversation. Network errors, timeouts, `429` and `5xx` are retried with backoff while
+  the app runs; there is no background task. Queue and composer drafts sit in one private directory per channel,
+  outside backups, that names its user: `signOut()` and another user's token delete it, and a message is never
+  sent with another user's session.
+- Help center (both): `YuvaHelpView` and the client's help calls use the public
+  `/client/v1/channels/{channel_key}/help` endpoints without a session, so reading creates no contact. Article HTML
+  is shown in a system web view with JavaScript off, and its links open in the browser. A thread started from an
+  article sends its `help_article_id`. A message's article cards open in the app, or their public page when the
+  inbox has no published center.
 - The apps talk to `/client/v1` with the public key of an `app` channel: like a chat key it starts
   contact sessions and can be rotated, anonymous use is off unless the channel allows it, and the
   channel lists the platforms it ships on. Native apps send no `Origin`, so app keys are not tied to

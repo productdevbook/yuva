@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Dit type bestand kan niet worden verzonden.</string>
     <string name="yuva_error_generic">Er is iets misgegaan.</string>
     <string name="yuva_error_network">Geen verbinding. Controleer je internet en probeer het opnieuw.</string>
+    <string name="yuva_error_outbox_full">Er wachten te veel berichten op verzending.</string>
     <string name="yuva_error_retry">Opnieuw proberen</string>
     <string name="yuva_feedback_allow_email">Antwoord mij ook per e-mail</string>
     <string name="yuva_feedback_cancel">Annuleren</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Opent de statuspagina</string>
     <string name="yuva_status_closed">Gesloten</string>
     <string name="yuva_thread_attach">Afbeelding toevoegen</string>
-    <string name="yuva_thread_failed">Niet verzonden. Tik om opnieuw te proberen.</string>
+    <string name="yuva_thread_not_sent">Niet verzonden</string>
+    <string name="yuva_thread_waiting">Wacht op verzending</string>
+    <string name="yuva_thread_delete">Verwijderen</string>
     <string name="yuva_thread_placeholder">Schrijf een bericht…</string>
     <string name="yuva_thread_seen">Gezien</string>
     <string name="yuva_thread_send">Verstuur</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s verwijderen</string>
     <string name="yuva_attachment_too_many">U kunt maximaal %1$d bestanden bijvoegen.</string>
     <string name="yuva_feedback_attachment">Bijlage</string>
+    <string name="yuva_help_title">Helpcentrum</string>
+    <string name="yuva_help_search">Zoek hulp</string>
+    <string name="yuva_help_popular">Populaire artikelen</string>
+    <string name="yuva_help_message_us">Stuur ons een bericht</string>
+    <string name="yuva_help_still_stuck">Nog steeds vast?</string>
+    <string name="yuva_help_no_results">Geen artikelen gevonden.</string>
+    <string name="yuva_help_helpful">Was dit nuttig?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nee</string>
+    <string name="yuva_help_thanks">Bedankt voor je feedback</string>
+    <string name="yuva_help_related">Gerelateerde artikelen</string>
+    <string name="yuva_help_loading">Laden…</string>
+    <string name="yuva_help_failed">Laden mislukt. Probeer het opnieuw.</string>
+    <string name="yuva_help_gone">Dit artikel is niet meer beschikbaar.</string>
 </resources>
