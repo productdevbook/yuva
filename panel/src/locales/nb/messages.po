@@ -1320,6 +1320,10 @@ msgstr "{n} venter på kunden"
 msgid "{name} · no longer exists"
 msgstr "{name} · finnes ikke lenger"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} har allerede sendt et svar fra dette AI-utkastet."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} regnes alltid som åpen; chatvinduet sier aldri at du er borte."
@@ -2704,6 +2708,10 @@ msgstr "Et svar fra {client} venter i samtalen slik"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Et svar kunne ikke leveres"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Et svar fra dette AI-utkastet er allerede sendt."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24908,6 +24916,10 @@ msgstr "Denne adressen kan ikke leveres til. Fjern den i kontaktinformasjonen, e
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Denne adressen meldte seg av denne listen. Bare personen kan komme tilbake: velg «Send dem en bekreftelses-e-post» for å spørre."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Dette AI-utkastet ble forkastet eller erstattet."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Dette fjerner deg også fra alle arbeidsområder du tilhører. Innleggene dine blir værende, vist som fra en slettet leser."
@@ -28801,6 +28813,11 @@ msgstr "Teamet ditt logger inn på Yuva gjennom identitetsleverandøren til firm
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Teamets vurdering"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Teksten din er beholdt. Send på nytt for å sende den som ditt eget svar."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

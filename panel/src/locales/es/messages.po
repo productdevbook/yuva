@@ -1320,6 +1320,10 @@ msgstr "{n} esperando al cliente"
 msgid "{name} · no longer exists"
 msgstr "{name} · ya no existe"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} ya envió una respuesta a partir de este borrador de IA."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} cuenta siempre como abierto; la ventana de chat nunca indica que estás ausente."
@@ -2704,6 +2708,10 @@ msgstr "Una respuesta que escribe {client} espera en la conversación así"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "No se pudo entregar una respuesta"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Ya se envió una respuesta a partir de este borrador de IA."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24908,6 +24916,10 @@ msgstr "Esta dirección no se puede entregar. Bórrala en los datos del contacto
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Esta dirección se dio de baja de esta lista. Solo la persona puede volver: elige «Enviarles un correo de confirmación» para preguntarle."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Este borrador de IA se descartó o se sustituyó."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Esto también te quita de todos los espacios de trabajo a los que perteneces. Tus publicaciones se quedan, mostradas como de un lector eliminado."
@@ -28801,6 +28813,11 @@ msgstr "Tu equipo inicia sesión en Yuva a través del proveedor de identidad de
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "Valoración de tu equipo"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Tu texto se conserva. Vuelve a enviarlo para que salga como respuesta tuya."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

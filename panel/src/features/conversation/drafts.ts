@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react"
 
+import type { Source } from "@/features/conversation/ai/source"
 import type { Taken } from "@/features/conversation/ai/taken"
 import type { DesignPick } from "@/features/conversation/design"
 import type { HelpPick } from "@/features/conversation/composer/fields"
@@ -21,6 +22,7 @@ type ReplyDraft = {
   design?: DesignPick
   from?: string
   taken?: Taken[]
+  source?: Source
   savedId?: string
   stored?: boolean
 }

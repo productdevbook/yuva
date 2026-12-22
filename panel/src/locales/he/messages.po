@@ -1320,6 +1320,10 @@ msgstr "{n} ממתינות ללקוח"
 msgid "{name} · no longer exists"
 msgstr "{name} · כבר לא קיים"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "כבר נשלחה תשובה מטיוטת ה-AI הזו על ידי {name}."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} נחשב תמיד כפתוח; חלון הצ׳אט אף פעם לא אומר שאינך זמין."
@@ -2704,6 +2708,10 @@ msgstr "כך תשובה ש-{client} כותב ממתינה בשיחה"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "לא ניתן היה למסור תשובה"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "כבר נשלחה תשובה מטיוטת ה-AI הזו."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24908,6 +24916,10 @@ msgstr "הכתובת הזאת אינה ניתנת למסירה. נקה אותה 
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "הכתובת הזאת הסירה את עצמה מהרשימה הזאת. רק האדם יכול לחזור: בחר „שלח להם אימייל אישור” כדי לשאול אותו."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "טיוטת ה-AI הזו בוטלה או הוחלפה."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "זה מסיר אותך גם מכל סביבת עבודה ששייכת אליה. הפוסטים שלך נשארים, ומוצגים כאילו מקורא שנמחק."
@@ -28801,6 +28813,11 @@ msgstr "הצוות שלכם מתחבר ל-Yuva דרך ספק הזהויות של
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "הערכת הצוות שלכם"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "הטקסט שלך נשמר. שליחה נוספת תשלח אותו כתשובה שלך."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

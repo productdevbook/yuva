@@ -1320,6 +1320,10 @@ msgstr "{n} కస్టమర్ కోసం వేచి ఉన్నాయ�
 msgid "{name} · no longer exists"
 msgstr "{name} · ఇప్పుడు లేదు"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} ఈ AI డ్రాఫ్ట్ నుండి ఇప్పటికే జవాబు పంపారు."
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} ఎల్లప్పుడూ తెరిచి ఉన్నట్లు లెక్కించబడుతుంది; చాట్ విండో మీరు దూరంగా ఉన్నారని ఎప్పుడూ చెప్పదు."
@@ -2704,6 +2708,10 @@ msgstr "{client} రాసిన జవాబు సంభాషణలో ఇల
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "ఒక జవాబును చేరవేయలేకపోయాం"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "ఈ AI డ్రాఫ్ట్ నుండి ఇప్పటికే ఒక జవాబు పంపబడింది."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -24908,6 +24916,10 @@ msgstr "ఈ చిరునామాకు డెలివరీ కాదు. �
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "ఈ చిరునామా ఈ లిస్ట్ నుండి అన్‌సబ్‌స్క్రైబ్ చేసింది. వ్యక్తి మాత్రమే తిరిగి రాగలరు: వారిని అడగడానికి “వారికి నిర్ధారణ మెయిల్ చేయండి” ఎంచుకోండి."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "ఈ AI డ్రాఫ్ట్ తీసివేయబడింది లేదా మార్చబడింది."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "ఇది మీరు సభ్యులుగా ఉన్న ప్రతి వర్క్‌స్పేస్ నుండి కూడా మిమ్మల్ని తొలగిస్తుంది. మీ పోస్ట్‌లు ఉంటాయి, తొలగించిన పాఠకుని నుండి అన్నట్లు చూపబడతాయి."
@@ -28801,6 +28813,11 @@ msgstr "మీ బృందం మీ కంపెనీ ఐడెంటిట�
 #: src/features/settings/ai/Questions.tsx
 msgid "Your team’s verdict"
 msgstr "మీ బృందం అభిప్రాయం"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "మీ వచనం అలాగే ఉంది. దాన్ని మీ సొంత జవాబుగా పంపడానికి మళ్లీ పంపండి."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

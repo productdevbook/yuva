@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react"
 import type { DesignPick } from "@/features/conversation/design"
 import { clearSendFailure } from "@/features/conversation/outbox"
 import { readDraft, writeDraft } from "@/features/conversation/drafts"
+import type { Source } from "@/features/conversation/ai/source"
 import { followEdit, takenAt, withoutDrafts, type Taken } from "@/features/conversation/ai/taken"
 import type { MacroPick } from "@/features/conversation/macros"
 import type { SavedFile } from "@/lib/api"
@@ -22,6 +23,7 @@ export type Fields = {
   cc?: string[]
   bcc: string[]
   taken: Taken[]
+  source?: Source
   unsigned: boolean
 }
 
@@ -37,6 +39,7 @@ export const EMPTY: Omit<Fields, "mode"> = {
   cc: undefined,
   bcc: [],
   taken: [],
+  source: undefined,
   unsigned: false,
 }
 
@@ -58,7 +61,8 @@ type Patch = Partial<Fields> | ((f: Fields) => Partial<Fields>)
 
 export function patched(f: Fields, patch: Patch): Fields {
   const change = typeof patch === "function" ? patch(f) : patch
-  const next = { ...f, ...change }
+  const all = { ...f, ...change }
+  const next = all.body.trim() ? all : { ...all, source: undefined }
   return change.taken ? next : { ...next, taken: followEdit(f.taken, f.body, next.body) }
 }
 
@@ -86,7 +90,7 @@ export function useKeptFields(
 ) {
   useEffect(() => {
     if (paused) return
-    const { mode, body, files, savedFiles, articles, macro, to, cc, bcc, design, from, taken } = fields
+    const { mode, body, files, savedFiles, articles, macro, to, cc, bcc, design, from, taken, source } = fields
     writeDraft(
       key,
       {
@@ -102,11 +106,13 @@ export function useKeptFields(
         design,
         from: from ?? undefined,
         taken,
+        source,
       },
       reloads
         ? {
             mode,
             ...withoutDrafts(body, taken, gone),
+            source: gone.some((x) => x.id === source?.id) ? undefined : source,
             to,
             cc,
             bcc,

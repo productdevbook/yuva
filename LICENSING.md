@@ -6,6 +6,7 @@ in your own apps carry no copyleft obligations.
 | Path | License | Why |
 |---|---|---|
 | everything not listed below (`api/`, `web/`, `edge/`, `deploy/`, `docs/`) | [AGPL-3.0-only](LICENSE) | The server and agent panel. If you run a modified Yuva as a network service, you must offer its source to its users. |
+| `apps/` (the member apps for iOS and Android) | [AGPL-3.0-only](LICENSE) | Members' inbox on their phones. Store builds are published by the copyright holder under the sublicensing right of the [CLA](CLA.md); a build of your own stays under the AGPL. |
 | `sdk/` (web widget, shadcn registry, Swift, Kotlin, Go helpers) | [MIT](sdk/LICENSE) | These ship inside your own websites and apps, including App Store and Play builds. |
 | `openapi/` | [MIT](openapi/LICENSE) | Anyone may generate clients from the API contract. |
 | `examples/` | [MIT](examples/LICENSE) | Copy the examples into your own code freely. |
