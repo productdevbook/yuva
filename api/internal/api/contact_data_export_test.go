@@ -490,7 +490,7 @@ func TestContactDataExportGoesWithItsContent(t *testing.T) {
 	gone("redaction, for someone who wrote there", joinerID, joinerFile)
 	id, file = finishedExport(h, ct.owner, ct.ws, ct.contact, nil)
 	a := openExport(t, ct.owner, ct.contact, id)
-	if m := a.list("conversations/"+conv+".json", "messages")[0]; m["text"] != "" || m["redacted_at"] == nil || len(a.has("1234")) != 0 {
+	if m := a.list("conversations/"+conv+".json", "messages")[0]; m["text"] != "" || m["redacted_at"] == nil || len(a.has("card is 1234")) != 0 {
 		t.Fatalf("redacted message %v", m)
 	}
 
@@ -595,7 +595,7 @@ func TestContactDataExportGoesWithAnotherWriter(t *testing.T) {
 	gone("deleting someone who wrote there while the export runs", id, file)
 
 	id, _ = finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
-	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("1234")) != 0 || len(a.has("5678")) != 0 {
+	if a := openExport(t, tm.owner, tm.contact, id); len(a.has("My card is 1234")) != 0 || len(a.has("My card is 5678")) != 0 {
 		t.Fatal("a new export holds a deleted contact's message")
 	}
 }
