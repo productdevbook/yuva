@@ -34,6 +34,10 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 
 Return `null` for anonymous visitors. Call it again after sign-in, and `signOut()` after sign-out.
 
+In React and Nuxt, pass the function as `identityToken`. A new function in a later render does not restart the
+chat; changing it to `null` signs the visitor out. When another user can sign in without that step, give
+`<YuvaChat>` the user's id as its `key`.
+
 ## 4. Your own button
 
 `launcher="hidden"` removes the floating launcher. Open the chat from anything on your page:

@@ -373,7 +373,9 @@ follow realtime events. Start a new conversation with `client.startConversation(
 
 `<YuvaChat>` renders the `<yuva-chat>` element and needs no provider. Props are the attributes in camelCase
 (`channel`, `server`, `layout`, `launcher`, `theme`, `open`, `locale`, `dir`, `identityToken`), events are `onOpen`,
-`onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`:
+`onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`. `identityToken` may be an inline function: the
+latest one is called when a token is needed, and a new one does not restart the chat. Changing it to `null` signs
+out; use `key={user.id}` when the user can change without that:
 
 ```tsx
 import { useRef } from "react";

@@ -17,6 +17,7 @@ import type { ClientChangelog, ClientConversation, ClientHelp, ClientMessage, Cl
 import type { Help, IdentityTokenSource, MessageInput, YuvaClient } from "./client/client"
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "./docs"
 import type { YuvaChatElement } from "./element"
+import { followIdentity } from "./identity"
 import type { ChatConversationDetail, ComposeOptions, LauncherMode, Layout, Theme } from "./types"
 import type { SubscribeDetail, SubscribeErrorDetail } from "./subscribe"
 import type { ReaderProfile } from "./client/api"
@@ -426,10 +427,13 @@ function useYuvaElement(
   const [element, setElement] = useState<HTMLElement | null>(null)
   const latest = useRef(handlers)
   const loader = useRef(load)
+  const { channel, server, locale, dir, identityToken, className, style } = props
+  const latestToken = useRef(identityToken)
+  const follow = useRef<ReturnType<typeof followIdentity> | null>(null)
   useEffect(() => {
     latest.current = handlers
+    latestToken.current = identityToken
   })
-  const { channel, server, locale, dir, identityToken, className, style } = props
 
   useEffect(() => {
     void loader.current()
@@ -454,19 +458,12 @@ function useYuvaElement(
     }
   }, [element, attributes])
 
+  const tokenKind = identityToken ? typeof identityToken : "none"
   useEffect(() => {
-    if (!element || typeof identityToken !== "function") return
-    let current = true
-    void customElements.whenDefined(tag).then(() => {
-      if (current)
-        (element as HTMLElement & { setIdentityToken(source: IdentityTokenSource | null): void }).setIdentityToken(
-          identityToken
-        )
-    })
-    return () => {
-      current = false
-    }
-  }, [element, tag, identityToken])
+    if (!element) return
+    follow.current ??= followIdentity(tag, () => latestToken.current)
+    void follow.current(element)
+  }, [element, tag, tokenKind])
 
   const events = Object.keys(handlers).join(" ")
   useEffect(() => {

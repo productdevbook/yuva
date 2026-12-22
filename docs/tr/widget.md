@@ -35,6 +35,10 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Anonim ziyaretçiler için `null` döndürün. Giriş yapıldıktan sonra yeniden çağırın, çıkış yapıldıktan
 sonra `signOut()` çağırın.
 
+React ve Nuxt'ta fonksiyonu `identityToken` olarak verin. Sonraki bir render'da gelen yeni fonksiyon sohbeti yeniden
+başlatmaz; değeri `null` yapmak ziyaretçinin oturumunu kapatır. Arada bu adım olmadan başka bir kullanıcı giriş
+yapabiliyorsa `<YuvaChat>` bileşenine `key` olarak kullanıcının kimliğini verin.
+
 ## 4. Kendi düğmeniz
 
 `launcher="hidden"` yüzen düğmeyi kaldırır. Sohbeti sayfanızdaki herhangi bir şeyden açın:

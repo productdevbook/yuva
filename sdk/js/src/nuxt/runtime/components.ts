@@ -1,6 +1,7 @@
 import { defineComponent, h, onMounted, ref, watch, type PropType } from "vue"
 import { useRuntimeConfig } from "#imports"
 import type { YuvaChatElement } from "../../element"
+import { followIdentity } from "../../identity"
 import type {
   ChatConversationDetail,
   ComposeOptions,
@@ -12,8 +13,6 @@ import type {
 import type { DiscussionDetailEvent, DiscussionPostDetail, PageFeedbackDetail, PageRatingDetail } from "../../docs"
 import type { ReaderProfile } from "../../client/api"
 import type { SubscribeDetail, SubscribeErrorDetail } from "../../subscribe"
-
-type Tokened = HTMLElement & { setIdentityToken(source: IdentityTokenSource | null): void }
 
 const shared = {
   channel: String,
@@ -65,17 +64,18 @@ function setup(
   listeners: Record<string, (event: Event) => void>
 ) {
   const config = useRuntimeConfig().public.yuva
-  const element = ref<Tokened | null>(null)
+  const element = ref<HTMLElement | null>(null)
   const route = config?.identity ? identityRoute(config.identity) : undefined
+
+  const token = () => (props.identityToken === undefined ? route : props.identityToken)
+  const follow = followIdentity(tag, token)
 
   onMounted(() => {
     void load()
     watch(
-      () => (props.identityToken === undefined ? route : props.identityToken),
-      (source) => {
-        const target = element.value
-        if (!target || typeof source !== "function") return
-        void customElements.whenDefined(tag).then(() => target.setIdentityToken(source))
+      () => (token() ? typeof token() : "none"),
+      () => {
+        if (element.value) void follow(element.value)
       },
       { immediate: true }
     )

@@ -210,8 +210,8 @@ also when it is set after the page load. `Escape` clears a filled search field b
 
 ### 4.2 Staying open across pages **[Exists]**
 
-`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts, suggest_off}`, drafts by conversation id or
-`new`, text only, at most 65,536 characters each. Restored after a load: open state and view
+`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts, prefill, suggest_off}`, drafts by conversation id or
+`new`, text only, at most 65,536 characters each; `prefill` is a `compose` text the visitor has not touched. Restored after a load: open state and view
 (a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()` or a
 different identity subject. Without storage nothing is restored. The embedded
 layout restores view and draft, not focus.
@@ -334,6 +334,8 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
 - **[Exists]** `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt`: `launcher`, the events, and `open`, `close`,
   `compose` through a ref (also `element`). Both take `theme` (4.8). As built: a prop that becomes
   undefined removes its attribute, and a `channel` set after the element is on the page starts the chat as one present from the beginning does.
+  An `identityToken` function is read through its latest value, so a new one does not restart the chat; one that
+  becomes null signs out. Another user without that step needs a new `key`.
 - **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
   unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
   `createYuvaClient({locale})`.

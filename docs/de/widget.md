@@ -37,6 +37,10 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Geben Sie für anonyme Besucher `null` zurück. Rufen Sie die Methode nach der Anmeldung erneut auf und
 nach der Abmeldung `signOut()`.
 
+In React und Nuxt übergeben Sie die Funktion als `identityToken`. Eine neue Funktion in einem späteren Rendering
+startet den Chat nicht neu; der Wechsel zu `null` meldet den Besucher ab. Kann sich ohne diesen Schritt ein anderer
+Nutzer anmelden, geben Sie `<YuvaChat>` die ID des Nutzers als `key`.
+
 ## 4. Ihre eigene Schaltfläche
 
 `launcher="hidden"` entfernt den schwebenden Launcher. Öffnen Sie den Chat von einer beliebigen Stelle Ihrer Seite:

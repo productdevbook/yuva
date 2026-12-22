@@ -1,13 +1,15 @@
 import { afterEach, beforeEach, expect, mock, test } from "bun:test"
 import { createApp, h, nextTick, ref, type App } from "vue"
 import type { YuvaChat as YuvaChatComponent } from "../src/nuxt/runtime/components"
-import type { Theme } from "../src/types"
+import type { IdentityTokenSource, Theme } from "../src/types"
+import { identity, pause, serveChat } from "./chat-server"
 
 void mock.module("#imports", () => ({
   useRuntimeConfig: () => ({ public: { yuva: { channel: "pk_nuxt", server: "http://yuva.test" } } }),
 }))
 
 const realFetch = globalThis.fetch
+const realSocket = globalThis.WebSocket
 let app: App | undefined
 
 beforeEach(() => {
@@ -18,6 +20,9 @@ afterEach(() => {
   app?.unmount()
   document.body.replaceChildren()
   globalThis.fetch = realFetch
+  globalThis.WebSocket = realSocket
+  localStorage.clear()
+  sessionStorage.clear()
 })
 
 test("Nuxt <YuvaChat> passes the theme and its changes", async () => {
@@ -76,4 +81,32 @@ test("Nuxt <YuvaChat> passes the launcher, emits the events and exposes open, cl
     ["started", { conversationId: "c1" }],
     ["sent", { conversationId: "c1" }],
   ])
+})
+
+test("Nuxt <YuvaChat> keeps its session for a new identityToken function and signs out when it is taken back", async () => {
+  const { YuvaChat } = await import("../src/nuxt/runtime/components")
+  const requests = serveChat()
+  const source = ref<IdentityTokenSource | null>(() => identity("ada"))
+  const container = document.createElement("div")
+  document.body.append(container)
+  app = createApp({ render: () => h(YuvaChat, { layout: "embedded", identityToken: source.value }) })
+  app.mount(container)
+  const text = () => container.querySelector("yuva-chat")!.shadowRoot!.querySelector(".panel")!.textContent
+  const until = async (condition: () => boolean) => {
+    for (let i = 0; i < 100 && !condition(); i++) await pause(10)
+  }
+  await until(() => text().includes("Ada's invoice"))
+  expect(text()).toContain("Ada's invoice")
+
+  requests.length = 0
+  source.value = () => identity("ada")
+  await pause(100)
+  expect(text()).toContain("Ada's invoice")
+  expect(requests).not.toContain("POST /client/v1/session")
+
+  source.value = null
+  await until(() => !text().includes("Ada's invoice") && text().includes("Send us a message"))
+  expect(text()).toContain("Send us a message")
+  expect(text()).not.toContain("Ada's invoice")
+  expect(requests).toContain("DELETE /client/v1/session")
 })

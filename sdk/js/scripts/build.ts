@@ -107,6 +107,7 @@ await Bun.write("dist/esm/react.js", `"use client";\n${await Bun.file("dist/esm/
 
 const transpiler = new Bun.Transpiler({ loader: "ts", target: "node" })
 const transpiled = [
+  "identity",
   "nuxt/module",
   "nuxt/runtime/components",
   "nuxt/runtime/analytics",
