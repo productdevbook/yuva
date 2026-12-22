@@ -106,7 +106,9 @@ actor Session {
     /// saved it throws and the old sign-in goes on.
     func replace(with new: Tokens) async throws -> Revocations.Note? {
         try await inLine { session in
-            let note = session.latest.map { session.revocations.note(Revocation(server: session.server, refresh: $0.refresh)) }
+            let note = session.latest.map {
+                session.revocations.note(Revocation(server: session.server, refresh: $0.refresh, signIn: $0.signIn))
+            }
             if note?.isSaved == false { throw SessionError.notReplaced }
             do {
                 try session.store.set(new, for: session.id)
@@ -158,7 +160,8 @@ actor Session {
     private func exchange(_ old: Tokens) async throws -> Tokens {
         if let unsaved { return try await save(unsaved) }
         do {
-            let new = try await grant(for: old).tokens(at: clock.now())
+            var new = try await grant(for: old).tokens(at: clock.now())
+            new.signIn = old.signIn
             unsaved = new
             return try await save(new)
         } catch let failure as OAuthFailure where failure.error == "invalid_grant" {

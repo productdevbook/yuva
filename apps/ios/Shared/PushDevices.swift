@@ -14,7 +14,7 @@ struct PushDevices: Sendable {
     struct Unreadable: Error {}
 
     let devices: any SecretStore
-    /// The unread count of each: the badge is one number for all workspaces.
+    /// The unread count of each workspace, also of one without pushes: the badge is one number for all.
     let badges: any SecretStore
 
     static let standard = {
@@ -35,7 +35,7 @@ struct PushDevices: Sendable {
 
     /// The notification with its text, or as it came when it does not open.
     func shown(_ content: UNNotificationContent) -> UNNotificationContent {
-        guard let envelope = PushEnvelope(content.userInfo), let (message, _) = try? open(envelope),
+        guard let envelope = PushEnvelope(content.userInfo), let (message, account) = try? open(envelope),
               let result = content.mutableCopy() as? UNMutableNotificationContent
         else { return content }
         result.title = message.title
@@ -43,16 +43,16 @@ struct PushDevices: Sendable {
         result.threadIdentifier = message.tag ?? ""
         result.categoryIdentifier = message.takesReply ? PushMessage.replyCategory : ""
         if let badge = message.badge {
-            count(badge, on: envelope.device)
+            count(badge, of: account)
             result.badge = NSNumber(value: total)
         }
         return result
     }
 
-    func count(_ unread: Int, on device: String) { try? badges.set(unread, for: device) }
+    func count(_ unread: Int, of account: String) { try? badges.set(unread, for: account) }
 
     var total: Int {
-        ((try? badges.keys()) ?? []).reduce(0) { sum, device in sum + ((try? badges.value(Int.self, for: device)) ?? 0) }
+        ((try? badges.keys()) ?? []).reduce(0) { sum, account in sum + ((try? badges.value(Int.self, for: account)) ?? 0) }
     }
 
     func all() -> [(id: String, device: PushDevice)] {
@@ -60,7 +60,11 @@ struct PushDevices: Sendable {
     }
 
     func remove(_ id: String) {
-        try? devices.delete(id)
-        try? badges.delete(id)
+        do {
+            try devices.delete(id)
+        } catch {
+            // Nothing opens with it until the app deletes it.
+            try? devices.set(PushDevice(account: "", key: Data()), for: id)
+        }
     }
 }

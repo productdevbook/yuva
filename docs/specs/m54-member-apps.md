@@ -311,7 +311,8 @@ device only) and the Android Keystore. iOS tokens **[Exists]** (#369), as built:
 repeated with the same token when the answer is lost, for less than the server's 60 seconds, and the new pair
 is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
 a grant to revoke is noted in the Keychain before the account is forgotten; one that cannot be noted keeps its tokens
-until it can. A new grant is noted for revocation until its workspace is on the list, and tokens without a workspace are
+until it can. A new grant is noted for revocation until its workspace is on the list (the note names its sign-in, so one that could not be
+deleted is not sent while that sign-in is in use), and tokens without a workspace are
 revoked at the next start. The push keys
 **[Exists]** (#372) are in an access group of their own, the only one the notification extension can read: it
 decrypts without a request, never holds a token and never refreshes, so the two need no lock. The cache holds lists and conversations opened in the last 30 days, in

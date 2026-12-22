@@ -169,12 +169,17 @@ final class Accounts {
         let code = try oauth.code(from: callback, state: state)
         do {
             let grant = try await oauth.exchange(code: code, verifier: pkce.verifier)
-            let note = revocations.note(Revocation(server: server, refresh: grant.refreshToken))
+            let id = UUID()
+            let note = revocations.note(Revocation(server: server, refresh: grant.refreshToken, signIn: id))
+            guard note.isSaved else {
+                await send(note)
+                throw SignInError.failed
+            }
             unfinished.insert(note.key)
             defer { unfinished.remove(note.key) }
             let replaced: Revocations.Note?
             do {
-                replaced = try await add(grant, server: server)
+                replaced = try await add(grant, as: id, server: server)
             } catch {
                 await send(note)
                 throw error
@@ -191,14 +196,16 @@ final class Accounts {
     }
 
     /// Returns the sign-out of the sign-in it replaced, to be sent.
-    private func add(_ grant: OAuthClient.Grant, server: Server) async throws -> Revocations.Note? {
+    private func add(_ grant: OAuthClient.Grant, as signIn: UUID, server: Server) async throws -> Revocations.Note? {
         guard let memberID = grant.memberId else { throw SignInError.failed }
         let now = dependencies.clock.now()
         let api = APIClient(server: server, transport: dependencies.transport)
         let me = try APIClient.decoder.decode(Me.self, from: await api.send(Me.request, accessToken: grant.accessToken))
         guard let account = Account(server: server, memberID: memberID, me: me, at: now) else { throw SignInError.failed }
 
-        let replaced = try await session(account.id, on: server).replace(with: grant.tokens(at: now))
+        var tokens = grant.tokens(at: now)
+        tokens.signIn = signIn
+        let replaced = try await session(account.id, on: server).replace(with: tokens)
         changes[account.id, default: 0] += 1
         troubles[account.id] = nil
         if let index = items.firstIndex(where: { $0.id == account.id }) {
@@ -252,7 +259,18 @@ final class Accounts {
 
     private func sendRevocations() async {
         for session in sessions.values { await session.settle() }
-        for note in revocations.all() where !unfinished.contains(note.key) { await send(note) }
+        for note in revocations.all() where !unfinished.contains(note.key) && !isInUse(note) { await send(note) }
+    }
+
+    /// Whether the sign-in it would end was finished after all, and only the note could not be deleted.
+    private func isInUse(_ note: Revocations.Note) -> Bool {
+        guard let signIn = note.revocation.signIn else { return false }
+        let tokens = dependencies.tokens
+        do {
+            return try tokens.keys().contains { try tokens.value(Tokens.self, for: $0)?.signIn == signIn }
+        } catch {
+            return true
+        }
     }
 
     // MARK: Staying current

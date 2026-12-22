@@ -258,6 +258,33 @@ struct AccountsTests {
         _ = await signIn.result
     }
 
+    @Test func aSignInThatCannotBeNotedIsEndedAtOnce() async throws {
+        let accounts = accounts()
+        revocations.refuseWrites(1)
+        await #expect(throws: SignInError.self) { try await signIn(accounts) }
+        #expect(await yuva.count("/v1/me") == 0)
+        #expect(await yuva.liveGrants == 0)
+        #expect(accounts.items.isEmpty)
+    }
+
+    @Test func aNoteThatCannotBeDeletedDoesNotEndTheSignIn() async throws {
+        let first = accounts()
+        revocations.refuseDeletes(1)
+        try await signIn(first)
+        #expect(try revocations.keys().count == 1)
+        await yuva.expireAccess()
+        await first.refreshAll()
+        await first.refreshAll()
+        let again = accounts()
+        await again.refreshAll()
+        #expect(again.items.map(\.state) == [.active])
+        #expect(await yuva.liveGrants == 1)
+        await again.signOut(id("m1"))
+        await again.refreshAll()
+        #expect(await yuva.liveGrants == 0)
+        #expect(try revocations.keys().isEmpty)
+    }
+
     @Test func aFinishedSignInLeavesNoRevocation() async throws {
         let accounts = accounts()
         try await signIn(accounts)

@@ -46,8 +46,7 @@ final class Pushes {
         center = dependencies.center
         devices = dependencies.devices
         isExplained = dependencies.defaults.bool(forKey: Self.explained)
-        // Keys outlive the app's own files when it is deleted.
-        for (id, device) in devices.all() where accounts.account(device.account) == nil { devices.remove(id) }
+        sweep()
         accounts.onSignIn = { [weak self] in self?.signInChanged($0, $1) }
         accounts.onGone = { [weak self] id in self?.center.remove { shown, _ in shown == Self.unsent(id) } }
     }
@@ -57,7 +56,19 @@ final class Pushes {
     /// The app came to the front: the person may have been to Settings, and a phone removed in the panel is added anew.
     func update() async {
         permission = await center.permission()
+        sweep()
+        showBadge()
         askForToken()
+    }
+
+    /// Keys outlive the app's own files when it is deleted, and a sign-out that could not delete them.
+    private func sweep() {
+        for (id, device) in devices.all() {
+            guard let account = accounts.account(device.account), account.state != .signedOut else {
+                devices.remove(id)
+                continue
+            }
+        }
     }
 
     /// The app says why, once, before the system asks.
@@ -122,7 +133,8 @@ final class Pushes {
         guard let token, let session = accounts.session(id) else { return }
         let change = accounts.change(of: id)
         let old = devices.all().filter { $0.device.account == id }
-        // Kept as long as the sign-in, so that a push on its way still opens.
+        // Kept as long as the sign-in, also under an id the server no longer has: a push on its way or already shown
+        // still opens, and signing out takes it away.
         let key = old.first?.device.key ?? Data((0..<32).map { _ in .random(in: .min ... .max) })
         do {
             let registered: Registered = try await session.send(.registerDevice(
@@ -130,7 +142,6 @@ final class Pushes {
             ))
             guard accounts.change(of: id) == change else { return }
             try devices.devices.set(PushDevice(account: id, key: key), for: registered.id)
-            for (other, _) in old where other != registered.id { devices.remove(other) }
             registrations[id] = .registered
             showBadge()
         } catch {
@@ -143,7 +154,9 @@ final class Pushes {
     /// The unread of all workspaces, as far as the app knows; the extension goes on from there.
     func showBadge() {
         guard permission == .allowed || accounts.items.isEmpty else { return }
-        for (id, device) in devices.all() { devices.count(accounts.account(device.account)?.unread ?? 0, on: id) }
+        let active = accounts.items.filter { $0.state == .active }
+        for id in (try? devices.badges.keys()) ?? [] where !active.contains(where: { $0.id == id }) { try? devices.badges.delete(id) }
+        for account in active { devices.count(account.unread, of: account.id) }
         center.setBadge(accounts.unread)
     }
 

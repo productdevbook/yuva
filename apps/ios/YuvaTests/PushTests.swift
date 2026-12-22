@@ -35,7 +35,9 @@ private func sealed(_ message: [String: JSONValue], _ key: Data, for device: Str
 struct PushDevicesTests {
     private let devices = PushDevices(devices: MemoryStore(), badges: MemoryStore())
 
-    private func add(_ id: String, _ key: Data) throws { try devices.devices.set(PushDevice(account: "a", key: key), for: id) }
+    private func add(_ id: String, _ key: Data, of account: String = "a") throws {
+        try devices.devices.set(PushDevice(account: account, key: key), for: id)
+    }
 
     @Test func showsWhatTheServerSealed() throws {
         let fixture = try PushFixture.load()
@@ -71,8 +73,8 @@ struct PushDevicesTests {
 
     @Test func theBadgeCountsEveryWorkspace() throws {
         let key = Data(repeating: 2, count: 32)
-        try add("one", key)
-        try add("two", key)
+        try add("one", key, of: "a")
+        try add("two", key, of: "b")
         func push(_ badge: Int, _ device: String) throws -> NSNumber? {
             devices.shown(arrived(try sealed(["title": "t", "body": "b", "badge": .number(Double(badge))], key, for: device), for: device)).badge
         }
@@ -197,6 +199,46 @@ struct PushesTests {
         #expect(!system.isRegistered)
         #expect(system.badge == 0)
         #expect(pushes.registrations.isEmpty)
+    }
+
+    @Test func signingOutAlsoTakesWhatCameUnderAnEarlierId() async throws {
+        let desk = try await Desk()
+        let pushes = await registered(desk)
+        let earlier = try push()
+        await system.center.show(UNNotificationRequest(identifier: "earlier", content: arrived("", for: "device-m1"), trigger: nil))
+        await desk.answer(posted, .init(status: 201, body: #"{"id":"device-new"}"#))
+        pushes.received(token)
+        #expect(await eventually { devices.all().contains { $0.id == "device-new" } })
+        pushes.open(earlier, nil)
+        #expect(pushes.route == .init(account: first, conversation: "c"))
+        await desk.accounts.signOut(first)
+        #expect(system.shown.isEmpty)
+        #expect(devices.all().isEmpty)
+    }
+
+    @Test func aKeyThatCannotBeDeletedOpensNothingAndGoesLater() async throws {
+        let desk = try await Desk()
+        let pushes = await registered(desk)
+        let push = try push()
+        (devices.devices as? MemoryStore)?.refuseDeletes(1)
+        await desk.accounts.signOut(first)
+        #expect(try devices.devices.keys() == ["device-m1"])
+        #expect(throws: (any Error).self) { try devices.open(push) }
+        await pushes.update()
+        #expect(try devices.devices.keys().isEmpty)
+    }
+
+    @Test func theBadgeAlsoCountsAWorkspaceWithoutPush() async throws {
+        let desk = try await Desk(members: ["m1", "m2"])
+        await desk.answer(posted, .init(status: 404, body: #"{"status":404,"code":"push_disabled","detail":"off"}"#))
+        let pushes = pushes(desk.accounts)
+        await pushes.update()
+        let unread = desk.accounts.unread, others = desk.accounts.account(first)?.unread ?? 0
+        #expect(unread > 0 && others > 0 && system.badge == unread)
+        let key = Data(repeating: 3, count: 32)
+        try devices.devices.set(PushDevice(account: second, key: key), for: "two")
+        let push = try sealed(["title": "t", "body": "b", "badge": .number(9)], key, for: "two")
+        #expect(devices.shown(arrived(push, for: "two")).badge == NSNumber(value: others + 9))
     }
 
     @Test func theServerEndingTheSignInForgetsTheKey() async throws {

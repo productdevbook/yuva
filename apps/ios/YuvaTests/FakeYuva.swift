@@ -224,9 +224,11 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
     private let lock = NSLock()
     private var items: [String: Data] = [:]
     private var refusals = 0
+    private var deleteRefusals = 0
 
     /// Fails the next writes, as a Keychain in trouble does.
     func refuseWrites(_ count: Int) { lock.withLock { refusals = count } }
+    func refuseDeletes(_ count: Int) { lock.withLock { deleteRefusals = count } }
 
     func read(_ key: String) throws -> Data? { lock.withLock { items[key] } }
     func write(_ data: Data, for key: String) throws {
@@ -238,7 +240,15 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
             items[key] = data
         }
     }
-    func delete(_ key: String) throws { lock.withLock { items[key] = nil } }
+    func delete(_ key: String) throws {
+        try lock.withLock {
+            if deleteRefusals > 0 {
+                deleteRefusals -= 1
+                throw KeychainError(status: errSecNotAvailable)
+            }
+            items[key] = nil
+        }
+    }
     func keys() throws -> [String] { lock.withLock { Array(items.keys) } }
 }
 
