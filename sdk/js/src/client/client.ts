@@ -316,6 +316,10 @@ export class YuvaClient {
     this.#realtime?.restart()
   }
 
+  setClientInfo(clientInfo: ClientInfo | false): void {
+    this.#clientInfo = clientInfo
+  }
+
   on<K extends keyof YuvaClientEvents>(type: K, handler: (value: YuvaClientEvents[K]) => void): () => void {
     let set = this.#handlers.get(type)
     if (!set) this.#handlers.set(type, (set = new Set()))

@@ -25,6 +25,7 @@ import {
   type ClientConversation,
   type ClientHelpSearchResult,
   type ClientInbox,
+  type ClientInfo,
   type ClientMessage,
   type ClientRealtimeMessage,
   type Rating,
@@ -215,12 +216,12 @@ export class Chat implements PanelController {
       if (this.#phase === "ready" && this.#view?.kind === "thread") return this.#textarea
       return this.#header.querySelector<HTMLElement>(".title")
     })
-    const { server, channel, locale, clientInfo } = host.config()
+    const { server, channel, locale } = host.config()
     this.#client = createYuvaClient({
       server,
       channel: channel ?? "",
       identityToken: () => host.identityToken(),
-      clientInfo: clientInfo && { app_locale: locale, ...clientInfo },
+      clientInfo: this.#clientInfo(),
       locale,
     })
     this.#replies = new Replies({
@@ -346,8 +347,14 @@ export class Chat implements PanelController {
     })
   }
 
+  #clientInfo(): ClientInfo | false {
+    const { locale, clientInfo } = this.#host.config()
+    return clientInfo && { app_locale: locale, ...clientInfo }
+  }
+
   update(): void {
     const { locale } = this.#host.config()
+    this.#client.setClientInfo(this.#clientInfo())
     if (locale !== this.#client.locale) {
       this.#client.setLocale(locale)
       void this.#starting?.then(() => this.#refreshInbox())

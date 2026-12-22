@@ -352,6 +352,63 @@ describe("<yuva-chat> realtime", () => {
     }
   })
 
+  test("client-info changed on a running chat decides whether the next message names the page", async () => {
+    const window = globalThis as unknown as { happyDOM: { setURL(url: string): void } }
+    const previousURL = location.href
+    window.happyDOM.setURL("https://shop.example.com/pricing")
+    const sent: Record<string, unknown>[] = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+      const reply = (status: number, body: unknown) =>
+        new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+      if (route === "GET /client/v1/channels/pk_test") return reply(200, inbox)
+      if (route === "POST /client/v1/session") return reply(201, session)
+      if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+      if (!/^POST .*\/(conversations|messages)$/.test(route)) return reply(204, {})
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>
+      sent.push(body)
+      const stored = message(`m${sent.length}`, String(body.body), "contact", String(body.client_id))
+      if (route.endsWith("/messages")) return reply(201, stored)
+      const conversation: ClientConversation = {
+        id: "c1",
+        kind: "conversation",
+        subject: "Hello",
+        status: "open",
+        unread: false,
+        can_rate: false,
+        created_at: at,
+      }
+      return reply(201, { conversation, message: stored })
+    }) as typeof fetch
+    globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+
+    try {
+      const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await compose(element)
+      const send = async (text: string) => {
+        const textarea = panel(element).querySelector<HTMLTextAreaElement>("textarea")!
+        const count = sent.length
+        textarea.value = text
+        textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+        await until(() => sent.length > count && !panel(element).textContent?.includes("Sending"))
+        return sent.at(-1)!
+      }
+      await send("Hello")
+      expect((await send("With the page")).page_url).toBe("https://shop.example.com/pricing")
+      element.setAttribute("client-info", "off")
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      const bare = await send("Without")
+      expect(bare.body).toBe("Without")
+      expect(bare).not.toHaveProperty("page_url")
+      expect(bare).not.toHaveProperty("page_title")
+      element.removeAttribute("client-info")
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      expect((await send("Again")).page_url).toBe("https://shop.example.com/pricing")
+    } finally {
+      window.happyDOM.setURL(previousURL)
+    }
+  })
+
   describe("language", () => {
     const greetings: Record<string, string> = { tr: "Merhaba", de: "Hallo" }
     let asked: string[] = []
