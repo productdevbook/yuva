@@ -341,12 +341,7 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	}
 	var visitorName string
 	if visitorContact != nil && *visitorContact != id {
-		v, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact})
-		if err != nil && !store.IsNotFound(err) {
-			return contactRow{}, err
-		}
-		visitorName = v.Name
-		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
+		if visitorName, err = s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
 	} else if visitorContact != nil {
@@ -451,59 +446,64 @@ func externalIDPlaces(ctx context.Context, q *store.Queries, ws, inboxID, contac
 }
 
 // mergeContact moves an anonymous visitor's conversations, messages and verified addresses to the
-// identified contact and deletes the visitor's contact.
-func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) error {
+// identified contact, deletes the visitor's contact and returns its name.
+func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) (string, error) {
 	now := s.now()
 	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: now})
 	if err != nil {
-		return err
+		return "", err
+	}
+	// After the conversations, as a message of the visitor does: its foreign key locks the contact.
+	visitor, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from})
+	if err != nil && !store.IsNotFound(err) {
+		return "", err
 	}
 	if err := q.MoveContactMessages(ctx, store.MoveContactMessagesParams{WorkspaceID: ws, FromContact: &from, ToContact: &to}); err != nil {
-		return err
+		return "", err
 	}
 	if err := q.MoveContactEmails(ctx, store.MoveContactEmailsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	if err := q.MoveContactPushDevices(ctx, store.MoveContactPushDevicesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	for _, row := range moved {
 		c := store.Conversation(row)
 		body, err := oneConversation(ctx, q, c)
 		if err != nil {
-			return err
+			return "", err
 		}
 		events.conversation(realtime.ConversationUpdated, c, body)
 	}
 	if err := moveDiscussions(ctx, q, ws, from, to); err != nil {
-		return err
+		return "", err
 	}
 	if _, err := q.CopyContactTags(ctx, store.CopyContactTagsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	if err := moveContactAnalytics(ctx, q, ws, from, to); err != nil {
-		return err
+		return "", err
 	}
 	if err := mergeContactCopies(ctx, q, ws, from, to); err != nil {
-		return err
+		return "", err
 	}
 	if err := dropContactDataExports(ctx, q, events, ws, from); err != nil {
-		return err
+		return "", err
 	}
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
+		return "", err
 	}
 	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
-		return err
+		return "", err
 	}
 	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
-	return nil
+	return visitor.Name, nil
 }
 
 func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c contactRow, identified bool) (oas.ClientContact, error) {
