@@ -447,6 +447,40 @@ func TestAISlotsKeepWorkspacesApart(t *testing.T) {
 	}
 }
 
+func TestAISlotsTakenAtOnce(t *testing.T) {
+	t.Parallel()
+	h := paidHarness(t, newPaidAI())
+	for range 30 {
+		ws, begin, release, results := uuid.New(), make(chan struct{}), make(chan struct{}), make(chan error, 3)
+		started := make(chan struct{}, 3)
+		for range 3 {
+			go func() {
+				<-begin
+				results <- h.srv.InAISlot(context.Background(), ws, "answer", func(context.Context) error {
+					started <- struct{}{}
+					<-release
+					return nil
+				})
+			}()
+		}
+		close(begin)
+		for range 3 {
+			select {
+			case <-started:
+			case err := <-results:
+				close(release)
+				t.Fatalf("a job beside two others got no slot: %v", err)
+			}
+		}
+		close(release)
+		for range 3 {
+			if err := <-results; err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+}
+
 func TestAIDatabaseErrorStartsNoCall(t *testing.T) {
 	t.Parallel()
 	fake := newPaidAI()

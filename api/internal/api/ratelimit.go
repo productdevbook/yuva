@@ -434,14 +434,17 @@ func (l *rateLimiter) trySlot(ctx context.Context, key string, n int, lease time
 		}
 	}
 	h, holder := l.hash(key), newID()
-	slot, err := l.st.TakeRateSlot(ctx, store.TakeRateSlotParams{Key: h, Holder: holder, LeaseSeconds: lease.Seconds(), At: l.at(), Last: int32(n - 1)})
-	if store.IsNotFound(err) {
-		return nil, false, nil
+	// No row can also mean that another taker won the same free slot, so each of the n slots can be lost once.
+	for range n {
+		slot, err := l.st.TakeRateSlot(ctx, store.TakeRateSlotParams{Key: h, Holder: holder, LeaseSeconds: lease.Seconds(), At: l.at(), Last: int32(n - 1)})
+		if err == nil {
+			return func() { l.releaseSlot(ctx, h, slot, holder) }, true, nil
+		}
+		if !store.IsNotFound(err) {
+			return nil, false, err
+		}
 	}
-	if err != nil {
-		return nil, false, err
-	}
-	return func() { l.releaseSlot(ctx, h, slot, holder) }, true, nil
+	return nil, false, nil
 }
 
 // acquireSlot holds one of n slots of key for lease, by the same clock as the windows, and polls
