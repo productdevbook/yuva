@@ -112,6 +112,7 @@ select{appearance:none;-webkit-appearance:none;font:500 14px Geist,ui-sans-serif
 .chart .w{opacity:.13}
 .past{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px 16px;font-size:14px}
 .past .mono{font-size:12px}
+.past .none{grid-column:1/-1}
 .picks{display:flex;flex-wrap:wrap;gap:6px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0}
@@ -122,6 +123,7 @@ form.sub-form{display:flex;flex-direction:column;gap:12px;align-items:flex-start
 .follow{display:flex;flex-direction:column;gap:6px;padding:24px 28px}
 .follow b{font-weight:600}
 .follow .mono{font-size:12px;overflow-wrap:anywhere}
+[dir=rtl] .follow a[dir=ltr]{text-align:right}
 code{display:block;max-width:100%;font-family:"Geist Mono",ui-monospace,monospace;font-size:11px;background:var(--deep);border:1px solid var(--rule);border-radius:6px;padding:6px 8px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
 .upd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:1px;background:var(--rule)}
 .upd>div{background:var(--paper);padding:22px 28px;min-width:0}
@@ -227,7 +229,7 @@ var statusTemplate = template.Must(template.New("status").Parse(`<!doctype html>
 {{with .Response}}{{template "response" .}}{{end}}
 <section class="band"><div class="col grid">{{template "x"}}
 <div class="pad" id="history"><span class="label">{{.Num.recent}} — {{.W.Recent}}</span>
-<div class="past">{{range .Recent}}<span class="mono soft">{{.Day}}</span><span><a href="{{.URL}}">{{.Title}}</a>{{if .Maintenance}} <span class="soft">· {{$.W.Maintenance}}</span>{{end}}</span>{{else}}<span></span><span class="soft">{{.W.NoRecent}}</span>{{end}}</div>
+<div class="past">{{range .Recent}}<span class="mono soft">{{.Day}}</span><span><a href="{{.URL}}">{{.Title}}</a>{{if .Maintenance}} <span class="soft">· {{$.W.Maintenance}}</span>{{end}}</span>{{else}}<span class="soft none">{{.W.NoRecent}}</span>{{end}}</div>
 <a class="accent sm" href="{{.HistoryURL}}">{{.W.FullHistory}} <span class="fl">→</span></a></div>
 {{if .SubscribeURL}}<div class="pad" id="subscribe"><span class="label">{{.Num.subscribe}} — {{.W.SubscribeHead}}</span>
 <form class="sub-form" method="get" action="{{.SubscribeURL}}" target="_top">{{if .SubscribeLang}}<input type="hidden" name="lang" value="{{.SubscribeLang}}">{{end}}{{if .Picks}}<div class="picks">{{range .Picks}}<label class="chip"><input type="checkbox" name="components" value="{{.ID}}"><span>{{.Name}}</span></label>{{end}}</div>{{end}}<button class="btn" type="submit">{{.W.SubscribeGo}}</button></form>
@@ -235,10 +237,10 @@ var statusTemplate = template.Must(template.New("status").Parse(`<!doctype html>
 </div></section>
 {{if .ShowFollow}}<section class="band" id="follow"><div class="col">{{template "x"}}<div class="head"><span class="label">{{.Num.follow}} — {{.W.FollowEmbed}}</span></div>
 <div class="grid g4">
-<div class="follow"><b>{{.W.Feed}}</b><span class="sm soft">{{.W.FeedText}}</span><a class="mono accent" href="{{.FeedURL}}">{{.FeedPath}}</a></div>
+<div class="follow"><b>{{.W.Feed}}</b><span class="sm soft">{{.W.FeedText}}</span><a class="mono accent" dir="ltr" href="{{.FeedURL}}">{{.FeedPath}}</a></div>
 <div class="follow"><b>{{.W.Badge}}</b><span class="sm soft">{{.W.BadgeText}}</span><a href="{{.BadgeURL}}"><img src="{{.BadgeURL}}" alt="{{.State}}" height="20"></a></div>
-<div class="follow"><b>JSON</b><span class="sm soft">{{.W.JSONText}}</span><a class="mono accent" href="{{.JSONURL}}">{{.JSONPath}}</a></div>
-<div class="follow"><b>{{.W.Embed}}</b><span class="sm soft">{{.W.EmbedText}}</span><code>{{.EmbedCode}}</code></div>
+<div class="follow"><b>JSON</b><span class="sm soft">{{.W.JSONText}}</span><a class="mono accent" dir="ltr" href="{{.JSONURL}}">{{.JSONPath}}</a></div>
+<div class="follow"><b>{{.W.Embed}}</b><span class="sm soft">{{.W.EmbedText}}</span><code dir="ltr">{{.EmbedCode}}</code></div>
 </div></div></section>{{end}}
 {{end}}
 </main>
