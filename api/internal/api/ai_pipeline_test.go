@@ -116,7 +116,7 @@ func TestAITry(t *testing.T) {
 	events, messages := h.count("SELECT count(*) FROM events WHERE workspace_id = $1", tm.ws), h.count("SELECT count(*) FROM messages WHERE workspace_id = $1", tm.ws)
 
 	r := tm.try(map[string]any{"question": "When is my refund coming?"})
-	if r.body["outcome"] != "answer" || r.body["text"] != "Refunds: A refund takes five days." || r.body["reason"] != nil || r.body["knowledge"] != "whole" || r.body["prompt_version"] != 1.0 {
+	if r.body["outcome"] != "answer" || r.body["text"] != "Refunds: A refund takes five days." || r.body["reason"] != nil || r.body["knowledge"] != "whole" || r.body["prompt_version"] != 2.0 {
 		t.Fatalf("answer %s", r.raw)
 	}
 	if s := r.body["sources"].([]any); len(s) != 1 || s[0].(map[string]any)["document_id"] != refunds {

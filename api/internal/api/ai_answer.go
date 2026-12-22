@@ -161,8 +161,13 @@ func (s *Server) endWithoutAnswer(ctx context.Context, d aiDraft, cause error) e
 		if err != nil || finished {
 			return err
 		}
-		_, err = s.handOver(ctx, q, ev, c, reason, "")
-		return err
+		if _, err = s.handOver(ctx, q, ev, c, reason, ""); err != nil {
+			return err
+		}
+		if _, ok := errors.AsType[aiMailDraft](cause); ok {
+			ev.aiClaims = append(ev.aiClaims, aiClaim{conversation: c.ID, message: d.message})
+		}
+		return nil
 	})
 }
 
@@ -209,7 +214,7 @@ func (s *Server) aiDraftWanted(ctx context.Context, q *store.Queries, d aiDraft,
 		if st, err = s.aiMayAnswer(ctx, q, c); err != nil {
 			return c, st, err
 		}
-		if (st.mode == oas.AiModeAutomatic) != d.sends {
+		if automatic := st.mode == oas.AiModeAutomatic; automatic != d.sends && (d.sends || !aiByMail(c)) {
 			return c, st, aiKeepsOut(oas.AiHandoverTurnedOff)
 		}
 		if d.sends && (c.AiDeadline == nil || !s.now().Before(*c.AiDeadline)) {
@@ -228,11 +233,20 @@ func (s *Server) aiDraftWanted(ctx context.Context, q *store.Queries, d aiDraft,
 		if err != nil {
 			return c, st, err
 		}
+		if !d.sends && !finished {
+			// What the agent refused to send is a draft already.
+			if finished, err = q.HasAiRun(ctx, store.HasAiRunParams{WorkspaceID: c.WorkspaceID, MessageID: d.message, Purpose: string(aiForAnswer)}); err != nil {
+				return c, st, err
+			}
+		}
 		if usable == 0 || answered || finished {
 			return c, st, errAISilent
 		}
 		if d.sends {
-			return c, st, nil
+			if aiByMail(c) {
+				err = s.aiMailStands(ctx, q, c, d.message)
+			}
+			return c, st, err
 		}
 	}
 	drafts, err := q.ListPendingAiDrafts(ctx, store.ListPendingAiDraftsParams{WorkspaceID: c.WorkspaceID, ConversationID: c.ID})
@@ -297,7 +311,7 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 	for last := false; ; last = true {
 		agent := st.agent
 		run := aiRun{
-			conn: st.conn, inbox: st.inbox, agent: st.agent, model: aiChoice(st.agent, st.conn), purpose: d.purpose(), customer: d.member == nil, teamToo: !d.sends, check: d.sends, conversation: c.ID,
+			conn: st.conn, inbox: st.inbox, agent: st.agent, model: aiChoice(st.agent, st.conn), purpose: d.purpose(), customer: d.member == nil, teamToo: !d.sends, check: d.sends, mail: d.sends && aiByMail(c), conversation: c.ID,
 			gate: func(ctx context.Context) error {
 				now, read, err := s.aiDraftWanted(ctx, s.st.Queries, d, false)
 				if err == nil && now.InboxID != c.InboxID {
@@ -312,8 +326,15 @@ func (s *Server) writeAIDraft(ctx context.Context, d aiDraft) error {
 		if d.sends {
 			run.released = func(language string) bool { return s.aiReleased(st.conn, run.model, agent, language) }
 		}
-		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c); err != nil {
+		var mail *uuid.UUID
+		if run.mail {
+			mail = &d.message
+		}
+		if run.turns, run.situation, err = s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c, mail); err != nil {
 			return err
+		}
+		if d.sends && run.situation.cut {
+			return aiStop(oas.AiHandoverUnsure)
 		}
 		if i := lastTeamTurn(run.turns); i >= 0 {
 			if run.asked, err = s.st.AiAsked(ctx, store.AiAskedParams{WorkspaceID: c.WorkspaceID, MessageID: run.turns[i].id}); err != nil {
@@ -385,6 +406,11 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 			if err := shareLockConversationContact(ctx, q, d.workspaceID, d.conversation); err != nil {
 				return err
 			}
+			if run.mail {
+				if err := q.LockAiMail(ctx, store.LockAiMailParams{WorkspaceID: d.workspaceID, ContactID: read.ContactID}); err != nil {
+					return err
+				}
+			}
 		}
 		// All before the conversation and in the order of whoever changes them: the connection with its key and budget,
 		// the inbox, which the run's row needs, the agent with its knowledge, the channel's mode.
@@ -409,7 +435,7 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 		c, now, err := s.aiDraftWanted(ctx, q, d, true)
 		if d.sends {
 			var why oas.AiHandoverReason
-			if why, err = s.aiWithheld(ctx, q, d, c, now, run, res, err); err == nil && why != "" && res.outcome != oas.AiOutcomeHandOver {
+			if why, err = s.aiWithheld(ctx, q, d, c, now, run, res, err); err == nil && why != "" && res.outcome != oas.AiOutcomeHandOver && (writes || !run.mail) {
 				if writes {
 					res.refused = res.text
 				}
@@ -423,7 +449,7 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 		if err != nil {
 			return err
 		}
-		if c.InboxID != st.inbox.ID || c.ID != read.ID {
+		if c.InboxID != st.inbox.ID || c.ID != read.ID || run.mail && c.ContactID != read.ContactID {
 			return errAISilent
 		}
 		if err := aiTurnsStand(ctx, q, d.workspaceID, c.ID, run.turns); err != nil {
@@ -471,6 +497,16 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 				return err
 			}
 		}
+		var plan *emailPlan
+		if run.mail && writes {
+			if plan, err = s.planAIMail(ctx, q, c, d.message); err != nil {
+				return err
+			}
+			if plan == nil {
+				res.refused = res.text
+				res.outcome, res.reason, res.text, writes = oas.AiOutcomeHandOver, oas.AiHandoverUnsure, "", false
+			}
+		}
 		arg := aiRunRow(d, c, st, res)
 		arg.MessageID, arg.CreatedAt = answered, s.now()
 		n, err := q.CreateAiRun(ctx, arg)
@@ -483,7 +519,7 @@ func (s *Server) storeAIDraft(ctx context.Context, d aiDraft, read store.Convers
 			}
 		}
 		if d.sends {
-			cards, err = s.sendAIAnswer(ctx, q, ev, d, c, st.inbox, res)
+			cards, err = s.sendAIAnswer(ctx, q, ev, d, c, st.inbox, res, plan)
 			return err
 		}
 		if !writes {
@@ -717,7 +753,7 @@ func (s *Server) RequestAiDraft(ctx context.Context, req oas.RequestAiDraftReque
 	} else if spent {
 		return nil, errAIPaused
 	}
-	turns, _, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c)
+	turns, _, err := s.aiTurnsOf(ctx, st.conn.Provider, st.inbox, c, nil)
 	if err != nil {
 		return nil, err
 	}

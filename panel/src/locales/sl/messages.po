@@ -10311,6 +10311,10 @@ msgstr "Help Scout nima dovoljenja samo za branje, zato bi aplikacija lahko spre
 msgid "Helpful"
 msgstr "Koristno"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "Tukaj se morajo stranke najprej strinjati, po e-pošti pa tega ne more storiti nihče. Zato agent ne odgovarja na e-pošto in zanjo ne piše osnutkov."
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "Pozdravljeni! Vprašajte nas karkoli."
@@ -15687,6 +15691,10 @@ msgstr "Ena v vrstici, vse različne, največ 100."
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "Ena na vrstico, na primer application/pdf ali image/*. Pustite prazno, da veljajo nastavitve strežnika."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "Ena oseba prejme največ eno samodejno e-poštno sporočilo na uro, v vsakem pa piše, da ga je napisala UI."
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22689,6 +22697,10 @@ msgstr "Naslov, na katerega pišejo vaše stranke. Pogovori gredo v nabiralnik, 
 msgid "The addresses {first} can choose in the From field."
 msgstr "Naslovi, ki jih {first} lahko izbere v polju Od."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "Agent na e-poštno sporočilo odgovori sam le, kadar je pošiljatelj potrjen in je sporočilo poslano samo na ta naslov. Vse drugo postane osnutek."
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agent strankam odgovarja samo iz tega, kar je tukaj navedeno kot »{told}«."
@@ -27560,6 +27572,10 @@ msgstr "Kje je vaša e-pošta zdaj."
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "Katere mape in kako daleč nazaj."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "Na katera e-poštna sporočila odgovarja"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

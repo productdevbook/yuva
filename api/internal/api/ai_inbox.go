@@ -290,9 +290,6 @@ func (s *Server) SetChannelAi(ctx context.Context, req oas.SetChannelAiRequestOb
 	}
 	automatic := string(oas.AiModeAutomatic)
 	answers := next.Mode == automatic || next.ClosedMode != nil && *next.ClosedMode == automatic
-	if answers && ch.Kind == string(oas.ChannelKindEmail) {
-		return nil, errValidation("automatic is only for chat, app and api channels")
-	}
 	knows := true
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, ev *eventBatch) error {
 		in, err := q.GetInbox(ctx, store.GetInboxParams{WorkspaceID: p.workspaceID, ID: ch.InboxID})

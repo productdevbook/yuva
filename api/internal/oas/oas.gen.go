@@ -10504,7 +10504,8 @@ type AiChannel struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10518,7 +10519,8 @@ type AiChannelInput struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10540,7 +10542,8 @@ type AiChannelModes struct {
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
 	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
-	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//   unsure or asked for a person. In `email` channels it answers only mail whose sender is
+	//   proven; other mail gets a draft.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10915,7 +10918,8 @@ type AiMeasuredCost struct {
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
 //   - `drafts`: a draft for every question that waits; a member sends it.
 //   - `automatic`: the agent answers customers by itself and hands over to the team when it is
-//     unsure or asked for a person. For `chat`, `app` and `api` channels.
+//     unsure or asked for a person. In `email` channels it answers only mail whose sender is
+//     proven; other mail gets a draft.
 //
 // More modes are added over time.
 type AiMode string
@@ -14534,7 +14538,8 @@ type AutomationRun struct {
 	// would answer it (`field_required`, `team_access`, `validation_failed`,
 	// `email_undeliverable`, …), or `auto_reply` when a reply was refused to protect the
 	// customer (an automatic reply or bounce, e-mail that did not pass DMARC, a blocked
-	// contact, spam, a rule reply in the last hour or three in the last day),
+	// contact, spam, a rule reply in the last hour or three in the last day, or an
+	// automatic answer that already went out where the AI agent takes part),
 	// `bot_sending_disabled` (see
 	// `AutomationRuleAuthor`), `label_gone`, `tag_gone`, `limit_reached` (the contact would
 	// pass 20 tags), `canned_reply_gone`, `canned_reply_inbox` (the canned reply is not offered in the

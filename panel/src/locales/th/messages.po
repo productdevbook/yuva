@@ -10311,6 +10311,10 @@ msgstr "Help Scout ไม่มีสิทธิ์อ่านอย่าง�
 msgid "Helpful"
 msgstr "เป็นประโยชน์"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Here customers must agree first, and nobody can do that by e-mail. So the agent answers no mail and writes no drafts for it."
+msgstr "ที่นี่ลูกค้าต้องให้ความยินยอมก่อน แต่ทำผ่านอีเมลไม่ได้ เอเจนต์จึงไม่ตอบอีเมลและไม่เขียนฉบับร่างให้"
+
 #: src/features/settings/products/ChatTab.tsx
 msgid "Hi! Ask us anything."
 msgstr "สวัสดี! ถามอะไรเราก็ได้"
@@ -15687,6 +15691,10 @@ msgstr "บรรทัดละหนึ่งตัวเลือก ต้�
 #: src/features/settings/products/Attachments.tsx
 msgid "One per line, such as application/pdf or image/*. Leave empty to follow the server."
 msgstr "บรรทัดละหนึ่งรายการ เช่น application/pdf หรือ image/* เว้นว่างไว้เพื่อใช้ตามเซิร์ฟเวอร์"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "One person gets at most one automatic mail an hour, and each mail says that an AI wrote it."
+msgstr "แต่ละคนจะได้รับอีเมลอัตโนมัติไม่เกินหนึ่งฉบับต่อชั่วโมง และทุกฉบับระบุว่า AI เป็นผู้เขียน"
 
 #: src/features/settings/you/NotificationEvents.tsx
 msgid "One product"
@@ -22689,6 +22697,10 @@ msgstr "ที่อยู่ที่ลูกค้าของคุณเข
 msgid "The addresses {first} can choose in the From field."
 msgstr "ที่อยู่ที่ {first} เลือกได้ในช่องจาก"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent answers a mail by itself only when the sender is proven and the mail is to this address alone. Everything else becomes a draft."
+msgstr "เอเจนต์จะตอบอีเมลเองเฉพาะเมื่อยืนยันตัวผู้ส่งได้และอีเมลนั้นส่งถึงที่อยู่นี้เพียงที่เดียว นอกนั้นทั้งหมดจะเป็นฉบับร่าง"
+
 #: src/features/settings/ai/Knowledge.tsx
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
@@ -27560,6 +27572,10 @@ msgstr "อีเมลของคุณอยู่ที่ไหนตอน
 #: src/features/migrations/Frame.tsx
 msgid "Which folders, and how far back."
 msgstr "โฟลเดอร์ใดบ้าง และย้อนหลังไปเท่าไร"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Which mail it answers"
+msgstr "อีเมลที่เอเจนต์ตอบ"
 
 #: src/features/setup/AddChannelPage.tsx
 msgid "Which product is it for?"

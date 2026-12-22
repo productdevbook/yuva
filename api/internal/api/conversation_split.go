@@ -184,6 +184,9 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	if err := s.forgetAITexts(ctx, q, events, p, src); err != nil {
 		return out, err
 	}
+	if err := s.greetAfterAI(ctx, q, events, src); err != nil {
+		return out, err
+	}
 	if err := moveSplitMessages(ctx, q, ws, src.ID, c.ID, moved, now); err != nil {
 		return out, err
 	}
@@ -197,7 +200,7 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	if err != nil {
 		return out, err
 	}
-	if updated, _, err = s.leaveHandling(ctx, q, events, p, updated, aiLeaving{}); err != nil {
+	if updated, _, err = s.leaveHandling(ctx, q, events, p, updated, aiLeaving{greeted: true}); err != nil {
 		return out, err
 	}
 	if c, err = q.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: c.ID}); err != nil {
@@ -223,7 +226,7 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 		if c, err = q.SetConversationAiState(ctx, store.SetConversationAiStateParams{WorkspaceID: ws, ID: c.ID, State: new(string(oas.AiHandling)), Since: &now}); err != nil {
 			return out, err
 		}
-		if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{}); err != nil {
+		if c, _, err = s.leaveHandling(ctx, q, events, p, c, aiLeaving{greeted: true}); err != nil {
 			return out, err
 		}
 		if out, err = oneConversation(ctx, q, c); err != nil {

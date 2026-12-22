@@ -17,7 +17,7 @@ import { useSaveChannels } from "@/features/settings/ai/queries"
 import { useAi } from "@/features/settings/ai/useAi"
 import { useAiError } from "@/features/settings/ai/text"
 import { PickField } from "@/features/settings/inputs"
-import type { AiChannelInput, AiInbox, AiMode, ChannelKind, Inbox } from "@/lib/api"
+import type { AiChannelInput, AiInbox, AiMode, Inbox } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useChannelMap } from "@/lib/workspace"
 
@@ -70,10 +70,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
   })
   const unconnected = !!ai && !ai.connection
   const { enabled, closures } = inbox.business_hours
-  const options = (kind: ChannelKind, current: AiMode) =>
-    (Object.entries(modes) as [AiMode, string][]).filter(
-      ([mode]) => mode !== "automatic" || kind !== "email" || mode === current
-    )
+  const options = Object.entries(modes) as [AiMode, string][]
   const turnedOn = ({ channelId, slot }: TurnOn) => {
     setDialog(null)
     setDraft(({ [channelId]: { [slot]: _, ...rest } = {}, ...others }) => ({ ...others, [channelId]: rest }))
@@ -134,7 +131,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
           const set = (slot: TurnOn["slot"], mode: AiMode) => {
             const field = `${FIELDS[slot]}-${ch.id}`
             if (mode === "automatic" && stored(ch.id)[slot] !== mode)
-              setDialog({ channelId: ch.id, name: ch.name, slot, field })
+              setDialog({ channelId: ch.id, name: ch.name, kind: ch.kind, slot, field })
             else setDraft({ ...draft, [ch.id]: changedFields<ChannelModes>(stored(ch.id), { ...value, [slot]: mode }) })
           }
           return (
@@ -149,7 +146,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
                   id={`${FIELDS.mode}-${ch.id}`}
                   label={t`In business hours`}
                   value={value.mode}
-                  options={options(ch.kind, value.mode)}
+                  options={options}
                   onChange={(mode) => set("mode", mode)}
                   disabled={unconnected}
                 />
@@ -157,7 +154,7 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
                   id={`${FIELDS.closed_mode}-${ch.id}`}
                   label={t`When closed`}
                   value={value.closed_mode}
-                  options={options(ch.kind, value.closed_mode)}
+                  options={options}
                   onChange={(mode) => set("closed_mode", mode)}
                   disabled={unconnected}
                 />
