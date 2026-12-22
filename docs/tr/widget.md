@@ -284,3 +284,37 @@ Widget bunları okur: çok büyük ya da başka türde bir dosyayı yüklemeden 
 izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sürüklenip
 bırakılan dosyalar da aynı kurallara uyar; hiçbir tür izinli değilse hiçbir şey eklenmez. Sahipler ve
 yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.
+
+### Proaktif mesajlar
+
+Bir sohbet kanalı, seçtiğiniz sayfalardaki ziyaretçiler için en çok 20 mesaj tutabilir; örneğin `/pricing` sayfasında
+"Planlarla ilgili sorunuz mu var?". Sahipler, yöneticiler ve `inboxes:manage` yetkili anahtarlar bunları API ya da
+[MCP](mcp.md) üzerinden yönetir; temsilciler okuyabilir. Widget bunları henüz göstermez.
+
+```sh
+curl -X POST "$YUVA_URL/v1/channels/$CHANNEL_ID/proactive-messages" \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"name": "Pricing", "text": "Questions about a plan?", "url_patterns": ["/pricing"], "delay_seconds": 20}'
+```
+
+| Alan | Anlamı |
+|---|---|
+| `name` | 1 ile 80 karakter arası, yalnızca ekibiniz için. |
+| `text` | Ziyaretçinin gördüğü metin: 1 ile 500 karakter arası düz metin. |
+| `translations` | `greeting_translations` gibi, dil etiketine göre metin; diğer her dil `text` metnini görür. |
+| `url_patterns` | 1 ile 10 arası yol. Her biri `/` ile başlar ve sorgu ile parça (`#`) olmadan yolun tamamıyla karşılaştırılır; `*` her karakterle eşleşir, yani `/billing/*`, `/billing/` altındaki her şeyi kapsar. |
+| `delay_seconds` | Ziyaretçinin önce eşleşen sayfayı ne kadar süre gördüğü: 0 (varsayılan) ile 3600 arası. |
+| `business_hours_only` | Varsayılan olarak kapalı. Yalnızca gelen kutusunun çalışma saatlerinde sunulur. |
+| `enabled` | Varsayılan olarak açık. |
+
+Aynı yola `GET`, mesajları sırasıyla ve her biri için başlattığı konuşma sayısı olan `conversations` ile (çöp kutusu
+hariç) listeler. Bir mesaj gösterildiğinde ya da kapatıldığında sunucuya hiçbir şey gönderilmez, bu yüzden görüntülenme
+sayısı yoktur. `…/proactive-messages/{proactiveMessageId}` üzerinde `PATCH` ve `DELETE` birini değiştirir ve siler;
+hepsini sayan `{"ids": [...]}` ile `PUT …/proactive-messages/order` sırayı belirler. Metin, bir çeviri ya da bir desen
+değişince `revision` artar.
+
+İstemci API'si, etkin olanları gelen kutusu ayarlarının `chat.proactive_messages` alanında ziyaretçinin dilindeki
+metinle sunar. Ziyaretçi birini yanıtladığında konuşma o metni taşıyan bir sistem mesajıyla başlar, böylece ekibiniz neyin
+yanıtlandığını görür; çağrılar [Headless](headless.md#proaktif-bir-mesajı-yanıtlama) sayfasındadır. Proaktif mesajı
+sonradan değiştirmek ya da silmek bu metni değiştirmez. Oluşturma, değiştirme ve silme, metin olmadan
+[denetim günlüğüne](operations.md#denetim-günlüğü) yazılır.

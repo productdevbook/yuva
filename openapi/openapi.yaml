@@ -4868,6 +4868,167 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages:
+    get:
+      operationId: listProactiveMessages
+      summary: List a chat channel's proactive messages
+      description: |
+        Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+        channels have them (`400 validation_failed` for other kinds).
+
+        Scope: `inboxes:read`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      responses:
+        "200":
+          description: The proactive messages.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessageList"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createProactiveMessage
+      summary: Create a proactive message
+      description: |
+        Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+        (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+        webhook or member event is sent.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageCreate"
+      responses:
+        "201":
+          description: The proactive message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages/order:
+    put:
+      operationId: orderProactiveMessages
+      summary: Reorder proactive messages
+      description: |
+        Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+        order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+        whose delay passed.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageOrder"
+      responses:
+        "200":
+          description: The proactive messages in their new order.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessageList"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/channels/{channelId}/proactive-messages/{proactiveMessageId}:
+    patch:
+      operationId: updateProactiveMessage
+      summary: Update a proactive message
+      description: |
+        Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+        change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+        `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+        nothing is not recorded.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+        - $ref: "#/components/parameters/ProactiveMessageId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProactiveMessageUpdate"
+      responses:
+        "200":
+          description: The updated proactive message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProactiveMessage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteProactiveMessage
+      summary: Delete a proactive message
+      description: |
+        Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+        `channel.proactive_message_deleted`.
+
+        Scope: `inboxes:manage`.
+      tags: [channels]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ChannelId"
+        - $ref: "#/components/parameters/ProactiveMessageId"
+      responses:
+        "204":
+          description: Deleted.
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/channels/{channelId}/forwarding-address/rotate:
     post:
       operationId: rotateForwardingAddress
@@ -22350,6 +22511,10 @@ paths:
         page. The page never refuses a conversation. It is shown as `page` on the conversation and
         counted per page, and never joined to a visitor of Analytics. It is also the conversation's
         first `latest_page`, which later messages move.
+
+        `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+        request's language, is stored as an outgoing `system` message right before the visitor's and
+        `message.created` is sent for both; the answer's `message` is the visitor's.
       tags: [client]
       security:
         - contactSession: []
@@ -25274,6 +25439,13 @@ components:
       schema:
         type: string
         format: uuid
+    ProactiveMessageId:
+      name: proactiveMessageId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     WebhookId:
       name: webhookId
       in: path
@@ -26316,6 +26488,9 @@ components:
           absent when there was or is no minimum.
         - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
           none. `channel.dkim_key_created`: `selector`.
+        - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+          `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+          `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
         - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
           code came back through the forwarding address. `channel.address_lost`: `address`, by
           `system`, when a channel of another workspace proved the address later, or proved an
@@ -26453,6 +26628,9 @@ components:
         - channel.address_proven
         - channel.dkim_key_created
         - channel.dkim_key_deleted
+        - channel.proactive_message_created
+        - channel.proactive_message_updated
+        - channel.proactive_message_deleted
         - inbox.identity_secret_rotated
         - inbox.created
         - inbox.deleted
@@ -26531,7 +26709,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditChannelProactiveMessageCreated, AuditChannelProactiveMessageUpdated, AuditChannelProactiveMessageDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -30538,6 +30716,14 @@ components:
           type: string
           format: uuid
           description: The help article the contact read just before starting the conversation from it; absent otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: |
+            Read-only. The proactive message the visitor answered to start it; its text at that time is
+            the `system` message before the visitor's first one. Absent otherwise and once the proactive
+            message is deleted, which keeps that text.
         idea:
           $ref: "#/components/schemas/IdeaRef"
           description: The roadmap idea a `feedback` conversation is linked to; absent when it is not linked.
@@ -38111,6 +38297,165 @@ components:
     AppPlatform:
       type: string
       enum: [ios, android]
+    ProactiveMessage:
+      type: object
+      description: A message the web widget offers visitors on matching pages of a `chat` channel.
+      required: [id, name, text, translations, url_patterns, delay_seconds, business_hours_only, enabled, position, revision, conversations, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+        position:
+          type: integer
+          format: int32
+          description: Its place in the channel's order; the lowest comes first.
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Rises when `text`, `translations` or `url_patterns` change.
+        conversations:
+          type: integer
+          format: int64
+          description: Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ProactiveMessageCreate:
+      type: object
+      required: [name, text, url_patterns]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          default: 0
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          default: false
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+          default: true
+    ProactiveMessageUpdate:
+      type: object
+      description: Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole.
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: For the team only; visitors never see it.
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: What visitors see, plain text; the default for every language without a translation.
+        translations:
+          $ref: "#/components/schemas/ProactiveMessageTranslations"
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long a visitor sees a matching page before the message shows.
+        business_hours_only:
+          type: boolean
+          description: Offer it only during the inbox's business hours.
+        enabled:
+          type: boolean
+    ProactiveMessageTranslations:
+      type: object
+      description: |
+        The text by language tag; a visitor with no text for their language or a parent of it gets
+        `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+        absent keeps the stored texts and `{}` clears them.
+      maxProperties: 50
+      propertyNames:
+        $ref: "#/components/schemas/LanguageTag"
+      additionalProperties:
+        type: string
+        minLength: 1
+        maxLength: 500
+      examples: [{tr: "Yardım ister misiniz?"}]
+    ProactiveMessagePatterns:
+      type: array
+      description: |
+        The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+        query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+        are stored once.
+      minItems: 1
+      maxItems: 10
+      items:
+        type: string
+        minLength: 1
+        maxLength: 500
+        pattern: "^/[^?#]*$"
+      examples: [["/pricing", "/billing/*"]]
+    ProactiveMessageList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProactiveMessage"
+    ProactiveMessageOrder:
+      type: object
+      required: [ids]
+      properties:
+        ids:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            format: uuid
     AppChannel:
       type: object
       description: |
@@ -43204,6 +43549,39 @@ components:
           description: |
             Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
             Absent when both fields are `off` and always on `app` channels.
+        proactive_messages:
+          type: array
+          maxItems: 20
+          description: |
+            Messages to offer a visitor on matching pages, the first in the team's order first. Only
+            enabled ones, without those for business hours while the inbox is closed; that it opens or
+            closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+          items:
+            $ref: "#/components/schemas/ClientProactiveMessage"
+    ClientProactiveMessage:
+      type: object
+      required: [id, revision, url_patterns, delay_seconds, text]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+        revision:
+          type: integer
+          format: int32
+          minimum: 1
+          description: Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+        url_patterns:
+          $ref: "#/components/schemas/ProactiveMessagePatterns"
+        delay_seconds:
+          type: integer
+          format: int32
+          minimum: 0
+          maximum: 3600
+          description: How long the visitor sees a matching page before the message shows.
+        text:
+          type: string
+          description: Plain text in the request's language, as `greeting`.
     ClientInbox:
       type: object
       description: |
@@ -43231,6 +43609,14 @@ components:
           description: |
             Within business hours now and not on a closed day (always true when the hours are not
             enabled and today is no closed day).
+        opens_at:
+          type: string
+          format: date-time
+          description: |
+            While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+            Absent while open, when the hours are not enabled or have no intervals, when no opening
+            comes within two years, and from servers older than this field. No frame is sent when the
+            inbox opens: read the settings again at this time.
         expected_reply_minutes:
           type: integer
           format: int32
@@ -43663,6 +44049,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -43693,6 +44083,10 @@ components:
           type: string
           format: uuid
           description: The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
+        proactive_message_id:
+          type: string
+          format: uuid
+          description: The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |

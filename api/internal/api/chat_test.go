@@ -1582,6 +1582,125 @@ func TestPresenceRules(t *testing.T) {
 	}
 }
 
+func TestNextOpening(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	start := time.Date(2027, 4, 24, 10, 0, 0, 0, time.UTC)
+	h.clock.Set(start)
+	ct := newChatTeam(t, h, "live", true)
+	site := h.client()
+	site.origin = ct.origin
+	on := func(hours map[string]any, ivs ...string) map[string]any {
+		list := []map[string]any{}
+		for _, iv := range ivs {
+			f := strings.Fields(iv)
+			list = append(list, map[string]any{"day": f[0], "start": f[1], "end": f[2]})
+		}
+		hours["enabled"], hours["intervals"] = true, list
+		return hours
+	}
+	paused := weekHours("09:00", "17:00", closedOn("2027-04-23", "2027-04-23"))
+	paused["enabled"] = false
+	var everyDay []map[string]any
+	for m := time.January; m <= time.December; m++ {
+		first := time.Date(2024, m, 1, 0, 0, 0, 0, time.UTC)
+		everyDay = append(everyDay, closedYearly(first.Format(time.DateOnly), first.AddDate(0, 1, -1).Format(time.DateOnly)))
+	}
+	type probe struct{ at, opens string }
+	for _, c := range []struct {
+		name   string
+		tz     string
+		hours  map[string]any
+		probes []probe
+	}{
+		{"same day and weekend", "Europe/Istanbul", weekHours("09:00", "17:00"), []probe{
+			{"2027-04-20T05:59:59Z", "2027-04-20T06:00:00Z"}, {"2027-04-20T06:00:00Z", ""}, {"2027-04-20T13:59:59Z", ""},
+			{"2027-04-20T14:00:00Z", "2027-04-21T06:00:00Z"}, {"2027-04-23T14:00:00Z", "2027-04-26T06:00:00Z"}, {"2027-04-25T20:59:00Z", "2027-04-26T06:00:00Z"},
+		}},
+		{"a break, once a week", "UTC", on(hoursOff(), "tue 13:00 17:00", "tue 09:00 12:00"), []probe{
+			{"2027-04-20T08:00:00Z", "2027-04-20T09:00:00Z"}, {"2027-04-20T12:30:00Z", "2027-04-20T13:00:00Z"}, {"2027-04-20T17:00:00Z", "2027-04-27T09:00:00Z"},
+		}},
+		{"over the clock changes", "Europe/Berlin", weekHours("09:00", "17:00"), []probe{
+			{"2027-03-26T16:00:00Z", "2027-03-29T07:00:00Z"}, {"2027-10-29T15:00:00Z", "2027-11-01T08:00:00Z"},
+		}},
+		{"a start the spring change skips", "Europe/Berlin", on(hoursOff(), "sun 02:30 05:00"), []probe{
+			{"2027-03-28T00:00:00Z", "2027-03-28T01:00:00Z"},
+		}},
+		{"hours the spring change skips whole", "Europe/Berlin", on(hoursOff(), "sun 02:15 02:45"), []probe{
+			{"2027-03-28T00:00:00Z", "2027-04-04T00:15:00Z"},
+		}},
+		{"a start the autumn change repeats", "Europe/Berlin", on(hoursOff(), "sun 02:30 05:00"), []probe{
+			{"2027-10-31T00:00:00Z", "2027-10-31T00:30:00Z"}, {"2027-10-31T00:30:00Z", ""}, {"2027-10-31T01:10:00Z", "2027-10-31T01:30:00Z"},
+		}},
+		{"a start the autumn change repeats, west of UTC", "America/New_York", on(hoursOff(), "sun 01:30 05:00"), []probe{
+			{"2027-11-07T05:00:00Z", "2027-11-07T05:30:00Z"}, {"2027-11-07T06:10:00Z", "2027-11-07T06:30:00Z"},
+		}},
+		{"no intervals", "UTC", on(hoursOff(closedOn("2027-04-23", "2027-04-23"))), []probe{
+			{"2027-04-20T10:00:00Z", ""}, {"2027-04-23T10:00:00Z", ""},
+		}},
+		{"closures longer than 8 days", "UTC", weekHours("09:00", "17:00", closedOn("2027-07-05", "2027-07-31"), closedOn("2027-08-01", "2027-08-10")), []probe{
+			{"2027-07-20T10:00:00Z", "2027-08-11T09:00:00Z"}, {"2027-07-02T18:00:00Z", "2027-08-11T09:00:00Z"},
+		}},
+		{"the longest closure", "UTC", weekHours("09:00", "17:00", closedOn("2027-01-01", "2028-01-01")), []probe{
+			{"2027-01-01T00:00:00Z", "2028-01-03T09:00:00Z"},
+		}},
+		{"a closure on the only weekday", "UTC", on(hoursOff(closedOn("2027-04-26", "2027-04-26")), "mon 09:00 17:00"), []probe{
+			{"2027-04-20T10:00:00Z", "2027-05-03T09:00:00Z"},
+		}},
+		{"yearly over New Year", "UTC", weekHours("09:00", "17:00", closedYearly("2020-12-24", "2021-01-02")), []probe{
+			{"2027-12-24T10:00:00Z", "2028-01-03T09:00:00Z"}, {"2028-12-23T10:00:00Z", "2029-01-03T09:00:00Z"},
+		}},
+		{"closed every day of the year", "UTC", weekHours("09:00", "17:00", everyDay...), []probe{{"2027-04-20T10:00:00Z", ""}}},
+		{"hours off during a closure", "UTC", paused, []probe{{"2027-04-23T10:00:00Z", ""}, {"2027-04-24T10:00:00Z", ""}}},
+	} {
+		h.clock.Set(start)
+		ct.hours(c.tz, c.hours)
+		for _, p := range c.probes {
+			at, err := time.Parse(time.RFC3339, p.at)
+			if err != nil {
+				t.Fatal(err)
+			}
+			h.clock.Set(at)
+			r := site.expect(http.StatusOK, "GET", "/client/v1/channels/"+ct.key, nil)
+			if got := r.str("opens_at"); got != p.opens {
+				t.Errorf("%s: opens_at at %s is %q, want %q", c.name, p.at, got, p.opens)
+			}
+			if _, ok := r.body["opens_at"]; ok && (p.opens == "" || r.body["open_now"] != false) {
+				t.Errorf("%s: at %s %s", c.name, p.at, r.raw)
+			}
+		}
+	}
+
+	h.clock.Set(start)
+	ct.hours("UTC", weekHours("09:00", "17:00"))
+	cs := ct.session(h, map[string]any{})
+	if got := cs.body["inbox"].(map[string]any)["opens_at"]; got != "2027-04-26T09:00:00Z" {
+		t.Fatalf("a new session: opens_at %v", got)
+	}
+	if got := cs.expect(http.StatusOK, "GET", "/client/v1/session", nil).body["inbox"].(map[string]any)["opens_at"]; got != "2027-04-26T09:00:00Z" {
+		t.Fatalf("the session: opens_at %v", got)
+	}
+	ws, _, err := dialContact(h, cs.token, ct.origin, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ws.ready()
+	for _, step := range []struct {
+		hours map[string]any
+		want  any
+	}{
+		{weekHours("10:30", "17:00", closedOn("2027-04-26", "2027-04-27")), "2027-04-28T10:30:00Z"},
+		{hoursOff(), nil},
+	} {
+		ct.hours("UTC", step.hours)
+		m := ws.nextNot("presence")
+		var data map[string]any
+		if err := json.Unmarshal(m.Data, &data); err != nil || m.Type != "inbox.updated" || data["opens_at"] != step.want {
+			t.Fatalf("frame %s: %s %v, want opens_at %v", m.Type, m.Data, err, step.want)
+		}
+	}
+}
+
 func decodeHeader(t *testing.T, v string) string {
 	t.Helper()
 	out, err := new(mime.WordDecoder).DecodeHeader(v)

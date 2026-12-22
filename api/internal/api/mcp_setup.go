@@ -165,6 +165,74 @@ type updateChatChannelIn struct {
 	PreChat        *mcpPreChat       `json:"pre_chat,omitempty" jsonschema:"ask anonymous visitors for a name and an e-mail address; both off asks nothing"`
 }
 
+type mcpProactiveMessage struct {
+	ID                uuid.UUID         `json:"id"`
+	Name              string            `json:"name" jsonschema:"for the team only"`
+	Text              string            `json:"text" jsonschema:"what visitors see"`
+	Translations      map[string]string `json:"translations,omitempty" jsonschema:"the text by language tag; other languages see text"`
+	URLPatterns       []string          `json:"url_patterns" jsonschema:"the paths it is for; * matches any characters"`
+	DelaySeconds      int32             `json:"delay_seconds" jsonschema:"how long a visitor sees a matching page before it shows"`
+	BusinessHoursOnly bool              `json:"business_hours_only"`
+	Enabled           bool              `json:"enabled"`
+	Position          int32             `json:"position" jsonschema:"the lowest comes first when several match a page"`
+	Revision          int32             `json:"revision" jsonschema:"rises when the text, translations or patterns change"`
+	Conversations     int64             `json:"conversations" jsonschema:"conversations it started, without those in the trash"`
+	CreatedAt         time.Time         `json:"created_at"`
+	UpdatedAt         time.Time         `json:"updated_at"`
+}
+
+func proactiveOut(m oas.ProactiveMessage) mcpProactiveMessage {
+	return mcpProactiveMessage{
+		ID: m.Id, Name: m.Name, Text: m.Text, Translations: m.Translations, URLPatterns: m.UrlPatterns, DelaySeconds: m.DelaySeconds,
+		BusinessHoursOnly: m.BusinessHoursOnly, Enabled: m.Enabled, Position: m.Position, Revision: m.Revision,
+		Conversations: m.Conversations, CreatedAt: m.CreatedAt, UpdatedAt: m.UpdatedAt,
+	}
+}
+
+type chatChannelIDIn struct {
+	ChannelID uuid.UUID `json:"channel_id" jsonschema:"a chat channel from list_channels"`
+}
+
+type createProactiveMessageIn struct {
+	ChannelID         uuid.UUID         `json:"channel_id" jsonschema:"a chat channel from list_channels"`
+	Name              string            `json:"name" jsonschema:"for the team only, 1 to 80 characters"`
+	Text              string            `json:"text" jsonschema:"what visitors see, 1 to 500 characters of plain text"`
+	Translations      map[string]string `json:"translations,omitempty" jsonschema:"the text by language tag such as tr or pt-BR, at most 50 of up to 500 characters each; every other language sees text"`
+	URLPatterns       []string          `json:"url_patterns" jsonschema:"1 to 10 paths such as /pricing or /billing/*; * matches any characters, and query and fragment are not compared"`
+	DelaySeconds      *int32            `json:"delay_seconds,omitempty" jsonschema:"how long a visitor sees a matching page before it shows, 0 to 3600; 0 when absent"`
+	BusinessHoursOnly *bool             `json:"business_hours_only,omitempty" jsonschema:"offer it only during the inbox's business hours; false when absent"`
+	Enabled           *bool             `json:"enabled,omitempty" jsonschema:"true when absent"`
+}
+
+type updateProactiveMessageIn struct {
+	ChannelID          uuid.UUID         `json:"channel_id"`
+	ProactiveMessageID uuid.UUID         `json:"proactive_message_id" jsonschema:"from list_proactive_messages"`
+	Name               *string           `json:"name,omitempty" jsonschema:"for the team only, 1 to 80 characters"`
+	Text               *string           `json:"text,omitempty" jsonschema:"what visitors see, 1 to 500 characters of plain text"`
+	Translations       map[string]string `json:"translations,omitempty" jsonschema:"the text by language tag; replaces all languages, and {} removes them"`
+	URLPatterns        []string          `json:"url_patterns,omitempty" jsonschema:"1 to 10 paths such as /pricing or /billing/*; replaces all of them"`
+	DelaySeconds       *int32            `json:"delay_seconds,omitempty" jsonschema:"0 to 3600"`
+	BusinessHoursOnly  *bool             `json:"business_hours_only,omitempty" jsonschema:"offer it only during the inbox's business hours"`
+	Enabled            *bool             `json:"enabled,omitempty"`
+}
+
+type proactiveMessageIDIn struct {
+	ChannelID          uuid.UUID `json:"channel_id"`
+	ProactiveMessageID uuid.UUID `json:"proactive_message_id" jsonschema:"from list_proactive_messages"`
+}
+
+type deleteProactiveMessageOut struct {
+	ProactiveMessageID uuid.UUID `json:"proactive_message_id"`
+	Deleted            bool      `json:"deleted"`
+}
+
+func proactiveTranslations(in map[string]string) *oas.ProactiveMessageTranslations {
+	if in == nil {
+		return nil
+	}
+	return new(oas.ProactiveMessageTranslations(in))
+}
+
 type createAppChannelIn struct {
 	InboxID        uuid.UUID     `json:"inbox_id"`
 	Name           string        `json:"name" jsonschema:"shown to members, such as the app's name"`
@@ -694,6 +762,59 @@ var mcpSetupTools = []mcpTool{
 		mcpTool{ops: []string{"GetChannel", "UpdateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in updateChatChannelIn) (mcpChannel, error) {
 			return c.updateChatChannel(ctx, in)
+		}),
+	defineTool("list_proactive_messages", "List a chat channel's proactive messages",
+		"Lists the messages a chat channel's widget offers visitors on matching pages, in order, with the number of conversations each one started. Maps to GET /v1/channels/{id}/proactive-messages.",
+		readOnly, nil, mcpTool{ops: []string{"ListProactiveMessages"}},
+		func(ctx context.Context, c *mcpCall, in chatChannelIDIn) (mcpPage[mcpProactiveMessage], error) {
+			res, err := c.s.ListProactiveMessages(ctx, oas.ListProactiveMessagesRequestObject{ChannelId: in.ChannelID})
+			if err != nil {
+				return mcpPage[mcpProactiveMessage]{}, err
+			}
+			out := mcpPage[mcpProactiveMessage]{Items: []mcpProactiveMessage{}}
+			for _, m := range res.(oas.ListProactiveMessages200JSONResponse).Items {
+				out.Items = append(out.Items, proactiveOut(m))
+			}
+			return out, nil
+		}),
+	defineTool("create_proactive_message", "Create a proactive message",
+		"Adds a message that a chat channel's widget offers visitors who stay on a matching page; it goes last in the order and is on unless enabled is false. A channel has at most 20. Owners and admins only. Maps to POST /v1/channels/{id}/proactive-messages.",
+		additive, nil, mcpTool{ops: []string{"CreateProactiveMessage"}, allow: mayManage, denied: errNotManager},
+		func(ctx context.Context, c *mcpCall, in createProactiveMessageIn) (mcpProactiveMessage, error) {
+			res, err := c.s.CreateProactiveMessage(ctx, oas.CreateProactiveMessageRequestObject{ChannelId: in.ChannelID, Body: &oas.ProactiveMessageCreate{
+				Name: in.Name, Text: in.Text, Translations: proactiveTranslations(in.Translations), UrlPatterns: in.URLPatterns,
+				DelaySeconds: in.DelaySeconds, BusinessHoursOnly: in.BusinessHoursOnly, Enabled: in.Enabled,
+			}})
+			if err != nil {
+				return mcpProactiveMessage{}, err
+			}
+			return proactiveOut(oas.ProactiveMessage(res.(oas.CreateProactiveMessage201JSONResponse))), nil
+		}),
+	defineTool("update_proactive_message", "Change a proactive message",
+		"Changes a proactive message or turns it on or off; what is not given stays as it is. A new text, translation or pattern shows it again to visitors who dismissed it. Owners and admins only. Maps to PATCH /v1/channels/{id}/proactive-messages/{id}.",
+		idempotent, nil, mcpTool{ops: []string{"UpdateProactiveMessage"}, allow: mayManage, denied: errNotManager},
+		func(ctx context.Context, c *mcpCall, in updateProactiveMessageIn) (mcpProactiveMessage, error) {
+			body := oas.ProactiveMessageUpdate{
+				Name: in.Name, Text: in.Text, Translations: proactiveTranslations(in.Translations),
+				DelaySeconds: in.DelaySeconds, BusinessHoursOnly: in.BusinessHoursOnly, Enabled: in.Enabled,
+			}
+			if in.URLPatterns != nil {
+				body.UrlPatterns = &in.URLPatterns
+			}
+			res, err := c.s.UpdateProactiveMessage(ctx, oas.UpdateProactiveMessageRequestObject{ChannelId: in.ChannelID, ProactiveMessageId: in.ProactiveMessageID, Body: &body})
+			if err != nil {
+				return mcpProactiveMessage{}, err
+			}
+			return proactiveOut(oas.ProactiveMessage(res.(oas.UpdateProactiveMessage200JSONResponse))), nil
+		}),
+	defineTool("delete_proactive_message", "Delete a proactive message",
+		"Deletes a proactive message for good; the conversations it started stay. To pause it, use update_proactive_message with enabled false. Owners and admins only. Maps to DELETE /v1/channels/{id}/proactive-messages/{id}.",
+		destructive, nil, mcpTool{ops: []string{"DeleteProactiveMessage"}, allow: mayManage, denied: errNotManager},
+		func(ctx context.Context, c *mcpCall, in proactiveMessageIDIn) (deleteProactiveMessageOut, error) {
+			if _, err := c.s.DeleteProactiveMessage(ctx, oas.DeleteProactiveMessageRequestObject{ChannelId: in.ChannelID, ProactiveMessageId: in.ProactiveMessageID}); err != nil {
+				return deleteProactiveMessageOut{}, err
+			}
+			return deleteProactiveMessageOut{ProactiveMessageID: in.ProactiveMessageID, Deleted: true}, nil
 		}),
 	defineTool("create_app_channel", "Create an app channel",
 		"Creates an app channel for an iOS or Android app. Returns its public key (yuva_pk_..., not a secret) for the SDK's channel_key, and its update settings: with an App Store link the current version is looked up at once. Owners and admins only. Maps to POST /v1/inboxes/{id}/channels with kind app.",

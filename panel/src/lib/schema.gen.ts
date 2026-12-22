@@ -2716,6 +2716,93 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/channels/{channelId}/proactive-messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List a chat channel's proactive messages
+         * @description Messages the web widget offers visitors on matching pages, in `position` order. Only `chat`
+         *     channels have them (`400 validation_failed` for other kinds).
+         *
+         *     Scope: `inboxes:read`.
+         */
+        get: operations["listProactiveMessages"];
+        put?: never;
+        /**
+         * Create a proactive message
+         * @description Owners, admins and API keys. The message goes last in the order. A chat channel has at most 20
+         *     (`409 limit_reached`). Recorded in the audit log as `channel.proactive_message_created`; no
+         *     webhook or member event is sent.
+         *
+         *     Scope: `inboxes:manage`.
+         */
+        post: operations["createProactiveMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/channels/{channelId}/proactive-messages/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Reorder proactive messages
+         * @description Owners, admins and API keys. `ids` names every proactive message of the channel once, in the new
+         *     order (`400 validation_failed` otherwise). When several match a page, the widget shows the first
+         *     whose delay passed.
+         *
+         *     Scope: `inboxes:manage`.
+         */
+        put: operations["orderProactiveMessages"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/channels/{channelId}/proactive-messages/{proactiveMessageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a proactive message
+         * @description Owners, admins and API keys. The conversations it started stay. Recorded in the audit log as
+         *     `channel.proactive_message_deleted`.
+         *
+         *     Scope: `inboxes:manage`.
+         */
+        delete: operations["deleteProactiveMessage"];
+        options?: never;
+        head?: never;
+        /**
+         * Update a proactive message
+         * @description Owners, admins and API keys. `revision` rises when the text, the translations or the patterns
+         *     change, so a visitor who dismissed the message can see the new one. Recorded in the audit log as
+         *     `channel.proactive_message_updated` with the names of the changed fields; a request that changes
+         *     nothing is not recorded.
+         *
+         *     Scope: `inboxes:manage`.
+         */
+        patch: operations["updateProactiveMessage"];
+        trace?: never;
+    };
     "/v1/channels/{channelId}/forwarding-address/rotate": {
         parameters: {
             query?: never;
@@ -13481,6 +13568,10 @@ export interface paths {
          *     page. The page never refuses a conversation. It is shown as `page` on the conversation and
          *     counted per page, and never joined to a visitor of Analytics. It is also the conversation's
          *     first `latest_page`, which later messages move.
+         *
+         *     `proactive_message_id` names the proactive message the visitor answers. Its text, in the
+         *     request's language, is stored as an outgoing `system` message right before the visitor's and
+         *     `message.created` is sent for both; the answer's `message` is the visitor's.
          */
         post: operations["createClientConversation"];
         delete?: never;
@@ -15817,6 +15908,9 @@ export interface components {
          *       absent when there was or is no minimum.
          *     - `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_deleted`:
          *       none. `channel.dkim_key_created`: `selector`.
+         *     - `channel.proactive_message_created`, `channel.proactive_message_deleted`: `name`.
+         *       `channel.proactive_message_updated`: `name`, and `fields` among `name`, `text`, `translations`,
+         *       `url_patterns`, `delay_seconds`, `business_hours_only` and `enabled`; never the text.
          *     - `channel.address_verified`: `address`, `method` (`code` or `dns`); by `system` when the
          *       code came back through the forwarding address. `channel.address_lost`: `address`, by
          *       `system`, when a channel of another workspace proved the address later, or proved an
@@ -15929,7 +16023,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -18598,6 +18692,13 @@ export interface components {
              * @description The help article the contact read just before starting the conversation from it; absent otherwise.
              */
             help_article_id?: string;
+            /**
+             * Format: uuid
+             * @description Read-only. The proactive message the visitor answered to start it; its text at that time is
+             *     the `system` message before the visitor's first one. Absent otherwise and once the proactive
+             *     message is deleted, which keeps that text.
+             */
+            readonly proactive_message_id?: string;
             /** @description The roadmap idea a `feedback` conversation is linked to; absent when it is not linked. */
             idea?: components["schemas"]["IdeaRef"];
             /** @description The GitHub and Linear issues a `feedback` conversation is linked to, oldest link first; absent when there are none. */
@@ -23787,6 +23888,109 @@ export interface components {
         };
         /** @enum {string} */
         AppPlatform: "ios" | "android";
+        /** @description A message the web widget offers visitors on matching pages of a `chat` channel. */
+        ProactiveMessage: {
+            /** Format: uuid */
+            id: string;
+            /** @description For the team only; visitors never see it. */
+            name: string;
+            /** @description What visitors see, plain text; the default for every language without a translation. */
+            text: string;
+            translations: components["schemas"]["ProactiveMessageTranslations"];
+            url_patterns: components["schemas"]["ProactiveMessagePatterns"];
+            /**
+             * Format: int32
+             * @description How long a visitor sees a matching page before the message shows.
+             */
+            delay_seconds: number;
+            /** @description Offer it only during the inbox's business hours. */
+            business_hours_only: boolean;
+            enabled: boolean;
+            /**
+             * Format: int32
+             * @description Its place in the channel's order; the lowest comes first.
+             */
+            position: number;
+            /**
+             * Format: int32
+             * @description Rises when `text`, `translations` or `url_patterns` change.
+             */
+            revision: number;
+            /**
+             * Format: int64
+             * @description Conversations it started, without those in the trash. Showing or dismissing it is not counted.
+             */
+            conversations: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        ProactiveMessageCreate: {
+            /** @description For the team only; visitors never see it. */
+            name: string;
+            /** @description What visitors see, plain text; the default for every language without a translation. */
+            text: string;
+            translations?: components["schemas"]["ProactiveMessageTranslations"];
+            url_patterns: components["schemas"]["ProactiveMessagePatterns"];
+            /**
+             * Format: int32
+             * @description How long a visitor sees a matching page before the message shows.
+             * @default 0
+             */
+            delay_seconds: number;
+            /**
+             * @description Offer it only during the inbox's business hours.
+             * @default false
+             */
+            business_hours_only: boolean;
+            /** @default true */
+            enabled: boolean;
+        };
+        /** @description Absent fields keep their value; `translations` and `url_patterns` are replaced as a whole. */
+        ProactiveMessageUpdate: {
+            /** @description For the team only; visitors never see it. */
+            name?: string;
+            /** @description What visitors see, plain text; the default for every language without a translation. */
+            text?: string;
+            translations?: components["schemas"]["ProactiveMessageTranslations"];
+            url_patterns?: components["schemas"]["ProactiveMessagePatterns"];
+            /**
+             * Format: int32
+             * @description How long a visitor sees a matching page before the message shows.
+             */
+            delay_seconds?: number;
+            /** @description Offer it only during the inbox's business hours. */
+            business_hours_only?: boolean;
+            enabled?: boolean;
+        };
+        /**
+         * @description The text by language tag; a visitor with no text for their language or a parent of it gets
+         *     `text`. Tags compare without case, are unique and are returned in lower case. On an update,
+         *     absent keeps the stored texts and `{}` clears them.
+         * @example {
+         *       "tr": "Yardım ister misiniz?"
+         *     }
+         */
+        ProactiveMessageTranslations: {
+            [key: string]: string;
+        };
+        /**
+         * @description The pages it is for: each pattern starts with `/` and is compared with the whole path, without
+         *     query and fragment (so `?` and `#` are refused); `*` matches any characters. Repeated patterns
+         *     are stored once.
+         * @example [
+         *       "/pricing",
+         *       "/billing/*"
+         *     ]
+         */
+        ProactiveMessagePatterns: string[];
+        ProactiveMessageList: {
+            items: components["schemas"]["ProactiveMessage"][];
+        };
+        ProactiveMessageOrder: {
+            ids: string[];
+        };
         /**
          * @description Settings of an `app` (mobile SDKs) channel. Native apps send no `Origin`, so the key is not
          *     tied to origins; anonymous use is off unless allowed.
@@ -27277,6 +27481,32 @@ export interface components {
              *     Absent when both fields are `off` and always on `app` channels.
              */
             pre_chat?: components["schemas"]["ChatPreChat"];
+            /**
+             * @description Messages to offer a visitor on matching pages, the first in the team's order first. Only
+             *     enabled ones, without those for business hours while the inbox is closed; that it opens or
+             *     closes sends no `inbox.updated`. Absent when there are none and always on `app` channels.
+             */
+            proactive_messages?: components["schemas"]["ClientProactiveMessage"][];
+        };
+        ClientProactiveMessage: {
+            /**
+             * Format: uuid
+             * @description Send it as `proactive_message_id` when the visitor answers it with a new conversation.
+             */
+            id: string;
+            /**
+             * Format: int32
+             * @description Rises when the text, a translation or a pattern changes, so a dismissed message may show again.
+             */
+            revision: number;
+            url_patterns: components["schemas"]["ProactiveMessagePatterns"];
+            /**
+             * Format: int32
+             * @description How long the visitor sees a matching page before the message shows.
+             */
+            delay_seconds: number;
+            /** @description Plain text in the request's language, as `greeting`. */
+            text: string;
         };
         /**
          * @description The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
@@ -27296,6 +27526,14 @@ export interface components {
              *     enabled and today is no closed day).
              */
             open_now: boolean;
+            /**
+             * Format: date-time
+             * @description While `open_now` is false: when the weekly hours open next, in UTC, closed days skipped.
+             *     Absent while open, when the hours are not enabled or have no intervals, when no opening
+             *     comes within two years, and from servers older than this field. No frame is sent when the
+             *     inbox opens: read the settings again at this time.
+             */
+            opens_at?: string;
             /**
              * Format: int32
              * @description `async` inboxes only; absent when not set.
@@ -27593,6 +27831,11 @@ export interface components {
              */
             help_article_id?: string;
             /**
+             * Format: uuid
+             * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+             */
+            proactive_message_id?: string;
+            /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
              */
@@ -27611,6 +27854,11 @@ export interface components {
              * @description The help article the visitor read just before writing; kept only when it is a published article of the inbox's center, dropped otherwise.
              */
             help_article_id?: string;
+            /**
+             * Format: uuid
+             * @description The proactive message the visitor answers; kept only when it is an enabled one of the session's channel, dropped otherwise.
+             */
+            proactive_message_id?: string;
             /**
              * @description Replaces the session's `client_info` from this request on, so an SDK can refresh it
              *     without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -33539,6 +33787,7 @@ export interface components {
         PushSubscriptionId: string;
         InboxId: string;
         ChannelId: string;
+        ProactiveMessageId: string;
         WebhookId: string;
         DeliveryId: string;
         /** @description The delivery's id, the same on every retry; use it to ignore duplicates. */
@@ -37578,6 +37827,166 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Channel"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listProactiveMessages: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The proactive messages. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProactiveMessageList"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    createProactiveMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProactiveMessageCreate"];
+            };
+        };
+        responses: {
+            /** @description The proactive message. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProactiveMessage"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    orderProactiveMessages: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProactiveMessageOrder"];
+            };
+        };
+        responses: {
+            /** @description The proactive messages in their new order. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProactiveMessageList"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteProactiveMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+                proactiveMessageId: components["parameters"]["ProactiveMessageId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateProactiveMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                channelId: components["parameters"]["ChannelId"];
+                proactiveMessageId: components["parameters"]["ProactiveMessageId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProactiveMessageUpdate"];
+            };
+        };
+        responses: {
+            /** @description The updated proactive message. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProactiveMessage"];
                 };
             };
             400: components["responses"]["Problem"];

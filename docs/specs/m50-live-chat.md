@@ -19,17 +19,17 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
    page URL never refuses a conversation today.
 4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
    visitor's own earlier text. A name a member or an identity token gave is never overwritten.
-5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
-   so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
-   whichever of the two lands second adds that.
+5. **[Exists]** (the server side; the widget side is 4.5) The next opening time is computed by the server (`opens_at`),
+   once, for every client, so daylight saving is handled in one place. It skips the closed days of M49
+   (`BusinessHours.closures`).
 6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
    language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
-7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
+7. **[Exists]** (the settings, their API and what the client API sends; the widget side is 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
    many conversations each one started. No journeys, A/B tests, exit intent or targeting by
    attributes.
-8. **[New]** When a visitor replies to a proactive message, its text is stored as a `system` message
+8. **[Exists]** When a visitor replies to a proactive message, its text is stored as a `system` message
    before theirs, so members see what was answered. It is a snapshot; later edits or deletion of the
    setting do not change it. It is not e-mailed and is not a member reply (no SLA, report or
    assignment effect).
@@ -107,12 +107,18 @@ that contact the visitor's name only when it has none and the token has none. An
 `ClientChatSettings` and a name answers `403`, while `email` follows `ask_email_offline`. The MCP channel tools
 return `pre_chat` and take it whole.
 
-### 2.3 Next opening **[New]**
+### 2.3 Next opening **[Exists]**
 
 `ClientInbox.opens_at` (date-time, UTC): present only when `open_now` is false and business hours are
 enabled with at least one interval. It is the first interval start after now in the inbox's timezone
-that is not on a closed day (M49), searched to 8 days past the end of the current closure; absent
-otherwise (also with hours disabled during a closure). No schema change.
+that is not on a closed day (M49), searched for two years; absent otherwise (also with hours disabled during a
+closure). No schema change.
+
+As built: `nextOpening` in `api/internal/api/presence.go`. **[Change]** The search does not stop 8 days past the end of the
+current closure: on the evening before a two-week closure, or when a closed day falls on the only open weekday, the field
+would be absent although the opening is known. Two years outlast the longest closure (366 days). A start that the spring
+clock change skips counts from the moment the clock jumps, and one that the autumn change repeats is the first of the
+two still ahead, as `open_now` reads them. No `inbox.updated` is sent when only the time has passed.
 
 ### 2.4 Greeting per language **[Exists]**
 
@@ -165,7 +171,7 @@ start does. A message into a trashed conversation: the new conversation keeps th
 well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
 `client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
 
-### 2.6 Proactive messages **[New]**
+### 2.6 Proactive messages **[Exists]**
 
 Table `proactive_messages` (migration: proactive messages): `workspace_id`, `id`, `channel_id`
 (cascade), `name`, `text`, `translations`, `url_patterns`, `delay_seconds`, `business_hours_only`,
@@ -182,8 +188,8 @@ position)`. `conversations.proactive_message_id` (nullable, `ON DELETE SET NULL`
 | `PUT .../proactive-messages/order` `{ids}` | `200 {items}` |
 
 `ProactiveMessage`: `id`, `name` (1..80, team only), `text` (1..500), `translations` (as 2.4),
-`url_patterns` (1..10, each up to 500, starting with `/`, `*` matches any characters; matched against
-the path without query and fragment), `delay_seconds` (0..3600), `business_hours_only` (default
+`url_patterns` (1..10, each up to 500, starting with `/`, without `?` and `#`, `*` matches any characters;
+matched against the path without query and fragment), `delay_seconds` (0..3600), `business_hours_only` (default
 false), `enabled` (default true), `position`, `revision`, `conversations` (read only: conversations
 it started, not counting trashed ones), `created_at`, `updated_at`. `revision` rises when text,
 translations or patterns change.
@@ -201,22 +207,37 @@ translations or patterns change.
 | 409 `limit_reached` | `a chat channel has at most 20 proactive messages` |
 
 Audit (target `channel`): `channel.proactive_message_created`, `_updated`, `_deleted` with `name`, and
-`fields` on update; never the text. No webhook and no member realtime event. Every change sends the
-client `inbox.updated`.
+`fields` on update; never the text. No webhook and no member realtime event. Every change signals open
+widgets to read the channel's settings again; they get `inbox.updated` when what they see differs, as for
+every other channel setting, so a new `name` alone sends nothing.
 
-Client: `ClientChatSettings.proactive_messages` `[{id, revision, url_patterns, delay_seconds, text}]`,
+As built: migrations 00193 (`proactive_messages`, `conversations.proactive_message_id`) and 00194 (its constraint
+validated and its index built outside a transaction). `delay_seconds` is 0 when absent on a create; repeated
+patterns are stored once. `text must be plain text` and `name must be plain text` answer a NUL character, and
+`translations` has the messages of 2.4 with `translations` as the field. A `PATCH` that changes nothing is not
+audited, and a new order never is. The error for other channel kinds also answers the `GET`.
+
+Client **[Exists]**: `ClientChatSettings.proactive_messages` `[{id, revision, url_patterns, delay_seconds, text}]`,
 enabled ones by position, text in the request's language, without `business_hours_only` ones while
 closed; absent when none. `ClientConversationCreate.proactive_message_id` (uuid, also multipart): kept
 when it names an enabled message of the session's channel, else dropped without an error. Kept, it
 stores the `system` message (1.8) and `Conversation.proactive_message_id` (read only).
 `message.created` fires for both messages.
 
-[Change] The first-message lookup behind the new-conversation notification and redaction of the first
-message's subject takes the first contact message, not the first public one
-(`GetFirstPublicMessage`). Reason: the stored system message precedes the visitor's, so a new live or
-async conversation would notify as a later message.
+As built: the stored text is in the language of the request that starts the conversation, one microsecond before the
+visitor's message. It is stored as read by the contact, who saw it before the conversation existed, else their new
+conversation would count as unread. A `business_hours_only` message answered just after closing is kept. The
+`message` of the answer is the visitor's. A value that is no uuid is `400` in JSON and dropped in multipart, as for
+`help_article_id`. A merge keeps the target's `proactive_message_id`; a split, and the conversation that replaces a
+trashed one, get none. `inbox.updated` is not sent when the inbox opens or closes, as for `open_now`.
 
-MCP: `list_proactive_messages`, `create_proactive_message`, `update_proactive_message`,
+**[Exists]** The first-message lookup behind the new-conversation notification and redaction of the first
+message's subject (`GetFirstPublicMessage`) skips `system` messages. Reason: the stored system message precedes the
+visitor's, so a new live or async conversation would notify as a later message. It does not take the first contact
+message: in a conversation the team started, the contact's first answer would then notify everyone as a new conversation
+instead of its assignee.
+
+MCP **[Exists]**: `list_proactive_messages`, `create_proactive_message`, `update_proactive_message`,
 `delete_proactive_message`; owners and admins to write. `create_chat_channel` and
 `update_chat_channel` take `reply_preview`, `reply_sound`, `pre_chat`, `greeting_translations`, and
 `update_chat_channel` keeps what is not given.

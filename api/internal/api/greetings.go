@@ -7,13 +7,12 @@ import (
 	"github.com/productdevbook/yuva/api/internal/oas"
 )
 
-const maxGreetingLanguages = 50
+const maxTextLanguages = 50
 
-// greetingTranslations checks the greeting's texts by language tag and keys them in lower case;
-// field is the object they are in, whose own greeting is what other languages see.
-func greetingTranslations(field, greeting string, in map[string]string) (map[string]string, error) {
-	key := field + ".greeting_translations"
-	if len(in) > maxGreetingLanguages {
+// textsByLanguage checks a visitor text's translations by language tag and keys them in lower case;
+// key names the field in errors.
+func textsByLanguage(key string, in map[string]string) (map[string]string, error) {
+	if len(in) > maxTextLanguages {
 		return nil, errValidation(key + " has at most 50 languages")
 	}
 	tags := make([]string, 0, len(in))
@@ -38,6 +37,16 @@ func greetingTranslations(field, greeting string, in map[string]string) (map[str
 			return nil, errValidation(key + "." + tag + " must be plain text")
 		}
 		out[lower] = text
+	}
+	return out, nil
+}
+
+// greetingTranslations is textsByLanguage for a greeting; field is the object it is in, whose own
+// greeting is what other languages see.
+func greetingTranslations(field, greeting string, in map[string]string) (map[string]string, error) {
+	out, err := textsByLanguage(field+".greeting_translations", in)
+	if err != nil {
+		return nil, err
 	}
 	if len(out) > 0 && strings.TrimSpace(greeting) == "" {
 		return nil, errValidation(field + ".greeting is required when greeting_translations is set")

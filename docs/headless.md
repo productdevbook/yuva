@@ -185,6 +185,45 @@ keeps the newer one. `conversation.updated` is sent when the address changes, no
 page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
 with later messages yet.
 
+### When the team is back
+
+The inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated` frame) carry `open_now` and,
+while it is `false`, `opens_at`: when the weekly business hours open next, in UTC. Closed days and clock changes in the
+inbox's time zone are already counted, so show it in the visitor's own time zone and language:
+
+```json
+{"open_now": false, "opens_at": "2027-04-26T06:00:00Z"}
+```
+
+`opens_at` is absent while the inbox is open, when weekly hours are off (also on a closed day) or have no intervals, when no
+opening comes within two years, and from older servers: then only say that nobody is there. Nothing is sent when the hours
+begin or end, so read the settings again at `opens_at`.
+
+### Answering a proactive message
+
+`chat.proactive_messages` of the inbox settings (`GET /client/v1/channels/{key}`, the session and the `inbox.updated`
+frame) lists the [proactive messages](widget.md#proactive-messages) to offer now, the first in the team's order first:
+
+```json
+[{"id": "018f…", "revision": 2, "url_patterns": ["/pricing"], "delay_seconds": 20, "text": "Questions about a plan?"}]
+```
+
+Only enabled ones are listed, with the text in the request's language, and those for business hours only while the inbox is
+open; the field is absent when there are none and on `app` channels. Your page decides when to show one: compare the
+patterns with the page's path, and use `id` and `revision` to remember what a visitor dismissed. Opening and closing
+hours send no `inbox.updated`.
+
+When the visitor answers, send the id with the new conversation (JSON or multipart):
+
+```json
+{"body": "Is there a discount for schools?", "proactive_message_id": "018f…"}
+```
+
+The conversation then starts with the text the visitor answered as a `system` message (`direction: "out"`), followed by
+the visitor's own; `message.created` is sent for both. It is not e-mailed and does not count as a reply. Members read
+`proactive_message_id` on the conversation until the proactive message is deleted; the text stays. An id that is not an
+enabled message of the session's channel is dropped and the conversation starts without it.
+
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
 
