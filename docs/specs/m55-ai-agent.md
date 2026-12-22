@@ -286,8 +286,10 @@ As built (Y-416): `ai_read.go`, migrations 00231 and 00232.
   or table style, by a style these are based on or by the document's defaults.
 - Every parser counts while it reads and ends with the request. DOCX: tokens, depth, cells, definitions and the size
   of one tag. HTML: no tree is built; the page is read tag by tag into the few elements `HTMLToMarkdown` needs, with
-  limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, and the parsing
-  stops when the process has come to hold 768 MiB more, since the objects of a small PDF can take gigabytes.
+  limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, one PDF at a time,
+  and the parsing stops before the process holds 384 MiB more, or a third of `GOMEMLIMIT` when that is less, since the
+  objects of a small PDF can take gigabytes. A PDF of 100 pages needs about 20 to 45 MiB. One object of a PDF can have
+  2 MiB and the content of a page 8 MiB, unpacked.
   Pictures in HTML are left out, links stay.
 
 ### 3.4 Team-only content **[Exists]**
