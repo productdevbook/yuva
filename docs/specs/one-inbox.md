@@ -1,6 +1,6 @@
 # One inbox (M44)
 
-Status: in progress. Replaces the navigation and the conversation screens of M41–M43. Where this
+Status: released in `v0.6.0`. Replaces the navigation and the conversation screens of M41–M43. Where this
 file and `panel-v4.md` disagree, this file wins.
 
 ## 1. What is wrong today
@@ -126,5 +126,6 @@ e-mails already sent link to them.
 
 Accept: a message of any kind is found, answered and done from `/inbox` without another page; reload
 and Back keep the view; a conversation link from an old notification opens; at 1440px the
-conversation is at least 720px wide with details closed; the first load is under 700 KB of
-JavaScript before compression, catalogs apart; a 390px phone has no sideways scroll; light and dark pass.
+conversation is at least 720px wide with details closed; the first load is within the
+budget of `hamur-panel.md` (`/inbox`: 1,059,254 bytes of JavaScript before compression, catalogs apart; 700 KB was the
+first target and was never met); a 390px phone has no sideways scroll; light and dark pass.

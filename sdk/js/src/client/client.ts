@@ -49,6 +49,7 @@ import {
 } from "./api"
 import { Realtime } from "./realtime"
 import { openReaderPopup, type ReaderSession, type ReaderSignInOptions } from "./reader"
+import { jwtSubject } from "./subject"
 
 export type IdentityTokenSource = () => string | null | undefined | Promise<string | null | undefined>
 
@@ -157,16 +158,6 @@ export function readerStorageKey(server: string, channel: string): string {
 export function randomId(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID()
   return Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("")
-}
-
-function jwtSubject(token: string): string | null {
-  try {
-    const part = (token.split(".")[1] ?? "").replace(/-/g, "+").replace(/_/g, "/")
-    const payload = JSON.parse(atob(part)) as { sub?: unknown }
-    return typeof payload.sub === "string" ? payload.sub : null
-  } catch {
-    return null
-  }
 }
 
 function currentPage(): { page_url?: string; page_title?: string } {

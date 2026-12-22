@@ -1967,6 +1967,14 @@ inline thread inside a product's own panel.
   `email_confirmation` on the client contact and the `contact.updated` frame: `sent` (until
   `expires_at`, then it asks for the address again), `undeliverable` (an inline field to fix the
   address) and `confirmed` (a quiet line).
+- Focus moves into the panel when the launcher or a method opens it and on every new screen (the composer, else
+  the heading or first control), and a re-render keeps it on the same control. Nothing takes focus on page
+  load. At 480 px and narrower the open panel is modal and holds `Tab`.
+- The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
+  subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
+- While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
+  200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
+  articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own

@@ -138,7 +138,8 @@ routes answer `404`.
 The panel, the widget, the public pages and assistants share one full-text search per language. All
 words must match and the last one matches as a prefix, so results appear while typing; when no article
 has every word, articles with some of them are shown. Titles weigh most, then keywords, then the body.
-Members' searches in the panel are not counted.
+Members' searches in the panel are not counted, nor are the widget's
+[article suggestions](widget.md#what-visitors-see) while a visitor types a message.
 
 The report (Help → the center → Report, or `GET /v1/help-centers/{centerId}/report?days=7|30|90`)
 shows, for the last 7, 30 or 90 days:

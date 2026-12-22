@@ -15,3 +15,4 @@ CLAUDE.local.md
 DerivedData/
 /bin/
 /data/
+site/src/lib/version.gen.ts

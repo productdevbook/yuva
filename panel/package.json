@@ -19,6 +19,7 @@
     "format": "oxfmt . \"!src/components/ui/**\"",
     "format:check": "oxfmt --check . \"!src/components/ui/**\"",
     "test": "bun test test",
+    "budget": "bun test/firstLoad.ts",
     "postinstall": "hamur typegen"
   },
   "dependencies": {
@@ -69,8 +70,10 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "emojibase-data": "17.0.0",
+    "oxc-minify": "0.163.0",
     "oxfmt": "0.72.0",
     "oxlint": "1.87.0",
+    "playwright-core": "1.66.1",
     "typescript": "6.0.3"
   },
   "overrides": {

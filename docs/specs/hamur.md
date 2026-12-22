@@ -1,6 +1,6 @@
 # Panel and site on Hamur
 
-Status: the site is built with Hamur; the panel follows in its own change. The owner decided on 2026-12-17 that `panel/` and `site/` move to Hamur
+Status: the site and the panel are built with Hamur on `main`; no release has it yet (after `v0.8.0`). The owner decided on 2026-12-17 that `panel/` and `site/` move to Hamur
 (https://server.hamur.dev, `hamur` 0.4.0, which needs Bun 1.5). The Go server, `web/`, `edge/` and the SDKs do not move:
 `web/` is the old panel and is no longer shipped, so it is not ported.
 

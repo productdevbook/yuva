@@ -18,7 +18,7 @@ export const styles = `
 ${cross("before")}
 ${cross("after")}
 button, input, textarea { font: inherit; color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--yuva-brand); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--yuva-brand); outline-offset: 2px; }
 .flip { display: block; }
 [dir="rtl"] .flip { transform: scaleX(-1); }
 .mono { font-family: var(--yuva-mono); }
@@ -252,6 +252,12 @@ textarea.field { padding: 10px 12px; min-block-size: 96px; resize: vertical; inl
 .rate .actions .link { color: var(--yuva-muted); text-decoration: none; }
 .rate .actions button:not(.link) { min-block-size: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--yuva-accent); color: var(--yuva-on-accent); font-weight: 500; cursor: pointer; }
 .composer { padding-block: 12px 14px; gap: 0; background: var(--yuva-bg); }
+.suggest { display: flex; flex-direction: column; margin-block-end: 10px; }
+.suggest-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.suggest-row { display: flex; align-items: center; gap: 10px; inline-size: calc(100% + 16px); min-block-size: 36px; margin-inline: -8px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; text-align: start; cursor: pointer; }
+.suggest-row:hover { background: var(--yuva-deep); }
+.suggest-row svg { flex: none; color: var(--yuva-brand); }
+.suggest-row span { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .box { border: 1px solid var(--yuva-strong); border-radius: 14px; background: var(--yuva-bg); display: flex; flex-direction: column; }
 .box:focus-within { border-color: var(--yuva-brand); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 8px 0; }

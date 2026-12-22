@@ -1,6 +1,7 @@
 import { msg } from "@lingui/core/macro"
 import { ApiError, type ClientRoadmap, type Discussion, type DiscussionDetail, type IdeaStage } from "../client/api"
 import { el, textButton } from "../panel/helpers"
+import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
 import type { AppContext } from "../types"
 import type { Translate } from "./apps"
@@ -57,6 +58,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
   let suggested: Discussion | null = null
   let sending = false
   let destroyed = false
+  const focus = focusKeeper(root)
   let timer: ReturnType<typeof setTimeout> | undefined
   let sequence = 0
   const suggestions = context.inbox.roadmap?.suggestions ?? "off"
@@ -243,7 +245,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
     sending = true
     acting++
     error = ""
-    syncSend()
+    render()
     try {
       await ensureWriter()
       suggested = await client.suggestIdea({ title, body })
@@ -268,7 +270,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
     acting++
     error = ""
     notice = ""
-    syncSend()
+    render()
     try {
       await ensureWriter()
       const post = await client.replyToDiscussion(current.id, { body })
@@ -286,7 +288,9 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
   function voteButton(idea: Discussion): HTMLButtonElement {
     const button = el("button", "vote")
     button.type = "button"
-    button.disabled = idea.stage === "shipped" || idea.stage === "closed" || busy.has(idea.id)
+    button.dataset.key = `vote ${idea.id}`
+    button.disabled = idea.stage === "shipped" || idea.stage === "closed"
+    if (busy.has(idea.id)) button.setAttribute("aria-disabled", "true")
     button.setAttribute("aria-pressed", String(!!idea.voted))
     button.setAttribute(
       "aria-label",
@@ -302,6 +306,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
     const row = el("div", "idea")
     const text = el("button", "idea-text")
     text.type = "button"
+    text.dataset.key = idea.id
     const title = el("b", "", idea.title)
     title.dir = "auto"
     text.append(title)
@@ -389,10 +394,15 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
       const list = el("div", "ideas")
       for (const idea of current.items) list.append(ideaRow(idea))
       body.append(list)
-      if (current.cursor)
-        body.append(
-          textButton(current.loading ? t(msg`Loading…`) : t(msg`Load more`), "link brand", () => void load(true))
+      if (current.cursor) {
+        const more = textButton(
+          current.loading ? t(msg`Loading…`) : t(msg`Load more`),
+          "link brand",
+          () => void load(true)
         )
+        more.dataset.key = "more"
+        body.append(more)
+      }
     }
     if (error) body.append(el("p", "error", error))
     const nodes: Node[] = [top, body, el("div", "fill")]
@@ -473,6 +483,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
           stack.pop()
           details.set(sent.id, { data: { discussion: sent, posts: [] } })
           screen = { kind: "idea", id: sent.id }
+          focus.arrive()
           render()
         })
       )
@@ -518,17 +529,15 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
       nodes.push(backRow())
       nodes.push(...(screen.kind === "idea" ? ideaNodes(screen.id) : suggestNodes()))
     }
-    const active = (root.getRootNode() as Document | ShadowRoot).activeElement
-    const keep = active === titleField || active === bodyField || active === replyField ? active : null
     const scroll = root.scrollTop
-    root.replaceChildren(...nodes)
-    if (keep instanceof HTMLElement) keep.focus({ preventScroll: true })
+    focus.draw(() => root.replaceChildren(...nodes))
     root.scrollTop = scroll
   }
 
   function go(next: Screen): void {
     stack.push(screen)
     screen = next
+    focus.arrive()
     error = ""
     notice = ""
     if (next.kind === "idea") void loadIdea(next.id)
@@ -540,6 +549,7 @@ export function roadmapApp(context: AppContext, t: Translate, root: HTMLElement)
     const previous = stack.pop()
     if (!previous) return context.back()
     screen = previous
+    focus.arrive()
     error = ""
     notice = ""
     render()

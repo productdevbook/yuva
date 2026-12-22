@@ -51,6 +51,12 @@ export function searchField(
     submit(field.value.trim())
   })
   if (input) field.addEventListener("input", () => input(field.value))
+  field.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.isComposing || field.value === "") return
+    event.preventDefault()
+    field.value = ""
+    input?.("")
+  })
   return form
 }
 
