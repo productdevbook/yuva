@@ -1,5 +1,5 @@
 import { msg } from "@lingui/core/macro"
-import { ApiError, type ClientMailingList } from "../client/api"
+import { failureOf, type ClientMailingList } from "../client/api"
 import { el } from "../panel/helpers"
 import { focusKeeper } from "../panel/focus"
 import { icons } from "../panel/icons"
@@ -89,7 +89,7 @@ export function subscribeApp(context: AppContext, t: Translate, root: HTMLElemen
         })
         confirmation = result.confirmation
       } catch (failure) {
-        if (retry && failure instanceof ApiError && failure.code === "form_token") {
+        if (retry && failureOf(failure).code === "form_token") {
           const fresh = await client.lists()
           token = fresh.form_token
           tokenAt = Date.now()
@@ -103,13 +103,13 @@ export function subscribeApp(context: AppContext, t: Translate, root: HTMLElemen
       phase = "done"
     } catch (failure) {
       phase = "idle"
-      if (failure instanceof ApiError && failure.code === "invalid_email")
-        emailError = t(msg`Enter a valid e-mail address.`)
+      const { code } = failureOf(failure)
+      if (code === "invalid_email") emailError = t(msg`Enter a valid e-mail address.`)
       else
         error =
-          failure instanceof ApiError && failure.code === "rate_limited"
+          code === "rate_limited"
             ? t(msg`Too many attempts. Wait a moment and try again.`)
-            : failure instanceof ApiError && failure.code === "network"
+            : code === "network"
               ? t(msg`You seem to be offline.`)
               : t(msg`Could not subscribe. Try again.`)
     }

@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# artikkeli} other {# artikkelia}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# osoitettu keskustelu} other {# osoitettua keskustelua}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# liite} other {# liitettä}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} kutsui sinut rooliin {role}. Kutsu on voimassa {until} asti; liitty
 msgid "{by} over"
 msgstr "{by} yli"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} välimuistista"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} keskustelua saapui, {finished} valmistui."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Ei keskusteluja.} one {# keskustelu.} other 
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# keskustelu} other {# keskustelua}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# postilaatikko} other {# postilaatikkoa}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# viesti} other {# viestiä}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {Pisimpään on odotettu # minuutti.} other {Pisimpään on odotettu # minuuttia.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Tämä pyyntö on voimassa vielä # minuutin.} other {Tämä pyyntö on voimassa vielä # minuuttia.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "Tähti poistettu: {n}"
 msgid "{n} waiting for the customer"
 msgstr "{n} odottaa asiakasta"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · ei ole enää olemassa"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} lasketaan aina avoimeksi; chat-ikkuna ei koskaan kerro, että olet poissa."
@@ -1413,6 +1428,10 @@ msgstr "Henkilöllä {name} on henkilökohtaisia postilaatikoita. Päätä jokai
 msgid "{name} paused itself"
 msgstr "{name} keskeytti itsensä"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} hylkää avaimen"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} vastasi ennen sinua."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# rivi jätetään pois.} other {# riviä jätetään
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} ei toimi"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {Agentti hakee # tekstikohdasta} other {Agentti hakee # tekstikohdasta}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} / {all} valmis"
 msgid "{shown} of {all} shown"
 msgstr "{shown} / {all} näkyvissä"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}, {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# henkilö} other {# henkilöä}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · valitse toinen tiedosto"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} lähellä aikarajaa"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{spent} / {whole} käytetty ({month})"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "Tähän mennessä {spent}. Kun budjetti on käytetty, tekoälyagentti pysähtyy, kunnes on {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} suljettiin"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} auki"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "Yhteensä {total} Yuvan oman laskelman mukaan."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} / {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} / {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# keskustelulla ei ole vastuuhenkilöä} other {# keskustelulla ei ole vastuuhenkilöä}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# artikkeli on vielä lukematta.} other {# artikkelia on vielä lukematta.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Asiakas, joka ei voi kirjautua, voi lähettää API-avaimen muodossa <0>
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Asiakas, joka ei voi kirjautua, voi lähettää API-avaimen muodossa <0>Authorization: Bearer</0>. Luo sellainen kohdassa <1>API-avaimet</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Jokin ehto tai sääntö on kesken. Siihen asti tätä ei voi lähettää, jatkaa eikä tallentaa kohdeyleisöksi."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Microsoft 365 -organisaatiosi ehdollisen käytön käytäntö ei salli tätä kirjautumista. Pyydä ylläpitäjää sallimaan se tai lataa sen sijaan postilaatikon vientitiedosto."
@@ -2186,6 +2233,10 @@ msgstr "yhteystieto"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Kontakti muuttui"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Yhteyshenkilön on täytettävä myös jokainen tässä oleva sääntö. Päivät lasketaan joukkolähetyksen aikavyöhykkeellä."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "Kontakti poistettiin"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Keskustelu"
 
@@ -2266,6 +2318,10 @@ msgstr "Keskustelu siirrettiin roskakoriin"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Keskustelu palautettiin roskakorista"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "Keskustelun kopion voi lähettää 3 kertaa tunnissa. Yritä myöhemmin uudelleen."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Viestiä ei voitu toimittaa"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Kontaktin viesti tai jonkun muun vastaus tai muistiinpano."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Viestiin mahtuu enintään 10 tiedostoa, joten kaikkia kohteen {from} tiedostoja ei lisätty."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Viestiin voi liittää enintään 3 artikkelia."
@@ -2550,6 +2610,12 @@ msgstr "Tuotteesi osa, josta asiakkaat ovat riippuvaisia."
 msgid "a passkey"
 msgstr "pääsyavain"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Henkilötunniste poistettiin"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Prosenttiluku kunkin komponentin vieressä."
@@ -2589,6 +2655,10 @@ msgstr "Ominaisuudella voi olla enintään 20 suppiloa. Poista yksi ensin."
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Julkaistu Uutta-merkintä poistettiin"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Kysymys"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Rivi, jonka osoite kuuluu jo tunnetulle henkilölle, lisätään kyseise
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Sääntö lähettää sen, mutta API-avain tai agentti tallensi sen tekstin viimeksi; se pidätetään, kunnes omistaja tai ylläpitäjä tallentaa sen."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Sääntö käyttää joukkolähetystä, joka on poistettu tai lähetetty ilman napsautusten seurantaa. Valitse toinen."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Sääntö käyttää aiempaa joukkolähetystä, joka on poistettu tai päättyi yli 400 päivää sitten, tai henkilötunnistetta, joka on poistettu."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Tallennettua tiedostoa ei enää ole. Poista se ja lisää vastaus tai makro uudelleen."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Ajastettua viestiä ei voitu lähettää"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Torkutettu keskustelu palaa"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "Tämän luonnoksen lähde on poistettu käytöstä"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Kokonaisluku väliltä 1–10 000 000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "Peruutetun kutsun linkki lakkaa toimimasta. Hyväksytty kutsu poistuu tästä listasta ja henkilö näkyy Jäsenissä."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Työtilassa on enintään {MAX_TAGS} tunnistetta. Poista jokin, jota et enää käytä."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Työtilassa voi olla enintään 100 automaatiosääntöä. Poista ensin yksi."
@@ -2803,14 +2893,26 @@ msgstr "Työtila sisältää tiimisi, postilaatikot ja keskustelut. Olet sen omi
 msgid "A ZIP file with everything you hold about this person."
 msgstr "ZIP-tiedosto, jossa on kaikki tästä henkilöstä tallennettu."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "ZIP-tiedosto. Roskaposti, roskakori, henkilökohtaiset postilaatikot ja luonnokset jäävät pois; liitteistä mainitaan vain nimi."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Tietoja"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "noin {low}–{high} tuhatta keskustelua kohden"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "valmis noin {end} mennessä"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Yhdestä artikkelista"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Hyväksytty vastaus"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Toiminta"
 msgid "Activity in a conversation I follow"
 msgstr "Toimintaa keskustelussa, jota seuraan"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Toimintasäännöt"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Lisää"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Lisää kieli"
 
@@ -2981,6 +3092,11 @@ msgstr "lisää henkilö"
 msgid "Add a person"
 msgstr "Lisää henkilö"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Lisää ennakoiva viesti"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Lisää tuote"
@@ -2988,6 +3104,10 @@ msgstr "Lisää tuote"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Lisää etäpalvelin Streamable HTTP -siirrolla ja palvelimen URL-osoitteella. Monet asiakkaat hyväksyvät tällaisen määrityksen:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Lisää sääntö"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Lisää muistiinpano"
 msgid "Add one so customers can write to {name}."
 msgstr "Lisää yksi, jotta asiakkaat voivat kirjoittaa kohteelle {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Lisää tai poista tunnisteita"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Lisää osallistuja"
@@ -3159,6 +3284,11 @@ msgstr "Lisää osallistuja"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Lisää henkilötunnisteita"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Lisää vastaus"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Lisää tilaaja"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Lisää tunniste"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Lisää teksti"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Lisäsi verkkotunnuksen {domain} kertakirjautumiseen"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Lisätään sähköpostina lähetettyjen vastaustesi loppuun, tuotekohtaisesti. Chat-vastauksissa ja muistiinpanoissa sitä ei ole."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Liitetään viestiin, kun tämä lisätään. Tiedostot lisätään ja poistetaan heti."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Lisäys ja poisto tulevat voimaan heti; tiimissä on enintään 500 jäsentä."
@@ -3315,6 +3460,7 @@ msgstr "Lisäys ja poisto tulevat voimaan heti; tiimi näkee enintään 100 post
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Suostumuspäivä"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "Tekoäly"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "Tekoälyagentti"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Hälytä, kun välilehti on taustalla"
@@ -3539,6 +3697,10 @@ msgstr "Kaikki hyvin"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Kaikki tuonnit"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Kaikki postilaatikot"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Sähköpostiosoite, puhelinnumero tai verkko-osoite."
 msgid "an e-mailed code"
 msgstr "sähköpostitse lähetetty koodi"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Muokattu luonnos odottaa. Lähetä tai hylkää se ensin."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Tyhjä tunnuskenttä säilyttää nykyisen tunnuksen."
@@ -3890,6 +4056,14 @@ msgstr "https-kuva."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Tuonti on jo käynnissä tässä ohjekeskuksessa."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Postilaatikolla voi olla enintään {most} tekstiä."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Postilaatikolla on enintään {MAX_SAVED} tallennettua kohdeyleisöä. Poista ensin yksi."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Toinen sivu vahvisti tämän verkkotunnuksen ensin, ja nimen pitää vai
 msgid "Another person already has this e-mail address."
 msgstr "Toisella henkilöllä on jo tämä sähköpostiosoite."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Tämän postilaatikon toisella tallennetulla kohdeyleisöllä on tämä nimi."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Toinen tallennettu vastaus käyttää jo tätä pikakomentoa."
@@ -4069,6 +4247,10 @@ msgstr "Toinen tilasivu käyttää jo tätä osoitetta."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Toinen tilasivu on jo vahvistanut tämän verkkotunnuksen. Nimen voi pitää vain yksi sivu."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Toisella tunnisteella on jo tämä nimi."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Toisella tiimillä on jo tämä nimi."
 msgid "Another team already uses this handle."
 msgstr "Toinen tiimi käyttää jo tätä tunnusta."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Tässä työtilassa on toinen kokeilu käynnissä. Odota, että se päättyy."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "Toinen työtila osoitti kohteen {name} osoitteen"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Toinen työtila todensi tämän osoitteen myöhemmin"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Vastaus"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Vastaa keskusteluihin postilaatikoissaan."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Vastaa osoitteeseen {name} lähetettyyn postiin, kun omistaja on poissa."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Vastaa kysymyksiin ohjekeskuksesi ja omien tekstiesi pohjalta omalla Claude- tai OpenAI-avaimellasi."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Mikä tahansa"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API-kanava"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Saapui suoraan osoitteeseen {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Saapui ohjauksen kautta, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Artikkeli"
 
@@ -4441,6 +4640,10 @@ msgstr "Henkilöinä ja listan tilaajina"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Sellaisena kuin se lähti"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Kysy ensin asiakkailta"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Enintään 20 luokkaa; poistetun luokan palautteet siirtyvät kohtaan Mu
 msgid "At most 20 conditions."
 msgstr "Enintään 20 ehtoa."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Enintään 20 ennakoivaa viestiä. Poista yksi, jotta voit lisätä uuden."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Enintään 200 merkkiä."
@@ -4738,6 +4946,10 @@ msgstr "Enintään 50 kenttää. Poistetun kentän arvot tyhjennetään kaikista
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Enintään 50 kenttää. Kontaktit säilyttävät poistetun kentän arvot tavallisina attribuutteina."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Enintään 50 kieltä."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Liitä tiedosto"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Liitä tiedostoja"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Liitteet"
@@ -4957,6 +5172,10 @@ msgstr "Huono, alle nollan"
 msgid "Bcc"
 msgstr "Piilokopio"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Ole ystävällinen ja ytimekäs. Luovuta kaikki hyvityksiä koskevat kysymykset."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Signaali"
@@ -4988,6 +5207,10 @@ msgstr "Ennen yhdistämistä"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Ennen lähettämistä"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Luetaan"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Tuo postilaatikon tai tukipalvelun historia; Yuva vain lukee lähteen, m
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Joukkolähetykset tarvitsevat hyväksynnän"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Joukkolähetykset ohittavat nämä osoitteet. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Sitä käyttäneet joukkolähetykset säilyttävät kopionsa."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Tunnisteen mukaan"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Kielen mukaan"
 
@@ -5391,6 +5620,7 @@ msgstr "Voi lähettää"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Voi lähettää"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Vaihda tahtia"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Muuta se ohjaus alla olevaan osoitteeseen, jotta osoitteen {address} posti saapuu Yuvaan palvelun {provider} sijaan."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Muuta budjettia"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Muuta osan {name} tilaa"
@@ -5690,6 +5925,7 @@ msgstr "Kanavan avain"
 msgid "Channel that cannot send"
 msgstr "Kanava, joka ei voi lähettää"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Kanavat ja postilaatikot"
 msgid "Channels by product"
 msgstr "Kanavat tuotteittain"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Kaavio"
@@ -5759,6 +5996,10 @@ msgstr "Tarkista DNS ja aloita allekirjoitus"
 msgid "Check every"
 msgstr "Tarkista joka"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Vertaa lähteisiin"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Tarkista nyt"
@@ -5774,6 +6015,11 @@ msgstr "Tarkista, ettei mikään suodatin tai ylläpitäjän sääntö estä ohj
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Tarkista, että ohjausosoite on täsmälleen yllä oleva."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Tarkista yhteys"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Valitse, kuka vastaa tämän tuotteen keskusteluihin, tai kutsu uusia ih
 msgid "Chosen when mapping"
 msgstr "Valitaan yhdistettäessä"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Claude-työtilan tunnus"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "napsautti"
 msgid "Clicked"
 msgstr "Napsautti"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Napsautti joukkolähetystä"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "napsautti linkkiä"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Napsautukset suunnitelmassa"
@@ -6009,14 +6267,18 @@ msgstr "Kellot siirtyvät {date}; ajat pysyvät {start}–{end} paikallista aika
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Sulje"
@@ -6131,6 +6393,7 @@ msgstr "Kerää ideoita"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Väri"
 
@@ -6236,6 +6499,7 @@ msgstr "Komponentti poistettu"
 msgid "Components"
 msgstr "Komponentit"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Vahvisti osoitteensa"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Yhdistä"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Yhdistä avustaja"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Yhdistä Claude tai OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Yhdistä ensin Claude tai OpenAI."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Sisältö"
 msgid "Continue"
 msgstr "Jatka"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Jatka vain, jos aloitit tämän kirjautumisen juuri itse tällä laitteella. Jos et, hylkää se: toinen sovellus voi esiintyä tänä sovelluksena."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Jatka siirtoa"
@@ -6503,6 +6783,7 @@ msgstr "Jatka uudemmalla postilla"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Keskustelu, jolla kokeillaan"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Keskustelut, joihin kukaan ei kirjoittanut tuonnin jälkeen, poistetaan.
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Tavoitteen ylittävät keskustelut"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Aloitetut keskustelut: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "Kopioidaan {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopiointi jatkuu siitä, mihin se jäi, kun yhteys on taas muodostettu."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Hinta"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Hinta on arvioitu kolmelle vastaukselle keskustelua kohden tämän postilaatikon tietomäärän ja kielen perusteella."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Lähettäminen ei onnistunut"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Luo"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Luo avain palvelussa {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Loi analytiikkaviennin"
 msgid "Created an export of a contact's data"
 msgstr "Loi viennin yhteystiedon tiedoista"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Loi viennin keskusteluista"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Luonut"
@@ -6996,6 +7299,7 @@ msgstr "Asiakas"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Asiakkaat"
 
@@ -7007,9 +7311,17 @@ msgstr "Asiakkaat eivät näe tätä vielä."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Asiakkaat saavat sen, minkä kirjoittavat, ilman että kukaan tarkistaa sitä ensin."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Saa kertoa asiakkaille"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Asiakkaat lukevat siellä käyttökatkoista, kun se on käytössä"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Asiakkaat näkevät sen agentin viestien vieressä tekoälyksi merkittynä."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Asiakkaat näkevät nämä tilat sivulla. Seuranta muuttaa osansa tilaa 
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Asiakkaat näkevät tämän nimen chatissa, sovelluksissasi ja sähköposteissa."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Asiakkaat, joiden kieltä ei ole luettelossa, lukevat yllä olevan tekstin."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Asiakkaat kirjoittavat chatissa, sovelluksessa tai sähköpostilla; arviot, jako ja SLA toimivat täällä."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Asiakkaiden viestit saavat käyttää siitä viidesosan, {share}, päivässä; tänään on käytetty {today}."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Asiakkaiden viestit ovat käyttäneet päivän osuuden {share}, joten ne eivät saa tekoälyn vastausta ennen kuin on {until}. Jäsenten käynnistämä työ jatkuu."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Heikentynyt suorituskyky"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Viive: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Edustajat"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Edustajat"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Edustajat"
 msgid "Delete"
 msgstr "Poista"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "Poistetaanko ”{name}”?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "Poistetaanko ”{title}”?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "Poistetaanko {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Poistetaanko valitut henkilöt ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Poistetaanko valitut tilaukset ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "Poistetaanko tunniste {0}?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Poista teksti"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Poistetaanko näkymä {name}?"
@@ -7471,9 +7819,11 @@ msgstr "Poistetaanko henkilökohtaiset postilaatikkosi työtilassa {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Keskustelu poistettiin pysyvästi"
 msgid "Deleted a DKIM key"
 msgstr "Poisti DKIM-avaimen"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Poisti viennin keskusteluista"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Poistanut {who} {date}"
@@ -7519,6 +7873,7 @@ msgstr "Poistetaan pysyvästi {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Poistettu postilaatikko"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Tiheys"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Kiellä"
 
@@ -7676,6 +8032,7 @@ msgstr "Kehittäjät"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Laite"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS ei vielä vastaa tällä avaimella yllä olevassa nimessä. Julkaise
 msgid "Do not send"
 msgstr "Älä lähetä"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Älä kirjoita tähän salaisuuksia: asiakas voi saada agentin toistamaan ne."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Alhaalla alkaen {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Lataa"
 
@@ -7946,6 +8308,10 @@ msgstr "Lataa pois jätetyt rivit"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Latasi viennin yhteystiedon tiedoista"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Latasi viennin keskusteluista"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Luonnos tallennettu"
 msgid "Draft text"
 msgstr "Luonnoksen teksti"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Luonnos tekoälyllä"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Luonnokset"
@@ -8025,6 +8397,10 @@ msgstr "Vedä riviä kahvasta tai käytä sen valikkoa; pois päältä oleva kä
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Vedä riviä kahvasta tai käytä sen valikkoa; kytkin laittaa säännön päälle tai pois heti. Enintään 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Vedä riviä kahvasta tai käytä sen valikkoa. Kun sivulle sopii useita, näytetään ensimmäinen, jonka aika on kulunut."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "Sähköpostitilaajat"
 msgid "E-mail subscribers are off"
 msgstr "Sähköpostitilaajat eivät ole käytössä"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Lähetä kopio sähköpostilla"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Lähetä kopio sähköpostilla…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "Sähköpostinäkymä"
@@ -8190,6 +8574,10 @@ msgstr "Jokainen piste on jäsen: mitä oikeammalla, sitä enemmän vastauksia; 
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Jokainen menee postilaatikkonsa sähköpostikanavaan omalle osoitteelleen, muuten kyseisen postilaatikon vanhimpaan sähköpostikanavaan, jotta vastaukset tavoittavat asiakkaan. Postilaatikko ilman sähköpostikanavaa säilyttää ne vain historiana."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Jokaisella postilaatikolla on oma agenttinsa, joka vastaa vain kyseisen postilaatikon tiedoista."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Aiemmat sähköpostit, jotka kaikki tässä mukana olevat ovat jo saanee
 msgid "Earlier thread"
 msgstr "Aiempi ketju"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Edullinen"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Aiempi ketju"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Muokkaa"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Muokkaa {0}"
@@ -8295,6 +8692,7 @@ msgstr "Muokkaa {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Muokkaa {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Anna isäntänimi tai IP-osoite."
 msgid "Enter a host name or IP address."
 msgstr "Anna isäntänimi tai IP-osoite."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Anna nimi."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Anna koko megatavuina, esimerkiksi 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Anna vähintään 3 merkin pituinen otsikko."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Anna ensin Google Playn versio tai jätä tämä tyhjäksi."
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Anna kokonaisia päiviä väliltä 1–36 500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Anna kokonaisia dollareita väliltä {least}–{most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Merkintä: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Ympäristö"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Euroopan unioni"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Jokaisella avoimella keskustelulla on vastaus."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Kaikki muut selaimet ja laitteet kirjataan ulos. Tämä pysyy kirjautuneena."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Kaikki muut selaimet ja laitteet kirjataan ulos, samoin sovelluksesi kaikissa työtiloissa. Tämä pysyy kirjautuneena."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Joka vuosi"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Kaikki"
 
@@ -8720,6 +9136,10 @@ msgstr "Kaikkien viestit julkaistaan heti, paitsi niiden tekijöiden, jotka merk
 msgid "Everything"
 msgstr "Kaikki"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Kaikki mahtuu yhteen pyyntöön"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Kaikki tässä työtilassa poistetaan kaikilta jäseniltä, ja sen widgetit, sovellukset, sähköpostiosoitteet ja API-avaimet lakkaavat toimimasta heti."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Vanheni {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Vanhenee {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Vanheneminen"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Vie"
 
@@ -8784,6 +9206,11 @@ msgstr "Vie kaikki osumat (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Vie kaikki osumat"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Vie keskusteluja viesteineen"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Vei yhteystietojen suostumustiedot"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "Vei listan {name} suostumustiedot"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Viennit"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Tiedosto"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Tiedosto ja suostumus"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Tiedostot poistetaan 7 päivän kuluttua, ja aiemmin, jos henkilö, keskustelu tai viesti poistetaan pysyvästi."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Tiedostoja ladataan vielä. Muokkain pysyy auki, kunnes ne ovat valmiit."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Tiedostoja voi lisätä, kun vastaus on tallennettu: muokkaa sitä."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "ensimmäinen vastaus"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Ensimmäinen vastaus, mediaani"
 msgid "First rows of the file"
 msgstr "Tiedoston ensimmäiset rivit"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Ensimmäinen havainto"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Nähty ensimmäisen kerran {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "ikuisesti"
 msgid "Form"
 msgstr "Lomake"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Muoto"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Perjantai"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Lähettäjä"
@@ -9478,6 +9930,10 @@ msgstr "Estetyltä kontaktilta"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Lähettäjäosoite (valinnainen)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Tekoälyn luonnoksesta"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google lähetti vahvistuskoodin"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "sai sen eikä napsauttanut mitään"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Tervehdys"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Tervehdys kielen mukaan"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Anna automaattiselle määritykselle"
 msgid "Handed over"
 msgstr "Luovutettu"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Luovutettu tiimille"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Henkilökohtainen postilaatikko {inbox} luovutettiin jäsenelle {next}"
@@ -9780,6 +10251,10 @@ msgstr "tunnus"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Tunnus"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Luovutusteksti"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Ohjeartikkelit"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Ohjekeskus"
@@ -10025,6 +10501,10 @@ msgstr "tuntia"
 msgid "Hours"
 msgstr "Aukioloajat"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Miten {name} käsittelee tietoja"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Miltä {name} näyttää yhdistämisen jälkeen"
@@ -10099,6 +10579,10 @@ msgstr "Miltä sen viestit näyttävät"
 msgid "How late it may be"
 msgstr "Kuinka myöhässä se saa olla"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "Kuinka kauan {name} säilyttää niitä"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Kuinka kauan suljetut keskustelut, liitteet ja raa'at sähköpostit säilytetään. Vain omistajat muuttavat tätä."
@@ -10118,6 +10602,10 @@ msgstr "Miten vahvistettujen verkkotunnustesi ihmiset kirjautuvat tänne."
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Miten vastaukset lähtevät?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Miltä agentin pitää kuulostaa ja mitkä aiheet se luovuttaa aina tiimille."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Haluan saada sähköposteja aiheesta {listName} lähettäjältä {inboxN
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Vastaan"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Välitin tämän tiimille. Ihminen vastaa sinulle täällä."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Tuotu historia yllä · uutta Yuvassa alla"
 msgid "Imported history removed"
 msgstr "Tuotu historia poistettu"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Tuotu ilman tunnisteita, tuonnin aloittaja ei näe yhteyshenkilöä"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Tuodaan"
@@ -10437,6 +10933,11 @@ msgstr "tunnin kuluttua"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "Kohdassa API permissions lisää oikeus: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Lisää myös offline_access Microsoft Graphista."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Aukioloaikana"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Avaa Zoho Mailissa Settings › Mail accounts › IMAP access ja ota IMA
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Postilaatikko"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Postilaatikko: {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Sisällytä liitteet"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Sisällytä sisäiset muistiinpanot"
 
@@ -10667,6 +11171,10 @@ msgstr "Sisältää kuluvan päivän tähän asti; vertailupäivät ovat kokonai
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Lisää muuttuja"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Lisää teksti"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Asenna palvelin VS Codeen; se avaa palvelimen sivun, jossa valitset Inst
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Asennus"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Ohjeet"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Sisäinen"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Sisäinen artikkeli"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP-osoite"
 msgid "is"
 msgstr "on"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "on jälkeen"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "on jokin näistä"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "on ennen"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "on viimeisten … päivän aikana"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "on pienempi kuin"
 msgid "is more than"
 msgstr "on suurempi kuin"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "ei ole mikään näistä"
@@ -10784,6 +11318,10 @@ msgstr "ei ole mikään näistä"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ei ole"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ei ole viimeisten … päivän aikana"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Se pyysi myös pääsyä, jota roolisi ei täällä voi antaa:"
 msgid "It answers normally again"
 msgstr "Se vastaa taas normaalisti"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "Se voi myös kirjata ulos muut kirjautuneet sovelluksesi."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Se voi aina nähdä ja muuttaa nimesi, kuvasi, kielesi, aikavyöhykkeesi, saatavuutesi ja ilmoituksesi sekä nähdä työtilasi, allekirjoituksesi, lähetysosoitteesi ja kirjautuneet sovelluksesi."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Se voi lähettää asiakkaille sähköposteja ja chat-vastauksia sinun nimissäsi ilman tarkistusta."
@@ -10860,6 +11406,10 @@ msgstr "Se menee valitsemiesi listojen tilaajille. Useammalla listalla oleva saa
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Sillä ei ole lähettämiseen kelpaavaa sähköpostikanavaa, joten lomakkeella ilmoittautuvat jäävät vahvistamatta eikä kukaan saa tervetuloviestiä."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Tiedostoja on 10, enempää ei sallita. Poista yksi, jotta voit lisätä toisen."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Se lisätään listan loppuun ja on päällä."
@@ -10871,6 +11421,10 @@ msgstr "Se lisätään listan loppuun; siirrä sitä ylös, jotta se sovelletaan
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Se lisätään sinulle nykyiseen projektiin. Lisää <0>--scope user</0> jokaiselle projektille tai <1>--scope project</1> jakaaksesi sen tiedostossa <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Se kopioidaan tähän. Tallennetun kohdeyleisön nimeäminen uudelleen tai poistaminen ei muuta mitään joukkolähetystä."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Se on pois päältä kohteissa {offNames}; arvioita ei tule sieltä."
 msgid "It is removed from every conversation."
 msgstr "Se poistetaan jokaisesta keskustelusta."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Se poistetaan kaikilta henkilöiltä ja tallennetuista näkymistä. Säännöt, joissa se on, epäonnistuvat, eikä lähetyksiä, joiden kohdeyleisössä se on, lähetetä ennen kuin muutat niitä."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Se on nyt sinun"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Se säilyttää tässä valitut listat, ehdot, säännöt ja kielet tämän postilaatikon muita joukkolähetyksiä varten."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Sen on päätyttävä sen jäsenen selaimessa, joka sen aloitti. Aloita 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Se tarvitsee julkisen, arkistoimattoman listan ja kanavan, joka voi lähettää."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Tarvitaan tili, päätös tai toimenpide."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "Sen suostumustieto poistetaan sen mukana. Koska he perivät tilauksen, o
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Sen historia poistetaan. Häiriöt, jotka mainitsivat sen, eivät enää mainitse."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Sen listat katoaisivat: tätä sähköpostia ei lähetetä listoille."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Sen loki poistuu sen mukana. Se, mitä se jo muutti, jää keskusteluihin."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Säilytä kaikki"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Pidä omani"
 
@@ -11127,6 +11698,10 @@ msgstr "Säilytä vain nimi"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Pidä tilasivu ajan tasalla, kunnes asia on ratkaistu"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Säilytä teksti"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Ystävällisin terveisin,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Ihmisten lajit"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Tiedot"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Tunnisteet lajittelevat keskustelut aiheen mukaan; säännöt, vastausaj
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Viimeiset 6 kuukautta"
 msgid "Last 7 days"
 msgstr "Viimeiset 7 päivää"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Viimeksi aktiivinen"
@@ -11385,6 +11969,7 @@ msgstr "Viimeisin toiminta"
 msgid "Last change by {by}."
 msgstr "Viimeksi muuttanut {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Viimeksi tarkistettu"
@@ -11405,6 +11990,10 @@ msgstr "Viimeksi tarkistettu {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Viimeinen päivä"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Viimeisin virhe ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Viimeisin päivitys"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Myöhemmin tänään"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Viimeisin toiminta"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Viimeisin sivu"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Tyhjänä: jokainen näkemäsi postilaatikko."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Tyhjänä avain toimii, kunnes se mitätöidään."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Jos kenttä on tyhjä, käytetään Yuvan omaa tekstiä asiakkaan kielellä."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Liitä ideaan"
 msgid "Link to an incident"
 msgstr "Liitä häiriöön"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Linkki tietosuojasivullesi"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Linkitetty"
@@ -11797,6 +12399,10 @@ msgstr "Lista"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Lista arkistoitu"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Luettele enintään 10 sivua."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Pisin:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Ulkoasu"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Katso heidän versiotaan"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "Osoitteeseen <0>{address}</0> tuleva posti menee nyt tuohon työtilaan. 
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "Tähän osoitteeseen lähetetty posti palautui tai se ilmoitettiin roskapostiksi, joten sitä ei voi lisätä."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "Tähän osoitteeseen lähetetty posti palautui tai ilmoitettiin roskapostiksi, joten kopiota ei lähetetty."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Vain MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Vain MCP: tämän työtilan avustajatyökalut."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Viesti"
@@ -12558,6 +13174,10 @@ msgstr "Viesti"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Viestilohko"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Viesti kielen mukaan"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Viestin tyyppi"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Viestit"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Jo lähetetyt viestit säilyttävät kopionsa."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Jää tavoitteesta"
 msgid "Mobile app"
 msgstr "Mobiilisovellus"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Malli"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderoitu"
@@ -12749,6 +13380,10 @@ msgstr "Valvonnat"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Kuukausittain"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Kuukausibudjetti"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "Lippusähköpostini ei saapunut; milloin se saapuu?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "Lippusähköpostini ei saapunut; milloin se saapuu?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "Lippusähköpostini ei saapunut; milloin se saapuu?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Nimi ja logo"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Nimi ja ulkoasu"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Nimi ja malli"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Ei koskaan omistaja; vaihda jäsenen roolia myöhemmin hänen sivullaan.
 msgid "Never runs; keeps its place in the list."
 msgstr "Ei koskaan aja; säilyttää paikkansa listassa."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "uudet tilaukset"
 msgid "New subscriptions a day"
 msgstr "Uudet tilaukset päivässä"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Uusi tunniste"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Uusi tiimi"
@@ -13490,6 +14139,7 @@ msgstr "Valitse seuraavaksi, minne ne menevät."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Ei"
@@ -13503,9 +14153,21 @@ msgstr "Millään {provider}-tilillä ei ole tuota aliverkkotunnusta. Tarkista s
 msgid "No activity in this period"
 msgstr "Ei toimintaa tällä jaksolla"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Tekoälyn luonnosta ei tullut. Yritä uudelleen."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Ei tekoälyn luonnosta: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "ei vastausta"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Ei vastausta palveluntarjoajalta"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Ei vielä API-avaimia."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Ei API:a tässä paketissa"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Yhtään sovellusta ei ole kirjautuneena."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Automaattista postia ei ole avoinna."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Ei estettyjä osoitteita"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Tästä postilaatikosta ei ole vielä lähetetty joukkolähetystä napsautusten seurannalla, joten kenenkään napsautuksia ei tunneta."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Ei vielä kanavia"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Ei vielä kanavia."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Ei keskusteluja"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Ei keskusteluja täällä."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Ei keskusteluja tällä jaksolla"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Mikään merkintä ei vastaa näitä suodattimia."
 msgid "No events recorded."
 msgstr "Ei tallennettuja tapahtumia."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Ei vielä vientejä."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Ei virheitä"
@@ -13771,6 +14451,10 @@ msgstr "Millään tilasivulla ei ole avointa häiriötä tai huoltoa."
 msgid "No incidents and no maintenance so far."
 msgstr "Ei häiriöitä eikä huoltoja toistaiseksi."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Avainta ei ole yhdistetty. Omistaja tai ylläpitäjä yhdistää Clauden tai OpenAI:n täällä."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Ei tunnistetta"
@@ -13814,6 +14498,10 @@ msgstr "Listaa ei valittu"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Ei lukittuja keskusteluja."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Ei enää saatavilla"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Ei vielä kuvaa"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Ei vielä käytäntöjä. Keskusteluilla ei ole vastausaikatavoitteita."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Ei vielä ennakoivia viestejä"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ei tuotetta"
@@ -13936,6 +14628,10 @@ msgstr "Ei tietuetta"
 msgid "No replies yet."
 msgstr "Ei vielä vastauksia."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Pyyntöä, joka voisi ylittää sen, ei aloiteta. Kuukausi on kalenterikuukausi UTC-ajassa."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Ei vastausaikatavoitteita tällä jaksolla"
@@ -13943,6 +14639,10 @@ msgstr "Ei vastausaikatavoitteita tällä jaksolla"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Ei suorituksia viimeisen 30 päivän aikana."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Ei vielä tallennettuja kohdeyleisöjä"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Tilasivua ei ole vielä. Luo ensin sellainen kohdassa Tila."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Ei aihetta"
 
@@ -14012,6 +14713,14 @@ msgstr "Ei vielä tilaajia"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Ei tukiosoitetta"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Ei vielä tunnisteita"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Ei vielä ketään. Ihmiset ilmestyvät tänne, kun he kirjoittavat sinu
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Ei mitään (vain paikalliset releet ja testipalvelimet)"
 msgid "None waiting"
 msgstr "Ei odottavia"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Ei vielä yhtään"
@@ -14242,6 +14953,10 @@ msgstr "Normaali"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "Ei ole sisältötyyppi: {badList}. Käytä muotoja kuten application/pdf tai image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Ei ole polku: {wrong}. Aloita merkillä / ja jätä pois ? ja #."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Ei lainkaan"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Ei vielä tarkistettu"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Vielä kesken. Täydennä tai poista se ennen lähettämistä."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Ei lähetetty"
 msgid "Not set"
 msgstr "Ei asetettu"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Ei määritetty"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "Eikö saapunut minuutin jälkeen? Katso roskapostikansiosta tai lähetä
 msgid "Not tracked"
 msgstr "Ei seurata"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Ei toimi"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Ei vielä mitään tehty"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Mitään ei löytynyt"
 
@@ -14575,6 +15301,10 @@ msgstr "Mitään ei katoa: kun se jatkuu, kopiointi jatkuu siitä, mihin se jäi
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Mitään ei lähetetä tai muuteta; tämä vain näyttää, mitä makro tekisi."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Mitään ei lähetetä tai tallenneta. Hinta lasketaan budjettiin."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Mikään ei vastaa hakuasi täällä."
 msgid "Nothing needs attention right now."
 msgstr "Mikään ei tarvitse huomiota juuri nyt."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Keskustelusta ei mene mitään palveluntarjoajalle ennen kuin asiakas on suostunut."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Mikään ei avaudu itsestään."
@@ -14631,6 +15365,14 @@ msgstr "Mitään ei ole vielä lähetetty."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Ei torkutettuja"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Mikään, mitä agentti tietää, ei vastaa tähän."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Ei vielä mitään, minkä pohjalta vastata"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "Mitään ei valmistunut tai arvioitu tällä jaksolla."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Täällä ei avattu, vastattu tai suljettu mitään. Kokeile pidempää 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "Tänä aikana ei lähetetty mitään."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Tähän keskusteluun ei jäisi mitään. Valitse myöhempi viesti."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "pois"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Pois: ilmoitus kertoo vain, että uusi vastaus on tullut, yhteyshenkilö
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Pois: taustajärjestelmäsi lähettää oman push-ilmoituksensa viestin webhookista kuten ennenkin. Päällä: Yuva lähettää vastauksen yhteyshenkilön laitteille, kun sovellus ei ole yhteydessä."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Tarjoa apua valitsemillasi sivuilla. Viesti näkyy chat-painikkeen vieressä."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Tarjotaan tilauslomakkeilla ja asetussivulla. Yksityiset listat täyttää tiimi ja API."
@@ -14891,6 +15643,10 @@ msgstr "Vanhempi osuma"
 msgid "Older than the chosen range"
 msgstr "Vanhempi kuin valittu aikaväli"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Vanhempi kuin asiakkaan viimeisin viesti"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Vanhin ensin"
@@ -14900,6 +15656,7 @@ msgstr "Vanhin ensin"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Windowsissa ja Linuxissa käytä Commandin sijaan Ctrl-näppäintä"
 msgid "On your phone’s lock screen"
 msgstr "Puhelimesi lukitusnäytöllä"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Kun webhook on yhdistetty, sen salaisuus näytetään kerran."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Tallennuksen jälkeen tuotteen {product} viestit näyttävät kanavissa tältä"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Kun agentti on määritetty, se lukee tämän postilaatikon ohjekeskuksen julkaistut artikkelit ja lisäämäsi tekstit. Asiakkaat eivät näe siitä mitään."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "Kun suljet tämän kortin, avainta ei näytetä enää."
@@ -15001,6 +15763,10 @@ msgstr "Yksi napsautus, komento tai .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Yksi sähköposti kuukaudessa uutuuksista."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Vain yksi vienti on käynnissä kerrallaan, ja 24 tunnissa alkaa enintään 5."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Yksi viesti {every} välein"
@@ -15008,6 +15774,10 @@ msgstr "Yksi viesti {every} välein"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Yksi niistä on roskakorissa tai roskapostissa, on lähettämätön uusi sähköposti tai on toista lajia. Palaute yhdistyy vain palautteeseen."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Yksi polku riviä kohti, enintään 10, esimerkiksi /pricing tai /billing/*. Merkki * vastaa mitä tahansa merkkejä."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Tässä lasketaan vain SLA-käytännön alaiset keskustelut."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Vain DNS voitiin tarkistaa, ei sitä, miten vastaanottavat palvelimet arvioivat viestin."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Vain aukioloaikoina"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Vain protokolla ja isäntä, kuten https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Lähetä vain tiettyinä aikoina"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Vain tunnisteet, jotka ovat asetusten kohdassa Henkilötunnisteet, lisätään."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Vain kyseinen jäsen lukee sen. Näet vain, että se on olemassa."
@@ -15282,6 +16060,10 @@ msgstr "Vain tiimi näkee tämän"
 msgid "Only these products"
 msgstr "Vain nämä tuotteet"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Vain tämä viesti"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Vain vastanneet"
@@ -15302,6 +16084,10 @@ msgstr "Vain sinä näet ja käytät niitä."
 msgid "only you see it"
 msgstr "vain sinä näet sen"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Vain tiimisi voi lukea sen. Lisää teksti kopioi sisällön vastaukseen, jossa voit muokata sitä."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Vain tiimisi näkee sen, eikä se muuta mitään osaa, ennen kuin julkaiset sen."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Vain tiimisi näkee tämän"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Vain tiimisi näkee tämän nimen."
 
@@ -15577,6 +16364,10 @@ msgstr "Avaa asetukset"
 msgid "Open the unanswered"
 msgstr "Avaa vastaamattomat"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Avaa koko teksti"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Niiden ulkopuolella lähetys odottaa ja jatkuu, kun ajat alkavat uudelle
 msgid "Outside them the product counts as closed."
 msgstr "Niiden ulkopuolella tuote on suljettu."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Yli 80 % tämän kuun budjetista on käytetty"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "raja ylitetty"
@@ -15849,6 +16644,10 @@ msgstr "omistaja/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Omistajat ja ylläpitäjät muuttavat jaettuja makroja. Voit käyttää sitä missä tahansa keskustelussa."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Omistajat ja ylläpitäjät muuttavat tätä asetusta."
@@ -15905,6 +16704,7 @@ msgstr "Sivu, jolla he suostuivat (valinnainen)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Sivut"
 
@@ -15937,6 +16737,10 @@ msgstr "Osat"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Tämän tuotteen osat"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Käytetyt tekstikohdat"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Keskeytti itsensä: vähintään 5 % lähetetyistä viesteistä palautui. Tarkista lista vanhojen tai väärin kirjoitettujen osoitteiden varalta, ennen kuin jatkat."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Keskeytti itsensä. Sääntö käyttää aiempaa joukkolähetystä, joka on poistettu tai päättyi yli 400 päivää sitten, tai henkilötunnistetta, joka on poistettu."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Keskeytti itsensä: SMTP-palvelin hylkäsi tilin, sen salauksen tai liian monta viestiä peräkkäin. Tarkista kanavan joukkolähetystili ja jatka sitten."
 
@@ -16122,6 +16930,7 @@ msgstr "Odottavat kutsut"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Ihmiset tilaavat sivustollasi; joukkolähetykset menevät listalle."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Henkilötunnisteet"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Ihmiset, jotka eivät ole kirjautuneet sovellukseesi, voivat kirjoittaa ilman taustajärjestelmäsi identiteettitunnistetta."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Lomakkeella rekisteröityvät vahvistavat napsauttamalla viestin linkkiä, ennen kuin heistä tulee tilaajia."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Ihmiset, joiden kieltä ei ole tässä, näkevät tämän tekstin: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Tämän verkkotunnuksen osoitteilla olevat eivät vielä voi kirjautua p
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Ihmiset, joilla on vanhempi versio, eivät voi käyttää sovellusta ennen kuin päivittävät sen. Jätä tyhjäksi, jos et halua estää ketään."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Henkilöt, joilla on kaikki valitsemasi tunnisteet, enintään {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Oikeudet"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Henkilö"
 
@@ -16285,6 +17115,10 @@ msgstr "Puhelin"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Kuva"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Valitse joukkolähetys"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Suositeltu: Yuva lukee sen uudelleen, kun palveluntarjoaja vaihtaa varmenteensa."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Valmistellaan"
@@ -16757,6 +17592,10 @@ msgstr "Prioriteetiksi asetettu {level}"
 msgid "Priority: {priority}"
 msgstr "Prioriteetti: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Tietosuoja"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Yksityinen"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, tiimi"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Ennakoivat viestit"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Edistyminen"
 msgid "Project"
 msgstr "Projekti"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Kehotteen versio"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Todennettu DNS-tietueella {when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Palveluntarjoaja"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Julkaise vika"
 msgid "Publish and unpublish help center articles"
 msgstr "Julkaise ja peruuta ohjekeskuksen artikkelien julkaisu"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Julkaise artikkeleita ohjekeskuksessa tai lisää teksti vain agentille."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Julkaise nyt"
@@ -16970,6 +17822,7 @@ msgstr "Julkaise, ajasta ja poista julkaisusta Uutta-merkintöjä"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Julkaistu"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Aseta nämä kaksi elementtiä jokaisen sivun alle. Lukijat arvioivat sivun ja esittävät kysymyksiä siellä, ja sinä vastaat täällä."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Kysymys"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Vastakysymys"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Luku"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Lue analytiikkaominaisuuksia ja niiden lukuja"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Lukea keskusteluja ja vastata niihin, kirjoittaa muistiinpanoja ja muokata yhteystietoja. Se voi myös poistaa viestien sisällön ja omistajien ja ylläpitäjien puolesta poistaa yhteystietoja. Se ei voi muuttaa työtilan asetuksia."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Lukukerrat, 30 päivää"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Valmis"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Hylkäsi viestisi {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Alue"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Etäkuvat voivat kertoa lähettäjälle, että avasit viestin."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Etäkuvat voivat kertoa lähettäjälle, että avasit viestin."
 msgid "Remove"
 msgstr "Poista"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Poista {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "Poista {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Poista {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "Poistetaanko {name} työtilasta?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Poista tuotu historia"
 msgid "Remove imported history?"
 msgstr "Poistetaanko tuotu historia?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Poista sen teksti"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Poista avain"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Poista tunniste {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "Poista tunniste {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Poista tunnisteita"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Poista henkilötunnisteita"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Poista tunniste"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "Poistetaanko avain ({name})?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Poista tämä arvo"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Poista Yuvan pääsy Microsoftissa"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Poistetaan tuotua historiaa"
 msgid "Removing imported history…"
 msgstr "Poistetaan tuotua historiaa …"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Avaa uudelleen"
 msgid "Reopened"
 msgstr "Avattu uudelleen"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Korvaa"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "Vaihda API-avain"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Vastaa joukkolähetykseen"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Vastaa kaikille"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Vastaus kiitokseen"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Yritä uudelleen nyt"
 msgid "Returning you to {host}…"
 msgstr "Palautetaan sinut sivustolle {host} …"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Palautetaan sinut sovellukseen …"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Palauttaa sinut sivustolle"
@@ -18461,6 +19369,7 @@ msgstr "Vuorotellen"
 msgid "Row actions"
 msgstr "Rivin toiminnot"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Sääntö {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Lauantai"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Lauantai"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Tallenna usein kirjoittamasi vastaukset ja lisää ne kirjoituskenttää
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Tallenna usein kirjoittamasi vastaukset; agentit lisäävät ne kirjoituskenttään /-merkillä ja pikakomennolla."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Tallenna tämä kohdeyleisö"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Tallenna tämä suodatin"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Haku"
@@ -18874,6 +19792,7 @@ msgstr "Hae yhteyksiä"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Hae keskusteluja"
 
@@ -18961,6 +19880,7 @@ msgstr "Hae tai siirry…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Hae henkilöitä"
 
@@ -19006,6 +19926,10 @@ msgstr "Hae aihetta tai henkilöä"
 msgid "Search subscribers"
 msgstr "Hae tilaajia"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Hae tunnisteita"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Hae tiimejä"
@@ -19035,6 +19959,10 @@ msgstr "Haetaan…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Toinen salaisuus"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Sekunteja sivulla ennen näyttämistä"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Näytä tilaajat"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Näytä loki"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Katso, mitä agentti vastaisi asiakkaalle nykyisillä tiedoillaan."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "puolipisteet"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Lähetys epäonnistui: {reason}"
 msgid "Sending failed."
 msgstr "Lähetys epäonnistui."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Lähetys ei onnistu"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "Lähetys on epäonnistunut {since} alkaen"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Lähetys on jo alkanut. Keskeytä tai peruuta se sen sijaan."
@@ -19640,6 +20581,19 @@ msgstr "Lähetti 1 viestin tästä osoitteesta"
 msgid "sent a test"
 msgstr "lähetti testin"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Lähetti keskustelukopion"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Keskustelun kopio lähetettiin"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Lähetti keskustelukopion osoitteeseen {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Lähetti liitteen"
@@ -19663,6 +20617,10 @@ msgstr "Lähetetty posti"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "lähetetty päivänä tai sen jälkeen"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Lähetetään vain heidän vahvistamaansa osoitteeseen ja vain, kun postilaatikolla on lähettämään pystyvä sähköpostikanava."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Ota käyttöön"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Otti kertakirjautumisen käyttöön tarjoajalla {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Määritä agentti"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Määritetään tenanttia …"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Näytä viestin teksti ilmoituksessa"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Näytetään, kun kävijän kielellä ei ole tekstiä."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Kirjaudu"
 
@@ -20223,6 +21189,10 @@ msgstr "Kirjaudu tai luo tili sähköpostiosoitteellasi seurataksesi keskusteluj
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Kirjaudu sovellukseen {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Kirjaudu Freshdeskiin ylläpitäjänä, avaa profiilikuvasi oikeassa yläkulmassa ja valitse Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Kirjaudu Freshdeskiin ylläpitäjänä, avaa profiilikuvasi oikeassa yl�
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Kirjaudu osallistuaksesi keskusteluun"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Kirjaudu Yuva-sovellukseen"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Kirjautuminen:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Kirjaudu ulos kaikkialta muualta…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Kirjataanko ulos laitteelta {device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "kirjauduttu {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Kirjauduttu {created} {via} · viimeksi aktiivinen {seen} · päättyy itsestään {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Kirjauduttu ulos kaikkialta muualta"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Kirjauduttu ulos laitteelta {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Kirjautuneet sovellukset"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Joku tallensi tämän tekstin sillä välin."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Joku tallensi tämän tekstin, kun muokkasit."
 
@@ -20814,6 +21800,8 @@ msgstr "Lajittele tämän sarakkeen mukaan"
 msgid "Source"
 msgstr "Lähde"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Lähteet"
@@ -20851,6 +21839,10 @@ msgstr "SPF läpäisee verkkotunnukselle {spfDomain}, ei lähetysverkkotunnuksel
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF läpäisee verkkotunnukselle {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Jaa"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Keskustelu jaettiin"
@@ -20862,6 +21854,15 @@ msgstr "Jaa"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Erotettu toisesta keskustelusta"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Jaa tästä alkaen…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Jaa uudeksi keskusteluksi"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (portti 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Vaihe {n} / {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Vaiheet"
@@ -21166,6 +22169,10 @@ msgstr "Esti avustajia ja avaimia lähettämästä viestejä asiakkaille; ne kir
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Esti avaimia ja avustajia ajoittamasta joukkolähetyksiä"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Pysäytti tekoälyagentin"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Tallennettu salattuna eikä näytetä enää koskaan, ei edes sinulle."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Vahvempi"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Aliverkkotunnusta ei löytynyt"
 msgid "Subject"
 msgstr "Aihe"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Aihe (valinnainen)"
@@ -21435,6 +22448,10 @@ msgstr "välilehdet"
 msgid "Tags"
 msgstr "Tagit"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Tunnisteet kuvaavat henkilöitä, esimerkiksi VIP tai kumppani. Asiakkaat eivät koskaan näe niitä."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Tiimin jäsen lähettäjälle {sender}"
 msgid "Team note"
 msgstr "Tiimin muistiinpano"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Vain tiimi"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Tiimipaneeli"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Testaa uudelleen"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Testaa yhteys"
 
@@ -21672,6 +22695,10 @@ msgstr "Testi lähetetty. Sen pitäisi saapua muutamassa sekunnissa."
 msgid "Testing the connection…"
 msgstr "Testataan yhteyttä …"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "Avainta testataan palvelussa {name}. Tämä voi kestää minuutin."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Testit menevät vain työtilan jäsenille, enintään viisi kerrallaan, 
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "Avain ”{name}” on valmis"
 msgid "The {field} filter was refused. {detail}"
 msgstr "Suodatin {field} hylättiin. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "Tilillä ({name}) ei ole saldoa tai sen kulutusraja on täynnä"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Osoite palautui tai valitti"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Osoite, johon asiakkaat kirjoittavat; sinne saapuva posti päätyy tälle kanavalle."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Osoitteen on alettava https:llä."
@@ -21774,6 +22809,79 @@ msgstr "Osoite, johon asiakkaasi kirjoittavat. Keskustelut menevät postilaatikk
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "Osoitteet, jotka {first} voi valita Lähettäjä-kenttään."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "Agentti vastaa asiakkaille vain sen pohjalta, mikä on tässä merkitty ”{told}”."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "Agentti ei vastaa itse tällä kielellä."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "Agentti työskentelee. Tämä voi kestää minuutin."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "Agentti saa toistaa sen kenelle tahansa, joka kirjoittaa sinulle."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "Agentti lakkaa käyttämästä sitä heti."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "Agentti poistettiin käytöstä."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "Tekoälyagentti on pysähdyksissä, kunnes on {day}. Nosta budjettia, niin se jatkaa heti."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "Tekoälyagentti on pysähtynyt: palveluntarjoaja ilmoittaa ongelmasta avaimessa tai tilissä."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "Tekoälyagentti on pysähtynyt. Lisää saldoa tai nosta rajaa palvelussa {name} ja testaa sitten yhteys."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "Tekoälyagentti on pysähtynyt. Anna avaimelle käyttöoikeus palvelussa {name} ja testaa se tai vaihda avain."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "Tekoälyagentti on pysähtynyt. Vaihda avain tai testaa se uudelleen, jos korjasit sen palvelussa {name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "Tekoälyagentti kirjoittaa luonnosta…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "Tekoälyagentti pysähtyy näissä"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "Tekoälyagentti pysähtyy kaikissa postilaatikoissa. Voit yhdistää avaimen myöhemmin uudelleen."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "Tekoälyagentti toimii omalla avaimellasi. Palveluntarjoaja laskuttaa sinua suoraan."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Vastaus ei läpäissyt tarkistusta tai ei ollut käyttökelpoinen."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Vastaus ei ollut käyttökelpoinen"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "Sovellus kirjataan heti ulos. Jos haluat käyttää sitä siellä uudelleen, kirjaudu uudelleen."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Storessa on nyt vanhempi versio {latest}, joten ketään ei toistais
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "App Storesta on kysytty liian usein. Odota minuutti ja tallenna uudelleen."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "Sovellus toimii sinuna, <0>{email}</0>, sinun roolillasi ja tuotteillasi."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Sinuna kirjautuneet sovellukset, kuten Yuva puhelimessasi, kaikissa työtiloissasi. Kirjaa ulos sellainen, jonka olet kadottanut tai jota et tunnista."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "Selaimet ja laitteet, joilla olet kirjautuneena, voimassa kaikissa työt
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Selaimet ja laitteet, joilla olet kirjautuneena. Kirjaa muut ulos, jos et tunnista jotakin."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Budjetti loppui kesken."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Yhteystieto kirjoittaa viestin"
 msgid "The contact’s language"
 msgstr "Yhteystiedon kieli"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Kontaktin nimi, osoite, muistiinpanot ja tiedostot pysyvät Yuvassa. Viestin sähköpostiosoitteet, korttinumerot ja IBAN-numerot peitetään."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Keskustelu"
@@ -22026,6 +23150,31 @@ msgstr "Keskustelut pysyvät paikoillaan. Vain tallennettu näkymä poistuu."
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Nykyinen osoite lakkaa toimimasta heti. Päivitä kaikki, mikä sitä kutsuu."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "Asiakas pyysi ihmistä."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "Asiakas ei ole vielä hyväksynyt tekoälyagenttia."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "Asiakas vain tervehti."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "Asiakas vain kiitti."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "Asiakas lukee"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "Asiakas lähetti vain tiedostoja."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "Verkkotunnus {domain} menetti vahvistuksensa: sen DNS-tietue puuttuu, jo
 msgid "The domain takes no mail"
 msgstr "Verkkotunnus ei ota postia vastaan"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Luonnosta, josta tämä teksti tuli, ei enää ole: se hylättiin tai lähetettiin, tai viesti, johon se vastaa, poistettiin. Valitse ennen lähettämistä, mitä sen tekstille tehdään."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "Sähköpostikanava, joka lähettää vahvistus- ja tervetuloviestit. Se tarvitsee SMTP-tilin."
@@ -22126,6 +23279,7 @@ msgstr "Tilasivujen sähköpostitilaajia ei listata tässä; hallitse heitä kul
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elementit käyttävät tuotteen verkkochattia, eikä sitä vielä ole."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Lopun on oltava alun jälkeen."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Tarkat sanat, jotka he näkivät valintaruudun tai allekirjoituksen vieressä."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "Vienti epäonnistui palvelimella."
 
@@ -22218,11 +23373,16 @@ msgstr "Tiedosto on liian suuri."
 msgid "The file was refused."
 msgstr "Tiedosto hylättiin."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Tiedosto olisi yli 2 GiB. Valitse yksi postilaatikko tai vähemmän päiviä."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Tiedoston osat poistettiin. Valitse korjattu tiedosto ladattavaksi."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Tiedostot ovat poissa kaikilta."
 
@@ -22394,6 +23554,10 @@ msgstr "Kutsusähköposti ja paneeli käyttävät tätä kieltä."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS-tiedostossa on yksi rivi per tilaaja İYS:n sarakkeissa, ONAY tilanneille ja RET peruneille, jotta turkkilaiset lähettäjät voivat ladata sen itse İYS:ään. Odottavat tilaukset jätetään pois."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "Avain ja budjetti poistetaan heti. Agenttien asetukset ja tekstit säilyvät seuraavaa yhdistämistä varten."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "Avainta ja tyyppiä ei voi muuttaa luomisen jälkeen."
@@ -22402,9 +23566,26 @@ msgstr "Avainta ja tyyppiä ei voi muuttaa luomisen jälkeen."
 msgid "The key and the type cannot change later."
 msgstr "Avainta ja tyyppiä ei voi muuttaa myöhemmin."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "Avaimella ei ole pääsyä tarvittavaan malliin"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "Avain testataan ensin, tallennetaan salattuna eikä sitä näytetä enää koskaan."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "Avain lakkaa toimimasta tämän päivän lopussa."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "Avain toimii, mutta tilillä ei ole saldoa tai sen kulutusraja on täynnä."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "Avain toimii."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "Viimeinen päivä on ennen ensimmäistä."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Viimeisin toimitettavuustarkistus löysi korjattavaa."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "Agentin käsittelemän keskustelun viimeisimmät viestit"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Valitsemastasi jäsenestä tulee omistaja, ja hän lukee sen tästä lä
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Viestiä ei voitu lukea"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Viesti siirtyy uuteen, avoimeen keskusteluun saman henkilön kanssa. Vain yhdistäminen palauttaa sen."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Salasana tallennetaan salattuna eikä näytetä enää koskaan."
 msgid "The password is too long."
 msgstr "Salasana on liian pitkä."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Henkilöllä on jo 20 tunnistetta"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "Henkilö saa viimeisimmät 200 viestiä ilman muistiinpanoja, luonnoksia ja välityksiä."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "henkilö ei kuulu mihinkään sallittuun ryhmään"
@@ -22756,6 +23954,10 @@ msgstr "Käytäntö on reject: epäonnistuva posti hylätään."
 msgid "The port must be 1 to 65535."
 msgstr "Portin on oltava 1–65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "Nykyinen avain säilyy, kunnes uusi on läpäissyt testin. Myös budjetti ja tekstit säilyvät."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Esikatselu näkyy, kun luonnos on tallennettu."
@@ -22780,6 +23982,7 @@ msgstr "Tuotetta ei voi muuttaa myöhemmin. Allekirjoitussalaisuus näytetään 
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Tuotetta ei voi muuttaa. Osoite enintään 2 000 merkkiä, kuvaus enintään 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Tuotteella on oltava ensin sähköpostikanava, joka voi lähettää."
@@ -22792,6 +23995,18 @@ msgstr "Tuotteet, jotka avain näkee. Jos yhtään ei ole valittu, se näkee kai
 msgid "The provider asked to slow down"
 msgstr "Palveluntarjoaja pyysi hidastamaan"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "Palveluntarjoaja kieltäytyi vastaamasta"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "Palveluntarjoaja ei vastannut tai ilmoittaa ongelmasta avaimessa tai tilissä."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "Palveluntarjoaja ei vastannut. Yritä uudelleen."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "tarjoaja ei viimeistellyt kirjautumista"
@@ -22799,6 +24014,10 @@ msgstr "tarjoaja ei viimeistellyt kirjautumista"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "tarjoaja ei ole vahvistanut sähköpostiosoitetta"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "Palveluntarjoaja hylkäsi tämän avaimen."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Tavoitteet koskevat kaikkia tuotteita; tuotteella voi olla omansa. Viiva
 msgid "The team does not cover this inbox"
 msgstr "Tiimi ei kata tätä saapuneiden kansiota"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Tiimin on vastattava."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Tiimin jäsenet näkevät näiden postilaatikoiden keskustelut."
@@ -23152,6 +24375,10 @@ msgstr "Testi menee edelleen vain valitsemillesi jäsenille, ei koskaan kontakti
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Testi pysähtyi vaiheeseen."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "Keskustelun teksti menee yhdistämällesi palveluntarjoajalle, ja jokainen luonnos maksaa rahaa tililläsi siellä."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "Roskakori muuttui. Siinä on nyt {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "Roskakori on tyhjä."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "Yhdysvallat ja Euroopan unioni vaativat kyseiselle alueelle luodun projektin avaimen ja maksavat 10 % enemmän."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Mikään hyväksyntä ei enää odota vastausta."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Tällaista tuotetta ei ole, tai se ei ole avoinna sinulle"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Vastaamiseen ei ole vielä aineistoa. Julkaise artikkeli tai lisää teksti, jonka saa kertoa asiakkaille."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Viestejä tai vastauksia oli liikaa."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Tämä osoite peruutti tämän listan tilauksen. Vain henkilö voi palat
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tämä poistaa sinut myös jokaisesta työtilasta, johon kuulut. Viestisi säilyvät, ja ne näytetään poistetun lukijan viesteinä."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Tämä vastaus pidätettiin; asiakas ei saa sitä:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Tämä sovellus pyytää työtilan hallintaa, joten sitä ei voi rajata joihinkin tuotteisiin: se näkee kaikki tuotteet, jotka sinä näet."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Tämä artikkeli ei ole enää julkaistu."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Tämä joukkolähetys ei ole enää luonnos, joten sitä ei voi muuttaa."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Tämä joukkolähetys on poistettu, tai sen napsautuksia ei enää tunneta. Valitse toinen tai poista sääntö."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Tämä yhteys kirjoittaa vain luonnoksia"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Tällä yhteystiedolla ei ole vielä sähköpostiosoitetta."
 
@@ -23632,6 +24884,10 @@ msgstr "tämä keskustelu"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Tämä keskustelu"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Tässä keskustelussa ei ole asiakkaan viestiä, johon vastata."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Tämä tavoite on suppilon vaihe. Poista se ensin suppilosta tai poista suppilo."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Tällä tervehdyksellä on käännöksiä, joten se ei voi olla tyhjä."
 
@@ -23771,6 +25028,14 @@ msgstr "Tällä postilaatikolla on jo tilasivu."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Tämä postilaatikko pyytää nämä kentät ennen keskustelun sulkemista."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Tällä postilaatikolla ei ole vielä agenttia"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Tällä postilaatikolla ei ole aukioloaikoja, joten se katsotaan aina avoimeksi."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Tällä postilaatikolla ei vielä ole sähköpostikanavaa. Lisää sellainen postilaatikon asetuksissa."
@@ -23802,6 +25067,10 @@ msgstr "Tämä on luonnos"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Tämä on uudempi kuin kaupassa oleva versio. Kaikki estettäisiin, eikä uudempaa versiota olisi tarjolla."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Tämä on ylläpitoavain. Luo tavallinen API-avain."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Tämä on ainoa jäljellä oleva teksti. Poista sen sijaan koko kohde."
 msgid "This is their first conversation."
 msgstr "Tämä on heidän ensimmäinen keskustelunsa."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Tämä on Yuvan oma laskelma listahinnoista; maksat laskun, jonka lähettää {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Tämä avain kuuluu koko organisaatiolle. Anna käytettävän Claude-työtilan tunnus."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Tällä avaimella ei ole pääsyä malliin {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Tämä jäsen ei ole enää työtilassa."
 msgid "This message"
 msgstr "Tämä viesti"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Tämä viesti ja kaikki sen jälkeen"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Tästä viestistä ei voi aloittaa uutta keskustelua: se on poistettu, tai keskustelu on palautetta, roskapostia tai roskakorissa."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Tämä siirto on päättynyt, joten mitään ei voi enää ladata. Aloita uusi toista tiedostoa varten."
@@ -23936,6 +25226,19 @@ msgstr "Tämä siirto ei ole Zendesk-siirto."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Tässä kuussa"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Tämän kuun budjetti on käytetty"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Tämän kuun budjetti on käytetty. Nosta sitä jatkaaksesi."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Tämä ilmoitus poistuu, kun sähköpostin lähetys onnistuu taas tai SMTP-tili muuttuu."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Aikakatkaisu"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (portti 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Vastaanottaja"
 
@@ -24338,6 +25644,14 @@ msgstr "Tämä päivä on mukana tähän asti; päivät, joihin sitä verrataan,
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Tunnisteavain (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Tokenit sisään"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Tokenit ulos"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Yritä uudelleen muutaman minuutin kuluttua."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Yritä uudelleen; jos tämä jatkuu, kerro tämän Yuva-palvelimen ylläpitäjälle."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Kokeile"
@@ -24561,12 +25877,14 @@ msgstr "Kaksikirjaimiset näppäimet painetaan peräkkäin: ensin G, sitten kirj
 msgid "TXT record"
 msgstr "TXT-tietue"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Tyyppi"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Vahvista kirjoittamalla {name}"
@@ -24634,6 +25952,7 @@ msgstr "toimittamaton"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Ei toimitettavissa"
 
@@ -24666,6 +25985,14 @@ msgstr "Valitse kohdassa Supported account types vain henkilökohtaiset Microsof
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Työtilan päivärajalla lähetys kestää {days} päivää."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Ymmärrä kysymys"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Ymmärretty näin"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Kumoa"
@@ -24684,7 +26011,14 @@ msgstr "Yksilöllinen työtilassa; enintään 64 merkkiä."
 msgid "Unit"
 msgstr "Yksikkö"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Yhdysvallat"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Tuntematon"
@@ -24703,6 +26037,10 @@ msgstr "tuntematon syy"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Tuntematon lähettäjä"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Tuntemattomat tunnisteiden nimet, ohitettu"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Huomisaamuun"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Nimetön"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Lataa logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Tiedoston {name} lataus"
 
@@ -25077,6 +26417,11 @@ msgstr "Käytettävyys"
 msgid "Urgent"
 msgstr "Kiireellinen"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Yhdysvaltain dollaria kuukaudessa"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Käytä"
@@ -25113,11 +26458,17 @@ msgstr "Käytä mukautettua käynnistimen väriä"
 msgid "Use a port from 1 to 65535."
 msgstr "Käytä porttia väliltä 1–65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Käytä tallennettua kohdeyleisöä"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Käytä erillistä tiliä joukkolähetyksille"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Käytä kokonaislukua väliltä {min}–{max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Käytä osoitetta verkkotunnuksessa {domain}."
 msgid "Use an app password"
 msgstr "Käytä sovellussalasanaa"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Käytä toista tiliä"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Käytä enintään 200 merkkiä."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Käytä enintään 500 merkkiä."
 
@@ -25189,6 +26541,10 @@ msgstr "Käytä nykyistä listaa"
 msgid "Use the dark theme"
 msgstr "Käytä tummaa teemaa"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Käytä ohjekeskusta"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Käytä vaaleaa teemaa"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Käytä tavallista valintaa"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Käytä heidän versiotaan"
 
@@ -25241,6 +26598,10 @@ msgstr "Käytetään keskusteluihin, jotka annettiin tälle tiimille ilman jäse
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Käytetään osoituksessa ja suodattimissa; kuvaus näkyy nimen alla tiimilistassa."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Käytetään vain luonnoksissa, jotka jäsen lukee ensin."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Käyttäjätunnus"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Käyttäjätunnus"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Käyttää vain tiimille tarkoitettua sisältöä"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "arvo"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Arvo"
@@ -25412,9 +26778,17 @@ msgstr "Kävijöitä päivässä"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Kävijät voivat chattailla ilman taustajärjestelmäsi identiteettitunnistetta."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Kävijät voivat lähettää keskustelun omaan sähköpostiinsa"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Kävijät eivät voi tilata, ennen kuin laitat sähköposti-ilmoitukset päälle sivun asetuksissa."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Kävijät eivät enää näe sitä. Siitä alkaneet keskustelut säilyttävät viestinsä."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Kävijät tilaavat sivulla ja saavat viestin, kun häiriö tai huolto mu
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Kävijät tänään"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Kävijät, joiden kieltä ei ole tässä luettelossa, näkevät yllä olevan tervehdyksen."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Mikä {0} on, tiimillesi; asiakkaat eivät näe sitä."
 msgid "What {first} sees and manages."
 msgstr "Mitä {first} näkee ja hallitsee."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Mitä asiakas lukee, kun agentti siirtää keskustelun tiimille."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Mikä voi rikkoutua?"
@@ -25831,6 +27213,10 @@ msgstr "Mitä ihmisille tapahtuu"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Mitä uutta lokakuussa"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Mitä lähetetään omalla tililläsi vastaanottajalle {name}"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Kun tiimikaveri kirjoittaa muistiinpanoon @ ja nimesi, muistiinpano näk
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Kun lippusähköposti ei koskaan tavoita asiakasta."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Kun on suljettu"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Milloin keskusteluja saapuu"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Milloin he suostuivat?"
@@ -26025,6 +27420,10 @@ msgstr "Kun se kaatuu"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Kun se annetaan tiimille, johon kuulun, eikä ketään ole osoitettu."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Kun kukaan ei ole tavoitettavissa, kirjautumattomilta käyttäjiltä kysytään osoitetta, jotta vastaukset tavoittavat heidät. Tuotteessa on oltava sähköpostikanava."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Missä päivä ja viikko alkavat ja päättyvät raporteissa; jokainen j
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Missä ja milloin nämä ihmiset suostuivat?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Clauden pyyntöjen käsittelypaikka asetetaan Claude-työtilassasi. Vain Yhdysvallat maksaa siellä 10 % enemmän."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Ketkä saavat tiedon siitä, että tavoite erääntyy pian tai on ylitty
 msgid "Who is it for?"
 msgstr "Kenelle se on?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Kenelle saa kertoa"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Kuka sen lukee?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Miksi tämä vastaus"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (läntinen Excel)"
@@ -26342,7 +27755,12 @@ msgstr "Avoin keskustelu · {waiting}"
 msgid "with attachments"
 msgstr "liitteineen"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Kun luonnokset ovat käytössä, agentti kirjoittaa vastauksen jokaiseen odottavaan asiakkaan viestiin. Jäsen lukee sen ja lähettää sen; asiakkaat eivät näe agentista mitään."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "sisäisine muistiinpanoineen"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Toimii, kun paneeli on auki tässä välilehdessä; erillinen push-ilmoituksista."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Työtila"
@@ -26479,9 +27898,18 @@ msgstr "Työtila, viimeiset {days} päivää"
 msgid "Workspaces"
 msgstr "Työtilat"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Koko maailma"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Kirjoita"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Kirjoita tervehdys tai poista tämä kieli."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Kirjoita vastaus henkilölle {first}, se näkyy, kun hän palaa"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Kirjoita aihe, jossa on enintään 300 merkkiä."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Kirjoita teksti tai poista tämä kieli."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Kirjoita viestejä ja luonnoksia"
 msgid "Write notes"
 msgstr "Kirjoita muistiinpanoja"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Kirjoita vastaus"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Kirjoita automaattivastaus tai poista se käytöstä."
@@ -26592,6 +28029,11 @@ msgstr "Kun muistiinpanoon kirjoittaa @{shown}, jokaiselle tiimin jäsenelle ilm
 msgid "Written by"
 msgstr "Kirjoittaja"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Väärä vastaus"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "kirjoitti"
@@ -26617,6 +28059,7 @@ msgstr "Kirjoitti: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Kyllä"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Sinut on kutsuttu Yuvan työtilaan {workspace}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Et ole minkään työtilan jäsen, joten ei ole mitään yhdistettävää."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Voit sulkea tämän sivun; tuonti jatkuu siitä, missä se on Tuonnit-listassa."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Voit sulkea tämän välilehden ja palata sovellukseen."
 
@@ -26760,6 +28204,10 @@ msgstr "Voit liittyä uudelleen työtilaan, josta poistut, vain jos sinut kutsut
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "Voit palauttaa sen roskakorista 30 päivän ajan, sen jälkeen se poistetaan pysyvästi viesteineen ja tiedostoineen."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Voit kirjata sovelluksen ulos milloin tahansa Asetuksissa, kohdassa Profiili."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Ohjeesi sanovat niin."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Ohjeesi sekä artikkelit ja tekstit, joiden pohjalta se vastaa"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "Työsi kutsuu Yuvaa säännöllisin väliajoin. Puuttuva kutsu kaataa valvonnan."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "Vastaustasi henkilölle {first} ei lähetetty. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Roolisi tässä työtilassa ei voi antaa mitään tämän sovelluksen pyytämää pääsyä."
 
@@ -27180,6 +28637,10 @@ msgstr "Yuva-tilisi"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva testaa sen myös itse 30 minuutin välein 3 päivän ajan."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

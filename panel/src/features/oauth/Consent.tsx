@@ -1,8 +1,6 @@
-import { Plural, Trans, useLingui } from "@lingui/react/macro"
-import { useMutation } from "@tanstack/react-query"
-import { ClockIcon, InfoIcon, TerminalIcon } from "lucide-react"
+import { Trans, useLingui } from "@lingui/react/macro"
+import { InfoIcon, TerminalIcon } from "lucide-react"
 import { useState } from "react"
-import { useRoute, useRouter } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts } from "@/components/Facts"
@@ -11,47 +9,21 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldLabel } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { AuthLayout, Pair } from "@/features/auth/AuthLayout"
+import { ConsentFooter, Leaving, ValidFor } from "@/features/oauth/ConsentParts"
 import { DraftPreview } from "@/features/oauth/DraftPreview"
+import { defaultScopes, offeredBy } from "@/features/oauth/memberApp"
 import { isManagerScope, ProductScope } from "@/features/oauth/ProductScope"
 import { ScopeList } from "@/features/oauth/ScopeList"
-import { API_KEY_SCOPES, OPT_IN_SCOPES } from "@/features/settings/connections/apiText"
+import { useAnswer } from "@/features/oauth/useAnswer"
 import { PickField } from "@/features/settings/inputs"
-import { api, ApiError, unwrap, type ApiKeyScope, type OAuthRequest } from "@/lib/api"
+import { ApiError, type ApiKeyScope, type OAuthRequest } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
-import { signInPath } from "@/lib/next"
-import { useSignOut } from "@/lib/session"
-import { useNow } from "@/hooks/use-now"
-import { useQueryString } from "@/hooks/use-query"
-
-function offeredBy(req: OAuthRequest, workspaceId: string) {
-  const workspace = req.workspaces.find((w) => w.workspace_id === workspaceId)
-  return API_KEY_SCOPES.filter((s) => workspace?.scopes.includes(s))
-}
-
-function defaultScopes(req: OAuthRequest, offered: ApiKeyScope[]) {
-  const asked = req.requested_scopes
-  return offered.filter((s) => (asked ? asked.includes(s) : !OPT_IN_SCOPES.includes(s)))
-}
-
-function Leaving({ host }: { host: string }) {
-  return (
-    <AuthLayout
-      context={window.location.host}
-      icon={<Spinner className="size-6 text-primary" />}
-      title={<Trans>Returning you to {host}…</Trans>}
-      description={<Trans>You can close this tab and go back to the app.</Trans>}
-    />
-  )
-}
 
 export function Consent({ req, email, ended }: { req: OAuthRequest; email: string; ended: React.ReactNode }) {
   const { t } = useLingui()
   const text = useEnumText()
-  const signOut = useSignOut()
-  const { replace } = useRouter()
-  const here = signInPath(useRoute().path, useQueryString())
-  const now = useNow(30_000)
-  const [workspaceId, setWorkspaceId] = useState(req.workspaces[0]?.workspace_id ?? "")
+  const { approve, deny, error, busy, leaving } = useAnswer(req)
+  const [workspaceId, setWorkspaceId] = useState(req.workspace_id ?? req.workspaces[0]?.workspace_id ?? "")
   const workspace = req.workspaces.find((w) => w.workspace_id === workspaceId)
   const offered = offeredBy(req, workspaceId)
   const asked = defaultScopes(req, offered)
@@ -66,37 +38,8 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
   const unavailable = (req.requested_scopes ?? []).filter((s) => !offered.includes(s as ApiKeyScope)).join(", ")
   const clientName = req.client.name
   const host = req.redirect_host
-  const path = { oauthRequestId: req.id }
-  const minutes = Math.max(0, Math.ceil((Date.parse(req.expires_at) - now) / 60_000))
-  const onSuccess = (r: { redirect_url: string }) => window.location.assign(r.redirect_url)
-  const approve = useMutation({
-    mutationFn: () =>
-      unwrap(
-        api.POST("/v1/oauth/requests/{oauthRequestId}/approve", {
-          params: { path },
-          body: {
-            workspace_id: workspaceId,
-            scopes: granted,
-            drafts_only: draftsOnly,
-            ...(limited ? { inbox_ids: only } : {}),
-          },
-        })
-      ),
-    onSuccess,
-  })
-  const deny = useMutation({
-    mutationFn: () => unwrap(api.POST("/v1/oauth/requests/{oauthRequestId}/deny", { params: { path } })),
-    onSuccess,
-  })
-  const error = approve.error ?? deny.error
   if (error instanceof ApiError && error.status === 404) return ended
-  const leaving = approve.isSuccess || deny.isSuccess
-  if (leaving) return <Leaving host={host} />
-  const busy = approve.isPending || deny.isPending
-  const switchAccount = async () => {
-    await signOut()
-    void replace(here, { block: false })
-  }
+  if (leaving) return <Leaving title={<Trans>Returning you to {host}…</Trans>} />
   const denyButton = (
     <Button type="button" variant="outline" disabled={busy} onClick={() => deny.mutate()}>
       <Trans>Deny</Trans>
@@ -126,14 +69,7 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
       actions={
         req.workspaces.length > 0 && (
           <>
-            <span className="me-auto flex items-center gap-1.5 text-sm text-muted-foreground">
-              <ClockIcon className="size-4 shrink-0" />
-              <Plural
-                value={minutes}
-                one="This request is valid # more minute."
-                other="This request is valid # more minutes."
-              />
-            </span>
+            <ValidFor until={req.expires_at} />
             {denyButton}
             <Button
               type="submit"
@@ -149,14 +85,9 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
         )
       }
       footer={
-        <>
-          <span className="text-muted-foreground">
-            <Trans>You can disconnect it at any time in Settings, under Connected apps.</Trans>
-          </span>
-          <Button variant="ghost" onClick={() => void switchAccount()}>
-            <Trans>Use another account</Trans>
-          </Button>
-        </>
+        <ConsentFooter>
+          <Trans>You can disconnect it at any time in Settings, under Connected apps.</Trans>
+        </ConsentFooter>
       }
     >
       <form
@@ -164,7 +95,13 @@ export function Consent({ req, email, ended }: { req: OAuthRequest; email: strin
         className="flex flex-col gap-5"
         onSubmit={(e) => {
           e.preventDefault()
-          if (granted.length > 0 && workspace && !(limited && only.length === 0)) approve.mutate()
+          if (granted.length > 0 && workspace && !(limited && only.length === 0))
+            approve.mutate({
+              workspace_id: workspaceId,
+              scopes: granted,
+              drafts_only: draftsOnly,
+              ...(limited ? { inbox_ids: only } : {}),
+            })
         }}
       >
         <p className="flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm text-muted-foreground">

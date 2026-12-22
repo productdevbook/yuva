@@ -20,6 +20,8 @@ export function queryOf(params: URLSearchParams): DirectoryQuery {
   if (q) out.q = q
   const product = params.get("product")
   if (product) out.product_inbox_id = product
+  const tags = params.get("tag_id")?.split(",").filter(Boolean)
+  if (tags?.length) out.tag_id = tags
   for (const [k, v] of params) if (isAttribute(k) && v) out[k] = v
   return out
 }
@@ -39,6 +41,7 @@ export function viewLink(view: SavedView) {
   if (f.sort === "last_seen") next.set("sort", "last_seen")
   if (f.q) next.set("q", f.q)
   if (f.product_inbox_id) next.set("product", f.product_inbox_id)
+  if (f.tag_id) next.set("tag_id", f.tag_id)
   for (const [k, v] of Object.entries(f)) if (isAttribute(k)) next.set(k, v)
   return `/contacts?${next}`
 }

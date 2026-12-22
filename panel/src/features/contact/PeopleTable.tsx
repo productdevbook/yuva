@@ -13,12 +13,14 @@ import { planOf } from "@/features/contact/directory"
 import { useListNames } from "@/features/contact/peopleQueries"
 import { usePersonName } from "@/features/contact/name"
 import { useCachedOnline } from "@/features/contact/queries"
+import { TagChip } from "@/features/contact/TagChips"
 import type { Selection } from "@/hooks/use-selection"
-import type { Contact } from "@/lib/api"
+import type { Contact, ContactTag } from "@/lib/api"
 import { formatRelative } from "@/lib/format"
 import { productOf, useProducts } from "@/lib/products"
 import { useMinute } from "@/lib/sla"
 import { cn } from "@/lib/utils"
+import { useContactTags } from "@/lib/workspace"
 
 function Products({ contact }: { contact: Contact }) {
   const products = useProducts()
@@ -77,6 +79,24 @@ function Lists({ ids, names }: { ids: string[]; names: Map<string, string> }) {
       <span className="max-w-40 truncate">{known[0]}</span>
       {known.length > 1 && (
         <span className="rounded-full bg-foreground/5 px-1.5 text-xs tabular-nums">+{known.length - 1}</span>
+      )}
+    </span>
+  )
+}
+
+function Tags({ ids, tags }: { ids: string[]; tags: ContactTag[] }) {
+  const own = tags.filter((x) => ids.includes(x.id))
+  if (own.length === 0) return <span className="text-muted-foreground">—</span>
+  return (
+    <span className="flex max-w-48 items-center gap-2">
+      <TagChip tag={own[0]} />
+      {own.length > 1 && (
+        <span
+          className="rounded-full bg-foreground/5 px-1.5 text-xs tabular-nums"
+          title={own.map((x) => x.name).join(", ")}
+        >
+          +{own.length - 1}
+        </span>
       )}
     </span>
   )
@@ -158,6 +178,8 @@ export function PeopleTable({
   const listed = people.some((c) => c.list_ids !== undefined)
   const names = useListNames(people.some((c) => (c.list_ids?.length ?? 0) > 0)).data
   const lists = listed && !!names
+  const tags = useContactTags(people.some((c) => c.tag_ids.length > 0)).data ?? []
+  const tagged = people.some((c) => tags.some((x) => c.tag_ids.includes(x.id)))
   return (
     <div className="overflow-hidden rounded-lg border">
       {head}
@@ -178,6 +200,7 @@ export function PeopleTable({
               <TableHead>{t`Person`}</TableHead>
               {many && <TableHead className="hidden sm:table-cell">{t`Product`}</TableHead>}
               {plans && <TableHead className="hidden lg:table-cell">{t`Plan`}</TableHead>}
+              {tagged && <TableHead className="hidden lg:table-cell">{t`People tags`}</TableHead>}
               {lists && <TableHead className="hidden xl:table-cell">{t`Lists`}</TableHead>}
               <TableHead className="hidden md:table-cell">{t`Conversations`}</TableHead>
               <SortHead
@@ -237,6 +260,11 @@ export function PeopleTable({
                     </TableCell>
                   )}
                   {plans && <TableCell className="hidden lg:table-cell">{planOf(c) ?? "—"}</TableCell>}
+                  {tagged && (
+                    <TableCell className="hidden lg:table-cell">
+                      <Tags ids={c.tag_ids} tags={tags} />
+                    </TableCell>
+                  )}
                   {lists && (
                     <TableCell className="hidden xl:table-cell">
                       <Lists ids={c.list_ids ?? []} names={names} />

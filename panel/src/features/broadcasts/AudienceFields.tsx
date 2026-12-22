@@ -1,15 +1,26 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
+import { Suspense, useState } from "react"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
 import { RemovableChip } from "@/components/RemovableChip"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
-import { MAX_CONDITIONS } from "@/features/broadcasts/audience"
+import { audienceComplete, blankRule, MAX_CONDITIONS, MAX_RULES, ruleValid } from "@/features/broadcasts/audience"
 import { ConditionRow } from "@/features/broadcasts/ConditionRow"
 import { ListChecks } from "@/features/broadcasts/ListChecks"
-import type { BroadcastAudience } from "@/lib/api"
+import { useLists } from "@/features/broadcasts/listQueries"
+import { RuleRow } from "@/features/broadcasts/RuleRow"
+import type { BroadcastAudience, BroadcastAudienceRule } from "@/lib/api"
 import { useLanguageName } from "@/lib/format"
+import { lazy } from "@/lib/lazy"
+
+const SavedAudiencesDialog = lazy(() =>
+  import("@/features/broadcasts/SavedAudiences").then((m) => ({ default: m.SavedAudiencesDialog }))
+)
+const SaveAudienceDialog = lazy(() =>
+  import("@/features/broadcasts/SavedAudiences").then((m) => ({ default: m.SaveAudienceDialog }))
+)
 
 const MAX_LANGUAGES = 20
 
@@ -30,9 +41,43 @@ export function AudienceFields({
 }) {
   const { t } = useLingui()
   const language = useLanguageName()
-  const { conditions, locales } = value
+  const { conditions, locales, rules } = value
+  const [dialog, setDialog] = useState<"use" | "save" | null>(null)
+  const [copies, setCopies] = useState(0)
+  const lists = useLists(inboxId, false)
+  const known = lists.data && !lists.hasNextPage && new Set(lists.data.pages.flatMap((p) => p.items).map((l) => l.id))
+  const use = (a: BroadcastAudience) => {
+    setCopies(copies + 1)
+    onChange({
+      ...a,
+      list_ids: hideLists ? [] : listsLocked ? value.list_ids : a.list_ids.filter((id) => !known || known.has(id)),
+    })
+  }
+  const close = () => setDialog(null)
+  const empty = value.list_ids.length + conditions.length + rules.length + locales.length === 0
+  const setRules = (next: BroadcastAudienceRule[]) => onChange({ ...value, rules: next })
   return (
     <>
+      {!disabled && (
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="sm" onClick={() => setDialog("use")}>
+            <Trans>Use a saved audience</Trans>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={empty || !audienceComplete(value)}
+            onClick={() => setDialog("save")}
+          >
+            <Trans>Save this audience</Trans>
+          </Button>
+        </div>
+      )}
+      <Suspense fallback={null}>
+        {dialog === "use" && <SavedAudiencesDialog inboxId={inboxId} noLists={hideLists} onUse={use} onClose={close} />}
+        {dialog === "save" && <SaveAudienceDialog inboxId={inboxId} audience={value} onClose={close} />}
+      </Suspense>
       {!hideLists && (
         <ListChecks
           inboxId={inboxId}
@@ -59,7 +104,7 @@ export function AudienceFields({
         </FieldDescription>
         {conditions.map((c, i) => (
           <ConditionRow
-            key={`${conditions.length}-${i}`}
+            key={`${copies}-${conditions.length}-${i}`}
             c={c}
             index={i}
             disabled={disabled}
@@ -77,6 +122,38 @@ export function AudienceFields({
           >
             <PlusIcon data-icon="inline-start" />
             <Trans>Add a condition</Trans>
+          </Button>
+        )}
+      </FieldSet>
+      <FieldSet>
+        <FieldLegend variant="label">
+          <Trans>Activity rules</Trans>
+        </FieldLegend>
+        <FieldDescription>
+          <Trans>A contact must also match every rule here. Days are counted in the broadcast’s time zone.</Trans>
+        </FieldDescription>
+        {rules.map((r, i) => (
+          <RuleRow
+            key={`${copies}-${rules.length}-${i}`}
+            id={ruleValid(r) ? `broadcast-rule-${rules.slice(0, i + 1).filter(ruleValid).length}` : undefined}
+            r={r}
+            index={i}
+            inboxId={inboxId}
+            disabled={disabled}
+            onChange={(next) => setRules(rules.map((x, j) => (j === i ? next : x)))}
+            onRemove={() => setRules(rules.filter((_, j) => j !== i))}
+          />
+        ))}
+        {!disabled && rules.length < MAX_RULES && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => setRules([...rules, blankRule("first_seen")])}
+          >
+            <PlusIcon data-icon="inline-start" />
+            <Trans>Add a rule</Trans>
           </Button>
         )}
       </FieldSet>

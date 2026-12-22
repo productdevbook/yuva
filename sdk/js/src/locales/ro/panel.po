@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Slab"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -81,6 +82,10 @@ msgstr "Schimbări și noutăți"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Chatul nu este disponibil momentan."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Verifică e-mailul pentru a confirma"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Adresa ta de e-mail nu a putut fi salvată. Încearcă din nou."
 msgid "Could not send your rating. Try again."
 msgstr "Evaluarea ta nu a putut fi trimisă. Încearcă din nou."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Nu s-a putut trimite. Încearcă din nou."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Performanță redusă"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Închide"
 
@@ -146,6 +157,7 @@ msgstr "Plasați fișierele pentru a le atașa"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Adresa de e-mail"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Adresa de e-mail (opțional)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Trimite-mi această conversație pe e-mail"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Introdu o adresă de e-mail validă."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Mai multe de la echipă"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Mai multe opțiuni"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Dezactivează sunetul răspunsurilor"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Conversație nouă"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Mesaj nou"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Văzut"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Trimite"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Trimite-ne un mesaj și îți vom răspunde aici."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Se trimite…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Trimis"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Trimis la {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Fișierul este prea mare."
 msgid "These might help"
 msgstr "Acestea ar putea ajuta"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Această adresă nu poate primi e-mailuri"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Această conversație nu mai este disponibilă."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Prea multe încercări. Așteaptă puțin și încearcă din nou."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Încearcă din nou"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Încearcă din nou mai târziu"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Am trimis din nou."
 msgid "We'll reply as soon as we can"
 msgstr "Vom răspunde cât mai repede posibil"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Momentan nu suntem disponibili"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Suntem plecați. Revenim pe {date} la {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Suntem plecați. Revenim {weekday} la {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Suntem plecați. Revenim azi la {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Suntem plecați. Revenim mâine la {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

@@ -10,6 +10,8 @@ const PROBLEM_KEYS: Record<Problem, Key> = {
   name: "name",
   slug: "slug",
   zone: "zone",
+  greeting: "greeting",
+  greetings: "greetings",
   categories: "categories",
   cap: "assignCap",
   week: "week",
@@ -35,6 +37,7 @@ export function ProductCard({
   note,
   preview,
   after,
+  atField,
   children,
 }: {
   draft: CardDraft
@@ -45,12 +48,15 @@ export function ProductCard({
   note?: React.ReactNode
   preview?: React.ReactNode
   after?: React.ReactNode
-  children: React.ReactNode
+  atField?: (error: unknown) => boolean
+  children: React.ReactNode | ((error: unknown) => React.ReactNode)
 }) {
   const save = useSaveInbox(inbox)
   const base = draftOf(inbox)
   const mine = { ...base, ...pick(d, keys) }
   const body = changes(inbox, mine)
+  const placed = !!save.error && !!atField?.(save.error)
+  const current = placed && JSON.stringify(save.variables) === JSON.stringify(body)
   const bad = problems(mine)
   const ready = !(Object.keys(bad) as Problem[]).some((p) => bad[p] && keys.includes(PROBLEM_KEYS[p]))
   return (
@@ -62,7 +68,7 @@ export function ProductCard({
       changed={!locked && Object.keys(body).length > 0}
       ready={ready}
       saving={save.isPending}
-      error={save.error}
+      error={placed ? null : save.error}
       preview={preview}
       after={after}
       onCancel={() => {
@@ -75,7 +81,7 @@ export function ProductCard({
         })
       }
     >
-      {children}
+      {typeof children === "function" ? children(current ? save.error : null) : children}
     </SaveCard>
   )
 }

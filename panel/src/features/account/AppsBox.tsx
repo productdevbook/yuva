@@ -7,6 +7,7 @@ import { GrantProducts } from "@/components/GrantProducts"
 import { LinkButton } from "@/components/LinkButton"
 import { Button } from "@/components/ui/button"
 import { AccountBox, AccountRow, RowIcon } from "@/features/account/AccountBox"
+import { useMyApps } from "@/features/account/queries"
 import { api, unwrap, type OAuthGrant } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
 import { formatRelative } from "@/lib/format"
@@ -41,6 +42,8 @@ export function AppsBox() {
       void qc.invalidateQueries({ queryKey: keys.oauthGrants(ws) })
     },
   })
+  const signedIn = useMyApps().data
+  const grantsIn = (i: number) => (lists[i]?.data ?? []).filter((g) => !signedIn?.some((a) => a.id === g.id))
   const limitedIn = me.memberships.filter((_, i) => lists[i]?.data?.some((g) => g.inbox_ids))
   const inboxLists = useQueries({
     queries: limitedIn.map((m) => ({
@@ -53,10 +56,10 @@ export function AppsBox() {
   })
   const inboxesOf = (ws: string) => inboxLists[limitedIn.findIndex((m) => m.workspace.id === ws)]?.data ?? []
   const rows = me.memberships.flatMap((m, i) =>
-    (lists[i]?.data ?? []).map((g) => ({ ws: m.workspace, g, current: m.workspace.id === workspaceId }))
+    grantsIn(i).map((g) => ({ ws: m.workspace, g, current: m.workspace.id === workspaceId }))
   )
   const loaded = lists.every((l) => l.data)
-  const empty = loaded ? me.memberships.filter((_, i) => lists[i]?.data?.length === 0).map((m) => m.workspace.name) : []
+  const empty = loaded ? me.memberships.filter((_, i) => grantsIn(i).length === 0).map((m) => m.workspace.name) : []
   const emptyNames = new Intl.ListFormat(i18n.locale, { type: "conjunction" }).format(empty)
   const access = (g: OAuthGrant) => (g.resource === "mcp" ? t`MCP only` : t`Full API`)
   const error = lists.find((l) => l.error)?.error ?? revoke.error

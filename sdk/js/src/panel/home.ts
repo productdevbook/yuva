@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core"
 import { msg, plural } from "@lingui/core/macro"
 import type { ClientConversation, ClientInbox } from "../client/api"
 import type { AppKind, AppParams } from "../types"
+import { awayLine } from "./away"
 import { el, searchField, textButton } from "./helpers"
 import { icons } from "./icons"
 
@@ -71,6 +72,7 @@ export function buildHome(data: HomeData): HTMLElement {
     hero.append(avatars)
   }
   hero.append(el("h1", "", t(msg`How can we help?`)))
+  if (!inbox.open_now && inbox.opens_at) hero.append(el("p", "hint", awayLine(inbox, locale, t)))
   if (inbox.help) hero.append(searchField(t(msg`Search for help`), "", (query) => data.openApp("help", { query })))
   page.append(data.notice, hero)
 

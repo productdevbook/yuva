@@ -35,7 +35,7 @@ export function Checklist({
         <ul className="flex flex-col gap-3">
           {open.map((it) => {
             const text = problem(it)
-            const fix = fixOf(b, it.key, doc)
+            const fix = fixOf(b, it, doc)
             return (
               <li
                 key={it.key}

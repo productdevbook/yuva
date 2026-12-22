@@ -32,6 +32,7 @@ export type HelpArticleFilters = {
   collection_id?: string
   locale?: string
   state?: "draft" | "published" | "changed" | "missing"
+  visibility?: "public" | "internal"
   q?: string
 }
 
@@ -46,6 +47,13 @@ export const keys = {
     ["ws", ws, "changelog", "entries", changelog, f] as const,
   changelogEntry: (ws: string, changelog: string, id: string) =>
     ["ws", ws, "changelog", "entry", changelog, id] as const,
+  ai: (ws: string) => ["ws", ws, "ai"] as const,
+  aiInbox: (ws: string, inbox: string) => ["ws", ws, "ai-inbox", inbox] as const,
+  aiInboxes: (ws: string) => ["ws", ws, "ai-inbox"] as const,
+  aiRuns: (ws: string, conversation: string) => ["ws", ws, "ai-runs", conversation] as const,
+  aiDocuments: (ws: string, inbox: string) => ["ws", ws, "ai-documents", inbox] as const,
+  aiDocument: (ws: string, id: string) => ["ws", ws, "ai-document", id] as const,
+  aiArticles: (ws: string, center: string) => ["ws", ws, "help", "articles", center, "ai"] as const,
   sso: (ws: string) => ["ws", ws, "sso"] as const,
   issueIntegrations: (ws: string) => ["ws", ws, "issue-integrations"] as const,
   slack: (ws: string) => ["ws", ws, "slack"] as const,
@@ -93,8 +101,10 @@ export const keys = {
   delegates: (ws: string, inbox: string) => ["ws", ws, "delegates", inbox] as const,
   channels: (ws: string, inbox: string) => ["ws", ws, "channels", inbox] as const,
   channel: (ws: string, id: string) => ["ws", ws, "channel", id] as const,
+  proactiveMessages: (ws: string, channel: string) => ["ws", ws, "proactive-messages", channel] as const,
   deliverability: (ws: string, channel: string) => ["ws", ws, "deliverability", channel] as const,
   labels: (ws: string) => ["ws", ws, "labels"] as const,
+  contactTags: (ws: string) => ["ws", ws, "contact-tags"] as const,
   cannedReplies: (ws: string) => ["ws", ws, "canned-replies"] as const,
   views: (ws: string) => ["ws", ws, "views"] as const,
   teamViews: (ws: string, team: string) => ["ws", ws, "views", "team", team] as const,
@@ -113,6 +123,7 @@ export const keys = {
   contactPresence: (ws: string, id: string) => ["ws", ws, "contact-presence", id] as const,
   contactSummary: (ws: string, id: string) => ["ws", ws, "contact-summary", id] as const,
   contactNotes: (ws: string, id: string) => ["ws", ws, "contact-notes", id] as const,
+  conversationExports: (ws: string) => ["ws", ws, "conversation-exports"] as const,
   contactDataExports: (ws: string, id: string) => ["ws", ws, "contact-data-exports", id] as const,
   contactVisits: (ws: string, id: string) => ["ws", ws, "contact-visits", id] as const,
   webhooks: (ws: string) => ["ws", ws, "webhooks"] as const,
@@ -134,6 +145,7 @@ export const keys = {
   messageEmail: (ws: string, id: string) => ["ws", ws, "message-email", id] as const,
   passkeys: ["me", "passkeys"] as const,
   sessions: ["me", "sessions"] as const,
+  myApps: ["me", "apps"] as const,
   notifications: (ws: string) => ["ws", ws, "notifications"] as const,
   mentions: (ws: string) => ["ws", ws, "mentions"] as const,
   feed: (ws: string) => ["ws", ws, "feed"] as const,

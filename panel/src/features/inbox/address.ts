@@ -38,6 +38,7 @@ const API_FILTERS = [
   "origin",
   "automatic",
   "broadcast_id",
+  "help_article_id",
   "site",
   "channel_kind",
   "category",

@@ -11,6 +11,7 @@ import { insertAt, unknownVariables, useReplyVariables, VariableMenu } from "@/f
 import { MacroPreview } from "@/features/settings/inbox/MacroPreview"
 import { MacroActionsCard } from "@/features/settings/inbox/MacroActions"
 import { Summary, useMacroSummary } from "@/features/settings/inbox/macroSummary"
+import { SavedFiles } from "@/features/settings/inbox/SavedFiles"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { Note } from "@/features/settings/Note"
@@ -18,6 +19,7 @@ import { useChange } from "@/features/settings/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SHORTCUT } from "@/features/settings/slugify"
 import { api, unwrap, type Macro } from "@/lib/api"
+import { changesOf } from "@/lib/changes"
 import { useConfirm } from "@/lib/confirm"
 import { formatDate } from "@/lib/format"
 import { keys } from "@/lib/keys"
@@ -34,12 +36,14 @@ function usePatch(macro: Macro) {
 }
 
 function NameCard({ macro, others }: { macro: Macro; others: Macro[] }) {
-  const [name, setName] = useState(macro.name)
-  const [shortcut, setShortcut] = useState(macro.shortcut)
+  const [from, setFrom] = useState({ name: macro.name, shortcut: macro.shortcut })
+  const [name, setName] = useState(from.name)
+  const [shortcut, setShortcut] = useState(from.shortcut)
   const patch = usePatch(macro)
+  const values = { name: name.trim(), shortcut }
   const valid = SHORTCUT.test(shortcut)
   const taken = others.find((m) => m.id !== macro.id && m.shortcut === shortcut)
-  const changed = name.trim() !== macro.name || shortcut !== macro.shortcut
+  const changed = Object.keys(changesOf(values, from)).length > 0
   return (
     <SaveCard
       title={<Trans>Name and shortcut</Trans>}
@@ -49,10 +53,11 @@ function NameCard({ macro, others }: { macro: Macro; others: Macro[] }) {
       saving={patch.isPending}
       error={patch.error}
       onCancel={() => {
+        setFrom({ name: macro.name, shortcut: macro.shortcut })
         setName(macro.name)
         setShortcut(macro.shortcut)
       }}
-      onSave={() => patch.mutate({ name: name.trim(), shortcut })}
+      onSave={() => patch.mutate(changesOf(values, from), { onSuccess: () => setFrom(values) })}
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField id="macro-name" label={<Trans>Name</Trans>} maxLength={200} value={name} onChange={setName} />
@@ -218,6 +223,9 @@ function Editor({ macro, all }: { macro: Macro; all: Macro[] }) {
           <>
             <NameCard macro={macro} others={all} />
             <BodyCard macro={macro} />
+            <Card bare>
+              <SavedFiles owner={{ kind: "macros", id: macro.id }} files={macro.files} />
+            </Card>
             <MacroActionsCard macro={macro} />
             <ScopeCard macro={macro} />
             <DangerCard

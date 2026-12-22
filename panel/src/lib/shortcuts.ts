@@ -78,6 +78,12 @@ export const SHORTCUTS = {
   unsubscribe: "-",
   print: "=",
   follow: "+",
+  draftWithAi: "1",
+  whyAnswer: "2",
+  wrongAnswer: "3",
+  split: "%",
+  transcript: "&",
+  tags: "$",
 } as const
 
 export function keyLabel(k: string): string[] {

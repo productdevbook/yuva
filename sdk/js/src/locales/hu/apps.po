@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Nem sikerült betölteni. Próbálja újra."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Nem sikerült elküldeni. Próbálja újra."
@@ -88,6 +89,10 @@ msgstr "Csökkent teljesítmény"
 msgid "Describe your idea"
 msgstr "Írja le az ötletét"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Ne adjon meg jelszót vagy kártyaszámot."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Leállt"
 msgid "E-mail address"
 msgstr "E-mail-cím"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Adjon meg egy érvényes e-mail-címet."
@@ -289,6 +295,10 @@ msgstr "Ütemezve"
 msgid "Search for help"
 msgstr "Súgó keresése"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Küldés"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Visszajelzés küldése"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Ötlet elküldése"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Küldés…"
@@ -346,6 +357,10 @@ msgstr "Csapat"
 msgid "Tell us more"
 msgstr "Mesélj többet"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Köszönjük. A csapat el fogja olvasni."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "A beleegyezéshez jelölje be a négyzetet."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Mi történt, és mire számított?"
 msgid "What is it about"
 msgstr "Miről van szó?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Mi hiányzott?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Mitől lenne jobb Önnek?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Igen"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Úgy tűnik, offline van."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "Az e-mail-címe, ha választ szeretne"

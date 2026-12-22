@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "読み込めませんでした。もう一度お試しください。"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "送信できませんでした。もう一度お試しください。"
@@ -88,6 +89,10 @@ msgstr "パフォーマンス低下"
 msgid "Describe your idea"
 msgstr "アイデアを説明してください"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "パスワードやカード番号は書かないでください。"
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "停止"
 msgid "E-mail address"
 msgstr "メールアドレス"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "有効なメールアドレスを入力してください。"
@@ -289,6 +295,10 @@ msgstr "予定"
 msgid "Search for help"
 msgstr "ヘルプを検索"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "送信"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "フィードバックを送信"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "アイデアを送信"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "送信中…"
@@ -346,6 +357,10 @@ msgstr "チーム"
 msgid "Tell us more"
 msgstr "詳しく教えてください"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "ありがとうございます。チームが拝見します。"
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "同意するにはチェックボックスをオンにしてください。"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "何が起きましたか?どのような動作を期待していまし�
 msgid "What is it about"
 msgstr "どのような内容ですか?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "何が足りませんでしたか？"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "どうなればより良くなりますか?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "はい"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "オフラインのようです。"
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "返信を希望する場合はメールアドレス"

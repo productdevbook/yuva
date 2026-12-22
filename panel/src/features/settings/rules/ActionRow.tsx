@@ -2,18 +2,29 @@ import { useLingui } from "@lingui/react/macro"
 import { XIcon } from "lucide-react"
 
 import { Choices } from "@/components/Choices"
+import { ErrorAlert } from "@/components/ErrorAlert"
 import { IconButton } from "@/components/IconButton"
 import { PickSelect } from "@/components/PickSelect"
 import { Input } from "@/components/ui/input"
+import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
+import { TagChip } from "@/features/contact/TagChips"
 import { ManyField } from "@/features/settings/inputs"
 import { useWebhooks } from "@/features/settings/queries"
-import type { ActionDraft } from "@/features/settings/rules/draft"
-import { useAutomationText } from "@/features/settings/rules/text"
+import { MAX_TAGS, type ActionDraft } from "@/features/settings/rules/draft"
+import { CONTACT_TAG_ACTIONS, useAutomationText } from "@/features/settings/rules/text"
 import type { AutomationAction } from "@/lib/api"
 import { PRIORITIES, useEnumText } from "@/lib/enums"
 import { useSession } from "@/lib/session"
-import { memberName, useCannedReplies, useInboxMembers, useLabels, useMembers, useTeams } from "@/lib/workspace"
+import {
+  memberName,
+  useCannedReplies,
+  useContactTags,
+  useInboxMembers,
+  useLabels,
+  useMembers,
+  useTeams,
+} from "@/lib/workspace"
 
 const STATUSES = ["open", "pending", "closed"] as const
 
@@ -37,6 +48,7 @@ export function ActionRow({
   const text = useAutomationText()
   const enums = useEnumText()
   const labels = useLabels().data ?? []
+  const tags = useContactTags(CONTACT_TAG_ACTIONS.includes(a.type))
   const all = useMembers().data ?? []
   const readers = useInboxMembers(inboxId || undefined).data
   const members = ((inboxId && readers) || all).map((m): [string, string] => [m.id, memberName(m)])
@@ -62,6 +74,23 @@ export function ActionRow({
       onChange={(value) => onChange({ ...a, [key]: value })}
     />
   )
+  const tagPick = () => {
+    const picked = a.tag_ids ?? []
+    const known = picked.filter((id) => tags.data?.some((x) => x.id === id))
+    if (tags.isPending) return <Skeleton className="h-8 w-full" />
+    if (!tags.data) return <ErrorAlert error={tags.error} onRetry={() => void tags.refetch()} />
+    return (
+      <ManyField
+        id={`action-${a.id}`}
+        label={<span className="sr-only">{text.action[a.type]}</span>}
+        hint={tags.data.length === 0 && t`No tags yet`}
+        error={known.length < picked.length && t`A people tag was deleted`}
+        value={known}
+        options={tags.data.map((x) => [x.id, <TagChip key={x.id} tag={x} />])}
+        onChange={(tag_ids) => tag_ids.length <= MAX_TAGS && onChange({ ...a, tag_ids })}
+      />
+    )
+  }
   const body = (type: AutomationAction["type"]): React.ReactNode => {
     switch (type) {
       case "add_labels":
@@ -70,6 +99,9 @@ export function ActionRow({
           "label_ids",
           labels.map((l) => [l.id, l.name])
         )
+      case "add_contact_tags":
+      case "remove_contact_tags":
+        return tagPick()
       case "assign_member":
       case "forward_to_member":
         return pick("member_id", t`Member`, t`Pick a member`, members)

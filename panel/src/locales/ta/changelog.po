@@ -65,6 +65,10 @@ msgstr "மாற்றப்பதிவு நீக்கப்பட்ட�
 msgid "Choose a picture"
 msgstr "படத்தைத் தேர்ந்தெடு"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "பதிவுப் பக்கம் இயக்கத்தில் உள்ள, அனுப்பக்கூடிய சேனல் கொண்ட இந்த இன்பாக்ஸின் பொதுப் பட்டியலைத் தேர்ந்தெடுக்கவும்."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "வடிகட்டிகளை அழி"
@@ -237,6 +241,10 @@ msgstr "புதிய"
 msgid "New post"
 msgstr "புதிய இடுகை"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "இந்த இன்பாக்ஸின் எந்தப் பட்டியலுக்கும் இன்னும் பதிவுப் பக்கம் இல்லை."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "பொருந்தும் இடுகை இல்லை."
@@ -248,6 +256,10 @@ msgstr "இன்னும் தெரிவிக்கப்படவில�
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "ஒன்று முதல் மூன்று லேபிள்கள்."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "பட்டியல்களைத் திற"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "நிலை"
 msgid "Submit draft"
 msgstr "வரைவைச் சமர்ப்பி"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "மின்னஞ்சல் வழி சந்தா பட்டியல்"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "சந்தாதாரர்கள்: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "இதைத் திட்டமிட்ட API விசை தி�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "இதைத் திட்டமிட்ட உறுப்பினர் இனி வெளியிட முடியாமல் போகலாம்."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "பொதுப் பக்கங்கள் இணைப்பை மறைக்கின்றன: இந்தப் பட்டியலின் பதிவுப் பக்கம் இப்போது கிடைக்கவில்லை."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "பொதுப் பக்கங்கள் இந்தப் பட்டியலின் பதிவுப் பக்கத்துக்கு இணைக்கின்றன."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

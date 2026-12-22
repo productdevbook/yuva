@@ -7,7 +7,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { downloadErrors, refused } from "@/features/broadcasts/importQueries"
+import { downloadErrors, hasErrorRows, refused } from "@/features/broadcasts/importQueries"
 import { Steps } from "@/features/broadcasts/lists/import/ImportState"
 import { Counts } from "@/features/broadcasts/lists/import/Review"
 import { useNumber } from "@/features/broadcasts/numbers"
@@ -75,7 +75,7 @@ function LeftOut({ listId, imp }: { listId: string; imp: ListImport }) {
   const { i18n } = useLingui()
   const [now] = useState(() => Date.now())
   const save = useMutation({ mutationFn: () => downloadErrors(listId, imp) })
-  if (refused(imp.counts) === 0) return null
+  if (!hasErrorRows(imp.counts)) return null
   const until = imp.errors_until ? formatDate(imp.errors_until, i18n.locale) : ""
   if (imp.errors_until && Date.parse(imp.errors_until) <= now)
     return (

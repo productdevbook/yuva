@@ -65,6 +65,10 @@ msgstr "Το αρχείο αλλαγών διαγράφηκε"
 msgid "Choose a picture"
 msgstr "Επιλογή εικόνας"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Επιλέξτε μια δημόσια λίστα αυτών των εισερχομένων με ενεργή σελίδα εγγραφής και κανάλι που μπορεί να στέλνει."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Καθαρισμός φίλτρων"
@@ -237,6 +241,10 @@ msgstr "Νέο"
 msgid "New post"
 msgstr "Νέα ανάρτηση"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Καμία λίστα αυτών των εισερχομένων δεν έχει ακόμη σελίδα εγγραφής."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Καμία ανάρτηση δεν ταιριάζει."
@@ -248,6 +256,10 @@ msgstr "Κανείς δεν ενημερώθηκε ακόμη"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Μία έως τρεις ετικέτες."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Άνοιγμα λιστών"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Κατάσταση"
 msgid "Submit draft"
 msgstr "Υποβολή προχείρου"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Λίστα συνδρομής με e-mail"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Συνδρομητές: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Το κλειδί API που την προγραμμάτισε ανακ�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Το μέλος που την προγραμμάτισε μπορεί να μην έχει πια δικαίωμα δημοσίευσης."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Οι δημόσιες σελίδες κρύβουν τον σύνδεσμο: η σελίδα εγγραφής αυτής της λίστας δεν είναι διαθέσιμη τώρα."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Οι δημόσιες σελίδες συνδέουν στη σελίδα εγγραφής αυτής της λίστας."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

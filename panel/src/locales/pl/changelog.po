@@ -65,6 +65,10 @@ msgstr "Usunięto dziennik zmian"
 msgid "Choose a picture"
 msgstr "Wybierz obraz"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Wybierz publiczną listę tej skrzynki, która ma włączoną stronę zapisu i kanał mogący wysyłać."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Wyczyść filtry"
@@ -237,6 +241,10 @@ msgstr "Nowe"
 msgid "New post"
 msgstr "Nowy wpis"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Żadna lista tej skrzynki nie ma jeszcze strony zapisu."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Żaden wpis nie pasuje."
@@ -248,6 +256,10 @@ msgstr "Jeszcze nikogo nie poinformowano"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Od jednej do trzech etykiet."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Otwórz listy"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Prześlij wersję roboczą"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Lista do subskrypcji e-mailem"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Subskrybenci: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Klucz API, który go zaplanował, został unieważniony."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Członek, który go zaplanował, mógł stracić prawo do publikowania."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Strony publiczne ukrywają link: strona zapisu tej listy jest teraz niedostępna."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Strony publiczne prowadzą do strony zapisu tej listy."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

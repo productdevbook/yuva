@@ -10,6 +10,7 @@ import {
   unwrap,
   type ConversationForward,
   type ConversationParticipantList,
+  type ConversationSplitRequest,
   type ConversationUpdate,
   type Message,
   type MessageCreate,
@@ -142,6 +143,38 @@ function sendMessage(conversationId: string, { files, ...body }: Outgoing) {
       bodySerializer: () => messageForm(body, files),
     })
   )
+}
+
+export function useSplit(conversationId: string) {
+  const qc = useQueryClient()
+  const live = useLiveContext()
+  return useMutation({
+    mutationFn: (body: ConversationSplitRequest) =>
+      unwrap(api.POST("/v1/conversations/{conversationId}/split", { params: { path: { conversationId } }, body })),
+    onSuccess: (data) => {
+      applyEvent(qc, live, { type: "conversation.created", data })
+      void qc.invalidateQueries({ queryKey: keys.conversation(live.ws, conversationId) })
+      void qc.invalidateQueries({ queryKey: keys.messages(live.ws, conversationId) })
+      void qc.invalidateQueries({ queryKey: keys.conversationLists(live.ws) })
+    },
+  })
+}
+
+export function useSendTranscript(conversationId: string) {
+  const qc = useQueryClient()
+  const live = useLiveContext()
+  return useMutation({
+    mutationFn: (to: string) =>
+      unwrap(
+        api.POST("/v1/conversations/{conversationId}/transcript", {
+          params: { path: { conversationId } },
+          body: { to },
+        })
+      ),
+    onSuccess: () => {
+      if (!isLive(live.ws)) void qc.invalidateQueries({ queryKey: keys.messages(live.ws, conversationId) })
+    },
+  })
 }
 
 export function useRedactMessage() {

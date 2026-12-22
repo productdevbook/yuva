@@ -19,6 +19,7 @@ import { Box } from "@/features/broadcasts/Box"
 import { useAudienceCount, useReview } from "@/features/broadcasts/broadcastQueries"
 import { BroadcastState } from "@/features/broadcasts/BroadcastState"
 import { ContentFields } from "@/features/broadcasts/ContentFields"
+import { IncompleteNotice } from "@/features/broadcasts/Incomplete"
 import { useInboxChannels } from "@/features/broadcasts/listQueries"
 import { OptionFields } from "@/features/broadcasts/OptionFields"
 import type { Spot } from "@/features/broadcasts/review"
@@ -48,10 +49,17 @@ const AnswerDialog = lazy(() =>
 )
 const ReviewDialog = lazy(() => import("@/features/broadcasts/ReviewDialog").then((m) => ({ default: m.ReviewDialog })))
 
-function show(spot: Spot) {
-  const el = document.getElementById(`broadcast-${spot}`)
+function focusIn(el: Element | null) {
   el?.scrollIntoView({ block: "center" })
   el?.querySelector<HTMLElement>("input, button, [role=combobox]")?.focus({ preventScroll: true })
+}
+
+function show(spot: Spot) {
+  focusIn(document.getElementById(`broadcast-${spot}`) ?? document.getElementById("broadcast-audience"))
+}
+
+function showIncomplete() {
+  focusIn(document.querySelector("[data-incomplete]"))
 }
 
 export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boolean; onDone?: () => void }) {
@@ -59,7 +67,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const { navigate } = useRouter()
   const at = useScoped()
   const edit = useDraftEditing(b, readOnly)
-  const { d, set, locked, auto } = edit
+  const { d, set, locked, auto, incomplete } = edit
   const triggered = b.kind === "triggered"
   const draft = b.state === "draft"
   const count = useAudienceCount(b, true)
@@ -77,7 +85,8 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const answering = !!signoff?.can_answer && signoff.state === "requested"
   const [askDelete, deletion] = useDeletion(b)
   const duplicate = useDuplication(b, auto.flush)
-  const start = (what: "test" | "review") => {
+  const start = (what: "test" | "review" | "answer") => {
+    if (incomplete && what !== "test") return showIncomplete()
     void auto.flush()
     setOpen(what)
   }
@@ -99,7 +108,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const reviewName = triggered ? t`Review and start` : t`Review and send`
   const signoffActions: PageAction[] = [
     ...(answering
-      ? [{ id: "broadcast-signoff-answer", label: t`Review the sign-off`, keys: "v", run: () => setOpen("answer") }]
+      ? [{ id: "broadcast-signoff-answer", label: t`Review the sign-off`, keys: "v", run: () => start("answer") }]
       : []),
     ...(pending && !readOnly
       ? [{ id: "broadcast-signoff-withdraw", label: t`Withdraw the sign-off`, keys: "w", run: () => withdraw.mutate() }]
@@ -136,12 +145,13 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             </Button>
           )}
           {!readOnly && draft && (
-            <Button title={`${reviewName} (s)`} onClick={() => start("review")}>
+            <Button title={`${reviewName} (s)`} disabled={incomplete} onClick={() => start("review")}>
               {reviewName}
             </Button>
           )}
           {onDone && (
             <Button
+              disabled={incomplete}
               onClick={() => {
                 void auto.flush()
                 onDone()
@@ -160,6 +170,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         <BroadcastState b={b} />
         {!readOnly && <SaveLine edit={edit} />}
       </div>
+      {incomplete && <IncompleteNotice onFix={showIncomplete} />}
       <StatusNotice />
       {!draft && (
         <Alert>
@@ -273,7 +284,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           {signoff && pending && (
-            <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => setOpen("answer")} />
+            <SignoffBox b={b} signoff={signoff} canWithdraw={!readOnly} onAnswer={() => start("answer")} />
           )}
           {draft && !readOnly && review.data && <BeforeYouSend b={b} review={review.data} onFix={fix} />}
           <Box title={<Trans>Preview</Trans>}>

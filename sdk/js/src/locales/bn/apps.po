@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "লোড করা যায়নি। আবার চেষ্টা করুন।"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "পাঠানো যায়নি। আবার চেষ্টা করুন।"
@@ -88,6 +89,10 @@ msgstr "কার্যক্ষমতা কমেছে"
 msgid "Describe your idea"
 msgstr "আপনার ধারণাটি বর্ণনা করুন"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "পাসওয়ার্ড বা কার্ড নম্বর লিখবেন না।"
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "বন্ধ"
 msgid "E-mail address"
 msgstr "ইমেইল ঠিকানা"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "একটি সঠিক ইমেইল ঠিকানা দিন।"
@@ -289,6 +295,10 @@ msgstr "নির্ধারিত"
 msgid "Search for help"
 msgstr "সহায়তা খুঁজুন"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "পাঠান"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "মতামত পাঠান"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "ধারণা পাঠান"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "পাঠানো হচ্ছে…"
@@ -346,6 +357,10 @@ msgstr "টিম"
 msgid "Tell us more"
 msgstr "আরও জানান"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "ধন্যবাদ। টিম এটি পড়বে।"
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "সম্মত হতে বাক্সে টিক দিন।"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "কী হয়েছিল এবং আপনি কী আশা ক
 msgid "What is it about"
 msgstr "বিষয়টি কী?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "কী বাদ পড়েছে?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "কী হলে এটি আপনার জন্য আরও ভালো হবে?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "হ্যাঁ"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "মনে হচ্ছে আপনি অফলাইনে আছে�
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "উত্তর চাইলে আপনার ইমেইল"

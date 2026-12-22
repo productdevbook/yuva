@@ -5,6 +5,7 @@ import { ErrorAlert } from "@/components/ErrorAlert"
 import { MailHtml } from "@/components/mail/MailHtml"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
+import { AiOrigin } from "@/features/conversation/ai/AiFacts"
 import { ArticleCards } from "@/features/conversation/messages/ArticleCards"
 import { DeliveryState } from "@/features/conversation/messages/Delivery"
 import { Files } from "@/features/conversation/messages/Files"
@@ -62,6 +63,7 @@ export function Extras({
       <LeftOut m={m} />
       <ArticleCards items={m.cards} />
       <Design m={m} />
+      <AiOrigin m={m} />
       {m.delivery && (latest || m.delivery.state !== "sent") && <DeliveryState m={m} />}
     </>
   )

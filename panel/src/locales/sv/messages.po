@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# artikel} other {# artiklar}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# tilldelad konversation} other {# tilldelade konversationer}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# bilaga} other {# bilagor}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} bjöd in dig som {role}. Inbjudan gäller till {until}; när du gå
 msgid "{by} over"
 msgstr "{by} över"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} från cache"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} konversationer kom in, {finished} avslutades."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Inga konversationer.} one {# konversation.} 
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# konversation} other {# konversationer}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# brevlåda} other {# brevlådor}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# meddelande} other {# meddelanden}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {Den som väntat längst har väntat # minut.} other {Den som väntat längst har väntat # minuter.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Den här begäran gäller # minut till.} other {Den här begäran gäller # minuter till.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "Stjärnan borttagen från {n}"
 msgid "{n} waiting for the customer"
 msgstr "{n} väntar på kunden"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · finns inte längre"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} räknas alltid som öppen; chattfönstret säger aldrig att du är borta."
@@ -1413,6 +1428,10 @@ msgstr "{name} äger personliga brevlådor. Bestäm vad som händer med var och 
 msgid "{name} paused itself"
 msgstr "{name} pausade sig själv"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} avvisar nyckeln"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} svarade före dig."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# rad utelämnas.} other {# rader utelämnas.}}"
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} fungerar inte"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {Agenten söker i # avsnitt} other {Agenten söker i # avsnitt}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} av {all} klara"
 msgid "{shown} of {all} shown"
 msgstr "{shown} av {all} visas"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} av {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# person} other {# personer}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · välj en annan fil"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} nära sin tid"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{spent} av {whole} förbrukat i {month}"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "{spent} hittills. När budgeten är slut stannar AI-agenten till {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} stängdes"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} öppna"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "Totalt {total}, enligt Yuvas egen räkning."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} av {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} av {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# konversation har ingen tilldelad} other {# konversationer har ingen tilldelad}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# artikel är ännu inte läst.} other {# artiklar är ännu inte lästa.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "En klient som inte kan logga in kan skicka en API-nyckel som <0>Authoriz
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "En klient som inte kan logga in kan skicka en API-nyckel som <0>Authorization: Bearer</0>. Skapa en under <1>API-nycklar</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Ett villkor eller en regel är inte ifylld. Till dess kan detta inte skickas, återupptas eller sparas som målgrupp."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "En policy för villkorad åtkomst i din Microsoft 365-organisation tillåter inte den här inloggningen. Be din admin tillåta den, eller ladda i stället upp en exportfil av brevlådan."
@@ -2186,6 +2233,10 @@ msgstr "en kontakt"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "En kontakt ändrades"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "En kontakt måste också uppfylla varje regel här. Dagar räknas i utskickets tidszon."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "En kontakt raderades"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "En konversation"
 
@@ -2266,6 +2318,10 @@ msgstr "En konversation flyttades till papperskorgen"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "En konversation återställdes från papperskorgen"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "En konversations utskrift kan skickas 3 gånger i timmen. Försök igen senare."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Ett meddelande kunde inte levereras"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Ett meddelande från kontakten, eller ett svar eller en anteckning från någon annan."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Ett meddelande rymmer högst 10 filer, så alla filer från {from} lades inte till."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Ett meddelande tar högst 3 artiklar."
@@ -2550,6 +2610,12 @@ msgstr "En del av din produkt som kunder är beroende av."
 msgid "a passkey"
 msgstr "en passkey"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "En persontagg togs bort"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "En procentsats bredvid varje komponent."
@@ -2589,6 +2655,10 @@ msgstr "En property kan ha högst 20 tratter. Radera en först."
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Ett publicerat inlägg i Nyheter raderades"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "En fråga"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "En rad vars adress tillhör en redan känd person läggs till hos den pe
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "En regel skickar det, men en API-nyckel eller en agent sparade texten senast; det hålls tills en ägare eller admin sparar det."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "En regel använder ett utskick som har raderats eller skickats utan klickspårning. Välj ett annat."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "En regel använder ett tidigare utskick som har raderats eller blev klart för mer än 400 dagar sedan, eller en persontagg som har raderats."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "En sparad fil finns inte längre. Ta bort den och infoga svaret eller makrot igen."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Ett schemalagt mejl kunde inte skickas"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "En snoozad konversation kommer tillbaka"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "En källa till det här utkastet drogs tillbaka"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Ett heltal från 1 till 10 000 000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "Länken i en återkallad inbjudan slutar fungera. En accepterad inbjudan lämnar den här listan och personen visas under Medlemmar."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "En arbetsyta har högst {MAX_TAGS} taggar. Radera en som du inte längre använder."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "En arbetsyta rymmer högst 100 automatiseringsregler. Ta bort en först."
@@ -2803,14 +2893,26 @@ msgstr "En arbetsyta innehåller ditt team, brevlådor och konversationer. Du ä
 msgid "A ZIP file with everything you hold about this person."
 msgstr "En ZIP-fil med allt ni har om den här personen."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "En ZIP-fil. Skräppost, papperskorgen, personliga brevlådor och utkast är utelämnade; bilagor anges bara med namn."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Om"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "cirka {low} till {high} för 1 000 konversationer"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "klart omkring {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Om en artikel"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Godkänt svar"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Aktivitet"
 msgid "Activity in a conversation I follow"
 msgstr "Aktivitet i en konversation jag följer"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Aktivitetsregler"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Lägg till"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Lägg till ett språk"
 
@@ -2981,6 +3092,11 @@ msgstr "lägg till en person"
 msgid "Add a person"
 msgstr "Lägg till en person"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Lägg till ett proaktivt meddelande"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Lägg till en produkt"
@@ -2988,6 +3104,10 @@ msgstr "Lägg till en produkt"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Lägg till en fjärrserver med transporten Streamable HTTP och server-URL:en. Många klienter tar en konfiguration som den här:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Lägg till en regel"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Lägg till anteckning"
 msgid "Add one so customers can write to {name}."
 msgstr "Lägg till en så att kunder kan skriva till {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Lägg till eller ta bort taggar"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Lägg till deltagare"
@@ -3159,6 +3284,11 @@ msgstr "Lägg till deltagare"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Lägg till persontaggar"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Lägg till svar"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Lägg till prenumerant"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Lägg till tagg"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Lägg till text"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Lade till domänen {domain} för enkel inloggning"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Läggs till i slutet av dina e-postade svar, per produkt. Chattsvar och anteckningar har ingen."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Läggs till i meddelandet när det infogas. Filer läggs till och tas bort direkt."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Tillägg och borttagningar gäller direkt; ett team har högst 500 medlemmar."
@@ -3315,6 +3460,7 @@ msgstr "Tillägg och borttagningar gäller direkt; ett team ser högst 100 brevl
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Samtyckte den"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "AI-agent"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Avisera mig medan fliken är i bakgrunden"
@@ -3539,6 +3697,10 @@ msgstr "Allt bra"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Alla importer"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Alla inkorgar"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "En e-postadress, ett telefonnummer eller en webbadress."
 msgid "an e-mailed code"
 msgstr "en kod via e-post"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Ett redigerat utkast väntar. Skicka eller släng det först."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Ett tomt tokenfält behåller den nuvarande token."
@@ -3890,6 +4056,14 @@ msgstr "En https-bild."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "En import pågår redan i det här hjälpcentret."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "En brevlåda kan ha högst {most} texter."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "En inkorg har högst {MAX_SAVED} sparade målgrupper. Radera en först."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "En annan sida har verifierat den här domänen först, och bara ett veri
 msgid "Another person already has this e-mail address."
 msgstr "En annan person har redan den här e-postadressen."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "En annan sparad målgrupp i den här inkorgen har det här namnet."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Ett annat sparat svar använder redan den här genvägen."
@@ -4069,6 +4247,10 @@ msgstr "En annan statussida använder redan den här adressen."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "En annan statussida har redan verifierat den här domänen. Bara en sida kan hålla ett namn."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "En annan tagg har redan det här namnet."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Ett annat team har redan det namnet."
 msgid "Another team already uses this handle."
 msgstr "Ett annat team använder redan det här handtaget."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Ett annat försök pågår i den här arbetsytan. Vänta tills det är klart."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "En annan arbetsyta har bevisat adressen för {name}"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Ett annat arbetsutrymme styrkte den här adressen senare"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Svar"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Svarar på konversationer i sina brevlådor."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Besvarar e-post till {name} medan ägaren är borta."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Svarar på frågor utifrån ditt hjälpcenter och dina egna texter, med din egen nyckel till Claude eller OpenAI."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Valfri"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API-kanal"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Kom fram direkt till {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Kom fram via vidarebefordran, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Artikel"
 
@@ -4441,6 +4640,10 @@ msgstr "Som personer och prenumeranter på en lista"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Som skickat"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Fråga kunderna först"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Högst 20 kategorier; feedback i en borttagen kategori flyttas till Övr
 msgid "At most 20 conditions."
 msgstr "Högst 20 villkor."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Högst 20 proaktiva meddelanden. Ta bort ett för att lägga till ett annat."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Högst 200 tecken."
@@ -4738,6 +4946,10 @@ msgstr "Högst 50 fält. Värdena i ett raderat fält rensas från varje konvers
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Högst 50 fält. Kontakter behåller värdena i ett raderat fält som vanliga attribut."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Högst 50 språk."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Bifoga en fil"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Bifoga filer"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Bilagor"
@@ -4957,6 +5172,10 @@ msgstr "Dåligt, under noll"
 msgid "Bcc"
 msgstr "Hemlig kopia"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Var vänlig och kortfattad. Lämna över alla frågor om återbetalning."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Signal"
@@ -4988,6 +5207,10 @@ msgstr "Innan du ansluter"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Innan du skickar"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Läses in"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Hämta historiken från en brevlåda eller ett helpdesk-system; Yuva lä
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Utskick kräver ett godkännande"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Utskick hoppar över de här adresserna. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Utskick som använde den behåller sin kopia."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Per etikett"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Per språk"
 
@@ -5391,6 +5620,7 @@ msgstr "Kan skicka"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Kan skicka"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Ändra takt"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Ändra den vidarebefordran till adressen nedan så att {address}s e-post når Yuva i stället för {provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Ändra budgeten"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Ändra tillstånd för {name}"
@@ -5690,6 +5925,7 @@ msgstr "Kanalnyckel"
 msgid "Channel that cannot send"
 msgstr "Kanal som inte kan skicka"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Kanaler och inkorgar"
 msgid "Channels by product"
 msgstr "Kanaler per produkt"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Diagram"
@@ -5759,6 +5996,10 @@ msgstr "Kontrollera DNS och börja signera"
 msgid "Check every"
 msgstr "Kontrollera var"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Jämföra med källorna"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Kontrollera nu"
@@ -5774,6 +6015,11 @@ msgstr "Kontrollera att inget filter eller adminregel blockerar vidarebefordran 
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Kontrollera att vidarebefordringsadressen är exakt den ovan."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Kontrollera anslutningen"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Välj vem som svarar på den här produktens konversationer, eller bjud 
 msgid "Chosen when mapping"
 msgstr "Väljs vid mappning"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "ID för Claude-arbetsyta"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "klickade"
 msgid "Clicked"
 msgstr "Klickade"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Klickade i ett utskick"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "klickade på en länk"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Klick på designen"
@@ -6009,14 +6267,18 @@ msgstr "Klockorna ändras den {date}; tiderna förblir {start}–{end} lokal tid
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Stäng"
@@ -6131,6 +6393,7 @@ msgstr "Samla idéer"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Färg"
 
@@ -6236,6 +6499,7 @@ msgstr "Komponenten raderades"
 msgid "Components"
 msgstr "Komponenter"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Bekräftade sin adress"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Anslut"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Anslut en assistent"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Anslut Claude eller OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Anslut Claude eller OpenAI först."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Innehåll"
 msgid "Continue"
 msgstr "Fortsätt"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Fortsätt bara om du nyss startade den här inloggningen på den här enheten. Om inte, neka den: en annan app kan utge sig för att vara den här."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Fortsätt migreringen"
@@ -6503,6 +6783,7 @@ msgstr "Fortsätt med den nyare e-posten"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Konversation att prova på"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Konversationer som ingen skrev i efter importen raderas. Inget ändras i
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Konversationer över målet"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Startade konversationer: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "Kopierar {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopieringen fortsätter där den stannade när anslutningen är tillbaka."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Kostnad"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Kostnaden är uppskattad för tre svar per konversation, utifrån hur mycket kunskap brevlådan har och dess språk."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Kunde inte skickas"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Skapa"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Skapa en nyckel hos {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Skapade en analysexport"
 msgid "Created an export of a contact's data"
 msgstr "Skapade en export av en kontakts uppgifter"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Skapade en export av konversationer"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Skapad av"
@@ -6996,6 +7299,7 @@ msgstr "Kund"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Kunder"
 
@@ -7007,9 +7311,17 @@ msgstr "Kunder kan inte se detta ännu."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Kunder får det som skrivs, utan att någon granskar det först."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Får berättas för kunder"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Kunder läser där om driftstörningar när den är publik"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Kunderna ser det bredvid agentens meddelanden, märkta som AI."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Kunder ser de här tillstånden på sidan. En monitor ändrar sin kompon
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Kunder ser det här namnet i chatten, i dina appar och på e-post."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Kunder vars språk inte finns i listan läser texten ovan."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Kunder skriver via chatt, app eller e-post; betyg, tilldelning och SLA fungerar här."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Kundernas meddelanden får använda en femtedel av den, {share}, på en dag; {today} har använts i dag."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Kundernas meddelanden har förbrukat dagens del på {share} och får inget AI-svar förrän {until}. Det som medlemmar startar fortsätter."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Försämrad prestanda"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Fördröjning: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Ombud"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Ombud"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Ombud"
 msgid "Delete"
 msgstr "Radera"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "Radera ”{name}”?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "Ta bort ”{title}”?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "Radera {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Radera de markerade personerna ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Radera de valda prenumerationerna ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "Radera taggen {0}?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Ta bort texten"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Ta bort vyn {name}?"
@@ -7471,9 +7819,11 @@ msgstr "Radera dina personliga brevlådor i {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "En konversation raderades permanent"
 msgid "Deleted a DKIM key"
 msgstr "Raderade en DKIM-nyckel"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Raderade en export av konversationer"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Raderad av {who} den {date}"
@@ -7519,6 +7873,7 @@ msgstr "Raderas permanent den {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Raderad brevlåda"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Täthet"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Neka"
 
@@ -7676,6 +8032,7 @@ msgstr "Utvecklare"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Enhet"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS svarar inte med den här nyckeln på namnet ovan ännu. Publicera po
 msgid "Do not send"
 msgstr "Skicka inte"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Skriv inga hemligheter här: en kund kan få agenten att upprepa dem."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Nere sedan {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Ladda ner"
 
@@ -7946,6 +8308,10 @@ msgstr "Ladda ner de utelämnade raderna"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Laddade ner en export av en kontakts uppgifter"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Laddade ner en export av konversationer"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Utkast sparat"
 msgid "Draft text"
 msgstr "Utkasttext"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Utkast med AI"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Utkast"
@@ -8025,6 +8397,10 @@ msgstr "Dra en rad i handtaget, eller använd dess meny; en policy som är av ho
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Dra en rad i handtaget, eller använd dess meny; reglaget slår på eller av en regel direkt. Högst 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Dra en rad i handtaget, eller använd dess meny. När flera passar en sida visas det första vars tid har gått."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "E-postprenumeranter"
 msgid "E-mail subscribers are off"
 msgstr "E-postprenumeranter är avstängda"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Mejla utskrift"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Mejla utskrift…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "E-postvy"
@@ -8190,6 +8574,10 @@ msgstr "Varje punkt är en medlem: längre till höger betyder fler svar, högre
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Var och en går till e-postkanalen för sin brevlåda för sin adress, annars till den brevlådans äldsta e-postkanal, så att svar når kunden. En brevlåda utan e-postkanal behåller dem bara som historik."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Varje brevlåda har en egen agent, som bara svarar utifrån den brevlådans kunskap."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Tidigare mejl som alla här redan har fått läggs till under din text."
 msgid "Earlier thread"
 msgstr "Tidigare tråd"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Ekonomi"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Tidigare tråd"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Redigera"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Redigera {0}"
@@ -8295,6 +8692,7 @@ msgstr "Redigera {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Redigera {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Ange ett värdnamn eller en IP-adress."
 msgid "Enter a host name or IP address."
 msgstr "Ange ett värdnamn eller en IP-adress."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Ange ett namn."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Ange en storlek i MB, till exempel 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Ange en titel med minst 3 tecken."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Ange först versionen på Google Play eller lämna detta tomt."
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Ange ett helt antal dagar från 1 till 36 500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Ange hela dollar från {least} till {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Post: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Miljö"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Europeiska unionen"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Varje öppen diskussion har ett svar."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Alla andra webbläsare och enheter loggas ut. Den här förblir inloggad."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Alla andra webbläsare och enheter loggas ut, och även dina inloggade appar i alla arbetsytor. Den här förblir inloggad."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Varje år"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Alla"
 
@@ -8720,6 +9136,10 @@ msgstr "Allas inlägg publiceras direkt, utom de från författare du markerat s
 msgid "Everything"
 msgstr "Allt"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Allt får plats i en förfrågan"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Allt i den här arbetsytan raderas för varje medlem, och dess widgetar, appar, e-postadresser och API-nycklar slutar fungera direkt."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Gick ut {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Går ut {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Utgång"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Exportera"
 
@@ -8784,6 +9206,11 @@ msgstr "Exportera alla träffar (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Exportera alla träffar"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Exportera konversationer med deras meddelanden"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Exporterade kontakternas samtyckesposter"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "Exporterade samtyckesposterna för listan {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Exporter"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Fil"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Fil och samtycke"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Filer tas bort efter 7 dagar, och tidigare när en person, en konversation eller ett meddelande tas bort för gott."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Filer laddas fortfarande upp. Redigeraren är öppen tills de är klara."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Filer kan läggas till när svaret är sparat: redigera det."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "första svar"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Första svar, median"
 msgid "First rows of the file"
 msgstr "Första raderna i filen"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Först sedd"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Först sedd {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "för alltid"
 msgid "Form"
 msgstr "Formulär"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Format"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Fredag"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Från"
@@ -9478,6 +9930,10 @@ msgstr "Från en blockerad kontakt"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Avsändaradress (valfritt)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Från ett AI-utkast"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google skickade en bekräftelsekod"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "fick det och klickade inte på något"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Hälsning"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Hälsning per språk"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Lämna till automatisk tilldelning"
 msgid "Handed over"
 msgstr "Överlämnad"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Överlämnad till teamet"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Den personliga brevlådan {inbox} lämnades över till {next}"
@@ -9780,6 +10251,10 @@ msgstr "handtag"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Handtag"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Överlämningstext"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Hjälpartiklar"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Hjälpcenter"
@@ -10025,6 +10501,10 @@ msgstr "timmar"
 msgid "Hours"
 msgstr "Öppettider"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Så hanterar {name} data"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Så ser {name} ut efter sammanslagningen"
@@ -10099,6 +10579,10 @@ msgstr "Så ser dess meddelanden ut"
 msgid "How late it may be"
 msgstr "Hur sent det får vara"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "Så länge sparar {name} dem"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Hur länge stängda konversationer, bilagor och rå e-post sparas. Bara ägare ändrar detta."
@@ -10118,6 +10602,10 @@ msgstr "Hur personer från dina verifierade domäner loggar in här."
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Hur ska svar skickas?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Hur agenten ska låta och vilka ämnen den alltid lämnar över till teamet."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Jag vill få e-post om {listName} från {inboxName}. Jag kan avsluta pre
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Jag svarar"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Jag har skickat det här vidare till teamet. En person svarar här."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Importerad historik ovan · nytt i Yuva nedan"
 msgid "Imported history removed"
 msgstr "Importerad historik borttagen"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Importerad utan taggar, den som startade importen ser inte kontakten"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Importerar"
@@ -10437,6 +10933,11 @@ msgstr "om en timme"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "Under API-behörigheter, lägg till en behörighet: API:er som min organisation använder › Office 365 Exchange Online › Delegerade behörigheter › IMAP.AccessAsUser.All. Lägg även till offline_access från Microsoft Graph."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Under öppettiderna"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "I Zoho Mail, öppna Inställningar › E-postkonton › IMAP-åtkomst oc
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Brevlåda"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Brevlåda för {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Ta med bilagor"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Ta med interna anteckningar"
 
@@ -10667,6 +11171,10 @@ msgstr "Inkluderar hittills i dag; dagarna den jämförs med är hela"
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Infoga en variabel"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Infoga text"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Installera servern i VS Code; den öppnar serverns sida, där du väljer
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Installation"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Instruktioner"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Intern"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Intern artikel"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP-adress"
 msgid "is"
 msgstr "är"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "är efter"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "är någon av"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "är före"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "är inom de senaste … dagarna"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "är mindre än"
 msgid "is more than"
 msgstr "är större än"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "är ingen av"
@@ -10784,6 +11318,10 @@ msgstr "är ingen av"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "är inte"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "är inte inom de senaste … dagarna"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Den bad också om åtkomst som din roll här inte kan ge:"
 msgid "It answers normally again"
 msgstr "Den svarar normalt igen"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "Den kan också logga ut dina andra appar."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Den kan alltid se och ändra ditt namn, foto, språk, din tidszon, tillgänglighet och dina aviseringar, och se dina arbetsytor, signaturer, avsändaradresser och inloggade appar."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Den kan skicka e-post och chattsvar till kunder i ditt namn, utan granskning."
@@ -10860,6 +11406,10 @@ msgstr "Den går till prenumeranterna på de listor du väljer. Den som finns p�
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Den har ingen e-postkanal som kan skicka, så personer som registrerar sig i ett formulär väntar obekräftade och ingen får välkomstmejl."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Det finns 10 filer, det högsta tillåtna. Ta bort en för att lägga till en annan."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Den läggs till sist i listan och slås på."
@@ -10871,6 +11421,10 @@ msgstr "Den läggs till sist i listan; flytta upp den för att tillämpa den fö
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Den läggs till åt dig i det aktuella projektet. Lägg till <0>--scope user</0> för varje projekt, eller <1>--scope project</1> för att dela den i <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Den kopieras hit. Att byta namn på eller radera en sparad målgrupp ändrar inget utskick."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Den är av i {offNames}; inga betyg kommer in där."
 msgid "It is removed from every conversation."
 msgstr "Den tas bort från varje konversation."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Den tas bort från alla personer och ur sparade vyer. Regler som nämner den misslyckas, och utskick vars målgrupp nämner den skickas inte förrän du ändrar dem."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Nu är den din"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Den sparar listorna, villkoren, reglerna och språken som valts här, för andra utskick från den här inkorgen."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Den måste avslutas i webbläsaren hos medlemmen som startade den. Start
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Det kräver en offentlig lista som inte är arkiverad, och en kanal som kan skicka."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Det krävs ett konto, ett beslut eller en åtgärd."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "Dess samtyckesbevis raderas med den. Eftersom personen avslutade prenume
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Dess historik raderas. Incidenter som nämnde den gör det inte längre."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Dess listor skulle gå förlorade: det här mejlet skickas inte till listor."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Dess logg försvinner med den. Det den redan ändrat finns kvar i konversationerna."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Behåll allt"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Behåll mina"
 
@@ -11127,6 +11698,10 @@ msgstr "Behåll bara namnet"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Håll statussidan uppdaterad tills det är löst"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Behåll texten"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Vänliga hälsningar,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Typer av personer"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Kunskap"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Etiketter sorterar konversationer efter ämne; regler, svarstider och ra
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Senaste 6 månaderna"
 msgid "Last 7 days"
 msgstr "Senaste 7 dagarna"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Senast aktiv"
@@ -11385,6 +11969,7 @@ msgstr "Senaste aktivitet"
 msgid "Last change by {by}."
 msgstr "Senast ändrad av {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Senast kontrollerad"
@@ -11405,6 +11990,10 @@ msgstr "Senast kontrollerad {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Sista dagen"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Senaste fel ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Senaste uppdatering"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Senare i dag"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Senaste aktivitet"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Senaste sida"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Lämnas den tom gäller varje brevlåda du ser."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Lämnas den tom fungerar nyckeln tills den återkallas."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Om det lämnas tomt används Yuvas egen text, på kundens språk."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Länka till en idé"
 msgid "Link to an incident"
 msgstr "Länka till en incident"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Länk till din integritetssida"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Länkad"
@@ -11797,6 +12399,10 @@ msgstr "Lista"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Listan arkiverad"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Lista högst 10 sidor."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Längst:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Utseende"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Visa deras version"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "Post till <0>{address}</0> går nu till det arbetsutrymmet. Styrk adress
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "E-post till den här adressen studsade eller rapporterades som skräppost, så den kan inte läggas till."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "E-post till den här adressen studsade eller anmäldes som skräppost, så utskriften skickades inte."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Endast MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Endast MCP: den här arbetsytans assistentverktyg."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Meddelande"
@@ -12558,6 +13174,10 @@ msgstr "Meddelande"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Meddelandeblock"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Meddelande per språk"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Meddelandetyp"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Meddelanden"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Meddelanden som redan skickats behåller sin kopia."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Missar sitt mål"
 msgid "Mobile app"
 msgstr "Mobilapp"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Modell"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Modererad"
@@ -12749,6 +13380,10 @@ msgstr "Monitorer"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Månadsvis"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Månadsbudget"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "Mitt biljettmejl kom inte fram; när kommer det?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "Mitt biljettmejl kom inte fram; när kommer det?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "Mitt biljettmejl kom inte fram; när kommer det?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Namn och logotyp"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Namn och utseende"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Namn och modell"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Aldrig ägare; ändra en medlems roll senare på deras sida."
 msgid "Never runs; keeps its place in the list."
 msgstr "Körs aldrig; behåller sin plats i listan."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "nya prenumerationer"
 msgid "New subscriptions a day"
 msgstr "Nya prenumerationer per dag"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Ny tagg"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nytt team"
@@ -13490,6 +14139,7 @@ msgstr "Välj sedan vart de ska."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nej"
@@ -13503,9 +14153,21 @@ msgstr "Inget {provider}-konto har den underdomänen. Kontrollera den i din adre
 msgid "No activity in this period"
 msgstr "Ingen aktivitet under perioden"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Inget AI-utkast kom. Försök igen."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Inget AI-utkast: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "inget svar"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Inget svar från leverantören"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Inga API-nycklar ännu."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Inget API i den här planen"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Ingen app är inloggad."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Ingen automatisk e-post är öppen."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Inga blockerade adresser"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Inget utskick från den här inkorgen har skickats med klickspårning ännu, så ingens klick är kända."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Inga kanaler ännu"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Inga kanaler ännu."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Inga konversationer"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Inga konversationer här."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Inga konversationer under perioden"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Ingen post matchar de här filtren."
 msgid "No events recorded."
 msgstr "Inga händelser registrerade."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Inga exporter än."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Inga fel"
@@ -13771,6 +14451,10 @@ msgstr "Ingen incident eller något underhåll är öppet på någon statussida.
 msgid "No incidents and no maintenance so far."
 msgstr "Inga incidenter och inget underhåll hittills."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Ingen nyckel är ansluten. En ägare eller admin ansluter Claude eller OpenAI här."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Ingen etikett"
@@ -13814,6 +14498,10 @@ msgstr "Ingen lista vald"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Inga låsta diskussioner."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Inte längre tillgänglig"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Inget foto ännu"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Inga policyer ännu. Konversationer har inga mål för svarstid."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Inga proaktiva meddelanden än"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ingen produkt"
@@ -13936,6 +14628,10 @@ msgstr "Ingen post"
 msgid "No replies yet."
 msgstr "Inga svar ännu."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Ingen förfrågan som kan överskrida den startas. En månad är en kalendermånad i UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Inga mål för svarstid under den här perioden"
@@ -13943,6 +14639,10 @@ msgstr "Inga mål för svarstid under den här perioden"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Inga körningar de senaste 30 dagarna."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Inga sparade målgrupper ännu"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Det finns ingen statussida än. Skapa en under Status först."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Ingen ämnesrad"
 
@@ -14012,6 +14713,14 @@ msgstr "Inga prenumeranter ännu"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Ingen supportadress"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Inga taggar ännu"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Ingen ännu. Personer visas när de skriver till dig."
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Ingen (bara lokala relän och testservrar)"
 msgid "None waiting"
 msgstr "Ingen väntar"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Inga ännu"
@@ -14242,6 +14953,10 @@ msgstr "Normal"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "Ingen innehållstyp: {badList}. Använd former som application/pdf eller image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Inte en sökväg: {wrong}. Börja med / och utelämna ? och #."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Inte alls"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Inte kontrollerad ännu"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Inte ifyllt ännu. Fyll i eller ta bort det innan du skickar."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Inte skickat"
 msgid "Not set"
 msgstr "Inte angivet"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Inte konfigurerad"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "Inte där efter en minut? Titta i din skräppostmapp, eller skicka en ny
 msgid "Not tracked"
 msgstr "Spåras inte"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Fungerar inte"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Inget gjort ännu"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Inget hittades"
 
@@ -14575,6 +15301,10 @@ msgstr "Inget går förlorat: när den fortsätter tar kopieringen vid där den 
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Inget skickas eller ändras; det här visar bara vad makrot skulle göra."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Inget skickas eller sparas. Kostnaden räknas mot budgeten."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Inget matchar din sökning här."
 msgid "Nothing needs attention right now."
 msgstr "Inget behöver uppmärksamhet just nu."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Inget ur en konversation går till leverantören innan kunden har godkänt det."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Inget öppnas av sig självt."
@@ -14631,6 +15365,14 @@ msgstr "Inget skickat ännu."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Inget snoozat"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Inget av det agenten vet besvarar detta."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Inget att svara utifrån ännu"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "Inget avslutades eller betygsattes under den här perioden."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Inget öppnades, besvarades eller stängdes här. Prova en längre perio
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "Inget skickades under den här perioden."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Inget skulle bli kvar i den här konversationen. Välj ett senare meddelande."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "av"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Av: notisen säger bara att det finns ett nytt svar, på kontaktens spr�
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Av: din backend skickar sin egen push från meddelandewebhooken, som förut. På: Yuva skickar svaret till kontaktens enheter när appen inte är ansluten."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Erbjud hjälp på sidorna du väljer. Meddelandet visas bredvid chattknappen."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Erbjuds på prenumerationsformulär och inställningssidan. Privata listor fylls av teamet och API:et."
@@ -14891,6 +15643,10 @@ msgstr "Äldre träff"
 msgid "Older than the chosen range"
 msgstr "Äldre än det valda intervallet"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Äldre än kundens senaste meddelande"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Äldst först"
@@ -14900,6 +15656,7 @@ msgstr "Äldst först"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "I Windows och Linux, använd Ctrl i stället för Kommando"
 msgid "On your phone’s lock screen"
 msgstr "På din telefons låsskärm"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "När den är ansluten visas webhook-hemligheten en gång."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "När det är sparat ser {product}s inlägg ut så här i kanalerna"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "När den är konfigurerad läser den de publicerade artiklarna i brevlådans hjälpcenter och de texter du lägger till. Kunderna ser inget av det."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "När du stänger det här kortet visas nyckeln inte igen."
@@ -15001,6 +15763,10 @@ msgstr "Ett klick, ett kommando eller .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Ett mejl i månaden om vad som är nytt."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "En export körs åt gången, och högst 5 startar på 24 timmar."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Ett mejl var {every}"
@@ -15008,6 +15774,10 @@ msgstr "Ett mejl var {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "En av dem ligger i Papperskorgen eller skräpposten, är ett oskickat nytt e-postmeddelande eller är av en annan sort. Feedback slås bara ihop med feedback."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "En sökväg per rad, högst 10, till exempel /pricing eller /billing/*. * står för valfria tecken."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Bara konversationer under en SLA-policy räknas här."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Bara DNS kunde kontrolleras, inte hur mottagande servrar bedömer e-posten."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Endast under öppettider"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Bara schema och värd, till exempel https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Skicka bara under vissa tider"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Bara taggar som finns i inställningarna under Persontaggar läggs till."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Bara den medlemmen läser den. Du ser bara att den finns."
@@ -15282,6 +16060,10 @@ msgstr "Bara teamet ser detta"
 msgid "Only these products"
 msgstr "Bara de här produkterna"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Bara det här meddelandet"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Bara de som svarade"
@@ -15302,6 +16084,10 @@ msgstr "Bara du ser och använder dem."
 msgid "only you see it"
 msgstr "bara du ser det"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Bara ditt team kan läsa den. Infoga text kopierar innehållet till svaret, där du kan redigera det."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Bara ditt team ser det, och det ändrar ingen komponent förrän du publicerar det."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Bara ditt team ser detta"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Bara ditt team ser det här namnet."
 
@@ -15577,6 +16364,10 @@ msgstr "Öppna inställningarna"
 msgid "Open the unanswered"
 msgstr "Öppna de obesvarade"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Öppna hela texten"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Utanför dem väntar sändningen och fortsätter när de öppnar igen."
 msgid "Outside them the product counts as closed."
 msgstr "Utanför dem räknas produkten som stängd."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Över 80 % av månadens budget är förbrukad"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "över gränsen"
@@ -15849,6 +16644,10 @@ msgstr "ägare/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Ägare och admins ändrar delade makron. Du kan använda det i vilken konversation som helst."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Ägare och admins ändrar den här inställningen."
@@ -15905,6 +16704,7 @@ msgstr "Sida där de gick med på det (valfritt)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Sidor"
 
@@ -15937,6 +16737,10 @@ msgstr "Delar"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Delar av den här produkten"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Använda avsnitt"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Pausade sig själv: 5 % eller fler av de skickade mejlen studsade. Kontrollera listan efter gamla eller felskrivna adresser innan du återupptar."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Pausade sig själv. En regel använder ett tidigare utskick som har raderats eller blev klart för mer än 400 dagar sedan, eller en persontagg som har raderats."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Pausade sig själv: SMTP-servern avvisade kontot, dess kryptering eller för många mejl i rad. Kontrollera kanalens utskickskonto och återuppta sedan."
 
@@ -16122,6 +16930,7 @@ msgstr "Väntande inbjudningar"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Personer prenumererar på din webbplats; utskick går till listan."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Persontaggar"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Personer som inte är inloggade i din app kan skriva utan en identitetstoken från din backend."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Personer som registrerar sig i ett formulär bekräftar genom att klicka på en länk i ett mejl innan de prenumererar."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Personer vars språk inte finns här ser den här texten: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Personer med adresser på den här domänen kan ännu inte logga in via 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Personer med en äldre version stängs ute från appen tills de uppdaterar. Lämna tomt för att inte stänga ute någon."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Personer med alla taggar du väljer, högst {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Behörigheter"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Person"
 
@@ -16285,6 +17115,10 @@ msgstr "Telefon"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Foto"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Välj ett utskick"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Att föredra: Yuva läser den igen när leverantören byter certifikat."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Förbereder"
@@ -16757,6 +17592,10 @@ msgstr "Prioritet satt till {level}"
 msgid "Priority: {priority}"
 msgstr "Prioritet: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Integritet"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Privat"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Proaktiva meddelanden"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Förlopp"
 msgid "Project"
 msgstr "Projekt"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Promptversion"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Styrktes med DNS-posten {when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Leverantör"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Publicera en incident"
 msgid "Publish and unpublish help center articles"
 msgstr "Publicera och avpublicera hjälpcenterartiklar"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Publicera artiklar i hjälpcentret, eller lägg till en text enbart för agenten."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Publicera nu"
@@ -16970,6 +17822,7 @@ msgstr "Publicera, schemalägg och avpublicera inlägg i Nyheter"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Publicerad"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Lägg de här två elementen under varje sida. Läsare betygsätter sidan och ställer frågor där, och du svarar här."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Fråga"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Motfråga"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Läsa"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Läsa analytics-properties och deras siffror"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Läsa och svara på konversationer, skriva anteckningar och redigera kontakter. Den kan också ta bort innehållet i meddelanden och, för ägare och administratörer, radera kontakter. Den kan inte ändra arbetsytans inställningar."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Läsningar, 30 dagar"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Redo"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Nekade ditt mejl {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Region"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Fjärrbilder kan tala om för avsändaren att du öppnade mejlet."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Fjärrbilder kan tala om för avsändaren att du öppnade mejlet."
 msgid "Remove"
 msgstr "Ta bort"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Ta bort {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "Ta bort {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Ta bort {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "Ta bort {name} från arbetsytan?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Ta bort importerad historik"
 msgid "Remove imported history?"
 msgstr "Ta bort importerad historik?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Ta bort dess text"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Ta bort nyckeln"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Ta bort etiketten {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "Ta bort etiketten {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Ta bort etiketter"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Ta bort persontaggar"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Ta bort tagg"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "Ta bort nyckeln till {name}?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Ta bort det här värdet"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Ta bort Yuvas åtkomst i Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Tar bort importerad historik"
 msgid "Removing imported history…"
 msgstr "Tar bort importerad historik…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Öppna igen"
 msgid "Reopened"
 msgstr "Öppnades igen"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Ersätt"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "Ersätt API-nyckeln"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Svar på ett utskick"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Svara alla"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Svar på ett tack"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Försök igen nu"
 msgid "Returning you to {host}…"
 msgstr "Skickar tillbaka dig till {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Skickar tillbaka dig till appen…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Skickar tillbaka dig till"
@@ -18461,6 +19369,7 @@ msgstr "I tur och ordning"
 msgid "Row actions"
 msgstr "Radåtgärder"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Regel {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Lördag"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Lördag"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Spara svaren du ofta skriver och infoga dem sedan i redigeraren med en g
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Spara de svar du skriver ofta; agenter infogar dem i svarsfältet med / och genvägen."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Spara den här målgruppen"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Spara det här filtret"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Sök"
@@ -18874,6 +19792,7 @@ msgstr "Sök bland anslutningar"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Sök konversationer"
 
@@ -18961,6 +19880,7 @@ msgstr "Sök eller hoppa till…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Sök personer"
 
@@ -19006,6 +19926,10 @@ msgstr "Sök ämne eller person"
 msgid "Search subscribers"
 msgstr "Sök prenumeranter"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Sök taggar"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Sök bland team"
@@ -19035,6 +19959,10 @@ msgstr "Söker…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Andra hemlighet"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Sekunder på sidan innan det visas"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Se prenumeranter"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Se loggen"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Se vad agenten skulle svara en kund utifrån det den vet nu."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "semikolon"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Det gick inte att skicka: {reason}"
 msgid "Sending failed."
 msgstr "Det gick inte att skicka."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Sändningen misslyckas"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "Sändningen har misslyckats sedan {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Utskicket har redan börjat. Pausa eller avbryt det i stället."
@@ -19640,6 +20581,19 @@ msgstr "Skickade 1 meddelande från den här adressen"
 msgid "sent a test"
 msgstr "skickade ett test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Skickade en utskrift"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Skickade en utskrift av en konversation"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Skickade en utskrift till {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Skickade en bilaga"
@@ -19663,6 +20617,10 @@ msgstr "Skickad e-post"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "skickat en dag eller senare"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Skickas bara till en adress de har bekräftat, och bara så länge inkorgen har en e-postkanal som kan skicka."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Konfigurera"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Konfigurerade enkel inloggning med {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Konfigurera agenten"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Ställer in tenanten…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Visa meddelandets text i notisen"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Visas när det inte finns någon text på besökarens språk."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Logga in"
 
@@ -20223,6 +21189,10 @@ msgstr "Logga in eller skapa ett konto med din e-postadress för att följa de d
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Logga in på {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Logga in på Freshdesk som administratör, öppna din profilbild högst upp till höger och välj Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Logga in på Freshdesk som administratör, öppna din profilbild högst 
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Logga in för att delta i diskussionen"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Logga in i Yuva-appen"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Inloggning:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Logga ut överallt annars…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Logga ut från {device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "inloggad {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Inloggad {created} {via} · senast aktiv {seen} · stängs av sig själv {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Utloggad överallt annars"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Utloggad från {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Inloggade appar"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Någon sparade den här texten under tiden."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Någon sparade den här texten medan du redigerade."
 
@@ -20814,6 +21800,8 @@ msgstr "Sortera efter den här kolumnen"
 msgid "Source"
 msgstr "Källa"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Källor"
@@ -20851,6 +21839,10 @@ msgstr "SPF godkänns för {spfDomain}, inte för avsändardomänen {from}, så 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF godkänns för {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Dela upp"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "En konversation delades upp"
@@ -20862,6 +21854,15 @@ msgstr "Dela upp efter"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Utbruten från en annan konversation"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Dela härifrån…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Dela upp i en ny konversation"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (port 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Steg {n} av {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Steg"
@@ -21166,6 +22169,10 @@ msgstr "Hindrade assistenter och nycklar från att skicka meddelanden till kunde
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Hindrade nycklar och assistenter från att schemalägga utskick"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Stoppade AI-agenten"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Lagras krypterad och visas aldrig igen, inte ens för dig."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Starkare"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Underdomänen hittades inte"
 msgid "Subject"
 msgstr "Ämne"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Ämne (valfritt)"
@@ -21435,6 +22448,10 @@ msgstr "flikar"
 msgid "Tags"
 msgstr "Taggar"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Taggar beskriver personer, till exempel VIP eller partner. Kunder ser dem aldrig."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Teammedlem för {sender}"
 msgid "Team note"
 msgstr "Teamanteckning"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Endast teamet"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Teampanel"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Testa igen"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Testa anslutningen"
 
@@ -21672,6 +22695,10 @@ msgstr "Testet skickat. Det bör komma fram om några sekunder."
 msgid "Testing the connection…"
 msgstr "Testar anslutningen…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "Nyckeln testas hos {name}. Det kan ta en minut."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Tester går bara till arbetsytans medlemmar, högst fem åt gången, med
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "Nyckeln ”{name}” är klar"
 msgid "The {field} filter was refused. {detail}"
 msgstr "Filtret {field} avvisades. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "Kontot hos {name} saknar kredit eller har nått sin utgiftsgräns"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Adressen studsade eller klagade"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Adressen som kunder skriver till; e-post som kommer dit hamnar i den här kanalen."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Adressen måste börja med https."
@@ -21774,6 +22809,79 @@ msgstr "Adressen dina kunder skriver till. Konversationer går till brevlådan v
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "De adresser {first} kan välja i Från-fältet."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "Agenten svarar kunder bara utifrån det som här listas som ”{told}”."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "Agenten svarar inte själv på det här språket."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "Agenten arbetar med det. Det kan ta en minut."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "Agenten får upprepa det för alla som skriver till dig."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "Agenten slutar använda den genast."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "Agenten stängdes av."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "AI-agenten har stannat till {day}. Höj budgeten så att den fortsätter genast."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "AI-agenten har stannat: leverantören rapporterar ett problem med nyckeln eller kontot."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "AI-agenten har stannat. Fyll på kredit eller höj gränsen hos {name} och testa sedan anslutningen."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "AI-agenten har stannat. Ge nyckeln åtkomst hos {name} och testa den, eller ersätt nyckeln."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "AI-agenten har stannat. Ersätt nyckeln, eller testa den igen om du har åtgärdat den hos {name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "AI-agenten skriver ett utkast…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "AI-agenten stannar i"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "AI-agenten stannar i alla brevlådor. Du kan ansluta en nyckel igen senare."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "AI-agenten arbetar med din egen nyckel. Leverantören fakturerar dig direkt."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Svaret klarade inte kontrollen eller gick inte att använda."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Svaret gick inte att använda"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "Appen loggas ut direkt. Logga in igen för att använda den där på nytt."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store har nu den äldre versionen {latest}, så ingen stängs ute f�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "App Store har tillfrågats för ofta. Vänta en minut och spara sedan igen."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "Appen agerar som du, <0>{email}</0>, med din roll och dina produkter."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Apparna som är inloggade som du, till exempel Yuva på din telefon, i alla dina arbetsytor. Logga ut en som du har tappat bort eller inte känner igen."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "De webbläsare och enheter du är inloggad på, giltiga i alla dina arbe
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "De webbläsare och enheter du är inloggad på. Logga ut de andra om du inte känner igen någon."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Budgeten tog slut på vägen."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Kontakten skriver ett meddelande"
 msgid "The contact’s language"
 msgstr "Kontaktens språk"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Kontaktens namn, adress, anteckningar och filer stannar i Yuva. E-postadresser, kortnummer och IBAN i ett meddelande maskeras."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Konversationen"
@@ -22026,6 +23150,31 @@ msgstr "Konversationerna ligger kvar. Bara den sparade vyn tas bort."
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Den nuvarande adressen slutar fungera direkt. Uppdatera allt som anropar den."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "Kunden bad att få tala med en människa."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "Kunden har ännu inte godkänt AI-agenten."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "Kunden sa bara hej."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "Kunden sa bara tack."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "Kunden läser"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "Kunden skickade bara filer."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "Domänen {domain} förlorade sin verifiering: DNS-posten saknas, så enk
 msgid "The domain takes no mail"
 msgstr "Domänen tar inte emot e-post"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Utkastet som texten kom från finns inte längre: det slängdes eller skickades, eller så togs ett meddelande som det svarar på bort. Välj vad som ska hända med dess text innan du skickar."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "E-postkanalen som skickar bekräftelse- och välkomstmejlen. Den behöver ett SMTP-konto."
@@ -22126,6 +23279,7 @@ msgstr "E-postprenumeranter på statussidor visas inte här; hantera dem på var
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Elementen använder produktens webbchatt, och den har ingen ännu."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Slutet måste vara efter starten."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De exakta orden de såg bredvid kryssrutan eller signaturen."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "Exporten misslyckades på servern."
 
@@ -22218,11 +23373,16 @@ msgstr "Filen är för stor."
 msgid "The file was refused."
 msgstr "Filen avvisades."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Filen skulle bli större än 2 GiB. Välj en inkorg eller färre dagar."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Filens delar raderades. Välj en korrigerad fil att ladda upp."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Filerna är borta för alla."
 
@@ -22394,6 +23554,10 @@ msgstr "Inbjudningsmejlet och panelen använder det här språket."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS-filen har en rad per prenumerant i İYS kolumner, ONAY för prenumererar och RET för avregistrerad, så att turkiska avsändare kan ladda upp den själva till İYS. Väntande prenumerationer utelämnas."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "Nyckeln och budgeten tas bort genast. Agenternas inställningar och texter finns kvar till nästa gång du ansluter."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "Nyckeln och typen kan inte ändras efter att den skapats."
@@ -22402,9 +23566,26 @@ msgstr "Nyckeln och typen kan inte ändras efter att den skapats."
 msgid "The key and the type cannot change later."
 msgstr "Nyckeln och typen kan inte ändras senare."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "Nyckeln har inte åtkomst till modellen som behövs"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "Nyckeln testas först, sparas krypterad och visas aldrig igen."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "Nyckeln slutar fungera i slutet av den här dagen."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "Nyckeln fungerar, men kontot saknar kredit eller har nått sin utgiftsgräns."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "Nyckeln fungerar."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "Den sista dagen är före den första."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Den senaste leveransbarhetskontrollen hittade något att åtgärda."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "De senaste meddelandena i en konversation som agenten arbetar med"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Medlemmen du väljer blir ägare och läser den från och med nu. Du lä
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Meddelandet kunde inte läsas"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Meddelandet flyttas till en ny, öppen konversation med samma person. Bara en sammanslagning för det tillbaka."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Lösenordet lagras krypterat och visas aldrig igen."
 msgid "The password is too long."
 msgstr "Lösenordet är för långt."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Personen har redan 20 taggar"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "Personen får de senaste 200 meddelandena, utan anteckningar, utkast och vidarebefordringar."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "personen tillhör ingen av de tillåtna grupperna"
@@ -22756,6 +23954,10 @@ msgstr "Policyn är reject: e-post som misslyckas avvisas."
 msgid "The port must be 1 to 65535."
 msgstr "Porten måste vara 1 till 65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "Den nuvarande nyckeln finns kvar tills den nya har klarat testet. Budgeten och texterna finns också kvar."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Förhandsvisningen visas när utkastet är sparat."
@@ -22780,6 +23982,7 @@ msgstr "Produkten kan inte ändras senare. Signeringshemligheten visas en gång.
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Produkten kan inte ändras. Adress på upp till 2 000 tecken, beskrivning på upp till 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Produkten behöver först en e-postkanal som kan skicka."
@@ -22792,6 +23995,18 @@ msgstr "De produkter nyckeln ser. Om ingen väljs ser den alla."
 msgid "The provider asked to slow down"
 msgstr "Leverantören bad om att sakta ner"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "Leverantören avböjde att svara"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "Leverantören svarade inte eller rapporterar ett problem med nyckeln eller kontot."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "Leverantören svarade inte. Försök igen."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "leverantören slutförde inte inloggningen"
@@ -22799,6 +24014,10 @@ msgstr "leverantören slutförde inte inloggningen"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "leverantören har inte verifierat e-postadressen"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "Leverantören avvisade den här nyckeln."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Målen gäller alla produkter; en produkt kan ha egna. Linjen markerar m
 msgid "The team does not cover this inbox"
 msgstr "Teamet täcker inte den här inkorgen"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Teamet måste svara."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Teamets medlemmar ser konversationerna i de här brevlådorna."
@@ -23152,6 +24375,10 @@ msgstr "Testet går fortfarande bara till de medlemmar du valde, aldrig till kon
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Testet stoppade vid ett steg."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "Texten i konversationen går till leverantören du har anslutit, och varje utkast kostar pengar på ditt konto där."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "Papperskorgen har ändrats. Den innehåller nu {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "Papperskorgen är tom."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "USA och Europeiska unionen kräver en nyckel från ett projekt som skapats för den regionen och kostar 10 % mer."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Det finns inget godkännande som väntar på svar längre."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Produkten finns inte, eller är inte öppen för dig"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Det finns inget att svara utifrån ännu. Publicera en artikel eller lägg till en text som får berättas för kunder."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Det var för många meddelanden eller svar."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Den här adressen avregistrerade sig från den här listan. Bara persone
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Detta tar också bort dig från varje arbetsyta du tillhör. Dina inlägg finns kvar, visade som från en raderad läsare."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Det här svaret hölls inne; kunden får det inte:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Den här appen ber om att hantera arbetsytan, så den kan inte begränsas till vissa produkter: den ser alla produkter som du ser."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Artikeln är inte längre publicerad."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Det här utskicket är inte längre ett utkast, så det kan inte ändras."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Det här utskicket har raderats, eller så är dess klick inte längre kända. Välj ett annat eller ta bort regeln."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Den här anslutningen skriver bara utkast"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Den här kontakten har ingen e-postadress ännu."
 
@@ -23632,6 +24884,10 @@ msgstr "den här konversationen"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Den här konversationen"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Den här konversationen har inget meddelande från kunden att svara på."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Det här målet är ett steg i en tratt. Ta först bort det från tratten, eller radera tratten."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Den här hälsningen har översättningar, så den kan inte vara tom."
 
@@ -23771,6 +25028,14 @@ msgstr "Den här inkorgen har redan en statussida."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Den här brevlådan ber om de här fälten innan en konversation stängs."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Den här brevlådan har ingen agent ännu"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Den här brevlådan har inga öppettider och räknas därför som alltid öppen."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Den här brevlådan har ännu ingen e-postkanal. Lägg till en i brevlådans inställningar."
@@ -23802,6 +25067,10 @@ msgstr "Det här är ett utkast"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Detta är högre än versionen i butiken. Alla skulle stängas ute, utan någon nyare version att uppdatera till."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Det här är en administratörsnyckel. Skapa en vanlig API-nyckel."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Det här är den enda texten som finns kvar. Radera hela posten i ställ
 msgid "This is their first conversation."
 msgstr "Det här är deras första konversation."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Det här är Yuvas egen räkning utifrån listpriserna; du betalar det som står på fakturan från {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Den här nyckeln tillhör en hel organisation. Ange ID för den Claude-arbetsyta som ska användas."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Den här nyckeln har inte åtkomst till {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Den här medlemmen finns inte längre i arbetsytan."
 msgid "This message"
 msgstr "Det här meddelandet"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Det här meddelandet och allt efter det"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Det här meddelandet kan inte starta en ny konversation: det har tagits bort, eller så är konversationen feedback, skräppost eller i papperskorgen."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Den här migreringen har avslutats, så inget mer kan laddas upp. Starta en ny för en annan fil."
@@ -23936,6 +25226,19 @@ msgstr "Den här migreringen är ingen Zendesk-migrering."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Den här månaden"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Månadens budget är slut"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Månadens budget är slut. Höj den för att fortsätta."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Det här meddelandet försvinner när ett mejl skickas igen eller SMTP-kontot ändras."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Tidsgräns"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Till"
 
@@ -24338,6 +25644,14 @@ msgstr "I dag ingår hittills; de dagar den jämförs med är hela."
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Tokennyckel (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Token in"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Token ut"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Försök igen om några minuter."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Försök igen; om det fortsätter hända, berätta för operatören av den här Yuva-servern."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Prova"
@@ -24561,12 +25877,14 @@ msgstr "Tvåbokstavstangenter trycks efter varandra: först G, sedan bokstaven."
 msgid "TXT record"
 msgstr "TXT-post"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Typ"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Skriv {name} för att bekräfta"
@@ -24634,6 +25952,7 @@ msgstr "kan inte levereras"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Går inte att leverera"
 
@@ -24666,6 +25985,14 @@ msgstr "Under Kontotyper som stöds, välj endast personliga Microsoft-konton, f
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Med arbetsytans dagsgräns tar utskicket {days} dagar."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Förstå frågan"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Uppfattad som"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Ångra"
@@ -24684,7 +26011,14 @@ msgstr "Unikt i arbetsytan; upp till 64 tecken."
 msgid "Unit"
 msgstr "Enhet"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "USA"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Okänd"
@@ -24703,6 +26037,10 @@ msgstr "okänd orsak"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Okänd avsändare"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Okända taggnamn, ignorerade"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Till i morgon bitti"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Utan titel"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Ladda upp logotyp"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Uppladdning av {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "Upptid"
 msgid "Urgent"
 msgstr "Brådskande"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "US-dollar per månad"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Använd"
@@ -25113,11 +26458,17 @@ msgstr "Använd en egen färg på startknappen"
 msgid "Use a port from 1 to 65535."
 msgstr "Använd en port från 1 till 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Använd en sparad målgrupp"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Använd ett separat konto för utskick"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Använd ett heltal från {min} till {max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Använd en adress på {domain}."
 msgid "Use an app password"
 msgstr "Använd ett applösenord"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Använd ett annat konto"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Använd högst 200 tecken."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Använd högst 500 tecken."
 
@@ -25189,6 +26541,10 @@ msgstr "Använd den aktuella listan"
 msgid "Use the dark theme"
 msgstr "Använd det mörka temat"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Använd hjälpcentret"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Använd det ljusa temat"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Använd det vanliga valet"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Använd deras version"
 
@@ -25241,6 +26598,10 @@ msgstr "Används för konversationer som getts till det här teamet utan medlem.
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Används vid tilldelning och i filter; beskrivningen visas under namnet i teamlistan."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Används bara i utkast som en medlem läser först."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Användarnamn"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Användarnamn"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Använder innehåll endast för teamet"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "värde"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Värde"
@@ -25412,9 +26778,17 @@ msgstr "Besökare per dag"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Besökare kan chatta utan en identitetstoken från din backend."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Besökare kan mejla konversationen till sig själva"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Besökare kan inte prenumerera förrän du slår på e-postaviseringar i sidans inställningar."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Besökare ser det inte längre. Konversationer som startade från det behåller sina meddelanden."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Besökare prenumererar på sidan och får ett e-postmeddelande när en i
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Besökare i dag"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Besökare vars språk inte finns med här ser hälsningen ovan."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Vad {0} är, för ditt team; kunder ser det inte."
 msgid "What {first} sees and manages."
 msgstr "Vad {first} ser och hanterar."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Det en kund läser när agenten lämnar över konversationen till teamet."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Vad kan gå sönder?"
@@ -25831,6 +27213,10 @@ msgstr "Vad som händer med personer"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Nytt i oktober"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Vad som skickas till {name}, under ditt eget konto"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "När en kollega skriver @ och ditt namn i en anteckning visas anteckning
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "När ett biljettmejl aldrig når kunden."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "När det är stängt"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "När konversationer kommer in"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "När gick de med på det?"
@@ -26025,6 +27420,10 @@ msgstr "När den fälls"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "När den ges till ett team jag är med i och ingen är tilldelad."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "När ingen är tillgänglig ombeds användare som inte är inloggade om en adress så att svar når dem. Kräver en e-postkanal i produkten."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Var en dag och en vecka börjar och slutar i rapporter; varje medlem ser
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Var och när gick de här personerna med på det?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Var Claude behandlar förfrågningarna ställs in i din Claude-arbetsyta. Endast USA kostar 10 % mer där."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Vilka som får veta att ett mål snart förfaller eller har missats meda
 msgid "Who is it for?"
 msgstr "Vem är det för?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Vem det får berättas för"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Vem läser den?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Varför det här svaret"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (västerländsk Excel)"
@@ -26342,7 +27755,12 @@ msgstr "Med en öppen konversation · {waiting}"
 msgid "with attachments"
 msgstr "med bilagor"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "När utkast är på skriver agenten ett svar på varje kundmeddelande som väntar. En medlem läser det och skickar det; kunderna ser inget av agenten."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "med interna anteckningar"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Fungerar medan panelen är öppen i den här fliken; skilt från pushaviseringar."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Arbetsyta"
@@ -26479,9 +27898,18 @@ msgstr "Arbetsyta, senaste {days} dagarna"
 msgid "Workspaces"
 msgstr "Arbetsytor"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Hela världen"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Skriv"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Skriv en hälsning eller ta bort det här språket."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Skriv ett svar till {first}, det visas när de kommer tillbaka"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Skriv en ämnesrad på högst 300 tecken."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Skriv en text eller ta bort det här språket."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Skriva meddelanden och utkast"
 msgid "Write notes"
 msgstr "Skriva anteckningar"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Skriva svaret"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Skriv autosvaret, eller stäng av det."
@@ -26592,6 +28029,11 @@ msgstr "Att skriva @{shown} i en anteckning aviserar varje medlem i teamet."
 msgid "Written by"
 msgstr "Skriven av"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Fel svar"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "skrev"
@@ -26617,6 +28059,7 @@ msgstr "Skrev: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ja"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Du är inbjuden till arbetsytan {workspace} på Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Du är inte medlem i någon arbetsyta, så det finns inget att ansluta."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Du kan stänga den här sidan; importen fortsätter därifrån i listan Importer."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Du kan stänga den här fliken och gå tillbaka till appen."
 
@@ -26760,6 +28204,10 @@ msgstr "Du kan gå med i en arbetsyta du lämnat först när du bjuds in igen."
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "Du kan återställa det från papperskorgen i 30 dagar, sedan raderas det för gott med sina meddelanden och filer."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Du kan logga ut appen när som helst i Inställningar, under Profil."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Dina instruktioner säger det."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Dina instruktioner samt artiklarna och texterna den svarar utifrån"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "Ditt jobb anropar Yuva med jämna mellanrum. Ett uteblivet anrop fäller monitorn."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "Ditt svar till {first} skickades inte. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Din roll i den här arbetsytan kan inte ge någon av de åtkomster den här appen ber om."
 
@@ -27180,6 +28637,10 @@ msgstr "Ditt Yuva-konto"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva testar den också själv var 30:e minut i 3 dagar."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

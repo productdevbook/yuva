@@ -65,6 +65,10 @@ msgstr "יומן השינויים נמחק"
 msgid "Choose a picture"
 msgstr "בחירת תמונה"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "יש לבחור רשימה ציבורית של תיבת הדואר הזו שעמוד ההרשמה שלה פעיל ויש לה ערוץ שיכול לשלוח."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ניקוי המסננים"
@@ -237,6 +241,10 @@ msgstr "חדש"
 msgid "New post"
 msgstr "פוסט חדש"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "לאף רשימה בתיבת הדואר הזו אין עדיין עמוד הרשמה."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "אין פוסט תואם."
@@ -248,6 +256,10 @@ msgstr "עדיין לא סופר לאף אחד"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "תווית אחת עד שלוש."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "פתיחת הרשימות"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "סטטוס"
 msgid "Submit draft"
 msgstr "שליחת טיוטה"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "רשימה להרשמה בדוא״ל"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "מנויים: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "מפתח ה-API ששיבץ אותה בוטל."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "ייתכן שהחבר שתזמן אותה כבר לא יכול לפרסם."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "העמודים הציבוריים מסתירים את הקישור: עמוד ההרשמה של הרשימה הזו אינו זמין כעת."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "העמודים הציבוריים מקשרים לעמוד ההרשמה של הרשימה הזו."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

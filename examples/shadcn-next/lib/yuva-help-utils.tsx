@@ -14,6 +14,16 @@ export interface YuvaHelpLabels {
   yes: string
   no: string
   thanks: string
+  commentLabel: string
+  commentHint: string
+  commentEmail: string
+  commentSend: string
+  commentSending: string
+  commentSent: string
+  commentFailed: string
+  invalidEmail: string
+  rateLimited: string
+  offline: string
   related: string
   back: string
   stillStuck: string
@@ -38,6 +48,16 @@ export const defaultYuvaHelpLabels: YuvaHelpLabels = {
   yes: "Yes",
   no: "No",
   thanks: "Thanks for your feedback",
+  commentLabel: "What was missing?",
+  commentHint: "Do not include passwords or card numbers.",
+  commentEmail: "Your e-mail, if you want an answer",
+  commentSend: "Send",
+  commentSending: "Sending…",
+  commentSent: "Thank you. The team will read it.",
+  commentFailed: "Could not send. Try again.",
+  invalidEmail: "Enter a valid e-mail address.",
+  rateLimited: "Too many attempts. Wait a moment and try again.",
+  offline: "You seem to be offline.",
   related: "Related articles",
   back: "Back",
   stillStuck: "Still stuck?",

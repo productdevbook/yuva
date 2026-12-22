@@ -12,7 +12,7 @@ import { useAutoOpened } from "@/lib/autoOpen"
 
 function hasLocalDraft(id: string) {
   const d = readDraft(id)
-  return !!d.body || d.files.length > 0 || d.articles.length > 0 || !!d.macro
+  return !!d.body || d.files.length > 0 || d.savedFiles.length > 0 || d.articles.length > 0 || !!d.macro
 }
 
 export function ReplyBar({
@@ -40,6 +40,7 @@ export function ReplyBar({
       emailTo={thread.emailTo}
       undeliverable={thread.undeliverable}
       suggestion={thread.suggestion}
+      items={thread.messages.data && thread.items}
       lastMail={thread.lastMail}
       latest={letters.at(-1)}
       letters={letters}

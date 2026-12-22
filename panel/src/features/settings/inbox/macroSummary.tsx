@@ -1,3 +1,4 @@
+import { plural } from "@lingui/core/macro"
 import { Trans, useLingui } from "@lingui/react/macro"
 
 import { LabelPill } from "@/components/LabelPill"
@@ -16,9 +17,10 @@ export function useMacroSummary() {
       .map((id) => labels.find((l) => l.id === id))
       .filter((l) => l !== undefined)
       .map((l) => <LabelPill key={l.id} name={l.name} color={l.color} />)
-  return (m: Pick<Macro, "body" | "actions">): React.ReactNode[] => {
+  return (m: Pick<Macro, "body" | "actions" | "files">): React.ReactNode[] => {
     const a = m.actions
     const parts: React.ReactNode[] = [m.body ? t`Reply` : t`Actions only`]
+    if (m.files.length > 0) parts.push(plural(m.files.length, { one: "# attachment", other: "# attachments" }))
     const add = pills(a.add_labels)
     if (add.length > 0)
       parts.push(

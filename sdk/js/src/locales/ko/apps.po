@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "불러오지 못했습니다. 다시 시도하세요."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "보내지 못했습니다. 다시 시도해 주세요."
@@ -88,6 +89,10 @@ msgstr "성능 저하"
 msgid "Describe your idea"
 msgstr "아이디어를 설명해 주세요"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "비밀번호나 카드 번호는 적지 마세요."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "중단"
 msgid "E-mail address"
 msgstr "이메일 주소"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "올바른 이메일 주소를 입력해 주세요."
@@ -289,6 +295,10 @@ msgstr "예정됨"
 msgid "Search for help"
 msgstr "도움말 검색"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "보내기"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "피드백 보내기"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "아이디어 보내기"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "보내는 중…"
@@ -346,6 +357,10 @@ msgstr "팀"
 msgid "Tell us more"
 msgstr "자세히 알려 주세요"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "감사합니다. 팀이 읽어 보겠습니다."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "동의하려면 체크박스를 선택해 주세요."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "무슨 일이 있었고, 어떤 결과를 기대하셨나요?"
 msgid "What is it about"
 msgstr "무엇에 관한 내용인가요?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "무엇이 부족했나요?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "어떻게 하면 더 좋아질까요?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "예"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "오프라인 상태인 것 같습니다."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "답변을 원하시면 이메일 주소"

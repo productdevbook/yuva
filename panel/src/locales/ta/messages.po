@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# கட்டுரை} other {# கட்டுரை
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# ஒதுக்கப்பட்ட உரையாடல்} other {# ஒதுக்கப்பட்ட உரையாடல்கள்}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# இணைப்பு} other {# இணைப்புகள்}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} உங்களை {role} ஆக அழைத்துள்ளா�
 msgid "{by} over"
 msgstr "{by} தாண்டியது"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "தற்காலிக சேமிப்பிலிருந்து {cached}"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} உரையாடல்கள் வந்தன, {finished} முடிந்தன."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {உரையாடல்கள் இல்�
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# உரையாடல்} other {# உரையாடல்கள்}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# அஞ்சல்பெட்டி} other {# அஞ்சல்பெட்டிகள்}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# செய்தி} other {# செய்திகள்}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {நீண்ட காத்திருப்பு # நிமிடம்.} other {நீண்ட காத்திருப்பு # நிமிடங்கள்.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {இந்தக் கோரிக்கை இன்னும் # நிமிடம் செல்லுபடியாகும்.} other {இந்தக் கோரிக்கை இன்னும் # நிமிடங்கள் செல்லுபடியாகும்.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "{n} இலிருந்து நட்சத்திரம் நீ
 msgid "{n} waiting for the customer"
 msgstr "{n} வாடிக்கையாளருக்காகக் காத்திருக்கின்றன"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · இப்போது இல்லை"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} எப்போதும் திறந்ததாகக் கணக்கிடப்படும்; அரட்டை சாளரம் நீங்கள் வெளியே இருப்பதாக ஒருபோதும் கூறாது."
@@ -1413,6 +1428,10 @@ msgstr "{name}-க்கு தனிப்பட்ட அஞ்சல் ப�
 msgid "{name} paused itself"
 msgstr "{name} தானாக இடைநிறுத்திக் கொண்டது"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} விசையை நிராகரிக்கிறது"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} உங்களுக்கு முன்பே பதிலளித்துவிட்டார்."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# வரிசை விடப்பட்டது.}
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} வேலை செய்யவில்லை"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {ஏஜென்ட் # பகுதியில் தேடுகிறது} other {ஏஜென்ட் # பகுதிகளில் தேடுகிறது}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{all}-இல் {sent} முடிந்தது"
 msgid "{shown} of {all} shown"
 msgstr "{all} இல் {shown} காட்டப்படுகின்றன"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}, {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# நபர்} other {# பேர்}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · வேறு கோப்பைத் தேர்ந்தெ
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} நேரத்தை நெருங்கியுள்ளன"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{month} மாதத்தில் {whole}-இல் {spent} செலவானது"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "இதுவரை {spent}. பட்ஜெட் தீர்ந்ததும் AI ஏஜென்ட் {day} வரை நிற்கும்."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} மூடப்பட்டது"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} திறந்தவை"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "மொத்தம் {total}, Yuva-வின் சொந்தக் கணக்கின்படி."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{max}-இல் {total}"
@@ -1804,6 +1843,10 @@ msgstr "{max}-இல் {total}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# உரையாடலுக்கு யாரும் ஒதுக்கப்படவில்லை} other {# உரையாடல்களுக்கு யாரும் ஒதுக்கப்படவில்லை}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# கட்டுரை இன்னும் படிக்கப்படவில்லை.} other {# கட்டுரைகள் இன்னும் படிக்கப்படவில்லை.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "உள்நுழைய முடியாத கிளையன்ட�
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "உள்நுழைய முடியாத கிளையன்ட் API விசையை <0>Authorization: Bearer</0> ஆக அனுப்பலாம். <1>API விசைகள்</1> பகுதியில் ஒன்றை உருவாக்குங்கள்."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "ஒரு நிபந்தனை அல்லது விதி முழுமையாக இல்லை. அதுவரை இதை அனுப்பவோ, மீண்டும் தொடங்கவோ, பார்வையாளர்களாகச் சேமிக்கவோ முடியாது."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "உங்கள் Microsoft 365 நிறுவனத்தின் நிபந்தனை அணுகல் கொள்கை இந்த உள்நுழைவை அனுமதிக்கவில்லை. அனுமதிக்க உங்கள் நிர்வாகியிடம் கேளுங்கள், அல்லது அதற்குப் பதிலாக அஞ்சல்பெட்டியின் ஏற்றுமதிக் கோப்பைப் பதிவேற்றுங்கள்."
@@ -2186,6 +2233,10 @@ msgstr "ஒரு தொடர்பு"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "தொடர்பு மாறியது"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "தொடர்பு இங்குள்ள ஒவ்வொரு விதியையும் பூர்த்தி செய்ய வேண்டும். நாட்கள் ஒளிபரப்பின் நேர மண்டலத்தில் கணக்கிடப்படும்."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "ஒரு தொடர்பு நீக்கப்பட்டது"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "ஒரு உரையாடல்"
 
@@ -2266,6 +2318,10 @@ msgstr "ஒரு உரையாடல் குப்பைக்கு நக
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "ஒரு உரையாடல் குப்பையிலிருந்து மீட்டெடுக்கப்பட்டது"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "ஒரு உரையாடலின் நகலை மணிக்கு 3 முறை அனுப்பலாம். பிறகு மீண்டும் முயலவும்."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "ஒரு செய்தியைக் கொண்டு சேர்
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "தொடர்பிடமிருந்து வரும் செய்தி, அல்லது வேறொருவரின் பதில் அல்லது குறிப்பு."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "ஒரு செய்தியில் அதிகபட்சம் 10 கோப்புகள் இருக்கலாம், எனவே {from} இன் எல்லாக் கோப்புகளும் சேர்க்கப்படவில்லை."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "ஒரு செய்தியில் அதிகபட்சம் 3 கட்டுரைகள் செல்லலாம்."
@@ -2550,6 +2610,12 @@ msgstr "வாடிக்கையாளர்கள் சார்ந்த�
 msgid "a passkey"
 msgstr "ஒரு பாஸ்கீ"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "நபரின் ஒரு குறிச்சொல் நீக்கப்பட்டது"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "ஒவ்வொரு கூறின் அருகிலும் ஒரு சதவீதம்."
@@ -2589,6 +2655,10 @@ msgstr "ஒரு சொத்துக்கு அதிகபட்சம் 
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "வெளியிடப்பட்ட \"புதியவை\" உள்ளீடு நீக்கப்பட்டது"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "ஒரு கேள்வி"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "முகவரி ஏற்கனவே அறிந்த நபரு
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ஒரு விதி அனுப்புகிறது, ஆனால் API விசை அல்லது முகவர் அதன் உரையை இறுதியாகச் சேமித்தது; உரிமையாளர் அல்லது நிர்வாகி சேமிக்கும் வரை அது நிறுத்தி வைக்கப்படும்."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "ஒரு விதி நீக்கப்பட்ட அல்லது கிளிக் கண்காணிப்பு இல்லாமல் அனுப்பப்பட்ட ஒளிபரப்பைப் பயன்படுத்துகிறது. வேறொன்றைத் தேர்ந்தெடுக்கவும்."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "ஒரு விதி, நீக்கப்பட்ட அல்லது 400 நாட்களுக்கு முன்பே முடிந்த முந்தைய ஒளிபரப்பை, அல்லது நீக்கப்பட்ட நபர் குறிச்சொல்லைப் பயன்படுத்துகிறது."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "சேமித்த கோப்பு ஒன்று இப்போது இல்லை. அதை அகற்றிவிட்டு, பதிலை அல்லது மேக்ரோவை மீண்டும் செருகவும்."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "திட்டமிட்ட மின்னஞ்சலை அனுப்ப முடியவில்லை"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "உறக்கநிலையில் வைத்த உரையாடல் திரும்பும்போது"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "இந்த வரைவின் ஒரு மூலம் திரும்பப் பெறப்பட்டது"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "1 முதல் 10,000,000 வரையிலான முழு எ�
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "திரும்பப் பெற்ற அழைப்பின் இணைப்பு செயல்படாது. ஏற்கப்பட்ட அழைப்பு இந்தப் பட்டியலிலிருந்து நீங்கி நபர் உறுப்பினர்களில் தோன்றுவார்."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "ஒரு பணியிடத்தில் அதிகபட்சம் {MAX_TAGS} குறிச்சொற்கள் இருக்கும். இனி பயன்படுத்தாத ஒன்றை நீக்கவும்."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "ஒரு பணியிடத்தில் அதிகபட்சம் 100 தானியங்கி விதிகள் இருக்கலாம். முதலில் ஒன்றை நீக்கவும்."
@@ -2803,14 +2893,26 @@ msgstr "பணியிடம் உங்கள் குழு, இன்ப�
 msgid "A ZIP file with everything you hold about this person."
 msgstr "இந்த நபரைப் பற்றி நீங்கள் வைத்திருக்கும் அனைத்தும் அடங்கிய ZIP கோப்பு."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "ஒரு ZIP கோப்பு. ஸ்பேம், குப்பை, தனிப்பட்ட அஞ்சல்பெட்டிகள், வரைவுகள் சேர்க்கப்படாது; இணைப்புகளின் பெயர் மட்டும் இருக்கும்."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "பற்றி"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "1,000 உரையாடல்களுக்குச் சுமார் {low} முதல் {high} வரை"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "{end}-க்குள் முடிந்துவிடும்"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "ஒரு கட்டுரை பற்றி"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "ஏற்கப்பட்ட பதில்"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "செயல்பாடு"
 msgid "Activity in a conversation I follow"
 msgstr "நான் பின்தொடரும் உரையாடலில் செயல்பாடு"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "செயல்பாட்டு விதிகள்"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "சேர்"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "மொழியைச் சேர்"
 
@@ -2981,6 +3092,11 @@ msgstr "நபரைச் சேர்"
 msgid "Add a person"
 msgstr "ஒருவரைச் சேர்"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "முன்முயற்சி செய்தியைச் சேர்"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "தயாரிப்பைச் சேர்"
@@ -2988,6 +3104,10 @@ msgstr "தயாரிப்பைச் சேர்"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Streamable HTTP போக்குவரத்து மற்றும் சேவையக URL உடன் தொலைநிலைச் சேவையகத்தைச் சேர்க்கவும். பல கிளையன்ட்கள் இப்படிப்பட்ட உள்ளமைவை ஏற்கின்றன:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "விதியைச் சேர்"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "குறிப்பைச் சேர்"
 msgid "Add one so customers can write to {name}."
 msgstr "{name} க்கு வாடிக்கையாளர்கள் எழுத ஒன்றைச் சேர்க்கவும்."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "குறிச்சொற்களைச் சேர் அல்லது அகற்று"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "பங்கேற்பாளரைச் சேர்"
@@ -3159,6 +3284,11 @@ msgstr "பங்கேற்பாளரைச் சேர்"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "நபரின் குறிச்சொற்களைச் சேர்"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "பதிலைச் சேர்"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "சந்தாதாரரைச் சேர்"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "குறிச்சொல் சேர்"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "உரையைச் சேர்"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "ஒற்றை உள்நுழைவுக்காக {domain} ட�
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "தயாரிப்பு வாரியாக, மின்னஞ்சல் பதில்களின் இறுதியில் சேர்க்கப்படும். அரட்டைப் பதில்களிலும் குறிப்புகளிலும் இது இருக்காது."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "செருகும்போது இவை செய்தியில் சேர்க்கப்படும். கோப்புகள் உடனே சேர்க்கப்படும், அகற்றப்படும்."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "சேர்த்தலும் நீக்கலும் உடனே நடைமுறைக்கு வரும்; ஒரு குழுவில் அதிகபட்சம் 500 உறுப்பினர்கள்."
@@ -3315,6 +3460,7 @@ msgstr "சேர்த்தலும் நீக்கலும் உடன�
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "ஒப்புக்கொண்ட நாள்"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "AI ஏஜென்ட்"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "தாவல் பின்னணியில் இருக்கும்போது எனக்கு எச்சரிக்கை செய்"
@@ -3539,6 +3697,10 @@ msgstr "அனைத்தும் சரி"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "அனைத்து இறக்குமதிகள்"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "எல்லா இன்பாக்ஸ்களும்"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "மின்னஞ்சல் முகவரி, தொலைபேச
 msgid "an e-mailed code"
 msgstr "மின்னஞ்சலில் அனுப்பப்பட்ட குறியீடு"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "திருத்திய வரைவு ஒன்று காத்திருக்கிறது. முதலில் அதை அனுப்புங்கள் அல்லது நிராகரியுங்கள்."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "டோக்கன் புலம் காலியாக இருந்தால் தற்போதைய டோக்கன் அப்படியே இருக்கும்."
@@ -3890,6 +4056,14 @@ msgstr "ஒரு https படம்."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "இந்த உதவி மையத்தில் ஒரு இறக்குமதி ஏற்கனவே இயங்குகிறது."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "ஒரு இன்பாக்ஸில் அதிகபட்சம் {most} உரைகள் இருக்கலாம்."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "ஒரு இன்பாக்ஸில் அதிகபட்சம் {MAX_SAVED} சேமித்த பார்வையாளர்கள் இருக்கும். முதலில் ஒன்றை நீக்கவும்."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "வேறொரு பக்கம் இந்த டொமைனை �
 msgid "Another person already has this e-mail address."
 msgstr "இந்த மின்னஞ்சல் முகவரி ஏற்கனவே வேறொரு நபருக்கு உள்ளது."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "இந்த இன்பாக்ஸின் மற்றொரு சேமித்த பார்வையாளர்களுக்கு இந்தப் பெயர் உள்ளது."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "இந்தக் குறுக்குவழியை மற்றொரு சேமித்த பதில் ஏற்கனவே பயன்படுத்துகிறது."
@@ -4069,6 +4247,10 @@ msgstr "மற்றொரு நிலைப் பக்கம் ஏற்க
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "வேறொரு நிலைப் பக்கம் இந்த டொமைனை ஏற்கனவே சரிபார்த்துள்ளது. ஒரு பெயரை ஒரு பக்கம் மட்டுமே வைத்திருக்க முடியும்."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "இந்தப் பெயரில் மற்றொரு குறிச்சொல் ஏற்கனவே உள்ளது."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "வேறொரு குழுவுக்கு ஏற்கனவே 
 msgid "Another team already uses this handle."
 msgstr "இந்தக் கைப்பிடியை மற்றொரு குழு ஏற்கனவே பயன்படுத்துகிறது."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "இந்தப் பணியிடத்தில் மற்றொரு முயற்சி நடக்கிறது. அது முடியும் வரை காத்திருங்கள்."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "மற்றொரு பணியிடம் {name} இன் மு�
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "மற்றொரு பணியிடம் இந்த முகவரியை பின்னர் நிரூபித்தது"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "பதில்"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "தங்கள் இன்பாக்ஸ்களில் உள்�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "உரிமையாளர் இல்லாதபோது {name}-க்கு வரும் அஞ்சல்களுக்குப் பதிலளிக்கும்."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "உங்கள் உதவி மையம் மற்றும் உங்கள் சொந்த உரைகளிலிருந்து, உங்கள் சொந்த Claude அல்லது OpenAI விசையுடன் கேள்விகளுக்குப் பதிலளிக்கிறது."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ஏதேனும்"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API சேனல்"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "{verifiedAt} {address}-க்கு நேரடியாக வந்�
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "{verifiedAt} முன்னனுப்புதல் வழியாக வந்தது."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "கட்டுரை"
 
@@ -4441,6 +4640,10 @@ msgstr "பட்டியலின் நபர்களாகவும் ச�
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "அனுப்பியபடி"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "முதலில் வாடிக்கையாளர்களிடம் கேள்"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "அதிகபட்சம் 20 வகைகள்; நீக்கப
 msgid "At most 20 conditions."
 msgstr "அதிகபட்சம் 20 நிபந்தனைகள்."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "அதிகபட்சம் 20 முன்முயற்சி செய்திகள். மற்றொன்றைச் சேர்க்க ஒன்றை நீக்குங்கள்."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "அதிகபட்சம் 200 எழுத்துகள்."
@@ -4738,6 +4946,10 @@ msgstr "அதிகபட்சம் 50 புலங்கள். நீக்
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "அதிகபட்சம் 50 புலங்கள். நீக்கப்பட்ட புலத்தின் மதிப்புகளைத் தொடர்புகள் சாதாரண பண்புகளாக வைத்திருக்கும்."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "அதிகபட்சம் 50 மொழிகள்."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "கோப்பை இணைக்கவும்"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "கோப்புகளை இணை"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "இணைப்புகள்"
@@ -4957,6 +5172,10 @@ msgstr "மோசம், பூஜ்யத்துக்குக் கீழ
 msgid "Bcc"
 msgstr "Bcc"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "நட்பாகவும் சுருக்கமாகவும் இருங்கள். பணத்தைத் திரும்பப் பெறுவது பற்றிய ஒவ்வொரு கேள்வியையும் ஒப்படைக்கவும்."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "சமிக்ஞை"
@@ -4988,6 +5207,10 @@ msgstr "இணைப்பதற்கு முன்"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "அனுப்பும் முன்"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "படிக்கப்படுகிறது"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "அஞ்சல்பெட்டி அல்லது உதவி ம
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "ஒளிபரப்புகளுக்கு ஒப்புதல�
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "ஒளிபரப்புகள் இந்த முகவரிகளைத் தவிர்க்கும். {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "இதைப் பயன்படுத்திய ஒளிபரப்புகள் தங்கள் நகலை வைத்திருக்கும்."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "லேபிள் வாரியாக"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "மொழி வாரியாக"
 
@@ -5391,6 +5620,7 @@ msgstr "அனுப்ப முடியும்"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "அனுப்ப முடியும்"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "வேகத்தை மாற்று"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "{address}-இன் அஞ்சல் {provider}-க்குப் பதிலாக Yuva-வை அடைய, அந்த முன்னனுப்புதலைக் கீழே உள்ள முகவரிக்கு மாற்றுங்கள்."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "பட்ஜெட்டை மாற்று"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "{name} இன் நிலையை மாற்று"
@@ -5690,6 +5925,7 @@ msgstr "சேனல் விசை"
 msgid "Channel that cannot send"
 msgstr "அனுப்ப முடியாத சேனல்"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "சேனல்கள் மற்றும் இன்பாக்ஸ�
 msgid "Channels by product"
 msgstr "தயாரிப்பு வாரியாகச் சேனல்கள்"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "விளக்கப்படம்"
@@ -5759,6 +5996,10 @@ msgstr "DNS-ஐச் சரிபார்த்து கையொப்பம
 msgid "Check every"
 msgstr "சோதனை இடைவெளி"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "ஆதாரங்களுடன் சரிபார்த்தல்"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "இப்போதே சரிபார்"
@@ -5774,6 +6015,11 @@ msgstr "வேறு டொமைன்களுக்கு முன்னன�
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "முன்னனுப்பும் முகவரி மேலே உள்ளதேதான் என்பதைச் சரிபாருங்கள்."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "இணைப்பைப் பார்க்கவும்"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "இந்தத் தயாரிப்பின் உரையாட�
 msgid "Chosen when mapping"
 msgstr "இணைக்கும்போது தேர்ந்தெடுக்கப்படும்"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Claude பணியிட ID"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "கிளிக் செய்தார்"
 msgid "Clicked"
 msgstr "கிளிக் செய்தனர்"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "ஒளிபரப்பில் கிளிக் செய்தார்"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "இணைப்பைக் கிளிக் செய்தார்"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "வடிவமைப்பில் கிளிக்குகள்"
@@ -6009,14 +6267,18 @@ msgstr "{date} அன்று கடிகாரங்கள் மாறுக
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "மூடு"
@@ -6131,6 +6393,7 @@ msgstr "யோசனைகளைச் சேகரிக்கவும்"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "நிறம்"
 
@@ -6236,6 +6499,7 @@ msgstr "கூறு நீக்கப்பட்டது"
 msgid "Components"
 msgstr "கூறுகள்"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "தங்கள் முகவரியை உறுதிப்பட�
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "இணை"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "உதவியாளரை இணை"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Claude அல்லது OpenAI-ஐ இணை"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "முதலில் Claude அல்லது OpenAI-ஐ இணைக்கவும்."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "உள்ளடக்கம்"
 msgid "Continue"
 msgstr "தொடர்"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "இந்தச் சாதனத்தில் நீங்களே இப்போதுதான் இந்த உள்நுழைவைத் தொடங்கியிருந்தால் மட்டும் தொடரவும். இல்லையெனில் மறுக்கவும்: வேறொரு ஆப் இந்த ஆப் போல நடிக்கலாம்."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "இடம்பெயர்வைத் தொடர்"
@@ -6503,6 +6783,7 @@ msgstr "புதிய அஞ்சலுடன் தொடர்"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "சோதிக்க வேண்டிய உரையாடல்"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "இறக்குமதிக்குப் பிறகு யார�
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "இலக்கைத் தாண்டிய உரையாடல்கள்"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "தொடங்கிய உரையாடல்கள்: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "{provider}-ஐ நகலெடுக்கிறது"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "மீண்டும் இணைந்ததும் நகலெடுப்பு நின்ற இடத்திலிருந்து தொடரும்."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "செலவு"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "ஒரு உரையாடலுக்கு மூன்று பதில்கள் எனக் கொண்டு, இந்த இன்பாக்ஸின் அறிவின் அளவு மற்றும் மொழியின்படி செலவு மதிப்பிடப்பட்டுள்ளது."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "அனுப்ப முடியவில்லை"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "உருவாக்கு"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "{name}-இல் விசையை உருவாக்கு"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "ஒரு பகுப்பாய்வு ஏற்றுமதிய�
 msgid "Created an export of a contact's data"
 msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியை உருவாக்கினார்"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியை உருவாக்கினார்"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "உருவாக்கியவர்"
@@ -6996,6 +7299,7 @@ msgstr "வாடிக்கையாளர்"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "வாடிக்கையாளர்கள்"
 
@@ -7007,9 +7311,17 @@ msgstr "வாடிக்கையாளர்கள் இதை இன்ன�
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "வாடிக்கையாளர்கள் எழுதியதைப் பெறுகிறார்கள், முதலில் யாரும் மதிப்பாய்வு செய்யாமல்."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "வாடிக்கையாளர்களிடம் சொல்லலாம்"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "அது இயக்கப்பட்டதும் வாடிக்கையாளர்கள் அங்கே செயலிழப்புகள் பற்றிப் படிக்கலாம்"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "வாடிக்கையாளர்கள் இதை ஏஜென்ட்டின் செய்திகளுக்கு அருகில் AI குறியுடன் காண்பார்கள்."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "வாடிக்கையாளர்கள் இந்த நில�
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "வாடிக்கையாளர்கள் இந்தப் பெயரை அரட்டையிலும் உங்கள் ஆப்களிலும் மின்னஞ்சல்களிலும் பார்ப்பார்கள்."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "பட்டியலில் இல்லாத மொழியைப் பேசும் வாடிக்கையாளர்கள் மேலே உள்ள உரையைப் படிப்பார்கள்."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "வாடிக்கையாளர்கள் அரட்டை, ஆப் அல்லது மின்னஞ்சல் மூலம் எழுதுகிறார்கள்; மதிப்பீடு, ஒதுக்கீடு, SLA இங்கே செயல்படும்."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "வாடிக்கையாளர்களின் செய்திகள் ஒரு நாளில் ஐந்தில் ஒரு பங்கை, {share}, பயன்படுத்தலாம்; இன்று {today} பயன்படுத்தப்பட்டது."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "வாடிக்கையாளர்களின் செய்திகள் இன்றைய பங்கான {share}-ஐத் தீர்த்துவிட்டன, எனவே {until} வரை AI பதில் கிடைக்காது. உறுப்பினர்கள் தொடங்குபவை தொடரும்."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "குறைந்த செயல்திறன்"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "தாமதம்: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "பிரதிநிதிகள்"
 msgid "Delete"
 msgstr "நீக்கு"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "“{name}”-ஐ நீக்கவா?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "“{title}”-ஐ நீக்கவா?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "{0}-ஐ நீக்கவா?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "தேர்ந்தெடுத்த நபர்களை ({n}) ந�
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "தேர்ந்தெடுத்த சந்தாக்களை ({n}) நீக்கவா?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "{0} குறிச்சொல்லை நீக்கவா?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "உரையை நீக்கு"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "{name} காட்சியை நீக்கவா?"
@@ -7471,9 +7819,11 @@ msgstr "{name} இல் உங்கள் தனிப்பட்ட அஞ�
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "ஒரு உரையாடல் நிரந்தரமாக நீ
 msgid "Deleted a DKIM key"
 msgstr "ஒரு DKIM விசையை நீக்கினார்"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியை நீக்கினார்"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} {date} அன்று நீக்கினார்"
@@ -7519,6 +7873,7 @@ msgstr "{until} அன்று நிரந்தரமாக நீக்க�
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "நீக்கப்பட்ட இன்பாக்ஸ்"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "அடர்த்தி"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "மறு"
 
@@ -7676,6 +8032,7 @@ msgstr "டெவலப்பர்கள்"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "சாதனம்"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS இன்னும் மேலே உள்ள பெயரில�
 msgid "Do not send"
 msgstr "அனுப்பாதே"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "இங்கே ரகசியங்களை எழுத வேண்டாம்: ஒரு வாடிக்கையாளர் ஏஜென்ட்டை அவற்றைச் சொல்ல வைக்கலாம்."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "{since} முதல் செயலிழப்பு"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "பதிவிறக்கு"
 
@@ -7946,6 +8308,10 @@ msgstr "விடுபட்ட வரிசைகளைப் பதிவி�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியைப் பதிவிறக்கினார்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "உரையாடல்களின் ஏற்றுமதியைப் பதிவிறக்கினார்"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "வரைவு சேமிக்கப்பட்டது"
 msgid "Draft text"
 msgstr "வரைவு உரை"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "AI மூலம் வரைவு"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "வரைவுகள்"
@@ -8025,6 +8397,10 @@ msgstr "வரிசையை அதன் கைப்பிடியால் 
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "வரிசையை அதன் கைப்பிடியால் இழுக்கவும், அல்லது அதன் மெனுவைப் பயன்படுத்தவும்; சுவிட்ச் உடனே விதியை இயக்கும் அல்லது அணைக்கும். அதிகபட்சம் 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "வரிசையை அதன் கைப்பிடியால் இழுக்கவும், அல்லது அதன் மெனுவைப் பயன்படுத்தவும். ஒரு பக்கத்திற்குப் பல பொருந்தும்போது, நேரம் முடிந்த முதல் செய்தி தோன்றும்."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "மின்னஞ்சல் சந்தாதாரர்கள்"
 msgid "E-mail subscribers are off"
 msgstr "மின்னஞ்சல் சந்தாதாரர்கள் முடக்கப்பட்டுள்ளனர்"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "நகலை மின்னஞ்சல் செய்யவும்"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "நகலை மின்னஞ்சல் செய்யவும்…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "மின்னஞ்சல் பார்வை"
@@ -8190,6 +8574,10 @@ msgstr "ஒவ்வொரு புள்ளியும் ஒரு உறு
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ஒவ்வொன்றும் அதன் முகவரிக்கான இன்பாக்ஸின் மின்னஞ்சல் சேனலுக்குச் செல்லும்; இல்லையெனில் அந்த இன்பாக்ஸின் பழமையான மின்னஞ்சல் சேனலுக்கு, இதனால் பதில்கள் வாடிக்கையாளரை அடையும். மின்னஞ்சல் சேனல் இல்லாத இன்பாக்ஸ் அவற்றை வரலாறாக மட்டும் வைத்திருக்கும்."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "ஒவ்வொரு இன்பாக்ஸுக்கும் சொந்த ஏஜென்ட் உள்ளது; அது அந்த இன்பாக்ஸின் அறிவிலிருந்து மட்டுமே பதிலளிக்கும்."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "இங்குள்ள அனைவரும் ஏற்கனவே 
 msgid "Earlier thread"
 msgstr "முந்தைய உரையாடல்"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "சிக்கனம்"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "முந்தைய உரையாடல்"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "திருத்து"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "{0} ஐத் திருத்து"
@@ -8295,6 +8692,7 @@ msgstr "{0} ஐத் திருத்து"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "{name} ஐத் திருத்து"
 
@@ -8456,9 +8854,17 @@ msgstr "ஹோஸ்ட் பெயர் அல்லது IP முகவர
 msgid "Enter a host name or IP address."
 msgstr "ஹோஸ்ட் பெயர் அல்லது IP முகவரியை உள்ளிடுங்கள்."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "ஒரு பெயரை உள்ளிடவும்."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "MB இல் அளவை உள்ளிடவும், எ.கா. 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "குறைந்தது 3 எழுத்துகள் கொண்ட தலைப்பை உள்ளிடவும்."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "முதலில் Google Play-இல் உள்ள பதிப்
 msgid "Enter whole days from 1 to 36,500."
 msgstr "1 முதல் 36,500 வரை முழு நாட்களை உள்ளிடுங்கள்."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "{least} முதல் {most} வரை முழு டாலர்களை உள்ளிடவும்."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "உள்ளீடு: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "சூழல்"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "ஐரோப்பிய ஒன்றியம்"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "திறந்துள்ள ஒவ்வொரு விவாதத�
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "மற்ற எல்லா உலாவிகளிலிருந்தும் சாதனங்களிலிருந்தும் வெளியேற்றப்படும். இந்தச் சாதனம் உள்நுழைந்தே இருக்கும்."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "மற்ற எல்லா உலாவிகளும் சாதனங்களும், ஒவ்வொரு பணியிடத்திலும் நீங்கள் உள்நுழைந்துள்ள ஆப்களும் வெளியேற்றப்படும். இது உள்நுழைந்தே இருக்கும்."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "ஒவ்வொரு ஆண்டும்"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "அனைவரும்"
 
@@ -8720,6 +9136,10 @@ msgstr "ஸ்பேம் எனக் குறித்த ஆசிரிய
 msgid "Everything"
 msgstr "அனைத்தும்"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "அனைத்தும் ஒரே கோரிக்கையில் அடங்கும்"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "இந்தப் பணியிடத்தில் உள்ள அனைத்தும் ஒவ்வொரு உறுப்பினருக்கும் நீக்கப்படும்; அதன் விட்ஜெட்டுகள், ஆப்கள், மின்னஞ்சல் முகவரிகள், API விசைகள் உடனே வேலை செய்வதை நிறுத்தும்."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "காலாவதியானது {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "காலாவதி: {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "காலாவதி"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "ஏற்றுமதி"
 
@@ -8784,6 +9206,11 @@ msgstr "பொருந்தும் அனைத்தையும் ஏற�
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய்"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "உரையாடல்களை அவற்றின் செய்திகளுடன் ஏற்றுமதி செய்"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "தொடர்புகளின் ஒப்புதல் பதி�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "பட்டியல் {name}-இன் ஒப்புதல் பதிவுகளை ஏற்றுமதி செய்தார்"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "ஏற்றுமதிகள்"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "கோப்பு"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "கோப்பும் ஒப்புதலும்"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "கோப்புகள் 7 நாட்களுக்குப் பிறகு நீக்கப்படும்; ஒரு நபர், உரையாடல் அல்லது செய்தி நிரந்தரமாக நீக்கப்பட்டால் அதற்கு முன்பே நீக்கப்படும்."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "கோப்புகள் இன்னும் பதிவேறுகின்றன. முடியும் வரை திருத்தி திறந்திருக்கும்."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "பதிலைச் சேமித்த பிறகு கோப்புகளைச் சேர்க்கலாம்: அதைத் திருத்தவும்."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "முதல் பதில்"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "முதல் பதில், இடைநிலை"
 msgid "First rows of the file"
 msgstr "கோப்பின் முதல் வரிசைகள்"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "முதலில் பார்த்தது"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "முதலில் கண்டது {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "எப்போதும்"
 msgid "Form"
 msgstr "படிவம்"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "வடிவம்"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "வெள்ளிக்கிழமை"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "அனுப்பியவர்"
@@ -9478,6 +9930,10 @@ msgstr "தடுக்கப்பட்ட தொடர்பிடமிர�
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "From முகவரி (விருப்பம்)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "AI வரைவிலிருந்து"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google உறுதிப்படுத்தல் குறியீ�
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "பெற்றார், எதையும் கிளிக் செய்யவில்லை"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "வாழ்த்து"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "மொழி வாரியாக வாழ்த்து"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "தானியங்கி ஒதுக்கீட்டிடம் �
 msgid "Handed over"
 msgstr "ஒப்படைக்கப்பட்டது"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "குழுவிடம் ஒப்படைக்கப்பட்டது"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "தனிப்பட்ட அஞ்சல் பெட்டி {inbox} {next}-இடம் ஒப்படைக்கப்பட்டது"
@@ -9780,6 +10251,10 @@ msgstr "கைப்பிடி"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "கைப்பிடி"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "ஒப்படைப்பு உரை"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "உதவிக் கட்டுரைகள்"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "உதவி மையம்"
@@ -10025,6 +10501,10 @@ msgstr "மணிநேரம்"
 msgid "Hours"
 msgstr "நேரம்"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "{name} தரவை எவ்வாறு கையாள்கிறது"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "இணைத்த பிறகு {name} எப்படித் தெரியும்"
@@ -10099,6 +10579,10 @@ msgstr "அதன் செய்திகள் எப்படித் தெ
 msgid "How late it may be"
 msgstr "எவ்வளவு தாமதமாகலாம்"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} அதை எவ்வளவு காலம் வைத்திருக்கும்"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "மூடப்பட்ட உரையாடல்கள், இணைப்புகள் மற்றும் மூல மின்னஞ்சல்கள் எவ்வளவு காலம் வைக்கப்படும். உரிமையாளர்கள் மட்டுமே மாற்றலாம்."
@@ -10118,6 +10602,10 @@ msgstr "உங்கள் சரிபார்க்கப்பட்ட க�
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "பதில்கள் எப்படிச் செல்ல வேண்டும்?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "ஏஜென்ட்டின் தொனி எப்படி இருக்க வேண்டும், எந்தத் தலைப்புகளை அது எப்போதும் குழுவிடம் ஒப்படைக்க வேண்டும்."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "{inboxName} இடமிருந்து {listName} பற்றிய
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "நான் பதிலளிக்கிறேன்"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "இதைக் குழுவிடம் அனுப்பியுள்ளேன். ஒருவர் இங்கே பதிலளிப்பார்."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "இறக்குமதி செய்த வரலாறு மேல
 msgid "Imported history removed"
 msgstr "இறக்குமதி செய்த வரலாறு அகற்றப்பட்டது"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "குறிச்சொற்கள் இல்லாமல் இறக்குமதியானது, இறக்குமதியைத் தொடங்கியவருக்குத் தொடர்பு தெரியாது"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "இறக்குமதி செய்கிறது"
@@ -10437,6 +10933,11 @@ msgstr "ஒரு மணி நேரத்தில்"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "API permissions-இல் அனுமதியைச் சேருங்கள்: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Microsoft Graph-இலிருந்து offline_access-ஐயும் சேருங்கள்."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "வணிக நேரத்தில்"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Zoho Mail-இல் Settings › Mail accounts › IMAP access திற
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "இன்பாக்ஸ்"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "{name}-க்கான இன்பாக்ஸ்"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "இணைப்புகளைச் சேர்"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "உள் குறிப்புகளைச் சேர்"
 
@@ -10667,6 +11171,10 @@ msgstr "இன்றுவரை உள்ளவற்றையும் சே�
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "மாறியைச் செருகு"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "உரையைச் சேர்"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "சேவையகத்தை VS Code-இல் நிறுவுங�
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "நிறுவல்"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "அறிவுறுத்தல்கள்"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "உள்"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "உள் கட்டுரை"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP முகவரி"
 msgid "is"
 msgstr "இது"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "இதற்குப் பிறகு"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "இவற்றில் ஒன்று"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "இதற்கு முன்"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "கடந்த … நாட்களுக்குள்"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "இதைவிடக் குறைவு"
 msgid "is more than"
 msgstr "இதைவிட அதிகம்"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "இவற்றில் எதுவும் இல்லை"
@@ -10784,6 +11318,10 @@ msgstr "இவற்றில் எதுவும் இல்லை"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "இது அல்ல"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "கடந்த … நாட்களுக்குள் இல்லை"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "இங்கே உங்கள் பங்கால் வழங்க
 msgid "It answers normally again"
 msgstr "இது மீண்டும் வழக்கம்போல் பதிலளிக்கிறது"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "உள்நுழைந்துள்ள உங்கள் மற்ற ஆப்களை இது வெளியேற்றவும் முடியும்."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "இது எப்போதும் உங்கள் பெயர், புகைப்படம், மொழி, நேர மண்டலம், கிடைக்கும் நிலை, அறிவிப்புகளைப் பார்க்கவும் மாற்றவும், உங்கள் பணியிடங்கள், கையொப்பங்கள், அனுப்பும் முகவரிகள், உள்நுழைந்துள்ள ஆப்களைப் பார்க்கவும் முடியும்."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "இது மதிப்பாய்வு இல்லாமல் உங்கள் பெயரில் வாடிக்கையாளர்களுக்கு மின்னஞ்சல்களையும் அரட்டைப் பதில்களையும் அனுப்ப முடியும்."
@@ -10860,6 +11406,10 @@ msgstr "நீங்கள் தேர்ந்தெடுக்கும் �
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "இதற்கு அனுப்பக்கூடிய மின்னஞ்சல் சேனல் இல்லை, எனவே படிவத்தில் பதிவு செய்பவர்கள் உறுதிப்படுத்தப்படாமல் காத்திருக்கிறார்கள், யாருக்கும் வரவேற்பு அஞ்சல் செல்லாது."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "இதில் 10 கோப்புகள் உள்ளன, இதுவே அதிகபட்சம். மற்றொன்றைச் சேர்க்க ஒன்றை அகற்றவும்."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "பட்டியலின் இறுதியில் சேர்க்கப்பட்டு இயக்கத்தில் தொடங்கும்."
@@ -10871,6 +11421,10 @@ msgstr "பட்டியலின் இறுதியில் சேர்�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "இது நடப்புத் திட்டத்தில் உங்களுக்காகச் சேர்க்கப்படும். ஒவ்வொரு திட்டத்துக்கும் <0>--scope user</0>, அல்லது <2>.mcp.json</2>-இல் பகிர <1>--scope project</1> சேர்க்கவும்."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "இது இங்கே நகலெடுக்கப்படும். சேமித்த பார்வையாளர்களின் பெயரை மாற்றுவதோ நீக்குவதோ எந்த ஒளிபரப்பையும் மாற்றாது."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "{offNames} இல் இது அணைக்கப்பட்டு�
 msgid "It is removed from every conversation."
 msgstr "இது ஒவ்வொரு உரையாடலிலிருந்தும் நீக்கப்படும்."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "இது அனைவரிடமிருந்தும் சேமித்த காட்சிகளிலிருந்தும் அகற்றப்படும். இதைக் குறிப்பிடும் விதிகள் தோல்வியடையும், பார்வையாளர்களில் இதைக் குறிப்பிடும் ஒளிபரப்புகள் நீங்கள் மாற்றும் வரை அனுப்பப்படாது."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "இது இப்போது உங்களுடையது"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "இங்கே தேர்ந்தெடுத்த பட்டியல்கள், நிபந்தனைகள், விதிகள், மொழிகளை இந்த இன்பாக்ஸின் பிற ஒளிபரப்புகளுக்காக வைத்திருக்கும்."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "இது தொடங்கிய உறுப்பினரின் 
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "இதற்குக் காப்பகப்படுத்தப்படாத பொதுப் பட்டியலும், அனுப்பக்கூடிய சேனலும் தேவை."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "இதற்குக் கணக்கு, முடிவு அல்லது செயல் தேவை."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "இதன் ஒப்புதல் பதிவு இதனுடன
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "அதன் வரலாறு நீக்கப்படும். அதைக் குறிப்பிட்ட சம்பவங்கள் இனி குறிப்பிடாது."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "அதன் பட்டியல்கள் இழக்கப்படும்: இந்த மின்னஞ்சல் பட்டியல்களுக்கு அனுப்பப்படுவதில்லை."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "இதன் பதிவு இதனுடன் செல்லும். இது ஏற்கனவே மாற்றியவை உரையாடல்களில் இருக்கும்."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "அனைத்தையும் வைத்திரு"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "என்னுடையதை வைத்திரு"
 
@@ -11127,6 +11698,10 @@ msgstr "பெயரை மட்டும் வை"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "தீர்க்கப்படும் வரை நிலைப் பக்கத்தைப் புதுப்பித்து வையுங்கள்"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "உரையை வைத்திரு"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "வாழ்த்துகளுடன்,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "நபர்களின் வகைகள்"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "அறிவு"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "லேபிள்கள் உரையாடல்களைத் த�
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "கடந்த 6 மாதங்கள்"
 msgid "Last 7 days"
 msgstr "கடந்த 7 நாட்கள்"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "கடைசியாகச் செயல்பட்டது"
@@ -11385,6 +11969,7 @@ msgstr "கடைசிச் செயல்பாடு"
 msgid "Last change by {by}."
 msgstr "கடைசி மாற்றம்: {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "கடைசியாகச் சரிபார்த்தது"
@@ -11405,6 +11990,10 @@ msgstr "கடைசியாகச் சரிபார்த்தது {las
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "கடைசி நாள்"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "கடைசிப் பிழை ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "கடைசிப் புதுப்பிப்பு"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "இன்று பிறகு"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "சமீபத்திய செயல்பாடு"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "கடைசிப் பக்கம்"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "காலியாக விட்டால், நீங்கள் �
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "காலியாக விட்டால், விசை ரத்து செய்யப்படும் வரை செயல்படும்."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "காலியாக விட்டால், Yuva-வின் சொந்த உரை வாடிக்கையாளரின் மொழியில் பயன்படுத்தப்படும்."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "ஒரு யோசனையுடன் இணை"
 msgid "Link to an incident"
 msgstr "சம்பவத்துடன் இணை"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "உங்கள் தனியுரிமைப் பக்கத்தின் இணைப்பு"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "இணைக்கப்பட்டது"
@@ -11797,6 +12399,10 @@ msgstr "பட்டியல்"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "பட்டியல் காப்பகப்படுத்தப்பட்டது"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "அதிகபட்சம் 10 பக்கங்களைப் பட்டியலிடுங்கள்."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "மிக நீண்டது:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "தோற்றம்"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "அவர்களின் பதிப்பைப் பார்"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "<0>{address}</0> க்கான அஞ்சல் இப்போத�
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "இந்த முகவரிக்கான அஞ்சல் திரும்பியது அல்லது ஸ்பேம் எனப் புகாரளிக்கப்பட்டது; எனவே இதைச் சேர்க்க முடியாது."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "இந்த முகவரிக்கு அனுப்பிய அஞ்சல் திரும்பியது அல்லது ஸ்பேம் எனப் புகாரளிக்கப்பட்டது, எனவே நகல் அனுப்பப்படவில்லை."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "MCP மட்டும்"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "MCP மட்டும்: இந்தப் பணியிடத்தின் உதவியாளர் கருவிகள்."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "செய்தி"
@@ -12558,6 +13174,10 @@ msgstr "செய்தி"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "செய்தித் தொகுதி"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "மொழி வாரியாகச் செய்தி"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "செய்தி வகை"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "செய்திகள்"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "ஏற்கனவே அனுப்பிய செய்திகளில் அவற்றின் நகல் இருக்கும்."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "இலக்கைத் தவறுகிறது"
 msgid "Mobile app"
 msgstr "மொபைல் ஆப்"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "மாடல்"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "மட்டுறுத்தப்பட்டது"
@@ -12749,6 +13380,10 @@ msgstr "கண்காணிப்புகள்"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "மாதாந்திரம்"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "மாதாந்திர பட்ஜெட்"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "என் டிக்கெட் மின்னஞ்சல் வர
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "பெயர் மற்றும் லோகோ"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "பெயர் மற்றும் தோற்றம்"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "பெயர் மற்றும் மாடல்"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "ஒருபோதும் உரிமையாளர் அல்ல;
 msgid "Never runs; keeps its place in the list."
 msgstr "ஒருபோதும் இயங்காது; பட்டியலில் தன் இடத்தை வைத்திருக்கும்."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "புதிய சந்தாக்கள்"
 msgid "New subscriptions a day"
 msgstr "ஒரு நாளில் புதிய சந்தாக்கள்"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "புதிய குறிச்சொல்"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "புதிய குழு"
@@ -13490,6 +14139,7 @@ msgstr "அடுத்து, அவர்கள் எங்கே செல�
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "இல்லை"
@@ -13503,9 +14153,21 @@ msgstr "எந்த {provider} கணக்கிலும் அந்தத�
 msgid "No activity in this period"
 msgstr "இந்தக் காலத்தில் செயல்பாடு இல்லை"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "AI வரைவு வரவில்லை. மீண்டும் முயலுங்கள்."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "AI வரைவு இல்லை: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "பதில் இல்லை"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "வழங்குநரிடமிருந்து பதில் இல்லை"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "இன்னும் API விசைகள் இல்லை."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "இந்தத் திட்டத்தில் API இல்லை"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "எந்த ஆப்பும் உள்நுழைந்திருக்கவில்லை."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "திறந்த தானியங்கி அஞ்சல் எத
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "தடுக்கப்பட்ட முகவரிகள் இல்லை"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "இந்த இன்பாக்ஸின் எந்த ஒளிபரப்பும் இன்னும் கிளிக் கண்காணிப்புடன் அனுப்பப்படவில்லை, எனவே யாருடைய கிளிக்குகளும் தெரியாது."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "இன்னும் சேனல்கள் இல்லை"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "இதுவரை சேனல்கள் இல்லை."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "உரையாடல்கள் இல்லை"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "இங்கே உரையாடல்கள் இல்லை."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "இந்தக் காலத்தில் உரையாடல்கள் இல்லை"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "இந்த வடிகட்டிகளுக்குப் பொ�
 msgid "No events recorded."
 msgstr "நிகழ்வுகள் பதிவாகவில்லை."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "இன்னும் ஏற்றுமதிகள் இல்லை."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "தோல்விகள் இல்லை"
@@ -13771,6 +14451,10 @@ msgstr "எந்த நிலைப் பக்கத்திலும் த
 msgid "No incidents and no maintenance so far."
 msgstr "இதுவரை சம்பவங்களும் பராமரிப்பும் இல்லை."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "எந்த விசையும் இணைக்கப்படவில்லை. உரிமையாளர் அல்லது நிர்வாகி Claude அல்லது OpenAI-ஐ இங்கே இணைப்பார்."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "லேபிள் இல்லை"
@@ -13814,6 +14498,10 @@ msgstr "பட்டியல் தேர்ந்தெடுக்கப்�
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "பூட்டப்பட்ட விவாதங்கள் இல்லை."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "இனி கிடைக்காது"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "இன்னும் படம் இல்லை"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "இன்னும் கொள்கைகள் இல்லை. உரையாடல்களுக்குப் பதில் நேர இலக்குகள் இல்லை."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "இன்னும் முன்முயற்சி செய்திகள் இல்லை"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "தயாரிப்பு இல்லை"
@@ -13936,6 +14628,10 @@ msgstr "பதிவு இல்லை"
 msgid "No replies yet."
 msgstr "இன்னும் பதில்கள் இல்லை."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "பட்ஜெட்டை மீறக்கூடிய எந்தக் கோரிக்கையும் தொடங்காது. மாதம் என்பது UTC-யின்படி நாட்காட்டி மாதம்."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "இந்தக் காலத்தில் பதில் நேர இலக்குகள் இல்லை"
@@ -13943,6 +14639,10 @@ msgstr "இந்தக் காலத்தில் பதில் நேர
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "கடந்த 30 நாட்களில் இயக்கங்கள் இல்லை."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "இன்னும் சேமித்த பார்வையாளர்கள் இல்லை"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "இன்னும் நிலைப் பக்கம் இல்ல
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "தலைப்பு இல்லை"
 
@@ -14012,6 +14713,14 @@ msgstr "இன்னும் சந்தாதாரர்கள் இல்�
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "ஆதரவு முகவரி இல்லை"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "இன்னும் குறிச்சொற்கள் இல்லை"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "இதுவரை யாருமில்லை. உங்களுக
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "எதுவுமில்லை (உள்ளூர் ரிலேக
 msgid "None waiting"
 msgstr "காத்திருப்பவை இல்லை"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "இதுவரை இல்லை"
@@ -14242,6 +14953,10 @@ msgstr "இயல்பு"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "உள்ளடக்க வகை அல்ல: {badList}. application/pdf அல்லது image/* போன்ற வடிவங்களைப் பயன்படுத்தவும்."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "இது பாதை அல்ல: {wrong}. / என்று தொடங்கி, ? மற்றும் # ஐத் தவிர்க்கவும்."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "இல்லவே இல்லை"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "இன்னும் சரிபார்க்கப்படவில்லை"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "இன்னும் முழுமையாக இல்லை. அனுப்பும் முன் நிறைவு செய்யவும் அல்லது அகற்றவும்."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "அனுப்பப்படவில்லை"
 msgid "Not set"
 msgstr "அமைக்கப்படவில்லை"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "அமைக்கப்படவில்லை"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "ஒரு நிமிடத்துக்குப் பிறகு�
 msgid "Not tracked"
 msgstr "கண்காணிக்கப்படாது"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "செயல்படவில்லை"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "இன்னும் எதுவும் செய்யப்படவில்லை"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "எதுவும் கிடைக்கவில்லை"
 
@@ -14575,6 +15301,10 @@ msgstr "எதுவும் இழக்கப்படாது: அது �
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "எதுவும் அனுப்பப்படாது அல்லது மாற்றப்படாது; மேக்ரோ என்ன செய்யும் என்பதை மட்டுமே இது காட்டுகிறது."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "எதுவும் அனுப்பப்படாது, சேமிக்கப்படாது. செலவு பட்ஜெட்டில் கணக்கிடப்படும்."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "இங்கே உங்கள் தேடலுடன் எதுவ
 msgid "Nothing needs attention right now."
 msgstr "இப்போது எதற்கும் கவனம் தேவையில்லை."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "வாடிக்கையாளர் ஒப்புக்கொள்ளும் வரை உரையாடலில் எதுவும் வழங்குநருக்குச் செல்லாது."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "எதுவும் தானாகத் திறக்காது."
@@ -14631,6 +15365,14 @@ msgstr "இதுவரை எதுவும் அனுப்பப்பட�
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "உறக்கநிலையில் எதுவும் இல்லை"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "ஏஜென்ட்டுக்குத் தெரிந்த எதிலும் இதற்குப் பதில் இல்லை."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "பதிலளிக்க இன்னும் எதுவும் இல்லை"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "இந்தக் காலத்தில் எதுவும் முடிக்கப்படவில்லை அல்லது மதிப்பிடப்படவில்லை."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "இங்கே எதுவும் திறக்கப்படவ�
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "இந்தக் காலத்தில் எதுவும் அனுப்பப்படவில்லை."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "இந்த உரையாடலில் எதுவும் மீதமிருக்காது. பிந்தைய செய்தியைத் தேர்ந்தெடுக்கவும்."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "அணை"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "ஆஃப்: புதிய பதில் வந்துள்ள�
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "ஆஃப்: உங்கள் பின்தளம் முன்பு போலவே செய்தி வெப்ஹூக்கிலிருந்து தனது சொந்த புஷ்ஷை அனுப்பும். ஆன்: ஆப்ஸ் இணைக்கப்படாதபோது Yuva பதிலைத் தொடர்பின் சாதனங்களுக்கு அனுப்பும்."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "நீங்கள் தேர்ந்தெடுக்கும் பக்கங்களில் உதவி வழங்குங்கள். செய்தி அரட்டைப் பொத்தானுக்கு அருகில் தோன்றும்."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "சந்தா படிவங்களிலும் விருப்பப் பக்கத்திலும் வழங்கப்படும். தனிப்பட்ட பட்டியல்களைக் குழுவும் API-யும் நிரப்பும்."
@@ -14891,6 +15643,10 @@ msgstr "பழைய பொருத்தம்"
 msgid "Older than the chosen range"
 msgstr "தேர்ந்தெடுத்த வரம்பை விடப் பழையது"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "வாடிக்கையாளரின் கடைசிச் செய்தியைவிடப் பழையது"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "பழையது முதலில்"
@@ -14900,6 +15656,7 @@ msgstr "பழையது முதலில்"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Windows மற்றும் Linux இல், Command க்குப�
 msgid "On your phone’s lock screen"
 msgstr "உங்கள் தொலைபேசியின் பூட்டுத் திரையில்"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "இணைத்ததும், வெப்ஹூக் ரகசிய
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "சேமித்ததும், {product} இன் இடுகைகள் சேனல்களில் இப்படித் தெரியும்"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "அமைத்த பிறகு, இந்த இன்பாக்ஸின் உதவி மையத்தில் வெளியிடப்பட்ட கட்டுரைகளையும் நீங்கள் சேர்க்கும் உரைகளையும் படிக்கும். வாடிக்கையாளர்களுக்கு எதுவும் தெரியாது."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "இந்த அட்டையை மூடிய பிறகு விசை மீண்டும் காட்டப்படாது."
@@ -15001,6 +15763,10 @@ msgstr "ஒரு கிளிக், ஒரு கட்டளை அல்ல�
 msgid "One e-mail a month about what is new."
 msgstr "புதியது பற்றி மாதத்துக்கு ஒரு மின்னஞ்சல்."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "ஒரு நேரத்தில் ஒரு ஏற்றுமதி மட்டும் இயங்கும், 24 மணிநேரத்தில் அதிகபட்சம் 5 தொடங்கும்."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "ஒவ்வொரு {every}-க்கும் ஓர் அஞ்சல்"
@@ -15008,6 +15774,10 @@ msgstr "ஒவ்வொரு {every}-க்கும் ஓர் அஞ்ச�
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "அவற்றில் ஒன்று குப்பை அல்லது ஸ்பேமில் உள்ளது, அனுப்பப்படாத புதிய மின்னஞ்சல், அல்லது வேறு வகையைச் சேர்ந்தது. கருத்து கருத்துடன் மட்டுமே இணையும்."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "ஒரு வரிக்கு ஒரு பாதை, அதிகபட்சம் 10, எ.கா. /pricing அல்லது /billing/*. * என்பது எந்த எழுத்துகளையும் குறிக்கும்."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "SLA கொள்கையின் கீழ் உள்ள உரை�
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "DNS-ஐ மட்டுமே சரிபார்க்க முடிந்தது; பெறும் சேவையகங்கள் அஞ்சலை எப்படி மதிப்பிடுகின்றன என்பதை அல்ல."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "பணி நேரத்தில் மட்டும்"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "திட்டமும் ஹோஸ்டும் மட்டும�
 msgid "Only send during set hours"
 msgstr "குறிப்பிட்ட நேரங்களில் மட்டும் அனுப்பு"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "அமைப்புகளில் நபரின் குறிச்சொற்கள் கீழ் உள்ள குறிச்சொற்கள் மட்டுமே சேர்க்கப்படும்."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "அந்த உறுப்பினர் மட்டுமே படிப்பார். அது இருப்பதை மட்டுமே நீங்கள் காண்பீர்கள்."
@@ -15282,6 +16060,10 @@ msgstr "குழு மட்டுமே இதைப் பார்க்க
 msgid "Only these products"
 msgstr "இந்தத் தயாரிப்புகள் மட்டும்"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "இந்தச் செய்தி மட்டும்"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "பதிலளித்தவர்கள் மட்டும்"
@@ -15302,6 +16084,10 @@ msgstr "நீங்கள் மட்டுமே இவற்றைக் க
 msgid "only you see it"
 msgstr "நீங்கள் மட்டுமே காண்பீர்கள்"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "உங்கள் குழு மட்டுமே இதைப் படிக்க முடியும். உரையைச் சேர் இதன் உள்ளடக்கத்தைப் பதிலில் நகலெடுக்கும், அங்கு நீங்கள் திருத்தலாம்."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "உங்கள் குழு மட்டுமே காணும்; நீங்கள் வெளியிடும் வரை இது எந்தக் கூறையும் மாற்றாது."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "உங்கள் குழு மட்டுமே இதைக் காணும்"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "உங்கள் குழு மட்டுமே இந்தப் பெயரைக் காணும்."
 
@@ -15577,6 +16364,10 @@ msgstr "அமைப்புகளைத் திற"
 msgid "Open the unanswered"
 msgstr "பதிலளிக்கப்படாதவற்றைத் திற"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "முழு உரையைத் திற"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "அதற்கு வெளியே அனுப்புவது க
 msgid "Outside them the product counts as closed."
 msgstr "அதற்கு வெளியே தயாரிப்பு மூடப்பட்டதாகக் கருதப்படும்."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "இந்த மாத பட்ஜெட்டில் 80%-க்கு மேல் செலவானது"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "வரம்பை மீறியது"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "பகிரப்பட்ட மேக்ரோக்களை உரிமையாளர்களும் நிர்வாகிகளும் மாற்றுகிறார்கள். எந்த உரையாடலிலும் பயன்படுத்தலாம்."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "இந்த அமைப்பை உரிமையாளர்களும் நிர்வாகிகளும் மாற்றுகிறார்கள்."
@@ -15905,6 +16704,7 @@ msgstr "அவர்கள் ஒப்புக்கொண்ட பக்க�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
@@ -15937,6 +16737,10 @@ msgstr "பகுதிகள்"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "இந்தத் தயாரிப்பின் பகுதிகள்"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "பயன்படுத்திய பகுதிகள்"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "தானாக இடைநிறுத்தப்பட்டது: அனுப்பிய அஞ்சல்களில் 5% அல்லது அதற்கு மேல் திரும்பின. தொடரும் முன், பட்டியலில் பழைய அல்லது தவறாகத் தட்டச்சு செய்த முகவரிகளைச் சரிபாருங்கள்."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "தானாக இடைநிறுத்தப்பட்டது. ஒரு விதி, நீக்கப்பட்ட அல்லது 400 நாட்களுக்கு முன்பே முடிந்த முந்தைய ஒளிபரப்பை, அல்லது நீக்கப்பட்ட நபர் குறிச்சொல்லைப் பயன்படுத்துகிறது."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "தானாக இடைநிறுத்தப்பட்டது: SMTP சேவையகம் கணக்கையோ அதன் குறியாக்கத்தையோ தொடர்ந்து பல அஞ்சல்களையோ மறுத்தது. சேனலின் ஒளிபரப்புக் கணக்கைச் சரிபார்த்து, தொடருங்கள்."
 
@@ -16122,6 +16930,7 @@ msgstr "நிலுவையில் உள்ள அழைப்புகள�
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "மக்கள் உங்கள் தளத்தில் சந்தா செய்கின்றனர்; ஒளிபரப்புகள் பட்டியலுக்குச் செல்லும்."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "நபரின் குறிச்சொற்கள்"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "உங்கள் ஆப்பில் உள்நுழையாதவர்கள் உங்கள் பின்தளத்தின் அடையாளக் குறியீடு இல்லாமல் எழுதலாம்."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "படிவத்தில் பதிவு செய்பவர்கள் சந்தா செய்யப்படும் முன், அஞ்சலில் உள்ள இணைப்பைக் கிளிக் செய்து உறுதிப்படுத்துவர்."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "இங்கே இல்லாத மொழியைப் பயன்படுத்துபவர்கள் இந்த உரையைப் பார்ப்பார்கள்: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "இந்தக் களத்தில் முகவரி உள்
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "பழைய பதிப்பு வைத்திருப்பவர்கள் புதுப்பிக்கும் வரை ஆப்பைப் பயன்படுத்த முடியாது. யாரையும் தடுக்காமல் இருக்க காலியாக விடவும்."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "நீங்கள் தேர்ந்தெடுக்கும் எல்லாக் குறிச்சொற்களும் உள்ள நபர்கள், அதிகபட்சம் {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "அனுமதிகள்"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "நபர்"
 
@@ -16285,6 +17115,10 @@ msgstr "தொலைபேசி"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "படம்"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "ஒளிபரப்பைத் தேர்ந்தெடுக்கவும்"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "விருப்பமானது: வழங்குநர் சான்றிதழை மாற்றும்போது Yuva அதை மீண்டும் படிக்கும்."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "தயாரிக்கிறது"
@@ -16757,6 +17592,10 @@ msgstr "முன்னுரிமை {level} ஆக அமைக்கப்�
 msgid "Priority: {priority}"
 msgstr "முன்னுரிமை: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "தனியுரிமை"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "தனிப்பட்டது"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "முன்முயற்சி செய்திகள்"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "முன்னேற்றம்"
 msgid "Project"
 msgstr "திட்டம்"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "ப்ராம்ப்ட் பதிப்பு"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "{when} அன்று DNS பதிவால் நிரூபிக்கப்பட்டது."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "வழங்குநர்"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "சம்பவத்தை வெளியிடு"
 msgid "Publish and unpublish help center articles"
 msgstr "உதவி மையக் கட்டுரைகளை வெளியிடவும், வெளியீட்டைத் திரும்பப் பெறவும்"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "உதவி மையத்தில் கட்டுரைகளை வெளியிடுங்கள், அல்லது ஏஜென்ட்டுக்கு மட்டும் உரையைச் சேர்க்கவும்."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "இப்போதே வெளியிடு"
@@ -16970,6 +17822,7 @@ msgstr "\"புதியவை\" உள்ளீடுகளை வெளிய
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "வெளியிடப்பட்டது"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "இந்த இரண்டு கூறுகளையும் ஒவ்வொரு பக்கத்தின் கீழும் வைக்கவும். வாசகர்கள் அங்கே பக்கத்தை மதிப்பிட்டுக் கேள்விகள் கேட்கிறார்கள், நீங்கள் இங்கே பதிலளிக்கிறீர்கள்."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "கேள்வி"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "எதிர்க் கேள்வி"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "படித்தல்"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "பகுப்பாய்வு சொத்துகளையும் அவற்றின் எண்களையும் படி"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "உரையாடல்களைப் படித்துப் பதிலளித்தல், குறிப்புகள் எழுதுதல், தொடர்புகளைத் திருத்துதல். இது செய்திகளின் உள்ளடக்கத்தை அகற்றவும், உரிமையாளர்கள் மற்றும் நிர்வாகிகளுக்குத் தொடர்புகளை நீக்கவும் முடியும். பணியிட அமைப்புகளை இதனால் மாற்ற முடியாது."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "வாசிப்புகள், 30 நாட்கள்"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "தயார்"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "{date} அன்று உங்கள் அஞ்சலை நிராகரித்தது"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "பிராந்தியம்"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "தொலைநிலைப் படங்கள் நீங்கள் அஞ்சலைத் திறந்ததை அனுப்புநருக்குத் தெரிவிக்கலாம்."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "தொலைநிலைப் படங்கள் நீங்கள�
 msgid "Remove"
 msgstr "அகற்று"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "{0} ஐ நீக்கு"
 
@@ -17561,8 +18432,10 @@ msgstr "{first} ஐ நீக்கு…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "{name}-ஐ அகற்று"
 msgid "Remove {name} from the workspace?"
 msgstr "{name} ஐப் பணியிடத்திலிருந்து நீக்கவா?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "இறக்குமதி செய்த வரலாற்றை அ
 msgid "Remove imported history?"
 msgstr "இறக்குமதி செய்த வரலாற்றை அகற்றவா?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "அதன் உரையை அகற்று"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "விசையை அகற்று"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "லேபிள் {labelName} ஐ நீக்கு"
@@ -17655,6 +18537,19 @@ msgstr "லேபிள் {labelName} ஐ நீக்கு"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "லேபிள்களை அகற்று"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "நபரின் குறிச்சொற்களை அகற்று"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "குறிச்சொல்லை அகற்று"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "{name} விசையை அகற்றவா?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "இந்த மதிப்பை அகற்று"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Microsoft-இல் Yuva-வின் அணுகலை அகற்றுங்கள்"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "இறக்குமதி செய்த வரலாற்றை அ
 msgid "Removing imported history…"
 msgstr "இறக்குமதி செய்த வரலாற்றை அகற்றுகிறது…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "மீண்டும் திற"
 msgid "Reopened"
 msgstr "மீண்டும் திறக்கப்பட்டது"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "மாற்று"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "API விசையை மாற்று"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "ஒளிபரப்புக்குப் பதில்"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "அனைவருக்கும் பதிலளி"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "நன்றிக்குப் பதில்"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "இப்போது மீண்டும் முயல்"
 msgid "Returning you to {host}…"
 msgstr "உங்களை {host}-க்குத் திருப்புகிறது…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "உங்களை ஆப்புக்குத் திருப்புகிறது…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "உங்களை இங்கே திருப்பும்"
@@ -18461,6 +19369,7 @@ msgstr "சுழற்சி முறை"
 msgid "Row actions"
 msgstr "வரிசைச் செயல்கள்"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "விதி {rule}"
@@ -18569,6 +19478,7 @@ msgstr "சனிக்கிழமை"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "சனிக்கிழமை"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "நீங்கள் அடிக்கடி எழுதும் ப
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "அடிக்கடி எழுதும் பதில்களைச் சேமிக்கவும்; முகவர்கள் / மற்றும் குறுக்குவழியுடன் அவற்றை எழுதும் பெட்டியில் செருகுவர்."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "இந்தப் பார்வையாளர்களைச் சேமி"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "இந்த வடிகட்டியைச் சேமி"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "தேடு"
@@ -18874,6 +19792,7 @@ msgstr "இணைப்புகளைத் தேடு"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "உரையாடல்களைத் தேடு"
 
@@ -18961,6 +19880,7 @@ msgstr "தேடு அல்லது செல்…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "நபர்களைத் தேடு"
 
@@ -19006,6 +19926,10 @@ msgstr "பொருள் அல்லது நபரைத் தேடு"
 msgid "Search subscribers"
 msgstr "சந்தாதாரர்களைத் தேடு"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "குறிச்சொற்களைத் தேடு"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "குழுக்களைத் தேடு"
@@ -19035,6 +19959,10 @@ msgstr "தேடுகிறது…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "இரண்டாவது ரகசியம்"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "தோன்றும் முன் பக்கத்தில் இருக்கும் விநாடிகள்"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "சந்தாதாரர்களைக் காண்க"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "பதிவைக் காண்க"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "ஏஜென்ட் இப்போது அறிந்ததிலிருந்து வாடிக்கையாளருக்கு என்ன பதிலளிக்கும் எனப் பாருங்கள்."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "அரைப்புள்ளிகள்"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "அனுப்ப முடியவில்லை: {reason}"
 msgid "Sending failed."
 msgstr "அனுப்ப முடியவில்லை."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "அனுப்புவது தோல்வியடைகிறது"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "{since} முதல் அனுப்புவது தோல்வியடைகிறது"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "அனுப்புதல் ஏற்கெனவே தொடங்கிவிட்டது. அதற்குப் பதிலாக இடைநிறுத்தவும் அல்லது ரத்துசெய்யவும்."
@@ -19640,6 +20581,19 @@ msgstr "இந்த முகவரியிலிருந்து 1 செ�
 msgid "sent a test"
 msgstr "சோதனை அனுப்பினார்"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "உரையாடலின் நகலை அனுப்பினார்"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ஓர் உரையாடலின் நகல் அனுப்பப்பட்டது"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "{email} முகவரிக்கு உரையாடலின் நகலை அனுப்பினார்"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "இணைப்பு அனுப்பப்பட்டது"
@@ -19663,6 +20617,10 @@ msgstr "அனுப்பிய அஞ்சல்"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "ஒரு நாளில் அல்லது பின் அனுப்பியது"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "அவர்கள் உறுதிப்படுத்திய முகவரிக்கு மட்டும், இன்பாக்ஸில் அனுப்பக்கூடிய மின்னஞ்சல் சேனல் இருக்கும் வரை மட்டும் அனுப்பப்படும்."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "அமை"
 msgid "Set up single sign-on with {protocol}"
 msgstr "{protocol} மூலம் ஒற்றை உள்நுழைவை அமைத்தார்"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "ஏஜென்ட்டை அமை"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "டெனன்ட்டை அமைக்கிறது…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "அறிவிப்பில் செய்தியின் உர�
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "பார்வையாளரின் மொழியில் உர�
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "உள்நுழை"
 
@@ -20223,6 +21189,10 @@ msgstr "ஆவணத் தளங்களில் நீங்கள் எழ
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "{clientName}-இல் உள்நுழையவும்"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "நிர்வாகியாக Freshdesk இல் உள்நுழைந்து, மேல் வலதில் உள்ள உங்கள் சுயவிவரப் படத்தைத் திறந்து Profile settings ஐத் தேர்ந்தெடுக்கவும்."
@@ -20230,6 +21200,10 @@ msgstr "நிர்வாகியாக Freshdesk இல் உள்நுழ
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "விவாதத்தில் சேர உள்நுழையுங்கள்"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Yuva ஆப்பில் உள்நுழையவும்"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "உள்நுழைவு:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "மற்ற எல்லா இடங்களிலும் வெளியேறு…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "{device} இலிருந்து வெளியேறவா?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "{created} அன்று உள்நுழைந்தது"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "{created} {via} உள்நுழைந்தது · கடைசியாகச் செயல்பட்டது {seen} · {closes} அன்று தானாக முடியும்"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "மற்ற எல்லா இடங்களிலும் வெளியேறினீர்கள்"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "{device} இலிருந்து வெளியேறினீர்கள்"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "உள்நுழைந்துள்ள ஆப்கள்"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "இதற்கிடையில் யாரோ இந்த உரையைச் சேமித்தனர்."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "நீங்கள் திருத்தும்போது யாரோ இந்த உரையைச் சேமித்தனர்."
 
@@ -20814,6 +21800,8 @@ msgstr "இந்த நெடுவரிசையால் வரிசைப�
 msgid "Source"
 msgstr "மூலம்"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "மூலங்கள்"
@@ -20851,6 +21839,10 @@ msgstr "SPF {spfDomain}-க்குத் தேர்ச்சி பெறு
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain}-க்கு SPF தேர்ச்சி பெறுகிறது."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "பிரிக்கவும்"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "ஒரு உரையாடல் பிரிக்கப்பட்டது"
@@ -20862,6 +21854,15 @@ msgstr "இதன்படி பிரி"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "மற்றொரு உரையாடலிலிருந்து பிரிக்கப்பட்டது"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "இங்கிருந்து பிரிக்கவும்…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "புதிய உரையாடலாகப் பிரிக்கவும்"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (போர்ட் 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "படி {n} / {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "படிகள்"
@@ -21166,6 +22169,10 @@ msgstr "உதவியாளர்களும் விசைகளும் �
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "விசைகளும் உதவியாளர்களும் ஒளிபரப்புகளை அட்டவணையிடுவது தடுக்கப்பட்டது"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "AI ஏஜென்ட் நிறுத்தப்பட்டது"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "குறியாக்கம் செய்து சேமிக்�
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "அதிகத் திறன்"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "துணை டொமைன் கிடைக்கவில்லை"
 msgid "Subject"
 msgstr "தலைப்பு"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "தலைப்பு (விருப்பம்)"
@@ -21435,6 +22448,10 @@ msgstr "தாவல்கள்"
 msgid "Tags"
 msgstr "குறிச்சொற்கள்"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "குறிச்சொற்கள் VIP அல்லது கூட்டாளர் போன்று நபர்களை விவரிக்கின்றன. வாடிக்கையாளர்கள் அவற்றை ஒருபோதும் பார்ப்பதில்லை."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "{sender}-க்கான குழு உறுப்பினர்"
 msgid "Team note"
 msgstr "குழுக் குறிப்பு"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "குழு மட்டும்"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "குழு பலகை"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "மீண்டும் சோதி"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "இணைப்பைச் சோதி"
 
@@ -21672,6 +22695,10 @@ msgstr "சோதனை அனுப்பப்பட்டது. சில �
 msgid "Testing the connection…"
 msgstr "இணைப்பைச் சோதிக்கிறது…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "{name}-இல் விசை சோதிக்கப்படுகிறது. இதற்கு ஒரு நிமிடம் ஆகலாம்."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "சோதனைகள் பணியிட உறுப்பினர�
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "“{name}” விசை தயார்"
 msgid "The {field} filter was refused. {detail}"
 msgstr "{field} வடிப்பான் நிராகரிக்கப்பட்டது. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "{name} கணக்கில் கிரெடிட் இல்லை அல்லது செலவு வரம்பை எட்டியது"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "முகவரி திரும்பியது அல்லது 
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "வாடிக்கையாளர்கள் எழுதும் முகவரி; அங்கு வரும் அஞ்சல் இந்தச் சேனலில் சேரும்."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "முகவரி https உடன் தொடங்க வேண்டும்."
@@ -21774,6 +22809,79 @@ msgstr "உங்கள் வாடிக்கையாளர்கள் எ�
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "{first} From புலத்தில் தேர்ந்தெடுக்கக்கூடிய முகவரிகள்."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "இங்கே “{told}” எனக் குறிப்பிடப்பட்டதிலிருந்து மட்டுமே ஏஜென்ட் வாடிக்கையாளர்களுக்குப் பதிலளிக்கும்."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "ஏஜென்ட் இந்த மொழியில் தானாகப் பதிலளிக்காது."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "ஏஜென்ட் செயல்படுகிறது. இதற்கு ஒரு நிமிடம் ஆகலாம்."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "உங்களுக்கு எழுதும் எவரிடமும் ஏஜென்ட் இதைச் சொல்லலாம்."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "ஏஜென்ட் உடனே இதைப் பயன்படுத்துவதை நிறுத்தும்."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "ஏஜென்ட் முடக்கப்பட்டது."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "AI ஏஜென்ட் {day} வரை நின்றுள்ளது. உடனே தொடர பட்ஜெட்டை உயர்த்துங்கள்."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "AI ஏஜென்ட் நின்றுவிட்டது: விசையில் அல்லது கணக்கில் சிக்கல் இருப்பதாக வழங்குநர் தெரிவிக்கிறார்."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "AI ஏஜென்ட் நின்றுவிட்டது. {name}-இல் கிரெடிட் சேர்க்கவும் அல்லது வரம்பை உயர்த்தவும், பிறகு இணைப்பைச் சோதிக்கவும்."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "AI ஏஜென்ட் நின்றுவிட்டது. {name}-இல் விசைக்கு அணுகல் அளித்துச் சோதிக்கவும், அல்லது விசையை மாற்றவும்."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "AI ஏஜென்ட் நின்றுவிட்டது. விசையை மாற்றவும், அல்லது {name}-இல் சரிசெய்திருந்தால் மீண்டும் சோதிக்கவும்."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "AI ஏஜென்ட் வரைவு எழுதுகிறது…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "AI ஏஜென்ட் நிற்கும் இன்பாக்ஸ்கள்"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "AI ஏஜென்ட் எல்லா இன்பாக்ஸ்களிலும் நிற்கும். பின்னர் மீண்டும் விசையை இணைக்கலாம்."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "AI ஏஜென்ட் உங்கள் சொந்த விசையுடன் இயங்குகிறது. வழங்குநர் உங்களிடம் நேரடியாகக் கட்டணம் வசூலிப்பார்."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "பதில் சரிபார்ப்பில் தேறவில்லை அல்லது பயன்படுத்தக்கூடியதாக இல்லை."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "பதில் பயன்படுத்தக்கூடியதாக இல்லை"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "ஆப் உடனே வெளியேற்றப்படும். அங்கே மீண்டும் பயன்படுத்த, மீண்டும் உள்நுழையவும்."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store-இல் இப்போது பழைய பதிப்�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "App Store-இடம் அடிக்கடி கேட்கப்பட்டது. ஒரு நிமிடம் காத்திருந்து மீண்டும் சேமிக்கவும்."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "இந்த ஆப் உங்களாக, <0>{email}</0>, உங்கள் பங்கு மற்றும் தயாரிப்புகளுடன் செயல்படும்."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "உங்கள் அனைத்துப் பணியிடங்களிலும் உங்கள் பெயரில் உள்நுழைந்துள்ள ஆப்கள், எடுத்துக்காட்டாக உங்கள் தொலைபேசியில் உள்ள Yuva. தொலைந்த அல்லது தெரியாத ஒன்றிலிருந்து வெளியேறவும்."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "நீங்கள் உள்நுழைந்துள்ள உல�
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "நீங்கள் உள்நுழைந்துள்ள உலாவிகளும் சாதனங்களும். எதையாவது அடையாளம் தெரியவில்லை என்றால் மற்றவற்றிலிருந்து வெளியேறவும்."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "பட்ஜெட் பாதியில் தீர்ந்துவிட்டது."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "தொடர்பு ஒரு செய்தி எழுதுகி
 msgid "The contact’s language"
 msgstr "தொடர்பின் மொழி"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "தொடர்பின் பெயர், முகவரி, குறிப்புகள் மற்றும் கோப்புகள் Yuva-விலேயே இருக்கும். செய்தியில் உள்ள மின்னஞ்சல் முகவரிகள், அட்டை எண்கள் மற்றும் IBAN-கள் மறைக்கப்படும்."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "உரையாடல்"
@@ -22026,6 +23150,31 @@ msgstr "உரையாடல்கள் இருக்கும் இடத�
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "தற்போதைய முகவரி உடனே வேலை செய்வதை நிறுத்தும். அதை அழைக்கும் அனைத்தையும் புதுப்பிக்கவும்."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "வாடிக்கையாளர் ஒரு நபரிடம் பேசக் கேட்டார்."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "வாடிக்கையாளர் இன்னும் AI ஏஜென்ட்டுக்கு ஒப்புக்கொள்ளவில்லை."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "வாடிக்கையாளர் வணக்கம் மட்டுமே சொன்னார்."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "வாடிக்கையாளர் நன்றி மட்டுமே சொன்னார்."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "வாடிக்கையாளர் படிப்பது"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "வாடிக்கையாளர் கோப்புகளை மட்டுமே அனுப்பினார்."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "{domain} டொமைன் சரிபார்ப்பை இழந�
 msgid "The domain takes no mail"
 msgstr "டொமைன் அஞ்சல் ஏற்காது"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "இந்த உரை வந்த வரைவு இப்போது இல்லை: அது நிராகரிக்கப்பட்டது அல்லது அனுப்பப்பட்டது, அல்லது அது பதிலளிக்கும் செய்தி அகற்றப்பட்டது. அனுப்பும் முன் அதன் உரையை என்ன செய்வது எனத் தேர்ந்தெடுக்கவும்."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "உறுதிப்படுத்தல், வரவேற்பு அஞ்சல்களை அனுப்பும் மின்னஞ்சல் சேனல். அதற்கு SMTP கணக்கு தேவை."
@@ -22126,6 +23279,7 @@ msgstr "நிலைப் பக்கங்களின் மின்னஞ�
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "இக்கூறுகள் தயாரிப்பின் வலை அரட்டையைப் பயன்படுத்துகின்றன, அதற்கு இன்னும் இல்லை."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "முடிவு தொடக்கத்துக்குப் பிறகு இருக்க வேண்டும்."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "தேர்வுப்பெட்டி அல்லது கையொப்பத்தின் அருகே அவர்கள் பார்த்த சரியான சொற்கள்."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "சேவையகத்தில் ஏற்றுமதி தோல்வியடைந்தது."
 
@@ -22218,11 +23373,16 @@ msgstr "கோப்பு மிகப் பெரியது."
 msgid "The file was refused."
 msgstr "கோப்பு மறுக்கப்பட்டது."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "கோப்பு 2 GiB-ஐ விடப் பெரிதாக இருக்கும். ஒரு இன்பாக்ஸ் அல்லது குறைந்த நாட்களைத் தேர்ந்தெடுக்கவும்."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "கோப்பின் பகுதிகள் நீக்கப்பட்டன. பதிவேற்ற திருத்திய கோப்பைத் தேர்ந்தெடுங்கள்."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "கோப்புகள் அனைவருக்கும் நீங்கிவிட்டன."
 
@@ -22394,6 +23554,10 @@ msgstr "அழைப்பு மின்னஞ்சலும் பேனல�
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS கோப்பில் İYS-இன் நெடுவரிசைகளில் ஒரு சந்தாதாரருக்கு ஒரு வரிசை உள்ளது, சந்தாவுக்கு ONAY, விலகலுக்கு RET; துருக்கிய அனுப்புநர்கள் தாமே İYS-இல் பதிவேற்ற. நிலுவையில் உள்ள சந்தாக்கள் விடப்படும்."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "விசையும் பட்ஜெட்டும் உடனே நீக்கப்படும். மீண்டும் இணைக்கும்போது பயன்பட ஏஜென்ட்களின் அமைப்புகளும் உரைகளும் இருக்கும்."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "உருவாக்கிய பிறகு விசையையும் வகையையும் மாற்ற முடியாது."
@@ -22402,9 +23566,26 @@ msgstr "உருவாக்கிய பிறகு விசையையு�
 msgid "The key and the type cannot change later."
 msgstr "விசையையும் வகையையும் பின்னர் மாற்ற முடியாது."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "தேவையான மாடலுக்கு விசைக்கு அணுகல் இல்லை"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "விசை முதலில் சோதிக்கப்படும், குறியாக்கம் செய்து சேமிக்கப்படும், மீண்டும் ஒருபோதும் காட்டப்படாது."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "விசை இந்த நாளின் முடிவில் வேலை செய்வதை நிறுத்தும்."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "விசை வேலை செய்கிறது, ஆனால் கணக்கில் கிரெடிட் இல்லை அல்லது செலவு வரம்பை எட்டியது."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "விசை வேலை செய்கிறது."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "கடைசி நாள் முதல் நாளுக்கு �
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "கடைசி விநியோகத் திறன் சோதனையில் சரிசெய்ய வேண்டிய ஒன்று கண்டறியப்பட்டது."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "ஏஜென்ட் செயல்படும் உரையாடலின் சமீபத்திய செய்திகள்"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "நீங்கள் தேர்ந்தெடுக்கும் �
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "செய்தியைப் படிக்க முடியவில்லை"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "செய்தி அதே நபருடனான புதிய, திறந்த உரையாடலுக்கு நகரும். இணைத்தால் மட்டுமே அது திரும்பும்."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "கடவுச்சொல் குறியாக்கம் செ�
 msgid "The password is too long."
 msgstr "கடவுச்சொல் மிக நீளமாக உள்ளது."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "நபருக்கு ஏற்கனவே 20 குறிச்சொற்கள் உள்ளன"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "குறிப்புகள், வரைவுகள், முன்னனுப்பல்கள் இல்லாமல் சமீபத்திய 200 செய்திகள் நபருக்குச் செல்லும்."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "அந்த நபர் அனுமதிக்கப்பட்ட எந்தக் குழுவிலும் இல்லை"
@@ -22756,6 +23954,10 @@ msgstr "கொள்கை reject: தோல்வியடையும் அ�
 msgid "The port must be 1 to 65535."
 msgstr "போர்ட் 1 முதல் 65535 வரை இருக்க வேண்டும்."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "புதிய விசை சோதனையில் தேறும் வரை தற்போதைய விசை இருக்கும். பட்ஜெட்டும் உரைகளும் இருக்கும்."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "வரைவு சேமிக்கப்பட்டதும் முன்னோட்டம் தெரியும்."
@@ -22780,6 +23982,7 @@ msgstr "தயாரிப்பைப் பின்னர் மாற்ற 
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "தயாரிப்பை மாற்ற முடியாது. முகவரி 2,000 எழுத்துகள் வரை, விளக்கம் 200 வரை."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "தயாரிப்புக்கு முதலில் அனுப்பக்கூடிய மின்னஞ்சல் சேனல் தேவை."
@@ -22792,6 +23995,18 @@ msgstr "விசை காணும் தயாரிப்புகள். �
 msgid "The provider asked to slow down"
 msgstr "வழங்குநர் மெதுவாகச் செல்லக் கேட்டார்"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "வழங்குநர் பதிலளிக்க மறுத்தார்"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "வழங்குநர் பதிலளிக்கவில்லை, அல்லது விசையில் அல்லது கணக்கில் சிக்கல் இருப்பதாகத் தெரிவிக்கிறார்."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "வழங்குநர் பதிலளிக்கவில்லை. மீண்டும் முயலவும்."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "வழங்குநர் உள்நுழைவை முடிக்கவில்லை"
@@ -22799,6 +24014,10 @@ msgstr "வழங்குநர் உள்நுழைவை முடிக�
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "வழங்குநர் மின்னஞ்சல் முகவரியைச் சரிபார்க்கவில்லை"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "வழங்குநர் இந்த விசையை நிராகரித்தார்."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "இலக்குகள் அனைத்துத் தயாரி�
 msgid "The team does not cover this inbox"
 msgstr "இந்த இன்பாக்ஸை குழு உள்ளடக்கவில்லை"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "குழுதான் பதிலளிக்க வேண்டும்."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "குழுவின் உறுப்பினர்கள் இந்த இன்பாக்ஸ்களின் உரையாடல்களைக் காண்பர்."
@@ -23152,6 +24375,10 @@ msgstr "சோதனை இன்னும் நீங்கள் தேர்
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "சோதனை ஒரு படியில் நின்றது."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "உரையாடலின் உரை நீங்கள் இணைத்த வழங்குநருக்குச் செல்கிறது; ஒவ்வொரு வரைவுக்கும் அங்குள்ள உங்கள் கணக்கில் செலவாகும்."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "குப்பை மாறிவிட்டது. இப்போத
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "குப்பை காலியாக உள்ளது."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "அமெரிக்காவுக்கும் ஐரோப்பிய ஒன்றியத்துக்கும் அந்தப் பகுதிக்காக உருவாக்கப்பட்ட திட்டத்தின் விசை தேவை; செலவு 10% அதிகம்."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "பதிலுக்காகக் காத்திருக்க�
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "அப்படி ஒரு தயாரிப்பு இல்லை, அல்லது அது உங்களுக்குத் திறக்கப்படவில்லை"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "பதிலளிக்க இன்னும் எதுவும் இல்லை. ஒரு கட்டுரையை வெளியிடுங்கள் அல்லது வாடிக்கையாளர்களிடம் சொல்லக்கூடிய உரையைச் சேர்க்கவும்."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "செய்திகள் அல்லது பதில்கள் மிக அதிகமாக இருந்தன."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "இந்த முகவரி இந்தப் பட்டியல
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "இது நீங்கள் உறுப்பினராக உள்ள ஒவ்வொரு பணியிடத்திலிருந்தும் உங்களை அகற்றும். உங்கள் இடுகைகள் இருக்கும், நீக்கப்பட்ட வாசகரிடமிருந்து எனக் காட்டப்படும்."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "இந்தப் பதில் நிறுத்தி வைக்கப்பட்டது; வாடிக்கையாளருக்குக் கிடைக்காது:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "இந்த ஆப்ஸ் பணியிடத்தை நிர்வகிக்க அனுமதி கேட்கிறது, எனவே சில தயாரிப்புகளுக்கு மட்டுப்படுத்த முடியாது: நீங்கள் பார்க்கும் எல்லாத் தயாரிப்புகளையும் இது பார்க்கும்."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "இந்தக் கட்டுரை இப்போது வெளியிடப்பட்ட நிலையில் இல்லை."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "இந்த ஒளிபரப்பு இனி வரைவு அல்ல; எனவே மாற்ற முடியாது."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "இந்த ஒளிபரப்பு நீக்கப்பட்டது, அல்லது அதன் கிளிக்குகள் இனி தெரியாது. வேறொன்றைத் தேர்ந்தெடுக்கவும் அல்லது விதியை அகற்றவும்."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "இந்த இணைப்பு வரைவுகளை மட்டுமே எழுதுகிறது"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "இந்தத் தொடர்புக்கு இன்னும் மின்னஞ்சல் முகவரி இல்லை."
 
@@ -23632,6 +24884,10 @@ msgstr "இந்த உரையாடல்"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "இந்த உரையாடல்"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "இந்த உரையாடலில் பதிலளிக்க வாடிக்கையாளரின் செய்தி இல்லை."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "இந்த இலக்கு ஒரு புனலின் படி. முதலில் அதைப் புனலிலிருந்து எடுங்கள், அல்லது புனலை நீக்குங்கள்."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "இந்த வாழ்த்துக்கு மொழிபெயர்ப்புகள் உள்ளன, எனவே இது காலியாக இருக்க முடியாது."
 
@@ -23771,6 +25028,14 @@ msgstr "இந்த இன்பாக்ஸுக்கு ஏற்கென�
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "உரையாடல் மூடப்படும் முன் இந்த இன்பாக்ஸ் இந்தப் புலங்களைக் கேட்கிறது."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "இந்த இன்பாக்ஸுக்கு இன்னும் ஏஜென்ட் இல்லை"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "இந்த இன்பாக்ஸுக்கு வணிக நேரம் இல்லை, எனவே எப்போதும் திறந்திருப்பதாகக் கருதப்படுகிறது."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "இந்த இன்பாக்ஸுக்கு இன்னும் மின்னஞ்சல் சேனல் இல்லை. இன்பாக்ஸ் அமைப்புகளில் ஒன்றைச் சேருங்கள்."
@@ -23802,6 +25067,10 @@ msgstr "இது ஒரு வரைவு"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "இது ஸ்டோரில் உள்ள பதிப்பை விட அதிகம். அனைவரும் தடுக்கப்படுவார்கள்; புதுப்பிக்கப் புதிய பதிப்பும் இருக்காது."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "இது நிர்வாகி விசை. சாதாரண API விசையை உருவாக்கவும்."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "இதுவே மீதமுள்ள ஒரே உரை. அதற�
 msgid "This is their first conversation."
 msgstr "இது அவர்களின் முதல் உரையாடல்."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "இது பட்டியல் விலைகளிலிருந்து Yuva-வின் சொந்தக் கணக்கு; நீங்கள் செலுத்துவது {name}-இன் விலைப்பட்டியலின்படி."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "இந்த விசை முழு நிறுவனத்துக்கும் சொந்தமானது. பயன்படுத்த வேண்டிய Claude பணியிடத்தின் ID-ஐ உள்ளிடவும்."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "இந்த விசைக்கு {model} அணுகல் இல்லை."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "இந்த உறுப்பினர் இனி பணியிட
 msgid "This message"
 msgstr "இந்தச் செய்தி"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "இந்தச் செய்தியும் அதன் பிறகு உள்ள அனைத்தும்"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "இந்தச் செய்தியால் புதிய உரையாடலைத் தொடங்க முடியாது: அது அகற்றப்பட்டது, அல்லது உரையாடல் கருத்து, ஸ்பேம் அல்லது குப்பையில் உள்ளது."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "இந்த இடம்பெயர்வு முடிந்துவிட்டது, எனவே மேலும் எதுவும் பதிவேற்ற முடியாது. வேறு கோப்புக்குப் புதியதைத் தொடங்குங்கள்."
@@ -23936,6 +25226,19 @@ msgstr "இந்த இடம்பெயர்வு Zendesk இடம்ப�
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "இந்த மாதம்"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "இந்த மாத பட்ஜெட் தீர்ந்துவிட்டது"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "இந்த மாத பட்ஜெட் தீர்ந்துவிட்டது. தொடர அதை உயர்த்துங்கள்."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "மீண்டும் மின்னஞ்சல் அனுப்பப்பட்டாலோ SMTP கணக்கு மாறினாலோ இந்த அறிவிப்பு மறையும்."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "காலக்கெடு"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (போர்ட் 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "To"
 
@@ -24338,6 +25644,14 @@ msgstr "இன்று இதுவரை சேர்க்கப்பட்�
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "டோக்கன் விசை (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "உள்ளீட்டு டோக்கன்கள்"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "வெளியீட்டு டோக்கன்கள்"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "சில நிமிடங்களில் மீண்டும் 
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "மீண்டும் முயலுங்கள்; இது தொடர்ந்தால், இந்த Yuva சேவையகத்தின் இயக்குநரிடம் சொல்லுங்கள்."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "முயற்சி செய்"
@@ -24561,12 +25877,14 @@ msgstr "இரண்டு எழுத்து விசைகள் ஒன்
 msgid "TXT record"
 msgstr "TXT பதிவு"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "வகை"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "உறுதிப்படுத்த {name} என்று உள்ளிடுங்கள்"
@@ -24634,6 +25952,7 @@ msgstr "வழங்க முடியாதவை"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "வழங்க முடியாதது"
 
@@ -24666,6 +25985,14 @@ msgstr "Supported account types-இன் கீழ், Outlook.com, Hotmail ம
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "பணியிடத்தின் தினசரி வரம்பின் கீழ், அனுப்ப {days} நாட்கள் ஆகும்."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "கேள்வியைப் புரிந்துகொள்ளுதல்"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "புரிந்துகொண்ட விதம்"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "செயல்தவிர்"
@@ -24684,7 +26011,14 @@ msgstr "பணியிடத்தில் தனித்துவமான�
 msgid "Unit"
 msgstr "அலகு"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "அமெரிக்கா"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "தெரியாதது"
@@ -24703,6 +26037,10 @@ msgstr "தெரியாத காரணம்"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "அறியாத அனுப்புநர்"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "அறியப்படாத குறிச்சொல் பெயர்கள், புறக்கணிக்கப்பட்டன"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "நாளை காலை வரை"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "தலைப்பு இல்லை"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "லோகோவைப் பதிவேற்று"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name}-இன் பதிவேற்றம்"
 
@@ -25077,6 +26417,11 @@ msgstr "இயக்க நேரம்"
 msgid "Urgent"
 msgstr "அவசரம்"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "மாதத்துக்கு அமெரிக்க டாலர்"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "பயன்படுத்து"
@@ -25113,11 +26458,17 @@ msgstr "தனிப்பயன் துவக்கி நிறத்தை�
 msgid "Use a port from 1 to 65535."
 msgstr "1 முதல் 65535 வரையிலான போர்ட்டைப் பயன்படுத்துங்கள்."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "சேமித்த பார்வையாளர்களைப் பயன்படுத்து"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "ஒளிபரப்புகளுக்குத் தனிக் கணக்கைப் பயன்படுத்து"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "{min} முதல் {max} வரை முழு எண்ணைப் பயன்படுத்தவும்."
 
@@ -25141,7 +26492,7 @@ msgstr "{domain} இல் உள்ள முகவரியைப் பயன
 msgid "Use an app password"
 msgstr "ஆப் கடவுச்சொல்லைப் பயன்படுத்து"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "வேறு கணக்கைப் பயன்படுத்து"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "அதிகபட்சம் 200 எழுத்துகளைப் பயன்படுத்துங்கள்."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "அதிகபட்சம் 500 எழுத்துகளைப் பயன்படுத்துங்கள்."
 
@@ -25189,6 +26541,10 @@ msgstr "தற்போதைய பட்டியலைப் பயன்ப�
 msgid "Use the dark theme"
 msgstr "இருண்ட தீமைப் பயன்படுத்து"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "உதவி மையத்தைப் பயன்படுத்து"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ஒளி தீமைப் பயன்படுத்து"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "வழக்கமான தேர்வைப் பயன்படுத்து"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "அவர்களின் பதிப்பைப் பயன்படுத்து"
 
@@ -25241,6 +26598,10 @@ msgstr "உறுப்பினர் இல்லாமல் இந்தக�
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "ஒதுக்கீடு மற்றும் வடிகட்டிகளில் பயன்படுத்தப்படும்; விளக்கம் குழுப் பட்டியலில் பெயரின் கீழ் தெரியும்."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "ஒரு உறுப்பினர் முதலில் படிக்கும் வரைவுகளில் மட்டுமே பயன்படுத்தப்படும்."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "பயனர் பெயர்"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "பயனர் பெயர்"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "குழுவுக்கு மட்டுமான உள்ளடக்கத்தைப் பயன்படுத்துகிறது"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "மதிப்பு"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "மதிப்பு"
@@ -25412,9 +26778,17 @@ msgstr "ஒரு நாளைக்குப் பார்வையாளர�
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "பார்வையாளர்கள் உங்கள் பின்தளத்தின் அடையாளக் குறியீடு இல்லாமல் அரட்டையடிக்கலாம்."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "பார்வையாளர்கள் உரையாடலைத் தங்களுக்கே மின்னஞ்சல் செய்யலாம்"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "பக்க அமைப்புகளில் மின்னஞ்சல் அறிவிப்புகளை இயக்கும் வரை பார்வையாளர்கள் சந்தா செய்ய முடியாது."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "பார்வையாளர்கள் இதை இனி காணமாட்டார்கள். இதிலிருந்து தொடங்கிய உரையாடல்கள் தம் செய்திகளை வைத்திருக்கும்."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "பார்வையாளர்கள் பக்கத்தில�
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "இன்றைய பார்வையாளர்கள்"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "இங்கே பட்டியலில் இல்லாத மொழியைப் பயன்படுத்தும் பார்வையாளர்கள் மேலே உள்ள வாழ்த்தைக் காண்பார்கள்."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "{0} என்ன என்பது, உங்கள் குழுவ�
 msgid "What {first} sees and manages."
 msgstr "{first} எதைக் காண்கிறார், நிர்வகிக்கிறார்."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "ஏஜென்ட் உரையாடலைக் குழுவிடம் ஒப்படைக்கும்போது வாடிக்கையாளர் படிப்பது."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "என்ன உடையக்கூடும்?"
@@ -25831,6 +27213,10 @@ msgstr "நபர்களுக்கு என்ன நடக்கும்"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "அக்டோபரில் புதியது என்ன"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "உங்கள் சொந்தக் கணக்கில் {name}-க்கு அனுப்பப்படுபவை"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "சக ஊழியர் குறிப்பில் @ மற்ற�
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "டிக்கெட் மின்னஞ்சல் வாடிக்கையாளரை ஒருபோதும் சென்றடையாதபோது."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "மூடியிருக்கும்போது"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "உரையாடல்கள் எப்போது வருகின்றன"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "அவர்கள் எப்போது ஒப்புக்கொண்டனர்?"
@@ -26025,6 +27420,10 @@ msgstr "செயலிழந்தால்"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "யாரும் கிடைக்காதபோது, பதில்கள் சென்றடைய உள்நுழையாத பயனர்களிடம் முகவரி கேட்கப்படும். தயாரிப்பில் ஒரு மின்னஞ்சல் சேனல் தேவை."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "அறிக்கைகளில் ஒரு நாளும் வா
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "இவர்கள் எங்கே, எப்போது ஒப்புக்கொண்டனர்?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Claude கோரிக்கைகளை எங்கே செயலாக்குகிறது என்பது உங்கள் Claude பணியிடத்தில் அமைக்கப்படும். அமெரிக்கா மட்டும் எனில் அங்கே 10% அதிகம்."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "உரையாடலுக்குப் பொறுப்பாள�
 msgid "Who is it for?"
 msgstr "இது யாருக்கு?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "யாரிடம் சொல்லலாம்"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "யார் படிக்கிறார்கள்?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "ஏன் இந்தப் பதில்"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (மேற்கத்திய Excel)"
@@ -26342,7 +27755,12 @@ msgstr "திறந்த உரையாடலுடன் · {waiting}"
 msgid "with attachments"
 msgstr "இணைப்புகளுடன்"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "வரைவுகள் இயக்கத்தில் இருக்கும்போது, காத்திருக்கும் ஒவ்வொரு வாடிக்கையாளர் செய்திக்கும் ஏஜென்ட் பதில் எழுதுகிறது. ஓர் உறுப்பினர் அதைப் படித்து அனுப்புகிறார்; வாடிக்கையாளர்கள் ஏஜென்ட்டின் எதையும் பார்ப்பதில்லை."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "உள் குறிப்புகளுடன்"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "இந்தத் தாவலில் பேனல் திறந்திருக்கும்போது செயல்படும்; புஷ் அறிவிப்புகளிலிருந்து தனியானது."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "பணியிடம்"
@@ -26479,9 +27898,18 @@ msgstr "பணியிடம், கடந்த {days} நாட்கள்"
 msgid "Workspaces"
 msgstr "பணியிடங்கள்"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "உலகம் முழுவதும்"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "எழுது"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "ஒரு வாழ்த்தை எழுதுங்கள் அல்லது இந்த மொழியை அகற்றுங்கள்."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "{first} க்குப் பதில் எழுது, அவர்
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "அதிகபட்சம் 300 எழுத்துகள் கொண்ட தலைப்பை எழுதுங்கள்."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "ஓர் உரையை எழுதுங்கள் அல்லது இந்த மொழியை அகற்றுங்கள்."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "செய்திகளையும் வரைவுகளையு�
 msgid "Write notes"
 msgstr "குறிப்புகளை எழுது"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "பதிலை எழுதுதல்"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "தானியங்கி பதிலை எழுதுங்கள், அல்லது அணையுங்கள்."
@@ -26592,6 +28029,11 @@ msgstr "குறிப்பில் @{shown} என எழுதினால�
 msgid "Written by"
 msgstr "எழுதியவர்"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "தவறான பதில்"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "எழுதினார்"
@@ -26617,6 +28059,7 @@ msgstr "எழுதினார்: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ஆம்"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Yuva வில் {workspace} பணியிடத்துக்கு நீங்கள் அழைக்கப்பட்டுள்ளீர்கள்"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "நீங்கள் எந்தப் பணியிடத்திலும் உறுப்பினர் அல்ல; எனவே இணைக்க எதுவும் இல்லை."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "இந்தப் பக்கத்தை மூடலாம்; இறக்குமதிகள் பட்டியலில் இருக்கும் இடத்திலிருந்து இறக்குமதி தொடரும்."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "இந்தத் தாவலை மூடி ஆப்புக்குத் திரும்பலாம்."
 
@@ -26760,6 +28204,10 @@ msgstr "நீங்கள் வெளியேறிய பணியிடத�
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "30 நாள்கள் வரை குப்பையிலிருந்து மீட்டமைக்கலாம், பிறகு செய்திகள், கோப்புகளுடன் நிரந்தரமாக நீக்கப்படும்."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "அமைப்புகளில், சுயவிவரம் பகுதியில் எப்போது வேண்டுமானாலும் ஆப்பிலிருந்து வெளியேறலாம்."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "உங்கள் அறிவுறுத்தல்கள் அப்படிச் சொல்கின்றன."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "உங்கள் அறிவுறுத்தல்கள், மற்றும் பதிலளிக்கப் பயன்படும் கட்டுரைகள், உரைகள்"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "உங்கள் வேலை சீரான இடைவெளியில் Yuva-ஐ அழைக்கிறது. அழைப்பு இல்லையெனில் கண்காணிப்பு தோல்வியடையும்."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "{first}-க்கான உங்கள் பதில் அனுப்பப்படவில்லை. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "இந்தப் பணியிடத்தில் உங்கள் பங்கால் இந்த ஆப் கேட்கும் அணுகல் எதையும் வழங்க முடியாது."
 
@@ -27180,6 +28637,10 @@ msgstr "உங்கள் Yuva கணக்கு"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva-வும் 3 நாட்களுக்கு ஒவ்வொரு 30 நிமிடமும் தானாகவே சோதிக்கும்."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

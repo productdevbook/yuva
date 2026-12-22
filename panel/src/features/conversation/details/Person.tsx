@@ -1,17 +1,21 @@
 import { Trans, useLingui } from "@lingui/react/macro"
+import { PlusIcon } from "lucide-react"
 import { Link } from "@hamur/adapter-react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
 import { Facts, type FactRow } from "@/components/Facts"
+import { IconButton } from "@/components/IconButton"
 import { PersonAvatar } from "@/components/PersonAvatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContactEntries } from "@/features/contact/entries"
 import { PersonField } from "@/features/contact/PersonField"
+import { TagChips } from "@/features/contact/TagChips"
 import { useClearUndeliverable, useContact, useContactPresence } from "@/features/contact/queries"
 import { useCurrent } from "@/features/conversation/current"
 import { Section } from "@/features/conversation/details/Section"
+import type { Open } from "@/features/conversation/open"
 import { liveFacts } from "@/features/conversation/details/live"
 import type { Contact } from "@/lib/api"
 import { formatRelative, useLanguageName } from "@/lib/format"
@@ -53,11 +57,11 @@ function Addresses({ contact, name }: { contact: Contact; name: string }) {
   )
 }
 
-function useRows(contact: Contact) {
+function useRows(contact: Contact, onOpen: (open: Open) => void) {
   const { t, i18n } = useLingui()
   const language = useLanguageName()
   const now = useMinute()
-  const { c, channel, actions } = useCurrent()
+  const { c, channel, actions, editable } = useCurrent()
   const { fields, others } = useContactEntries(contact)
   const { page, device, place } = liveFacts(c, contact, channel, i18n.locale, now)
   const rows: FactRow[] = [
@@ -68,6 +72,20 @@ function useRows(contact: Contact) {
           [t`Place`, place],
         ] satisfies FactRow[])
       : []),
+    [
+      t`People tags`,
+      (editable || contact.tag_ids.length > 0) && (
+        <span key="tags" className="flex flex-wrap items-center justify-end gap-1.5">
+          <TagChips ids={contact.tag_ids} />
+          {editable && (
+            <IconButton size="icon-xs" label={t`Add or remove tags`} onClick={() => onOpen("tags")}>
+              <PlusIcon />
+            </IconButton>
+          )}
+        </span>
+      ),
+      "tags",
+    ],
     ...fields.map((f): FactRow => [f.name, <PersonField key={f.id} contact={contact} field={f} end />, f.id]),
     ...others.map((e): FactRow => [e.label, e.value, `attribute.${e.key}`]),
     [t`Language`, contact.locale && language(contact.locale)],
@@ -93,10 +111,10 @@ function Seen({ id }: { id: string }) {
   return <span className="text-muted-foreground">{formatRelative(presence.last_seen_at, i18n.locale, now)}</span>
 }
 
-function Loaded({ contact }: { contact: Contact }) {
+function Loaded({ contact, onOpen }: { contact: Contact; onOpen: (open: Open) => void }) {
   const { t } = useLingui()
   const { name } = useCurrent()
-  const rows = useRows(contact)
+  const rows = useRows(contact, onOpen)
   return (
     <Section title={<Trans>Person</Trans>} edit={{ label: t`Open in People`, to: `/contacts/${contact.id}` }}>
       <div className="flex items-start gap-2.5">
@@ -125,9 +143,9 @@ function Loaded({ contact }: { contact: Contact }) {
   )
 }
 
-export function Person() {
+export function Person({ onOpen }: { onOpen: (open: Open) => void }) {
   const { c } = useCurrent()
   const contact = useContact(c.contact_id)
-  if (contact.data) return <Loaded contact={contact.data} />
+  if (contact.data) return <Loaded contact={contact.data} onOpen={onOpen} />
   return contact.isPending ? <Skeleton className="h-24 w-full" /> : <ErrorAlert error={contact.error} />
 }

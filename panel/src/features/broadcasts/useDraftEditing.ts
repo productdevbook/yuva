@@ -1,11 +1,12 @@
 import { useLingui } from "@lingui/react/macro"
 import { useRef, useState } from "react"
 
-import { audienceInput, conditionValid } from "@/features/broadcasts/audience"
+import { audienceComplete, audienceInput, conditionValid } from "@/features/broadcasts/audience"
 import { cleanTranslations, draftOf, openFields, useDraftSave, type Draft } from "@/features/broadcasts/draft"
 import { useLists } from "@/features/broadcasts/listQueries"
 import { delayMinutes, type DelayText, type TriggerDraft } from "@/features/broadcasts/trigger"
 import type { Broadcast, BroadcastAudience, BroadcastBasis, BroadcastUpdate } from "@/lib/api"
+import { useUnsaved } from "@/lib/unsaved"
 
 export function useDraftEditing(b: Broadcast, readOnly: boolean) {
   const { t } = useLingui()
@@ -64,12 +65,17 @@ export function useDraftEditing(b: Broadcast, readOnly: boolean) {
     set({ translations }, { translations: cleanTranslations(translations) })
   }
 
+  const noCondition =
+    d.trigger.event === "attribute_changed" && !(d.trigger.condition && conditionValid(d.trigger.condition))
+  const incomplete = !readOnly && (!audienceComplete(d.audience) || (triggered && noCondition))
+  useUnsaved(incomplete)
+
   const held =
     !draft || !triggered
       ? null
       : d.trigger.event === "subscribed" && !d.trigger.list_id
         ? t`Pick a list to save the trigger`
-        : d.trigger.event === "attribute_changed" && !(d.trigger.condition && conditionValid(d.trigger.condition))
+        : noCondition
           ? t`Complete the condition to save the trigger`
           : d.basis === "marketing" && d.audience.list_ids.length === 0
             ? t`Pick a list under Who gets it to save`
@@ -85,6 +91,7 @@ export function useDraftEditing(b: Broadcast, readOnly: boolean) {
     setDelay,
     setText,
     held,
+    incomplete,
     auto,
     listNames,
     locked: (f: Parameters<typeof open>[0]) => readOnly || !open(f),

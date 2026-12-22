@@ -9,9 +9,9 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox"
-import { localeCodes } from "@/localeList"
-import { canonicalTag, languageName, useLanguageName } from "@/lib/format"
+import { languageName, useLanguageName } from "@/lib/format"
 import { foldText } from "@/lib/highlight"
+import { languageOptions } from "@/lib/languageOptions"
 
 export function LanguagePicker({
   id,
@@ -29,14 +29,11 @@ export function LanguagePicker({
   const { t, i18n } = useLingui()
   const name = useLanguageName()
   const [typed, setTyped] = useState("")
-  const custom = canonicalTag(typed)
-  const same = (a: string) => (b: string) => a.toLowerCase() === b.toLowerCase()
-  const tags = [...new Set([...localeCodes, ...(custom ? [custom] : []), ...(value ? [value] : [])])]
-    .filter((tag) => !exclude.some(same(tag)))
-    .toSorted((a, b) => name(a).localeCompare(name(b), i18n.locale))
+  const searching = typed.trim() !== "" && !(value && typed === name(value))
   return (
     <Combobox
-      items={tags}
+      autoHighlight
+      items={languageOptions(typed, value, exclude, i18n.locale)}
       value={value || null}
       onValueChange={(tag) => tag && onChange(tag)}
       onInputValueChange={setTyped}
@@ -46,7 +43,12 @@ export function LanguagePicker({
         return [name(tag), languageName(tag, tag), tag].some((x) => foldText(x).includes(q))
       }}
     >
-      <ComboboxInput id={id} aria-label={label} placeholder={t`Search languages or type a tag`} />
+      <ComboboxInput
+        id={id}
+        aria-label={label}
+        placeholder={t`Search languages or type a tag`}
+        onKeyDown={(e) => e.key === "Enter" && !e.ctrlKey && !e.metaKey && searching && e.preventDefault()}
+      />
       <ComboboxContent>
         <ComboboxEmpty>
           <Trans>No language matches</Trans>

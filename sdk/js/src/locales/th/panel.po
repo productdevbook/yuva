@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "แย่"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "ยกเลิก"
 
@@ -81,6 +82,10 @@ msgstr "การเปลี่ยนแปลงและข่าวสาร
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "ขณะนี้แชตไม่พร้อมใช้งาน"
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "ตรวจสอบอีเมลของคุณเพื่อยืนยัน"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "ไม่สามารถบันทึกอีเมลของค
 msgid "Could not send your rating. Try again."
 msgstr "ไม่สามารถส่งคะแนนของคุณได้ โปรดลองอีกครั้ง"
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "ไม่สามารถส่งได้ โปรดลองอีกครั้ง"
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "ประสิทธิภาพลดลง"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "ปิด"
 
@@ -146,6 +157,7 @@ msgstr "วางไฟล์เพื่อแนบ"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "อีเมล"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "อีเมล (ไม่บังคับ)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "ส่งการสนทนานี้ให้ฉันทางอีเมล"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "กรุณากรอกอีเมลที่ถูกต้อง"
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "เพิ่มเติมจากทีมงาน"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "ตัวเลือกเพิ่มเติม"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "ปิดเสียงการตอบกลับ"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "การสนทนาใหม่"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "ข้อความใหม่"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "อ่านแล้ว"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "ส่ง"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "ส่งข้อความถึงเรา แล้วเราจะตอบที่นี่"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "กำลังส่ง…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "ส่งแล้ว"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "ส่งไปที่ {address} แล้ว"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "ไฟล์มีขนาดใหญ่เกินไป"
 msgid "These might help"
 msgstr "บทความเหล่านี้อาจช่วยได้"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "ที่อยู่นี้ไม่สามารถรับอีเมลได้"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "การสนทนานี้ไม่พร้อมใช้งานอีกต่อไป"
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "ลองอีกครั้ง"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "โปรดลองอีกครั้งในภายหลัง"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "เราส่งอีกครั้งแล้ว"
 msgid "We'll reply as soon as we can"
 msgstr "เราจะตอบกลับโดยเร็วที่สุด"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "ขณะนี้เราไม่อยู่"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "ขณะนี้เราไม่อยู่ จะกลับมาวันที่ {date} เวลา {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "ขณะนี้เราไม่อยู่ จะกลับมา{weekday}เวลา {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "ขณะนี้เราไม่อยู่ จะกลับมาวันนี้เวลา {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "ขณะนี้เราไม่อยู่ จะกลับมาพรุ่งนี้เวลา {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

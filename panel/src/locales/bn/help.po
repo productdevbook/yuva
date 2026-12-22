@@ -193,6 +193,10 @@ msgstr "আপনাকে লেখার আগে গ্রাহকরা �
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "আপনাকে লেখার আগে গ্রাহকরা যেসব নিবন্ধ পড়েন। এখনও কিছু পাবলিক নয়।"
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "“না”-এর পরে কী বাদ ছিল তা জিজ্ঞাসা করুন"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "ঘণ্টা"
@@ -272,6 +276,15 @@ msgstr "সংগ্রহ"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "সংগ্রহ নিবন্ধগুলিকে গোষ্ঠীবদ্ধ করে যাতে ভিজিটররা ব্রাউজ করতে পারেন। নিবন্ধ সংগ্রহ ছাড়াও থাকতে পারে।"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "মন্তব্য"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "মন্তব্য: {shown}। ইনবক্সে খুলুন"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "সংগ্রহ তৈরি করুন"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "সহায়তা কেন্দ্র তৈরি করুন"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "প্রকাশের পরে গ্রাহকরা এটি পাবলিক পেজে, উইজেটে ও আপনার অ্যাপে খুঁজে পান।"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "গ্রাহকরা আর এই নিবন্ধটি দেখতে পাবেন না।"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "প্রতিটি অনুসন্ধানে কিছু পা
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "সব অনুবাদ, তাদের সংশোধন ও কাউন্টার মুছে যায়।"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "সবাই"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "আমি কীভাবে পাসওয়ার্ড রিসে
 msgid "Icon"
 msgstr "আইকন"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "ছবির ঠিকানা অনুমান করা যায় না, তবে তা ব্যক্তিগত নয়: যার কাছে ঠিকানা আছে সে ছবিটি খুলতে পারে।"
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "ইম্পোর্ট"
@@ -518,6 +547,11 @@ msgstr "গত ৩০ দিনে ভোট দেওয়া পাঠকদ�
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "এর ভেতরে"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "অভ্যন্তরীণ"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "লোগোর URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "মেইল"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "পাবলিক করুন"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "প্রতি লাইনে একটি পাথ। চ্যা�
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "মাত্র {0} পাঠক এটি সহায়ক মনে করেছেন। পড়ার ঠিক পরেই পাঠকরা আপনাকে লিখেছেন।"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "শুধু আপনার টিমের জন্য?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "যে সহকর্মীরা এই ইনবক্স দেখেন শুধু তাঁরাই এটি পড়েন। এটি গ্রাহককে পাঠানো যায় না।"
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "সাইট খুলুন"
@@ -702,6 +748,10 @@ msgstr "সাইট খুলুন"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "সবার জন্য খুলবেন?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "প্লাগ"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "নিবন্ধের পূর্বরূপ"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "পাবলিক"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "পাবলিক ও অভ্যন্তরীণ"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "পড়া হয়েছে, কথোপকথন নেই"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "আপনি পরিবর্তন প্রকাশ না করা পর্যন্ত পাঠকরা প্রকাশিত কপি দেখেন।"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "যে পাঠকরা “না” উত্তর দেন তাঁরা মন্তব্য লিখতে পারেন। এটি ফিডব্যাক হিসেবে ইনবক্সে আসে।"
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "পৃষ্ঠায় প্রস্তাব করুন"
 msgid "Team"
 msgstr "টিম"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "শুধু টিম"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "ড্রাফট প্রকাশিত কপির মতোই।"
@@ -961,9 +1027,17 @@ msgstr "এই মাইগ্রেশনের শুধু-পড়ার �
 msgid "This article"
 msgstr "এই নিবন্ধ"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "এই নিবন্ধটি প্রকাশিত, তাই শুধু যাঁরা প্রকাশ করতে পারেন তাঁরাই এটি বদলাতে পারেন।"
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "এই নিবন্ধ এখানে তুলনার জন্য অনেক বড়।"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "এই নিবন্ধটি পাবলিক হয়ে যাবে।"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "পাঠকরা যা করেছেন"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "ভিজিটররা কী পড়েন"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "কে এটি পড়তে পারে"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

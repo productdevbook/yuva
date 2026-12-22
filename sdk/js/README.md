@@ -70,9 +70,9 @@ Session:
 
 Conversations and messages:
 
-- `listConversations({ cursor, limit })`, `getConversation(id)`, `startConversation({ body, subject, files, client_id, page_url, page_title })`.
+- `listConversations({ cursor, limit })`, `getConversation(id)`, `startConversation({ body, subject, files, client_id, page_url, page_title, proactive_message_id })`; `proactive_message_id` names the proactive message (`chat.proactive_messages` of the inbox settings) the visitor answers.
 - `listMessages(id, { order, cursor, limit })`, `sendMessage(id, { body, files, client_id, page_url, page_title })`. In a browser both send the current page (origin and path, and the title) unless `page_url` is given; `null` sends none. `client_id` (generated when absent) makes a retry safe: the server returns the stored message for a repeated `client_id`, and with `idempotencyKeys` the request also carries it as `Idempotency-Key`; give such a retry the same `page_url` and `page_title`, since a changed request answers `409 idempotency_key_reused`.
-- `markRead(id, messageId?)`, `setTyping(id, typing)`, `setEmail(email)`, `updateContact({ name, email })` (what a pre-chat form asked for, one or both), `attachment(id)` (a `Blob`).
+- `markRead(id, messageId?)`, `setTyping(id, typing)`, `setEmail(email)`, `updateContact({ name, email })` (what a pre-chat form asked for, one or both), `attachment(id)` (a `Blob`), `sendTranscript(id, email?)` (e-mails the visitor the conversation; `{ state: "sent" | "confirm_email" }`).
 
 Realtime:
 

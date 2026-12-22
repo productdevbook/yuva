@@ -47,9 +47,16 @@ export function useLinks(): LinkRow[] {
   const { broadcast, incidents, related, noSubject } = useSources()
   const conversationId = c.id
   const page = pageOf(c)
-  const { idea } = c
+  const { idea, latest_page: latest } = c
   const rows: LinkRow[] = []
   if (page) rows.push({ id: "page", kind: t`Page`, label: c.page?.page_title || hostPath(page), href: page })
+  if (latest && latest.url !== page)
+    rows.push({
+      id: "latest-page",
+      kind: t`Latest page`,
+      label: latest.title || hostPath(latest.url),
+      href: latest.url,
+    })
   if (c.broadcast_id)
     rows.push({
       id: "broadcast",

@@ -239,6 +239,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 textarea.field { padding: 10px 12px; min-block-size: 96px; resize: vertical; inline-size: 100%; }
 .btn { min-block-size: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--yuva-accent); color: var(--yuva-on-accent); font-weight: 500; cursor: pointer; }
 .btn:disabled { opacity: 0.5; cursor: default; }
+.menu { position: relative; flex: none; }
+.menu-list { position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 6; inline-size: max-content; max-inline-size: 280px; padding: 4px; border: 1px solid var(--yuva-strong); border-radius: 12px; background: var(--yuva-bg); box-shadow: 0 6px 16px -8px rgb(0 0 0 / 0.25); }
+.menu-list button { inline-size: 100%; min-block-size: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; text-align: start; cursor: pointer; }
+.menu-list button:hover { background: var(--yuva-deep); }
 .details { display: flex; flex-direction: column; gap: 10px; }
 .composer .details { margin-block-end: 10px; }
 .details label { display: flex; flex-direction: column; gap: 4px; }

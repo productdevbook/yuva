@@ -190,6 +190,37 @@ describe("language and page", () => {
       expect(form!.body).toContain('name="page_title"\r\n\r\nPricing\r\n')
     }))
 
+  test("startConversation names the proactive message it answers", async () => {
+    const { client, requests } = setup()
+    await client.startConversation({ body: "Hello", client_id: "m1", page_url: null, proactive_message_id: "p1" })
+    await client.startConversation({ files: [new File(["x"], "x.png")], client_id: "m2", proactive_message_id: "p1" })
+    const [, json, form] = requests
+    expect(JSON.parse(json!.body)).toEqual({ body: "Hello", client_id: "m1", proactive_message_id: "p1" })
+    expect(form!.body).toContain('name="proactive_message_id"\r\n\r\np1\r\n')
+  })
+
+  test("feedback about a help article carries help_article_id and the article's locale", async () => {
+    const { client, requests } = setup()
+    await client.sendFeedback({ body: "No dates", help_article_id: "a1", locale: "tr", allow_email: false })
+    expect(requests.at(-1)!.route).toBe("POST /client/v1/feedback")
+    expect(JSON.parse(requests.at(-1)!.body)).toMatchObject({
+      body: "No dates",
+      help_article_id: "a1",
+      locale: "tr",
+      allow_email: false,
+    })
+  })
+
+  test("sendTranscript names an address only when it is given one", async () => {
+    const { client, requests } = setup()
+    await client.sendTranscript("c1")
+    await client.sendTranscript("c1", " ada@example.com ")
+    expect(requests.slice(1).map(({ route, body }) => [route, JSON.parse(body)])).toEqual([
+      ["POST /client/v1/conversations/c1/transcript", {}],
+      ["POST /client/v1/conversations/c1/transcript", { email: "ada@example.com" }],
+    ])
+  })
+
   test("page_url null and clientInfo false keep the page out of messages", () =>
     onPage("https://shop.example.com/pricing", "Pricing", async () => {
       const sent = async (options: Partial<YuvaClientOptions>, page: { page_url?: string | null } = {}) => {

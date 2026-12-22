@@ -193,6 +193,10 @@ msgstr "Articole pe care clienții le citesc înainte să îți scrie."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Articole pe care clienții le citesc înainte să îți scrie. Încă nimic nu este public."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Întreabă ce a lipsit după un „nu”"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Clopoțel"
@@ -272,6 +276,15 @@ msgstr "Colecții"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Colecțiile grupează articolele pentru ca vizitatorii să poată naviga. Articolele pot rămâne și fără colecție."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Comentarii"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Comentarii: {shown}. Deschide-le în căsuță"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Creează colecție"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Creează centru de ajutor"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "După publicare, clienții îl găsesc pe pagina publică, în widget și în aplicația ta."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Clienții nu vor mai vedea acest articol."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Fiecare căutare a găsit ceva."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Toate traducerile, reviziile și contoarele lor se șterg."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Toată lumea"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Cum îmi resetez parola?"
 msgid "Icon"
 msgstr "Pictogramă"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Adresele imaginilor nu pot fi ghicite, dar nu sunt private: cine are una poate deschide imaginea."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importă"
@@ -518,6 +547,11 @@ msgstr "În ultimele 30 de zile, {share} dintre cititorii care au votat l-au gă
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "În interior"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Intern"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL-ul siglei"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Poștă"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Fă-l public"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "O cale pe rând. Widgetul de chat sugerează acolo acest articol."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Doar {0} dintre cititori l-au găsit util. Cititorii ți-au scris imediat după ce l-au citit."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Doar pentru echipa ta?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Îl citesc doar colegii care văd această căsuță. Nu poate fi trimis unui client."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Deschide site-ul"
@@ -702,6 +748,10 @@ msgstr "Deschide site-ul"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Îl deschizi tuturor?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Ștecher"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Previzualizarea articolului"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Public"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Publice și interne"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Citit, fără conversație"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Cititorii văd copia publicată până când publici modificările."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Cititorii care răspund „nu” pot scrie un comentariu. Acesta ajunge în căsuță ca feedback."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Sugerează pe pagini"
 msgid "Team"
 msgstr "Echipă"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Doar echipa"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Ciorna este la fel cu copia publicată."
@@ -961,9 +1027,17 @@ msgstr "Autentificarea doar pentru citire a acestei migrări este refolosită."
 msgid "This article"
 msgstr "Acest articol"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Acest articol este publicat, așa că doar membrii care pot publica pot schimba asta."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Acest articol este prea lung pentru a fi comparat aici."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Acest articol va deveni public."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Ce au făcut cititorii"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Ce citesc vizitatorii"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Cine îl poate citi"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

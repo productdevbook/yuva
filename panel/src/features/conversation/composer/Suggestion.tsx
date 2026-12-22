@@ -1,10 +1,13 @@
 import { Trans } from "@lingui/react/macro"
 
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Item, ItemActions, ItemContent, ItemDescription } from "@/components/ui/item"
 import { Kbd } from "@/components/ui/kbd"
+import { DraftFacts } from "@/features/conversation/ai/AiFacts"
 import { useAuthorName, type ThreadContext } from "@/features/conversation/messages/context"
 import type { Message } from "@/lib/api"
+import { cn } from "@/lib/utils"
 
 export function Suggestion({
   m,
@@ -21,10 +24,17 @@ export function Suggestion({
   return (
     <Item variant="outline" size="sm">
       <ItemContent>
-        <span className="text-muted-foreground">
+        <span className="flex items-center gap-2 text-muted-foreground">
           <Trans>Draft by {author}</Trans>
+          {m.author.ai && (
+            <Badge variant="outline">
+              <Trans>AI</Trans>
+            </Badge>
+          )}
         </span>
-        <ItemDescription dir="auto">{m.body}</ItemDescription>
+        <ItemDescription dir="auto" className={cn(m.author.ai && "line-clamp-6 whitespace-pre-wrap")}>
+          {m.body}
+        </ItemDescription>
       </ItemContent>
       <ItemActions>
         <Button variant="ghost" size="sm" onClick={onDiscard}>
@@ -37,6 +47,7 @@ export function Suggestion({
           </Kbd>
         </Button>
       </ItemActions>
+      <DraftFacts m={m} />
     </Item>
   )
 }

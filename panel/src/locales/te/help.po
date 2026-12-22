@@ -193,6 +193,10 @@ msgstr "మీ కస్టమర్లు మీకు రాసే ముం�
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "మీ కస్టమర్లు మీకు రాసే ముందు చదివే కథనాలు. ఇంకా ఏదీ పబ్లిక్ కాదు."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "“కాదు” తర్వాత ఏమి లోపించిందో అడగండి"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "గంట"
@@ -272,6 +276,15 @@ msgstr "సేకరణలు"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "సందర్శకులు బ్రౌజ్ చేయడానికి కలెక్షన్‌లు కథనాలను సమూహపరుస్తాయి. కథనాలు కలెక్షన్ లేకుండా కూడా ఉండవచ్చు."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "వ్యాఖ్యలు"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "వ్యాఖ్యలు: {shown}. ఇన్‌బాక్స్‌లో తెరవండి"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "సేకరణను సృష్టించండి"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "సహాయ కేంద్రాన్ని సృష్టించండి"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "ప్రచురించిన తర్వాత కస్టమర్లు దీన్ని పబ్లిక్ పేజీలో, విడ్జెట్‌లో, మీ యాప్‌లో కనుగొంటారు."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "కస్టమర్లు ఇకపై ఈ కథనాన్ని చూడలేరు."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "ప్రతి శోధనలో ఏదో దొరికింది
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "అన్ని అనువాదాలు, వాటి సవరణలు, కౌంటర్లు తొలగించబడతాయి."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "అందరూ"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "నా పాస్‌వర్డ్‌ను ఎలా రీసెట
 msgid "Icon"
 msgstr "చిహ్నం"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "చిత్రాల చిరునామాలను ఊహించలేరు, కానీ అవి ప్రైవేట్ కావు: చిరునామా ఉన్న ఎవరైనా చిత్రాన్ని తెరవగలరు."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "ఇంపోర్ట్"
@@ -518,6 +547,11 @@ msgstr "గత 30 రోజులలో ఓటు వేసిన పాఠక�
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "లోపల"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "అంతర్గతం"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "లోగో URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "మెయిల్"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "పబ్లిక్ చేయండి"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "ప్రతి లైన్‌కు ఒక పాత్. చాట్ 
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "పాఠకులలో {0} మందికి మాత్రమే ఇది ఉపయోగకరంగా అనిపించింది. పాఠకులు దీన్ని చదివిన వెంటనే మీకు రాశారు."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "మీ బృందానికి మాత్రమేనా?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "ఈ ఇన్‌బాక్స్ చూసే బృంద సభ్యులు మాత్రమే దీన్ని చదువుతారు. దీన్ని కస్టమర్‌కు పంపలేరు."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "సైట్‌ను తెరవండి"
@@ -702,6 +748,10 @@ msgstr "సైట్‌ను తెరవండి"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "అందరికీ తెరవాలా?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "ప్లగ్"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "కథనం ప్రివ్యూ"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "పబ్లిక్"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "పబ్లిక్ మరియు అంతర్గతం"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "చదివారు, సంభాషణ లేదు"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "మీరు మార్పులను ప్రచురించే వరకు పాఠకులు ప్రచురించిన కాపీని చూస్తారు."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "“కాదు” అని సమాధానమిచ్చే పాఠకులు వ్యాఖ్య రాయగలరు. అది ఇన్‌బాక్స్‌కు అభిప్రాయంగా వస్తుంది."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "పేజీలలో సూచించు"
 msgid "Team"
 msgstr "టీమ్"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "బృందం మాత్రమే"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "డ్రాఫ్ట్ ప్రచురించిన కాపీతో సమానం."
@@ -961,9 +1027,17 @@ msgstr "ఈ మైగ్రేషన్ చదవడానికి మాత్
 msgid "This article"
 msgstr "ఈ కథనం"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "ఈ కథనం ప్రచురించబడింది, కాబట్టి ప్రచురించగల సభ్యులు మాత్రమే దీన్ని మార్చగలరు."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "ఈ కథనం ఇక్కడ పోల్చడానికి చాలా పొడవుగా ఉంది."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "ఈ కథనం పబ్లిక్ అవుతుంది."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "పాఠకులు చేసినవి"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "సందర్శకులు ఏమి చదువుతారు"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "దీన్ని ఎవరు చదవగలరు"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

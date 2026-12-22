@@ -65,6 +65,10 @@ msgstr "ଚେଞ୍ଜଲଗ୍ ଡିଲିଟ୍ ହେଲା"
 msgid "Choose a picture"
 msgstr "ଚିତ୍ର ବାଛନ୍ତୁ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "ଏହି ଇନବକ୍ସର ଏପରି ଏକ ସାର୍ବଜନୀନ ତାଲିକା ବାଛନ୍ତୁ ଯାହାର ସାଇନ୍-ଅପ୍ ପୃଷ୍ଠା ଚାଲୁ ଅଛି ଏବଂ ପଠାଇପାରୁଥିବା ଚ୍ୟାନେଲ୍ ଅଛି।"
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ଫିଲ୍ଟର୍ ସଫା କରନ୍ତୁ"
@@ -237,6 +241,10 @@ msgstr "ନୂଆ"
 msgid "New post"
 msgstr "ନୂତନ ପୋଷ୍ଟ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "ଏହି ଇନବକ୍ସର କୌଣସି ତାଲିକାର ଏପର୍ଯ୍ୟନ୍ତ ସାଇନ୍-ଅପ୍ ପୃଷ୍ଠା ନାହିଁ।"
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "କୌଣସି ପୋଷ୍ଟ ମେଳ ଖାଉନାହିଁ।"
@@ -248,6 +256,10 @@ msgstr "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଜଣାଯାଇନାହ�
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "ଗୋଟିଏରୁ ତିନି ଲେବଲ୍।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "ତାଲିକା ଖୋଲନ୍ତୁ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "ସ୍ଥିତି"
 msgid "Submit draft"
 msgstr "ଖସଡ଼ା ଦାଖଲ କରନ୍ତୁ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "ଇମେଲ୍ ଦ୍ୱାରା ସବସ୍କ୍ରାଇବ୍ କରିବାର ତାଲିକା"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "ଗ୍ରାହକ: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "ଏହାକୁ ସିଡ୍ୟୁଲ୍ କରିଥିବା API କ�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "ଏହାକୁ ସିଡ୍ୟୁଲ୍ କରିଥିବା ସଦସ୍ୟ ବୋଧହୁଏ ଆଉ ପ୍ରକାଶ କରିପାରିବେ ନାହିଁ।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠାଗୁଡ଼ିକ ଲିଙ୍କ୍ ଲୁଚାନ୍ତି: ଏହି ତାଲିକାର ସାଇନ୍-ଅପ୍ ପୃଷ୍ଠା ଏବେ ଉପଲବ୍ଧ ନାହିଁ।"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "ସାର୍ବଜନୀନ ପୃଷ୍ଠାଗୁଡ଼ିକ ଏହି ତାଲିକାର ସାଇନ୍-ଅପ୍ ପୃଷ୍ଠାକୁ ଲିଙ୍କ୍ କରନ୍ତି।"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

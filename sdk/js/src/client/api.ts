@@ -13,6 +13,8 @@ export type ClientConversation = Schemas["ClientConversation"]
 export type ClientConversationPage = Schemas["ClientConversationPage"]
 export type ClientConversationCreated = Schemas["ClientConversationCreated"]
 export type ClientRatingCreate = Schemas["ClientRatingCreate"]
+export type ClientTranscript = Schemas["ClientTranscript"]
+export type ClientTranscriptCreate = Schemas["ClientTranscriptCreate"]
 export type ClientFeedbackCreate = Schemas["ClientFeedbackCreate"]
 export type PageRating = Schemas["PageRating"]
 export type PageRatingCreate = Schemas["PageRatingCreate"]
@@ -85,6 +87,12 @@ export class ApiError extends Error {
   ) {
     super(`${status} ${code}`)
   }
+}
+
+// Each script-tag bundle carries its own ApiError class, so instanceof misses one thrown by another bundle.
+export function failureOf(error: unknown): { status: number; code: string } {
+  const { status, code } = (error ?? {}) as { status?: unknown; code?: unknown }
+  return typeof status === "number" && typeof code === "string" ? { status, code } : { status: 0, code: "" }
 }
 
 export interface Request {

@@ -81,6 +81,16 @@ export function useAssignableMembers(inboxId: string | undefined) {
   return members.filter((m) => m.role !== "agent" || granted.has(m.id))
 }
 
+export function useContactTags(enabled = true) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: keys.contactTags(ws),
+    queryFn: () => unwrap(api.GET("/v1/contact-tags")).then((r) => r.items),
+    enabled,
+    staleTime: 60_000,
+  })
+}
+
 export function useLabels() {
   const { workspaceId: ws } = useSession()
   return useQuery({

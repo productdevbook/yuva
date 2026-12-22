@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# article} other {# articles}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# conversa assignada} other {# converses assignades}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# adjunt} other {# adjunts}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} t’ha convidat com a {role}. La invitació és vàlida fins a {unt
 msgid "{by} over"
 msgstr "{by} superat"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} a la memòria cau"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "Han entrat {came} converses, {finished} acabades."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Cap conversa.} one {# conversa.} other {# co
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# conversa} other {# converses}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# bústia} other {# bústies}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# missatge} other {# missatges}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {El que més fa que espera: # minut.} other {El que més fa que espera: # minuts.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Aquesta sol·licitud és vàlida # minut més.} other {Aquesta sol·licitud és vàlida # minuts més.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "{n} sense destacar"
 msgid "{n} waiting for the customer"
 msgstr "{n} esperant el client"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · ja no existeix"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} compta sempre com a obert; la finestra del xat mai no indica que estàs absent."
@@ -1413,6 +1428,10 @@ msgstr "{name} té bústies personals. Decidiu què passa amb cadascuna: elimina
 msgid "{name} paused itself"
 msgstr "{name} s’ha posat en pausa ell mateix"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} rebutja la clau"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} ha respost abans que tu."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# fila queda exclosa.} other {# files queden excloses
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} no funciona"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {L’agent cerca en # passatge} other {L’agent cerca en # passatges}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} de {all} fets"
 msgid "{shown} of {all} shown"
 msgstr "{shown} de {all} mostrades"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} per {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# persona} other {# persones}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · tria un altre fitxer"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} a prop del seu termini"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{spent} de {whole} gastats ({month})"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "{spent} fins ara. Quan s’esgota el pressupost, l’agent d’IA s’atura fins al {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} s’ha tancat"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} obertes"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "{total} en total, segons el recompte de Yuva."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} de {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} de {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# conversa no té ningú assignat} other {# converses no tenen ningú assignat}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {Queda # article per llegir.} other {Queden # articles per llegir.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Un client que no pot iniciar la sessió pot enviar una clau d'API com a 
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Un client que no pot iniciar la sessió pot enviar una clau d'API com a <0>Authorization: Bearer</0>. Crea'n una a <1>Claus d'API</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Hi ha una condició o regla incompleta. Fins que no estigui completa, això no es pot enviar, reprendre ni desar com a audiència."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Una política d'accés condicional de la teva organització de Microsoft 365 no permet aquest inici de sessió. Demana al teu administrador que el permeti o puja'n un fitxer d'exportació de la bústia."
@@ -2186,6 +2233,10 @@ msgstr "un contacte"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Ha canviat un contacte"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Un contacte també ha de complir totes les regles d’aquí. Els dies es compten en el fus horari de l’enviament massiu."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "S'ha eliminat un contacte"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Una conversa"
 
@@ -2266,6 +2318,10 @@ msgstr "Una conversa s’ha mogut a la paperera"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Una conversa s’ha restaurat des de la paperera"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "La transcripció d’una conversa es pot enviar 3 vegades per hora. Torneu-ho a provar més tard."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "No s'ha pogut lliurar un missatge"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Un missatge del contacte, o una resposta o nota d’una altra persona."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Un missatge admet com a màxim 10 fitxers, així que no s’han afegit tots els de {from}."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Un missatge admet com a màxim 3 articles."
@@ -2550,6 +2610,12 @@ msgstr "Una part del teu producte de la qual depenen els clients."
 msgid "a passkey"
 msgstr "una clau d’accés"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "S'ha suprimit una etiqueta de persones"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Un percentatge al costat de cada component."
@@ -2589,6 +2655,10 @@ msgstr "Una propietat pot tenir com a màxim 20 embuts. Elimina'n un primer."
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "S'ha eliminat una entrada publicada de Novetats"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Una pregunta"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Una fila amb una adreça que pertany a una persona ja coneguda s’afege
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Una regla l’envia, però una clau d’API o un agent en va desar el text per última vegada; queda retingut fins que un propietari o administrador el desi."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Una regla fa servir un enviament massiu que es va eliminar o que es va enviar sense seguiment de clics. Tria’n un altre."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Una regla fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, o una etiqueta de persones que s'ha suprimit."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Un fitxer desat ja no existeix. Traieu-lo i torneu a inserir la resposta o la macro."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "No s'ha pogut enviar un correu programat"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Torna una conversa ajornada"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "S’ha retirat una font d’aquest esborrany"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Un nombre enter de l'1 al 10.000.000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "L’enllaç d’una invitació retirada deixa de funcionar. Una invitació acceptada surt d’aquesta llista i la persona apareix a Membres."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Un espai de treball té com a màxim {MAX_TAGS} etiquetes. Elimina’n una que ja no facis servir."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Un espai de treball admet com a màxim 100 regles d'automatització. Suprimeix-ne una primer."
@@ -2803,14 +2893,26 @@ msgstr "Un espai de treball conté el teu equip, les safates i les converses. En
 msgid "A ZIP file with everything you hold about this person."
 msgstr "Un fitxer ZIP amb tot el que teniu sobre aquesta persona."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "Un fitxer ZIP. S’exclouen el correu brossa, la paperera, les bústies personals i els esborranys; dels adjunts només hi ha el nom."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Quant a"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "uns {low} a {high} per 1.000 converses"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "gairebé acabat a les {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Sobre un article"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Resposta acceptada"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Activitat"
 msgid "Activity in a conversation I follow"
 msgstr "Activitat en una conversa que segueixo"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Regles d'activitat"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Afegeix"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Afegeix un idioma"
 
@@ -2981,6 +3092,11 @@ msgstr "afegeix una persona"
 msgid "Add a person"
 msgstr "Afegeix una persona"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Afegeix un missatge proactiu"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Afegeix un producte"
@@ -2988,6 +3104,10 @@ msgstr "Afegeix un producte"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Afegeix un servidor remot amb el transport Streamable HTTP i l'URL del servidor. Molts clients accepten una configuració com aquesta:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Afegeix una regla"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Afegeix una nota"
 msgid "Add one so customers can write to {name}."
 msgstr "Afegeix-ne un perquè els clients puguin escriure a {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Afegeix o treu etiquetes"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Afegeix un participant"
@@ -3159,6 +3284,11 @@ msgstr "Afegeix un participant"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Afegeix etiquetes a la persona"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Afegeix una resposta"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Afegeix un subscriptor"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Afegeix una etiqueta"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Afegeix text"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Ha afegit el domini {domain} per a l'inici de sessió únic"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "S’afegeix al final de les teves respostes per correu, per producte. Les respostes de xat i les notes no en porten."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "S’afegeixen al missatge quan s’insereix. Els fitxers s’afegeixen i es treuen a l’instant."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Afegir i treure té efecte a l’instant; un equip té com a màxim 500 membres."
@@ -3315,6 +3460,7 @@ msgstr "Afegir i treure té efecte a l’instant; un equip veu com a màxim 100 
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Acceptat el"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "IA"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "Agent d’IA"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Avisa'm mentre la pestanya és en segon pla"
@@ -3539,6 +3697,10 @@ msgstr "Tot bé"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Totes les importacions"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Totes les safates"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Una adreça de correu, un número de telèfon o una adreça web."
 msgid "an e-mailed code"
 msgstr "un codi per correu"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Hi ha un esborrany editat pendent. Primer envia’l o descarta’l."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Si deixes buit el camp del token, es conserva l’actual."
@@ -3890,6 +4056,14 @@ msgstr "Una imatge https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Ja hi ha una importació en curs en aquest centre d’ajuda."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Una safata pot tenir com a màxim {most} textos."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Una bústia té com a màxim {MAX_SAVED} audiències desades. Elimina’n una primer."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Una altra pàgina va verificar aquest domini primer, i només una reclam
 msgid "Another person already has this e-mail address."
 msgstr "Una altra persona ja té aquesta adreça electrònica."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Una altra audiència desada d’aquesta bústia ja té aquest nom."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Una altra resposta desada ja fa servir aquesta drecera."
@@ -4069,6 +4247,10 @@ msgstr "Una altra pàgina d’estat ja fa servir aquesta adreça."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Una altra pàgina d'estat ja ha verificat aquest domini. Només una pàgina pot retenir un nom."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Una altra etiqueta ja té aquest nom."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Un altre equip ja té aquest nom."
 msgid "Another team already uses this handle."
 msgstr "Un altre equip ja fa servir aquest identificador."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Hi ha una altra prova en marxa en aquest espai de treball. Espera que acabi."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "Un altre espai de treball ha verificat l’adreça de {name}"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Un altre espai de treball va demostrar aquesta adreça més tard"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Resposta"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Respon converses a les seves safates."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Respon el correu que s'envia a {name} mentre el propietari és fora."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Respon preguntes a partir del teu centre d’ajuda i dels teus textos, amb la teva pròpia clau de Claude o OpenAI."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Qualsevol"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "Canal d'API"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Ha arribat directament a {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Ha arribat mitjançant reenviament, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Article"
 
@@ -4441,6 +4640,10 @@ msgstr "Com a persones i subscriptors d’una llista"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Tal com es va enviar"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Pregunta primer als clients"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Com a màxim 20 categories; els comentaris d’una categoria eliminada p
 msgid "At most 20 conditions."
 msgstr "Com a màxim 20 condicions."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Com a màxim 20 missatges proactius. Suprimeix-ne un per afegir-ne un altre."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Com a màxim 200 caràcters."
@@ -4738,6 +4946,10 @@ msgstr "Com a màxim 50 camps. Els valors d’un camp eliminat s’esborren de t
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Com a màxim 50 camps. Els contactes conserven els valors d’un camp eliminat com a atributs simples."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Com a màxim 50 idiomes."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Adjunta un fitxer"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Adjunta fitxers"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Adjunts"
@@ -4957,6 +5172,10 @@ msgstr "Dolenta, per sota de zero"
 msgid "Bcc"
 msgstr "Cco"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Sigues amable i breu. Traspassa qualsevol pregunta sobre reemborsaments."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Senyal"
@@ -4988,6 +5207,10 @@ msgstr "Abans de connectar"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Abans d'enviar"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "S’està llegint"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Porta l’historial d’una safata o sistema de suport; Yuva només lleg
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Els enviaments necessiten aprovació"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Els enviaments ometen aquestes adreces. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Els enviaments massius que la feien servir conserven la seva còpia."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Per etiqueta"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Per llengua"
 
@@ -5391,6 +5620,7 @@ msgstr "Pot enviar"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Pot enviar"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Canvia el ritme"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Canvia aquest reenviament a l'adreça de sota, de manera que el correu de {address} arribi a Yuva en lloc de {provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Canvia el pressupost"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Canvia l’estat de {name}"
@@ -5690,6 +5925,7 @@ msgstr "Clau del canal"
 msgid "Channel that cannot send"
 msgstr "Canal que no pot enviar"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Canals i safates d'entrada"
 msgid "Channels by product"
 msgstr "Canals per producte"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Gràfic"
@@ -5759,6 +5996,10 @@ msgstr "Comprova el DNS i comença a signar"
 msgid "Check every"
 msgstr "Comprova cada"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Comprovar-la amb les fonts"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Comprova ara"
@@ -5774,6 +6015,11 @@ msgstr "Comprova que cap filtre ni regla d'administrador bloquegi el reenviament
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Comprova que l'adreça de reenviament és exactament la de dalt."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Comprova la connexió"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Tria qui respon les converses d’aquest producte, o convida gent nova."
 msgid "Chosen when mapping"
 msgstr "Es tria en mapar"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "ID de l’espai de treball de Claude"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "ha fet clic"
 msgid "Clicked"
 msgstr "Ha fet clic"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Ha fet clic en un enviament massiu"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "ha fet clic en un enllaç"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Clics al disseny"
@@ -6009,14 +6267,18 @@ msgstr "Els rellotges canvien el {date}; l’horari continua sent {start}–{end
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Tanca"
@@ -6131,6 +6393,7 @@ msgstr "Recull idees"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Color"
 
@@ -6236,6 +6499,7 @@ msgstr "Component suprimit"
 msgid "Components"
 msgstr "Components"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Ha confirmat la seva adreça"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Connecta"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Connecta un assistent"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Connecta Claude o OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Connecta primer Claude o OpenAI."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Contingut"
 msgid "Continue"
 msgstr "Continua"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Continua només si acabes de començar aquest inici de sessió en aquest dispositiu. Si no és així, denega'l: una altra app podria estar fent-se passar per aquesta."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Continua la migració"
@@ -6503,6 +6783,7 @@ msgstr "Continua amb el correu més recent"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Conversa per provar-ho"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Les converses on ningú ha escrit després de la importació s’elimine
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Converses fora d’objectiu"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Converses iniciades: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "Copiant {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "La còpia continua on es va aturar quan es torni a connectar."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Cost"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Els costos s’estimen per a tres respostes per conversa, segons la mida del coneixement d’aquesta safata i el seu idioma."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "No s'ha pogut enviar"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Crea"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Crea una clau a {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Ha creat una exportació d'analítica"
 msgid "Created an export of a contact's data"
 msgstr "Ha creat una exportació de les dades d'un contacte"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Ha creat una exportació de converses"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Creat per"
@@ -6996,6 +7299,7 @@ msgstr "Client"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Clients"
 
@@ -7007,9 +7311,17 @@ msgstr "Els clients encara no ho poden veure."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Els clients reben el que s’escriu, sense que ningú ho revisi abans."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Es pot dir als clients"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Quan es publiqui, els clients hi podran informar-se de les interrupcions"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Els clients el veuen al costat dels missatges de l’agent, marcats com a IA."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Els clients veuen aquests estats a la pàgina. Un monitor canvia per si 
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Els clients veuen aquest nom al xat, a les teves aplicacions i als correus."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Els clients amb un idioma que no és a la llista llegeixen el text de dalt."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Els clients escriuen per xat, app o correu; valoracions, assignació i SLA funcionen aquí."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Els missatges dels clients en poden fer servir una cinquena part, {share}, en un dia; avui se n’han fet servir {today}."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Els missatges dels clients han esgotat la part d’avui, {share}, i no reben cap resposta d’IA fins al {until}. El que inicien els membres continua."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Rendiment degradat"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Retard: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Delegats"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Delegats"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Delegats"
 msgid "Delete"
 msgstr "Elimina"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "Elimines «{name}»?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "Vols suprimir «{title}»?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "Elimines {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Elimines les persones seleccionades ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Voleu suprimir les subscripcions seleccionades ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "Elimines l’etiqueta {0}?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Suprimeix el text"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Vols suprimir la vista {name}?"
@@ -7471,9 +7819,11 @@ msgstr "Elimines les teves safates personals a {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Una conversa s’ha eliminat definitivament"
 msgid "Deleted a DKIM key"
 msgstr "Ha eliminat una clau DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Ha suprimit una exportació de converses"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Eliminada per {who} el {date}"
@@ -7519,6 +7873,7 @@ msgstr "S’eliminarà definitivament el {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Safata eliminada"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Densitat"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Denega"
 
@@ -7676,6 +8032,7 @@ msgstr "Desenvolupadors"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Dispositiu"
 
@@ -7826,6 +8183,10 @@ msgstr "El DNS encara no respon amb aquesta clau al nom de dalt. Publica el regi
 msgid "Do not send"
 msgstr "No enviïs"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "No hi escriguis secrets: un client podria fer que l’agent els repetís."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Caigut des de les {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Descarrega"
 
@@ -7946,6 +8308,10 @@ msgstr "Descarrega les files excloses"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Ha descarregat una exportació de les dades d'un contacte"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Ha descarregat una exportació de converses"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Esborrany desat"
 msgid "Draft text"
 msgstr "Text de l'esborrany"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Esborrany amb IA"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Esborranys"
@@ -8025,6 +8397,10 @@ msgstr "Arrossega una fila per la seva nansa, o fes servir el seu menú; una pol
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Arrossega una fila per la seva nansa, o fes servir el seu menú; l’interruptor activa o desactiva una regla a l’instant. Com a màxim 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Arrossega una fila per la seva nansa, o fes servir el seu menú. Quan n'hi ha diversos per a una pàgina, es mostra el primer que ja ha complert el seu temps."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "Subscriptors per correu"
 msgid "E-mail subscribers are off"
 msgstr "Els subscriptors per correu estan desactivats"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Envia la transcripció per correu"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Envia la transcripció per correu…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "Vista de correu"
@@ -8190,6 +8574,10 @@ msgstr "Cada punt és un membre: més a la dreta, més respostes; més amunt, un
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Cadascun va al canal de correu de la seva safata per a la seva adreça; si no, al canal de correu més antic d'aquella safata, de manera que les respostes arribin al client. Una safata sense canal de correu els conserva només com a historial."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Cada safata té el seu propi agent, que respon només amb el coneixement d’aquella safata."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Els correus anteriors que tothom d'aquí ja ha rebut s'afegeixen sota el
 msgid "Earlier thread"
 msgstr "Fil anterior"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Econòmic"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Fil anterior"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Edita"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Edita {0}"
@@ -8295,6 +8692,7 @@ msgstr "Edita {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Edita {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Introdueix un nom d’amfitrió o una adreça IP."
 msgid "Enter a host name or IP address."
 msgstr "Introdueix un nom de host o una adreça IP."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Introdueix un nom."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Introdueix una mida en MB, per exemple 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Introdueix un títol d’almenys 3 caràcters."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Escriu primer la versió de Google Play o deixa-ho buit."
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Introdueix un nombre enter de dies d’1 a 36.500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Introdueix dòlars sencers de {least} a {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Entrada: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Entorn"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Unió Europea"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Tots els debats oberts tenen una resposta."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Es tancarà la sessió a tots els altres navegadors i dispositius. Aquest continuarà amb la sessió iniciada."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Es tanca la sessió a tots els altres navegadors i dispositius, i també a les teves apps amb sessió iniciada a tots els espais de treball. Aquest continua amb la sessió iniciada."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Cada any"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Tothom"
 
@@ -8720,6 +9136,10 @@ msgstr "Les publicacions de tothom es publiquen a l'instant, excepte les dels au
 msgid "Everything"
 msgstr "Tot"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Tot cap en una sola petició"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Tot en aquest espai de treball s'elimina per a tots els membres, i els seus ginys, aplicacions, adreces electròniques i claus d'API deixen de funcionar de seguida."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Va caducar {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Caduca el {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Caducitat"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Exporta"
 
@@ -8784,6 +9206,11 @@ msgstr "Exporta totes les coincidències (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Exporta totes les coincidències"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Exporta converses amb els seus missatges"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Ha exportat els registres de consentiment dels contactes"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "Ha exportat els registres de consentiment de la llista {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Exportacions"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Fitxer"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Fitxer i consentiment"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Els fitxers s’eliminen al cap de 7 dies, i abans si s’elimina definitivament una persona, una conversa o un missatge."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Encara s’estan pujant fitxers. L’editor queda obert fins que acabin."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Es poden afegir fitxers un cop desada la resposta: editeu-la."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "primera resposta"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Primera resposta, mediana"
 msgid "First rows of the file"
 msgstr "Primeres files del fitxer"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Vist per primer cop"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Vist per primera vegada {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "per sempre"
 msgid "Form"
 msgstr "Formulari"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Format"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Divendres"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "De"
@@ -9478,6 +9930,10 @@ msgstr "D'un contacte bloquejat"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Adreça De (opcional)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "D’un esborrany d’IA"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google ha enviat un codi de confirmació"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "el va rebre i no hi va fer cap clic"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Salutació"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Salutació per idioma"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Passa a l'assignació automàtica"
 msgid "Handed over"
 msgstr "Traspassada"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Traspassada a l’equip"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "La bústia personal {inbox} s'ha traspassat a {next}"
@@ -9780,6 +10251,10 @@ msgstr "identificador"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Identificador"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Text de traspàs"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Articles d’ajuda"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Centre d’ajuda"
@@ -10025,6 +10501,10 @@ msgstr "hores"
 msgid "Hours"
 msgstr "Horari"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Com tracta les dades {name}"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Com queda {name} després de fusionar"
@@ -10099,6 +10579,10 @@ msgstr "Com es veuen els seus missatges"
 msgid "How late it may be"
 msgstr "Quin retard pot tenir"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "Quant de temps les conserva {name}"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Quant de temps es conserven les converses tancades, els fitxers adjunts i els correus sense processar. Només els propietaris ho canvien."
@@ -10118,6 +10602,10 @@ msgstr "Com inicien la sessió aquí les persones dels teus dominis verificats."
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Com han de sortir les respostes?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Quin to ha de tenir l’agent i quins temes traspassa sempre a l’equip."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Vull rebre correus sobre {listName} de {inboxName}. Em puc donar de baix
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Respondré jo"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Ho he passat a l’equip. Una persona et respondrà aquí."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Historial importat a dalt · nou a Yuva a sota"
 msgid "Imported history removed"
 msgstr "Historial importat eliminat"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Importat sense etiquetes, qui va iniciar la importació no veu el contacte"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Important"
@@ -10437,6 +10933,11 @@ msgstr "d'aquí a una hora"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "A API permissions, afegeix un permís: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Afegeix també offline_access de Microsoft Graph."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "En horari d’atenció"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "A Zoho Mail, obre Settings › Mail accounts › IMAP access i activa IM
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Safata"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Safata de {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Inclou els adjunts"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Inclou les notes internes"
 
@@ -10667,6 +11171,10 @@ msgstr "Inclou avui fins ara; els dies amb què es compara són sencers"
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Insereix una variable"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Insereix el text"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Instal·la el servidor a VS Code; s'obre la pàgina del servidor, on sel
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Instal·lació"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Instruccions"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Intern"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Article intern"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "Adreça IP"
 msgid "is"
 msgstr "és"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "és després de"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "és un de"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "és abans de"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "és en els últims … dies"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "és menor que"
 msgid "is more than"
 msgstr "és major que"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "no és cap de"
@@ -10784,6 +11318,10 @@ msgstr "no és cap de"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "no és"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "no és en els últims … dies"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "També ha demanat un accés que el teu rol aquí no pot donar:"
 msgid "It answers normally again"
 msgstr "Torna a respondre amb normalitat"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "També pot tancar la sessió de les teves altres apps."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Sempre pot veure i canviar el teu nom, foto, idioma, fus horari, disponibilitat i notificacions, i veure els teus espais de treball, signatures, adreces d’enviament i apps amb sessió iniciada."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Pot enviar als clients correus i respostes de xat en nom vostre, sense revisió."
@@ -10860,6 +11406,10 @@ msgstr "Va als subscriptors de les llistes que triïs. Qui és a més d’una ll
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "No té cap canal de correu que pugui enviar, així que qui es registra en un formulari espera sense confirmar i ningú no rep un correu de benvinguda."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Conté 10 fitxers, el màxim permès. Traieu-ne un per afegir-ne un altre."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "S’afegeix al final de la llista i comença activada."
@@ -10871,6 +11421,10 @@ msgstr "S’afegeix al final de la llista; puja-la per aplicar-la abans que les 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "S'afegeix per a tu al projecte actual. Afegeix <0>--scope user</0> per a tots els projectes, o <1>--scope project</1> per compartir-lo a <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Es copia aquí. Canviar el nom d’una audiència desada o eliminar-la no canvia cap enviament massiu."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Està desactivada a {offNames}; allà no arriben valoracions."
 msgid "It is removed from every conversation."
 msgstr "Es treu de totes les converses."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Es treu de tothom i de les vistes desades. Les regles que l’esmenten fallen, i les difusions amb un públic que l’esmenta no s’envien fins que les canviïs."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Ara és teu"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Conserva les llistes, condicions, regles i idiomes triats aquí, per a altres enviaments massius d’aquesta bústia."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Ha d'acabar al navegador del membre que l'ha iniciat. Torna-la a iniciar
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Cal una llista pública no arxivada i un canal que pugui enviar."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Cal un compte, una decisió o una acció."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "El seu registre de consentiment s'elimina amb ell. Com que s'ha donat de
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "El seu historial se suprimeix. Els incidents que el citaven ja no el citen."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Se’n perdrien les llistes: aquest correu no s’envia a llistes."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "El seu registre s’elimina amb ell. El que ja ha canviat es queda a les converses."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Conserva-ho tot"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Conserva la meva"
 
@@ -11127,6 +11698,10 @@ msgstr "Conserva només el nom"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Mantén la pàgina d’estat al dia fins que es resolgui"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Conserva el text"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Salutacions,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Tipus de persones"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Coneixement"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Les etiquetes ordenen les converses per tema; les regles, els temps de r
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Últims 6 mesos"
 msgid "Last 7 days"
 msgstr "Últims 7 dies"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Última activitat"
@@ -11385,6 +11969,7 @@ msgstr "Última activitat"
 msgid "Last change by {by}."
 msgstr "Últim canvi de {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Comprovat per última vegada"
@@ -11405,6 +11990,10 @@ msgstr "Última comprovació {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Últim dia"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Últim error ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Darrera actualització"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Més tard avui"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Activitat més recent"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Última pàgina"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Si es deixa buit, totes les safates que pots veure."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Si es deixa buit, la clau funciona fins que es revoqui."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Si es deixa buit, s’utilitza el text de Yuva, en l’idioma del client."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Vincula a una idea"
 msgid "Link to an incident"
 msgstr "Vincula a un incident"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Enllaç a la teva pàgina de privadesa"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Vinculat"
@@ -11797,6 +12399,10 @@ msgstr "Llista"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Llista arxivada"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Enumera com a màxim 10 pàgines."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Més llarg:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Aspecte"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Mostra la seva versió"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "El correu a <0>{address}</0> va ara a aquest altre espai de treball. Dem
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "El correu a aquesta adreça ha rebotat o s'ha denunciat com a brossa, de manera que no es pot afegir."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "El correu a aquesta adreça ha rebotat o s’ha marcat com a brossa, així que la transcripció no s’ha enviat."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Només MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Només MCP: les eines d'assistent d'aquest espai de treball."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Missatge"
@@ -12558,6 +13174,10 @@ msgstr "Missatge"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Bloc de missatge"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Missatge per idioma"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Tipus de missatge"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Missatges"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Els missatges ja enviats conserven la seva còpia."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "No arriba al seu objectiu"
 msgid "Mobile app"
 msgstr "Aplicació mòbil"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Model"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderat"
@@ -12749,6 +13380,10 @@ msgstr "Monitors"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Mensual"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Pressupost mensual"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "No m’ha arribat el correu del tiquet; quan arribarà?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "No m’ha arribat el correu del tiquet; quan arribarà?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "No m’ha arribat el correu del tiquet; quan arribarà?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Nom i logotip"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Nom i aspecte"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Nom i model"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Mai propietari; canvia el rol d’un membre més tard a la seva pàgina.
 msgid "Never runs; keeps its place in the list."
 msgstr "No s’executa mai; conserva el seu lloc a la llista."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "subscripcions noves"
 msgid "New subscriptions a day"
 msgstr "Subscripcions noves al dia"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Etiqueta nova"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Equip nou"
@@ -13490,6 +14139,7 @@ msgstr "Després, tria on van."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "No"
@@ -13503,9 +14153,21 @@ msgstr "Cap compte de {provider} té aquest subdomini. Comprova'l a la teva adre
 msgid "No activity in this period"
 msgstr "Cap activitat en aquest període"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "No ha arribat cap esborrany d’IA. Torna-ho a provar."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Sense esborrany d’IA: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "sense resposta"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Sense resposta del proveïdor"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Encara no hi ha claus d’API."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Sense API en aquest pla"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Cap app té la sessió iniciada."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "No hi ha cap correu automàtic obert."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Cap adreça bloquejada"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Encara no s’ha enviat cap enviament massiu d’aquesta bústia amb seguiment de clics, així que no se’n coneix cap clic."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Encara cap canal"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Encara no hi ha canals."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Cap conversa"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Cap conversa aquí."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Cap conversa en aquest període"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Cap entrada coincideix amb aquests filtres."
 msgid "No events recorded."
 msgstr "No hi ha cap esdeveniment registrat."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Encara no hi ha exportacions."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Cap fallada"
@@ -13771,6 +14451,10 @@ msgstr "No hi ha cap incident ni manteniment obert en cap pàgina d’estat."
 msgid "No incidents and no maintenance so far."
 msgstr "Encara no hi ha incidents ni manteniment."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "No hi ha cap clau connectada. Un propietari o administrador connecta Claude o OpenAI aquí."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Sense etiqueta"
@@ -13814,6 +14498,10 @@ msgstr "Cap llista triada"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Cap debat bloquejat."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Ja no està disponible"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Encara sense foto"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Encara no hi ha polítiques. Les converses no tenen objectius de temps de resposta."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Encara no hi ha missatges proactius"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Cap producte"
@@ -13936,6 +14628,10 @@ msgstr "Sense registre"
 msgid "No replies yet."
 msgstr "Encara cap resposta."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "No s’inicia cap petició que el pugui superar. Un mes és un mes natural en UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Sense objectius de temps de resposta en aquest període"
@@ -13943,6 +14639,10 @@ msgstr "Sense objectius de temps de resposta en aquest període"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Cap execució en els últims 30 dies."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Encara no hi ha audiències desades"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Encara no hi ha cap pàgina d’estat. Crea’n una primer a Estat."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Sense assumpte"
 
@@ -14012,6 +14713,14 @@ msgstr "Encara no hi ha subscriptors"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Sense adreça de suport"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Encara no hi ha etiquetes"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Encara ningú. Les persones apareixen quan t’escriuen."
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Cap (només relés locals i servidors de prova)"
 msgid "None waiting"
 msgstr "Cap en espera"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Encara cap"
@@ -14242,6 +14953,10 @@ msgstr "Normal"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "No és un tipus de contingut: {badList}. Fes servir formes com application/pdf o image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "No és un camí: {wrong}. Comença amb / i no hi posis ? ni #."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Gens"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Encara sense comprovar"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Encara no està complet. Completa-ho o treu-ho abans d’enviar."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "No enviat"
 msgid "Not set"
 msgstr "Sense definir"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Sense configurar"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "No hi és després d'un minut? Mira a la carpeta de brossa o correu no d
 msgid "Not tracked"
 msgstr "Sense seguiment"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "No funciona"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Encara no s’ha fet res"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "No s’ha trobat res"
 
@@ -14575,6 +15301,10 @@ msgstr "No es perd res: quan continuï, la còpia reprèn pel punt on s'havia at
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "No s’envia ni canvia res; això només mostra què faria la macro."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "No s’envia ni es desa res. El cost compta en el pressupost."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Res no coincideix amb la teva cerca aquí."
 msgid "Nothing needs attention right now."
 msgstr "Ara mateix res necessita atenció."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Res d’una conversa arriba al proveïdor fins que el client hi està d’acord."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "No s’obre res automàticament."
@@ -14631,6 +15365,14 @@ msgstr "Encara no s’ha enviat res."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Res ajornat"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Res del que sap l’agent respon això."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Encara no hi ha res amb què respondre"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "No s’ha acabat ni valorat res en aquest període."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Aquí no s’ha obert, respost ni tancat res. Prova un període més lla
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "No s'ha enviat res en aquest període."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "No quedaria res en aquesta conversa. Trieu un missatge posterior."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "desactivat"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Desactivat: la notificació només diu que hi ha una resposta nova, en l
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Desactivat: el teu backend envia la seva pròpia notificació des del webhook de missatges, com fins ara. Activat: Yuva envia la resposta als dispositius del contacte quan l'app no està connectada."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Ofereix ajuda a les pàgines que triïs. El missatge es mostra al costat del botó del xat."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "S'ofereix als formularis de subscripció i a la pàgina de preferències. Les llistes privades les omplen l'equip i l'API."
@@ -14891,6 +15643,10 @@ msgstr "Coincidència més antiga"
 msgid "Older than the chosen range"
 msgstr "Més antic que l'interval triat"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Anterior a l’últim missatge del client"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Les més antigues primer"
@@ -14900,6 +15656,7 @@ msgstr "Les més antigues primer"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "A Windows i Linux, fes servir Ctrl en lloc de Comando"
 msgid "On your phone’s lock screen"
 msgstr "A la pantalla de bloqueig del teu telèfon"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Un cop connectat, el secret del webhook es mostra una sola vegada."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Un cop desat, les publicacions de {product} es veuen així als canals"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Un cop configurat, llegeix els articles publicats del centre d’ajuda d’aquesta safata i els textos que hi afegeixis. Els clients no en veuen res."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "En tancar aquesta targeta, la clau no es torna a mostrar."
@@ -15001,6 +15763,10 @@ msgstr "Un clic, una ordre o .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Un correu al mes sobre les novetats."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Només s’executa una exportació alhora, i se n’inicien com a màxim 5 en 24 hores."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Un correu cada {every}"
@@ -15008,6 +15774,10 @@ msgstr "Un correu cada {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Una d’elles és a la paperera o al correu brossa, és un correu nou sense enviar, o és d’un altre tipus. Els comentaris només es fusionen amb comentaris."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Un camí per línia, fins a 10, com ara /pricing o /billing/*. El * representa qualsevol caràcter."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Aquí només compten les converses amb una política d’SLA."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Només s'ha pogut comprovar el DNS, no com jutgen el correu els servidors receptors."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Només durant l'horari laboral"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Només esquema i host, com https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Envia només en certes hores"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Només s’afegeixen les etiquetes que hi ha a Configuració, a Etiquetes de persones."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Només aquest membre la llegeix. Tu només veus que existeix."
@@ -15282,6 +16060,10 @@ msgstr "Només ho veu l'equip"
 msgid "Only these products"
 msgstr "Només aquests productes"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Només aquest missatge"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Només els que han respost"
@@ -15302,6 +16084,10 @@ msgstr "Només tu les veus i les fas servir."
 msgid "only you see it"
 msgstr "només tu ho veus"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Només el teu equip el pot llegir. Insereix el text en copia el contingut a la resposta, on el pots editar."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Només el teu equip ho veu, i no canvia cap component fins que ho publiquis."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Només el teu equip veu això"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Només el teu equip veu aquest nom."
 
@@ -15577,6 +16364,10 @@ msgstr "Obre la configuració"
 msgid "Open the unanswered"
 msgstr "Obre les no respostes"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Obre el text sencer"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Fora d’aquest horari l’enviament espera i continua quan es torna a o
 msgid "Outside them the product counts as closed."
 msgstr "Fora d’aquest horari, el producte es considera tancat."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "S’ha gastat més del 80 % del pressupost d’aquest mes"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "límit superat"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Els propietaris i administradors canvien les macros compartides. La pots fer servir en qualsevol conversa."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Els propietaris i administradors canvien aquesta configuració."
@@ -15905,6 +16704,7 @@ msgstr "Pàgina on han acceptat (opcional)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Pàgines"
 
@@ -15937,6 +16737,10 @@ msgstr "Parts"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Parts d’aquest producte"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Passatges utilitzats"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "S'ha posat en pausa sol: el 5% o més dels correus enviats han rebotat. Comprova a la llista si hi ha adreces antigues o mal escrites abans de reprendre."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "S'ha posat en pausa sol. Una regla fa servir un enviament anterior que s'ha suprimit o que va acabar fa més de 400 dies, o una etiqueta de persones que s'ha suprimit."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "S'ha posat en pausa sol: el servidor SMTP ha rebutjat el compte, el seu xifratge o massa correus seguits. Comprova el compte d'enviaments massius del canal i després reprèn."
 
@@ -16122,6 +16930,7 @@ msgstr "Invitacions pendents"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Les persones es subscriuen al teu lloc; els enviaments massius van a la llista."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Etiquetes de persones"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Les persones que no tenen la sessió iniciada a la teva aplicació poden escriure sense un testimoni d'identitat del teu backend."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Les persones que es registren en un formulari confirmen fent clic a un enllaç d'un correu abans de quedar subscrites."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Les persones amb un idioma que no surt aquí veuen aquest text: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Les persones amb adreces d’aquest domini encara no poden iniciar la se
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Les persones amb una versió més antiga no poden fer servir l’aplicació fins que l’actualitzen. Deixa-ho buit per no bloquejar ningú."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Persones amb totes les etiquetes que triïs, com a màxim {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Permisos"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Persona"
 
@@ -16285,6 +17115,10 @@ msgstr "Telèfon"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Foto"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Tria un enviament massiu"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Preferit: Yuva el torna a llegir quan el proveïdor renova el certificat."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Preparant"
@@ -16757,6 +17592,10 @@ msgstr "Prioritat establerta a {level}"
 msgid "Priority: {priority}"
 msgstr "Prioritat: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Privadesa"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Privada"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, equip"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Missatges proactius"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Progrés"
 msgid "Project"
 msgstr "Projecte"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Versió de les instruccions"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Demostrada amb el registre DNS el {when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Proveïdor"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Publica un incident"
 msgid "Publish and unpublish help center articles"
 msgstr "Publica i despublica articles del centre d'ajuda"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Publica articles al centre d’ajuda o afegeix un text només per a l’agent."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Publica ara"
@@ -16970,6 +17822,7 @@ msgstr "Publica, programa i despublica entrades de Novetats"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Publicada"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Posa aquests dos elements sota cada pàgina. Els lectors hi valoren la pàgina i hi pregunten, i tu respons aquí."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Pregunta"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Pregunta de tornada"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Lectura"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Llegeix les propietats d'analítica i les seves xifres"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Llegir i respondre converses, escriure notes i editar contactes. També pot eliminar el contingut dels missatges i, per a propietaris i administradors, suprimir contactes. No pot canviar la configuració de l'espai de treball."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Lectures, 30 dies"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "A punt"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Va rebutjar el teu correu el {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Regió"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Les imatges remotes poden dir al remitent que has obert el correu."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Les imatges remotes poden dir al remitent que has obert el correu."
 msgid "Remove"
 msgstr "Elimina"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Treu {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "Treu {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Elimina {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "Elimines {name} de l’espai de treball?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Elimina l'historial importat"
 msgid "Remove imported history?"
 msgstr "Elimines l'historial importat?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Elimina el seu text"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Elimina la clau"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Treu l'etiqueta {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "Treu l'etiqueta {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Treu etiquetes"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Treu etiquetes de la persona"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Treu una etiqueta"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "Vols eliminar la clau de {name}?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Elimina aquest valor"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Elimina l'accés de Yuva a Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Eliminant l'historial importat"
 msgid "Removing imported history…"
 msgstr "Eliminant l'historial importat…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Reobre"
 msgid "Reopened"
 msgstr "Reoberta"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Substitueix"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "Substitueix la clau d’API"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Respon a un enviament massiu"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Respon a tothom"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Resposta a un agraïment"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Torna-ho a provar ara"
 msgid "Returning you to {host}…"
 msgstr "Tornant-te a {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Tornant-te a l'app…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Et torna a"
@@ -18461,6 +19369,7 @@ msgstr "Per torns"
 msgid "Row actions"
 msgstr "Accions de la fila"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Regla {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Dissabte"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Dissabte"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Desa les respostes que escrius sovint i insereix-les a l’editor amb un
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Desa les respostes que escrius sovint; els agents les insereixen a l’editor amb / i la drecera."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Desa aquesta audiència"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Desa aquest filtre"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Cerca"
@@ -18874,6 +19792,7 @@ msgstr "Cerca connexions"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Cerca converses"
 
@@ -18961,6 +19880,7 @@ msgstr "Cerca o salta a…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Cerca persones"
 
@@ -19006,6 +19926,10 @@ msgstr "Cerca assumpte o persona"
 msgid "Search subscribers"
 msgstr "Cerca subscriptors"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Cerca etiquetes"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Cerca equips"
@@ -19035,6 +19959,10 @@ msgstr "Cercant…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Segon secret"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Segons a la pàgina abans que es mostri"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Mira els subscriptors"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Mira el registre"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Mira què respondria l’agent a un client amb el que sap ara."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "punts i coma"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "No s’ha pogut enviar: {reason}"
 msgid "Sending failed."
 msgstr "No s’ha pogut enviar."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "L’enviament falla"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "L’enviament falla des de {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "L'enviament ja ha començat. Posa'l en pausa o cancel·la'l."
@@ -19640,6 +20581,19 @@ msgstr "S'ha enviat 1 missatge des d'aquesta adreça"
 msgid "sent a test"
 msgstr "ha enviat una prova"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Ha enviat una transcripció"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "S'ha enviat la transcripció d'una conversa"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Ha enviat una transcripció a {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Ha enviat un adjunt"
@@ -19663,6 +20617,10 @@ msgstr "Correu enviat"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "enviat a partir d'un dia"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Només s’envia a una adreça que hagin confirmat, i només mentre la safata tingui un canal de correu que pugui enviar."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Configura"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Ha configurat l'inici de sessió únic amb {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Configura l’agent"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Configurant el tenant…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Mostra el text del missatge a la notificació"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Es mostra quan no hi ha text en l’idioma del visitant."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Inicia la sessió"
 
@@ -20223,6 +21189,10 @@ msgstr "Inicia la sessió o crea un compte amb la teva adreça electrònica per 
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Inicia la sessió a {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Inicia la sessió a Freshdesk com a administrador, obre la teva foto de perfil a dalt a la dreta i tria Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Inicia la sessió a Freshdesk com a administrador, obre la teva foto de 
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Inicia la sessió per unir-te al debat"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Inicia la sessió a l'app de Yuva"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Inicia la sessió:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Tanca la sessió a tots els altres llocs…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Tanques la sessió a {device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "sessió iniciada {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Sessió iniciada {created} {via} · última activitat {seen} · es tanca sola el {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Sessió tancada a tota la resta"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Sessió tancada a {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Apps amb sessió iniciada"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Algú ha desat aquest text mentrestant."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Algú ha desat aquest text mentre l’editaves."
 
@@ -20814,6 +21800,8 @@ msgstr "Ordena per aquesta columna"
 msgid "Source"
 msgstr "Origen"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Fonts"
@@ -20851,6 +21839,10 @@ msgstr "SPF passa per a {spfDomain}, no per al domini d'enviament {from}, de man
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF passa per a {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Divideix"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Una conversa s’ha dividit"
@@ -20862,6 +21854,15 @@ msgstr "Divideix per"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Separada d’una altra conversa"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Divideix des d’aquí…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Divideix en una conversa nova"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (port 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Pas {n} de {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Passos"
@@ -21166,6 +22169,10 @@ msgstr "Ha impedit que els assistents i les claus enviïn missatges als clients;
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Ha impedit que les claus i els assistents programin enviaments massius"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Ha aturat l’agent d’IA"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Es desa xifrada i no es torna a mostrar mai, ni tan sols a tu."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Més potent"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Subdomini no trobat"
 msgid "Subject"
 msgstr "Assumpte"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Assumpte (opcional)"
@@ -21435,6 +22448,10 @@ msgstr "pestanyes"
 msgid "Tags"
 msgstr "Etiquetes"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Les etiquetes descriuen persones, com ara VIP o soci. Els clients no les veuen mai."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Membre de l'equip per a {sender}"
 msgid "Team note"
 msgstr "Nota de l'equip"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Només l’equip"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Tauler de l'equip"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Torna a provar"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Prova la connexió"
 
@@ -21672,6 +22695,10 @@ msgstr "Prova enviada. Hauria d'arribar en pocs segons."
 msgid "Testing the connection…"
 msgstr "Provant la connexió…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "S’està provant la clau a {name}. Pot trigar un minut."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Les proves només van als membres de l'espai de treball, com a màxim ci
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "La clau «{name}» és a punt"
 msgid "The {field} filter was refused. {detail}"
 msgstr "S’ha rebutjat el filtre {field}. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "El compte de {name} no té crèdit o ha arribat al límit de despesa"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "L'adreça ha rebotat o s'ha queixat"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "L’adreça a la qual escriuen els clients; el correu que hi arriba cau en aquest canal."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "L’adreça ha de començar per https."
@@ -21774,6 +22809,79 @@ msgstr "L'adreça a la qual escriuen els teus clients. Les converses van a la sa
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "Les adreces que {first} pot triar al camp De."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "L’agent respon als clients només amb el que aquí apareix com a «{told}»."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "L’agent no respon tot sol en aquesta llengua."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "L’agent hi està treballant. Pot trigar un minut."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "L’agent ho pot repetir a qualsevol que t’escrigui."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "L’agent deixa d’utilitzar-lo de seguida."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "S’ha desactivat l’agent."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "L’agent d’IA està aturat fins al {day}. Augmenta el pressupost perquè continuï de seguida."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "L’agent d’IA està aturat: el proveïdor informa d’un problema amb la clau o el compte."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "L’agent d’IA està aturat. Afegeix crèdit o apuja el límit a {name} i després prova la connexió."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "L’agent d’IA està aturat. Dona accés a la clau a {name} i prova-la, o substitueix la clau."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "L’agent d’IA està aturat. Substitueix la clau, o torna-la a provar si l’has arreglada a {name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "L’agent d’IA està escrivint un esborrany…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "L’agent d’IA s’atura a"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "L’agent d’IA s’atura a totes les safates. Més endavant pots tornar a connectar una clau."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "L’agent d’IA funciona amb la teva pròpia clau. El proveïdor et factura directament."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "La resposta no ha superat la comprovació o no es podia utilitzar."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "La resposta no es podia utilitzar"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "La sessió de l'app es tanca de seguida. Per tornar-la a fer servir allà, inicia-hi la sessió de nou."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "L’App Store té ara la versió més antiga {latest}, de manera que de 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "S’ha consultat l’App Store massa sovint. Espera un minut i torna a desar."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "L'app actua com tu, <0>{email}</0>, amb el teu rol i els teus productes."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Les apps amb la sessió iniciada com a tu, com ara Yuva al telèfon, en tots els teus espais de treball. Tanca la sessió de la que hagis perdut o no reconeguis."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "Els navegadors i dispositius en què has iniciat la sessió, vàlids a t
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Els navegadors i dispositius on heu iniciat la sessió. Tanqueu la resta si no en reconeixeu algun."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "El pressupost s’ha acabat pel camí."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "El contacte escriu un missatge"
 msgid "The contact’s language"
 msgstr "La llengua del contacte"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "El nom, l’adreça, les notes i els fitxers del contacte es queden a Yuva. Les adreces electròniques, els números de targeta i els IBAN d’un missatge s’emmascaren."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "La conversa"
@@ -22026,6 +23150,31 @@ msgstr "Les converses es queden on són. Només se suprimeix la vista desada."
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "L'adreça actual deixa de funcionar a l'instant. Actualitzeu tot el que la crida."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "El client ha demanat parlar amb una persona."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "El client encara no ha acceptat l’agent d’IA."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "El client només ha saludat."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "El client només ha donat les gràcies."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "El client llegeix"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "El client només ha enviat fitxers."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "El domini {domain} ha perdut la verificació: falta el registre DNS, per
 msgid "The domain takes no mail"
 msgstr "El domini no accepta correu"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "L’esborrany d’on ve aquest text ja no hi és: s’ha descartat o enviat, o s’ha eliminat un missatge al qual respon. Tria què vols fer amb el seu text abans d’enviar."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "El canal de correu que envia els correus de confirmació i de benvinguda. Necessita un compte SMTP."
@@ -22126,6 +23279,7 @@ msgstr "Els subscriptors per correu de les pàgines d’estat no es llisten aqu�
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Els elements fan servir el xat web del producte, i encara no en té."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "El final ha de ser posterior a l’inici."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Les paraules exactes que van veure al costat de la casella o la signatura."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "L'exportació ha fallat al servidor."
 
@@ -22218,11 +23373,16 @@ msgstr "El fitxer és massa gran."
 msgid "The file was refused."
 msgstr "El fitxer s'ha rebutjat."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "El fitxer superaria els 2 GiB. Trieu una safata o menys dies."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "S'han eliminat les parts del fitxer. Tria un fitxer corregit per pujar."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Els fitxers desapareixen per a tothom."
 
@@ -22394,6 +23554,10 @@ msgstr "El correu d’invitació i el tauler fan servir aquest idioma."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "El fitxer İYS té una fila per subscriptor amb les columnes d'İYS, ONAY per a subscrits i RET per a donats de baixa, perquè els remitents turcs el pugin ells mateixos a İYS. Les subscripcions pendents queden excloses."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "La clau i el pressupost se suprimeixen de seguida. La configuració i els textos dels agents es conserven per quan tornis a connectar."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "La clau i el tipus no es poden canviar després de la creació."
@@ -22402,9 +23566,26 @@ msgstr "La clau i el tipus no es poden canviar després de la creació."
 msgid "The key and the type cannot change later."
 msgstr "La clau i el tipus no es poden canviar després."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "La clau no té accés al model que necessita"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "La clau primer es prova, es desa xifrada i no es torna a mostrar mai."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "La clau deixa de funcionar al final d'aquest dia."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "La clau funciona, però el compte no té crèdit o ha arribat al límit de despesa."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "La clau funciona."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "L'últim dia és anterior al primer."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "L'última comprovació de lliurabilitat ha trobat alguna cosa per arreglar."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "Els últims missatges d’una conversa en què treballa l’agent"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "El membre que triïs en passa a ser el propietari i la llegeix d'ara end
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "No s'ha pogut llegir el missatge"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "El missatge passa a una conversa nova i oberta amb la mateixa persona. Només una fusió el pot tornar."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "La contrasenya es desa xifrada i no es torna a mostrar mai."
 msgid "The password is too long."
 msgstr "La contrasenya és massa llarga."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "La persona ja té 20 etiquetes"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "La persona rep els últims 200 missatges, sense notes, esborranys ni reenviaments."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "la persona no és a cap dels grups permesos"
@@ -22756,6 +23954,10 @@ msgstr "La política és reject: el correu que falla es rebutja."
 msgid "The port must be 1 to 65535."
 msgstr "El port ha d’estar entre 1 i 65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "La clau actual es manté fins que la nova superi la prova. El pressupost i els textos també es conserven."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "La previsualització apareix un cop desat l’esborrany."
@@ -22780,6 +23982,7 @@ msgstr "El producte no es pot canviar després. El secret de signatura es mostra
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "El producte no es pot canviar. Adreça de fins a 2.000 caràcters, descripció de fins a 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "El producte necessita primer un canal de correu que pugui enviar."
@@ -22792,6 +23995,18 @@ msgstr "Els productes que veu la clau. Si no en tries cap, els veu tots."
 msgid "The provider asked to slow down"
 msgstr "El proveïdor ha demanat d'alentir"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "El proveïdor s’ha negat a respondre"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "El proveïdor no ha respost o informa d’un problema amb la clau o el compte."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "El proveïdor no ha respost. Torna-ho a provar."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "el proveïdor no ha completat l'inici de sessió"
@@ -22799,6 +24014,10 @@ msgstr "el proveïdor no ha completat l'inici de sessió"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "el proveïdor no ha verificat l'adreça de correu"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "El proveïdor ha rebutjat aquesta clau."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Els objectius s’apliquen a tots els productes; un producte pot tenir e
 msgid "The team does not cover this inbox"
 msgstr "L'equip no cobreix aquesta safata d'entrada"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Ha de respondre l’equip."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Els membres de l’equip veuen les converses d’aquestes safates."
@@ -23152,6 +24375,10 @@ msgstr "La prova continua anant només als membres que has triat, mai al contact
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "La prova s'ha aturat en un pas."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "El text de la conversa va al proveïdor que has connectat, i cada esborrany costa diners al teu compte d’allà."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "La paperera ha canviat. Ara conté {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "La paperera és buida."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "Els Estats Units i la Unió Europea necessiten la clau d’un projecte creat per a aquella regió i costen un 10 % més."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Ja no hi ha cap aprovació esperant resposta."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "No existeix aquest producte, o no el tens obert"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Encara no hi ha res amb què respondre. Publica un article o afegeix un text que es pugui dir als clients."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Hi havia massa missatges o respostes."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Aquesta adreça s'ha donat de baixa d'aquesta llista. Només la persona 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Això també et treu de tots els espais de treball als quals pertanys. Les teves publicacions es queden, mostrades com d'un lector eliminat."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Aquesta resposta s’ha retingut; el client no la rep:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Aquesta aplicació demana gestionar l'espai de treball, així que no es pot limitar a alguns productes: veu tots els productes que veus tu."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Aquest article ja no està publicat."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Aquest enviament massiu ja no és un esborrany, de manera que no es pot canviar."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Aquest enviament massiu es va eliminar o ja no se’n coneixen els clics. Tria’n un altre o treu la regla."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Aquesta connexió només escriu esborranys"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Aquest contacte encara no té cap adreça de correu."
 
@@ -23632,6 +24884,10 @@ msgstr "aquesta conversa"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Aquesta conversa"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Aquesta conversa no té cap missatge del client per respondre."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Aquest objectiu és un pas d'un embut. Treu-lo primer de l'embut o elimina l'embut."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Aquesta salutació té traduccions, així que no pot quedar buida."
 
@@ -23771,6 +25028,14 @@ msgstr "Aquesta safata ja té una pàgina d’estat."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Aquesta safata demana aquests camps abans de tancar una conversa."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Aquesta safata encara no té agent"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Aquesta safata no té horari d’atenció, així que es considera sempre oberta."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Aquesta safata encara no té cap canal de correu. Afegeix-ne un a la configuració de la safata."
@@ -23802,6 +25067,10 @@ msgstr "Això és un esborrany"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "És superior a la versió de la botiga. Tothom quedaria bloquejat, sense cap versió més nova per actualitzar."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Aquesta és una clau d’administració. Crea una clau d’API normal."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Aquest és l’únic text que queda. Elimina tot l’element."
 msgid "This is their first conversation."
 msgstr "Aquesta és la seva primera conversa."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Aquest és el recompte de Yuva segons els preus de tarifa; el que pagues és la factura de {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Aquesta clau pertany a tota una organització. Introdueix l’ID de l’espai de treball de Claude que vols utilitzar."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Aquesta clau no té accés a {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Aquest membre ja no és a l'espai de treball."
 msgid "This message"
 msgstr "Aquest missatge"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Aquest missatge i tot el que ve després"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Aquest missatge no pot iniciar una conversa nova: s’ha eliminat, o la conversa és un comentari, correu brossa o és a la paperera."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Aquesta migració ha acabat, de manera que no es pot pujar res més. Comença'n una de nova per a un altre fitxer."
@@ -23936,6 +25226,19 @@ msgstr "Aquesta migració no és una migració de Zendesk."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Aquest mes"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "El pressupost d’aquest mes s’ha gastat"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "El pressupost d’aquest mes s’ha gastat. Augmenta’l per continuar."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Aquest avís desapareix quan es torna a enviar un correu o canvia el compte SMTP."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Temps d’espera"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Per a"
 
@@ -24338,6 +25644,14 @@ msgstr "Avui s’inclou fins ara; els dies amb què es compara són complets."
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Clau de token (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Tokens d’entrada"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Tokens de sortida"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Torna-ho a provar d'aquí a uns minuts."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Torna-ho a provar; si continua passant, avisa l'operador d'aquest servidor de Yuva."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Prova-ho"
@@ -24561,12 +25877,14 @@ msgstr "Les tecles de dues lletres es premen una darrere l’altra: primer G, de
 msgid "TXT record"
 msgstr "Registre TXT"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Tipus"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Escriu {name} per confirmar"
@@ -24634,6 +25952,7 @@ msgstr "no lliurable"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "No lliurable"
 
@@ -24666,6 +25985,14 @@ msgstr "A Supported account types, tria personal Microsoft accounts only, per a 
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Amb el límit diari de l'espai de treball, l'enviament triga {days} dies."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Entendre la pregunta"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Entesa com"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Desfés"
@@ -24684,7 +26011,14 @@ msgstr "Únic a l’espai de treball; fins a 64 caràcters."
 msgid "Unit"
 msgstr "Unitat"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Estats Units"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Desconegut"
@@ -24703,6 +26037,10 @@ msgstr "motiu desconegut"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Remitent desconegut"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Noms d’etiqueta desconeguts, ignorats"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Fins demà al matí"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Sense títol"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Puja el logotip"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Pujada de {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "Disponibilitat"
 msgid "Urgent"
 msgstr "Urgent"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Dòlars dels EUA al mes"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Fes servir"
@@ -25113,11 +26458,17 @@ msgstr "Fes servir un color de llançador personalitzat"
 msgid "Use a port from 1 to 65535."
 msgstr "Fes servir un port d'1 a 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Fes servir una audiència desada"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Fes servir un compte independent per als enviaments massius"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Fes servir un nombre enter de {min} a {max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Fes servir una adreça de {domain}."
 msgid "Use an app password"
 msgstr "Fes servir una contrasenya d'aplicació"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Fes servir un altre compte"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Fes servir com a màxim 200 caràcters."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Fes servir com a màxim 500 caràcters."
 
@@ -25189,6 +26541,10 @@ msgstr "Utilitza la llista actual"
 msgid "Use the dark theme"
 msgstr "Fes servir el tema fosc"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Utilitza el centre d’ajuda"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Fes servir el tema clar"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Fes servir l'elecció habitual"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Fes servir la seva versió"
 
@@ -25241,6 +26598,10 @@ msgstr "S'usa per a les converses donades a aquest equip sense membre. Només es
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Es fa servir en l’assignació i en els filtres; la descripció apareix sota el nom a la llista d’equips."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Només s’utilitza en esborranys que un membre llegeix primer."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Nom d'usuari"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Nom d'usuari"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Fa servir contingut només per a l’equip"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "valor"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Valor"
@@ -25412,9 +26778,17 @@ msgstr "Visitants al dia"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Els visitants poden xatejar sense un testimoni d'identitat del teu backend."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Els visitants poden enviar-se la conversa per correu"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Els visitants no es poden subscriure fins que activis els avisos per correu a la configuració de la pàgina."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Els visitants ja no el veuran. Les converses que va iniciar conserven els seus missatges."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Els visitants es subscriuen a la pàgina i reben un correu quan canvia u
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Visitants d’avui"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Els visitants que tenen un idioma que no surt aquí veuen la salutació de dalt."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Què és {0}, per al teu equip; els clients no ho veuen."
 msgid "What {first} sees and manages."
 msgstr "El que {first} veu i gestiona."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "El que llegeix un client quan l’agent passa la conversa a l’equip."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Què es pot trencar?"
@@ -25831,6 +27213,10 @@ msgstr "Què passa amb les persones"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Novetats d'octubre"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Què s’envia a {name}, amb el teu propi compte"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Quan un company escriu @ i el teu nom en una nota, la nota apareix aquí
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Quan un correu de tiquet no arriba mai al client."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Quan és tancat"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Quan arriben les converses"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Quan han acceptat?"
@@ -26025,6 +27420,10 @@ msgstr "Quan cau"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Quan s'assigna a un equip del qual formo part i no hi ha ningú assignat."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Quan no hi ha ningú disponible, es demana una adreça als usuaris sense sessió iniciada perquè els arribin les respostes. Cal un canal de correu al producte."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "On comencen i acaben un dia i una setmana als informes; tots els membres
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "On i quan han acceptat aquestes persones?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "On Claude processa les peticions es defineix al teu espai de treball de Claude. Només EUA hi costa un 10 % més."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Qui sap que un objectiu està a punt de vèncer o s’ha incomplert ment
 msgid "Who is it for?"
 msgstr "Per a qui és?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "A qui es pot dir"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Qui la llegeix?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Per què aquesta resposta"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (Excel occidental)"
@@ -26342,7 +27755,12 @@ msgstr "Amb una conversa oberta · {waiting}"
 msgid "with attachments"
 msgstr "amb adjunts"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Amb els esborranys activats, l’agent escriu una resposta per a cada missatge de client pendent. Un membre la llegeix i l’envia; els clients no veuen res de l’agent."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "amb notes internes"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Funciona mentre el tauler és obert en aquesta pestanya; independent de les notificacions push."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Espai de treball"
@@ -26479,9 +27898,18 @@ msgstr "Espai de treball, últims {days} dies"
 msgid "Workspaces"
 msgstr "Espais de treball"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Tot el món"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Escriu"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Escriu una salutació o elimina aquest idioma."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Escriu una resposta a {first}, es mostra quan torni"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Escriu un assumpte de com a màxim 300 caràcters."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Escriu un text o elimina aquest idioma."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Escriu missatges i esborranys"
 msgid "Write notes"
 msgstr "Escriu notes"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Escriure la resposta"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Escriu la resposta automàtica o desactiva-la."
@@ -26592,6 +28029,11 @@ msgstr "Escriure @{shown} en una nota avisa tots els membres de l’equip."
 msgid "Written by"
 msgstr "Escrit per"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Resposta incorrecta"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "ha escrit"
@@ -26617,6 +28059,7 @@ msgstr "Ha escrit: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Sí"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "T’han convidat a l’espai de treball {workspace} a Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "No ets membre de cap espai de treball, de manera que no hi ha res a connectar."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Pots tancar aquesta pàgina; la importació continua des d’on és a la llista d’Importacions."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Pots tancar aquesta pestanya i tornar a l’app."
 
@@ -26760,6 +28204,10 @@ msgstr "Només pots tornar a unir-te a un espai de treball que deixes si et conv
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "El pots restaurar des de la paperera durant 30 dies; després s'elimina per sempre amb els missatges i fitxers."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Pots tancar la sessió de l'app en qualsevol moment a Configuració, a Perfil."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Ho diuen les teves instruccions."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Les teves instruccions i els articles i textos amb què respon"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "La vostra tasca crida Yuva a intervals regulars. Una crida que falta fa caure el monitor."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "La teva resposta a {first} no s'ha enviat. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "El teu rol en aquest espai de treball no pot donar cap de l'accés que demana aquesta aplicació."
 
@@ -27180,6 +28637,10 @@ msgstr "El teu compte de Yuva"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva també la prova tot sol cada 30 minuts durant 3 dies."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

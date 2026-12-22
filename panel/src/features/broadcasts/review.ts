@@ -4,7 +4,17 @@ import { designLink } from "@/features/designs/designQueries"
 import { missing, versions } from "@/features/designs/versions"
 import type { Broadcast, BroadcastReviewItem, BroadcastReviewKey, BroadcastReviewStatus } from "@/lib/api"
 
-export type Spot = "trigger" | "sender" | "audience" | "content" | "options" | "pace" | "hours" | "test" | "approval"
+export type Spot =
+  | "trigger"
+  | "sender"
+  | "audience"
+  | "content"
+  | "options"
+  | "pace"
+  | "hours"
+  | "test"
+  | "approval"
+  | `rule-${number}`
 
 export type Fix = { spot: Spot } | { to: string }
 
@@ -16,6 +26,7 @@ const ORDER: BroadcastReviewKey[] = [
   "sender_ready",
   "deliverability",
   "audience_nonempty",
+  "audience_rules",
   "design",
   "subject",
   "translations",
@@ -31,8 +42,8 @@ const ORDER: BroadcastReviewKey[] = [
   "test_sent",
 ]
 
-export function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | null {
-  switch (key) {
+export function fixOf(b: Broadcast, item: BroadcastReviewItem, doc?: Doc): Fix | null {
+  switch (item.key) {
     case "sender_identity":
       return { to: `/settings/inboxes/${b.inbox_id}` }
     case "trigger":
@@ -49,6 +60,10 @@ export function fixOf(b: Broadcast, key: BroadcastReviewKey, doc?: Doc): Fix | n
       return null
     case "audience_nonempty":
       return { spot: "audience" }
+    case "audience_rules": {
+      const rule = Number(/^rule (\d+) /.exec(item.detail ?? "")?.[1])
+      return { spot: rule ? `rule-${rule}` : "audience" }
+    }
     case "design":
     case "subject":
       return { spot: "content" }
@@ -88,6 +103,7 @@ export const PART_OF: Partial<Record<BroadcastReviewKey, Part>> = {
   deliverability: "sender",
   ses_tenant: "sender",
   audience_nonempty: "audience",
+  audience_rules: "audience",
   trigger: "audience",
   basis: "audience",
   design: "content",

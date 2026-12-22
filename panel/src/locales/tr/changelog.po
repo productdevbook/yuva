@@ -65,6 +65,10 @@ msgstr "Değişiklik günlüğü silindi"
 msgid "Choose a picture"
 msgstr "Görsel seç"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Bu gelen kutusunun, kayıt sayfası açık ve gönderim yapabilen bir kanalı olan herkese açık bir listesini seçin."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Filtreleri temizle"
@@ -237,6 +241,10 @@ msgstr "Yeni"
 msgid "New post"
 msgstr "Yeni yazı"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Bu gelen kutusunun kayıt sayfası olan bir listesi henüz yok."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Eşleşen yazı yok."
@@ -248,6 +256,10 @@ msgstr "Henüz bir şey anlatılmadı"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Bir ile üç arasında etiket."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Listeleri aç"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Durum"
 msgid "Submit draft"
 msgstr "Taslağı gönder"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "E-posta ile abone olma listesi"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Abone: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Zamanlayan API anahtarı iptal edildi."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Zamanlayan üye artık yayınlayamayabilir."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Herkese açık sayfalar bağlantıyı gizliyor: bu listenin kayıt sayfası şu anda kullanılamıyor."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Herkese açık sayfalar bu listenin kayıt sayfasına bağlantı verir."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

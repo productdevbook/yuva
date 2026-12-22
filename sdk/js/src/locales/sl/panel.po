@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Slabo"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -81,6 +82,10 @@ msgstr "Spremembe in novice"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Klepet trenutno ni na voljo."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Potrdite v svoji e-pošti"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Vašega e-poštnega naslova ni bilo mogoče shraniti. Poskusite znova."
 msgid "Could not send your rating. Try again."
 msgstr "Vaše ocene ni bilo mogoče poslati. Poskusite znova."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Pošiljanje ni uspelo. Poskusite znova."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Zmanjšana zmogljivost"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Opusti"
 
@@ -146,6 +157,7 @@ msgstr "Spustite datoteke, da jih priložite"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "E-poštni naslov"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "E-poštni naslov (neobvezno)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Pošlji mi ta pogovor po e-pošti"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Vnesite veljaven e-poštni naslov."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Več od ekipe"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Več možnosti"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Utišaj zvok odgovorov"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nov pogovor"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Novo sporočilo"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Prebrano"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Pošlji"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Pošljite nam sporočilo in odgovorili vam bomo tukaj."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Pošiljanje …"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Poslano"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Poslano na {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Datoteka je prevelika."
 msgid "These might help"
 msgstr "To bi lahko pomagalo"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Ta naslov ne more prejemati pošte"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Ta pogovor ni več na voljo."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Preveč poskusov. Počakajte trenutek in poskusite znova."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Poskusi znova"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Poskusite znova pozneje"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Poslali smo jo znova."
 msgid "We'll reply as soon as we can"
 msgstr "Odgovorili bomo, takoj ko bo mogoče"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Trenutno nas ni"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Ni nas. Vrnitev: {date} ob {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Ni nas. Vrnitev: {weekday} ob {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Ni nas. Vrnemo se danes ob {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Ni nas. Vrnemo se jutri ob {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

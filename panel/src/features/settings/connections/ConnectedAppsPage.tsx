@@ -57,6 +57,7 @@ function GrantRow({ g, onRevoke }: { g: OAuthGrant; onRevoke: () => void }) {
       title={name}
       text={
         <>
+          {g.device_name && g.device_name !== name && `${g.device_name} · `}
           {canManage && `${who} · `}
           {g.resource === "mcp" ? <Trans>MCP only</Trans> : <Trans>Full API</Trans>}
           {" · "}
@@ -96,8 +97,10 @@ export function ConnectedAppsPage() {
   const grants = useGrants()
   const revoke = useRevokeGrant()
   const [confirm, dialog] = useConfirm()
-  const count = grants.data?.length ?? 0
-  const requests = (grants.data ?? []).reduce((n, g) => n + g.requests_this_month, 0)
+  const assistants = (grants.data ?? []).filter((g) => !g.device_name)
+  const total = grants.data?.length ?? 0
+  const count = assistants.length
+  const requests = assistants.reduce((n, g) => n + g.requests_this_month, 0)
   return (
     <SettingsPage
       part="connected-apps"
@@ -106,7 +109,7 @@ export function ConnectedAppsPage() {
           Assistants work in Yuva as the member who connected them, with only the access that member approved.
         </Trans>
       }
-      meta={count > 0 && <Badge variant="outline">{count}</Badge>}
+      meta={total > 0 && <Badge variant="outline">{total}</Badge>}
     >
       {count > 0 && (
         <Lead>
@@ -138,7 +141,11 @@ export function ConnectedAppsPage() {
               text={<Trans>Owners and admins see and revoke everyone’s connections; members see only their own.</Trans>}
               rows={
                 <div role="list" aria-label={t`Connections`} className="border-t">
-                  <SearchRows items={rows} text={(g) => g.client.name} label={t`Search connections`}>
+                  <SearchRows
+                    items={rows}
+                    text={(g) => `${g.client.name} ${g.device_name ?? ""}`}
+                    label={t`Search connections`}
+                  >
                     {(shown) =>
                       shown.map((g) => {
                         const name = g.client.name

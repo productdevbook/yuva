@@ -193,6 +193,10 @@ msgstr "顧客が問い合わせる前に読む記事です。"
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "顧客が問い合わせる前に読む記事です。まだ何も公開されていません。"
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "「いいえ」の後に足りなかった点を尋ねる"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "ベル"
@@ -272,6 +276,15 @@ msgstr "コレクション"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "コレクションは記事をまとめ、訪問者が閲覧しやすくします。記事はコレクションなしでも置けます。"
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "コメント"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "コメント: {shown}。受信トレイで開く"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "コレクションを作成"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "ヘルプセンターを作成"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "公開すると、お客様は公開ページ、ウィジェット、アプリでこの記事を見つけられます。"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "お客様はこの記事を見られなくなります。"
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "すべての検索で結果が見つかりました。"
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "すべての翻訳、そのリビジョンとカウンターが削除されます。"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "全員"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "パスワードをリセットするには?"
 msgid "Icon"
 msgstr "アイコン"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "画像のアドレスは推測できませんが、非公開ではありません。アドレスを知っている人は画像を開けます。"
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "インポート"
@@ -518,6 +547,11 @@ msgstr "過去 30 日間に投票した読者の {share} が役に立ったと�
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "親"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "内部"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "ロゴ URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "メール"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "一般公開にする"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "1 行に 1 パス。チャットウィジェットは、そこでこの�
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "役に立ったと答えた読者は {0} だけです。読者は読んだ直後に問い合わせています。"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "チームだけにしますか？"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "この受信トレイを見られるチームメンバーだけが読めます。お客様には送れません。"
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "サイトを開く"
@@ -702,6 +748,10 @@ msgstr "サイトを開く"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "全員に公開しますか？"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "プラグ"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "記事のプレビュー"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "一般公開"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "一般公開と内部"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "閲覧のみ、会話なし"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "変更を公開するまで、読者には公開版が表示されます。"
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "「いいえ」と答えた読者はコメントを書けます。フィードバックとして受信トレイに届きます。"
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "ページで提案"
 msgid "Team"
 msgstr "チーム"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "チームのみ"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "下書きは公開版と同じです。"
@@ -961,9 +1027,17 @@ msgstr "この移行の読み取り専用サインインを再利用します。
 msgid "This article"
 msgstr "この記事"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "この記事は公開済みのため、公開権限のあるメンバーだけが変更できます。"
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "この記事は長すぎて、ここでは比較できません。"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "この記事は一般公開になります。"
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "読者の行動"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "訪問者が読んでいる内容"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "閲覧できる人"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

@@ -65,6 +65,10 @@ msgstr "Jurnal de modificări șters"
 msgid "Choose a picture"
 msgstr "Alege o imagine"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Alege o listă publică din această căsuță care are pagina de înscriere activată și un canal care poate trimite."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Șterge filtrele"
@@ -237,6 +241,10 @@ msgstr "Nou"
 msgid "New post"
 msgstr "Postare nouă"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Nicio listă din această căsuță nu are încă o pagină de înscriere."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Nicio postare nu se potrivește."
@@ -248,6 +256,10 @@ msgstr "Încă nimic comunicat"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "De la una la trei etichete."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Deschide listele"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Stare"
 msgid "Submit draft"
 msgstr "Trimite ciorna"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Listă pentru abonare prin e-mail"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Abonați: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Cheia API care a programat-o a fost revocată."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Membrul care a programat-o poate nu mai are dreptul să publice."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Paginile publice ascund linkul: pagina de înscriere a acestei liste nu este disponibilă acum."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Paginile publice trimit la pagina de înscriere a acestei liste."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

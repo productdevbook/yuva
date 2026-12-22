@@ -7,10 +7,18 @@ import { downloadReport, useReportZone, type ReportQuery } from "@/features/repo
 import { useErrorText } from "@/lib/errors"
 import { toast } from "@/lib/toast"
 
-export function Download({ query, disabled }: { query: ReportQuery; disabled?: boolean }) {
+export function Download({
+  query,
+  disabled,
+  download = downloadReport,
+}: {
+  query: ReportQuery
+  disabled?: boolean
+  download?: typeof downloadReport
+}) {
   const errorText = useErrorText()
   const zone = useReportZone()
-  const save = useMutation({ mutationFn: () => downloadReport(query, zone), onError: (e) => toast(errorText(e)) })
+  const save = useMutation({ mutationFn: () => download(query, zone), onError: (e) => toast(errorText(e)) })
   return (
     <Button
       variant="outline"

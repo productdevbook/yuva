@@ -65,6 +65,10 @@ msgstr "Đã xóa nhật ký thay đổi"
 msgid "Choose a picture"
 msgstr "Chọn ảnh"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Hãy chọn một danh sách công khai của hộp thư này đã bật trang đăng ký và có kênh gửi được."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Xóa bộ lọc"
@@ -237,6 +241,10 @@ msgstr "Mới"
 msgid "New post"
 msgstr "Bài viết mới"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Chưa có danh sách nào của hộp thư này có trang đăng ký."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Không có bài đăng nào khớp."
@@ -248,6 +256,10 @@ msgstr "Chưa thông báo gì"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Từ một đến ba nhãn."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Mở danh sách"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Trạng thái"
 msgid "Submit draft"
 msgstr "Gửi bản nháp"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Danh sách đăng ký qua email"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Người đăng ký: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "Khóa API đã lên lịch cho mục này đã bị thu hồi."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Thành viên đã lên lịch có thể không còn quyền xuất bản."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "Các trang công khai ẩn liên kết: trang đăng ký của danh sách này hiện không dùng được."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "Các trang công khai liên kết đến trang đăng ký của danh sách này."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

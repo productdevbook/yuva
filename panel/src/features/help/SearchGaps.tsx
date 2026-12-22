@@ -9,6 +9,7 @@ import { SettingsPart } from "@/components/SettingsPart"
 import { Stats } from "@/components/Stats"
 import { Button } from "@/components/ui/button"
 import { useHelpReport } from "@/features/help/centerQueries"
+import { CommentsLink } from "@/features/help/CommentsLink"
 import { useGo } from "@/features/public/useGo"
 import { useAddress } from "@/hooks/use-address"
 import type { HelpCenter, HelpReportArticle } from "@/lib/api"
@@ -63,6 +64,11 @@ function ReadArticles({
             const votes = a.helpful_up + a.helpful_down
             return votes > 0 && percent.format(a.helpful_up / votes)
           },
+        },
+        {
+          key: "comments",
+          head: t`Comments`,
+          cell: (a) => <CommentsLink articleId={a.article_id} count={a.comments} />,
         },
         { key: "chats", head: t`Chats started`, from: "md", cell: (a) => number.format(a.conversations) },
         { key: "sent", head: t`Sent`, from: "md", cell: (a) => number.format(a.sent) },

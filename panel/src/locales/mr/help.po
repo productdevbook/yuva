@@ -193,6 +193,10 @@ msgstr "ग्राहक तुम्हाला लिहिण्याप�
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "ग्राहक तुम्हाला लिहिण्यापूर्वी वाचतात ते लेख. अजून काहीही सार्वजनिक नाही."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "“नाही” नंतर काय कमी होते ते विचारा"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "घंटा"
@@ -272,6 +276,15 @@ msgstr "संग्रह"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "संग्रह लेखांना गटात ठेवतात जेणेकरून अभ्यागत ब्राउझ करू शकतात. लेख संग्रहाशिवायही राहू शकतात."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "टिप्पण्या"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "टिप्पण्या: {shown}. इनबॉक्समध्ये उघडा"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "संग्रह तयार करा"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "मदत केंद्र तयार करा"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "प्रकाशित झाल्यावर ग्राहकांना तो सार्वजनिक पेजवर, विजेटमध्ये आणि तुमच्या ॲपमध्ये सापडतो."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "ग्राहकांना हा लेख आता दिसणार नाही."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "प्रत्येक शोधात काहीतरी साप
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "सर्व भाषांतरे, त्यांच्या सुधारणा आणि काउंटर हटतात."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "सर्वजण"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "मी माझा पासवर्ड कसा रीसेट क�
 msgid "Icon"
 msgstr "चिन्ह"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "इमेजचे पत्ते ओळखता येत नाहीत, पण ते खाजगी नाहीत: ज्याच्याकडे पत्ता आहे तो इमेज उघडू शकतो."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "इंपोर्ट"
@@ -518,6 +547,11 @@ msgstr "गेल्या 30 दिवसांत मत दिलेल्य
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "च्या आत"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "अंतर्गत"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "लोगो URL"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "मेल"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "सार्वजनिक करा"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "प्रत्येक ओळीत एक पाथ. चॅट वि
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "फक्त {0} वाचकांना ते उपयुक्त वाटले. वाचकांनी ते वाचल्यानंतर लगेच तुम्हाला लिहिले."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "फक्त तुमच्या टीमसाठी?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "हा इनबॉक्स पाहणारे सहकारीच तो वाचतात. तो ग्राहकाला पाठवता येत नाही."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "साइट उघडा"
@@ -702,6 +748,10 @@ msgstr "साइट उघडा"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "सर्वांसाठी खुला करायचा?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "प्लग"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "लेखाचे पूर्वावलोकन"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "सार्वजनिक"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "सार्वजनिक आणि अंतर्गत"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "वाचले, संभाषण नाही"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "तुम्ही बदल प्रकाशित करेपर्यंत वाचकांना प्रकाशित प्रत दिसते."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "“नाही” असे उत्तर देणारे वाचक टिप्पणी लिहू शकतात. ती इनबॉक्समध्ये फीडबॅक म्हणून येते."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "पेजवर सुचवा"
 msgid "Team"
 msgstr "संघ"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "फक्त टीम"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "मसुदा प्रकाशित प्रतीसारखाच आहे."
@@ -961,9 +1027,17 @@ msgstr "या मायग्रेशनचे फक्त-वाचन स�
 msgid "This article"
 msgstr "हा लेख"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "हा लेख प्रकाशित आहे, त्यामुळे प्रकाशित करू शकणारे सदस्यच हे बदलू शकतात."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "हा लेख येथे तुलना करण्यासाठी खूप मोठा आहे."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "हा लेख सार्वजनिक होईल."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "वाचकांनी काय केले"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "अभ्यागत काय वाचतात"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "हे कोण वाचू शकते"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

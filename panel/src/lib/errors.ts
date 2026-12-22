@@ -54,6 +54,8 @@ export function useErrorText() {
       const max = formatBytes(MAX_MAIL_BYTES, i18n.locale)
       return t`The files are larger than the ${max} a mail can carry. Remove some of them to send it.`
     }
+    if (err.code === "saved_file_gone")
+      return t`A saved file no longer exists. Remove it, then insert the reply or macro again.`
     if (err.code === "no_recipient") return t`There is no address to send this to. Enter one under To.`
     if (err.code === "not_failed") return t`This mail is already on its way, so it was not sent a second time.`
     if (err.code === "not_retryable")
@@ -168,6 +170,8 @@ export function useErrorText() {
     if (err.code === "already_started") return t`Sending has already started. Pause or cancel it instead.`
     if (err.code === "invalid_state") return t`The broadcast changed in the meantime. Look at its state and try again.`
     if (err.code === "audience_too_large") return t`A broadcast can go to at most 1,000,000 recipients.`
+    if (err.code === "click_rule_invalid")
+      return t`A rule uses a broadcast that was deleted or sent without click tracking. Pick another one.`
     if (err.code === "limit_reached") return t`This workspace has as many broadcasts as allowed. Delete old ones first.`
     if (err.code === "attestation_required")
       return t`Confirm that everyone in the file agreed, and write where and when they did.`

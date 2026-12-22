@@ -193,6 +193,10 @@ msgstr "Članki, ki jih stranke preberejo, preden vam pišejo."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Članki, ki jih stranke preberejo, preden vam pišejo. Zaenkrat ni nič javno."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Po »ne« vprašaj, kaj je manjkalo"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Zvonec"
@@ -272,6 +276,15 @@ msgstr "Zbirke"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Zbirke združujejo članke, da jih obiskovalci lahko brskajo. Članki so lahko tudi brez zbirke."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Komentarji"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Komentarji: {shown}. Odpri jih v nabiralniku"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Ustvari zbirko"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Ustvari center za pomoč"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Po objavi ga stranke najdejo na javni strani, v pripomočku in v vaši aplikaciji."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Stranke tega članka ne bodo več videle."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Vsako iskanje je nekaj našlo."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Vsi prevodi, njihove revizije in števci se izbrišejo."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Vsi"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Kako ponastavim geslo?"
 msgid "Icon"
 msgstr "Ikona"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Naslovov slik ni mogoče uganiti, vendar niso zasebni: kdor ima naslov, lahko odpre sliko."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Uvozi"
@@ -518,6 +547,11 @@ msgstr "V zadnjih 30 dneh se je {share} bralcev, ki so glasovali, zdelo uporabno
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Znotraj"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Notranje"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL logotipa"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Pošta"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Naredi javno"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Ena pot na vrstico. Klepetalni pripomoček tam predlaga ta članek."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Le {0} bralcev se je zdelo to uporabno. Bralci so vam napisali takoj po branju."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Samo za vašo ekipo?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Berejo ga samo sodelavci, ki vidijo ta nabiralnik. Stranki ga ni mogoče poslati."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Odpri spletno mesto"
@@ -702,6 +748,10 @@ msgstr "Odpri spletno mesto"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Odpreti vsem?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Vtič"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Predogled članka"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Javno"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Javno in notranje"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Prebrano, brez pogovora"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Bralci vidijo objavljeno kopijo, dokler ne objavite sprememb."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Bralci, ki odgovorijo »ne«, lahko napišejo komentar. V nabiralnik prispe kot povratna informacija."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Predlagaj na straneh"
 msgid "Team"
 msgstr "Ekipa"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Samo ekipa"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Osnutek je enak objavljeni kopiji."
@@ -961,9 +1027,17 @@ msgstr "Prijava samo za branje te selitve se uporabi znova."
 msgid "This article"
 msgstr "Ta članek"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Ta članek je objavljen, zato lahko to spremenijo samo člani, ki smejo objavljati."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Ta članek je predolg za primerjavo tukaj."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Ta članek bo postal javen."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Kaj so bralci počeli"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Kaj obiskovalci preberejo"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Kdo lahko to bere"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

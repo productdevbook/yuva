@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Không thể tải. Hãy thử lại."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Không thể gửi. Hãy thử lại."
@@ -88,6 +89,10 @@ msgstr "Hiệu suất suy giảm"
 msgid "Describe your idea"
 msgstr "Mô tả ý tưởng của bạn"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Đừng ghi mật khẩu hoặc số thẻ."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Ngừng hoạt động"
 msgid "E-mail address"
 msgstr "Địa chỉ email"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Nhập địa chỉ email hợp lệ."
@@ -289,6 +295,10 @@ msgstr "Đã lên lịch"
 msgid "Search for help"
 msgstr "Tìm trợ giúp"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Gửi"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Gửi phản hồi"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Gửi ý tưởng"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Đang gửi…"
@@ -346,6 +357,10 @@ msgstr "Nhóm"
 msgid "Tell us more"
 msgstr "Cho chúng tôi biết thêm"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Cảm ơn bạn. Đội ngũ sẽ đọc."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "Đánh dấu vào ô để đồng ý."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Đã xảy ra chuyện gì và bạn mong đợi điều gì?"
 msgid "What is it about"
 msgstr "Về vấn đề gì?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Còn thiếu điều gì?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Điều gì sẽ giúp nó tốt hơn cho bạn?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Có"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Có vẻ bạn đang ngoại tuyến."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "Email của bạn, nếu muốn được trả lời"

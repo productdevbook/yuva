@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "悪い"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -81,6 +82,10 @@ msgstr "変更とお知らせ"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "現在チャットはご利用いただけません。"
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "メールを開いて確認してください"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "メールアドレスを保存できませんでした。もう一度お
 msgid "Could not send your rating. Try again."
 msgstr "評価を送信できませんでした。もう一度お試しください。"
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "送信できませんでした。もう一度お試しください。"
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "パフォーマンス低下"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "閉じる"
 
@@ -146,6 +157,7 @@ msgstr "ファイルをドロップして添付"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "メールアドレス"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "メールアドレス(任意)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "この会話をメールで受け取る"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "有効なメールアドレスを入力してください。"
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "チームからのお知らせ"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "その他のオプション"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "返信の通知音をミュート"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "新しい会話"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "新着メッセージ"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "既読"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "送信"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "メッセージをお送りください。こちらでご返信します。"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "送信中…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "送信済み"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "{address} に送信しました"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "ファイルが大きすぎます。"
 msgid "These might help"
 msgstr "こちらの記事が役立つかもしれません"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "このアドレスはメールを受信できません"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "この会話は利用できなくなりました。"
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "試行回数が多すぎます。しばらく待ってから、もう一度お試しください。"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "再試行"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "後でもう一度お試しください"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "もう一度送信しました。"
 msgid "We'll reply as soon as we can"
 msgstr "できるだけ早く返信します"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "現在不在です"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "現在不在です。{date}の{time}に戻ります"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "現在不在です。{weekday}の{time}に戻ります"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "現在不在です。本日{time}に戻ります"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "現在不在です。明日{time}に戻ります"
 
 #: src/panel/home.ts
 msgid "What's new"

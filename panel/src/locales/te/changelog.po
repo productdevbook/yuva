@@ -65,6 +65,10 @@ msgstr "చేంజ్‌లాగ్ తొలగించబడింది"
 msgid "Choose a picture"
 msgstr "చిత్రాన్ని ఎంచుకోండి"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "సైన్-అప్ పేజీ ఆన్‌లో ఉండి, పంపగల ఛానెల్ ఉన్న ఈ ఇన్‌బాక్స్ పబ్లిక్ లిస్ట్‌ను ఎంచుకోండి."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ఫిల్టర్‌లను క్లియర్ చేయండి"
@@ -237,6 +241,10 @@ msgstr "కొత్త"
 msgid "New post"
 msgstr "కొత్త పోస్ట్"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "ఈ ఇన్‌బాక్స్‌లోని ఏ లిస్ట్‌కూ ఇంకా సైన్-అప్ పేజీ లేదు."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "సరిపోయే పోస్ట్ లేదు."
@@ -248,6 +256,10 @@ msgstr "ఇంకా ఎవరికీ చెప్పలేదు"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "ఒకటి నుండి మూడు లేబుల్‌లు."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "లిస్ట్‌లను తెరవండి"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "స్థితి"
 msgid "Submit draft"
 msgstr "చిత్తుప్రతిని సమర్పించు"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "ఇమెయిల్ ద్వారా సబ్‌స్క్రైబ్ చేసే లిస్ట్"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "సభ్యులు: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "దీన్ని షెడ్యూల్ చేసిన API కీ �
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "దీన్ని షెడ్యూల్ చేసిన సభ్యుడు ఇకపై ప్రచురించలేకపోవచ్చు."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "పబ్లిక్ పేజీలు లింక్‌ను దాచిపెడతాయి: ఈ లిస్ట్ సైన్-అప్ పేజీ ఇప్పుడు అందుబాటులో లేదు."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "పబ్లిక్ పేజీలు ఈ లిస్ట్ సైన్-అప్ పేజీకి లింక్ చేస్తాయి."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

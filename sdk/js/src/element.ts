@@ -22,9 +22,14 @@ import {
   type LauncherStyle,
   type PanelController,
   type PanelModule,
+  type ProactiveController,
+  type ProactiveMessage,
+  type ProactiveModule,
   type Rating,
   type ClientInfo,
 } from "./types"
+
+type ClientInbox = components["schemas"]["ClientInbox"]
 
 const dark = `
     --yuva-bg: #09090b;
@@ -179,6 +184,7 @@ export class YuvaChatElement extends HTMLElement {
     "client-info",
   ]
   static loadPanel: () => Promise<PanelModule>
+  static loadProactive: () => Promise<ProactiveModule>
 
   #root: ShadowRoot
   #launcher: HTMLButtonElement | null = null
@@ -187,6 +193,12 @@ export class YuvaChatElement extends HTMLElement {
   #aside = document.createElement("div")
   #mounted: Promise<PanelController> | null = null
   #controller: Promise<PanelController> | null = null
+  #chat: PanelController | null = null
+  #proactive: ProactiveController | null = null
+  #proactiveBoot = 0
+  #settings: ClientInbox | null = null
+  #settingsAt = 0
+  #settingsLocale = ""
   #messages: Messages = {}
   #open = false
   #unread = 0
@@ -234,12 +246,14 @@ export class YuvaChatElement extends HTMLElement {
 
   setIdentityToken(source: IdentityTokenSource | null): void {
     this.#identity = source
+    this.#proactive?.identityChanged()
     if (this.#controller) void this.#controller.then((controller) => controller.identityChanged())
   }
 
   async signOut(): Promise<void> {
     this.#identity = null
     this.removeAttribute("identity-token")
+    this.#proactive?.identityChanged()
     if (this.channel) clearTab(this.channel)
     if (this.#controller) await (await this.#controller).signOut()
   }
@@ -258,6 +272,12 @@ export class YuvaChatElement extends HTMLElement {
     await this.open()
     if (!this.#open) return
     await (await this.#ensureController()).compose(options?.text)
+  }
+
+  async #answer(message: ProactiveMessage): Promise<void> {
+    await this.open()
+    if (!this.#open) return
+    await (await this.#ensureController()).answer?.(message)
   }
 
   connectedCallback(): void {
@@ -283,17 +303,22 @@ export class YuvaChatElement extends HTMLElement {
     else setTimeout(idle, 1000)
   }
 
-  #styleLauncher(channel: string): void {
-    fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, {
+  async #readSettings(channel: string): Promise<ClientInbox | null> {
+    const response = await fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, {
       credentials: "omit",
       headers: { "Accept-Language": this.locale },
     })
-      .then((response) => {
-        if (response.status === 403 || response.status === 404) this.#refuse()
-        return response.ok ? (response.json() as Promise<components["schemas"]["ClientInbox"]>) : null
-      })
+    if (response.status === 403 || response.status === 404) this.#refuse()
+    const inbox = response.ok ? ((await response.json()) as ClientInbox) : null
+    return this.channel === channel ? inbox : null
+  }
+
+  #styleLauncher(channel: string): void {
+    const { locale } = this
+    this.#readSettings(channel)
       .then((inbox) => {
-        if (!inbox || this.channel !== channel || this.#controller) return
+        if (!inbox || this.#controller) return
+        this.#setSettings(inbox, locale)
         const launcher = launcherOf(inbox)
         this.#applyLauncher(launcher)
         writeStored(channel, { ...readStored(channel), launcher })
@@ -315,7 +340,57 @@ export class YuvaChatElement extends HTMLElement {
     this.#dropController()
   }
 
+  #setSettings(inbox: ClientInbox, locale = this.locale): void {
+    this.#settings = inbox
+    this.#settingsAt = Date.now()
+    this.#settingsLocale = locale
+    this.#offerProactive()
+  }
+
+  #offerProactive(): void {
+    const inbox = this.#settings
+    if (!inbox) return
+    const { channel, locale } = this
+    if (this.#proactive) return this.#proactive.settings(inbox, locale === this.#settingsLocale ? this.#settingsAt : 0)
+    const boot = this.#boots
+    if (!channel || !this.#launcher || !inbox.chat.proactive_messages?.length || this.#proactiveBoot === boot) return
+    this.#proactiveBoot = boot
+    YuvaChatElement.loadProactive()
+      .then(({ Proactive }) => {
+        if (this.#boots !== boot) return
+        this.#proactive = new Proactive({
+          aside: this.#aside,
+          config: () => this.#config(),
+          signedIn: async () => !!(await this.#identityToken()),
+          isOpen: () => this.#open,
+          quiet: () => this.#quiet(channel),
+          readSettings: () => this.#readSettings(channel),
+          answer: (message) => void this.#answer(message),
+        })
+        this.#offerProactive()
+      })
+      .catch(() => {
+        if (this.#boots === boot) this.#proactiveBoot = 0
+      })
+  }
+
+  #quiet(channel: string): boolean {
+    if (this.#controller) return !!this.#chat?.quiet?.()
+    if (!readStored(channel).session) return true
+    void this.#ensureController()
+    return false
+  }
+
+  async #identityToken(): Promise<string | null> {
+    return this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token")
+  }
+
   #dropController(): void {
+    this.#boots++
+    this.#proactive?.destroy()
+    this.#proactive = null
+    this.#settings = null
+    this.#chat = null
     const mounted = this.#mounted
     this.#mounted = null
     this.#controller = null
@@ -329,6 +404,7 @@ export class YuvaChatElement extends HTMLElement {
       return
     }
     if (name === "identity-token") {
+      this.#proactive?.identityChanged()
       if (this.#controller) void this.#controller.then((controller) => controller.identityChanged())
       return
     }
@@ -339,8 +415,13 @@ export class YuvaChatElement extends HTMLElement {
       this.#boot()
       return
     }
-    if (name === "launcher") return this.#placeLauncher()
+    if (name === "launcher") {
+      this.#placeLauncher()
+      this.#offerProactive()
+      return
+    }
     this.#render()
+    this.#proactive?.update()
     if (this.#controller) void this.#controller.then((controller) => controller.update())
   }
 
@@ -354,6 +435,7 @@ export class YuvaChatElement extends HTMLElement {
     this.#opener = focus ? document.activeElement : null
     this.toggleAttribute("open-panel", true)
     this.#syncLauncher()
+    this.#proactive?.check()
     if ((await this.#reveal(focus)) && this.layout !== "embedded") this.#emit("yuva-open")
   }
 
@@ -432,8 +514,7 @@ export class YuvaChatElement extends HTMLElement {
         panel: this.#panel,
         aside: this.#aside,
         config: () => this.#config(),
-        identityToken: async () =>
-          this.#identity ? ((await this.#identity()) ?? null) : this.getAttribute("identity-token"),
+        identityToken: () => this.#identityToken(),
         isOpen: () => this.#open,
         open: () => this.open(),
         reopen: () => void this.#show(false),
@@ -442,18 +523,22 @@ export class YuvaChatElement extends HTMLElement {
           this.#unread = count
           this.#syncLauncher()
           this.dispatchEvent(new CustomEvent("yuva-unread", { detail: { count } }))
+          this.#proactive?.check()
         },
         setUpdates: (count) => {
           this.#updates = count
           this.#syncLauncher()
         },
         setLauncher: (style) => this.#applyLauncher(style),
+        setSettings: (inbox) => this.#setSettings(inbox),
         refused: () => this.#refuse(),
         emit: (type, detail) => this.#emit(type, detail),
       })
     )
-    this.#controller = this.#mounted.then(async (controller) => {
+    const mounted = this.#mounted
+    this.#controller = mounted.then(async (controller) => {
       await controller.ready
+      if (this.#mounted === mounted) this.#chat = controller
       return controller
     })
     return this.#controller

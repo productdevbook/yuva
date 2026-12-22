@@ -113,8 +113,12 @@ msgstr "{0, plural, other {# bài viết}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, other {# cuộc trò chuyện được giao}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, other {# tệp đính kèm}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} đã mời bạn làm {role}. Lời mời có hiệu lực đến {
 msgid "{by} over"
 msgstr "Quá {by}"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} từ bộ nhớ đệm"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} cuộc trò chuyện đến, {finished} đã xong."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Không có cuộc trò chuyện.} other {# c
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, other {# cuộc trò chuyện}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, other {# hộp thư}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, other {# tin nhắn}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, other {Người chờ lâu nhất đã chờ # phút.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, other {Yêu cầu này còn hiệu lực # phút nữa.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "Đã bỏ sao {n}"
 msgid "{n} waiting for the customer"
 msgstr "{n} đang chờ khách hàng"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · không còn tồn tại"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} luôn được tính là đang mở; cửa sổ chat không bao giờ báo bạn vắng mặt."
@@ -1413,6 +1428,10 @@ msgstr "{name} có hộp thư cá nhân. Hãy quyết định số phận từng
 msgid "{name} paused itself"
 msgstr "{name} đã tự tạm dừng"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} từ chối khóa"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} nhận thư tại địa chỉ này. Đây là những gì bạn đã thiết lập."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, other {# hàng bị loại bỏ.}}"
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} không hoạt động"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, other {Trợ lý tìm trong # đoạn}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} trên {all} đã xong"
 msgid "{shown} of {all} shown"
 msgstr "Hiển thị {shown} trên {all}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}, bởi {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, other {# người}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · chọn tệp khác"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} sắp đến hạn"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "Đã dùng {spent} trong {whole} ({month})"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "Đến nay là {spent}. Khi hết ngân sách, trợ lý AI dừng cho đến {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} đã được đóng"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} đang mở"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "Tổng cộng {total}, theo cách tính của Yuva."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} trên {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} trên {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {# cuộc trò chuyện chưa được giao cho ai}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, other {# bài viết chưa được đọc.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Một client không thể đăng nhập có thể gửi khóa API dướ
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Một client không thể đăng nhập có thể gửi khóa API dưới dạng <0>Authorization: Bearer</0>. Hãy tạo khóa trong <1>Khóa API</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Có điều kiện hoặc quy tắc chưa hoàn tất. Cho đến lúc đó, không thể gửi, tiếp tục hay lưu mục này làm đối tượng."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Chính sách Conditional Access của tổ chức Microsoft 365 của bạn không cho phép lần đăng nhập này. Hãy nhờ quản trị viên cho phép, hoặc tải lên tệp xuất của hộp thư."
@@ -2186,6 +2233,10 @@ msgstr "một liên hệ"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Một liên hệ đã thay đổi"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Liên hệ cũng phải khớp với mọi quy tắc ở đây. Số ngày được tính theo múi giờ của thư hàng loạt."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "Một liên hệ đã bị xóa"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Một cuộc trò chuyện"
 
@@ -2266,6 +2318,10 @@ msgstr "Một cuộc trò chuyện đã được chuyển vào Thùng rác"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Một cuộc trò chuyện đã được khôi phục từ Thùng rác"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "Bản ghi của một cuộc trò chuyện gửi được 3 lần mỗi giờ. Hãy thử lại sau."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Không thể gửi một tin nhắn đến nơi nhận"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Một tin nhắn từ liên hệ, hoặc trả lời hay ghi chú của người khác."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Mỗi tin nhắn chứa tối đa 10 tệp nên không phải mọi tệp của {from} đều được thêm."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Một tin nhắn nhận tối đa 3 bài viết."
@@ -2550,6 +2610,12 @@ msgstr "Một phần sản phẩm của bạn mà khách hàng phụ thuộc và
 msgid "a passkey"
 msgstr "một khóa truy cập"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Một thẻ người đã bị xóa"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Tỷ lệ phần trăm cạnh mỗi thành phần."
@@ -2589,6 +2655,10 @@ msgstr "Một thuộc tính có thể có tối đa 20 phễu. Hãy xóa một p
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Một mục đã xuất bản trong Có gì mới đã bị xóa"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Một câu hỏi"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Dòng có địa chỉ thuộc người đã biết sẽ được thêm 
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Một quy tắc gửi nó, nhưng khóa API hoặc nhân viên hỗ trợ đã lưu nội dung gần nhất; nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Một quy tắc dùng thư hàng loạt đã bị xóa hoặc được gửi không có theo dõi lượt nhấp. Hãy chọn thư khác."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Một tệp đã lưu không còn tồn tại. Hãy gỡ tệp đó rồi chèn lại câu trả lời hoặc macro."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Không thể gửi một thư đã hẹn giờ"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Một cuộc trò chuyện tạm hoãn trở lại"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "Một nguồn của bản nháp này đã bị rút lại"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Một số nguyên từ 1 đến 10.000.000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "Liên kết của lời mời đã thu hồi sẽ ngừng hoạt động. Lời mời đã chấp nhận rời khỏi danh sách này và người đó hiện trong Thành viên."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Một không gian làm việc có tối đa {MAX_TAGS} thẻ. Hãy xóa một thẻ bạn không còn dùng."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Một không gian làm việc chứa tối đa 100 quy tắc tự động hóa. Hãy xóa một quy tắc trước."
@@ -2803,14 +2893,26 @@ msgstr "Không gian làm việc chứa nhóm, hộp thư và các cuộc trò ch
 msgid "A ZIP file with everything you hold about this person."
 msgstr "Tệp ZIP chứa mọi thứ bạn lưu về người này."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "Một tệp ZIP. Thư rác, Thùng rác, hộp thư cá nhân và bản nháp không được gồm vào; tệp đính kèm chỉ có tên."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Giới thiệu"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "khoảng {low} đến {high} cho 1.000 cuộc trò chuyện"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "dự kiến xong lúc {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Về một bài viết"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Câu trả lời được chấp nhận"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Hoạt động"
 msgid "Activity in a conversation I follow"
 msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Quy tắc hoạt động"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Thêm"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Thêm ngôn ngữ"
 
@@ -2981,6 +3092,11 @@ msgstr "thêm một người"
 msgid "Add a person"
 msgstr "Thêm một người"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Thêm tin nhắn chủ động"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Thêm sản phẩm"
@@ -2988,6 +3104,10 @@ msgstr "Thêm sản phẩm"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Thêm một máy chủ từ xa với phương thức truyền Streamable HTTP và URL máy chủ. Nhiều client nhận cấu hình như sau:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Thêm quy tắc"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Thêm ghi chú"
 msgid "Add one so customers can write to {name}."
 msgstr "Hãy thêm một kênh để khách hàng có thể nhắn cho {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Thêm hoặc gỡ thẻ"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Thêm người tham gia"
@@ -3159,6 +3284,11 @@ msgstr "Thêm người tham gia"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Thêm thẻ cho người"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Thêm câu trả lời"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Thêm người đăng ký"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Thêm thẻ"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Thêm văn bản"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Đã thêm tên miền {domain} cho đăng nhập một lần"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Được thêm vào cuối các câu trả lời qua e-mail của bạn, theo từng sản phẩm. Câu trả lời chat và ghi chú không có."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Được thêm vào tin nhắn khi chèn. Tệp được thêm và gỡ ngay lập tức."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Thêm và xóa có hiệu lực ngay; một nhóm có tối đa 500 thành viên."
@@ -3315,6 +3460,7 @@ msgstr "Thêm và xóa có hiệu lực ngay; một nhóm thấy tối đa 100 h
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Đồng ý vào"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "Trợ lý AI"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Cảnh báo tôi khi tab đang chạy nền"
@@ -3539,6 +3697,10 @@ msgstr "Tất cả đều tốt"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Tất cả lần nhập"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Tất cả hộp thư đến"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Một địa chỉ e-mail, số điện thoại hoặc địa chỉ web.
 msgid "an e-mailed code"
 msgstr "một mã gửi qua e-mail"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Một bản nháp đã chỉnh sửa đang chờ. Hãy gửi hoặc bỏ bản đó trước."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Để trống trường token sẽ giữ token hiện tại."
@@ -3890,6 +4056,14 @@ msgstr "Một ảnh https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Một lần nhập đang chạy trong trung tâm trợ giúp này."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Một hộp thư có tối đa {most} văn bản."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Một hộp thư có tối đa {MAX_SAVED} đối tượng đã lưu. Hãy xóa một đối tượng trước."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Một trang khác đã xác minh tên miền này trước, và chỉ y�
 msgid "Another person already has this e-mail address."
 msgstr "Một người khác đã có địa chỉ email này."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Một đối tượng đã lưu khác của hộp thư này đã dùng tên này."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Một câu trả lời đã lưu khác đã dùng phím tắt này."
@@ -4069,6 +4247,10 @@ msgstr "Một trang trạng thái khác đã dùng địa chỉ này."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Một trang trạng thái khác đã xác minh tên miền này. Mỗi tên chỉ một trang giữ được."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Một thẻ khác đã dùng tên này."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Một nhóm khác đã dùng tên này."
 msgid "Another team already uses this handle."
 msgstr "Một nhóm khác đã dùng tên định danh này."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Một lần thử khác đang chạy trong không gian làm việc này. Hãy đợi đến khi xong."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "Một không gian làm việc khác đã chứng minh địa chỉ của
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Một không gian làm việc khác đã chứng minh địa chỉ này sau đó"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Câu trả lời"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Trả lời các cuộc trò chuyện trong hộp thư của họ."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Trả lời thư gửi đến {name} khi chủ sở hữu vắng mặt."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Trả lời câu hỏi từ trung tâm trợ giúp và văn bản của bạn, bằng khóa Claude hoặc OpenAI của chính bạn."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Bất kỳ"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "Kênh API"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Đã đến thẳng {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Đã đến qua chuyển tiếp, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Bài viết"
 
@@ -4441,6 +4640,10 @@ msgstr "Làm người và người đăng ký của một danh sách"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Như đã gửi"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Hỏi khách hàng trước"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Tối đa 20 danh mục; phản hồi trong danh mục bị xóa sẽ ch
 msgid "At most 20 conditions."
 msgstr "Tối đa 20 điều kiện."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Tối đa 20 tin nhắn chủ động. Xóa một tin nhắn để thêm tin khác."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Tối đa 200 ký tự."
@@ -4738,6 +4946,10 @@ msgstr "Tối đa 50 trường. Giá trị của trường bị xóa sẽ đư�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Tối đa 50 trường. Liên hệ giữ giá trị của trường bị xóa dưới dạng thuộc tính thông thường."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Tối đa 50 ngôn ngữ."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Đính kèm tệp"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Đính kèm tệp"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Tệp đính kèm"
@@ -4957,6 +5172,10 @@ msgstr "Tệ, dưới không"
 msgid "Bcc"
 msgstr "Bcc"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Hãy thân thiện và ngắn gọn. Chuyển giao mọi câu hỏi về hoàn tiền."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Tín hiệu"
@@ -4988,6 +5207,10 @@ msgstr "Trước khi bạn kết nối"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Trước khi gửi"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Đang đọc"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Đưa lịch sử của một hộp thư hoặc hệ thống hỗ trợ 
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Thư hàng loạt cần phê duyệt"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Thư hàng loạt sẽ bỏ qua các địa chỉ này. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Các thư hàng loạt đã dùng đối tượng này vẫn giữ bản sao của mình."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Theo nhãn"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Theo ngôn ngữ"
 
@@ -5391,6 +5620,7 @@ msgstr "Có thể gửi"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Có thể gửi"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Đổi tốc độ"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Hãy đổi việc chuyển tiếp đó sang địa chỉ bên dưới, để thư của {address} đến Yuva thay vì {provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Đổi ngân sách"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "Thay đổi trạng thái của {name}"
@@ -5690,6 +5925,7 @@ msgstr "Khóa kênh"
 msgid "Channel that cannot send"
 msgstr "Kênh không thể gửi"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Kênh và hộp thư đến"
 msgid "Channels by product"
 msgstr "Kênh theo sản phẩm"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Biểu đồ"
@@ -5759,6 +5996,10 @@ msgstr "Kiểm tra DNS và bắt đầu ký"
 msgid "Check every"
 msgstr "Kiểm tra mỗi"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Đối chiếu với nguồn"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Kiểm tra ngay"
@@ -5774,6 +6015,11 @@ msgstr "Hãy kiểm tra không có bộ lọc hay quy tắc quản trị nào ch
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Hãy kiểm tra địa chỉ chuyển tiếp đúng là địa chỉ ở trên."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Xem lại kết nối"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Chọn người trả lời các cuộc trò chuyện của sản phẩm
 msgid "Chosen when mapping"
 msgstr "Chọn khi ánh xạ"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "ID không gian làm việc Claude"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "đã nhấp"
 msgid "Clicked"
 msgstr "Đã nhấp"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Nhấp trong thư hàng loạt"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "đã nhấp vào liên kết"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Lượt nhấp trên thiết kế"
@@ -6009,14 +6267,18 @@ msgstr "Đồng hồ đổi vào {date}; giờ gửi vẫn là {start}–{end} t
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Đóng"
@@ -6131,6 +6393,7 @@ msgstr "Thu thập ý tưởng"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Màu"
 
@@ -6236,6 +6499,7 @@ msgstr "Đã xóa thành phần"
 msgid "Components"
 msgstr "Thành phần"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Đã xác nhận địa chỉ của họ"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Kết nối"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Kết nối một trợ lý"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Kết nối Claude hoặc OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Hãy kết nối Claude hoặc OpenAI trước."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Nội dung"
 msgid "Continue"
 msgstr "Tiếp tục"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Chỉ tiếp tục nếu bạn vừa tự bắt đầu lần đăng nhập này trên thiết bị này. Nếu không, hãy từ chối: một ứng dụng khác có thể đang giả làm ứng dụng này."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "Tiếp tục di chuyển"
@@ -6503,6 +6783,7 @@ msgstr "Tiếp tục với thư mới hơn"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Cuộc trò chuyện để thử"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Các cuộc trò chuyện không ai viết gì sau khi nhập sẽ bị 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Cuộc trò chuyện quá mục tiêu"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Cuộc trò chuyện đã bắt đầu: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "Đang sao chép {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Việc sao chép tiếp tục từ chỗ đã dừng khi kết nối lại."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Chi phí"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "Chi phí được ước tính cho ba câu trả lời mỗi cuộc trò chuyện, theo lượng kiến thức của hộp thư này và ngôn ngữ của nó."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Không thể gửi"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Tạo"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Tạo khóa tại {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Đã tạo một bản xuất số liệu phân tích"
 msgid "Created an export of a contact's data"
 msgstr "Đã tạo một bản xuất dữ liệu của một liên hệ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Đã tạo một bản xuất cuộc trò chuyện"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Tạo bởi"
@@ -6996,6 +7299,7 @@ msgstr "Khách hàng"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Khách hàng"
 
@@ -7007,9 +7311,17 @@ msgstr "Khách hàng chưa thể thấy mục này."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Khách hàng nhận đúng những gì được viết, không ai xem lại trước."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Được nói với khách hàng"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Khách hàng đọc về sự cố ngừng hoạt động ở đó khi nó được bật"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Khách hàng thấy tên này bên cạnh tin nhắn của trợ lý, có đánh dấu là AI."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Khách hàng thấy các trạng thái này trên trang. Bộ giám sát
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Khách hàng thấy tên này trong chat, trong ứng dụng của bạn và trên email."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Khách hàng có ngôn ngữ không nằm trong danh sách sẽ đọc văn bản ở trên."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Khách hàng viết qua chat, ứng dụng hoặc e-mail; đánh giá, phân công và SLA hoạt động ở đây."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Tin nhắn của khách hàng được dùng một phần năm, {share}, mỗi ngày; hôm nay đã dùng {today}."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Tin nhắn của khách hàng đã dùng hết phần hôm nay là {share}, nên không có câu trả lời AI cho đến {until}. Những gì thành viên bắt đầu vẫn tiếp tục."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Hiệu năng giảm"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Độ trễ: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Người được ủy quyền"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Người được ủy quyền"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Người được ủy quyền"
 msgid "Delete"
 msgstr "Xóa"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "Xóa “{name}”?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "Xóa “{title}”?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "Xóa {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "Xóa những người đã chọn ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "Xóa các đăng ký đã chọn ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "Xóa thẻ {0}?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "Xóa văn bản"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Xóa chế độ xem {name}?"
@@ -7471,9 +7819,11 @@ msgstr "Xóa các hộp thư cá nhân của bạn trong {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Một cuộc trò chuyện đã bị xóa vĩnh viễn"
 msgid "Deleted a DKIM key"
 msgstr "Đã xóa một khóa DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Đã xóa một bản xuất cuộc trò chuyện"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} đã xóa vào {date}"
@@ -7519,6 +7873,7 @@ msgstr "Sẽ bị xóa vĩnh viễn vào {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Hộp thư đã xóa"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Mật độ"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Từ chối"
 
@@ -7676,6 +8032,7 @@ msgstr "Nhà phát triển"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Thiết bị"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS chưa trả lời bằng khóa này tại tên ở trên. Hãy đăn
 msgid "Do not send"
 msgstr "Không gửi"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Đừng viết bí mật ở đây: khách hàng có thể khiến trợ lý lặp lại."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Ngừng hoạt động từ {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Tải xuống"
 
@@ -7946,6 +8308,10 @@ msgstr "Tải xuống các dòng bị bỏ qua"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Đã tải xuống một bản xuất dữ liệu của một liên hệ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Đã tải xuống một bản xuất cuộc trò chuyện"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Đã lưu bản nháp"
 msgid "Draft text"
 msgstr "Văn bản bản nháp"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Soạn nháp bằng AI"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Bản nháp"
@@ -8025,6 +8397,10 @@ msgstr "Kéo một dòng bằng tay cầm, hoặc dùng menu của nó; chính s
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Kéo một dòng bằng tay cầm, hoặc dùng menu của nó; công tắc bật hoặc tắt quy tắc ngay. Tối đa 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Kéo một dòng bằng tay cầm, hoặc dùng menu của nó. Khi nhiều tin nhắn khớp với một trang, tin nhắn đầu tiên đã hết thời gian chờ sẽ hiện."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "Người đăng ký qua e-mail"
 msgid "E-mail subscribers are off"
 msgstr "Người đăng ký qua e-mail đang tắt"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Gửi bản ghi qua email"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Gửi bản ghi qua email…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "Chế độ xem email"
@@ -8190,6 +8574,10 @@ msgstr "Mỗi chấm là một thành viên: càng sang phải là càng nhiều
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Mỗi thư đi vào kênh email của hộp thư dành cho địa chỉ của nó, nếu không thì vào kênh email cũ nhất của hộp thư đó, để phản hồi đến được khách hàng. Hộp thư không có kênh email chỉ giữ chúng làm lịch sử."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Mỗi hộp thư có trợ lý riêng, chỉ trả lời từ kiến thức của hộp thư đó."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Những email trước mà mọi người ở đây đều đã nhận �
 msgid "Earlier thread"
 msgstr "Chuỗi trước đó"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Tiết kiệm"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Chuỗi trước đó"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Sửa"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "Sửa {0}"
@@ -8295,6 +8692,7 @@ msgstr "Sửa {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "Sửa {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "Nhập tên máy chủ hoặc địa chỉ IP."
 msgid "Enter a host name or IP address."
 msgstr "Hãy nhập tên máy chủ hoặc địa chỉ IP."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Nhập tên."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Nhập kích thước theo MB, ví dụ 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Nhập tiêu đề có ít nhất 3 ký tự."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Hãy nhập phiên bản trên Google Play trước, hoặc để trốn
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Nhập số ngày nguyên từ 1 đến 36.500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Nhập số đô la chẵn từ {least} đến {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Mục: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Môi trường"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Liên minh châu Âu"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Mọi cuộc thảo luận đang mở đều có câu trả lời."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Mọi trình duyệt và thiết bị khác sẽ bị đăng xuất. Thiết bị này vẫn đăng nhập."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Mọi trình duyệt và thiết bị khác sẽ bị đăng xuất, cả các ứng dụng bạn đã đăng nhập trong mọi không gian làm việc. Thiết bị này vẫn đăng nhập."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Hằng năm"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Mọi người"
 
@@ -8720,6 +9136,10 @@ msgstr "Bài đăng của mọi người được đăng ngay, trừ bài của 
 msgid "Everything"
 msgstr "Tất cả mọi thứ"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Mọi thứ vừa trong một yêu cầu"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Mọi thứ trong không gian làm việc này bị xóa với mọi thành viên, và các widget, ứng dụng, địa chỉ email và khóa API của nó ngừng hoạt động ngay lập tức."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Đã hết hạn {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Hết hạn {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Hết hạn"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Xuất"
 
@@ -8784,6 +9206,11 @@ msgstr "Xuất tất cả kết quả khớp (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Xuất tất cả kết quả khớp"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Xuất các cuộc trò chuyện kèm tin nhắn"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "Đã xuất hồ sơ đồng ý của các liên hệ"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "Đã xuất hồ sơ đồng ý của danh sách {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Bản xuất"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Tệp"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Tệp và sự đồng ý"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Tệp bị xóa sau 7 ngày, và sớm hơn khi một người, cuộc trò chuyện hoặc tin nhắn bị xóa vĩnh viễn."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Tệp vẫn đang tải lên. Trình chỉnh sửa vẫn mở cho đến khi xong."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Có thể thêm tệp sau khi lưu câu trả lời: hãy chỉnh sửa câu trả lời đó."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "phản hồi đầu tiên"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Phản hồi đầu tiên, trung vị"
 msgid "First rows of the file"
 msgstr "Các dòng đầu của tệp"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Thấy lần đầu"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Thấy lần đầu {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "vô thời hạn"
 msgid "Form"
 msgstr "Biểu mẫu"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Định dạng"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Thứ Sáu"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Từ"
@@ -9478,6 +9930,10 @@ msgstr "Từ một liên hệ bị chặn"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Địa chỉ From (không bắt buộc)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Từ bản nháp của AI"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google đã gửi mã xác nhận"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "đã nhận và không nhấp vào gì"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Lời chào"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Lời chào theo ngôn ngữ"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Chuyển cho giao việc tự động"
 msgid "Handed over"
 msgstr "Đã chuyển giao"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Đã chuyển giao cho nhóm"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Đã chuyển hộp thư cá nhân {inbox} cho {next}"
@@ -9780,6 +10251,10 @@ msgstr "tên định danh"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Tên định danh"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Văn bản chuyển giao"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Bài viết trợ giúp"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Trung tâm trợ giúp"
@@ -10025,6 +10501,10 @@ msgstr "giờ"
 msgid "Hours"
 msgstr "Giờ làm việc"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Cách {name} xử lý dữ liệu"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "{name} trông thế nào sau khi gộp"
@@ -10099,6 +10579,10 @@ msgstr "Tin nhắn của nó trông thế nào"
 msgid "How late it may be"
 msgstr "Được phép trễ bao lâu"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} lưu giữ dữ liệu bao lâu"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Thời gian giữ các cuộc trò chuyện đã đóng, tệp đính kèm và e-mail gốc. Chỉ chủ sở hữu mới đổi được."
@@ -10118,6 +10602,10 @@ msgstr "Cách người thuộc các miền đã xác minh của bạn đăng nh�
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Phản hồi nên được gửi đi thế nào?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Giọng điệu của trợ lý và những chủ đề luôn chuyển giao cho nhóm."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Tôi muốn nhận email về {listName} từ {inboxName}. Tôi có th�
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Tôi sẽ trả lời"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Tôi đã chuyển việc này cho nhóm. Một người sẽ trả lời bạn tại đây."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Lịch sử đã nhập ở trên · mới trong Yuva ở dưới"
 msgid "Imported history removed"
 msgstr "Đã xóa lịch sử đã nhập"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Đã nhập không có thẻ, người bắt đầu nhập không thấy liên hệ này"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Đang nhập"
@@ -10437,6 +10933,11 @@ msgstr "sau một giờ"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "Trong API permissions, thêm một quyền: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Thêm cả offline_access từ Microsoft Graph."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Trong giờ làm việc"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Trong Zoho Mail, mở Settings › Mail accounts › IMAP access và b�
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Hộp thư"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Hộp thư cho {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Bao gồm tệp đính kèm"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Bao gồm ghi chú nội bộ"
 
@@ -10667,6 +11171,10 @@ msgstr "Bao gồm hôm nay cho đến hiện tại; các ngày được so sánh
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Chèn biến"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Chèn văn bản"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Cài máy chủ trong VS Code; nó mở trang của máy chủ, nơi b�
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Cài đặt"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Hướng dẫn"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Nội bộ"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Bài viết nội bộ"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "Địa chỉ IP"
 msgid "is"
 msgstr "là"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "sau"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "là một trong"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "trước"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "nhỏ hơn"
 msgid "is more than"
 msgstr "lớn hơn"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "không phải một trong"
@@ -10784,6 +11318,10 @@ msgstr "không phải một trong"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "không phải"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "không trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Nó cũng yêu cầu quyền truy cập mà vai trò của bạn ở đ�
 msgid "It answers normally again"
 msgstr "Nó lại trả lời bình thường"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "Ứng dụng này cũng có thể đăng xuất các ứng dụng khác của bạn."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "Ứng dụng này luôn có thể xem và thay đổi tên, ảnh, ngôn ngữ, múi giờ, trạng thái sẵn sàng và thông báo của bạn, đồng thời xem không gian làm việc, chữ ký, địa chỉ gửi và các ứng dụng đang đăng nhập của bạn."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Nó có thể gửi email và phản hồi chat cho khách hàng thay mặt bạn mà không cần duyệt."
@@ -10860,6 +11406,10 @@ msgstr "Gửi đến người đăng ký của các danh sách bạn chọn. Ng�
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Chưa có kênh e-mail nào gửi được, nên người đăng ký qua biểu mẫu vẫn chờ xác nhận và không ai nhận thư chào mừng."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Đã có 10 tệp, mức tối đa cho phép. Hãy gỡ một tệp để thêm tệp khác."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Được thêm vào cuối danh sách và bắt đầu chạy."
@@ -10871,6 +11421,10 @@ msgstr "Được thêm vào cuối danh sách; di chuyển lên để áp dụng
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Nó được thêm cho bạn trong dự án hiện tại. Thêm <0>--scope user</0> cho mọi dự án, hoặc <1>--scope project</1> để chia sẻ trong <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Đối tượng được sao chép vào đây. Đổi tên hoặc xóa đối tượng đã lưu không làm thay đổi thư hàng loạt nào."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Tắt ở {offNames}; không có đánh giá nào đến từ đó."
 msgid "It is removed from every conversation."
 msgstr "Bị gỡ khỏi mọi cuộc trò chuyện."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Thẻ được gỡ khỏi mọi người và khỏi các chế độ xem đã lưu. Các quy tắc nêu thẻ này sẽ thất bại, và các đợt gửi hàng loạt có đối tượng nêu thẻ này không được gửi cho đến khi bạn thay đổi."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Giờ nó là của bạn"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Giữ lại danh sách, điều kiện, quy tắc và ngôn ngữ đã chọn ở đây cho các thư hàng loạt khác của hộp thư này."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Nó phải kết thúc trong trình duyệt của thành viên đã bắ
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Cần một danh sách công khai chưa lưu trữ và một kênh có thể gửi."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Việc này cần một tài khoản, một quyết định hoặc một thao tác."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "Bản ghi đồng ý của nó bị xóa cùng với nó. Vì họ đã 
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "Lịch sử của nó bị xóa. Các sự cố từng nhắc đến nó sẽ không còn nhắc nữa."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "Các danh sách của đối tượng này sẽ bị mất: e-mail này không gửi đến danh sách."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Nhật ký của nó đi theo. Những gì nó đã thay đổi vẫn còn trong cuộc trò chuyện."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Giữ tất cả"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Giữ của tôi"
 
@@ -11127,6 +11698,10 @@ msgstr "Chỉ giữ tên"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Luôn cập nhật trang trạng thái cho đến khi sự cố được giải quyết"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Giữ nội dung"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Trân trọng,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Các loại người"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Kiến thức"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Nhãn phân loại cuộc trò chuyện theo chủ đề; quy tắc, th�
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "6 tháng qua"
 msgid "Last 7 days"
 msgstr "7 ngày qua"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Hoạt động gần nhất"
@@ -11385,6 +11969,7 @@ msgstr "Hoạt động gần nhất"
 msgid "Last change by {by}."
 msgstr "Thay đổi gần nhất bởi {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Kiểm tra lần cuối"
@@ -11405,6 +11990,10 @@ msgstr "Kiểm tra lần cuối {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Ngày cuối"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Lỗi gần nhất ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Cập nhật gần nhất"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Lát nữa hôm nay"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Hoạt động mới nhất"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Trang gần nhất"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Để trống thì là mọi hộp thư bạn thấy."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Để trống thì khóa hoạt động cho đến khi bị thu hồi."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Nếu để trống, văn bản của Yuva sẽ được dùng, bằng ngôn ngữ của khách hàng."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Liên kết với ý tưởng"
 msgid "Link to an incident"
 msgstr "Liên kết với sự cố"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Liên kết đến trang quyền riêng tư của bạn"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Đã liên kết"
@@ -11797,6 +12399,10 @@ msgstr "Danh sách"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Đã lưu trữ danh sách"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Liệt kê tối đa 10 trang."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Lâu nhất:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Giao diện"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Xem phiên bản của họ"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "Thư gửi đến <0>{address}</0> hiện chuyển cho không gian làm 
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "Thư gửi tới địa chỉ này đã bị trả lại hoặc bị báo là thư rác, nên không thể thêm."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "Thư gửi đến địa chỉ này bị trả lại hoặc bị báo là thư rác nên bản ghi không được gửi."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Chỉ MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Chỉ MCP: các công cụ trợ lý của không gian làm việc này."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Tin nhắn"
@@ -12558,6 +13174,10 @@ msgstr "Tin nhắn"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Khối tin nhắn"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Tin nhắn theo ngôn ngữ"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Loại tin nhắn"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Tin nhắn"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Các tin nhắn đã gửi vẫn giữ bản sao của chúng."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Lỡ mục tiêu"
 msgid "Mobile app"
 msgstr "Ứng dụng di động"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Mô hình"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Có kiểm duyệt"
@@ -12749,6 +13380,10 @@ msgstr "Trình giám sát"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Hằng tháng"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Ngân sách hằng tháng"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Tên và logo"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Tên và giao diện"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Tên và mô hình"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Không bao giờ là chủ sở hữu; đổi vai trò của thành viê
 msgid "Never runs; keeps its place in the list."
 msgstr "Không bao giờ chạy; giữ nguyên vị trí trong danh sách."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "lượt đăng ký mới"
 msgid "New subscriptions a day"
 msgstr "Lượt đăng ký mới mỗi ngày"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Thẻ mới"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nhóm mới"
@@ -13490,6 +14139,7 @@ msgstr "Tiếp theo, chọn nơi họ được đưa vào."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Không"
@@ -13503,9 +14153,21 @@ msgstr "Không có tài khoản {provider} nào có tên miền phụ đó. Hãy
 msgid "No activity in this period"
 msgstr "Không có hoạt động trong kỳ này"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Không có bản nháp AI nào. Hãy thử lại."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Không có bản nháp AI: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "chưa trả lời"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Nhà cung cấp không trả lời"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Chưa có khóa API."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Gói này không có API"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Không có ứng dụng nào đang đăng nhập."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Không có thư tự động nào đang mở."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Không có địa chỉ bị chặn"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Chưa có thư hàng loạt nào của hộp thư này được gửi kèm theo dõi lượt nhấp, nên không biết lượt nhấp của ai."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Chưa có kênh"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Chưa có kênh nào."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Không có cuộc trò chuyện"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Không có cuộc trò chuyện nào ở đây."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Không có cuộc trò chuyện nào trong kỳ này"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Không có mục nào khớp với các bộ lọc này."
 msgid "No events recorded."
 msgstr "Không có sự kiện nào được ghi lại."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Chưa có bản xuất nào."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Không có lỗi"
@@ -13771,6 +14451,10 @@ msgstr "Không có sự cố hay đợt bảo trì nào đang mở trên bất k
 msgid "No incidents and no maintenance so far."
 msgstr "Chưa có sự cố hay bảo trì nào."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Chưa kết nối khóa nào. Chủ sở hữu hoặc quản trị viên kết nối Claude hoặc OpenAI tại đây."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Không có nhãn"
@@ -13814,6 +14498,10 @@ msgstr "Chưa chọn danh sách"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Không có thảo luận bị khóa."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Không còn nữa"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Chưa có ảnh"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Chưa có chính sách. Các cuộc trò chuyện không có mục tiêu thời gian trả lời."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Chưa có tin nhắn chủ động nào"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Không có sản phẩm"
@@ -13936,6 +14628,10 @@ msgstr "Không có bản ghi"
 msgid "No replies yet."
 msgstr "Chưa có phản hồi."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Không yêu cầu nào có thể vượt ngân sách được bắt đầu. Một tháng là tháng dương lịch theo UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Không có mục tiêu thời gian phản hồi trong kỳ này"
@@ -13943,6 +14639,10 @@ msgstr "Không có mục tiêu thời gian phản hồi trong kỳ này"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Không có lần chạy nào trong 30 ngày qua."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Chưa có đối tượng nào được lưu"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Chưa có trang trạng thái. Hãy tạo một trang trong Trạng thá
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Không có chủ đề"
 
@@ -14012,6 +14713,14 @@ msgstr "Chưa có người đăng ký"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Không có địa chỉ hỗ trợ"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Chưa có thẻ nào"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Chưa có ai. Mọi người sẽ xuất hiện khi họ viết cho bạ
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Không có (chỉ relay cục bộ và máy chủ thử nghiệm)"
 msgid "None waiting"
 msgstr "Không có gì đang chờ"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Chưa có"
@@ -14242,6 +14953,10 @@ msgstr "Bình thường"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "Không phải loại nội dung: {badList}. Dùng dạng như application/pdf hoặc image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Không phải đường dẫn: {wrong}. Bắt đầu bằng / và bỏ ? và #."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Hoàn toàn không"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Chưa kiểm tra"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Chưa hoàn tất. Hãy hoàn tất hoặc gỡ bỏ trước khi gửi."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Chưa gửi"
 msgid "Not set"
 msgstr "Chưa đặt"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Chưa thiết lập"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "Sau một phút vẫn chưa thấy? Hãy xem trong thư mục thư rác,
 msgid "Not tracked"
 msgstr "Không theo dõi"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Không hoạt động"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Chưa làm gì"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Không tìm thấy gì"
 
@@ -14575,6 +15301,10 @@ msgstr "Không mất gì: khi nó tiếp tục, việc sao chép tiếp tục t�
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Không có gì được gửi hoặc thay đổi; chỉ hiển thị macro sẽ làm gì."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Không có gì được gửi hoặc lưu. Chi phí được tính vào ngân sách."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Không có gì khớp với tìm kiếm của bạn ở đây."
 msgid "Nothing needs attention right now."
 msgstr "Hiện không có gì cần chú ý."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Không có gì từ cuộc trò chuyện được gửi đến nhà cung cấp cho đến khi khách hàng đồng ý."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Không có gì tự động mở."
@@ -14631,6 +15365,14 @@ msgstr "Chưa gửi gì."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Không có gì tạm hoãn"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Không điều gì trợ lý biết trả lời được câu này."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Chưa có gì để trả lời"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "Không có gì được hoàn tất hoặc đánh giá trong kỳ này."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Ở đây không có gì được mở, trả lời hoặc đóng. Hãy 
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "Không có thư nào được gửi trong giai đoạn này."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Cuộc trò chuyện này sẽ không còn gì. Hãy chọn một tin nhắn muộn hơn."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "tắt"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Tắt: thông báo chỉ cho biết có phản hồi mới, bằng ngôn
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Tắt: backend của bạn tự gửi thông báo đẩy từ webhook tin nhắn, như trước đây. Bật: Yuva gửi phản hồi tới các thiết bị của liên hệ khi ứng dụng không kết nối."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Đề nghị trợ giúp trên các trang bạn chọn. Tin nhắn hiện bên cạnh nút chat."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Được đưa ra trên biểu mẫu đăng ký và trang tùy chọn. Danh sách riêng tư do nhóm và API điền."
@@ -14891,6 +15643,10 @@ msgstr "Kết quả cũ hơn"
 msgid "Older than the chosen range"
 msgstr "Cũ hơn khoảng đã chọn"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Cũ hơn tin nhắn cuối của khách hàng"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Cũ nhất trước"
@@ -14900,6 +15656,7 @@ msgstr "Cũ nhất trước"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Trên Windows và Linux, dùng Ctrl thay cho Command"
 msgid "On your phone’s lock screen"
 msgstr "Trên màn hình khóa điện thoại của bạn"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Khi đã kết nối, khóa bí mật webhook chỉ hiển thị một l
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Sau khi lưu, bài đăng của {product} trông như thế này trong các kênh"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Sau khi thiết lập, trợ lý đọc các bài viết đã xuất bản trong trung tâm trợ giúp của hộp thư này và văn bản bạn thêm. Khách hàng không thấy gì."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "Khi bạn đóng thẻ này, khóa sẽ không hiển thị lại."
@@ -15001,6 +15763,10 @@ msgstr "Một cú nhấp, một lệnh hoặc .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Mỗi tháng một email về những điều mới."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Mỗi lần chỉ chạy một bản xuất, và tối đa 5 bản bắt đầu trong 24 giờ."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Cứ {every} một thư"
@@ -15008,6 +15774,10 @@ msgstr "Cứ {every} một thư"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Một trong số đó nằm trong Thùng rác hoặc thư rác, là e-mail mới chưa gửi, hoặc thuộc loại khác. Phản hồi chỉ gộp với phản hồi."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Mỗi dòng một đường dẫn, tối đa 10, chẳng hạn /pricing hoặc /billing/*. Dấu * thay cho mọi ký tự."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Chỉ các cuộc trò chuyện thuộc chính sách SLA mới được 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Chỉ kiểm tra được DNS, không kiểm tra được cách các máy chủ nhận đánh giá thư."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Chỉ trong giờ làm việc"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Chỉ giao thức và máy chủ, như https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Chỉ gửi trong những giờ nhất định"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Chỉ thêm những thẻ có trong Cài đặt, mục Thẻ của người."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Chỉ thành viên đó đọc được. Bạn chỉ thấy nó tồn tại."
@@ -15282,6 +16060,10 @@ msgstr "Chỉ nhóm thấy mục này"
 msgid "Only these products"
 msgstr "Chỉ các sản phẩm này"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Chỉ tin nhắn này"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Chỉ những người đã trả lời"
@@ -15302,6 +16084,10 @@ msgstr "Chỉ bạn thấy và dùng."
 msgid "only you see it"
 msgstr "chỉ bạn thấy"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Chỉ nhóm của bạn đọc được. Chèn văn bản sao chép nội dung vào câu trả lời để bạn chỉnh sửa."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Chỉ nhóm của bạn thấy, và nó không đổi thành phần nào cho đến khi bạn xuất bản."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Chỉ nhóm của bạn thấy mục này"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Chỉ nhóm của bạn thấy tên này."
 
@@ -15577,6 +16364,10 @@ msgstr "Mở cài đặt"
 msgid "Open the unanswered"
 msgstr "Mở mục chưa trả lời"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "Mở toàn bộ văn bản"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Ngoài các giờ đó, việc gửi chờ và tiếp tục khi giờ m�
 msgid "Outside them the product counts as closed."
 msgstr "Ngoài giờ đó, sản phẩm được coi là đóng cửa."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Đã dùng hơn 80% ngân sách tháng này"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "vượt giới hạn"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Chủ sở hữu và quản trị viên thay đổi macro dùng chung. Bạn dùng được trong mọi cuộc trò chuyện."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Chủ sở hữu và quản trị viên thay đổi cài đặt này."
@@ -15905,6 +16704,7 @@ msgstr "Trang họ đã đồng ý (không bắt buộc)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Trang"
 
@@ -15937,6 +16737,10 @@ msgstr "Các phần"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Các phần của sản phẩm này"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Các đoạn đã dùng"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Tự tạm dừng: từ 5% thư đã gửi trở lên bị trả lại. Hãy kiểm tra danh sách xem có địa chỉ cũ hoặc gõ sai không trước khi tiếp tục."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Tự tạm dừng. Một quy tắc dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, hoặc một thẻ người đã bị xóa."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Tự tạm dừng: máy chủ SMTP từ chối tài khoản, cách mã hóa của nó hoặc quá nhiều thư liên tiếp. Hãy kiểm tra tài khoản thư hàng loạt của kênh, rồi tiếp tục."
 
@@ -16122,6 +16930,7 @@ msgstr "Lời mời đang chờ"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Mọi người đăng ký trên trang web của bạn; thư hàng loạt gửi đến danh sách."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Thẻ của người"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Những người chưa đăng nhập vào ứng dụng của bạn có thể viết mà không cần token danh tính từ backend của bạn."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Những người đăng ký trên biểu mẫu xác nhận bằng cách nhấp một liên kết trong thư trước khi được đăng ký."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Những người có ngôn ngữ không nằm trong danh sách này sẽ thấy nội dung này: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Người có địa chỉ ở miền này chưa thể đăng nhập qua 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Những người dùng phiên bản cũ hơn sẽ không dùng được ứng dụng cho đến khi cập nhật. Để trống nếu không muốn chặn ai."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Những người có mọi thẻ bạn chọn, tối đa {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Quyền"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Người"
 
@@ -16285,6 +17115,10 @@ msgstr "Điện thoại"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Ảnh"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Chọn thư hàng loạt"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Ưu tiên: Yuva đọc lại khi nhà cung cấp xoay vòng chứng chỉ của mình."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Đang chuẩn bị"
@@ -16757,6 +17592,10 @@ msgstr "Đã đặt mức ưu tiên là {level}"
 msgid "Priority: {priority}"
 msgstr "Mức ưu tiên: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Quyền riêng tư"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Riêng tư"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Tin nhắn chủ động"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Tiến độ"
 msgid "Project"
 msgstr "Dự án"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Phiên bản chỉ dẫn"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Đã chứng minh bằng bản ghi DNS lúc {when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Nhà cung cấp"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Công bố sự cố"
 msgid "Publish and unpublish help center articles"
 msgstr "Xuất bản và hủy xuất bản bài viết của trung tâm trợ giúp"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Xuất bản bài viết trong trung tâm trợ giúp, hoặc thêm văn bản chỉ dành cho trợ lý."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Xuất bản ngay"
@@ -16970,6 +17822,7 @@ msgstr "Xuất bản, lên lịch và gỡ xuất bản các mục trong Có gì
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Đã xuất bản"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Đặt hai phần tử này dưới mỗi trang. Độc giả đánh giá trang và đặt câu hỏi ở đó, còn bạn trả lời tại đây."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Câu hỏi"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Câu hỏi lại"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Đọc"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Đọc thuộc tính phân tích và số liệu của chúng"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Đọc và trả lời cuộc trò chuyện, viết ghi chú và chỉnh sửa liên hệ. Ứng dụng cũng có thể xóa nội dung tin nhắn và, với chủ sở hữu và quản trị viên, xóa liên hệ. Ứng dụng không thể thay đổi cài đặt không gian làm việc."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Lượt đọc, 30 ngày"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Sẵn sàng"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Đã từ chối thư của bạn vào {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Khu vực"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Hình ảnh từ xa có thể cho người gửi biết bạn đã mở thư."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Hình ảnh từ xa có thể cho người gửi biết bạn đã mở 
 msgid "Remove"
 msgstr "Gỡ"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "Gỡ {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "Gỡ {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "Gỡ {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "Xóa {name} khỏi không gian làm việc?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Xóa lịch sử đã nhập"
 msgid "Remove imported history?"
 msgstr "Xóa lịch sử đã nhập?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Gỡ nội dung của bản nháp"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Gỡ khóa"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Gỡ nhãn {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "Gỡ nhãn {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Xóa nhãn"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Xóa thẻ của người"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Gỡ thẻ"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "Gỡ khóa {name}?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Xóa giá trị này"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "Gỡ quyền truy cập của Yuva trong Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Đang xóa lịch sử đã nhập"
 msgid "Removing imported history…"
 msgstr "Đang xóa lịch sử đã nhập…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Mở lại"
 msgid "Reopened"
 msgstr "Đã mở lại"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Thay thế"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "Thay khóa API"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Phản hồi một thư hàng loạt"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Trả lời mọi người"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Trả lời lời cảm ơn"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Thử lại ngay"
 msgid "Returning you to {host}…"
 msgstr "Đang đưa bạn quay lại {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Đang đưa bạn quay lại ứng dụng…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Đưa bạn quay lại"
@@ -18461,6 +19369,7 @@ msgstr "Luân phiên"
 msgid "Row actions"
 msgstr "Hành động của dòng"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Quy tắc {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Thứ Bảy"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Thứ Bảy"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Lưu những câu trả lời bạn hay viết, rồi chèn vào ô so�
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Lưu những câu trả lời bạn hay viết; nhân viên hỗ trợ chèn chúng vào ô soạn thảo bằng / và phím tắt."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Lưu đối tượng này"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Lưu bộ lọc này"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Tìm kiếm"
@@ -18874,6 +19792,7 @@ msgstr "Tìm kết nối"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Tìm cuộc trò chuyện"
 
@@ -18961,6 +19880,7 @@ msgstr "Tìm kiếm hoặc chuyển đến…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Tìm người"
 
@@ -19006,6 +19926,10 @@ msgstr "Tìm tiêu đề hoặc người"
 msgid "Search subscribers"
 msgstr "Tìm người đăng ký"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Tìm thẻ"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Tìm nhóm"
@@ -19035,6 +19959,10 @@ msgstr "Đang tìm…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Khóa bí mật thứ hai"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Số giây trên trang trước khi hiện"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Xem người đăng ký"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Xem nhật ký"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Xem trợ lý sẽ trả lời khách hàng thế nào từ những gì nó biết lúc này."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "dấu chấm phẩy"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Gửi không thành công: {reason}"
 msgid "Sending failed."
 msgstr "Gửi không thành công."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Gửi không thành công"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "Gửi không thành công từ {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Việc gửi đã bắt đầu. Hãy tạm dừng hoặc hủy thay vào đó."
@@ -19640,6 +20581,19 @@ msgstr "Đã gửi 1 tin nhắn từ địa chỉ này"
 msgid "sent a test"
 msgstr "đã gửi thử nghiệm"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Đã gửi bản ghi cuộc trò chuyện"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Đã gửi bản ghi của một cuộc trò chuyện"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Đã gửi bản ghi cuộc trò chuyện đến {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Đã gửi một tệp đính kèm"
@@ -19663,6 +20617,10 @@ msgstr "Thư đã gửi"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "gửi vào hoặc sau một ngày"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Chỉ gửi đến địa chỉ họ đã xác nhận, và chỉ khi hộp thư đến có kênh email gửi được."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Thiết lập"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Đã thiết lập đăng nhập một lần với {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "Thiết lập trợ lý"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "Đang thiết lập tenant…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Hiện nội dung tin nhắn trong thông báo"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Hiển thị khi không có văn bản bằng ngôn ngữ của khách t
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Đăng nhập"
 
@@ -20223,6 +21189,10 @@ msgstr "Đăng nhập hoặc tạo tài khoản bằng địa chỉ email của 
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Đăng nhập vào {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Đăng nhập Freshdesk bằng tài khoản quản trị viên, mở ảnh hồ sơ của bạn ở góc trên bên phải rồi chọn Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Đăng nhập Freshdesk bằng tài khoản quản trị viên, mở ả
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Đăng nhập để tham gia thảo luận"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Đăng nhập vào ứng dụng Yuva"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Đăng nhập:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Đăng xuất ở mọi nơi khác…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Đăng xuất khỏi {device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "đăng nhập {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Đăng nhập {created} {via} · hoạt động gần nhất {seen} · tự đóng vào {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Đã đăng xuất ở mọi nơi khác"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Đã đăng xuất khỏi {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Ứng dụng đang đăng nhập"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Trong lúc đó có người đã lưu văn bản này."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Có người đã lưu văn bản này khi bạn đang chỉnh sửa."
 
@@ -20814,6 +21800,8 @@ msgstr "Sắp xếp theo cột này"
 msgid "Source"
 msgstr "Nguồn"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Nguồn"
@@ -20851,6 +21839,10 @@ msgstr "SPF đạt cho {spfDomain}, không phải cho tên miền gửi {from}, 
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF đạt cho {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Tách"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Một cuộc trò chuyện đã được tách"
@@ -20862,6 +21854,15 @@ msgstr "Chia theo"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Đã tách từ cuộc trò chuyện khác"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Tách từ đây…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Tách thành cuộc trò chuyện mới"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (cổng 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Bước {n} trên {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Các bước"
@@ -21166,6 +22169,10 @@ msgstr "Cấm trợ lý và khóa gửi tin nhắn cho khách hàng; chúng ch�
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Cấm khóa và trợ lý lên lịch gửi hàng loạt"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "Đã dừng trợ lý AI"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Được lưu mã hóa và không bao giờ hiện lại, kể cả vớ
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Mạnh hơn"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Không tìm thấy tên miền phụ"
 msgid "Subject"
 msgstr "Chủ đề"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Chủ đề (không bắt buộc)"
@@ -21435,6 +22448,10 @@ msgstr "các tab"
 msgid "Tags"
 msgstr "Thẻ"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Thẻ mô tả con người, chẳng hạn VIP hoặc đối tác. Khách hàng không bao giờ thấy chúng."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Thành viên nhóm cho {sender}"
 msgid "Team note"
 msgstr "Ghi chú của nhóm"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Chỉ nhóm"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Bảng điều khiển của nhóm"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Thử lại"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Kiểm tra kết nối"
 
@@ -21672,6 +22695,10 @@ msgstr "Đã gửi thử. Thư sẽ đến sau vài giây."
 msgid "Testing the connection…"
 msgstr "Đang kiểm tra kết nối…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "Đang kiểm tra khóa tại {name}. Có thể mất một phút."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Thử nghiệm chỉ gửi đến thành viên của không gian làm vi
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "Khóa “{name}” đã sẵn sàng"
 msgid "The {field} filter was refused. {detail}"
 msgstr "Bộ lọc {field} bị từ chối. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "Tài khoản {name} hết tín dụng hoặc đã đạt giới hạn chi tiêu"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Địa chỉ bị trả lại hoặc khiếu nại"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Địa chỉ khách hàng viết đến; thư đến đó sẽ vào kênh này."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Địa chỉ phải bắt đầu bằng https."
@@ -21774,6 +22809,79 @@ msgstr "Địa chỉ mà khách hàng của bạn viết đến. Các cuộc tr�
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "Các địa chỉ {first} có thể chọn trong trường Từ."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "Trợ lý chỉ trả lời khách hàng từ những gì được ghi ở đây là “{told}”."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "Trợ lý không tự trả lời bằng ngôn ngữ này."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "Trợ lý đang xử lý. Có thể mất một phút."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "Trợ lý có thể lặp lại điều này với bất kỳ ai viết cho bạn."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "Trợ lý ngừng dùng văn bản này ngay lập tức."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "Trợ lý đã bị tắt."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "Trợ lý AI đã dừng cho đến {day}. Tăng ngân sách để tiếp tục ngay."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "Trợ lý AI đã dừng: nhà cung cấp báo có vấn đề với khóa hoặc tài khoản."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "Trợ lý AI đã dừng. Nạp tín dụng hoặc nâng giới hạn tại {name}, rồi kiểm tra kết nối."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "Trợ lý AI đã dừng. Cấp quyền cho khóa tại {name} rồi kiểm tra, hoặc thay khóa."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "Trợ lý AI đã dừng. Thay khóa, hoặc kiểm tra lại nếu bạn đã sửa khóa tại {name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "Trợ lý AI đang viết bản nháp…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "Trợ lý AI dừng ở"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "Trợ lý AI dừng ở mọi hộp thư. Bạn có thể kết nối lại khóa sau."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "Trợ lý AI hoạt động bằng khóa của chính bạn. Nhà cung cấp tính phí trực tiếp cho bạn."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Câu trả lời không qua được bước kiểm tra hoặc không dùng được."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Câu trả lời không dùng được"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "Ứng dụng bị đăng xuất ngay. Để dùng lại ở đó, hãy đăng nhập lại."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store hiện có phiên bản cũ hơn {latest}, nên tạm thời k
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "Đã hỏi App Store quá nhiều lần. Hãy đợi một phút rồi lưu lại."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "Ứng dụng hành động với danh nghĩa bạn, <0>{email}</0>, theo vai trò và sản phẩm của bạn."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "Các ứng dụng đăng nhập với danh nghĩa bạn, như Yuva trên điện thoại, trong mọi không gian làm việc của bạn. Hãy đăng xuất ứng dụng bạn đã mất hoặc không nhận ra."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập, có hi�
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Các trình duyệt và thiết bị bạn đang đăng nhập. Hãy đăng xuất các nơi còn lại nếu bạn không nhận ra nơi nào."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Ngân sách hết giữa chừng."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Người liên hệ viết một tin nhắn"
 msgid "The contact’s language"
 msgstr "Ngôn ngữ của liên hệ"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Tên, địa chỉ, ghi chú và tệp của liên hệ ở lại trong Yuva. Địa chỉ email, số thẻ và IBAN trong tin nhắn được che."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Cuộc trò chuyện"
@@ -22026,6 +23150,31 @@ msgstr "Các cuộc trò chuyện vẫn ở nguyên chỗ. Chỉ chế độ xem
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Địa chỉ hiện tại ngừng hoạt động ngay. Hãy cập nhật mọi thứ đang gọi nó."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "Khách hàng yêu cầu gặp người thật."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "Khách hàng chưa đồng ý với trợ lý AI."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "Khách hàng chỉ chào hỏi."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "Khách hàng chỉ cảm ơn."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "Khách hàng đọc"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "Khách hàng chỉ gửi tệp."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "Tên miền {domain} mất xác minh: thiếu bản ghi DNS, nên đăng
 msgid "The domain takes no mail"
 msgstr "Tên miền không nhận thư"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Bản nháp tạo ra nội dung này không còn nữa: nó đã bị bỏ hoặc đã được gửi, hoặc tin nhắn mà nó trả lời đã bị gỡ. Hãy chọn cách xử lý nội dung của nó trước khi gửi."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "Kênh email gửi thư xác nhận và chào mừng. Nó cần một tài khoản SMTP."
@@ -22126,6 +23279,7 @@ msgstr "Người đăng ký e-mail của trang trạng thái không liệt kê �
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "Các phần tử dùng chat web của sản phẩm, mà sản phẩm chưa có."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Thời điểm kết thúc phải sau thời điểm bắt đầu."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Nguyên văn họ đã thấy bên cạnh ô tích hoặc chữ ký."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "Việc xuất thất bại trên máy chủ."
 
@@ -22218,11 +23373,16 @@ msgstr "Tệp quá lớn."
 msgid "The file was refused."
 msgstr "Tệp bị từ chối."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Tệp sẽ lớn hơn 2 GiB. Hãy chọn một hộp thư đến hoặc ít ngày hơn."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Các phần của tệp đã bị xóa. Hãy chọn một tệp đã sửa để tải lên."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "Các tệp sẽ biến mất với mọi người."
 
@@ -22394,6 +23554,10 @@ msgstr "E-mail mời và bảng điều khiển dùng ngôn ngữ này."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "Tệp İYS có một dòng cho mỗi người đăng ký theo các cột của İYS, ONAY cho đã đăng ký và RET cho đã hủy đăng ký, để người gửi Thổ Nhĩ Kỳ tự tải lên İYS. Các đăng ký đang chờ bị loại ra."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "Khóa và ngân sách bị xóa ngay. Cài đặt và văn bản của các trợ lý vẫn còn cho lần kết nối sau."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "Khóa và loại không đổi được sau khi tạo."
@@ -22402,9 +23566,26 @@ msgstr "Khóa và loại không đổi được sau khi tạo."
 msgid "The key and the type cannot change later."
 msgstr "Khóa và loại không đổi được sau này."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "Khóa không có quyền truy cập mô hình cần dùng"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "Khóa được kiểm tra trước, lưu ở dạng mã hóa và không bao giờ hiển thị lại."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "Khóa ngừng hoạt động vào cuối ngày này."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "Khóa hoạt động, nhưng tài khoản hết tín dụng hoặc đã đạt giới hạn chi tiêu."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "Khóa hoạt động."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "Ngày cuối đứng trước ngày đầu."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "Lần kiểm tra khả năng gửi thư gần nhất tìm thấy điều cần sửa."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "Các tin nhắn mới nhất của cuộc trò chuyện mà trợ lý xử lý"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Thành viên bạn chọn trở thành chủ sở hữu và đọc nó t
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Không thể đọc tin nhắn"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Tin nhắn chuyển sang một cuộc trò chuyện mới đang mở với cùng người đó. Chỉ có gộp mới đưa nó trở lại."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Mật khẩu được lưu mã hóa và không bao giờ hiện lại."
 msgid "The password is too long."
 msgstr "Mật khẩu quá dài."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "Người này đã có 20 thẻ"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "Người đó nhận 200 tin nhắn gần nhất, không gồm ghi chú, bản nháp và thư chuyển tiếp."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "người này không thuộc nhóm nào được phép"
@@ -22756,6 +23954,10 @@ msgstr "Chính sách là reject: thư không đạt bị từ chối."
 msgid "The port must be 1 to 65535."
 msgstr "Cổng phải từ 1 đến 65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "Khóa hiện tại vẫn giữ cho đến khi khóa mới qua kiểm tra. Ngân sách và văn bản cũng vẫn giữ."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Bản xem trước hiện sau khi lưu bản nháp."
@@ -22780,6 +23982,7 @@ msgstr "Không đổi được sản phẩm sau này. Khóa bí mật ký chỉ 
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Không đổi được sản phẩm. Địa chỉ tối đa 2.000 ký tự, mô tả tối đa 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Sản phẩm cần một kênh e-mail có thể gửi trước."
@@ -22792,6 +23995,18 @@ msgstr "Các sản phẩm khóa thấy. Nếu không chọn, khóa thấy tất 
 msgid "The provider asked to slow down"
 msgstr "Nhà cung cấp yêu cầu chậm lại"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "Nhà cung cấp từ chối trả lời"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "Nhà cung cấp không trả lời, hoặc báo có vấn đề với khóa hay tài khoản."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "Nhà cung cấp không trả lời. Hãy thử lại."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "nhà cung cấp chưa hoàn tất đăng nhập"
@@ -22799,6 +24014,10 @@ msgstr "nhà cung cấp chưa hoàn tất đăng nhập"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "nhà cung cấp chưa xác minh địa chỉ email"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "Nhà cung cấp đã từ chối khóa này."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "Mục tiêu áp dụng cho mọi sản phẩm; một sản phẩm có th
 msgid "The team does not cover this inbox"
 msgstr "Nhóm không phụ trách hộp thư này"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Nhóm phải trả lời."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "Thành viên của nhóm thấy các cuộc trò chuyện của những hộp thư này."
@@ -23152,6 +24375,10 @@ msgstr "Thử nghiệm vẫn chỉ gửi đến các thành viên bạn chọn, 
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Phép thử dừng ở một bước."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "Nội dung cuộc trò chuyện được gửi đến nhà cung cấp bạn đã kết nối, và mỗi bản nháp tốn phí trong tài khoản của bạn ở đó."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "Thùng rác đã thay đổi. Giờ có {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "Thùng rác trống."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "Hoa Kỳ và Liên minh châu Âu cần khóa của dự án được tạo cho khu vực đó và tốn thêm 10%."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Không còn phê duyệt nào đang chờ trả lời."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Không có sản phẩm này, hoặc bạn không được mở nó"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Chưa có gì để trả lời. Xuất bản một bài viết hoặc thêm văn bản được nói với khách hàng."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Có quá nhiều tin nhắn hoặc câu trả lời."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Địa chỉ này đã hủy đăng ký khỏi danh sách. Chỉ chính 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Việc này cũng gỡ bạn khỏi mọi không gian làm việc bạn thuộc về. Bài đăng của bạn vẫn còn, hiển thị như từ một người đọc đã xóa."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Câu trả lời này bị giữ lại; khách hàng không nhận được:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Ứng dụng này yêu cầu quản lý không gian làm việc nên không thể giới hạn ở một số sản phẩm: nó thấy mọi sản phẩm bạn thấy."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Bài viết này không còn được xuất bản."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Thư hàng loạt này không còn là bản nháp, nên không thể thay đổi."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Thư hàng loạt này đã bị xóa, hoặc không còn biết lượt nhấp của nó. Hãy chọn thư khác hoặc gỡ quy tắc."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Kết nối này chỉ viết bản nháp"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Liên hệ này chưa có địa chỉ e-mail."
 
@@ -23632,6 +24884,10 @@ msgstr "cuộc trò chuyện này"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Cuộc trò chuyện này"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Cuộc trò chuyện này không có tin nhắn nào của khách hàng để trả lời."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Mục tiêu này là một bước của phễu. Hãy gỡ nó khỏi phễu, hoặc xóa phễu, trước."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Lời chào này có bản dịch nên không thể để trống."
 
@@ -23771,6 +25028,14 @@ msgstr "Hộp thư này đã có trang trạng thái."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Hộp thư này yêu cầu các trường này trước khi đóng cuộc trò chuyện."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Hộp thư này chưa có trợ lý"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Hộp thư này không có giờ làm việc nên được coi là luôn mở."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Hộp thư này chưa có kênh email. Hãy thêm một kênh trong cài đặt hộp thư."
@@ -23802,6 +25067,10 @@ msgstr "Đây là bản nháp"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Phiên bản này cao hơn phiên bản trên cửa hàng. Mọi người sẽ bị chặn mà không có phiên bản mới hơn để cập nhật."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Đây là khóa quản trị. Hãy tạo khóa API thông thường."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Đây là văn bản duy nhất còn lại. Hãy xóa cả mục thay v�
 msgid "This is their first conversation."
 msgstr "Đây là cuộc trò chuyện đầu tiên của họ."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Đây là cách tính của Yuva theo bảng giá; số tiền bạn trả là hóa đơn của {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Khóa này thuộc về cả tổ chức. Nhập ID không gian làm việc Claude cần dùng."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Khóa này không có quyền truy cập {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Thành viên này không còn trong không gian làm việc."
 msgid "This message"
 msgstr "Tin nhắn này"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Tin nhắn này và mọi thứ sau đó"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Tin nhắn này không thể bắt đầu cuộc trò chuyện mới: nó đã bị gỡ, hoặc cuộc trò chuyện là phản hồi, thư rác hay đang ở Thùng rác."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Lần di chuyển này đã kết thúc, nên không thể tải lên thêm. Hãy bắt đầu lần mới cho tệp khác."
@@ -23936,6 +25226,19 @@ msgstr "Lần di chuyển này không phải là di chuyển Zendesk."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Tháng này"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Đã hết ngân sách tháng này"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Đã hết ngân sách tháng này. Tăng ngân sách để tiếp tục."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Thông báo này biến mất khi có email được gửi lại thành công hoặc tài khoản SMTP thay đổi."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Thời gian chờ"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (cổng 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Đến"
 
@@ -24338,6 +25644,14 @@ msgstr "Hôm nay được tính đến hiện tại; các ngày dùng để so s
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Khóa mã thông báo (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Token vào"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Token ra"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Hãy thử lại sau vài phút."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Hãy thử lại; nếu vẫn xảy ra, hãy báo cho người vận hành máy chủ Yuva này."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Dùng thử"
@@ -24561,12 +25877,14 @@ msgstr "Phím hai chữ cái được nhấn lần lượt: G trước, rồi đ
 msgid "TXT record"
 msgstr "Bản ghi TXT"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Loại"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Nhập {name} để xác nhận"
@@ -24634,6 +25952,7 @@ msgstr "không gửi được"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Không gửi được"
 
@@ -24666,6 +25985,14 @@ msgstr "Trong Supported account types, chọn personal Microsoft accounts only, 
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Với giới hạn hằng ngày của không gian làm việc, việc gửi mất {days} ngày."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "Hiểu câu hỏi"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Được hiểu là"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Hoàn tác"
@@ -24684,7 +26011,14 @@ msgstr "Duy nhất trong không gian làm việc; tối đa 64 ký tự."
 msgid "Unit"
 msgstr "Đơn vị"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Hoa Kỳ"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Không rõ"
@@ -24703,6 +26037,10 @@ msgstr "lý do không xác định"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Người gửi không xác định"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Tên thẻ không xác định, đã bỏ qua"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Đến sáng mai"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Chưa đặt tên"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Tải logo lên"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Tải lên {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "Thời gian hoạt động"
 msgid "Urgent"
 msgstr "Khẩn cấp"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Đô la Mỹ mỗi tháng"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Dùng"
@@ -25113,11 +26458,17 @@ msgstr "Dùng màu nút mở chat tùy chỉnh"
 msgid "Use a port from 1 to 65535."
 msgstr "Dùng cổng từ 1 đến 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Dùng đối tượng đã lưu"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Dùng tài khoản riêng cho thư hàng loạt"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Dùng số nguyên từ {min} đến {max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Hãy dùng một địa chỉ trên {domain}."
 msgid "Use an app password"
 msgstr "Dùng mật khẩu ứng dụng"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Dùng tài khoản khác"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Dùng tối đa 200 ký tự."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Dùng tối đa 500 ký tự."
 
@@ -25189,6 +26541,10 @@ msgstr "Dùng danh sách hiện tại"
 msgid "Use the dark theme"
 msgstr "Dùng giao diện tối"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Dùng trung tâm trợ giúp"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Dùng giao diện sáng"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "Dùng lựa chọn thông thường"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Dùng phiên bản của họ"
 
@@ -25241,6 +26598,10 @@ msgstr "Dùng cho các cuộc trò chuyện giao cho đội này mà không có 
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Dùng trong việc giao và bộ lọc; mô tả hiện dưới tên trong danh sách nhóm."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Chỉ dùng trong bản nháp mà một thành viên đọc trước."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Tên người dùng"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Tên đăng nhập"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Dùng nội dung chỉ dành cho nhóm"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "giá trị"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Giá trị"
@@ -25412,9 +26778,17 @@ msgstr "Khách truy cập mỗi ngày"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Khách truy cập có thể chat mà không cần token danh tính từ backend của bạn."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Khách truy cập có thể tự gửi cuộc trò chuyện qua email cho mình"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Khách truy cập không đăng ký được cho đến khi bạn bật thông báo e-mail trong cài đặt trang."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Khách truy cập không còn thấy tin nhắn này. Các cuộc trò chuyện bắt đầu từ đó vẫn giữ tin nhắn của chúng."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Khách truy cập đăng ký trên trang và nhận thư khi sự cố h
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Khách truy cập hôm nay"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Khách truy cập có ngôn ngữ không nằm trong danh sách này sẽ thấy lời chào ở trên."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "{0} là gì, dành cho nhóm của bạn; khách hàng không thấy."
 msgid "What {first} sees and manages."
 msgstr "Những gì {first} thấy và quản lý."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Nội dung khách hàng đọc khi trợ lý chuyển cuộc trò chuyện cho nhóm."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Điều gì có thể hỏng?"
@@ -25831,6 +27213,10 @@ msgstr "Điều gì xảy ra với mọi người"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Có gì mới trong tháng Mười"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Những gì được gửi đến {name}, bằng tài khoản của chính bạn"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Khi đồng đội viết @ và tên bạn trong ghi chú, ghi chú sẽ
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Khi e-mail vé không bao giờ đến được khách hàng."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Khi đóng cửa"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Khi nào có cuộc trò chuyện đến"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Họ đã đồng ý khi nào?"
@@ -26025,6 +27420,10 @@ msgstr "Khi ngừng hoạt động"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Khi được giao cho nhóm có tôi và chưa giao cho ai."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Khi không ai rảnh, người dùng chưa đăng nhập được hỏi địa chỉ để câu trả lời đến được với họ. Sản phẩm cần có kênh e-mail."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Nơi một ngày và một tuần bắt đầu và kết thúc trong bá
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Những người này đã đồng ý ở đâu và khi nào?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Nơi Claude xử lý yêu cầu được đặt trong không gian làm việc Claude của bạn. Chỉ Hoa Kỳ tốn thêm 10% ở đó."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Ai được báo rằng một mục tiêu sắp đến hạn hoặc đã
 msgid "Who is it for?"
 msgstr "Dành cho ai?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Được nói với ai"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Ai đọc?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Vì sao có câu trả lời này"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (Excel phương Tây)"
@@ -26342,7 +27755,12 @@ msgstr "Có cuộc trò chuyện đang mở · {waiting}"
 msgid "with attachments"
 msgstr "có tệp đính kèm"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Khi bật bản nháp, trợ lý viết câu trả lời cho mỗi tin nhắn của khách hàng đang chờ. Một thành viên đọc rồi gửi; khách hàng không thấy gì từ trợ lý."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "có ghi chú nội bộ"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Hoạt động khi bảng điều khiển đang mở trong thẻ này; tách biệt với thông báo đẩy."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Không gian làm việc"
@@ -26479,9 +27898,18 @@ msgstr "Không gian làm việc, {days} ngày qua"
 msgid "Workspaces"
 msgstr "Không gian làm việc"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Toàn cầu"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Viết"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Hãy viết lời chào hoặc xóa ngôn ngữ này."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Viết câu trả lời cho {first}, câu trả lời sẽ hiện khi h�
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Hãy viết chủ đề tối đa 300 ký tự."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Hãy viết nội dung hoặc xóa ngôn ngữ này."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Viết tin nhắn và bản nháp"
 msgid "Write notes"
 msgstr "Viết ghi chú"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Viết câu trả lời"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Viết phản hồi tự động, hoặc tắt nó."
@@ -26592,6 +28029,11 @@ msgstr "Viết @{shown} trong ghi chú sẽ thông báo cho mọi thành viên c
 msgid "Written by"
 msgstr "Người viết"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Câu trả lời sai"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "đã viết"
@@ -26617,6 +28059,7 @@ msgstr "Đã viết: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Có"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Bạn được mời vào không gian làm việc {workspace} trên Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Bạn không là thành viên của không gian làm việc nào, nên không có gì để kết nối."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Bạn có thể đóng trang này; lần nhập tiếp tục từ chỗ hiện tại trong danh sách Lần nhập."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Bạn có thể đóng thẻ này và quay lại ứng dụng."
 
@@ -26760,6 +28204,10 @@ msgstr "Bạn chỉ có thể tham gia lại một không gian làm việc đã 
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "Bạn có thể khôi phục từ Thùng rác trong 30 ngày, sau đó thư bị xóa vĩnh viễn cùng tin nhắn và tệp."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Bạn có thể đăng xuất ứng dụng bất cứ lúc nào trong Cài đặt, mục Hồ sơ."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Hướng dẫn của bạn quy định như vậy."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Hướng dẫn của bạn, cùng các bài viết và văn bản dùng để trả lời"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "Tác vụ của bạn gọi Yuva theo định kỳ. Thiếu một lần gọi sẽ làm trình giám sát ngừng."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "Phản hồi của bạn cho {first} chưa được gửi. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Vai trò của bạn trong không gian làm việc này không thể cấp bất kỳ quyền truy cập nào mà ứng dụng này yêu cầu."
 
@@ -27180,6 +28637,10 @@ msgstr "Tài khoản Yuva của bạn"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva cũng tự kiểm tra khóa mỗi 30 phút trong 3 ngày."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

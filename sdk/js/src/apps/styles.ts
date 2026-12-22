@@ -39,6 +39,8 @@ export const styles = `
 .check input { flex: none; inline-size: 18px; block-size: 18px; margin: 1px 0 0; accent-color: var(--yuva-accent); }
 .check b { display: block; font-weight: 500; color: var(--yuva-fg); }
 .form { display: flex; flex-direction: column; gap: 12px; }
+.ask-field { display: flex; flex-direction: column; gap: 6px; }
+.ask-field > span { font-size: 13px; font-weight: 500; }
 .form .row2 { display: flex; gap: 8px; }
 .form .row2 .field { flex: 1; min-inline-size: 0; }
 .done-card { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 8px 0; }

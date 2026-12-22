@@ -52,7 +52,7 @@ export function Details({ messages, onOpen }: { messages: Message[]; onOpen: (op
       <Labels onOpen={onOpen} />
       <Product onMove={editable && movable ? () => onOpen("move") : undefined} />
       <Priority onOpen={onOpen} />
-      <Person />
+      <Person onOpen={onOpen} />
       <Device />
       <Earlier />
       <Notes />

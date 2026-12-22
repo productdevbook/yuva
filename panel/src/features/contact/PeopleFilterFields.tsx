@@ -8,13 +8,35 @@ import { Skeleton } from "@/components/ui/skeleton"
 import type { Directory } from "@/features/contact/directory"
 import { useFilterNames } from "@/features/contact/filterNames"
 import { PeopleFieldFilter, PickAttribute } from "@/features/contact/PeopleFieldFilter"
+import { TagChip } from "@/features/contact/TagChips"
+import { ManyField } from "@/features/settings/inputs"
 import { byPosition } from "@/features/fields/value"
-import { useCustomFields } from "@/lib/workspace"
+import { useContactTags, useCustomFields } from "@/lib/workspace"
+
+const MAX_TAGS = 10
+
+function TagsField({ ids, onChange }: { ids: string[]; onChange: (ids: string[]) => void }) {
+  const { t } = useLingui()
+  const tags = useContactTags()
+  if (tags.isPending) return <Skeleton className="h-8 w-full" />
+  if (!tags.data) return <ErrorAlert error={tags.error} onRetry={() => void tags.refetch()} />
+  return (
+    <ManyField
+      list
+      id="people-tag"
+      label={<Trans>People tags</Trans>}
+      hint={tags.data.length > 0 ? t`People with every tag you pick, at most ${MAX_TAGS}` : t`No tags yet`}
+      value={ids}
+      options={tags.data.map((x) => [x.id, <TagChip key={x.id} tag={x} />])}
+      onChange={(next) => next.length <= MAX_TAGS && onChange(next)}
+    />
+  )
+}
 
 export function PeopleFilterFields({ directory }: { directory: Directory }) {
   const { t } = useLingui()
   const names = useFilterNames()
-  const { value, set, plans, countries, recent, tab } = directory
+  const { value, set, plans, countries, recent, tab, matching } = directory
   const custom = useCustomFields("contact")
   const fields = custom.data?.toSorted(byPosition) ?? []
   return (
@@ -58,6 +80,7 @@ export function PeopleFilterFields({ directory }: { directory: Directory }) {
       {fields.map((f) => (
         <PeopleFieldFilter key={f.id} field={f} directory={directory} />
       ))}
+      <TagsField ids={matching.tag_id ?? []} onChange={(ids) => set({ tag_id: ids.join(",") })} />
       {(["open", "blocked", "undeliverable"] as const).map((key) => (
         <Field key={key} orientation="horizontal">
           <Checkbox

@@ -9,10 +9,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupTextarea } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
+import { GONE_ID, LinkedDraft } from "@/features/conversation/ai/AiFacts"
+import { AiStatus } from "@/features/conversation/ai/AiStatus"
 import { Additions } from "@/features/conversation/composer/Additions"
 import { useFillVariables, useReplyChoices, type ReplyChoice } from "@/features/conversation/composer/choices"
 import { AskedAddress, NoEarlierMail } from "@/features/conversation/composer/AskedAddress"
-import { takeFiles } from "@/features/conversation/composer/files"
+import { withDraft } from "@/features/conversation/composer/fields"
+import { takeFiles, takeSavedFiles } from "@/features/conversation/composer/files"
 import { FormatRow, formatKey } from "@/features/conversation/composer/FormatRow"
 import type { ReplyHandle } from "@/features/conversation/composer/handle"
 import { useMailProblemText } from "@/features/conversation/composer/MailSize"
@@ -33,7 +36,7 @@ import { useTriggers } from "@/features/conversation/composer/useTriggers"
 import { useCurrent } from "@/features/conversation/current"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { format, type Format } from "@/features/public/writing/markdown"
-import { ApiError, type Message } from "@/lib/api"
+import { ApiError, type Message, type SavedFile } from "@/lib/api"
 import { initials } from "@/lib/format"
 import { lazy } from "@/lib/lazy"
 import { withoutPictures } from "@/lib/mailBody"
@@ -85,6 +88,7 @@ export function ReplyForm({
   emailTo,
   undeliverable,
   suggestion,
+  items,
   latest,
   lastMail,
   letters,
@@ -97,6 +101,7 @@ export function ReplyForm({
   emailTo?: string
   undeliverable: boolean
   suggestion?: Message
+  items?: Message[]
   latest?: Message
   lastMail?: Message
   letters: Message[]
@@ -105,10 +110,10 @@ export function ReplyForm({
   autoFocus: boolean
 }) {
   const { t } = useLingui()
-  const { c, name, actions } = useCurrent()
-  const reply = useReply({ emailTo, undeliverable, suggestion, latest, lastMail, letters, whole })
+  const { c, name, actions, ai } = useCurrent()
+  const reply = useReply({ emailTo, undeliverable, suggestion, items, latest, lastMail, letters, whole })
   const { fields, set, note, blocked, sender, editing, typing, signature } = reply
-  const { body, files } = fields
+  const { body, files, savedFiles } = fields
   const textarea = useRef<HTMLTextAreaElement>(null)
   const picker = useRef<HTMLInputElement>(null)
   const { focus, put, putHere, quote } = useInsertion(textarea, body, set)
@@ -120,8 +125,20 @@ export function ReplyForm({
   const [addressing, setAddressing] = useState(false)
   const choices = useReplyChoices(c.inbox_id)
   const fill = useFillVariables()
+  const full = (asNote = note) => {
+    if (asNote || (!editing && reply.kept.length === 0)) return false
+    toast(t`This draft keeps the files it has. To attach others, discard it and write a new one.`)
+    return true
+  }
+  const addSaved = (from: string, more: SavedFile[], asNote: boolean) => {
+    if (more.length === 0 || full(asNote)) return
+    set((f) => ({ savedFiles: takeSavedFiles(f, more).savedFiles }))
+    if (takeSavedFiles(fields, more).leftOut > 0)
+      toast(t`A message takes at most 10 files, so not every file of ${from} was added.`)
+  }
   const [previewMacro, macroDialog] = useMacroPreview(c.id, (macro, p) => {
     set({ mode: "message", macro: { macro, dropped: p.skipped } })
+    addSaved(macro.name, macro.files, false)
     putHere(p.body ?? "", true)
   })
   const placeholder = usePlaceholder(name, note, fallback)
@@ -131,20 +148,26 @@ export function ReplyForm({
   const unaddressed = reply.error instanceof ApiError && reply.error.code === "no_recipient"
   const addressOpen =
     addressed && (addressing || blocked || reply.nobody || unaddressed || sender.blocked || !!reply.fromFailure)
-  const suggested = !!suggestion && !note && !blocked && fields.linked !== suggestion.id
+  const { taken } = fields
+  const linked = taken.at(-1)?.id
+  const linkedDraft = linked ? items?.find((m) => m.id === linked && m.draft) : undefined
+  const suggested = !!suggestion && !note && !blocked && linked !== suggestion.id
 
   useEffect(() => {
     if (autoFocus) textarea.current?.focus()
   }, [autoFocus])
 
-  const take = (r: ReplyChoice) => {
-    if (r.kind === "canned") return fill(r.body)
+  const take = (r: ReplyChoice, asNote = note) => {
+    if (r.kind === "canned") {
+      addSaved(r.title, r.files, asNote)
+      return fill(r.body)
+    }
     previewMacro(r.macro)
     return ""
   }
-  const insert = (r: ReplyChoice) => {
+  const insert = (r: ReplyChoice, asNote = note) => {
     setTool(null)
-    putHere(take(r), true)
+    putHere(take(r, asNote), true)
   }
   const trigger = useTriggers({
     inboxId: c.inbox_id,
@@ -155,18 +178,13 @@ export function ReplyForm({
     put,
     onMention: reply.mention,
   })
-  const full = () => {
-    if (note || (!editing && reply.kept.length === 0)) return false
-    toast(t`This draft keeps the files it has. To attach others, discard it and write a new one.`)
-    return true
-  }
   const addFiles = (more: File[]) => {
-    if (more.length > 0 && !full()) set((f) => ({ files: takeFiles(f.files, more).files }))
+    if (more.length > 0 && !full()) set((f) => ({ files: takeFiles(f.files, more, f.savedFiles.length).files }))
   }
   const addToText = (more: File[]) => {
     if (!reply.formats) return addFiles(more)
     if (full()) return
-    const { files: next, marks } = takeFiles(files, more)
+    const { files: next, marks } = takeFiles(files, more, savedFiles.length)
     set({ files: next })
     if (marks) putHere(marks)
   }
@@ -174,8 +192,14 @@ export function ReplyForm({
     if (textarea.current && reply.formats && !blocked) format(textarea.current, kind)
   }
   const acceptSuggestion = () => {
-    if (!suggestion) return
-    set({ mode: "message", body: suggestion.body, linked: suggestion.id, to: suggestion.draft_to_address })
+    if (!suggestion || note) return
+    const next = withDraft(body, taken, suggestion)
+    set({
+      mode: "message",
+      body: next.body,
+      taken: next.taken,
+      ...(next.own ? {} : { to: suggestion.draft_to_address }),
+    })
     focus()
   }
   const openAddress = (id: string) => {
@@ -188,7 +212,8 @@ export function ReplyForm({
   }
   const chips = !note && (fields.articles.length > 0 || !!fields.macro || !!reply.design)
   const submit = (close: boolean) => {
-    if (!body.trim() && files.length + reply.kept.length === 0 && !chips) focus()
+    if (reply.gone.length > 0) document.getElementById(GONE_ID)?.focus()
+    else if (!body.trim() && files.length + savedFiles.length + reply.kept.length === 0 && !chips) focus()
     else if (note) reply.addNote()
     else if (reply.nobody) openAddress(TO_ID)
     else void reply.send(close)
@@ -201,6 +226,10 @@ export function ReplyForm({
     },
     attach: () => picker.current?.click(),
     takeSuggestion: acceptSuggestion,
+    draftWithAi: () => {
+      set({ mode: "message" })
+      ai.request()
+    },
     quote,
     article: () => !note && openTool("article"),
     design: () => reply.designable && openTool("design"),
@@ -210,7 +239,7 @@ export function ReplyForm({
     },
     insert: (r) => {
       set({ mode: "message" })
-      insert(r)
+      insert(r, false)
     },
     recipients: () => openAddress(editing ? TO_ID : CC_ID),
     signature: () => signature && set((f) => ({ unsigned: !f.unsigned })),
@@ -260,6 +289,19 @@ export function ReplyForm({
       {suggested && (
         <Suggestion m={suggestion} ctx={ctx} onUse={acceptSuggestion} onDiscard={() => reply.discard(suggestion)} />
       )}
+      {linked && !editing && (!note || reply.gone.length > 0) && (
+        <LinkedDraft
+          key={linked}
+          id={linked}
+          m={linkedDraft}
+          gone={reply.gone.length > 0}
+          onSettle={(keep) => {
+            reply.settleGone(keep)
+            focus()
+          }}
+        />
+      )}
+      {!note && <AiStatus />}
       {blocked && (
         <Alert variant="destructive">
           <AlertDescription>
@@ -380,7 +422,9 @@ export function ReplyForm({
                   onKeyDown={onKeyDown}
                 />
               )}
-              {(files.length > 0 || chips || (!note && reply.kept.length > 0)) && <Additions reply={reply} />}
+              {(files.length + savedFiles.length > 0 || chips || (!note && reply.kept.length > 0)) && (
+                <Additions reply={reply} />
+              )}
               {signature && (
                 <SignatureRow
                   html={signature}
@@ -412,6 +456,7 @@ export function ReplyForm({
                     putHere(emoji)
                   }}
                   onPick={insert}
+                  onText={(text) => putHere(text, true)}
                   onDone={() => {
                     setTool(null)
                     focus()

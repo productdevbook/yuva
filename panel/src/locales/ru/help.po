@@ -193,6 +193,10 @@ msgstr "Статьи, которые клиенты читают, прежде �
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Статьи, которые клиенты читают, прежде чем написать вам. Пока ничего не опубликовано."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Спрашивать после «нет», чего не хватило"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Колокольчик"
@@ -272,6 +276,15 @@ msgstr "Коллекции"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Разделы группируют статьи, чтобы посетители могли просматривать их. Статьи могут оставаться без раздела."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Комментарии"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Комментарии: {shown}. Открыть во входящих"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Создать коллекцию"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Создать центр справки"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "После публикации клиенты находят её на публичной странице, в виджете и в вашем приложении."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Клиенты больше не увидят эту статью."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Каждый поиск что-то нашёл."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Все переводы, их ревизии и счётчики удаляются."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Все"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Как сбросить пароль?"
 msgid "Icon"
 msgstr "Значок"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Адреса изображений нельзя угадать, но они не приватны: любой, у кого есть адрес, может открыть изображение."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Импорт"
@@ -518,6 +547,11 @@ msgstr "За последние 30 дней {share} проголосовавши
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Внутри"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Внутренний"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL логотипа"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Почта"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Сделать публичной"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Один путь на строку. Виджет чата предла�
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Лишь {0} читателей сочли её полезной. Читатели написали вам сразу после прочтения."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Только для вашей команды?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Её читают только коллеги, которые видят этот ящик. Клиенту её отправить нельзя."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Открыть сайт"
@@ -702,6 +748,10 @@ msgstr "Открыть сайт"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Открыть для всех?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Вилка"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Предпросмотр статьи"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Публичная"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Публичные и внутренние"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Прочитано, разговора нет"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Читатели видят опубликованную копию, пока вы не опубликуете изменения."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Читатели, ответившие «нет», могут написать комментарий. Он приходит во входящие как отзыв."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Предлагать на страницах"
 msgid "Team"
 msgstr "Команда"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Только команда"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Черновик совпадает с опубликованной копией."
@@ -961,9 +1027,17 @@ msgstr "Используется вход только для чтения эт�
 msgid "This article"
 msgstr "Эта статья"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Статья опубликована, поэтому изменить это могут только участники с правом публикации."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Эта статья слишком длинная, чтобы сравнивать её здесь."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Эта статья станет публичной."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Что делали читатели"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Что читают посетители"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Кто может это читать"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

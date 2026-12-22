@@ -18,11 +18,14 @@ import {
   chatChannelInput,
   chatErrorField,
   chatForm,
+  isGreetingField,
   DISCUSSION_MODES,
   POSITIONS,
   type ChatField,
   type ChatForm,
 } from "@/features/settings/products/chatForm"
+import { GreetingLanguages } from "@/features/settings/products/GreetingLanguages"
+import { greetingMissing, greetingsInvalid, sameGreetings } from "@/features/settings/products/greetings"
 import { useInboxChannels } from "@/features/settings/products/inboxQueries"
 import { SeenOrigins } from "@/features/settings/products/SeenOrigins"
 import { ApiError, type Channel, type ChatLauncherPosition, type DiscussionMode } from "@/lib/api"
@@ -43,6 +46,7 @@ function ChatSection({
   text,
   note,
   fields = [],
+  invalid,
   children,
 }: {
   channel: Channel
@@ -51,6 +55,7 @@ function ChatSection({
   text?: React.ReactNode
   note?: React.ReactNode
   fields?: ChatField[]
+  invalid?: (f: ChatForm) => boolean
   children: (p: ChatProps & { input: ReturnType<typeof chatChannelInput> }) => React.ReactNode
 }) {
   const { canManage } = useSession()
@@ -59,11 +64,14 @@ function ChatSection({
   const [draft, setDraft] = useState<Partial<ChatForm>>({})
   const base = chatForm(channel.chat)
   const f: ChatForm = { ...base, ...draft }
-  const changed = (Object.keys(draft) as (keyof ChatForm)[]).some((k) => k !== "touched" && draft[k] !== base[k])
+  const changed = (Object.keys(draft) as (keyof ChatForm)[]).some((k) =>
+    k === "greetings" ? !sameGreetings(f.greetings, base.greetings) : k !== "touched" && draft[k] !== base[k]
+  )
   const stored = latest().chat
   const input = chatChannelInput({ ...chatForm(stored), ...draft }, stored)
   const refused = chatErrorField(patch.error)
-  const bad = refused && fields.includes(refused) ? refused : null
+  const own = !!refused && (fields.includes(refused) || (fields.includes("greeting") && isGreetingField(refused)))
+  const bad = own ? refused : null
   const detail = patch.error instanceof ApiError ? patch.error.detail : undefined
   const set = (p: Partial<ChatForm>) => {
     patch.reset()
@@ -76,6 +84,7 @@ function ChatSection({
       text={text}
       note={note}
       changed={changed}
+      ready={!invalid?.(f)}
       saving={patch.isPending}
       error={bad ? null : patch.error}
       onCancel={() => {
@@ -144,6 +153,18 @@ export function ChatSettings({ channel }: { channel: Channel }) {
               noEmailChannel={!!channels && !channels.some((c) => c.kind === "email")}
               disabled={disabled}
             />
+            <CheckLine
+              id="chat-transcript"
+              title={<Trans>Visitors can e-mail themselves the conversation</Trans>}
+              hint={
+                <Trans>
+                  Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send.
+                </Trans>
+              }
+              checked={f.transcript}
+              disabled={disabled}
+              onChange={(transcript) => set({ transcript })}
+            />
           </>
         )}
       </ChatSection>
@@ -180,10 +201,19 @@ export function ChatSettings({ channel }: { channel: Channel }) {
         text={<Trans>The chat button and the first screen of the window.</Trans>}
         note={<Trans>Greeting up to 500 characters.</Trans>}
         fields={["greeting"]}
+        invalid={(f) => greetingMissing(f.greeting, f.greetings) || greetingsInvalid(f.greetings)}
       >
         {({ f, set, bad, detail, disabled }) => (
           <>
             <GreetingField f={f} set={set} refused={bad === "greeting"} detail={detail} disabled={disabled} />
+            <GreetingLanguages
+              id="chat-greeting"
+              texts={f.greetings}
+              refused={bad}
+              detail={detail}
+              disabled={disabled}
+              onChange={(greetings) => set({ greetings })}
+            />
             <div className="max-w-xs">
               <PickField
                 id="chat-position"
@@ -266,7 +296,9 @@ export function AppSettings({ channel }: { channel: Channel }) {
       note={<Trans>Pick at least one platform.</Trans>}
       onCancel={() => setDraft({})}
       changed={
-        f.allowAnonymous !== base.allowAnonymous || f.platforms.toSorted().join() !== base.platforms.toSorted().join()
+        f.allowAnonymous !== base.allowAnonymous ||
+        f.askEmail !== base.askEmail ||
+        f.platforms.toSorted().join() !== base.platforms.toSorted().join()
       }
       ready={!!input}
       saving={patch.isPending}

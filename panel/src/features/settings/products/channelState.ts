@@ -13,7 +13,11 @@ export function channelState(ch: Channel): ChannelStateName {
   return ses === "paused" || ses === "identity_missing" || ses === "error" ? ses : "ok"
 }
 
-export type ChannelTab = "settings" | "deliverability" | "install" | "keys"
+export function sendingFailure(ch: Channel) {
+  return ch.sending?.state === "failing" ? ch.sending : undefined
+}
+
+export type ChannelTab = "settings" | "replies" | "deliverability" | "install" | "keys"
 
 export function channelTabLink(ch: Channel, tab: ChannelTab) {
   const base = `/settings/inboxes/${ch.inbox_id}/channels/${ch.id}`
@@ -21,7 +25,7 @@ export function channelTabLink(ch: Channel, tab: ChannelTab) {
 }
 
 export function needsAttention(ch: Channel) {
-  return channelState(ch) !== "ok"
+  return !!sendingFailure(ch) || channelState(ch) !== "ok"
 }
 
 export function channelDomain(channels: Channel[] | undefined) {

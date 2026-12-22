@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "سيئ"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -81,6 +82,10 @@ msgstr "تغييرات وأخبار"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "الدردشة غير متاحة حاليًا."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "تحقق من بريدك الإلكتروني للتأكيد"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "تعذّر حفظ بريدك الإلكتروني. حاول مرة أخ�
 msgid "Could not send your rating. Try again."
 msgstr "تعذّر إرسال تقييمك. حاول مرة أخرى."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "تعذّر الإرسال. حاول مرة أخرى."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "أداء متدهور"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "تجاهل"
 
@@ -146,6 +157,7 @@ msgstr "أفلت الملفات لإرفاقها"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "البريد الإلكتروني"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "البريد الإلكتروني (اختياري)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "أرسل لي هذه المحادثة بالبريد الإلكتروني"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "أدخل بريدًا إلكترونيًا صالحًا."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "المزيد من الفريق"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "خيارات أخرى"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "كتم صوت الردود"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "محادثة جديدة"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "رسالة جديدة"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "تمت المشاهدة"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "إرسال"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "أرسل لنا رسالة وسنرد هنا."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "جارٍ الإرسال…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "تم الإرسال"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "تم الإرسال إلى {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "الملف كبير جدًا."
 msgid "These might help"
 msgstr "قد يفيدك هذا"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "لا يمكن لهذا العنوان استقبال البريد"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "لم تعد هذه المحادثة متاحة."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "محاولات كثيرة جدًا. انتظر قليلًا وحاول مرة أخرى."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "حاول مرة أخرى"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "حاول مرة أخرى لاحقًا"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "أرسلناه مرة أخرى."
 msgid "We'll reply as soon as we can"
 msgstr "سنرد في أقرب وقت ممكن"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "نحن غير متواجدين الآن"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "نحن غير متواجدين. سنعود في {date} الساعة {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "نحن غير متواجدين. سنعود يوم {weekday} الساعة {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "نحن غير متواجدين. سنعود اليوم الساعة {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "نحن غير متواجدين. سنعود غدًا الساعة {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

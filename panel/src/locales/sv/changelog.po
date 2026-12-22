@@ -65,6 +65,10 @@ msgstr "Ändringsloggen raderades"
 msgid "Choose a picture"
 msgstr "Välj en bild"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Välj en offentlig lista i den här brevlådan som har registreringssidan på och en kanal som kan skicka."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Rensa filtren"
@@ -237,6 +241,10 @@ msgstr "Ny"
 msgid "New post"
 msgstr "Nytt inlägg"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Ingen lista i den här brevlådan har någon registreringssida än."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Inget inlägg matchar."
@@ -248,6 +256,10 @@ msgstr "Ingen har fått veta ännu"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "En till tre etiketter."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Öppna listor"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Skicka in utkast"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Lista för prenumeration via e-post"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Prenumeranter: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "API-nyckeln som schemalade det har återkallats."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Medlemmen som schemalade det kanske inte längre får publicera."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "De offentliga sidorna döljer länken: listans registreringssida är inte tillgänglig just nu."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "De offentliga sidorna länkar till listans registreringssida."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

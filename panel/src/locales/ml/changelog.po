@@ -65,6 +65,10 @@ msgstr "ചേഞ്ച്ലോഗ് ഇല്ലാതാക്കി"
 msgid "Choose a picture"
 msgstr "ചിത്രം തിരഞ്ഞെടുക്കുക"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "സൈൻ-അപ്പ് പേജ് ഓണായതും അയയ്ക്കാൻ കഴിയുന്ന ചാനലുള്ളതുമായ ഈ ഇൻബോക്സിലെ ഒരു പൊതു ലിസ്റ്റ് തിരഞ്ഞെടുക്കുക."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ഫിൽട്ടറുകൾ നീക്കം ചെയ്യുക"
@@ -237,6 +241,10 @@ msgstr "പുതിയത്"
 msgid "New post"
 msgstr "പുതിയ പോസ്റ്റ്"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "ഈ ഇൻബോക്സിലെ ഒരു ലിസ്റ്റിനും ഇതുവരെ സൈൻ-അപ്പ് പേജ് ഇല്ല."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "പൊരുത്തപ്പെടുന്ന പോസ്റ്റുകളില്ല."
@@ -248,6 +256,10 @@ msgstr "ഇതുവരെ ഒന്നും അറിയിച്ചിട്�
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "ഒന്ന് മുതൽ മൂന്ന് വരെ ലേബലുകൾ."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "ലിസ്റ്റുകൾ തുറക്കുക"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "സ്റ്റാറ്റസ്"
 msgid "Submit draft"
 msgstr "കരട് സമർപ്പിക്കുക"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "ഇമെയിൽ വഴി വരിക്കാരാകാനുള്ള ലിസ്റ്റ്"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "സബ്സ്ക്രൈബർമാർ: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത API കീ റദ്ദ�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "ഇത് ഷെഡ്യൂൾ ചെയ്ത അംഗത്തിന് ഇനി പ്രസിദ്ധീകരിക്കാൻ കഴിഞ്ഞേക്കില്ല."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "പൊതു പേജുകൾ ലിങ്ക് മറയ്ക്കുന്നു: ഈ ലിസ്റ്റിന്റെ സൈൻ-അപ്പ് പേജ് ഇപ്പോൾ ലഭ്യമല്ല."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "പൊതു പേജുകൾ ഈ ലിസ്റ്റിന്റെ സൈൻ-അപ്പ് പേജിലേക്ക് ലിങ്ക് ചെയ്യുന്നു."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

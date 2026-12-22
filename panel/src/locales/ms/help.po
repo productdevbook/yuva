@@ -193,6 +193,10 @@ msgstr "Artikel yang dibaca pelanggan anda sebelum mereka menulis kepada anda."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Artikel yang dibaca pelanggan anda sebelum mereka menulis kepada anda. Belum ada yang awam."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Tanya apa yang kurang selepas “tidak”"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Loceng"
@@ -272,6 +276,15 @@ msgstr "Koleksi"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Koleksi mengumpulkan artikel supaya pengunjung boleh melayari. Artikel boleh kekal tanpa koleksi."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Komen"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Komen: {shown}. Buka dalam peti masuk"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Cipta koleksi"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Cipta pusat bantuan"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Selepas diterbitkan, pelanggan menemuinya di halaman awam, dalam widget dan dalam aplikasi anda."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Pelanggan tidak akan melihat artikel ini lagi."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Setiap carian menemui sesuatu."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Semua terjemahan, semakannya dan pengiranya dipadam."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Semua orang"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Bagaimanakah saya menetapkan semula kata laluan?"
 msgid "Icon"
 msgstr "Ikon"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Alamat imej tidak boleh diteka, tetapi tidak peribadi: sesiapa yang memilikinya boleh membuka imej itu."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Import"
@@ -518,6 +547,11 @@ msgstr "Dalam 30 hari lepas, {share} pembaca yang mengundi mendapatinya membantu
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Di dalam"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Dalaman"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL logo"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Mel"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Jadikan awam"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Satu laluan setiap baris. Widget sembang mencadangkan artikel ini di san
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Hanya {0} pembaca mendapatinya membantu. Pembaca menulis kepada anda sejurus selepas membacanya."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Untuk pasukan anda sahaja?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Hanya rakan sepasukan yang melihat peti masuk ini membacanya. Artikel ini tidak boleh dihantar kepada pelanggan."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Buka tapak"
@@ -702,6 +748,10 @@ msgstr "Buka tapak"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Buka kepada semua orang?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Palam"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Pratonton artikel"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Awam"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Awam dan dalaman"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Dibaca, tiada perbualan"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Pembaca melihat salinan yang diterbitkan sehingga anda menerbitkan perubahan."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Pembaca yang menjawab “tidak” boleh menulis komen. Komen tiba dalam peti masuk sebagai maklum balas."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Cadangkan pada halaman"
 msgid "Team"
 msgstr "Pasukan"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Pasukan sahaja"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Draf sama dengan salinan yang diterbitkan."
@@ -961,9 +1027,17 @@ msgstr "Log masuk baca sahaja migrasi ini digunakan semula."
 msgid "This article"
 msgstr "Artikel ini"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Artikel ini telah diterbitkan, jadi hanya ahli yang boleh menerbitkan dapat mengubahnya."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Artikel ini terlalu panjang untuk dibandingkan di sini."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Artikel ini akan menjadi awam."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Apa yang dilakukan pembaca"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Apa yang dibaca pengunjung"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Siapa boleh membaca ini"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

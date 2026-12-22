@@ -13,10 +13,10 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 - **[Change]** M10 was "later, not scheduled". It is scheduled as M54.
 - **[Exists]** A first-party `/v1` token may call a fixed list of member operations (#364).
   Credentials, members, invites, API keys, SSO, consent and workspace deletion stay session-only.
-- **[Change]** The two official apps are built-in clients (#364), off by default until the panel's consent
+- **[Exists]** The two official apps are built-in clients (#364), on by default since the panel's consent
   page shows the device name and the warning (#368). Another app on the phone can claim `yuva://` and start
   the flow itself with the public client id; PKCE does not stop that, only the member reading that page does.
-  #368 turns `YUVA_MEMBER_APPS` on by default in the same change; then self-hosters configure nothing.
+  Self-hosters configure nothing.
 - **[Exists]** First-party grants are per device (#365): signing out on a phone, or a refresh race there,
   leaves the tablet signed in.
 - **[Exists]** A first-party app writes no `via` (#364), so a reply from a member's phone does not read
@@ -45,13 +45,13 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   inserted by migration `member_app_clients` with `oauth_clients.kind = 'builtin'` and redirect
   `yuva://oauth/callback`. `oauthClient` accepts `builtin` like `registered`;
   `DeleteUnusedOAuthClients` skips it.
-- **[Exists]** `YUVA_MEMBER_APPS` (`off` default until #368, then `on`). Off: authorize with a built-in id answers
+- **[Exists]** `YUVA_MEMBER_APPS` (`on` by default since #368). Off: authorize with a built-in id answers
   `invalid_client: member apps are turned off on this server`, their tokens get
   `403 member_apps_disabled` ("member apps are turned off on this server"). As built: `/oauth/token`
   answers the same `invalid_client` without spending the refresh token, and approving a request that was
   pending is `403 member_apps_disabled`. **[New]** Pushes stop.
 - **[Exists]** Clients in `YUVA_OAUTH_FIRST_PARTY_CLIENTS` stay first-party and get the same rules,
-  except that they keep the scopes chosen at consent.
+  except that they get the scopes they ask for that the role allows, not `memberAppScopes`.
 - **[Exists]** `YUVA_PANEL=false` cannot ask for consent (`temporarily_unavailable`).
 
 ### Authorize and consent
@@ -273,12 +273,18 @@ webhook: devices and grants are private to the person.
 
 ## Panel
 
-- **[Change]** Consent for a first-party client: title "Sign in to the Yuva app", device name,
-  workspace (preselected), no scope, product or drafts-only controls, the warning above. It approves with
-  every scope the workspace offers, and `YUVA_MEMBER_APPS` becomes `on` by default with it.
-- **[Change]** Settings → Notifications lists member devices beside browsers (test, remove).
-  Settings → Sessions and the account page list signed-in apps with "Sign out". Connected apps shows
-  the device name.
+- **[Exists]** Consent for a first-party client: title "Sign in to the Yuva app", device name,
+  workspace (preselected), no scope, product or drafts-only controls, the warning above. It approves a
+  built-in client with every scope the workspace offers. As built: a listed client is titled with its own name,
+  its access is listed to read, and it is approved with what it asks for; when it asks for nothing, without the
+  scopes other clients must tick themselves. Under the access it says what every member app's token may do
+  without a scope (`memberAppOperations`): the person's profile, availability and notifications, and reading their
+  workspaces, signatures, addresses and signed-in apps; for the Yuva app also signing the other apps out.
+- **[New]** Settings → Notifications lists member devices beside browsers (test, remove), once #366 has
+  `/v1/me/devices`.
+- **[Exists]** Settings → Profile (where the sessions are) and the account page list signed-in apps with
+  "Sign out"; "Sign out everywhere else" says apps are signed out too, and shows also when only apps are
+  signed in. Connected apps shows the device name and does not count member apps as assistants.
 - Strings in all 47 panel languages; the lists have loading, empty and error states, and the consent and
   list screens work at 390 px (consent is usually opened on a phone).
 

@@ -113,8 +113,12 @@ msgstr "{0, plural, one {# artikel} other {# artikelen}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {# toegewezen gesprek} other {# toegewezen gesprekken}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {# bijlage} other {# bijlagen}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} heeft je uitgenodigd als {role}. De uitnodiging is geldig tot {unti
 msgid "{by} over"
 msgstr "{by} erover"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} uit cache"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} gesprekken binnengekomen, {finished} afgerond."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {Geen gesprekken.} one {# gesprek.} other {# 
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {# gesprek} other {# gesprekken}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {# mailbox} other {# mailboxen}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {# bericht} other {# berichten}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {De langste wacht al # minuut.} other {De langste wacht al # minuten.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {Dit verzoek is nog # minuut geldig.} other {Dit verzoek is nog # minuten geldig.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "Ster bij {n} verwijderd"
 msgid "{n} waiting for the customer"
 msgstr "{n} wachten op de klant"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · bestaat niet meer"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} geldt altijd als open; het chatvenster meldt nooit dat je afwezig bent."
@@ -1413,6 +1428,10 @@ msgstr "{name} heeft persoonlijke postvakken. Bepaal per postvak: verwijderen me
 msgid "{name} paused itself"
 msgstr "{name} heeft zichzelf gepauzeerd"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} weigert de sleutel"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} heeft vóór jou geantwoord."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {# rij wordt weggelaten.} other {# rijen worden weggel
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} werkt niet"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {De agent doorzoekt # passage} other {De agent doorzoekt # passages}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} van {all} klaar"
 msgid "{shown} of {all} shown"
 msgstr "{shown} van {all} getoond"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} door {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {# persoon} other {# mensen}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · kies een ander bestand"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} bijna aan het einde van hun tijd"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{spent} van {whole} uitgegeven in {month}"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "Tot nu toe {spent}. Als het budget op is, stopt de AI-agent tot {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} is gesloten"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} open"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "In totaal {total}, volgens Yuva’s eigen telling."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} van {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} van {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {# gesprek heeft niemand toegewezen} other {# gesprekken hebben niemand toegewezen}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {# artikel moet nog worden gelezen.} other {# artikelen moeten nog worden gelezen.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "Een client die niet kan inloggen, kan een API-sleutel sturen als <0>Auth
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "Een client die niet kan inloggen, kan een API-sleutel sturen als <0>Authorization: Bearer</0>. Maak er een in <1>API-sleutels</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "Een voorwaarde of regel is niet af. Tot dan kan dit niet worden verstuurd, hervat of als doelgroep opgeslagen."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "Een Conditional Access-beleid van je Microsoft 365-organisatie staat deze aanmelding niet toe. Vraag je beheerder het toe te staan, of upload in plaats daarvan een exportbestand van de mailbox."
@@ -2186,6 +2233,10 @@ msgstr "een contact"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "Een contact is gewijzigd"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "Een contact moet ook aan elke regel hier voldoen. Dagen tellen in de tijdzone van de mailing."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "Een contact is verwijderd"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "Een gesprek"
 
@@ -2266,6 +2318,10 @@ msgstr "Een gesprek is naar de prullenbak verplaatst"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "Een gesprek is uit de prullenbak hersteld"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "Het transcript van een gesprek kan 3 keer per uur worden verstuurd. Probeer het later opnieuw."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "Een bericht kon niet worden afgeleverd"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "Een bericht van het contact, of een antwoord of notitie van iemand anders."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "Een bericht kan maximaal 10 bestanden bevatten, dus niet alle bestanden van {from} zijn toegevoegd."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "Een bericht neemt maximaal 3 artikelen."
@@ -2550,6 +2610,12 @@ msgstr "Een onderdeel van je product waar klanten van afhankelijk zijn."
 msgid "a passkey"
 msgstr "een passkey"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "Een persoonstag is verwijderd"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "Een percentage naast elk component."
@@ -2589,6 +2655,10 @@ msgstr "Een property kan maximaal 20 funnels hebben. Verwijder er eerst een."
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "Een gepubliceerde vermelding in Nieuw is verwijderd"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "Een vraag"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "Een rij waarvan het adres bij een al bekende persoon hoort, wordt aan di
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Een regel verstuurt hem, maar een API-sleutel of een agent heeft de tekst het laatst opgeslagen; hij wordt vastgehouden tot een eigenaar of beheerder hem opslaat."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "Een regel gebruikt een mailing die is verwijderd of zonder klikregistratie is verstuurd. Kies een andere."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Een regel gebruikt een eerdere mailing die is verwijderd of meer dan 400 dagen geleden klaar was, of een persoonstag die is verwijderd."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "Een opgeslagen bestand bestaat niet meer. Verwijder het en voeg het antwoord of de macro opnieuw in."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "Een geplande mail kon niet worden verzonden"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "Een uitgesteld gesprek komt terug"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "Een bron van dit concept is ingetrokken"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "Een geheel getal van 1 tot 10.000.000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "De link van een ingetrokken uitnodiging werkt niet meer. Een geaccepteerde uitnodiging verdwijnt uit deze lijst en de persoon verschijnt onder Leden."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "Een werkruimte heeft hoogstens {MAX_TAGS} tags. Verwijder er een die je niet meer gebruikt."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "Een werkruimte bevat maximaal 100 automatiseringsregels. Verwijder eerst een regel."
@@ -2803,14 +2893,26 @@ msgstr "Een werkruimte bevat je team, mailboxen en gesprekken. Jij bent de eigen
 msgid "A ZIP file with everything you hold about this person."
 msgstr "Een ZIP-bestand met alles wat je over deze persoon bewaart."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "Een ZIP-bestand. Spam, de prullenbak, persoonlijke mailboxen en concepten blijven weg; van bijlagen staat alleen de naam erin."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "Over"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "ongeveer {low} tot {high} voor 1.000 gesprekken"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "klaar rond {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "Over één artikel"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "Geaccepteerd antwoord"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "Activiteit"
 msgid "Activity in a conversation I follow"
 msgstr "Activiteit in een gesprek dat ik volg"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Activiteitsregels"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "Toevoegen"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "Taal toevoegen"
 
@@ -2981,6 +3092,11 @@ msgstr "persoon toevoegen"
 msgid "Add a person"
 msgstr "Persoon toevoegen"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "Een proactief bericht toevoegen"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "Product toevoegen"
@@ -2988,6 +3104,10 @@ msgstr "Product toevoegen"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "Voeg een externe server toe met het Streamable HTTP-transport en de server-URL. Veel clients nemen een configuratie als deze aan:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "Regel toevoegen"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "Notitie toevoegen"
 msgid "Add one so customers can write to {name}."
 msgstr "Voeg er een toe zodat klanten naar {name} kunnen schrijven."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "Tags toevoegen of weghalen"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "Deelnemer toevoegen"
@@ -3159,6 +3284,11 @@ msgstr "Deelnemer toevoegen"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "Persoonstags toevoegen"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "Antwoord toevoegen"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "Abonnee toevoegen"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "Tag toevoegen"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "Tekst toevoegen"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "Het domein {domain} toegevoegd voor single sign-on"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "Wordt per product toegevoegd aan het einde van je per e-mail verzonden antwoorden. Chatantwoorden en notities hebben er geen."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "Worden bij het invoegen aan het bericht toegevoegd. Bestanden worden direct toegevoegd en verwijderd."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "Toevoegen en verwijderen werken meteen; een team heeft maximaal 500 leden."
@@ -3315,6 +3460,7 @@ msgstr "Toevoegen en verwijderen werken meteen; een team ziet maximaal 100 mailb
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "Ingestemd op"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "AI-agent"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "Waarschuw me terwijl het tabblad op de achtergrond staat"
@@ -3539,6 +3697,10 @@ msgstr "Alles goed"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "Alle imports"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "Alle inboxen"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "Een e-mailadres, telefoonnummer of webadres."
 msgid "an e-mailed code"
 msgstr "een per e-mail verzonden code"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "Er wacht een bewerkt concept. Verstuur of verwijder dat eerst."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "Een leeg tokenveld behoudt het huidige token."
@@ -3890,6 +4056,14 @@ msgstr "Een https-afbeelding."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Er loopt al een import in dit helpcentrum."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "Een mailbox kan hoogstens {most} teksten hebben."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "Een inbox heeft hoogstens {MAX_SAVED} opgeslagen doelgroepen. Verwijder er eerst een."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "Een andere pagina heeft dit domein eerst geverifieerd, en alleen een gev
 msgid "Another person already has this e-mail address."
 msgstr "Iemand anders heeft dit e-mailadres al."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "Een andere opgeslagen doelgroep van deze inbox heeft deze naam."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Een ander standaardantwoord gebruikt deze sneltoets al."
@@ -4069,6 +4247,10 @@ msgstr "Een andere statuspagina gebruikt dit adres al."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "Een andere statuspagina heeft dit domein al geverifieerd. Maar één pagina kan een naam houden."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "Een andere tag heeft al deze naam."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "Een ander team heeft al deze naam."
 msgid "Another team already uses this handle."
 msgstr "Een ander team gebruikt deze handle al."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "Er loopt al een andere proef in deze werkruimte. Wacht tot die klaar is."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "Een andere werkruimte heeft het adres van {name} bewezen"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "Een andere werkruimte heeft dit adres later bewezen"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "Antwoord"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "Beantwoordt gesprekken in hun mailboxen."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Beantwoordt e-mail aan {name} terwijl de eigenaar afwezig is."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "Beantwoordt vragen uit je helpcentrum en je eigen teksten, met je eigen sleutel voor Claude of OpenAI."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Alle"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API-kanaal"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "Rechtstreeks aangekomen op {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "Aangekomen via doorsturen, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "Artikel"
 
@@ -4441,6 +4640,10 @@ msgstr "Als mensen en abonnees van een lijst"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "Zoals verzonden"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "Eerst aan klanten vragen"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "Maximaal 20 categorieën; feedback in een verwijderde categorie gaat bij
 msgid "At most 20 conditions."
 msgstr "Maximaal 20 voorwaarden."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "Maximaal 20 proactieve berichten. Verwijder er een om een ander toe te voegen."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "Maximaal 200 tekens."
@@ -4738,6 +4946,10 @@ msgstr "Maximaal 50 velden. De waarden van een verwijderd veld worden uit elk ge
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "Maximaal 50 velden. Contacten houden de waarden van een verwijderd veld als gewone attributen."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "Maximaal 50 talen."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "Bestand bijvoegen"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "Bestanden bijvoegen"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "Bijlagen"
@@ -4957,6 +5172,10 @@ msgstr "Slecht, onder nul"
 msgid "Bcc"
 msgstr "Bcc"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "Wees vriendelijk en kort. Draag elke vraag over terugbetalingen over."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "Signaal"
@@ -4988,6 +5207,10 @@ msgstr "Voordat je verbindt"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "Voor je verstuurt"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "Wordt gelezen"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "Haal de geschiedenis van een mailbox of helpdesk binnen; Yuva leest de b
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "Mailings hebben goedkeuring nodig"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "Mailings slaan deze adressen over. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "Mailings die hem gebruikten houden hun kopie."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "Per label"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "Per taal"
 
@@ -5391,6 +5620,7 @@ msgstr "Kan verzenden"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "Kan verzenden"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "Tempo wijzigen"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "Wijzig dat doorsturen naar het adres hieronder, zodat de mail van {address} bij Yuva aankomt in plaats van bij {provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "Budget wijzigen"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "De status van {name} wijzigen"
@@ -5690,6 +5925,7 @@ msgstr "Kanaalsleutel"
 msgid "Channel that cannot send"
 msgstr "Kanaal dat niet kan verzenden"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "Kanalen en inboxen"
 msgid "Channels by product"
 msgstr "Kanalen per product"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "Grafiek"
@@ -5759,6 +5996,10 @@ msgstr "DNS controleren en ondertekenen starten"
 msgid "Check every"
 msgstr "Controleer elke"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "Met de bronnen vergelijken"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "Nu controleren"
@@ -5774,6 +6015,11 @@ msgstr "Controleer of geen filter of beheerdersregel het doorsturen naar andere 
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "Controleer of het doorstuuradres precies het adres hierboven is."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "Verbinding controleren"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "Kies wie op de gesprekken van dit product reageert, of nodig nieuwe mens
 msgid "Chosen when mapping"
 msgstr "Gekozen bij het koppelen"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "ID van Claude-werkruimte"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "geklikt"
 msgid "Clicked"
 msgstr "Heeft geklikt"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "Klikte in een mailing"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "klikte op een link"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "Klikken op het ontwerp"
@@ -6009,14 +6267,18 @@ msgstr "De klok verandert op {date}; de uren blijven {start}–{end} lokale tijd
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "Sluiten"
@@ -6131,6 +6393,7 @@ msgstr "Ideeën verzamelen"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "Kleur"
 
@@ -6236,6 +6499,7 @@ msgstr "Component verwijderd"
 msgid "Components"
 msgstr "Componenten"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "Heeft het adres bevestigd"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "Verbinden"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "Een assistent verbinden"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "Claude of OpenAI koppelen"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "Koppel eerst Claude of OpenAI."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "Inhoud"
 msgid "Continue"
 msgstr "Doorgaan"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "Ga alleen verder als je deze aanmelding net zelf op dit apparaat hebt gestart. Zo niet, weiger dan: een andere app kan zich voor deze uitgeven."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "De migratie voortzetten"
@@ -6503,6 +6783,7 @@ msgstr "Doorgaan met de nieuwere mail"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "Gesprek om het op uit te proberen"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "Gesprekken waarin niemand na de import heeft geschreven, worden verwijde
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "Gesprekken boven het doel"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "Gestarte gesprekken: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "{provider} kopiëren"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "Het kopiëren gaat verder waar het stopte zodra er weer verbinding is."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "Kosten"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "De kosten zijn geschat voor drie antwoorden per gesprek, naar de omvang van de kennis van deze mailbox en de taal ervan."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "Kon niet worden verzonden"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "Aanmaken"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "Sleutel maken bij {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "Een analytics-export gemaakt"
 msgid "Created an export of a contact's data"
 msgstr "Een export van de gegevens van een contact aangemaakt"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "Een export van gesprekken aangemaakt"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Gemaakt door"
@@ -6996,6 +7299,7 @@ msgstr "Klant"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Klanten"
 
@@ -7007,9 +7311,17 @@ msgstr "Klanten kunnen dit nog niet zien."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Klanten krijgen wat ze schrijven, zonder dat iemand het eerst controleert."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "Mag aan klanten worden verteld"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "Klanten lezen daar over storingen zodra het kan"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "Klanten zien hem naast de berichten van de agent, gemarkeerd als AI."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "Klanten zien deze statussen op de pagina. Een monitor wijzigt de status 
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "Klanten zien deze naam in de chat, in je apps en op e-mails."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "Klanten van wie de taal niet in de lijst staat, lezen de tekst hierboven."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Klanten schrijven via chat, app of e-mail; beoordelingen, toewijzing en SLA werken hier."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "Berichten van klanten mogen per dag een vijfde ervan gebruiken, {share}; vandaag is {today} gebruikt."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "Berichten van klanten hebben het deel van vandaag, {share}, opgebruikt en krijgen tot {until} geen AI-antwoord. Wat leden starten, gaat door."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "Verminderde prestaties"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "Vertraging: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "Gemachtigden"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "Gemachtigden"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "Gemachtigden"
 msgid "Delete"
 msgstr "Verwijderen"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "“{title}” verwijderen?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "{0} verwijderen?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "De geselecteerde personen ({n}) verwijderen?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "De geselecteerde abonnementen verwijderen ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "De tag {0} verwijderen?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "De tekst verwijderen"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "Weergave {name} verwijderen?"
@@ -7471,9 +7819,11 @@ msgstr "Je persoonlijke mailboxen in {name} verwijderen?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "Een gesprek is definitief verwijderd"
 msgid "Deleted a DKIM key"
 msgstr "Een DKIM-sleutel verwijderd"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "Een export van gesprekken verwijderd"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "Verwijderd door {who} op {date}"
@@ -7519,6 +7873,7 @@ msgstr "Wordt definitief verwijderd op {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "Verwijderde mailbox"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "Dichtheid"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "Weigeren"
 
@@ -7676,6 +8032,7 @@ msgstr "Ontwikkelaars"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "Apparaat"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS antwoordt nog niet met deze sleutel op de naam hierboven. Publiceer 
 msgid "Do not send"
 msgstr "Niet verzenden"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "Schrijf hier geen geheimen: een klant kan de agent ertoe brengen ze te herhalen."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "Offline sinds {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Downloaden"
 
@@ -7946,6 +8308,10 @@ msgstr "De weggelaten rijen downloaden"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "Een export van de gegevens van een contact gedownload"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "Een export van gesprekken gedownload"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "Concept opgeslagen"
 msgid "Draft text"
 msgstr "Concepttekst"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "Concept met AI"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "Concepten"
@@ -8025,6 +8397,10 @@ msgstr "Sleep een rij aan zijn handvat of gebruik zijn menu; uitgeschakeld belei
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "Sleep een rij aan zijn handvat of gebruik zijn menu; de schakelaar zet een regel meteen aan of uit. Maximaal 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "Sleep een rij aan zijn handvat of gebruik zijn menu. Als er meerdere bij een pagina passen, verschijnt het eerste waarvan de tijd voorbij is."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "E-mailabonnees"
 msgid "E-mail subscribers are off"
 msgstr "E-mailabonnees staan uit"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "Transcript e-mailen"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "Transcript e-mailen…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "E-mailweergave"
@@ -8190,6 +8574,10 @@ msgstr "Elke stip is een lid: verder naar rechts betekent meer antwoorden, hoger
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Elk gaat naar het e-mailkanaal van zijn mailbox voor zijn adres, anders naar het oudste e-mailkanaal van die mailbox, zodat antwoorden de klant bereiken. Een mailbox zonder e-mailkanaal houdt ze alleen als geschiedenis."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "Elke mailbox heeft een eigen agent, die alleen antwoordt uit de kennis van die mailbox."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "Eerdere mail die iedereen hier al heeft ontvangen, komt onder je tekst t
 msgid "Earlier thread"
 msgstr "Eerdere thread"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "Voordelig"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "Eerdere thread"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "Bewerken"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "{0} bewerken"
@@ -8295,6 +8692,7 @@ msgstr "{0} bewerken"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "{name} bewerken"
 
@@ -8456,9 +8854,17 @@ msgstr "Voer een hostnaam of een IP-adres in."
 msgid "Enter a host name or IP address."
 msgstr "Voer een hostnaam of IP-adres in."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "Voer een naam in."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "Voer een grootte in MB in, bijvoorbeeld 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "Voer een titel van minstens 3 tekens in."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "Vul eerst de versie op Google Play in of laat dit leeg."
 msgid "Enter whole days from 1 to 36,500."
 msgstr "Voer een geheel aantal dagen in van 1 tot 36.500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "Voer hele dollars in van {least} tot {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "Item: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "Omgeving"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "Europese Unie"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "Elke open discussie heeft een antwoord."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "Alle andere browsers en apparaten worden uitgelogd. Dit apparaat blijft ingelogd."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "Alle andere browsers en apparaten worden uitgelogd, en ook je ingelogde apps in elke werkruimte. Dit apparaat blijft ingelogd."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "Elk jaar"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "Iedereen"
 
@@ -8720,6 +9136,10 @@ msgstr "De berichten van iedereen worden direct gepubliceerd, behalve die van au
 msgid "Everything"
 msgstr "Alles"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "Alles past in één verzoek"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "Alles in deze werkruimte wordt voor elk lid verwijderd, en de widgets, apps, e-mailadressen en API-sleutels ervan werken meteen niet meer."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "Verlopen {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "Verloopt {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "Vervaldatum"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "Exporteren"
 
@@ -8784,6 +9206,11 @@ msgstr "Alle resultaten exporteren (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "Alle resultaten exporteren"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "Gesprekken met hun berichten exporteren"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "De toestemmingsgegevens van contacten geëxporteerd"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "De toestemmingsgegevens van de lijst {name} geëxporteerd"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "Exports"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "Bestand"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "Bestand en toestemming"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "Bestanden worden na 7 dagen verwijderd, en eerder als een persoon, een gesprek of een bericht definitief wordt verwijderd."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "Er worden nog bestanden geüpload. De editor blijft open tot ze klaar zijn."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "Je kunt bestanden toevoegen zodra het antwoord is opgeslagen: bewerk het dan."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "eerste antwoord"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "Eerste antwoord, mediaan"
 msgid "First rows of the file"
 msgstr "Eerste rijen van het bestand"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Voor het eerst gezien"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "Voor het eerst gezien {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "voor altijd"
 msgid "Form"
 msgstr "Formulier"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "Indeling"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "Vrijdag"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Van"
@@ -9478,6 +9930,10 @@ msgstr "Van een geblokkeerd contact"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "Afzenderadres (optioneel)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "Uit een AI-concept"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google heeft een bevestigingscode gestuurd"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "kreeg hem en klikte nergens op"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "Begroeting"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "Begroeting per taal"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "Geven aan automatische toewijzing"
 msgid "Handed over"
 msgstr "Overgedragen"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "Overgedragen aan het team"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "Persoonlijk postvak {inbox} overgedragen aan {next}"
@@ -9780,6 +10251,10 @@ msgstr "handle"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Handle"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "Overdrachtstekst"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "Helpartikelen"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "Helpcentrum"
@@ -10025,6 +10501,10 @@ msgstr "uur"
 msgid "Hours"
 msgstr "Openingstijden"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "Hoe {name} met gegevens omgaat"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "Zo ziet {name} eruit na het samenvoegen"
@@ -10099,6 +10579,10 @@ msgstr "Zo zien de berichten eruit"
 msgid "How late it may be"
 msgstr "Hoe laat het mag zijn"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "Hoelang {name} ze bewaart"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "Hoe lang gesloten gesprekken, bijlagen en ruwe e-mails worden bewaard. Alleen eigenaren wijzigen dit."
@@ -10118,6 +10602,10 @@ msgstr "Hoe mensen van je geverifieerde domeinen hier inloggen."
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "Hoe moeten antwoorden uitgaan?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "Hoe de agent moet klinken en welke onderwerpen hij altijd aan het team overdraagt."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "Ik wil e-mails ontvangen over {listName} van {inboxName}. Ik kan me op e
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Ik antwoord"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "Ik heb dit doorgegeven aan het team. Hier antwoordt iemand van het team."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "Geïmporteerde geschiedenis hierboven · nieuw in Yuva hieronder"
 msgid "Imported history removed"
 msgstr "Geïmporteerde geschiedenis verwijderd"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "Zonder tags geïmporteerd, wie de import startte ziet het contact niet"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "Importeren"
@@ -10437,6 +10933,11 @@ msgstr "over een uur"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "Voeg bij API-machtigingen een machtiging toe: API’s die mijn organisatie gebruikt › Office 365 Exchange Online › Gedelegeerde machtigingen › IMAP.AccessAsUser.All. Voeg ook offline_access van Microsoft Graph toe."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "Tijdens openingstijden"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "Open in Zoho Mail Instellingen › Mailaccounts › IMAP-toegang en zet 
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "Mailbox"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "Mailbox voor {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "Bijlagen opnemen"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "Interne notities opnemen"
 
@@ -10667,6 +11171,10 @@ msgstr "Bevat vandaag tot nu toe; de dagen waarmee wordt vergeleken zijn volledi
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "Voeg een variabele in"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "Tekst invoegen"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "Installeer de server in VS Code; hij opent de pagina van de server, waar
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "Installatie"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "Instructies"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "Intern"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "Intern artikel"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP-adres"
 msgid "is"
 msgstr "is"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "is na"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "is een van"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "is vóór"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "is in de laatste … dagen"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "is minder dan"
 msgid "is more than"
 msgstr "is meer dan"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "is geen van"
@@ -10784,6 +11318,10 @@ msgstr "is geen van"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "is niet"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "is niet in de laatste … dagen"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "Hij vroeg ook toegang die je rol hier niet kan geven:"
 msgid "It answers normally again"
 msgstr "Het antwoordt weer normaal"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "De app kan ook je andere ingelogde apps uitloggen."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "De app kan altijd je naam, foto, taal, tijdzone, beschikbaarheid en meldingen zien en wijzigen, en je werkruimtes, handtekeningen, afzenderadressen en ingelogde apps zien."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "Het kan namens u e-mails en chatantwoorden naar klanten sturen, zonder controle."
@@ -10860,6 +11406,10 @@ msgstr "Gaat naar de abonnees van de gekozen lijsten. Wie op meer dan één lijs
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "Het heeft geen e-mailkanaal dat kan verzenden; mensen die zich via een formulier aanmelden blijven dus onbevestigd wachten en niemand krijgt een welkomstmail."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "Er staan 10 bestanden in, het maximum. Verwijder er een om een ander toe te voegen."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "Wordt aan het einde van de lijst toegevoegd en staat aan."
@@ -10871,6 +11421,10 @@ msgstr "Wordt aan het einde van de lijst toegevoegd; verplaats het omhoog om het
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "Hij wordt voor je toegevoegd in het huidige project. Voeg <0>--scope user</0> toe voor elk project, of <1>--scope project</1> om hem te delen in <2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "Hij wordt hierheen gekopieerd. Een opgeslagen doelgroep hernoemen of verwijderen verandert geen mailing."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "Het staat uit in {offNames}; daar komen geen beoordelingen binnen."
 msgid "It is removed from every conversation."
 msgstr "Het wordt uit elk gesprek verwijderd."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "Hij wordt bij iedereen en uit opgeslagen weergaven weggehaald. Regels die hem noemen mislukken, en mailings waarvan het publiek hem noemt gaan pas uit als je ze aanpast."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "Hij is nu van jou"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "Hij bewaart de lijsten, voorwaarden, regels en talen die hier zijn gekozen, voor andere mailings van deze inbox."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "Hij moet eindigen in de browser van het lid dat hem heeft gestart. Start
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Hiervoor is een openbare lijst die niet is gearchiveerd nodig, en een kanaal dat kan verzenden."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "Er is een account, een beslissing of een handeling nodig."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "Zijn toestemmingsbewijs wordt ermee verwijderd. Omdat de persoon zich af
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "De geschiedenis wordt verwijderd. Incidenten die het noemden, doen dat niet meer."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "De lijsten zouden verloren gaan: deze e-mail gaat niet naar lijsten."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "Het logboek verdwijnt ermee. Wat het al wijzigde, blijft in de gesprekken."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "Alles bewaren"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "Mijn versie houden"
 
@@ -11127,6 +11698,10 @@ msgstr "Alleen de naam bewaren"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "Houd de statuspagina up-to-date tot het is opgelost"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "Tekst behouden"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "Met vriendelijke groet,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "Soorten mensen"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "Kennis"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "Labels sorteren gesprekken op onderwerp; regels, antwoordtijden en rappo
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "Laatste 6 maanden"
 msgid "Last 7 days"
 msgstr "Afgelopen 7 dagen"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "Laatst actief"
@@ -11385,6 +11969,7 @@ msgstr "Laatste activiteit"
 msgid "Last change by {by}."
 msgstr "Laatst gewijzigd door {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "Laatst gecontroleerd"
@@ -11405,6 +11990,10 @@ msgstr "Laatst gecontroleerd {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "Laatste dag"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "Laatste fout ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "Laatste update"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "Later vandaag"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "Laatste activiteit"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "Laatste pagina"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "Leeg gelaten: elke mailbox die je ziet."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "Leeg gelaten werkt de sleutel totdat hij wordt ingetrokken."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "Als dit leeg blijft, wordt Yuva’s eigen tekst gebruikt, in de taal van de klant."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "Koppelen aan een idee"
 msgid "Link to an incident"
 msgstr "Koppelen aan een incident"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "Link naar je privacypagina"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "Gekoppeld"
@@ -11797,6 +12399,10 @@ msgstr "Lijst"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "Lijst gearchiveerd"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "Noem maximaal 10 pagina's."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "Langste:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "Uiterlijk"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "Hun versie bekijken"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "Mail aan <0>{address}</0> gaat nu naar die werkruimte. Bewijs het adres 
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "Mail aan dit adres is gebounced of als spam gemeld, dus het kan niet worden toegevoegd."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "Mail naar dit adres kwam terug of is als spam gemeld, dus het transcript is niet verstuurd."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "Alleen MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "Alleen MCP: de assistenttools van deze werkruimte."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "Bericht"
@@ -12558,6 +13174,10 @@ msgstr "Bericht"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "Berichtblok"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "Bericht per taal"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "Berichttype"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "Berichten"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "Berichten die al verstuurd zijn, houden hun kopie."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "Mist zijn doel"
 msgid "Mobile app"
 msgstr "Mobiele app"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "Model"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Gemodereerd"
@@ -12749,6 +13380,10 @@ msgstr "Monitors"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "Maandelijks"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "Maandbudget"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "Mijn ticketmail is niet aangekomen; wanneer komt die?"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "Mijn ticketmail is niet aangekomen; wanneer komt die?"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "Mijn ticketmail is niet aangekomen; wanneer komt die?"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "Naam en logo"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "Naam en uiterlijk"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "Naam en model"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "Nooit eigenaar; wijzig de rol van een lid later op zijn pagina."
 msgid "Never runs; keeps its place in the list."
 msgstr "Draait nooit; behoudt zijn plek in de lijst."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "nieuwe abonnementen"
 msgid "New subscriptions a day"
 msgstr "Nieuwe abonnementen per dag"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "Nieuwe tag"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "Nieuw team"
@@ -13490,6 +14139,7 @@ msgstr "Kies vervolgens waar ze naartoe gaan."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nee"
@@ -13503,9 +14153,21 @@ msgstr "Geen {provider}-account heeft dat subdomein. Controleer het in je adres:
 msgid "No activity in this period"
 msgstr "Geen activiteit in deze periode"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "Er kwam geen AI-concept. Probeer het opnieuw."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "Geen AI-concept: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "geen antwoord"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "Geen antwoord van de aanbieder"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "Nog geen API-sleutels."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "Geen API in dit abonnement"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "Er is geen app ingelogd."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "Er staat geen automatische e-mail open."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "Geen geblokkeerde adressen"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "Er is nog geen mailing van deze inbox met klikregistratie verstuurd, dus niemands klikken zijn bekend."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "Nog geen kanalen"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "Nog geen kanalen."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "Geen gesprekken"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Hier zijn geen gesprekken."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "Geen gesprekken in deze periode"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "Geen enkel item komt overeen met deze filters."
 msgid "No events recorded."
 msgstr "Geen gebeurtenissen vastgelegd."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "Nog geen exports."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "Geen mislukkingen"
@@ -13771,6 +14451,10 @@ msgstr "Op geen enkele statuspagina is een incident of onderhoud open."
 msgid "No incidents and no maintenance so far."
 msgstr "Tot nu toe geen incidenten en geen onderhoud."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "Er is geen sleutel gekoppeld. Een eigenaar of beheerder koppelt Claude of OpenAI hier."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "Geen label"
@@ -13814,6 +14498,10 @@ msgstr "Geen lijst gekozen"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "Geen vergrendelde discussies."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "Niet meer beschikbaar"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "Nog geen foto"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "Nog geen beleid. Gesprekken hebben geen doelen voor antwoordtijd."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "Nog geen proactieve berichten"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Geen product"
@@ -13936,6 +14628,10 @@ msgstr "Geen record"
 msgid "No replies yet."
 msgstr "Nog geen antwoorden."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "Er start geen verzoek dat het kan overschrijden. Een maand is een kalendermaand in UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "Geen doelen voor antwoordtijd in deze periode"
@@ -13943,6 +14639,10 @@ msgstr "Geen doelen voor antwoordtijd in deze periode"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Geen runs in de afgelopen 30 dagen."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "Nog geen opgeslagen doelgroepen"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "Er is nog geen statuspagina. Maak eerst een pagina aan onder Status."
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Geen onderwerp"
 
@@ -14012,6 +14713,14 @@ msgstr "Nog geen abonnees"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "Geen supportadres"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "Nog geen tags"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "Nog niemand. Personen verschijnen wanneer ze je schrijven."
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "Geen (alleen lokale relays en testservers)"
 msgid "None waiting"
 msgstr "Niets wachtend"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "Nog geen"
@@ -14242,6 +14953,10 @@ msgstr "Normaal"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "Geen inhoudstype: {badList}. Gebruik vormen als application/pdf of image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "Geen pad: {wrong}. Begin met / en laat ? en # weg."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "Helemaal niet"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "Nog niet gecontroleerd"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "Nog niet af. Maak het af of verwijder het voordat je verstuurt."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "Niet verzonden"
 msgid "Not set"
 msgstr "Niet ingesteld"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "Niet ingesteld"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "Na een minuut nog niet aangekomen? Kijk in je spam- of ongewenste-mailma
 msgid "Not tracked"
 msgstr "Niet bijgehouden"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "Werkt niet"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "Nog niets gedaan"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "Niets gevonden"
 
@@ -14575,6 +15301,10 @@ msgstr "Er gaat niets verloren: als het doorgaat, hervat het kopiëren waar het 
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "Er wordt niets verzonden of gewijzigd; dit toont alleen wat de macro zou doen."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "Er wordt niets verzonden of bewaard. De kosten tellen mee voor het budget."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "Niets komt hier overeen met je zoekopdracht."
 msgid "Nothing needs attention right now."
 msgstr "Op dit moment heeft niets aandacht nodig."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "Niets uit een gesprek gaat naar de aanbieder voordat de klant akkoord is."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "Niets opent vanzelf."
@@ -14631,6 +15365,14 @@ msgstr "Nog niets verzonden."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "Niets uitgesteld"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "Niets wat de agent weet, geeft hier antwoord op."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "Nog niets om uit te antwoorden"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "In deze periode is niets afgerond of beoordeeld."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "Hier is niets geopend, beantwoord of gesloten. Probeer een langere perio
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "In deze periode is niets verzonden."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "Er zou niets in dit gesprek overblijven. Kies een later bericht."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "uit"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "Uit: de melding zegt alleen dat er een nieuw antwoord is, in de taal van
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "Uit: je backend stuurt zelf een pushmelding vanuit de berichtwebhook, zoals voorheen. Aan: Yuva stuurt een antwoord naar de apparaten van het contact als de app niet verbonden is."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "Bied hulp aan op de pagina's die u kiest. Het bericht verschijnt naast de chatknop."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "Aangeboden op aanmeldformulieren en de voorkeurenpagina. Privélijsten worden gevuld door het team en de API."
@@ -14891,6 +15643,10 @@ msgstr "Oudere overeenkomst"
 msgid "Older than the chosen range"
 msgstr "Ouder dan het gekozen bereik"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "Ouder dan het laatste bericht van de klant"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "Oudste eerst"
@@ -14900,6 +15656,7 @@ msgstr "Oudste eerst"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "Gebruik op Windows en Linux Ctrl in plaats van Command"
 msgid "On your phone’s lock screen"
 msgstr "Op het vergrendelscherm van je telefoon"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "Na het koppelen wordt het webhookgeheim één keer getoond."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "Na het opslaan zien de berichten van {product} er zo uit in de kanalen"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "Na het instellen leest hij de gepubliceerde artikelen in het helpcentrum van deze mailbox en de teksten die je toevoegt. Klanten merken er niets van."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "Zodra je deze kaart sluit, wordt de sleutel niet meer getoond."
@@ -15001,6 +15763,10 @@ msgstr "Eén klik, een opdracht of .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "Eén e-mail per maand over wat er nieuw is."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "Er loopt één export tegelijk en er starten er maximaal 5 in 24 uur."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "Eén mail per {every}"
@@ -15008,6 +15774,10 @@ msgstr "Eén mail per {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Een ervan staat in de prullenbak of spam, is een niet-verzonden nieuwe e-mail of is van een ander soort. Feedback wordt alleen met feedback samengevoegd."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "Eén pad per regel, maximaal 10, zoals /pricing of /billing/*. De * staat voor willekeurige tekens."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "Hier tellen alleen gesprekken onder een SLA-beleid."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "Alleen de DNS kon worden gecontroleerd, niet hoe ontvangende servers de mail beoordelen."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "Alleen tijdens kantooruren"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "Alleen schema en host, zoals https://www.example.com."
 msgid "Only send during set hours"
 msgstr "Alleen verzenden op bepaalde uren"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "Alleen tags die in de instellingen onder Persoonstags staan, worden toegevoegd."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "Alleen dat lid leest het. Jij ziet alleen dat het bestaat."
@@ -15282,6 +16060,10 @@ msgstr "Alleen het team ziet dit"
 msgid "Only these products"
 msgstr "Alleen deze producten"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "Alleen dit bericht"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "Alleen wie heeft geantwoord"
@@ -15302,6 +16084,10 @@ msgstr "Alleen jij ziet en gebruikt ze."
 msgid "only you see it"
 msgstr "alleen jij ziet het"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "Alleen je team kan het lezen. Tekst invoegen kopieert de inhoud naar het antwoord, waar je die kunt bewerken."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "Alleen je team ziet het, en het wijzigt geen component totdat je het publiceert."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "Dit ziet alleen je team"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "Deze naam ziet alleen je team."
 
@@ -15577,6 +16364,10 @@ msgstr "De instellingen openen"
 msgid "Open the unanswered"
 msgstr "De onbeantwoorde openen"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "De hele tekst openen"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "Daarbuiten wacht het verzenden en gaat het verder als de uren weer opene
 msgid "Outside them the product counts as closed."
 msgstr "Daarbuiten telt het product als gesloten."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "Meer dan 80% van het budget van deze maand is uitgegeven"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "limiet bereikt"
@@ -15849,6 +16644,10 @@ msgstr "eigenaar/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Eigenaren en beheerders wijzigen gedeelde macro's. Je kunt het in elk gesprek gebruiken."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Eigenaren en beheerders wijzigen deze instelling."
@@ -15905,6 +16704,7 @@ msgstr "Pagina waar ze instemden (optioneel)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Pagina’s"
 
@@ -15937,6 +16737,10 @@ msgstr "Onderdelen"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "Onderdelen van dit product"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "Gebruikte passages"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "Uit zichzelf gepauzeerd: 5% of meer van de verzonden mails bounceerde. Controleer de lijst op oude of verkeerd getypte adressen voordat je hervat."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "Uit zichzelf gepauzeerd. Een regel gebruikt een eerdere mailing die is verwijderd of meer dan 400 dagen geleden klaar was, of een persoonstag die is verwijderd."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "Uit zichzelf gepauzeerd: de SMTP-server weigerde het account, de versleuteling ervan of te veel mails achter elkaar. Controleer het mailingaccount van het kanaal en hervat dan."
 
@@ -16122,6 +16930,7 @@ msgstr "Openstaande uitnodigingen"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "Mensen melden zich aan op je site; mailings gaan naar de lijst."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "Persoonstags"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "Mensen die niet in je app zijn ingelogd, kunnen schrijven zonder identiteitstoken van je backend."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "Mensen die zich via een formulier aanmelden, bevestigen door op een link in een mail te klikken voordat ze zijn aangemeld."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "Mensen van wie de taal hier niet staat, zien deze tekst: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "Mensen met adressen bij dit domein kunnen nog niet via je provider inlog
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "Mensen met een oudere versie kunnen de app niet meer gebruiken totdat ze updaten. Laat dit leeg om niemand buiten te sluiten."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "Personen met elke tag die je kiest, hoogstens {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "Machtigingen"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "Persoon"
 
@@ -16285,6 +17115,10 @@ msgstr "Telefoon"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "Foto"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "Kies een mailing"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "Voorkeur: Yuva leest het opnieuw wanneer de provider het certificaat vernieuwt."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Voorbereiden"
@@ -16757,6 +17592,10 @@ msgstr "Prioriteit ingesteld op {level}"
 msgid "Priority: {priority}"
 msgstr "Prioriteit: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "Privacy"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "Privé"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "Proactieve berichten"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "Voortgang"
 msgid "Project"
 msgstr "Project"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "Promptversie"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "Op {when} bewezen met het DNS-record."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "Aanbieder"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "Een incident publiceren"
 msgid "Publish and unpublish help center articles"
 msgstr "Helpcentrumartikelen publiceren en depubliceren"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "Publiceer artikelen in het helpcentrum of voeg een tekst toe alleen voor de agent."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "Nu publiceren"
@@ -16970,6 +17822,7 @@ msgstr "Vermeldingen in Nieuw publiceren, plannen en intrekken"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "Gepubliceerd"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Plaats deze twee elementen onder elke pagina. Lezers beoordelen de pagina en stellen er vragen, en jij antwoordt hier."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Vraag"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "Wedervraag"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "Lezen"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "Analytics-properties en hun cijfers lezen"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "Gesprekken lezen en beantwoorden, notities schrijven en contacten bewerken. De app kan ook de inhoud van berichten verwijderen en, voor eigenaren en beheerders, contacten verwijderen. De app kan de instellingen van de werkruimte niet wijzigen."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "Weergaven, 30 dagen"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "Klaar"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "Heeft je mail geweigerd op {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "Regio"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "Externe afbeeldingen kunnen de afzender vertellen dat je de mail hebt geopend."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "Externe afbeeldingen kunnen de afzender vertellen dat je de mail hebt ge
 msgid "Remove"
 msgstr "Verwijderen"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "{0} verwijderen"
 
@@ -17561,8 +18432,10 @@ msgstr "{first} verwijderen…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "{name} verwijderen"
 msgid "Remove {name} from the workspace?"
 msgstr "{name} uit de werkruimte verwijderen?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "Geïmporteerde geschiedenis verwijderen"
 msgid "Remove imported history?"
 msgstr "Geïmporteerde geschiedenis verwijderen?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "Tekst ervan verwijderen"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "Sleutel verwijderen"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "Label {labelName} verwijderen"
@@ -17655,6 +18537,19 @@ msgstr "Label {labelName} verwijderen"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "Labels verwijderen"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "Persoonstags verwijderen"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "Tag weghalen"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "De sleutel voor {name} verwijderen?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "Deze waarde verwijderen"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "De toegang van Yuva in Microsoft intrekken"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "Geïmporteerde geschiedenis verwijderen"
 msgid "Removing imported history…"
 msgstr "Geïmporteerde geschiedenis verwijderen…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "Heropenen"
 msgid "Reopened"
 msgstr "Heropend"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Vervangen"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "De API-sleutel vervangen"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "Antwoord op een mailing"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "Iedereen beantwoorden"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "Antwoord op een bedankje"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "Nu opnieuw proberen"
 msgid "Returning you to {host}…"
 msgstr "Je terugbrengen naar {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "Je terugbrengen naar de app…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "Brengt je terug naar"
@@ -18461,6 +19369,7 @@ msgstr "Om de beurt"
 msgid "Row actions"
 msgstr "Rijacties"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "Regel {rule}"
@@ -18569,6 +19478,7 @@ msgstr "Zaterdag"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "Zaterdag"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "Bewaar de antwoorden die je vaak schrijft en voeg ze daarna met een snel
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Bewaar antwoorden die je vaak schrijft; agenten voegen ze in de editor in met / en de sneltoets."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "Deze doelgroep opslaan"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "Dit filter opslaan"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Zoeken"
@@ -18874,6 +19792,7 @@ msgstr "Koppelingen zoeken"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "Gesprekken zoeken"
 
@@ -18961,6 +19880,7 @@ msgstr "Zoeken of springen naar…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "Personen zoeken"
 
@@ -19006,6 +19926,10 @@ msgstr "Zoeken op onderwerp of persoon"
 msgid "Search subscribers"
 msgstr "Abonnees zoeken"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "Tags zoeken"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "Teams zoeken"
@@ -19035,6 +19959,10 @@ msgstr "Zoeken…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "Tweede geheim"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "Seconden op de pagina voordat het verschijnt"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "Abonnees bekijken"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Het logboek bekijken"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "Bekijk wat de agent een klant zou antwoorden met wat hij nu weet."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "puntkomma’s"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "Versturen mislukt: {reason}"
 msgid "Sending failed."
 msgstr "Versturen mislukt."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "Verzenden mislukt"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "Verzenden mislukt sinds {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "Het verzenden is al begonnen. Pauzeer of annuleer het in plaats daarvan."
@@ -19640,6 +20581,19 @@ msgstr "1 bericht vanaf dit adres verzonden"
 msgid "sent a test"
 msgstr "verstuurde een test"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "Heeft een transcript verstuurd"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "Het transcript van een gesprek is verstuurd"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "Heeft een transcript verstuurd naar {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "Heeft een bijlage verzonden"
@@ -19663,6 +20617,10 @@ msgstr "Verzonden mail"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "verzonden op of na een dag"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "Gaat alleen naar een adres dat ze hebben bevestigd, en alleen zolang de inbox een e-mailkanaal heeft dat kan versturen."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "Instellen"
 msgid "Set up single sign-on with {protocol}"
 msgstr "Single sign-on ingesteld met {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "De agent instellen"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "De tenant instellen…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "Berichttekst tonen in de melding"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "Wordt getoond als er geen tekst is in de taal van de bezoeker."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "Inloggen"
 
@@ -20223,6 +21189,10 @@ msgstr "Log in of maak een account met je e-mailadres om de discussies te volgen
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "Inloggen bij {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "Log in bij Freshdesk als beheerder, open je profielfoto rechtsboven en kies Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "Log in bij Freshdesk als beheerder, open je profielfoto rechtsboven en k
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "Log in om mee te doen aan de discussie"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "Inloggen bij de Yuva-app"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "Inloggen:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "Overal elders uitloggen…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "Uitloggen op {device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "ingelogd {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "Ingelogd {created} {via} · laatst actief {seen} · sluit vanzelf op {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "Overal elders uitgelogd"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "Uitgelogd op {device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "Ingelogde apps"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Iemand heeft deze tekst intussen opgeslagen."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Iemand heeft deze tekst opgeslagen terwijl je aan het bewerken was."
 
@@ -20814,6 +21800,8 @@ msgstr "Op deze kolom sorteren"
 msgid "Source"
 msgstr "Bron"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "Bronnen"
@@ -20851,6 +21839,10 @@ msgstr "SPF slaagt voor {spfDomain}, niet voor het afzenderdomein {from}, dus DM
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF slaagt voor {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "Splitsen"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "Een gesprek is gesplitst"
@@ -20862,6 +21854,15 @@ msgstr "Splitsen op"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "Afgesplitst van een ander gesprek"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "Vanaf hier splitsen…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "Splitsen naar een nieuw gesprek"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (poort 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "Stap {n} van {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "Stappen"
@@ -21166,6 +22169,10 @@ msgstr "Assistenten en sleutels mogen geen berichten naar klanten meer sturen; z
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "Sleutels en assistenten mogen geen broadcasts meer plannen"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "AI-agent gestopt"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "Versleuteld opgeslagen en nooit meer getoond, ook niet aan jou."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "Sterker"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "Subdomein niet gevonden"
 msgid "Subject"
 msgstr "Onderwerp"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "Onderwerp (optioneel)"
@@ -21435,6 +22448,10 @@ msgstr "tabbladen"
 msgid "Tags"
 msgstr "Tags"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "Tags beschrijven personen, zoals VIP of partner. Klanten zien ze nooit."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "Teamlid voor {sender}"
 msgid "Team note"
 msgstr "Teamnotitie"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "Alleen team"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "Teampaneel"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "Opnieuw testen"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "Verbinding testen"
 
@@ -21672,6 +22695,10 @@ msgstr "Test verzonden. Hij moet binnen enkele seconden aankomen."
 msgid "Testing the connection…"
 msgstr "De verbinding testen…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "De sleutel wordt bij {name} getest. Dit kan een minuut duren."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "Tests gaan alleen naar leden van de werkruimte, maximaal vijf tegelijk, 
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "De sleutel “{name}” is klaar"
 msgid "The {field} filter was refused. {detail}"
 msgstr "Het filter {field} is geweigerd. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "Het account bij {name} heeft geen tegoed of heeft zijn bestedingslimiet bereikt"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "Het adres bounceerde of klaagde"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "Het adres waarnaar klanten schrijven; mail die daar binnenkomt, komt in dit kanaal terecht."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "Het adres moet met https beginnen."
@@ -21774,6 +22809,79 @@ msgstr "Het adres waarnaar je klanten schrijven. Gesprekken gaan naar de mailbox
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "De adressen die {first} in het Van-veld kan kiezen."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "De agent antwoordt klanten alleen uit wat hier als “{told}” staat."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "De agent antwoordt niet uit zichzelf in deze taal."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "De agent is ermee bezig. Dit kan een minuut duren."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "De agent mag het herhalen aan iedereen die je schrijft."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "De agent gebruikt hem meteen niet meer."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "De agent is uitgezet."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "De AI-agent is gestopt tot {day}. Verhoog het budget om hem meteen verder te laten gaan."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "De AI-agent is gestopt: de aanbieder meldt een probleem met de sleutel of het account."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "De AI-agent is gestopt. Voeg tegoed toe of verhoog de limiet bij {name} en test daarna de verbinding."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "De AI-agent is gestopt. Geef de sleutel toegang bij {name} en test hem, of vervang de sleutel."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "De AI-agent is gestopt. Vervang de sleutel, of test hem opnieuw als je hem bij {name} hebt hersteld."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "De AI-agent schrijft een concept…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "De AI-agent stopt in"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "De AI-agent stopt in elke mailbox. Je kunt later weer een sleutel koppelen."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "De AI-agent werkt met je eigen sleutel. De aanbieder factureert rechtstreeks aan jou."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "Het antwoord kwam niet door de controle of was niet bruikbaar."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "Het antwoord was niet bruikbaar"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "De app wordt meteen uitgelogd. Log opnieuw in om hem daar weer te gebruiken."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "In de App Store staat nu de oudere versie {latest}, dus voorlopig wordt 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "De App Store is te vaak bevraagd. Wacht een minuut en sla dan opnieuw op."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "De app handelt als jij, <0>{email}</0>, met jouw rol en jouw producten."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "De apps die als jou zijn ingelogd, zoals Yuva op je telefoon, in al je werkruimten. Log er een uit die je kwijt bent of niet kent."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "De browsers en apparaten waarop je bent ingelogd, geldig in al je werkru
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "De browsers en apparaten waarop u bent ingelogd. Log de rest uit als u er een niet kent."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "Het budget raakte onderweg op."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "Het contact schrijft een bericht"
 msgid "The contact’s language"
 msgstr "De taal van het contact"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "Naam, adres, notities en bestanden van het contact blijven in Yuva. E-mailadressen, kaartnummers en IBAN’s in een bericht worden gemaskeerd."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "Het gesprek"
@@ -22026,6 +23150,31 @@ msgstr "De gesprekken blijven waar ze zijn. Alleen de opgeslagen weergave verdwi
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Het huidige adres werkt meteen niet meer. Werk alles bij wat het aanroept."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "De klant vroeg om een mens."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "De klant is nog niet akkoord met de AI-agent."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "De klant zei alleen hallo."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "De klant zei alleen dank je wel."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "De klant leest"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "De klant stuurde alleen bestanden."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "Het domein {domain} is niet meer geverifieerd: het DNS-record ontbreekt,
 msgid "The domain takes no mail"
 msgstr "Het domein neemt geen mail aan"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "Het concept waar deze tekst uit komt, bestaat niet meer: het is verwijderd of verstuurd, of een bericht waarop het antwoordt is verwijderd. Kies wat er met de tekst ervan gebeurt voordat je verstuurt."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "Het e-mailkanaal dat de bevestigings- en welkomstmails verzendt. Het heeft een SMTP-account nodig."
@@ -22126,6 +23279,7 @@ msgstr "De e-mailabonnees van statuspagina's staan hier niet; beheer ze op elke 
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "De elementen gebruiken de webchat van het product, en die heeft het nog niet."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "Het einde moet na het begin liggen."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De exacte woorden die ze naast het selectievakje of de handtekening zagen."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "De export is mislukt op de server."
 
@@ -22218,11 +23373,16 @@ msgstr "Het bestand is te groot."
 msgid "The file was refused."
 msgstr "Het bestand is geweigerd."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "Het bestand zou groter zijn dan 2 GiB. Kies één inbox of minder dagen."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "De delen van het bestand zijn verwijderd. Kies een gecorrigeerd bestand om te uploaden."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "De bestanden zijn voor iedereen weg."
 
@@ -22394,6 +23554,10 @@ msgstr "De uitnodigingsmail en het paneel gebruiken deze taal."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "Het İYS-bestand heeft één rij per abonnee in de kolommen van İYS, ONAY voor aangemeld en RET voor afgemeld, zodat Turkse afzenders het zelf naar İYS kunnen uploaden. Openstaande abonnementen worden weggelaten."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "De sleutel en het budget worden meteen verwijderd. De instellingen en teksten van de agents blijven bewaard voor als je weer koppelt."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "De sleutel en het type kunnen na het aanmaken niet worden gewijzigd."
@@ -22402,9 +23566,26 @@ msgstr "De sleutel en het type kunnen na het aanmaken niet worden gewijzigd."
 msgid "The key and the type cannot change later."
 msgstr "De sleutel en het type kunnen later niet worden gewijzigd."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "De sleutel heeft geen toegang tot het benodigde model"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "De sleutel wordt eerst getest, versleuteld opgeslagen en nooit meer getoond."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "De sleutel werkt aan het einde van deze dag niet meer."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "De sleutel werkt, maar het account heeft geen tegoed of heeft zijn bestedingslimiet bereikt."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "De sleutel werkt."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "De laatste dag ligt vóór de eerste."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "De laatste bezorgbaarheidscontrole vond iets om te herstellen."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "De laatste berichten van een gesprek waaraan de agent werkt"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "Het gekozen lid wordt eigenaar en leest het vanaf dan. Jij leest het nog
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "Het bericht kon niet worden gelezen"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "Het bericht gaat naar een nieuw, open gesprek met dezelfde persoon. Alleen samenvoegen haalt het terug."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "Het wachtwoord wordt versleuteld opgeslagen en nooit meer getoond."
 msgid "The password is too long."
 msgstr "Het wachtwoord is te lang."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "De persoon heeft al 20 tags"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "De persoon krijgt de laatste 200 berichten, zonder notities, concepten en doorgestuurde berichten."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "de persoon zit in geen van de toegestane groepen"
@@ -22756,6 +23954,10 @@ msgstr "Het beleid is reject: mail die faalt, wordt geweigerd."
 msgid "The port must be 1 to 65535."
 msgstr "De poort moet tussen 1 en 65535 liggen."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "De huidige sleutel blijft tot de nieuwe de test heeft doorstaan. Het budget en de teksten blijven ook."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "Het voorbeeld verschijnt zodra het concept is opgeslagen."
@@ -22780,6 +23982,7 @@ msgstr "Het product kan later niet worden gewijzigd. Het ondertekeningsgeheim wo
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "Het product kan niet worden gewijzigd. Adres tot 2.000 tekens, beschrijving tot 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "Het product heeft eerst een e-mailkanaal nodig dat kan verzenden."
@@ -22792,6 +23995,18 @@ msgstr "De producten die de sleutel ziet. Zonder keuze ziet hij ze allemaal."
 msgid "The provider asked to slow down"
 msgstr "De provider vroeg om te vertragen"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "De aanbieder weigerde te antwoorden"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "De aanbieder antwoordde niet of meldt een probleem met de sleutel of het account."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "De aanbieder antwoordde niet. Probeer het opnieuw."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "de provider heeft de aanmelding niet voltooid"
@@ -22799,6 +24014,10 @@ msgstr "de provider heeft de aanmelding niet voltooid"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "de provider heeft het e-mailadres niet geverifieerd"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "De aanbieder heeft deze sleutel geweigerd."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "De doelen gelden voor alle producten; een product kan eigen doelen hebbe
 msgid "The team does not cover this inbox"
 msgstr "Het team dekt deze inbox niet"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "Het team moet antwoorden."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "De leden van het team zien de gesprekken van deze mailboxen."
@@ -23152,6 +24375,10 @@ msgstr "De test gaat nog steeds alleen naar de leden die je koos, nooit naar het
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "De test stopte bij een stap."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "De tekst van het gesprek gaat naar de aanbieder die je hebt gekoppeld, en elk concept kost geld op je account daar."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "De prullenbak is veranderd. Er zitten nu {n} in."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "De prullenbak is leeg."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "De Verenigde Staten en de Europese Unie vragen een sleutel van een project dat voor die regio is gemaakt en kosten 10% meer."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "Er wacht geen goedkeuring meer op een antwoord."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "Dit product bestaat niet, of het is niet voor je geopend"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "Er is nog niets om uit te antwoorden. Publiceer een artikel of voeg een tekst toe die aan klanten mag worden verteld."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "Er waren te veel berichten of antwoorden."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "Dit adres heeft zich van deze lijst afgemeld. Alleen de persoon kan teru
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Dit verwijdert je ook uit elke werkruimte waartoe je behoort. Je berichten blijven, getoond als van een verwijderde lezer."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "Dit antwoord is tegengehouden; de klant krijgt het niet:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "Deze app vraagt om de workspace te beheren, dus hij kan niet tot enkele producten worden beperkt: hij ziet elk product dat jij ziet."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "Dit artikel is niet meer gepubliceerd."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "Deze mailing is geen concept meer, dus hij kan niet worden gewijzigd."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "Deze mailing is verwijderd, of de klikken zijn niet meer bekend. Kies een andere of verwijder de regel."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "Deze koppeling schrijft alleen concepten"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "Dit contact heeft nog geen e-mailadres."
 
@@ -23632,6 +24884,10 @@ msgstr "dit gesprek"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "Dit gesprek"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "Dit gesprek heeft geen bericht van de klant om te beantwoorden."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "Dit doel is een stap van een funnel. Haal het eerst uit de funnel, of verwijder de funnel."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "Deze begroeting heeft vertalingen en mag daarom niet leeg zijn."
 
@@ -23771,6 +25028,14 @@ msgstr "Deze inbox heeft al een statuspagina."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "Deze mailbox vraagt om deze velden voordat een gesprek wordt gesloten."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "Deze mailbox heeft nog geen agent"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "Deze mailbox heeft geen openingstijden en geldt dus als altijd open."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "Deze mailbox heeft nog geen e-mailkanaal. Voeg er een toe in de mailboxinstellingen."
@@ -23802,6 +25067,10 @@ msgstr "Dit is een concept"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "Dit is hoger dan de versie in de store. Iedereen zou worden buitengesloten, zonder nieuwere versie om naar te updaten."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "Dit is een beheerderssleutel. Maak een gewone API-sleutel."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "Dit is de enige tekst die nog over is. Verwijder in plaats daarvan het h
 msgid "This is their first conversation."
 msgstr "Dit is hun eerste gesprek."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "Dit is Yuva’s eigen telling op basis van de lijstprijzen; je betaalt wat er op de factuur van {name} staat."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "Deze sleutel hoort bij een hele organisatie. Voer de ID in van de Claude-werkruimte die moet worden gebruikt."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "Deze sleutel heeft geen toegang tot {model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "Dit lid zit niet meer in de werkruimte."
 msgid "This message"
 msgstr "Dit bericht"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "Dit bericht en alles erna"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "Dit bericht kan geen nieuw gesprek beginnen: het is verwijderd, of het gesprek is feedback, spam of staat in de prullenbak."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "Deze migratie is beëindigd, dus er kan niets meer worden geüpload. Start een nieuwe voor een ander bestand."
@@ -23936,6 +25226,19 @@ msgstr "Deze migratie is geen Zendesk-migratie."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "Deze maand"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "Het budget van deze maand is op"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "Het budget van deze maand is op. Verhoog het om verder te gaan."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "Deze melding verdwijnt zodra er weer een e-mail wordt verzonden of het SMTP-account verandert."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "Time-out"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (poort 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Aan"
 
@@ -24338,6 +25644,14 @@ msgstr "Vandaag is tot nu toe meegerekend; de dagen waarmee wordt vergeleken zij
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "Tokensleutel (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "Tokens in"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "Tokens uit"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "Probeer het over een paar minuten opnieuw."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "Probeer het opnieuw; als dit blijft gebeuren, vertel het dan aan de beheerder van deze Yuva-server."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "Uitproberen"
@@ -24561,12 +25877,14 @@ msgstr "Sneltoetsen van twee letters druk je na elkaar in: eerst G, dan de lette
 msgid "TXT record"
 msgstr "TXT-record"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "Type"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "Typ {name} om te bevestigen"
@@ -24634,6 +25952,7 @@ msgstr "onbezorgbaar"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "Onbezorgbaar"
 
@@ -24666,6 +25985,14 @@ msgstr "Kies bij Ondersteunde accounttypen alleen persoonlijke Microsoft-account
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "Binnen de daglimiet van de werkruimte duurt het verzenden {days} dagen."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "De vraag begrijpen"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "Begrepen als"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "Ongedaan maken"
@@ -24684,7 +26011,14 @@ msgstr "Uniek in de werkruimte; maximaal 64 tekens."
 msgid "Unit"
 msgstr "Eenheid"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "Verenigde Staten"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "Onbekend"
@@ -24703,6 +26037,10 @@ msgstr "onbekende reden"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "Onbekende afzender"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "Onbekende tagnamen, genegeerd"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "Tot morgenochtend"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "Naamloos"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "Logo uploaden"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Upload van {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "Uptime"
 msgid "Urgent"
 msgstr "Urgent"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "Amerikaanse dollars per maand"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "Gebruiken"
@@ -25113,11 +26458,17 @@ msgstr "Een aangepaste launcherkleur gebruiken"
 msgid "Use a port from 1 to 65535."
 msgstr "Gebruik een poort van 1 tot 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "Een opgeslagen doelgroep gebruiken"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "Een apart account voor mailings gebruiken"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "Gebruik een geheel getal van {min} tot {max}."
 
@@ -25141,7 +26492,7 @@ msgstr "Gebruik een adres op {domain}."
 msgid "Use an app password"
 msgstr "Een app-wachtwoord gebruiken"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "Een ander account gebruiken"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "Gebruik maximaal 200 tekens."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "Gebruik maximaal 500 tekens."
 
@@ -25189,6 +26541,10 @@ msgstr "De huidige lijst gebruiken"
 msgid "Use the dark theme"
 msgstr "Het donkere thema gebruiken"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "Het helpcentrum gebruiken"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "Het lichte thema gebruiken"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "De gebruikelijke keuze gebruiken"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "Hun versie gebruiken"
 
@@ -25241,6 +26598,10 @@ msgstr "Gebruikt voor gesprekken die aan dit team zijn gegeven zonder lid. Allee
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Wordt gebruikt bij toewijzing en in filters; de beschrijving staat in de teamlijst onder de naam."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Alleen gebruikt in concepten die een lid eerst leest."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "Gebruikersnaam"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "Gebruikersnaam"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "Gebruikt inhoud alleen voor het team"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "waarde"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "Waarde"
@@ -25412,9 +26778,17 @@ msgstr "Bezoekers per dag"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Bezoekers kunnen chatten zonder identiteitstoken van je backend."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "Bezoekers kunnen het gesprek naar zichzelf mailen"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "Bezoekers kunnen zich niet abonneren totdat je e-mailberichten aanzet in de pagina-instellingen."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "Bezoekers zien het niet meer. Gesprekken die ermee zijn begonnen, behouden hun berichten."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "Bezoekers abonneren zich op de pagina en krijgen een mail wanneer een in
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "Bezoekers vandaag"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "Bezoekers van wie de taal hier niet staat, zien de begroeting hierboven."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "Wat {0} is, voor je team; klanten zien dit niet."
 msgid "What {first} sees and manages."
 msgstr "Wat {first} ziet en beheert."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "Wat een klant leest als de agent het gesprek aan het team doorgeeft."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "Wat kan er misgaan?"
@@ -25831,6 +27213,10 @@ msgstr "Wat er met mensen gebeurt"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "Wat is er nieuw in oktober"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "Wat er onder je eigen account naar {name} gaat"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "Als een teamgenoot @ en jouw naam in een notitie typt, verschijnt de not
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "Wanneer een ticketmail de klant nooit bereikt."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "Als het gesloten is"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "Wanneer gesprekken binnenkomen"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "Wanneer stemden ze in?"
@@ -26025,6 +27420,10 @@ msgstr "Bij uitval"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "Wanneer het naar een team gaat waar ik in zit en niemand is toegewezen."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "Wanneer niemand beschikbaar is, wordt niet-ingelogde gebruikers om een adres gevraagd, zodat antwoorden hen bereiken. Het product heeft een e-mailkanaal nodig."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "Waar een dag en een week in rapporten beginnen en eindigen; elk lid ziet
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "Waar en wanneer stemden deze mensen in?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Waar Claude de verzoeken verwerkt, stel je in je Claude-werkruimte in. Alleen VS kost daar 10% meer."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "Wie hoort dat een doel bijna verloopt of gemist is zolang het gesprek ge
 msgid "Who is it for?"
 msgstr "Voor wie is het?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "Aan wie het mag worden verteld"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "Wie leest het?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "Waarom dit antwoord"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (westers Excel)"
@@ -26342,7 +27755,12 @@ msgstr "Met een open gesprek · {waiting}"
 msgid "with attachments"
 msgstr "met bijlagen"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "Met concepten aan schrijft de agent een antwoord op elk klantbericht dat wacht. Een lid leest het en verstuurt het; klanten zien niets van de agent."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "met interne notities"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "Werkt zolang het paneel in dit tabblad open is; los van pushmeldingen."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "Werkruimte"
@@ -26479,9 +27898,18 @@ msgstr "Werkruimte, laatste {days} dagen"
 msgid "Workspaces"
 msgstr "Werkruimten"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "Wereldwijd"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "Schrijven"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "Schrijf een begroeting of verwijder deze taal."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "Schrijf een antwoord aan {first}, het verschijnt wanneer ze terugkomen"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "Schrijf een onderwerp van maximaal 300 tekens."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "Schrijf een tekst of verwijder deze taal."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "Berichten en concepten schrijven"
 msgid "Write notes"
 msgstr "Notities schrijven"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "Het antwoord schrijven"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "Schrijf het automatische antwoord, of zet het uit."
@@ -26592,6 +28029,11 @@ msgstr "Als je @{shown} in een notitie schrijft, krijgt elk lid van het team een
 msgid "Written by"
 msgstr "Geschreven door"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "Verkeerd antwoord"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "schreef"
@@ -26617,6 +28059,7 @@ msgstr "Schreef: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ja"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "Je bent uitgenodigd voor de werkruimte {workspace} op Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "Je bent geen lid van een werkruimte, dus er is niets om te verbinden."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "Je kunt deze pagina sluiten; de import gaat verder waar hij is in de lijst Imports."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "Je kunt dit tabblad sluiten en teruggaan naar de app."
 
@@ -26760,6 +28204,10 @@ msgstr "Je kunt opnieuw lid worden van een werkruimte die je verlaat alleen als 
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "Je kunt hem 30 dagen uit de prullenbak herstellen, daarna wordt hij met zijn berichten en bestanden definitief verwijderd."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "Je kunt de app op elk moment uitloggen in Instellingen, onder Profiel."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "Je instructies zeggen dat."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "Je instructies en de artikelen en teksten waaruit hij antwoordt"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "Je taak roept Yuva met vaste tussenpozen aan. Een ontbrekende aanroep laat de monitor uitvallen."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "Je antwoord aan {first} is niet verzonden. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "Je rol in deze werkruimte kan geen van de toegangen geven die deze app vraagt."
 
@@ -27180,6 +28637,10 @@ msgstr "Je Yuva-account"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva test hem ook zelf, 3 dagen lang elke 30 minuten."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

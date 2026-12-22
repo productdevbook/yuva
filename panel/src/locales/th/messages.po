@@ -113,8 +113,12 @@ msgstr "{0, plural, other {# บทความ}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, other {# การสนทนาที่มอบหมาย}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, other {ไฟล์แนบ # ไฟล์}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} เชิญคุณเป็น {role} คำเชิญใช�
 msgid "{by} over"
 msgstr "เกิน {by}"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} จากแคช"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "มีการสนทนาเข้ามา {came} รายการ, เสร็จสิ้น {finished} รายการ"
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {ไม่มีการสนทนา} oth
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, other {# การสนทนา}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, other {# กล่องจดหมาย}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, other {# ข้อความ}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, other {รอนานที่สุด # นาที}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, other {คำขอนี้ใช้ได้อีก # นาที}}"
 
@@ -1296,6 +1307,10 @@ msgstr "เอาดาวออกจาก {n} รายการแล้ว"
 msgid "{n} waiting for the customer"
 msgstr "รอลูกค้า {n}"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · ไม่มีอยู่แล้ว"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} นับว่าเปิดอยู่เสมอ หน้าต่างแชทจะไม่แจ้งว่าคุณไม่อยู่"
@@ -1413,6 +1428,10 @@ msgstr "{name} มีกล่องจดหมายส่วนตัว ต�
 msgid "{name} paused itself"
 msgstr "{name} หยุดตัวเองชั่วคราว"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} ปฏิเสธคีย์"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} รับอีเมลที่ที่อยู่นี้ นี่คือสิ่งที่คุณตั้งค่าไว้"
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, other {ไม่รวม # แถว}}"
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} ทำงานไม่ได้"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, other {เอเจนต์ค้นหาใน # ตอน}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} จาก {all} เสร็จแล้ว"
 msgid "{shown} of {all} shown"
 msgstr "แสดง {shown} จาก {all}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} โดย {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, other {# คน}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · เลือกไฟล์อื่น"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} ใกล้ครบกำหนด"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "ใช้ไป {spent} จาก {whole} ใน{month}"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "จนถึงตอนนี้ {spent} เมื่องบหมด เอเจนต์ AI จะหยุดจนถึง {day}"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "ปิด {title} แล้ว"
 msgid "{total} · {open} open"
 msgstr "{total} · เปิดอยู่ {open}"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "รวม {total} ตามการคำนวณของ Yuva เอง"
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} จาก {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} จาก {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {# การสนทนายังไม่มีผู้รับผิดชอบ}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, other {ยังมีบทความที่ต้องอ่านอีก # บทความ}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "ไคลเอนต์ที่ลงชื่อเข้าใช้
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "ไคลเอนต์ที่ลงชื่อเข้าใช้ไม่ได้ส่งคีย์ API เป็น <0>Authorization: Bearer</0> ได้ สร้างคีย์ใน <1>คีย์ API</1>"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "มีเงื่อนไขหรือกฎที่ยังไม่ครบ จนกว่าจะครบจะส่ง ดำเนินการต่อ หรือบันทึกเป็นกลุ่มผู้รับไม่ได้"
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "นโยบาย Conditional Access ขององค์กร Microsoft 365 ของคุณไม่อนุญาตการลงชื่อเข้าใช้นี้ ขอให้ผู้ดูแลอนุญาต หรืออัปโหลดไฟล์ส่งออกของกล่องจดหมายแทน"
@@ -2186,6 +2233,10 @@ msgstr "ผู้ติดต่อ"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "รายชื่อติดต่อมีการเปลี่ยนแปลง"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "ผู้ติดต่อต้องตรงกับทุกกฎที่นี่ด้วย วันนับตามเขตเวลาของบรอดคาสต์"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "รายชื่อติดต่อถูกลบ"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "การสนทนาหนึ่งรายการ"
 
@@ -2266,6 +2318,10 @@ msgstr "การสนทนาถูกย้ายไปที่ถังข
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "การสนทนาถูกกู้คืนจากถังขยะ"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "ส่งสำเนาบทสนทนาได้ 3 ครั้งต่อชั่วโมง ลองอีกครั้งภายหลัง"
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "ข้อความส่งไม่ถึงผู้รับ"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "ข้อความจากรายชื่อติดต่อ หรือการตอบกลับหรือบันทึกจากคนอื่น"
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "ข้อความหนึ่งใส่ไฟล์ได้ไม่เกิน 10 ไฟล์ จึงไม่ได้เพิ่มไฟล์ทั้งหมดของ {from}"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "หนึ่งข้อความใส่บทความได้สูงสุด 3 บทความ"
@@ -2550,6 +2610,12 @@ msgstr "ส่วนของผลิตภัณฑ์ที่ลูกค้
 msgid "a passkey"
 msgstr "พาสคีย์"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "แท็กบุคคลถูกลบแล้ว"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "เปอร์เซ็นต์ข้างส่วนประกอบแต่ละรายการ"
@@ -2589,6 +2655,10 @@ msgstr "พร็อพเพอร์ตีหนึ่งมีฟันเน
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "ลบรายการที่เผยแพร่ใน \"มีอะไรใหม่\" แล้ว"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "คำถาม"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "แถวที่มีที่อยู่ของบุคคลท
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "กฎเป็นผู้ส่ง แต่คีย์ API หรือเอเจนต์บันทึกข้อความนั้นล่าสุด ระบบจะพักไว้จนกว่าเจ้าของหรือผู้ดูแลจะบันทึก"
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "มีกฎที่ใช้บรอดคาสต์ซึ่งถูกลบหรือส่งโดยไม่มีการติดตามการคลิก เลือกรายการอื่น"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "กฎใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว หรือใช้แท็กบุคคลที่ถูกลบแล้ว"
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "ไฟล์ที่บันทึกไว้ไม่มีอยู่แล้ว นำไฟล์นั้นออก แล้วแทรกคำตอบหรือมาโครอีกครั้ง"
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "ส่งอีเมลที่ตั้งเวลาไว้ไม่ได้"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "การสนทนาที่เลื่อนไว้กลับมา"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "แหล่งข้อมูลหนึ่งของฉบับร่างนี้ถูกถอนแล้ว"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "จำนวนเต็มตั้งแต่ 1 ถึง 10,000,000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "ลิงก์ของคำเชิญที่ถอนแล้วจะใช้ไม่ได้ คำเชิญที่ตอบรับแล้วจะออกจากรายการนี้ และบุคคลนั้นจะปรากฏใน สมาชิก"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "เวิร์กสเปซมีแท็กได้ไม่เกิน {MAX_TAGS} แท็ก ลบแท็กที่ไม่ใช้แล้วออก"
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "พื้นที่ทำงานมีกฎระบบอัตโนมัติได้สูงสุด 100 กฎ ลบสักกฎก่อน"
@@ -2803,14 +2893,26 @@ msgstr "พื้นที่ทำงานเก็บทีม กล่อ�
 msgid "A ZIP file with everything you hold about this person."
 msgstr "ไฟล์ ZIP ที่มีทุกอย่างที่คุณเก็บไว้เกี่ยวกับบุคคลนี้"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "ไฟล์ ZIP ไม่รวมสแปม ถังขยะ กล่องจดหมายส่วนตัว และฉบับร่าง ส่วนไฟล์แนบมีเพียงชื่อ"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "เกี่ยวกับ"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "ประมาณ {low} ถึง {high} ต่อ 1,000 การสนทนา"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "คาดว่าจะเสร็จภายใน {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "เกี่ยวกับบทความหนึ่ง"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "คำตอบที่ยอมรับ"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "กิจกรรม"
 msgid "Activity in a conversation I follow"
 msgstr "ความเคลื่อนไหวในการสนทนาที่ฉันติดตาม"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "กฎกิจกรรม"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "เพิ่ม"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "เพิ่มภาษา"
 
@@ -2981,6 +3092,11 @@ msgstr "เพิ่มบุคคล"
 msgid "Add a person"
 msgstr "เพิ่มบุคคล"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "เพิ่มข้อความเชิงรุก"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "เพิ่มผลิตภัณฑ์"
@@ -2988,6 +3104,10 @@ msgstr "เพิ่มผลิตภัณฑ์"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "เพิ่มเซิร์ฟเวอร์ระยะไกลด้วยการส่งแบบ Streamable HTTP และ URL เซิร์ฟเวอร์ ไคลเอนต์หลายตัวรับการตั้งค่าแบบนี้"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "เพิ่มกฎ"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "เพิ่มหมายเหตุ"
 msgid "Add one so customers can write to {name}."
 msgstr "เพิ่มหนึ่งรายการเพื่อให้ลูกค้าเขียนถึง {name} ได้"
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "เพิ่มหรือเอาแท็กออก"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "เพิ่มผู้เข้าร่วม"
@@ -3159,6 +3284,11 @@ msgstr "เพิ่มผู้เข้าร่วม"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "เพิ่มแท็กให้บุคคล"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "เพิ่มการตอบกลับ"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "เพิ่มผู้สมัครรับ"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "เพิ่มแท็ก"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "เพิ่มข้อความ"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "เพิ่มโดเมน {domain} สำหรับการล�
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "ต่อท้ายการตอบกลับทางอีเมลของคุณ แยกตามผลิตภัณฑ์ การตอบกลับทางแชทและบันทึกจะไม่มี"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "เพิ่มลงในข้อความเมื่อแทรก ไฟล์จะถูกเพิ่มและนำออกทันที"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "การเพิ่มและการนำออกมีผลทันที ทีมมีสมาชิกได้สูงสุด 500 คน"
@@ -3315,6 +3460,7 @@ msgstr "การเพิ่มและการนำออกมีผลท
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "ยินยอมเมื่อ"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "เอเจนต์ AI"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "แจ้งเตือนฉันขณะที่แท็บทำงานอยู่เบื้องหลัง"
@@ -3539,6 +3697,10 @@ msgstr "ปกติทั้งหมด"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "การนำเข้าทั้งหมด"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "กล่องขาเข้าทั้งหมด"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "ที่อยู่อีเมล หมายเลขโทรศ�
 msgid "an e-mailed code"
 msgstr "รหัสที่ส่งทางอีเมล"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "มีฉบับร่างที่แก้ไขแล้วรออยู่ ส่งหรือทิ้งฉบับนั้นก่อน"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "เว้นช่องโทเค็นว่างไว้เพื่อใช้โทเค็นปัจจุบัน"
@@ -3890,6 +4056,14 @@ msgstr "รูปภาพ https"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "มีการนำเข้าที่กำลังทำงานอยู่ในศูนย์ช่วยเหลือนี้แล้ว"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "กล่องข้อความหนึ่งมีข้อความได้ไม่เกิน {most} รายการ"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "กล่องจดหมายมีกลุ่มผู้รับที่บันทึกไว้ได้ไม่เกิน {MAX_SAVED} กลุ่ม ลบออกหนึ่งกลุ่มก่อน"
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "หน้าอื่นยืนยันโดเมนนี้ก่
 msgid "Another person already has this e-mail address."
 msgstr "มีบุคคลอื่นใช้ที่อยู่อีเมลนี้อยู่แล้ว"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "กลุ่มผู้รับที่บันทึกไว้อีกกลุ่มของกล่องจดหมายนี้ใช้ชื่อนี้แล้ว"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "มีการตอบกลับที่บันทึกไว้อีกรายการใช้ทางลัดนี้แล้ว"
@@ -4069,6 +4247,10 @@ msgstr "หน้าสถานะอื่นใช้ที่อยู่น
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "หน้าสถานะอื่นยืนยันโดเมนนี้แล้ว หนึ่งชื่อถือครองได้เพียงหนึ่งหน้า"
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "มีแท็กอื่นใช้ชื่อนี้แล้ว"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "มีทีมอื่นใช้ชื่อนี้แล้ว"
 msgid "Another team already uses this handle."
 msgstr "มีทีมอื่นใช้แฮนด์เดิลนี้แล้ว"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "มีการทดลองอื่นกำลังทำงานในพื้นที่ทำงานนี้ รอจนกว่าจะเสร็จ"
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "พื้นที่ทำงานอื่นพิสูจน์ท
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "เวิร์กสเปซอื่นพิสูจน์ที่อยู่นี้ภายหลัง"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "คำตอบ"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "ตอบการสนทนาในกล่องข้อควา
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "ตอบอีเมลที่ส่งถึง {name} ขณะที่เจ้าของไม่อยู่"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "ตอบคำถามจากศูนย์ช่วยเหลือและข้อความของคุณเอง ด้วยคีย์ Claude หรือ OpenAI ของคุณเอง"
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ใดก็ได้"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "ช่องทาง API"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "มาถึง {address} โดยตรง {verifiedAt}"
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "มาถึงผ่านการส่งต่อ {verifiedAt}"
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "บทความ"
 
@@ -4441,6 +4640,10 @@ msgstr "เป็นผู้คนและผู้สมัครรับข
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "ตามที่ส่ง"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "ถามลูกค้าก่อน"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "สูงสุด 20 หมวดหมู่ ความคิดเ�
 msgid "At most 20 conditions."
 msgstr "สูงสุด 20 เงื่อนไข"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "ข้อความเชิงรุกมีได้สูงสุด 20 รายการ ลบหนึ่งรายการเพื่อเพิ่มรายการใหม่"
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "สูงสุด 200 ตัวอักษร"
@@ -4738,6 +4946,10 @@ msgstr "สูงสุด 50 ฟิลด์ ค่าของฟิลด์�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "สูงสุด 50 ฟิลด์ ผู้ติดต่อจะเก็บค่าของฟิลด์ที่ลบไว้เป็นแอตทริบิวต์ธรรมดา"
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "สูงสุด 50 ภาษา"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "แนบไฟล์"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "แนบไฟล์"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "ไฟล์แนบ"
@@ -4957,6 +5172,10 @@ msgstr "แย่ ต่ำกว่าศูนย์"
 msgid "Bcc"
 msgstr "สำเนาลับ"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "เป็นมิตรและกระชับ ส่งต่อทุกคำถามเรื่องการคืนเงิน"
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "สัญญาณ"
@@ -4988,6 +5207,10 @@ msgstr "ก่อนที่คุณจะเชื่อมต่อ"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "ก่อนส่ง"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "กำลังอ่าน"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "นำประวัติของกล่องจดหมายห
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "บรอดคาสต์ต้องลงนามอนุมัต
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "บรอดคาสต์จะข้ามที่อยู่เหล่านี้ {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "บรอดคาสต์ที่ใช้กลุ่มนี้ยังเก็บสำเนาไว้"
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "ตามป้ายกำกับ"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "ตามภาษา"
 
@@ -5391,6 +5620,7 @@ msgstr "ส่งได้"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "ส่งได้"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "เปลี่ยนความเร็ว"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "เปลี่ยนการส่งต่อนั้นเป็นที่อยู่ด้านล่าง เพื่อให้อีเมลของ {address} มาถึง Yuva แทน {provider}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "เปลี่ยนงบ"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "เปลี่ยนสถานะของ {name}"
@@ -5690,6 +5925,7 @@ msgstr "คีย์ช่องทาง"
 msgid "Channel that cannot send"
 msgstr "ช่องทางที่ส่งไม่ได้"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "ช่องทางและกล่องจดหมาย"
 msgid "Channels by product"
 msgstr "ช่องทางแยกตามผลิตภัณฑ์"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "แผนภูมิ"
@@ -5759,6 +5996,10 @@ msgstr "ตรวจสอบ DNS และเริ่มลงนาม"
 msgid "Check every"
 msgstr "ตรวจสอบทุก"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "ตรวจกับแหล่งข้อมูล"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "ตรวจสอบตอนนี้"
@@ -5774,6 +6015,11 @@ msgstr "ตรวจสอบว่าไม่มีตัวกรองหร
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "ตรวจสอบว่าที่อยู่ส่งต่อตรงกับที่อยู่ด้านบนทุกประการ"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "ตรวจสอบการเชื่อมต่อ"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "เลือกว่าใครตอบกลับการสนท
 msgid "Chosen when mapping"
 msgstr "เลือกเมื่อจับคู่"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "ID พื้นที่ทำงาน Claude"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "คลิกแล้ว"
 msgid "Clicked"
 msgstr "คลิกแล้ว"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "คลิกในบรอดคาสต์"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "คลิกลิงก์"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "การคลิกบนดีไซน์"
@@ -6009,14 +6267,18 @@ msgstr "นาฬิกาเปลี่ยนในวันที่ {date} �
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "ปิด"
@@ -6131,6 +6393,7 @@ msgstr "รวบรวมไอเดีย"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "สี"
 
@@ -6236,6 +6499,7 @@ msgstr "ลบส่วนประกอบแล้ว"
 msgid "Components"
 msgstr "ส่วนประกอบ"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "ยืนยันที่อยู่ของตนแล้ว"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "เชื่อมต่อ"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "เชื่อมต่อผู้ช่วย"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "เชื่อมต่อ Claude หรือ OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "เชื่อมต่อ Claude หรือ OpenAI ก่อน"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "เนื้อหา"
 msgid "Continue"
 msgstr "ดำเนินการต่อ"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "ดำเนินการต่อเฉพาะเมื่อคุณเพิ่งเริ่มลงชื่อเข้าใช้นี้บนอุปกรณ์นี้ หากไม่ใช่ ให้ปฏิเสธ เพราะแอปอื่นอาจกำลังแอบอ้างเป็นแอปนี้"
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "ย้ายต่อ"
@@ -6503,6 +6783,7 @@ msgstr "ดำเนินการต่อกับอีเมลที่ใ
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "การสนทนาที่จะลองใช้"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "การสนทนาที่ไม่มีใครเขียน
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "การสนทนาที่เกินเป้าหมาย"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "การสนทนาที่เริ่ม: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "กำลังคัดลอก {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "การคัดลอกจะทำต่อจากจุดที่หยุดเมื่อเชื่อมต่อใหม่"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "ค่าใช้จ่าย"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "ค่าใช้จ่ายประเมินจากสามคำตอบต่อการสนทนา ตามปริมาณความรู้ของกล่องข้อความนี้และภาษาที่ใช้"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "ส่งไม่ได้"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "สร้าง"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "สร้างคีย์ที่ {name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "สร้างการส่งออกข้อมูลวิเค
 msgid "Created an export of a contact's data"
 msgstr "สร้างการส่งออกข้อมูลของรายชื่อติดต่อ"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "สร้างการส่งออกการสนทนา"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "สร้างโดย"
@@ -6996,6 +7299,7 @@ msgstr "ลูกค้า"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "ลูกค้า"
 
@@ -7007,9 +7311,17 @@ msgstr "ลูกค้ายังมองไม่เห็นสิ่งน
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "ลูกค้าได้รับสิ่งที่เขียนโดยไม่มีใครตรวจสอบก่อน"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "บอกลูกค้าได้"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "ลูกค้าจะอ่านเรื่องระบบขัดข้องที่นั่นเมื่อพร้อมแล้ว"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "ลูกค้าเห็นชื่อนี้ข้างข้อความของเอเจนต์ พร้อมเครื่องหมายว่าเป็น AI"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "ลูกค้าเห็นสถานะเหล่านี้บ
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "ลูกค้าจะเห็นชื่อนี้ในแชต ในแอปของคุณ และในอีเมล"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "ลูกค้าที่ภาษาไม่อยู่ในรายการจะอ่านข้อความด้านบน"
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "ลูกค้าเขียนผ่านแชท แอป หรืออีเมล การให้คะแนน การมอบหมาย และ SLA ทำงานที่นี่"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "ข้อความของลูกค้าใช้ได้หนึ่งในห้าของงบ คือ {share} ต่อวัน วันนี้ใช้ไป {today}"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "ข้อความของลูกค้าใช้ส่วนของวันนี้ {share} หมดแล้ว จึงไม่ได้รับคำตอบจาก AI จนถึง {until} สิ่งที่สมาชิกเริ่มยังทำงานต่อ"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "ประสิทธิภาพลดลง"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "หน่วงเวลา: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "ผู้รับมอบสิทธิ์"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "ผู้รับมอบสิทธิ์"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "ผู้รับมอบสิทธิ์"
 msgid "Delete"
 msgstr "ลบ"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "ลบ “{name}” ไหม"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "ลบ “{title}” หรือไม่"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "ลบ {0} ไหม"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "ลบผู้ที่เลือก ({n}) หรือไม่"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "ลบการสมัครรับที่เลือก ({n}) ไหม"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "ลบแท็ก {0} หรือไม่"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "ลบข้อความ"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "ลบมุมมอง {name} ไหม"
@@ -7471,9 +7819,11 @@ msgstr "ลบกล่องจดหมายส่วนตัวของค
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "การสนทนาถูกลบถาวร"
 msgid "Deleted a DKIM key"
 msgstr "ลบคีย์ DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "ลบการส่งออกการสนทนา"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "ลบโดย {who} เมื่อ {date}"
@@ -7519,6 +7873,7 @@ msgstr "จะถูกลบถาวรเมื่อ {until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "กล่องข้อความที่ลบแล้ว"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "ความหนาแน่น"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "ปฏิเสธ"
 
@@ -7676,6 +8032,7 @@ msgstr "นักพัฒนา"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "อุปกรณ์"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS ยังไม่ตอบด้วยคีย์นี้ที�
 msgid "Do not send"
 msgstr "ไม่ต้องส่ง"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "อย่าเขียนความลับที่นี่ ลูกค้าอาจทำให้เอเจนต์พูดซ้ำได้"
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "ล่มตั้งแต่ {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ดาวน์โหลด"
 
@@ -7946,6 +8308,10 @@ msgstr "ดาวน์โหลดแถวที่ข้ามไป"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "ดาวน์โหลดการส่งออกข้อมูลของรายชื่อติดต่อ"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "ดาวน์โหลดการส่งออกการสนทนา"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "บันทึกฉบับร่างแล้ว"
 msgid "Draft text"
 msgstr "ข้อความฉบับร่าง"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "ร่างด้วย AI"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "ฉบับร่าง"
@@ -8025,6 +8397,10 @@ msgstr "ลากแถวด้วยที่จับ หรือใช้�
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "ลากแถวด้วยที่จับ หรือใช้เมนูของแถว สวิตช์เปิดหรือปิดกฎทันที สูงสุด 100"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "ลากแถวด้วยที่จับ หรือใช้เมนูของแถว เมื่อมีหลายข้อความตรงกับหน้าเดียวกัน ข้อความแรกที่ครบเวลาแล้วจะแสดง"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "ผู้สมัครรับอีเมล"
 msgid "E-mail subscribers are off"
 msgstr "ผู้สมัครรับอีเมลปิดอยู่"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "ส่งสำเนาบทสนทนาทางอีเมล"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "ส่งสำเนาบทสนทนาทางอีเมล…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "มุมมองอีเมล"
@@ -8190,6 +8574,10 @@ msgstr "แต่ละจุดคือสมาชิกหนึ่งคน
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "แต่ละฉบับเข้าไปในช่องทางอีเมลของกล่องข้อความสำหรับที่อยู่นั้น มิฉะนั้นเข้าช่องทางอีเมลที่เก่าที่สุดของกล่องข้อความนั้น เพื่อให้การตอบกลับถึงลูกค้า กล่องข้อความที่ไม่มีช่องทางอีเมลจะเก็บไว้เป็นประวัติเท่านั้น"
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "แต่ละกล่องข้อความมีเอเจนต์ของตัวเอง ซึ่งตอบจากความรู้ของกล่องข้อความนั้นเท่านั้น"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "อีเมลก่อนหน้าที่ทุกคนในน
 msgid "Earlier thread"
 msgstr "เธรดก่อนหน้า"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "ประหยัด"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "เธรดก่อนหน้า"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "แก้ไข"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "แก้ไข {0}"
@@ -8295,6 +8692,7 @@ msgstr "แก้ไข {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "แก้ไข {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "ใส่ชื่อโฮสต์หรือที่อยู่ IP
 msgid "Enter a host name or IP address."
 msgstr "ใส่ชื่อโฮสต์หรือที่อยู่ IP"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "ใส่ชื่อ"
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "ใส่ขนาดเป็น MB เช่น 10"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "ใส่ชื่อเรื่องอย่างน้อย 3 ตัวอักษร"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "กรอกเวอร์ชันบน Google Play ก่อน ห�
 msgid "Enter whole days from 1 to 36,500."
 msgstr "ป้อนจำนวนวันเต็มตั้งแต่ 1 ถึง 36,500"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "ใส่จำนวนเต็มดอลลาร์ตั้งแต่ {least} ถึง {most}"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "รายการ: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "สภาพแวดล้อม"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "สหภาพยุโรป"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "ทุกกระทู้ที่เปิดอยู่มีคำ
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "เบราว์เซอร์และอุปกรณ์อื่นทั้งหมดจะถูกออกจากระบบ อุปกรณ์นี้ยังคงเข้าสู่ระบบอยู่"
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "เบราว์เซอร์และอุปกรณ์อื่นทั้งหมดจะออกจากระบบ รวมถึงแอปที่คุณลงชื่อเข้าใช้ในทุกพื้นที่ทำงาน เครื่องนี้ยังคงลงชื่อเข้าใช้อยู่"
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "ทุกปี"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "ทุกคน"
 
@@ -8720,6 +9136,10 @@ msgstr "โพสต์ของทุกคนเผยแพร่ทันท
 msgid "Everything"
 msgstr "ทุกอย่าง"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "ทุกอย่างอยู่ในคำขอเดียวได้"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "ทุกอย่างในพื้นที่ทำงานนี้ถูกลบสำหรับสมาชิกทุกคน และวิดเจ็ต แอป ที่อยู่อีเมล และคีย์ API จะหยุดทำงานทันที"
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "หมดอายุ {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "หมดอายุ {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "การหมดอายุ"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "ส่งออก"
 
@@ -8784,6 +9206,11 @@ msgstr "ส่งออกรายการที่ตรงทั้งหม
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ส่งออกรายการที่ตรงทั้งหมด"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "ส่งออกการสนทนาพร้อมข้อความ"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "ส่งออกบันทึกความยินยอมขอ
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "ส่งออกบันทึกความยินยอมของรายการ {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "การส่งออก"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "ไฟล์"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "ไฟล์และความยินยอม"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "ไฟล์จะถูกลบหลังจาก 7 วัน และเร็วกว่านั้นหากบุคคล การสนทนา หรือข้อความถูกลบถาวร"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "ไฟล์ยังอัปโหลดอยู่ ตัวแก้ไขจะเปิดค้างไว้จนกว่าจะเสร็จ"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "เพิ่มไฟล์ได้หลังจากบันทึกคำตอบแล้ว โดยเปิดแก้ไขคำตอบ"
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "การตอบกลับครั้งแรก"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "การตอบกลับครั้งแรก ค่ามั�
 msgid "First rows of the file"
 msgstr "แถวแรกของไฟล์"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "พบครั้งแรก"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "พบครั้งแรก {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "ตลอดไป"
 msgid "Form"
 msgstr "แบบฟอร์ม"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "รูปแบบ"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "วันศุกร์"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "จาก"
@@ -9478,6 +9930,10 @@ msgstr "จากผู้ติดต่อที่ถูกบล็อก"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "ที่อยู่ From (ไม่บังคับ)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "จากฉบับร่างของ AI"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google ส่งรหัสยืนยันแล้ว"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "ได้รับแต่ไม่ได้คลิกอะไรเลย"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "คำทักทาย"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "คำทักทายตามภาษา"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "ส่งให้การมอบหมายอัตโนมัต
 msgid "Handed over"
 msgstr "ส่งต่อแล้ว"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "ส่งต่อให้ทีมแล้ว"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "ส่งต่อกล่องจดหมายส่วนตัว {inbox} ให้ {next}"
@@ -9780,6 +10251,10 @@ msgstr "แฮนด์เดิล"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "แฮนด์เดิล"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "ข้อความส่งต่อ"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "บทความช่วยเหลือ"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "ศูนย์ช่วยเหลือ"
@@ -10025,6 +10501,10 @@ msgstr "ชั่วโมง"
 msgid "Hours"
 msgstr "เวลาทำการ"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "{name} จัดการข้อมูลอย่างไร"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "{name} จะเป็นอย่างไรหลังรวม"
@@ -10099,6 +10579,10 @@ msgstr "ข้อความของสิ่งนี้จะแสดงอ
 msgid "How late it may be"
 msgstr "ล่าช้าได้เท่าไร"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} เก็บข้อมูลไว้นานเท่าใด"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "ระยะเวลาที่เก็บการสนทนาที่ปิด ไฟล์แนบ และอีเมลต้นฉบับ เฉพาะเจ้าของเท่านั้นที่เปลี่ยนได้"
@@ -10118,6 +10602,10 @@ msgstr "วิธีที่ผู้คนในโดเมนที่ยื
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "การตอบกลับควรส่งออกอย่างไร"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "น้ำเสียงของเอเจนต์ และหัวข้อที่ส่งต่อให้ทีมเสมอ"
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "ฉันต้องการรับอีเมลเกี่ยว
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "ฉันจะตอบเอง"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "ส่งเรื่องนี้ให้ทีมแล้ว จะมีคนตอบคุณที่นี่"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "ประวัติที่นำเข้าอยู่ด้าน
 msgid "Imported history removed"
 msgstr "ลบประวัติที่นำเข้าแล้ว"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "นำเข้าโดยไม่มีแท็ก ผู้ที่เริ่มการนำเข้ามองไม่เห็นผู้ติดต่อนี้"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "กำลังนำเข้า"
@@ -10437,6 +10933,11 @@ msgstr "ในหนึ่งชั่วโมง"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "ใน API permissions เพิ่มสิทธิ์: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All เพิ่ม offline_access จาก Microsoft Graph ด้วย"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "ในเวลาทำการ"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "ใน Zoho Mail เปิด Settings › Mail accounts › IMAP access
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "กล่องข้อความ"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "กล่องข้อความสำหรับ {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "รวมไฟล์แนบ"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "รวมบันทึกภายใน"
 
@@ -10667,6 +11171,10 @@ msgstr "รวมวันนี้จนถึงตอนนี้ ส่ว�
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "แทรกตัวแปร"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "แทรกข้อความ"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "ติดตั้งเซิร์ฟเวอร์ใน VS Code ซ
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "การติดตั้ง"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "คำแนะนำ"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "ภายใน"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "บทความภายใน"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "ที่อยู่ IP"
 msgid "is"
 msgstr "คือ"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "หลังจาก"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "เป็นหนึ่งใน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ก่อน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "น้อยกว่า"
 msgid "is more than"
 msgstr "มากกว่า"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "ไม่ใช่สักอย่างใน"
@@ -10784,6 +11318,10 @@ msgstr "ไม่ใช่สักอย่างใน"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ไม่ใช่"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ไม่อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "ยังขอสิทธิ์เข้าถึงที่บทบ
 msgid "It answers normally again"
 msgstr "กลับมาตอบตามปกติอีกครั้ง"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "แอปนี้ยังออกจากระบบแอปอื่นของคุณได้ด้วย"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "แอปนี้ดูและเปลี่ยนชื่อ รูปภาพ ภาษา เขตเวลา สถานะความพร้อม และการแจ้งเตือนของคุณได้เสมอ และดูเวิร์กสเปซ ลายเซ็น ที่อยู่สำหรับส่ง และแอปที่ลงชื่อเข้าใช้อยู่ของคุณได้"
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "สามารถส่งอีเมลและตอบแชทถึงลูกค้าในนามของคุณโดยไม่ต้องตรวจสอบ"
@@ -10860,6 +11406,10 @@ msgstr "ส่งถึงผู้สมัครรับของรายช
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "ไม่มีช่องทางอีเมลที่ส่งได้ ผู้ที่สมัครผ่านแบบฟอร์มจึงรอโดยยังไม่ยืนยัน และไม่มีใครได้รับอีเมลต้อนรับ"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "มี 10 ไฟล์ซึ่งเป็นจำนวนสูงสุดแล้ว นำออกหนึ่งไฟล์เพื่อเพิ่มไฟล์อื่น"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "เพิ่มที่ท้ายรายการและเริ่มทำงาน"
@@ -10871,6 +11421,10 @@ msgstr "เพิ่มที่ท้ายรายการ ย้ายข�
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "เพิ่มให้คุณในโปรเจกต์ปัจจุบัน เพิ่ม <0>--scope user</0> สำหรับทุกโปรเจกต์ หรือ <1>--scope project</1> เพื่อแชร์ใน <2>.mcp.json</2>"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "ระบบจะคัดลอกมาไว้ที่นี่ การเปลี่ยนชื่อหรือลบกลุ่มผู้รับที่บันทึกไว้จะไม่เปลี่ยนบรอดคาสต์ใด"
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "ปิดอยู่ใน {offNames} จึงไม่มีคะแ
 msgid "It is removed from every conversation."
 msgstr "จะถูกนำออกจากทุกการสนทนา"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "แท็กจะถูกเอาออกจากทุกคนและจากมุมมองที่บันทึกไว้ กฎที่ระบุแท็กนี้จะล้มเหลว และการส่งจำนวนมากที่กลุ่มผู้รับระบุแท็กนี้จะไม่ถูกส่งจนกว่าคุณจะแก้ไข"
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "ตอนนี้เป็นของคุณแล้ว"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "เก็บรายชื่อ เงื่อนไข กฎ และภาษาที่เลือกไว้ที่นี่ สำหรับบรอดคาสต์อื่นของกล่องจดหมายนี้"
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "ต้องจบในเบราว์เซอร์ของสม
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "ต้องมีรายชื่อสาธารณะที่ไม่ได้เก็บถาวร และช่องทางที่ส่งได้"
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "ต้องใช้บัญชี การตัดสินใจ หรือการดำเนินการ"
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "บันทึกความยินยอมจะถูกลบไ
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "ประวัติจะถูกลบ เหตุการณ์ที่เคยกล่าวถึงจะไม่กล่าวถึงอีก"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "รายชื่อของกลุ่มนี้จะหายไป: อีเมลนี้ไม่ได้ส่งไปยังรายชื่อ"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "บันทึกของสิ่งนี้จะหายไปด้วย สิ่งที่เปลี่ยนไปแล้วยังอยู่ในการสนทนา"
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "เก็บทุกอย่าง"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "ใช้ของฉัน"
 
@@ -11127,6 +11698,10 @@ msgstr "เก็บเฉพาะชื่อ"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "อัปเดตหน้าสถานะให้เป็นปัจจุบันจนกว่าจะแก้ไขเสร็จ"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "เก็บข้อความไว้"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "ขอแสดงความนับถือ"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "ประเภทของผู้คน"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "ความรู้"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "ป้ายกำกับจัดการสนทนาตามห
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "6 เดือนที่ผ่านมา"
 msgid "Last 7 days"
 msgstr "7 วันที่ผ่านมา"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "ใช้งานล่าสุด"
@@ -11385,6 +11969,7 @@ msgstr "กิจกรรมล่าสุด"
 msgid "Last change by {by}."
 msgstr "แก้ไขล่าสุดโดย {by}"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "ตรวจสอบล่าสุด"
@@ -11405,6 +11990,10 @@ msgstr "ตรวจสอบล่าสุด {last}"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "วันสุดท้าย"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "ข้อผิดพลาดล่าสุด ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "อัปเดตล่าสุด"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "ภายหลังวันนี้"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "กิจกรรมล่าสุด"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "หน้าล่าสุด"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "เว้นว่างไว้จะเป็นทุกกล่อ
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "เว้นว่างไว้ คีย์จะใช้ได้จนกว่าจะถูกเพิกถอน"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "หากเว้นว่าง จะใช้ข้อความของ Yuva ในภาษาของลูกค้า"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "เชื่อมโยงกับไอเดีย"
 msgid "Link to an incident"
 msgstr "เชื่อมโยงกับเหตุการณ์"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "ลิงก์ไปยังหน้าความเป็นส่วนตัวของคุณ"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "เชื่อมโยงแล้ว"
@@ -11797,6 +12399,10 @@ msgstr "รายชื่อ"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "เก็บถาวรรายชื่อแล้ว"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "ระบุหน้าได้สูงสุด 10 หน้า"
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "นานที่สุด:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "รูปลักษณ์"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "ดูเวอร์ชันของพวกเขา"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "ตอนนี้อีเมลถึง <0>{address}</0> ไปที
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "อีเมลถึงที่อยู่นี้ตีกลับหรือถูกรายงานว่าเป็นสแปม จึงเพิ่มไม่ได้"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "อีเมลถึงที่อยู่นี้ตีกลับหรือถูกรายงานว่าเป็นสแปม จึงไม่ได้ส่งสำเนา"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "MCP เท่านั้น"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "MCP เท่านั้น: เครื่องมือผู้ช่วยของพื้นที่ทำงานนี้"
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "ข้อความ"
@@ -12558,6 +13174,10 @@ msgstr "ข้อความ"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "บล็อกข้อความ"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "ข้อความตามภาษา"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "ประเภทข้อความ"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "ข้อความ"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "ข้อความที่ส่งไปแล้วยังมีสำเนาของไฟล์อยู่"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "พลาดเป้าหมาย"
 msgid "Mobile app"
 msgstr "แอปมือถือ"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "โมเดล"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "มีการกลั่นกรอง"
@@ -12749,6 +13380,10 @@ msgstr "มอนิเตอร์"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "รายเดือน"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "งบรายเดือน"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "อีเมลตั๋วของฉันยังไม่มา �
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "ชื่อและโลโก้"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "ชื่อและรูปลักษณ์"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "ชื่อและโมเดล"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "ไม่เป็นเจ้าของเสมอ เปลี่�
 msgid "Never runs; keeps its place in the list."
 msgstr "ไม่ทำงาน แต่คงตำแหน่งไว้ในรายการ"
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "การสมัครรับใหม่"
 msgid "New subscriptions a day"
 msgstr "การสมัครรับใหม่ต่อวัน"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "แท็กใหม่"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "ทีมใหม่"
@@ -13490,6 +14139,7 @@ msgstr "ถัดไป เลือกว่าพวกเขาจะไป�
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ไม่"
@@ -13503,9 +14153,21 @@ msgstr "ไม่มีบัญชี {provider} ที่ใช้โดเม
 msgid "No activity in this period"
 msgstr "ไม่มีกิจกรรมในช่วงนี้"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "ไม่มีฉบับร่างจาก AI ส่งมา ลองอีกครั้ง"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "ไม่มีฉบับร่างจาก AI: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "ไม่มีคำตอบ"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "ไม่มีคำตอบจากผู้ให้บริการ"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "ยังไม่มีคีย์ API"
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "แพ็กเกจนี้ไม่มี API"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "ไม่มีแอปที่ลงชื่อเข้าใช้อยู่"
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "ไม่มีอีเมลอัตโนมัติที่เป
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "ไม่มีที่อยู่ที่ถูกบล็อก"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "ยังไม่มีบรอดคาสต์ของกล่องจดหมายนี้ที่ส่งพร้อมการติดตามการคลิก จึงไม่ทราบการคลิกของใคร"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "ยังไม่มีช่องทาง"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "ยังไม่มีช่องทาง"
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "ไม่มีการสนทนา"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "ไม่มีการสนทนาที่นี่"
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "ไม่มีการสนทนาในช่วงนี้"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "ไม่มีรายการที่ตรงกับตัวก
 msgid "No events recorded."
 msgstr "ไม่มีเหตุการณ์ที่บันทึกไว้"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "ยังไม่มีการส่งออก"
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "ไม่มีความล้มเหลว"
@@ -13771,6 +14451,10 @@ msgstr "ไม่มีเหตุการณ์หรือการบำร
 msgid "No incidents and no maintenance so far."
 msgstr "ยังไม่มีเหตุการณ์และการบำรุงรักษา"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "ยังไม่ได้เชื่อมต่อคีย์ เจ้าของหรือผู้ดูแลเป็นผู้เชื่อมต่อ Claude หรือ OpenAI ที่นี่"
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "ไม่มีป้ายกำกับ"
@@ -13814,6 +14498,10 @@ msgstr "ยังไม่ได้เลือกรายชื่อ"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "ไม่มีกระทู้ที่ล็อก"
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "ไม่มีให้ใช้แล้ว"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "ยังไม่มีรูปถ่าย"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "ยังไม่มีนโยบาย การสนทนาไม่มีเป้าหมายเวลาตอบกลับ"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "ยังไม่มีข้อความเชิงรุก"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ไม่มีผลิตภัณฑ์"
@@ -13936,6 +14628,10 @@ msgstr "ไม่มีระเบียน"
 msgid "No replies yet."
 msgstr "ยังไม่มีการตอบกลับ"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "คำขอที่อาจเกินงบจะไม่เริ่มทำงาน หนึ่งเดือนคือเดือนตามปฏิทินใน UTC"
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "ไม่มีเป้าหมายเวลาตอบสนองในช่วงนี้"
@@ -13943,6 +14639,10 @@ msgstr "ไม่มีเป้าหมายเวลาตอบสนอง
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "ไม่มีการทำงานใน 30 วันที่ผ่านมา"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "ยังไม่มีกลุ่มผู้รับที่บันทึกไว้"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "ยังไม่มีหน้าสถานะ สร้างห�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "ไม่มีหัวเรื่อง"
 
@@ -14012,6 +14713,14 @@ msgstr "ยังไม่มีผู้สมัครรับ"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "ไม่มีที่อยู่ฝ่ายสนับสนุน"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "ยังไม่มีแท็ก"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "ยังไม่มีใคร บุคคลจะปรากฏ�
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "ไม่มี (เฉพาะรีเลย์ภายในเค�
 msgid "None waiting"
 msgstr "ไม่มีที่รอ"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "ยังไม่มี"
@@ -14242,6 +14953,10 @@ msgstr "ปกติ"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "ไม่ใช่ประเภทเนื้อหา: {badList} ใช้รูปแบบเช่น application/pdf หรือ image/*"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "ไม่ใช่พาธ: {wrong} ให้ขึ้นต้นด้วย / และไม่ใส่ ? กับ #"
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "ไม่เลย"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "ยังไม่ได้ตรวจสอบ"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "ยังไม่ครบ กรอกให้ครบหรือเอาออกก่อนส่ง"
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "ไม่ได้ส่ง"
 msgid "Not set"
 msgstr "ยังไม่ได้ตั้งค่า"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "ยังไม่ได้ตั้งค่า"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "ผ่านไปหนึ่งนาทียังไม่เห็
 msgid "Not tracked"
 msgstr "ไม่ติดตาม"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "ไม่ทำงาน"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "ยังไม่ได้ทำอะไร"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "ไม่พบ"
 
@@ -14575,6 +15301,10 @@ msgstr "ไม่มีอะไรสูญหาย เมื่อดำเ�
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "ไม่มีการส่งหรือเปลี่ยนแปลงใด ๆ นี่เพียงแสดงสิ่งที่มาโครจะทำ"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "ไม่มีการส่งหรือเก็บสิ่งใด ค่าใช้จ่ายนับรวมในงบ"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "ไม่มีอะไรตรงกับการค้นหาข
 msgid "Nothing needs attention right now."
 msgstr "ตอนนี้ไม่มีอะไรที่ต้องได้รับความสนใจ"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "จะไม่ส่งสิ่งใดจากการสนทนาไปยังผู้ให้บริการจนกว่าลูกค้าจะยินยอม"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "ไม่มีอะไรเปิดเอง"
@@ -14631,6 +15365,14 @@ msgstr "ยังไม่ได้ส่งอะไร"
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "ไม่มีรายการที่เลื่อนไว้ก่อน"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "ไม่มีสิ่งใดที่เอเจนต์รู้ตอบคำถามนี้ได้"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "ยังไม่มีข้อมูลให้ใช้ตอบ"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "ไม่มีรายการที่เสร็จสิ้นหรือได้รับคะแนนในช่วงนี้"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "ที่นี่ไม่มีอะไรถูกเปิด ต�
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "ไม่มีการส่งในช่วงเวลานี้"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "จะไม่เหลืออะไรในการสนทนานี้ เลือกข้อความที่ใหม่กว่า"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "ปิด"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "ปิด: การแจ้งเตือนจะบอกเพี�
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "ปิด: แบ็กเอนด์ของคุณส่งพุชของตัวเองจาก webhook ของข้อความ เหมือนเดิม เปิด: Yuva ส่งการตอบกลับไปยังอุปกรณ์ของผู้ติดต่อเมื่อแอปไม่ได้เชื่อมต่ออยู่"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "เสนอความช่วยเหลือในหน้าที่คุณเลือก ข้อความจะแสดงข้างปุ่มแชต"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "เสนอบนแบบฟอร์มสมัครรับและหน้าการตั้งค่า รายชื่อส่วนตัวทีมและ API เป็นผู้เติม"
@@ -14891,6 +15643,10 @@ msgstr "ผลที่เก่ากว่า"
 msgid "Older than the chosen range"
 msgstr "เก่ากว่าช่วงที่เลือก"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "เก่ากว่าข้อความล่าสุดของลูกค้า"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "เก่าสุดก่อน"
@@ -14900,6 +15656,7 @@ msgstr "เก่าสุดก่อน"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "บน Windows และ Linux ให้ใช้ Ctrl แทน Command
 msgid "On your phone’s lock screen"
 msgstr "บนหน้าจอล็อกของโทรศัพท์"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "เมื่อเชื่อมต่อแล้ว รหัสล�
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "เมื่อบันทึกแล้ว โพสต์ของ {product} จะแสดงในช่องทางแบบนี้"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "เมื่อตั้งค่าแล้ว เอเจนต์จะอ่านบทความที่เผยแพร่ในศูนย์ช่วยเหลือของกล่องข้อความนี้และข้อความที่คุณเพิ่ม ลูกค้าจะไม่เห็นสิ่งใด"
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "เมื่อปิดการ์ดนี้ คีย์จะไม่แสดงอีก"
@@ -15001,6 +15763,10 @@ msgstr "คลิกเดียว คำสั่งเดียว หรื�
 msgid "One e-mail a month about what is new."
 msgstr "หนึ่งอีเมลต่อเดือนเกี่ยวกับสิ่งใหม่"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "ส่งออกได้ครั้งละหนึ่งรายการ และเริ่มได้ไม่เกิน 5 รายการใน 24 ชั่วโมง"
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "หนึ่งอีเมลทุก {every}"
@@ -15008,6 +15774,10 @@ msgstr "หนึ่งอีเมลทุก {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "หนึ่งในนั้นอยู่ในถังขยะหรือสแปม เป็นอีเมลใหม่ที่ยังไม่ได้ส่ง หรือเป็นประเภทอื่น ความคิดเห็นรวมได้เฉพาะกับความคิดเห็น"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "หนึ่งพาธต่อบรรทัด สูงสุด 10 รายการ เช่น /pricing หรือ /billing/* เครื่องหมาย * แทนอักขระใดก็ได้"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "นับเฉพาะการสนทนาที่อยู่ภ
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "ตรวจสอบได้เฉพาะ DNS ไม่ใช่วิธีที่เซิร์ฟเวอร์ปลายทางตัดสินอีเมล"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "เฉพาะในเวลาทำการ"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "เฉพาะสคีมและโฮสต์ เช่น https:/
 msgid "Only send during set hours"
 msgstr "ส่งเฉพาะในช่วงเวลาที่กำหนด"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "เพิ่มเฉพาะแท็กที่มีอยู่ในการตั้งค่าใต้แท็กของบุคคลเท่านั้น"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "เฉพาะสมาชิกคนนั้นที่อ่านได้ คุณเห็นเพียงว่ามีอยู่"
@@ -15282,6 +16060,10 @@ msgstr "เฉพาะทีมที่เห็น"
 msgid "Only these products"
 msgstr "เฉพาะผลิตภัณฑ์เหล่านี้"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "เฉพาะข้อความนี้"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "เฉพาะผู้ที่ตอบกลับ"
@@ -15302,6 +16084,10 @@ msgstr "เห็นและใช้ได้เฉพาะคุณ"
 msgid "only you see it"
 msgstr "เห็นได้เฉพาะคุณ"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "เฉพาะทีมของคุณเท่านั้นที่อ่านได้ แทรกข้อความจะคัดลอกเนื้อหาลงในคำตอบ ซึ่งคุณแก้ไขได้"
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "เห็นเฉพาะทีมของคุณ และจะไม่เปลี่ยนส่วนประกอบใดจนกว่าคุณจะเผยแพร่"
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "เห็นเฉพาะทีมของคุณ"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "เห็นชื่อนี้เฉพาะทีมของคุณ"
 
@@ -15577,6 +16364,10 @@ msgstr "เปิดการตั้งค่า"
 msgid "Open the unanswered"
 msgstr "เปิดรายการที่ยังไม่ได้ตอบ"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "เปิดข้อความทั้งหมด"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "นอกช่วงนั้นการส่งจะรอและ
 msgid "Outside them the product counts as closed."
 msgstr "นอกเวลาเหล่านั้น ผลิตภัณฑ์จะถือว่าปิด"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "ใช้งบของเดือนนี้ไปเกิน 80% แล้ว"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "เกินขีดจำกัด"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนมาโครที่ใช้ร่วมกัน คุณใช้ในการสนทนาใดก็ได้"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "เจ้าของและผู้ดูแลเป็นผู้เปลี่ยนการตั้งค่านี้"
@@ -15905,6 +16704,7 @@ msgstr "หน้าที่พวกเขายินยอม (ไม่บ�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "หน้า"
 
@@ -15937,6 +16737,10 @@ msgstr "ส่วนต่างๆ"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "ส่วนต่างๆ ของผลิตภัณฑ์นี้"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "ตอนที่ใช้"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "หยุดเอง: อีเมลที่ส่งตั้งแต่ 5% ขึ้นไปตีกลับ ตรวจสอบรายชื่อว่ามีที่อยู่เก่าหรือพิมพ์ผิดหรือไม่ก่อนดำเนินต่อ"
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "หยุดเอง กฎใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว หรือใช้แท็กบุคคลที่ถูกลบแล้ว"
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "หยุดเอง: เซิร์ฟเวอร์ SMTP ปฏิเสธบัญชี การเข้ารหัส หรืออีเมลต่อเนื่องมากเกินไป ตรวจสอบบัญชีบรอดคาสต์ของช่องทาง แล้วดำเนินต่อ"
 
@@ -16122,6 +16930,7 @@ msgstr "คำเชิญที่รอดำเนินการ"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "ผู้คนสมัครรับบนไซต์ของคุณ บรอดคาสต์ส่งถึงรายชื่อ"
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "แท็กของบุคคล"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "ผู้ที่ยังไม่ได้ลงชื่อเข้าใช้แอปของคุณเขียนได้โดยไม่ต้องมีโทเค็นตัวตนจากแบ็กเอนด์ของคุณ"
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "ผู้ที่สมัครบนแบบฟอร์มยืนยันโดยคลิกลิงก์ในอีเมลก่อนจึงจะสมัครรับ"
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "ผู้ที่ใช้ภาษาซึ่งไม่มีในรายการนี้จะเห็นข้อความนี้: {other}"
 
@@ -16192,6 +17017,10 @@ msgstr "ผู้ที่มีที่อยู่ในโดเมนนี
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "ผู้ที่ใช้เวอร์ชันเก่ากว่านี้จะใช้แอปไม่ได้จนกว่าจะอัปเดต เว้นว่างไว้หากไม่ต้องการบล็อกใคร"
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "บุคคลที่มีทุกแท็กที่คุณเลือก ไม่เกิน {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "สิทธิ์"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "บุคคล"
 
@@ -16285,6 +17115,10 @@ msgstr "โทรศัพท์"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "รูปถ่าย"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "เลือกบรอดคาสต์"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "แนะนำ: Yuva จะอ่านอีกครั้งเมื่อผู้ให้บริการเปลี่ยนใบรับรอง"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "กำลังเตรียม"
@@ -16757,6 +17592,10 @@ msgstr "ตั้งลำดับความสำคัญเป็น {leve
 msgid "Priority: {priority}"
 msgstr "ลำดับความสำคัญ: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "ความเป็นส่วนตัว"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "ส่วนตัว"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "ข้อความเชิงรุก"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "ความคืบหน้า"
 msgid "Project"
 msgstr "โปรเจกต์"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "เวอร์ชันพรอมต์"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "พิสูจน์ด้วยเรกคอร์ด DNS เมื่อ {when}"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "ผู้ให้บริการ"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "เผยแพร่เหตุการณ์"
 msgid "Publish and unpublish help center articles"
 msgstr "เผยแพร่และยกเลิกการเผยแพร่บทความของศูนย์ช่วยเหลือ"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "เผยแพร่บทความในศูนย์ช่วยเหลือ หรือเพิ่มข้อความสำหรับเอเจนต์เท่านั้น"
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "เผยแพร่ทันที"
@@ -16970,6 +17822,7 @@ msgstr "เผยแพร่ ตั้งเวลา และยกเลิ�
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "เผยแพร่แล้ว"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "วางสององค์ประกอบนี้ไว้ใต้ทุกหน้า ผู้อ่านให้คะแนนและถามคำถามที่นั่น และคุณตอบที่นี่"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "คำถาม"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "ถามกลับ"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "อ่าน"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "อ่านพร็อพเพอร์ตีการวิเคราะห์และตัวเลขของพร็อพเพอร์ตี"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "อ่านและตอบการสนทนา เขียนบันทึก และแก้ไขผู้ติดต่อ ลบเนื้อหาข้อความได้ และลบผู้ติดต่อได้หากคุณเป็นเจ้าของหรือผู้ดูแล แต่เปลี่ยนการตั้งค่าพื้นที่ทำงานไม่ได้"
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "การอ่าน 30 วัน"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "พร้อม"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "ปฏิเสธอีเมลของคุณเมื่อ {date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "ภูมิภาค"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "รูปภาพระยะไกลอาจบอกผู้ส่งว่าคุณเปิดอีเมลแล้ว"
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "รูปภาพระยะไกลอาจบอกผู้ส่
 msgid "Remove"
 msgstr "นำออก"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "นำ {0} ออก"
 
@@ -17561,8 +18432,10 @@ msgstr "นำ {first} ออก…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "นำ {name} ออก"
 msgid "Remove {name} from the workspace?"
 msgstr "นำ {name} ออกจากพื้นที่ทำงานหรือไม่"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "ลบประวัติที่นำเข้า"
 msgid "Remove imported history?"
 msgstr "ลบประวัติที่นำเข้าไหม"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "นำข้อความจากฉบับร่างออก"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "นำคีย์ออก"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "เอาป้ายกำกับ {labelName} ออก"
@@ -17655,6 +18537,19 @@ msgstr "เอาป้ายกำกับ {labelName} ออก"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "เอาป้ายกำกับออก"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "เอาแท็กของบุคคลออก"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "เอาแท็กออก"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "นำคีย์ {name} ออกหรือไม่"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "ลบค่านี้"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "ถอนสิทธิ์เข้าถึงของ Yuva ใน Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "กำลังลบประวัติที่นำเข้า"
 msgid "Removing imported history…"
 msgstr "กำลังลบประวัติที่นำเข้า…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "เปิดอีกครั้ง"
 msgid "Reopened"
 msgstr "เปิดใหม่"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "แทนที่"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "เปลี่ยนคีย์ API"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "ตอบกลับบรอดคาสต์"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "ตอบกลับทุกคน"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "ตอบคำขอบคุณ"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "ลองอีกครั้งตอนนี้"
 msgid "Returning you to {host}…"
 msgstr "กำลังพาคุณกลับไปที่ {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "กำลังพาคุณกลับไปที่แอป…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "พาคุณกลับไปที่"
@@ -18461,6 +19369,7 @@ msgstr "สลับกัน"
 msgid "Row actions"
 msgstr "การดำเนินการของแถว"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "กฎ {rule}"
@@ -18569,6 +19478,7 @@ msgstr "วันเสาร์"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "วันเสาร์"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "บันทึกคำตอบที่คุณเขียนบ่
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "บันทึกคำตอบที่คุณเขียนบ่อย เอเจนต์แทรกในช่องเขียนด้วย / และทางลัด"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "บันทึกกลุ่มผู้รับนี้"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "บันทึกตัวกรองนี้"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "ค้นหา"
@@ -18874,6 +19792,7 @@ msgstr "ค้นหาการเชื่อมต่อ"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "ค้นหาการสนทนา"
 
@@ -18961,6 +19880,7 @@ msgstr "ค้นหาหรือไปที่…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "ค้นหาบุคคล"
 
@@ -19006,6 +19926,10 @@ msgstr "ค้นหาหัวเรื่องหรือบุคคล"
 msgid "Search subscribers"
 msgstr "ค้นหาผู้สมัครรับ"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "ค้นหาแท็ก"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "ค้นหาทีม"
@@ -19035,6 +19959,10 @@ msgstr "กำลังค้นหา…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "ข้อมูลลับที่สอง"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "จำนวนวินาทีบนหน้าก่อนแสดง"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "ดูผู้สมัครรับ"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ดูบันทึก"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "ดูว่าเอเจนต์จะตอบลูกค้าอย่างไรจากสิ่งที่รู้ในตอนนี้"
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "อัฒภาค"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "ส่งไม่สำเร็จ: {reason}"
 msgid "Sending failed."
 msgstr "ส่งไม่สำเร็จ"
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "ส่งไม่สำเร็จ"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "ส่งไม่สำเร็จตั้งแต่ {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "การส่งเริ่มแล้ว หยุดชั่วคราวหรือยกเลิกแทน"
@@ -19640,6 +20581,19 @@ msgstr "ส่ง 1 ข้อความจากที่อยู่นี้
 msgid "sent a test"
 msgstr "ส่งการทดสอบ"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "ส่งสำเนาบทสนทนาแล้ว"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "ส่งสำเนาบทสนทนาหนึ่งรายการแล้ว"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "ส่งสำเนาบทสนทนาไปที่ {email} แล้ว"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "ส่งไฟล์แนบ"
@@ -19663,6 +20617,10 @@ msgstr "อีเมลที่ส่ง"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "ส่งในวันหนึ่งหรือหลังจากนั้น"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "ส่งไปยังที่อยู่ที่ยืนยันแล้วเท่านั้น และเฉพาะเมื่อกล่องขาเข้ามีช่องทางอีเมลที่ส่งได้"
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "ตั้งค่า"
 msgid "Set up single sign-on with {protocol}"
 msgstr "ตั้งค่าการลงชื่อเข้าใช้ครั้งเดียวด้วย {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "ตั้งค่าเอเจนต์"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "กำลังตั้งค่า tenant…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "แสดงข้อความในการแจ้งเตือ
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "แสดงเมื่อไม่มีข้อความในภ
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "ลงชื่อเข้าใช้"
 
@@ -20223,6 +21189,10 @@ msgstr "ลงชื่อเข้าใช้หรือสร้างบั
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "ลงชื่อเข้าใช้ {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "ลงชื่อเข้าใช้ Freshdesk ในฐานะผู้ดูแล เปิดรูปโปรไฟล์ของคุณที่มุมขวาบน แล้วเลือก Profile settings"
@@ -20230,6 +21200,10 @@ msgstr "ลงชื่อเข้าใช้ Freshdesk ในฐานะผ�
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "ลงชื่อเข้าใช้เพื่อร่วมสนทนา"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "ลงชื่อเข้าใช้แอป Yuva"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "ลงชื่อเข้าใช้:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "ออกจากระบบที่อื่นทั้งหมด…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "ออกจากระบบ {device} หรือไม่"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "ลงชื่อเข้าใช้ {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "ลงชื่อเข้าใช้ {created} {via} · ใช้งานล่าสุด {seen} · ปิดเองเมื่อ {closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "ออกจากระบบทุกที่อื่นแล้ว"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "ออกจากระบบ {device} แล้ว"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "แอปที่ลงชื่อเข้าใช้อยู่"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "มีคนบันทึกข้อความนี้ไว้ระหว่างนั้น"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "มีคนบันทึกข้อความนี้ระหว่างที่คุณแก้ไข"
 
@@ -20814,6 +21800,8 @@ msgstr "เรียงตามคอลัมน์นี้"
 msgid "Source"
 msgstr "ต้นทาง"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "แหล่งที่มา"
@@ -20851,6 +21839,10 @@ msgstr "SPF ผ่านสำหรับ {spfDomain} ไม่ใช่สำ�
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF ผ่านสำหรับ {spfDomain}"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "แยก"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "การสนทนาถูกแยก"
@@ -20862,6 +21854,15 @@ msgstr "แบ่งตาม"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "แยกมาจากการสนทนาอื่น"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "แยกตั้งแต่ตรงนี้…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "แยกเป็นการสนทนาใหม่"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (พอร์ต 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "ขั้นตอนที่ {n} จาก {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "ขั้นตอน"
@@ -21166,6 +22169,10 @@ msgstr "ห้ามผู้ช่วยและคีย์ส่งข้อ
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "ห้ามคีย์และผู้ช่วยตั้งเวลาส่งแบบกลุ่ม"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "หยุดเอเจนต์ AI"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "เก็บแบบเข้ารหัสและไม่แสด
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "แรงกว่า"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "ไม่พบโดเมนย่อย"
 msgid "Subject"
 msgstr "หัวเรื่อง"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "หัวเรื่อง (ไม่บังคับ)"
@@ -21435,6 +22448,10 @@ msgstr "แท็บ"
 msgid "Tags"
 msgstr "แท็ก"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "แท็กใช้อธิบายบุคคล เช่น VIP หรือพาร์ตเนอร์ ลูกค้าจะไม่เห็นแท็กเหล่านี้เลย"
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "สมาชิกทีมสำหรับ {sender}"
 msgid "Team note"
 msgstr "บันทึกของทีม"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "เฉพาะทีม"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "แผงควบคุมของทีม"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "ทดสอบอีกครั้ง"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "ทดสอบการเชื่อมต่อ"
 
@@ -21672,6 +22695,10 @@ msgstr "ส่งทดสอบแล้ว ควรมาถึงภาย�
 msgid "Testing the connection…"
 msgstr "กำลังทดสอบการเชื่อมต่อ…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "กำลังทดสอบคีย์ที่ {name} อาจใช้เวลาหนึ่งนาที"
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "การทดสอบส่งถึงสมาชิกของพ
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "คีย์ “{name}” พร้อมแล้ว"
 msgid "The {field} filter was refused. {detail}"
 msgstr "ตัวกรอง {field} ถูกปฏิเสธ {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "บัญชี {name} ไม่มีเครดิตหรือถึงวงเงินใช้จ่ายแล้ว"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "ที่อยู่ตีกลับหรือร้องเรี
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "ที่อยู่ที่ลูกค้าเขียนถึง เมลที่ถึงที่นั่นจะเข้าช่องทางนี้"
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "ที่อยู่ต้องขึ้นต้นด้วย https"
@@ -21774,6 +22809,79 @@ msgstr "ที่อยู่ที่ลูกค้าของคุณเข
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "ที่อยู่ที่ {first} เลือกได้ในช่องจาก"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "เอเจนต์ตอบลูกค้าจากสิ่งที่ระบุที่นี่ว่า “{told}” เท่านั้น"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "เอเจนต์ไม่ตอบเป็นภาษานี้ด้วยตัวเอง"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "เอเจนต์กำลังทำงาน อาจใช้เวลาหนึ่งนาที"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "เอเจนต์อาจบอกสิ่งนี้กับทุกคนที่เขียนถึงคุณ"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "เอเจนต์หยุดใช้ข้อความนี้ทันที"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "เอเจนต์ถูกปิด"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "เอเจนต์ AI หยุดจนถึง {day} เพิ่มงบเพื่อให้ทำงานต่อทันที"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "เอเจนต์ AI หยุดแล้ว: ผู้ให้บริการแจ้งว่ามีปัญหากับคีย์หรือบัญชี"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "เอเจนต์ AI หยุดแล้ว เติมเครดิตหรือเพิ่มวงเงินที่ {name} แล้วทดสอบการเชื่อมต่อ"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "เอเจนต์ AI หยุดแล้ว ให้สิทธิ์คีย์ที่ {name} แล้วทดสอบ หรือเปลี่ยนคีย์"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "เอเจนต์ AI หยุดแล้ว เปลี่ยนคีย์ หรือทดสอบอีกครั้งหากคุณแก้ไขที่ {name} แล้ว"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "เอเจนต์ AI กำลังเขียนฉบับร่าง…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "เอเจนต์ AI จะหยุดใน"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "เอเจนต์ AI จะหยุดในทุกกล่องข้อความ คุณเชื่อมต่อคีย์อีกครั้งได้ภายหลัง"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "เอเจนต์ AI ทำงานด้วยคีย์ของคุณเอง ผู้ให้บริการเรียกเก็บเงินจากคุณโดยตรง"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "คำตอบไม่ผ่านการตรวจหรือใช้ไม่ได้"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "คำตอบใช้ไม่ได้"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "แอปจะออกจากระบบทันที หากต้องการใช้ที่นั่นอีก ให้ลงชื่อเข้าใช้ใหม่"
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "ตอนนี้ App Store มีเวอร์ชันที่เ�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "สอบถาม App Store บ่อยเกินไป รอหนึ่งนาทีแล้วบันทึกอีกครั้ง"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "แอปทำงานในนามของคุณ <0>{email}</0> ด้วยบทบาทและผลิตภัณฑ์ของคุณ"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "แอปที่ลงชื่อเข้าใช้ในนามของคุณ เช่น Yuva บนโทรศัพท์ ในทุกพื้นที่ทำงานของคุณ ออกจากระบบแอปที่คุณทำหายหรือไม่รู้จัก"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "เบราว์เซอร์และอุปกรณ์ที่
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "เบราว์เซอร์และอุปกรณ์ที่คุณเข้าสู่ระบบอยู่ ออกจากระบบที่เหลือหากมีที่คุณไม่รู้จัก"
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "งบหมดระหว่างทาง"
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "ผู้ติดต่อเขียนข้อความ"
 msgid "The contact’s language"
 msgstr "ภาษาของผู้ติดต่อ"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "ชื่อ ที่อยู่ โน้ต และไฟล์ของผู้ติดต่ออยู่ใน Yuva เท่านั้น ที่อยู่อีเมล หมายเลขบัตร และ IBAN ในข้อความจะถูกปิดบัง"
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "การสนทนา"
@@ -22026,6 +23150,31 @@ msgstr "การสนทนายังอยู่ที่เดิม ม�
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "ที่อยู่ปัจจุบันจะใช้ไม่ได้ทันที อัปเดตทุกอย่างที่เรียกใช้ที่อยู่นี้"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "ลูกค้าขอคุยกับคน"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "ลูกค้ายังไม่ได้ยินยอมให้ใช้เอเจนต์ AI"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "ลูกค้าเพียงแค่ทักทาย"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "ลูกค้าเพียงแค่ขอบคุณ"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "ลูกค้าอ่าน"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "ลูกค้าส่งมาแต่ไฟล์"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "โดเมน {domain} สูญเสียการยืนยั�
 msgid "The domain takes no mail"
 msgstr "โดเมนไม่รับอีเมล"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "ฉบับร่างที่เป็นที่มาของข้อความนี้ไม่มีแล้ว: ถูกทิ้งหรือส่งไปแล้ว หรือข้อความที่ฉบับร่างตอบถูกนำออก เลือกว่าจะทำอย่างไรกับข้อความจากฉบับร่างก่อนส่ง"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "ช่องทางอีเมลที่ส่งอีเมลยืนยันและต้อนรับ ต้องมีบัญชี SMTP"
@@ -22126,6 +23279,7 @@ msgstr "ผู้สมัครรับอีเมลของหน้าส
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "องค์ประกอบใช้แชตเว็บของผลิตภัณฑ์ ซึ่งยังไม่มี"
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม"
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ถ้อยคำที่พวกเขาเห็นข้างช่องทำเครื่องหมายหรือลายเซ็นทุกคำ"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "การส่งออกล้มเหลวบนเซิร์ฟเวอร์"
 
@@ -22218,11 +23373,16 @@ msgstr "ไฟล์ใหญ่เกินไป"
 msgid "The file was refused."
 msgstr "ไฟล์ถูกปฏิเสธ"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "ไฟล์จะใหญ่กว่า 2 GiB เลือกกล่องขาเข้าเดียวหรือจำนวนวันน้อยลง"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ส่วนของไฟล์ถูกลบแล้ว เลือกไฟล์ที่แก้ไขแล้วเพื่ออัปโหลด"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "ไฟล์จะหายไปสำหรับทุกคน"
 
@@ -22394,6 +23554,10 @@ msgstr "อีเมลคำเชิญและแผงควบคุมใ
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "ไฟล์ İYS มีหนึ่งแถวต่อผู้สมัครรับตามคอลัมน์ของ İYS โดย ONAY สำหรับสมัครรับแล้วและ RET สำหรับยกเลิกการสมัครรับ ให้ผู้ส่งชาวตุรกีอัปโหลดไป İYS เอง การสมัครรับที่รออยู่ถูกตัดออก"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "คีย์และงบจะถูกลบทันที การตั้งค่าและข้อความของเอเจนต์ยังอยู่สำหรับการเชื่อมต่อครั้งต่อไป"
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "คีย์และชนิดเปลี่ยนไม่ได้หลังสร้าง"
@@ -22402,9 +23566,26 @@ msgstr "คีย์และชนิดเปลี่ยนไม่ได้
 msgid "The key and the type cannot change later."
 msgstr "คีย์และชนิดเปลี่ยนไม่ได้ภายหลัง"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "คีย์ไม่มีสิทธิ์เข้าถึงโมเดลที่ต้องใช้"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "คีย์จะถูกทดสอบก่อน เก็บแบบเข้ารหัส และไม่แสดงอีก"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "คีย์หยุดทำงานเมื่อสิ้นสุดวันนี้"
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "คีย์ใช้งานได้ แต่บัญชีไม่มีเครดิตหรือถึงวงเงินใช้จ่ายแล้ว"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "คีย์ใช้งานได้"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "วันสุดท้ายอยู่ก่อนวันแรก
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "การตรวจสอบความสามารถในการส่งถึงล่าสุดพบสิ่งที่ต้องแก้ไข"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "ข้อความล่าสุดของการสนทนาที่เอเจนต์ทำงาน"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "สมาชิกที่คุณเลือกจะเป็นเ
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "อ่านข้อความไม่ได้"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "ข้อความจะย้ายไปยังการสนทนาใหม่ที่เปิดอยู่กับบุคคลเดิม มีเพียงการรวมเท่านั้นที่นำกลับมาได้"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "รหัสผ่านถูกเก็บแบบเข้ารห
 msgid "The password is too long."
 msgstr "รหัสผ่านยาวเกินไป"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "บุคคลนี้มี 20 แท็กแล้ว"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "บุคคลจะได้รับ 200 ข้อความล่าสุด โดยไม่มีโน้ต ฉบับร่าง และข้อความที่ส่งต่อ"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "บุคคลนี้ไม่ได้อยู่ในกลุ่มที่อนุญาตกลุ่มใดเลย"
@@ -22756,6 +23954,10 @@ msgstr "นโยบายคือ reject: อีเมลที่ไม่ผ
 msgid "The port must be 1 to 65535."
 msgstr "พอร์ตต้องอยู่ระหว่าง 1 ถึง 65535"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "คีย์ปัจจุบันจะอยู่จนกว่าคีย์ใหม่จะผ่านการทดสอบ งบและข้อความก็ยังอยู่เช่นกัน"
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "ตัวอย่างจะแสดงเมื่อบันทึกฉบับร่างแล้ว"
@@ -22780,6 +23982,7 @@ msgstr "เปลี่ยนผลิตภัณฑ์ภายหลังไ
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "เปลี่ยนผลิตภัณฑ์ไม่ได้ ที่อยู่ไม่เกิน 2,000 ตัวอักษร คำอธิบายไม่เกิน 200"
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "ผลิตภัณฑ์ต้องมีช่องทางอีเมลที่ส่งได้ก่อน"
@@ -22792,6 +23995,18 @@ msgstr "ผลิตภัณฑ์ที่คีย์เห็น หาก�
 msgid "The provider asked to slow down"
 msgstr "ผู้ให้บริการขอให้ช้าลง"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "ผู้ให้บริการปฏิเสธที่จะตอบ"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "ผู้ให้บริการไม่ตอบ หรือแจ้งว่ามีปัญหากับคีย์หรือบัญชี"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "ผู้ให้บริการไม่ตอบ ลองอีกครั้ง"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "ผู้ให้บริการไม่ได้ลงชื่อเข้าใช้ให้เสร็จสิ้น"
@@ -22799,6 +24014,10 @@ msgstr "ผู้ให้บริการไม่ได้ลงชื่อ
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "ผู้ให้บริการยังไม่ได้ยืนยันที่อยู่อีเมล"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "ผู้ให้บริการปฏิเสธคีย์นี้"
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "เป้าหมายใช้กับทุกผลิตภัณ
 msgid "The team does not cover this inbox"
 msgstr "ทีมไม่ครอบคลุมกล่องข้อความนี้"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "ทีมต้องเป็นผู้ตอบ"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "สมาชิกของทีมเห็นการสนทนาของกล่องข้อความเหล่านี้"
@@ -23152,6 +24375,10 @@ msgstr "การทดสอบยังคงส่งถึงเฉพาะ
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "การทดสอบหยุดที่ขั้นตอนหนึ่ง"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "ข้อความในการสนทนาจะถูกส่งไปยังผู้ให้บริการที่คุณเชื่อมต่อ และฉบับร่างแต่ละฉบับมีค่าใช้จ่ายในบัญชีของคุณที่นั่น"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "ถังขยะเปลี่ยนไป ตอนนี้มี {
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "ถังขยะว่างเปล่า"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "สหรัฐอเมริกาและสหภาพยุโรปต้องใช้คีย์ของโปรเจกต์ที่สร้างสำหรับภูมิภาคนั้น และมีค่าใช้จ่ายเพิ่ม 10%"
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "ไม่มีการลงนามอนุมัติที่ร
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "ไม่มีผลิตภัณฑ์นี้ หรือคุณไม่มีสิทธิ์เข้าถึง"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "ยังไม่มีข้อมูลให้ใช้ตอบ เผยแพร่บทความหรือเพิ่มข้อความที่บอกลูกค้าได้"
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "มีข้อความหรือคำตอบมากเกินไป"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "ที่อยู่นี้ยกเลิกการสมัคร
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "การดำเนินการนี้ยังนำคุณออกจากทุกพื้นที่ทำงานที่คุณอยู่ โพสต์ของคุณยังอยู่ โดยแสดงเป็นของผู้อ่านที่ถูกลบ"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "คำตอบนี้ถูกระงับไว้ ลูกค้าจะไม่ได้รับ:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "แอปนี้ขอจัดการเวิร์กสเปซ จึงจำกัดไว้เฉพาะบางผลิตภัณฑ์ไม่ได้ แอปจะเห็นทุกผลิตภัณฑ์ที่คุณเห็น"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "บทความนี้ไม่ได้เผยแพร่แล้ว"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "บรอดคาสต์นี้ไม่ใช่ฉบับร่างแล้ว จึงเปลี่ยนแปลงไม่ได้"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "บรอดคาสต์นี้ถูกลบ หรือไม่ทราบการคลิกแล้ว เลือกรายการอื่นหรือเอากฎออก"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "การเชื่อมต่อนี้เขียนได้เฉพาะฉบับร่าง"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "ผู้ติดต่อนี้ยังไม่มีที่อยู่อีเมล"
 
@@ -23632,6 +24884,10 @@ msgstr "การสนทนานี้"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "การสนทนานี้"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "การสนทนานี้ไม่มีข้อความจากลูกค้าให้ตอบ"
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "เป้าหมายนี้เป็นขั้นตอนของฟันเนล นำออกจากฟันเนลหรือลบฟันเนลก่อน"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "คำทักทายนี้มีคำแปล จึงเว้นว่างไม่ได้"
 
@@ -23771,6 +25028,14 @@ msgstr "กล่องจดหมายนี้มีหน้าสถาน
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "กล่องข้อความนี้ขอฟิลด์เหล่านี้ก่อนปิดการสนทนา"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "กล่องข้อความนี้ยังไม่มีเอเจนต์"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "กล่องข้อความนี้ไม่มีเวลาทำการ จึงถือว่าเปิดตลอดเวลา"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "กล่องข้อความนี้ยังไม่มีช่องทางอีเมล เพิ่มในการตั้งค่ากล่องข้อความ"
@@ -23802,6 +25067,10 @@ msgstr "นี่คือฉบับร่าง"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "สูงกว่าเวอร์ชันในสโตร์ ทุกคนจะถูกบล็อกโดยไม่มีเวอร์ชันใหม่กว่าให้อัปเดต"
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "นี่คือคีย์ผู้ดูแล สร้างคีย์ API ปกติ"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "นี่คือข้อความสุดท้ายที่เ
 msgid "This is their first conversation."
 msgstr "นี่คือการสนทนาครั้งแรกของพวกเขา"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "นี่คือการคำนวณของ Yuva เองจากราคาตามรายการ ยอดที่คุณจ่ายคือใบแจ้งหนี้ของ {name}"
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "คีย์นี้เป็นของทั้งองค์กร ใส่ ID พื้นที่ทำงาน Claude ที่จะใช้"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "คีย์นี้ไม่มีสิทธิ์เข้าถึง {model}"
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "สมาชิกคนนี้ไม่ได้อยู่ในพ
 msgid "This message"
 msgstr "ข้อความนี้"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "ข้อความนี้และทุกอย่างหลังจากนี้"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "ข้อความนี้เริ่มการสนทนาใหม่ไม่ได้ เพราะถูกนำออกแล้ว หรือการสนทนาเป็นความคิดเห็น สแปม หรืออยู่ในถังขยะ"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "การย้ายนี้สิ้นสุดแล้ว จึงอัปโหลดเพิ่มไม่ได้ เริ่มการย้ายใหม่สำหรับไฟล์อื่น"
@@ -23936,6 +25226,19 @@ msgstr "การย้ายนี้ไม่ใช่การย้ายจ
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "เดือนนี้"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "งบของเดือนนี้หมดแล้ว"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "งบของเดือนนี้หมดแล้ว เพิ่มงบเพื่อทำงานต่อ"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "ประกาศนี้จะหายไปเมื่อส่งอีเมลได้อีกครั้งหรือเมื่อบัญชี SMTP เปลี่ยน"
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "หมดเวลา"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (พอร์ต 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "ถึง"
 
@@ -24338,6 +25644,14 @@ msgstr "รวมวันนี้เท่าที่มี ส่วนว�
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "คีย์โทเค็น (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "โทเค็นขาเข้า"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "โทเค็นขาออก"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "ลองอีกครั้งในอีกไม่กี่นา
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "ลองอีกครั้ง หากยังเกิดขึ้นอยู่ ให้แจ้งผู้ดูแลเซิร์ฟเวอร์ Yuva นี้"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "ลองใช้"
@@ -24561,12 +25877,14 @@ msgstr "คีย์สองตัวอักษรกดต่อกัน: G
 msgid "TXT record"
 msgstr "เรคคอร์ด TXT"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "ประเภท"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "พิมพ์ {name} เพื่อยืนยัน"
@@ -24634,6 +25952,7 @@ msgstr "ส่งไม่ถึง"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "ส่งไม่ถึง"
 
@@ -24666,6 +25985,14 @@ msgstr "ใต้ Supported account types เลือก personal Microsoft acc
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "ภายใต้ขีดจำกัดต่อวันของพื้นที่ทำงาน การส่งใช้เวลา {days} วัน"
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "ทำความเข้าใจคำถาม"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "เข้าใจว่า"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "เลิกทำ"
@@ -24684,7 +26011,14 @@ msgstr "ไม่ซ้ำในพื้นที่ทำงาน ไม่�
 msgid "Unit"
 msgstr "หน่วย"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "สหรัฐอเมริกา"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "ไม่ทราบ"
@@ -24703,6 +26037,10 @@ msgstr "ไม่ทราบสาเหตุ"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "ผู้ส่งที่ไม่รู้จัก"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "ชื่อแท็กที่ไม่รู้จัก ถูกละเว้น"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "จนถึงเช้าวันพรุ่งนี้"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "ไม่มีชื่อ"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "อัปโหลดโลโก้"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "อัปโหลด {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "เวลาทำงาน"
 msgid "Urgent"
 msgstr "ด่วน"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "ดอลลาร์สหรัฐต่อเดือน"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "ใช้"
@@ -25113,11 +26458,17 @@ msgstr "ใช้สีปุ่มเปิดแชตที่กำหนด
 msgid "Use a port from 1 to 65535."
 msgstr "ใช้พอร์ตตั้งแต่ 1 ถึง 65535"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "ใช้กลุ่มผู้รับที่บันทึกไว้"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "ใช้บัญชีแยกสำหรับบรอดคาสต์"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "ใช้จำนวนเต็มตั้งแต่ {min} ถึง {max}"
 
@@ -25141,7 +26492,7 @@ msgstr "ใช้ที่อยู่ใน {domain}"
 msgid "Use an app password"
 msgstr "ใช้รหัสผ่านแอป"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "ใช้บัญชีอื่น"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "ใช้ไม่เกิน 200 ตัวอักษร"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "ใช้ไม่เกิน 500 ตัวอักษร"
 
@@ -25189,6 +26541,10 @@ msgstr "ใช้รายการปัจจุบัน"
 msgid "Use the dark theme"
 msgstr "ใช้ธีมมืด"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "ใช้ศูนย์ช่วยเหลือ"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "ใช้ธีมสว่าง"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "ใช้ตัวเลือกปกติ"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "ใช้เวอร์ชันของพวกเขา"
 
@@ -25241,6 +26598,10 @@ msgstr "ใช้กับการสนทนาที่มอบให้ท
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "ใช้ในการมอบหมายและตัวกรอง คำอธิบายแสดงใต้ชื่อในรายการทีม"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "ใช้เฉพาะในฉบับร่างที่สมาชิกอ่านก่อน"
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "ชื่อผู้ใช้"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "ชื่อผู้ใช้"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "ใช้เนื้อหาเฉพาะทีม"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "ค่า"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "ค่า"
@@ -25412,9 +26778,17 @@ msgstr "ผู้เข้าชมต่อวัน"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "ผู้เข้าชมแชตได้โดยไม่ต้องมีโทเค็นตัวตนจากแบ็กเอนด์ของคุณ"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "ผู้เยี่ยมชมส่งการสนทนาเข้าอีเมลของตนเองได้"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "ผู้เข้าชมสมัครรับไม่ได้จนกว่าคุณจะเปิดประกาศทางอีเมลในการตั้งค่าหน้า"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "ผู้เยี่ยมชมจะไม่เห็นข้อความนี้อีก การสนทนาที่เริ่มจากข้อความนี้ยังคงมีข้อความอยู่"
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "ผู้เยี่ยมชมสมัครรับที่หน
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "ผู้เข้าชมวันนี้"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "ผู้เยี่ยมชมที่ใช้ภาษาซึ่งไม่อยู่ในรายการนี้จะเห็นคำทักทายด้านบน"
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "{0} คืออะไร สำหรับทีมของคุณ 
 msgid "What {first} sees and manages."
 msgstr "สิ่งที่ {first} เห็นและจัดการ"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "สิ่งที่ลูกค้าอ่านเมื่อเอเจนต์ส่งการสนทนาให้ทีม"
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "อะไรอาจพัง"
@@ -25831,6 +27213,10 @@ msgstr "สิ่งที่เกิดกับผู้คน"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "มีอะไรใหม่ในเดือนตุลาคม"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "สิ่งที่ส่งไปยัง {name} ภายใต้บัญชีของคุณเอง"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "เมื่อเพื่อนร่วมทีมพิมพ์ @ 
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "เมื่ออีเมลตั๋วไม่เคยถึงลูกค้า"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "เมื่อปิดทำการ"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "การสนทนาเข้ามาเมื่อใด"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "พวกเขายินยอมเมื่อใด"
@@ -26025,6 +27420,10 @@ msgstr "เมื่อล่ม"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "เมื่อไม่มีใครว่าง ระบบจะขอที่อยู่จากผู้ใช้ที่ยังไม่ได้ลงชื่อเข้าใช้เพื่อให้การตอบกลับไปถึง ผลิตภัณฑ์ต้องมีช่องทางอีเมล"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "จุดเริ่มต้นและสิ้นสุดของ
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "คนเหล่านี้ยินยอมที่ไหนและเมื่อใด"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "ตำแหน่งที่ Claude ประมวลผลคำขอตั้งค่าได้ในพื้นที่ทำงาน Claude ของคุณ เฉพาะสหรัฐฯ มีค่าใช้จ่ายเพิ่ม 10%"
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "ใครจะได้รับแจ้งว่าเป้าหม
 msgid "Who is it for?"
 msgstr "สำหรับใคร"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "บอกใครได้บ้าง"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "ใครอ่าน?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "ทำไมจึงตอบแบบนี้"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (Excel ตะวันตก)"
@@ -26342,7 +27755,12 @@ msgstr "มีการสนทนาที่เปิดอยู่ · {wait
 msgid "with attachments"
 msgstr "พร้อมไฟล์แนบ"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "เมื่อเปิดฉบับร่าง เอเจนต์จะเขียนคำตอบให้ทุกข้อความของลูกค้าที่รออยู่ สมาชิกอ่านแล้วส่ง ลูกค้าจะไม่เห็นอะไรจากเอเจนต์เลย"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "พร้อมบันทึกภายใน"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "ใช้ได้ขณะเปิดแผงควบคุมในแท็บนี้ แยกจากการแจ้งเตือนแบบพุช"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "พื้นที่ทำงาน"
@@ -26479,9 +27898,18 @@ msgstr "พื้นที่ทำงาน {days} วันที่ผ่า�
 msgid "Workspaces"
 msgstr "พื้นที่ทำงาน"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "ทั่วโลก"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "เขียน"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "เขียนคำทักทายหรือลบภาษานี้ออก"
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "เขียนคำตอบถึง {first} จะแสดงเม
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "เขียนหัวเรื่องไม่เกิน 300 ตัวอักษร"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "เขียนข้อความหรือลบภาษานี้ออก"
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "เขียนข้อความและฉบับร่าง"
 msgid "Write notes"
 msgstr "เขียนบันทึก"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "เขียนคำตอบ"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "เขียนการตอบกลับอัตโนมัติ หรือปิด"
@@ -26592,6 +28029,11 @@ msgstr "การเขียน @{shown} ในบันทึกจะแจ�
 msgid "Written by"
 msgstr "เขียนโดย"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "คำตอบผิด"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "เขียน"
@@ -26617,6 +28059,7 @@ msgstr "เขียน: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ใช่"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "คุณได้รับเชิญเข้าพื้นที่ทำงาน {workspace} บน Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "คุณไม่ได้เป็นสมาชิกของพื้นที่ทำงานใดเลย จึงไม่มีอะไรให้เชื่อมต่อ"
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "คุณปิดหน้านี้ได้ การนำเข้าจะดำเนินต่อจากจุดที่อยู่ในรายการการนำเข้า"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "คุณปิดแท็บนี้และกลับไปที่แอปได้"
 
@@ -26760,6 +28204,10 @@ msgstr "คุณจะกลับเข้าพื้นที่ทำงา
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "คุณกู้คืนจากถังขยะได้ภายใน 30 วัน หลังจากนั้นจะถูกลบถาวรพร้อมข้อความและไฟล์"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "คุณนำแอปออกจากระบบได้ทุกเมื่อในการตั้งค่า ภายใต้โปรไฟล์"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "คำแนะนำของคุณระบุไว้เช่นนั้น"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "คำแนะนำของคุณ รวมถึงบทความและข้อความที่ใช้ตอบ"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "งานของคุณเรียก Yuva เป็นระยะ การเรียกที่หายไปจะทำให้มอนิเตอร์ล้มเหลว"
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "การตอบกลับถึง {first} ของคุณไม่ได้ส่ง {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "บทบาทของคุณในพื้นที่ทำงานนี้ให้สิทธิ์เข้าถึงที่แอปนี้ขอไม่ได้เลย"
 
@@ -27180,6 +28637,10 @@ msgstr "บัญชี Yuva ของคุณ"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva จะทดสอบคีย์เองทุก 30 นาทีเป็นเวลา 3 วันด้วย"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

@@ -65,6 +65,10 @@ msgstr "ลบบันทึกการเปลี่ยนแปลงแล
 msgid "Choose a picture"
 msgstr "เลือกรูปภาพ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "เลือกรายชื่อสาธารณะของกล่องข้อความนี้ที่เปิดหน้าสมัครรับไว้และมีช่องทางที่ส่งได้"
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ล้างตัวกรอง"
@@ -237,6 +241,10 @@ msgstr "ใหม่"
 msgid "New post"
 msgstr "โพสต์ใหม่"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "ยังไม่มีรายชื่อใดในกล่องข้อความนี้ที่มีหน้าสมัครรับ"
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "ไม่มีโพสต์ที่ตรงกัน"
@@ -248,6 +256,10 @@ msgstr "ยังไม่ได้แจ้งใคร"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "หนึ่งถึงสามป้ายกำกับ"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "เปิดรายชื่อ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "สถานะ"
 msgid "Submit draft"
 msgstr "ส่งฉบับร่าง"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "รายชื่อสำหรับสมัครรับทางอีเมล"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "ผู้สมัครรับ: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "คีย์ API ที่ตั้งเวลารายการน�
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "สมาชิกที่ตั้งเวลารายการนี้อาจเผยแพร่ไม่ได้อีกต่อไป"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "หน้าสาธารณะซ่อนลิงก์ไว้ เพราะหน้าสมัครรับของรายชื่อนี้ใช้งานไม่ได้ในขณะนี้"
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "หน้าสาธารณะลิงก์ไปยังหน้าสมัครรับของรายชื่อนี้"
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

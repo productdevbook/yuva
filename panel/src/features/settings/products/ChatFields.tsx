@@ -11,6 +11,7 @@ import {
   type ChatForm,
   type ChatInputResult,
 } from "@/features/settings/products/chatForm"
+import { GREETING_MAX, greetingMissing } from "@/features/settings/products/greetings"
 import { Note } from "@/features/settings/Note"
 import type { ChatPreChatField, ChatPreChatTiming } from "@/lib/api"
 import { PLATFORMS, useEnumText } from "@/lib/enums"
@@ -89,20 +90,22 @@ export function GreetingField({
   disabled?: boolean
 }) {
   const { t } = useLingui()
-  const error = detail?.includes("is required when greeting_translations is set") ? (
-    <Trans>This greeting has translations, so it cannot be empty.</Trans>
-  ) : (
-    <Trans>Use at most 500 characters.</Trans>
-  )
+  const missing = greetingMissing(f.greeting, f.greetings)
+  const error =
+    missing || detail?.includes("is required when greeting_translations is set") ? (
+      <Trans>This greeting has translations, so it cannot be empty.</Trans>
+    ) : (
+      <Trans>Use at most 500 characters.</Trans>
+    )
   return (
     <AreaField
       id="chat-greeting"
       label={<Trans>Greeting</Trans>}
       hint={<Trans>Shown before the first message. The product's greeting when empty.</Trans>}
-      error={refused && error}
+      error={(refused || missing) && error}
       rows={2}
       disabled={disabled}
-      maxLength={500}
+      maxLength={GREETING_MAX}
       placeholder={t`Hi! How can we help?`}
       value={f.greeting}
       onChange={(greeting) => set({ greeting })}
@@ -203,6 +206,18 @@ export function AppFields({ f, set }: { f: AppForm; set: (p: Partial<AppForm>) =
         }
         checked={f.allowAnonymous}
         onChange={(allowAnonymous) => set({ allowAnonymous })}
+      />
+      <SwitchField
+        id="app-ask-email"
+        label={<Trans>Ask for e-mail</Trans>}
+        hint={
+          <Trans>
+            When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail
+            channel in the product.
+          </Trans>
+        }
+        checked={f.askEmail}
+        onChange={(askEmail) => set({ askEmail })}
       />
     </>
   )

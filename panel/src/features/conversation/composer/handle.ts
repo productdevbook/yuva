@@ -7,6 +7,7 @@ export type ReplyHandle = {
   focus: (mode?: "message" | "note") => void
   attach: () => void
   takeSuggestion: () => void
+  draftWithAi: () => void
   quote: (text: string) => void
   article: () => void
   design: () => void

@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Špatné"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -81,6 +82,10 @@ msgstr "Změny a novinky"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Chat teď není dostupný."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Potvrďte to ve svém e-mailu"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Váš e-mail se nepodařilo uložit. Zkuste to znovu."
 msgid "Could not send your rating. Try again."
 msgstr "Vaše hodnocení se nepodařilo odeslat. Zkuste to znovu."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Odeslání se nezdařilo. Zkuste to znovu."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Snížený výkon"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Zavřít"
 
@@ -146,6 +157,7 @@ msgstr "Přetáhněte sem soubory a přiložte je"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "E-mailová adresa"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "E-mailová adresa (nepovinné)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Poslat mi tuto konverzaci e-mailem"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Zadejte platnou e-mailovou adresu."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Další od týmu"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Další možnosti"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Ztlumit zvuk odpovědí"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nová konverzace"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Nová zpráva"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Přečteno"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Odeslat"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Napište nám a odpovíme vám tady."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Odesílání…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Odesláno"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Odesláno na {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Soubor je příliš velký."
 msgid "These might help"
 msgstr "Tohle by mohlo pomoct"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Tato adresa nemůže přijímat poštu"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Tato konverzace už není dostupná."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Zkusit znovu"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Zkuste to později"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Poslali jsme ho znovu."
 msgid "We'll reply as soon as we can"
 msgstr "Odpovíme, jakmile to půjde"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Právě jsme pryč"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Jsme pryč. Návrat: {date} v {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Jsme pryč. Návrat: {weekday} v {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Jsme pryč. Vrátíme se dnes v {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Jsme pryč. Vrátíme se zítra v {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

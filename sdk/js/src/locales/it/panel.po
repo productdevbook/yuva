@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Male"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Annulla"
 
@@ -81,6 +82,10 @@ msgstr "Cambiamenti e notizie"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "La chat non è disponibile al momento."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Controlla la tua e-mail per confermare"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Non è stato possibile salvare il tuo indirizzo e-mail. Riprova."
 msgid "Could not send your rating. Try again."
 msgstr "Non è stato possibile inviare la tua valutazione. Riprova."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Non è stato possibile inviare. Riprova."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Prestazioni ridotte"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Ignora"
 
@@ -146,6 +157,7 @@ msgstr "Rilascia i file per allegarli"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Indirizzo e-mail"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Indirizzo e-mail (facoltativo)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Inviami questa conversazione per e-mail"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Invio"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Inserisci un indirizzo e-mail valido."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Altro dal team"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Altre opzioni"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Disattiva il suono delle risposte"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nuova conversazione"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Nuovo messaggio"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Visto"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Invia"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Mandaci un messaggio e ti risponderemo qui."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Invio…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Inviato"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Inviata a {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Il file è troppo grande."
 msgid "These might help"
 msgstr "Questi articoli potrebbero aiutarti"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Questo indirizzo non può ricevere posta"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Questa conversazione non è più disponibile."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Troppi tentativi. Attendi un attimo e riprova."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Riprova"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Riprova più tardi"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Lo abbiamo inviato di nuovo."
 msgid "We'll reply as soon as we can"
 msgstr "Risponderemo il prima possibile"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Al momento siamo assenti"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Siamo assenti. Torniamo il {date} alle {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Siamo assenti. Torniamo {weekday} alle {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Siamo assenti. Torniamo oggi alle {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Siamo assenti. Torniamo domani alle {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

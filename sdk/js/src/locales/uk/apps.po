@@ -72,6 +72,7 @@ msgid "Could not load this. Try again."
 msgstr "Не вдалося завантажити. Спробуйте ще раз."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Could not send. Try again."
 msgstr "Не вдалося надіслати. Спробуйте ще раз."
@@ -88,6 +89,10 @@ msgstr "Знижена продуктивність"
 msgid "Describe your idea"
 msgstr "Опишіть свою ідею"
 
+#: src/apps/help.ts
+msgid "Do not include passwords or card numbers."
+msgstr "Не вказуйте паролі та номери карток."
+
 #: src/apps/feedback.ts
 #: src/apps/roadmap.ts
 msgid "Done"
@@ -101,6 +106,7 @@ msgstr "Не працює"
 msgid "E-mail address"
 msgstr "Електронна адреса"
 
+#: src/apps/help.ts
 #: src/apps/subscribe.ts
 msgid "Enter a valid e-mail address."
 msgstr "Введіть дійсну електронну адресу."
@@ -289,6 +295,10 @@ msgstr "Заплановано"
 msgid "Search for help"
 msgstr "Пошук у довідці"
 
+#: src/apps/help.ts
+msgid "Send"
+msgstr "Надіслати"
+
 #: src/apps/feedback.ts
 msgid "Send feedback"
 msgstr "Надіслати відгук"
@@ -298,6 +308,7 @@ msgid "Send idea"
 msgstr "Надіслати ідею"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 msgid "Sending…"
 msgstr "Надсилання…"
@@ -346,6 +357,10 @@ msgstr "Команда"
 msgid "Tell us more"
 msgstr "Розкажіть більше"
 
+#: src/apps/help.ts
+msgid "Thank you. The team will read it."
+msgstr "Дякуємо. Команда це прочитає."
+
 #: src/apps/feedback.ts
 #: src/apps/help.ts
 msgid "Thanks for your feedback"
@@ -380,6 +395,7 @@ msgid "Tick the box to agree."
 msgstr "Поставте позначку, щоб погодитися."
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "Too many attempts. Wait a moment and try again."
@@ -432,6 +448,10 @@ msgstr "Що сталося і чого ви очікували?"
 msgid "What is it about"
 msgstr "Про що йдеться?"
 
+#: src/apps/help.ts
+msgid "What was missing?"
+msgstr "Чого бракувало?"
+
 #: src/apps/feedback.ts
 msgid "What would make this better for you?"
 msgstr "Що зробило б це кращим для вас?"
@@ -449,6 +469,7 @@ msgid "Yes"
 msgstr "Так"
 
 #: src/apps/feedback.ts
+#: src/apps/help.ts
 #: src/apps/roadmap.ts
 #: src/apps/subscribe.ts
 msgid "You seem to be offline."
@@ -457,3 +478,7 @@ msgstr "Схоже, ви офлайн."
 #: src/apps/subscribe.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/apps/help.ts
+msgid "Your e-mail, if you want an answer"
+msgstr "Ваша електронна адреса, якщо потрібна відповідь"

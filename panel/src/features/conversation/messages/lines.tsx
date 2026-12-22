@@ -101,7 +101,11 @@ export function Sending({ p }: { p: PendingReply }) {
             <MailPreview body={p.body} files={p.files} kept={p.kept} />
           </div>
         ) : (
-          p.body.trim() || [...p.kept.map((a) => a.filename), ...p.files.map((f) => f.name)].join(", ")
+          p.body.trim() ||
+          [...p.kept, ...p.savedFiles]
+            .map((a) => a.filename)
+            .concat(p.files.map((f) => f.name))
+            .join(", ")
         )
       }
       footer={

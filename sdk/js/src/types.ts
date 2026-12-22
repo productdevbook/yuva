@@ -47,6 +47,31 @@ export interface ChatConfig {
   clientInfo: ClientInfo | false
 }
 
+export type ProactiveMessage = components["schemas"]["ClientProactiveMessage"]
+
+export interface ProactiveHost {
+  aside: HTMLElement
+  config(): ChatConfig
+  signedIn(): Promise<boolean>
+  isOpen(): boolean
+  quiet(): boolean
+  readSettings(): Promise<components["schemas"]["ClientInbox"] | null>
+  answer(message: ProactiveMessage): void
+}
+
+export interface ProactiveController {
+  settings(inbox: components["schemas"]["ClientInbox"], readAt: number): void
+  check(): void
+  update(): void
+  identityChanged(): void
+  destroy(): void
+}
+
+export interface ProactiveModule {
+  Proactive: new (host: ProactiveHost) => ProactiveController
+}
+
+// yuva.js and yuva-chat.js are cached apart, so one can meet the other's previous release: a member added later is optional.
 export interface PanelHost {
   panel: HTMLElement
   aside: HTMLElement
@@ -59,6 +84,7 @@ export interface PanelHost {
   setUnread(count: number): void
   setUpdates(count: number): void
   setLauncher(style: LauncherStyle): void
+  setSettings?(inbox: components["schemas"]["ClientInbox"]): void
   refused(): void
   emit(type: "yuva-conversation-started" | "yuva-message-sent", detail: ChatConversationDetail): void
 }
@@ -72,6 +98,8 @@ export interface PanelController {
   signOut(): Promise<void>
   openApp(kind: AppKind, params?: AppParams): Promise<void>
   compose(text?: string): Promise<void>
+  answer?(message: ProactiveMessage): Promise<void>
+  quiet?(): boolean
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation>
   destroy(): void
 }
@@ -146,6 +174,12 @@ export function writeStored(channel: string, state: StoredState): void {
   } catch {}
 }
 
+export interface AnsweredMessage {
+  id: string
+  text: string
+  at: string
+}
+
 export interface TabState {
   sub: string | null
   open: boolean
@@ -154,6 +188,7 @@ export interface TabState {
   prefill?: string
   suggest_off?: boolean
   pre_chat_off?: boolean
+  proactive?: AnsweredMessage
 }
 
 const maxDraft = 65_536

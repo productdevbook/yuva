@@ -193,6 +193,10 @@ msgstr "مقالات يقرؤها عملاؤك قبل أن يكتبوا إليك
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "مقالات يقرؤها عملاؤك قبل أن يكتبوا إليك. لا شيء عام بعد."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "السؤال عمّا كان ناقصًا بعد «لا»"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "جرس"
@@ -272,6 +276,15 @@ msgstr "المجموعات"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "تجمع المجموعات المقالات ليتصفحها الزوار. يمكن أن تبقى المقالات بلا مجموعة."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "التعليقات"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "التعليقات: {shown}. افتحها في صندوق الوارد"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "إنشاء مجموعة"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "إنشاء مركز مساعدة"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "يجده العملاء في الصفحة العامة وفي الأداة وفي تطبيقك بعد نشره."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "لن يرى العملاء هذا المقال بعد الآن."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "وجد كل بحث شيئًا."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "تُحذف كل الترجمات ومراجعاتها وعداداتها."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "الجميع"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "كيف أعيد تعيين كلمة المرور؟"
 msgid "Icon"
 msgstr "أيقونة"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "لا يمكن تخمين عناوين الصور، لكنها ليست خاصة: كل من لديه العنوان يستطيع فتح الصورة."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "استيراد"
@@ -518,6 +547,11 @@ msgstr "في آخر 30 يومًا وجد {share} من القرّاء الذين 
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "داخل"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "داخلي"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "عنوان URL للشعار"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "بريد"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "جعله عامًا"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "مسار واحد في كل سطر. تقترح أداة الدردشة �
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "وجده {0} فقط من القرّاء مفيدًا. كتب لك القرّاء مباشرة بعد قراءته."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "لفريقك فقط؟"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "لا يقرؤه إلا أعضاء الفريق الذين يرون صندوق الوارد هذا. لا يمكن إرساله إلى عميل."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "فتح الموقع"
@@ -702,6 +748,10 @@ msgstr "فتح الموقع"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "فتحه للجميع؟"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "قابس"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "معاينة المقالة"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "عام"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "عام وداخلي"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "قُرئ، بلا محادثة"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "يرى القرّاء النسخة المنشورة حتى تنشر التغييرات."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "يمكن للقراء الذين يجيبون بـ«لا» كتابة تعليق. يصل إلى صندوق الوارد ضمن الملاحظات."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "اقتراح في الصفحات"
 msgid "Team"
 msgstr "الفريق"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "الفريق فقط"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "المسودة مطابقة للنسخة المنشورة."
@@ -961,9 +1027,17 @@ msgstr "يُعاد استخدام تسجيل الدخول للقراءة فقط 
 msgid "This article"
 msgstr "هذا المقال"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "هذا المقال منشور، لذلك لا يستطيع تغيير هذا الإعداد إلا من يحق له النشر."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "هذا المقال أطول من أن يُقارَن هنا."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "سيصبح هذا المقال عامًا."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "ما فعله القرّاء"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "ما يقرؤه الزوار"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "من يستطيع قراءته"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

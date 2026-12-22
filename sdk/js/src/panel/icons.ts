@@ -22,6 +22,7 @@ export const icons = {
   seen: svg('<path d="M2 12.5l4.5 4.5L15 8.5M10 16l1 1 9.5-9.5"/>', 14, 2),
   check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 15, 2),
   person: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', 15),
+  more: svg('<path d="M5 12h.01M12 12h.01M19 12h.01"/>', 18, 2.6),
   mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/>'),
   alert: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/>', 18, 1.9),
   bubble: svg('<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10.5h6"/>', 20),

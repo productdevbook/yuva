@@ -7,7 +7,7 @@ import { RowSkeletons } from "@/components/RowSkeletons"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { AccountBox, AccountRow, RowIcon } from "@/features/account/AccountBox"
-import { useEndSession } from "@/features/account/queries"
+import { useEndSession, useMyApps } from "@/features/account/queries"
 import { useChange } from "@/features/settings/queries"
 import { api, unwrap, type Session } from "@/lib/api"
 import { useConfirm } from "@/lib/confirm"
@@ -24,14 +24,15 @@ export function SessionsBox() {
     queryKey: keys.sessions,
     queryFn: () => unwrap(api.GET("/v1/me/sessions")).then((r) => r.items),
   })
-  const signOut = useChange(() => unwrap(api.DELETE("/v1/me/sessions")), keys.sessions)
+  const signOut = useChange(() => unwrap(api.DELETE("/v1/me/sessions")), keys.sessions, keys.myApps)
   const end = useEndSession()
   const method: Record<Session["method"], string> = {
     code: t`with an e-mailed code`,
     passkey: t`with a passkey`,
     sso: t`with single sign-on`,
   }
-  const others = list.data?.some((s) => !s.current)
+  const apps = useMyApps().data?.length ?? 0
+  const others = list.data?.some((s) => !s.current || (apps > 0 && s.method !== "sso"))
   return (
     <AccountBox
       title={<Trans>Sessions</Trans>}
@@ -54,7 +55,12 @@ export function SessionsBox() {
               onClick={() =>
                 confirm({
                   title: <Trans>Sign out everywhere else?</Trans>,
-                  description: <Trans>Every other browser and device is signed out. This one stays signed in.</Trans>,
+                  description: (
+                    <Trans>
+                      Every other browser and device is signed out, and so are your signed-in apps in every workspace.
+                      This one stays signed in.
+                    </Trans>
+                  ),
                   confirm: <Trans>Sign out</Trans>,
                   run: () => signOut.mutate(undefined, { onSuccess: () => toast(t`Signed out everywhere else`) }),
                 })

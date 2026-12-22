@@ -113,8 +113,12 @@ msgstr "{0, plural, other {# 篇文章}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, other {# 個已指派的對話}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, other {# 個附件}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} 邀請你以{role}身份加入。邀請有效期至 {until}；加�
 msgid "{by} over"
 msgstr "{by} 個超時"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} 來自快取"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "進來了 {came} 個對話，已完成 {finished} 個。"
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {沒有對話。} other {# 個對話。}}"
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, other {# 個對話}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, other {# 個信箱}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, other {# 則訊息}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, other {最久已等待 # 分鐘。}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, other {此請求還有 # 分鐘有效。}}"
 
@@ -1296,6 +1307,10 @@ msgstr "已移除 {n} 個星號"
 msgid "{n} waiting for the customer"
 msgstr "{n} 個等待客戶回覆"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · 已不存在"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name}始終視為線上；聊天視窗不會顯示你不在。"
@@ -1413,6 +1428,10 @@ msgstr "{name}擁有個人信箱。請決定每個信箱的去向:連同內容�
 msgid "{name} paused itself"
 msgstr "{name}已自行暫停"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} 拒絕了金鑰"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} 搶先回覆了。"
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, other {# 列被排除。}}"
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} 無法正常運作"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, other {代理會搜尋 # 個段落}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} / {all} 已完成"
 msgid "{shown} of {all} shown"
 msgstr "顯示 {shown} / {all}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since}，{who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, other {# 人}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · 選擇其他檔案"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} 個即將超時"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "{month}已用 {spent}，共 {whole}"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "目前已用 {spent}。預算用完後，AI 代理會停止到{day}。"
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title}已關閉"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} 個未處理"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "共 {total}，由 Yuva 自行統計。"
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} / {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} / {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, other {有 # 個對話沒有負責人}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, other {還有 # 篇文章待讀取。}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "無法登入的用戶端可以把 API 金鑰作為 <0>Authorization: Bea
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "無法登入的用戶端可以把 API 金鑰作為 <0>Authorization: Bearer</0> 傳送。請在 <1>API 金鑰</1>中建立。"
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "有條件或規則未填完。在填完之前，無法傳送、繼續或儲存為受眾。"
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "你的 Microsoft 365 組織的條件存取策略不允許此次登入。請讓管理員放行,或改為上傳該信箱的匯出檔案。"
@@ -2186,6 +2233,10 @@ msgstr "聯絡人"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "聯絡人發生變化時"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "聯絡人還必須符合此處的每條規則。天數按群發的時區計算。"
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "聯絡人被刪除時"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "一則對話"
 
@@ -2266,6 +2318,10 @@ msgstr "一則對話已被移到垃圾箱"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "一則對話已從垃圾箱恢復"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "一則對話的記錄每小時可傳送 3 次。請稍後再試。"
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "訊息無法送達時"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "聯絡人發來的訊息，或其他人的回覆或備註。"
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "一則訊息最多包含 10 個檔案，因此 {from} 的檔案未全部加入。"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "一則訊息最多可附 3 篇文章。"
@@ -2550,6 +2610,12 @@ msgstr "客戶所依賴的產品組成部分。"
 msgid "a passkey"
 msgstr "通行金鑰"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "人員標記已被刪除"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "每個元件旁的百分比。"
@@ -2589,6 +2655,10 @@ msgstr "每個屬性最多可有 20 個漏斗。請先刪除一個。"
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "已發佈的「最新動態」項目已被刪除"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "一個問題"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "如果某一行的地址屬於已知的聯絡人，會新增到該聯絡
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "由規則傳送，但 API 金鑰或助手最後儲存了其文字；在所有者或管理員儲存之前會被暫扣。"
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "某條規則使用的群發已刪除，或傳送時沒有點選跟蹤。請選擇另一個。"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "一條規則使用了已被刪除或在 400 多天前完成的群發,或已被刪除的人員標記。"
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "某個已儲存的檔案已不存在。請將其移除，然後重新插入回覆或巨集。"
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "一封排程郵件無法寄出"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "推遲的對話返回時"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "此草稿的一個來源已被撤回"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "1 到 10,000,000 之間的整數"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "撤回的邀請連結將失效。已接受的邀請會從此列表移除，該人會顯示在成員中。"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "一個工作區最多有 {MAX_TAGS} 個標記。請刪除不再使用的標記。"
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "一個工作區最多可有 100 條自動化規則。請先刪除一條。"
@@ -2803,14 +2893,26 @@ msgstr "工作區包含你的團隊、收件匣和對話。你是它的所有者
 msgid "A ZIP file with everything you hold about this person."
 msgstr "一個 ZIP 檔案，包含你們保存的有關此人的所有內容。"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "一個 ZIP 檔案。不含垃圾郵件、垃圾桶、個人信箱和草稿；附件僅列出名稱。"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "關於"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "每 1,000 個對話約 {low} 至 {high}"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "預計在 {end} 前完成"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "關於一篇文章"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "被採納的回答"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "動態"
 msgid "Activity in a conversation I follow"
 msgstr "我關注的對話有動態時"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "活動規則"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "新增"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "新增語言"
 
@@ -2981,6 +3092,11 @@ msgstr "新增聯絡人"
 msgid "Add a person"
 msgstr "新增人員"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "新增主動訊息"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "新增產品"
@@ -2988,6 +3104,10 @@ msgstr "新增產品"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "使用 Streamable HTTP 傳輸新增遠端伺服器,並填寫伺服器 URL。許多用戶端接受這樣的設定:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "新增規則"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "新增備註"
 msgid "Add one so customers can write to {name}."
 msgstr "新增一個，讓客戶可以聯絡{name}。"
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "新增或移除標記"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "新增參與者"
@@ -3159,6 +3284,11 @@ msgstr "新增參與者"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "新增人員標記"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "添加回復"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "新增訂閱者"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "新增標記"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "新增文字"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "已為單一登入新增網域 {domain}"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "按產品新增到你透過郵件傳送的回覆末尾。聊天回覆和備註不帶此內容。"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "插入時會加入訊息。檔案的新增與移除立即生效。"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "新增和移除立即生效；一個團隊最多有 500 位成員。"
@@ -3315,6 +3460,7 @@ msgstr "新增和移除立即生效；一個團隊最多可看到 100 個收件�
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "同意時間"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "AI 代理"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "標籤頁在後臺時提醒我"
@@ -3539,6 +3697,10 @@ msgstr "一切正常"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "所有匯入"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "所有收件匣"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "信箱地址、電話號碼或網址。"
 msgid "an e-mailed code"
 msgstr "郵件驗證碼"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "有一份已編輯的草稿在等待。請先傳送或捨棄它。"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "權杖欄位留空則保留當前權杖。"
@@ -3890,6 +4056,14 @@ msgstr "一張 https 圖片。"
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "此說明中心已有匯入正在執行。"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "一個收件匣最多可以有 {most} 則文字。"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "一個收件匣最多有 {MAX_SAVED} 個已儲存的受眾。請先刪除一個。"
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "另一個頁面先驗證了此網域，只有已驗證的申請才能佔
 msgid "Another person already has this e-mail address."
 msgstr "另一位聯絡人已有此電子郵件地址。"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "此收件匣中已有另一個同名的已儲存受眾。"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "已有另一條預設回覆使用此快捷鍵。"
@@ -4069,6 +4247,10 @@ msgstr "另一個狀態頁已在使用此網址。"
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "另一個狀態頁面已驗證此網域。一個名稱只能由一個頁面佔有。"
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "已有另一個標記使用此名稱。"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "已有另一個團隊使用這個名稱。"
 msgid "Another team already uses this handle."
 msgstr "已有另一個團隊使用此標識。"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "此工作區正在進行另一次試用。請等待它結束。"
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "另一個工作區已證明{name}的地址"
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "另一個工作區後來驗證了此位址"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "回答"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "在其收件箱中回答對話。"
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "擁有者外出期間，回覆寄給 {name} 的郵件。"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "使用你自己的 Claude 或 OpenAI 金鑰，根據說明中心和你自己的文字回答問題。"
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "任意"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "API 頻道"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "已直接到達 {address},{verifiedAt}。"
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "已透過轉發到達,{verifiedAt}。"
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "文章"
 
@@ -4441,6 +4640,10 @@ msgstr "作為列表的聯絡人和訂閱者"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "寄出時的樣子"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "先詢問客戶"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "最多 20 個類別；已移除類別中的反饋會在你儲存時移�
 msgid "At most 20 conditions."
 msgstr "最多 20 個條件。"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "最多 20 則主動訊息。刪除一則才能再新增。"
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "最多 200 個字元。"
@@ -4738,6 +4946,10 @@ msgstr "最多 50 個欄位。刪除欄位後，其值會從每個對話中清�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "最多 50 個欄位。聯絡人會將已刪除欄位的值保留為普通屬性。"
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "最多 50 種語言。"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "附加檔案"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "附加檔案"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "附件"
@@ -4957,6 +5172,10 @@ msgstr "差評，低於零"
 msgid "Bcc"
 msgstr "密件副本"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "友善、簡短。所有退款問題都要移交。"
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "心跳訊號"
@@ -4988,6 +5207,10 @@ msgstr "連線之前"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "傳送前"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "讀取中"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "匯入信箱或客服系統的歷史記錄；Yuva 只讀取來源，不�
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "群發需要簽核"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "群發會略過這些地址。{0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "使用過它的群發會保留自己的副本。"
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "按標籤"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "依語言"
 
@@ -5391,6 +5620,7 @@ msgstr "可以傳送"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "可以傳送"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "更改速度"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "把該轉發改為下面的地址,讓 {address} 的郵件到達 Yuva 而不是 {provider}。"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "變更預算"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "變更 {name} 的狀態"
@@ -5690,6 +5925,7 @@ msgstr "頻道金鑰"
 msgid "Channel that cannot send"
 msgstr "無法發送的頻道"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "頻道和收件匣"
 msgid "Channels by product"
 msgstr "按產品劃分的頻道"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "圖表"
@@ -5759,6 +5996,10 @@ msgstr "檢查 DNS 並開始簽名"
 msgid "Check every"
 msgstr "檢查間隔"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "與來源核對"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "立即檢查"
@@ -5774,6 +6015,11 @@ msgstr "請檢查是否有過濾器或管理員規則阻止了向其他域名的
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "請檢查轉發地址是否與上面的地址完全一致。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "檢查連線"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "選擇誰來回復此產品的對話，或邀請新成員。"
 msgid "Chosen when mapping"
 msgstr "對映時選擇"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "Claude 工作區 ID"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "點選了"
 msgid "Clicked"
 msgstr "已點選"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "點選了群發"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "點選了連結"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "設計上的點擊"
@@ -6009,14 +6267,18 @@ msgstr "時鐘將於 {date} 調整；寄送時段仍為當地時間 {start}–{e
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "關閉"
@@ -6131,6 +6393,7 @@ msgstr "收集創意"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "顏色"
 
@@ -6236,6 +6499,7 @@ msgstr "元件已刪除"
 msgid "Components"
 msgstr "元件"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "已確認其地址"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "連線"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "連線助手"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "連接 Claude 或 OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "請先連接 Claude 或 OpenAI。"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "內容"
 msgid "Continue"
 msgstr "繼續"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "僅當你剛剛在此裝置上親自發起了這次登入時才繼續。如果不是,請拒絕:可能有其他應用程式在冒充此應用程式。"
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "繼續遷移"
@@ -6503,6 +6783,7 @@ msgstr "從較新的郵件繼續"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "用來試驗的對話"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "匯入後無人回覆的對話會被刪除。{source} 不會有任何變
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "超出目標的對話"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "發起的對話：{started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "正在複製 {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "重新連線後，複製會從停止處繼續。"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "費用"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "費用以每個對話三次回答估算，依據此收件匣的知識量及其語言。"
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "無法寄出"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "建立"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "在 {name} 建立金鑰"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "建立了分析匯出"
 msgid "Created an export of a contact's data"
 msgstr "建立了一位聯絡人資料的匯出"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "建立了一份對話匯出"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "建立者"
@@ -6996,6 +7299,7 @@ msgstr "客戶"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "客戶"
 
@@ -7007,9 +7311,17 @@ msgstr "客戶暫時看不到。"
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "客戶收到的就是他們所寫的內容，無人事先稽核。"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "可以告訴客戶"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "發佈後,客戶可在那裡了解故障情況"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "客戶會在代理訊息旁看到此名稱，並帶有 AI 標記。"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "客戶會在頁面上看到這些狀態。監控會自動更改其元件
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "客戶會在聊天、你的應用程式和郵件中看到這個名稱。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "語言不在清單中的客戶會看到上面的文字。"
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "客戶透過聊天、App 或郵件來信；評分、指派與 SLA 在這裡運作。"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "客戶訊息每天最多可用預算的五分之一，即 {share}；今天已用 {today}。"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "客戶訊息已用完今天的份額 {share}，因此在 {until} 之前不會得到 AI 回答。成員發起的操作會繼續。"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "效能降低"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "延遲：{delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "代理人"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "代理人"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "代理人"
 msgid "Delete"
 msgstr "刪除"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "刪除「{name}」?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "刪除「{title}」？"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "刪除 {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "刪除所選的人員({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "刪除所選訂閱({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "刪除標記 {0}？"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "刪除文字"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "要刪除檢視「{name}」嗎?"
@@ -7471,9 +7819,11 @@ msgstr "刪除你在{name}中的個人信箱？"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "一則對話已被永久刪除"
 msgid "Deleted a DKIM key"
 msgstr "刪除了一個 DKIM 金鑰"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "刪除了一份對話匯出"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "{who} 於 {date} 刪除"
@@ -7519,6 +7873,7 @@ msgstr "將於 {until} 永久刪除"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "已刪除的收件匣"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "密度"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "拒絕"
 
@@ -7676,6 +8032,7 @@ msgstr "開發者"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "裝置"
 
@@ -7826,6 +8183,10 @@ msgstr "DNS 在上面的名稱處還沒有返回此金鑰。請釋出記錄,等�
 msgid "Do not send"
 msgstr "不發送"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "不要在這裡寫機密資訊：客戶可能會讓代理複述出來。"
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "自 {since} 起停擺"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "下載"
 
@@ -7946,6 +8308,10 @@ msgstr "下載被排除的行"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "下載了一位聯絡人資料的匯出"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "下載了一份對話匯出"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "草稿已儲存"
 msgid "Draft text"
 msgstr "草稿文字"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "用 AI 起草"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "草稿"
@@ -8025,6 +8397,10 @@ msgstr "拖動手柄可移動行，也可使用其選單；停用的策略會被
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "拖動手柄可移動行，也可使用其選單；開關會立即啟用或停用規則。最多 100 個。"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "拖動手柄可移動行，也可使用其選單。當多則訊息適用於同一頁面時，會顯示第一則已到時間的訊息。"
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "電子郵件訂閱者"
 msgid "E-mail subscribers are off"
 msgstr "電子郵件訂閱者已關閉"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "以電子郵件傳送對話記錄"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "以電子郵件傳送對話記錄…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "郵件檢視"
@@ -8190,6 +8574,10 @@ msgstr "每個點代表一位成員：越靠右回覆越多，越靠上首次回
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "每封郵件會進入其地址所屬收件匣的郵件頻道,否則進入該收件匣最早的郵件頻道,這樣回覆就能送達客戶。沒有郵件頻道的收件匣只把它們保留為歷史記錄。"
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "每個收件匣都有自己的代理，只根據該收件匣的知識回答。"
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "這裡所有人都已收到的先前郵件會附在你的內文下方。
 msgid "Earlier thread"
 msgstr "更早的對話串"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "經濟"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "更早的對話串"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "編輯"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "編輯 {0}"
@@ -8295,6 +8692,7 @@ msgstr "編輯 {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "編輯{name}"
 
@@ -8456,9 +8854,17 @@ msgstr "請輸入主機名稱或 IP 位址。"
 msgid "Enter a host name or IP address."
 msgstr "請輸入主機名或 IP 位址。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "請輸入名稱。"
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "請輸入以 MB 為單位的大小，例如 10。"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "請輸入至少 3 個字元的標題。"
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "請先填寫 Google Play 上的版本，或將此處留空。"
 msgid "Enter whole days from 1 to 36,500."
 msgstr "請輸入 1 到 36,500 之間的整數天數。"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "請輸入 {least} 到 {most} 之間的整數美元金額。"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "條目:{entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "環境"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "歐盟"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "每個未關閉的討論都有回答。"
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "其他所有瀏覽器和裝置都將登出，目前裝置保持登入。"
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "其他所有瀏覽器和裝置都會登出,你在每個工作區中登入的應用程式也會登出。此裝置保持登入。"
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "每年"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "所有人"
 
@@ -8720,6 +9136,10 @@ msgstr "所有人的帖子都會立即釋出,但你標記為垃圾的作者除�
 msgid "Everything"
 msgstr "全部"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "所有內容都能放進一次請求"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "此工作區中的一切都會為所有成員刪除,其小部件、應用程式、電子郵件地址和 API 金鑰會立即失效。"
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "{ends}已過期"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "{expires} 過期"
 
@@ -8774,6 +9195,7 @@ msgstr "有效期"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "匯出"
 
@@ -8784,6 +9206,11 @@ msgstr "匯出所有匹配項（CSV）"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "匯出所有匹配項"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "匯出對話及其訊息"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "匯出了聯絡人的同意紀錄"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "匯出了清單 {name} 的同意紀錄"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "匯出"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "檔案"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "檔案與同意"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "檔案會在 7 天後刪除；若有人員、對話或訊息被永久刪除，則會更早刪除。"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "檔案仍在上傳。上傳完成前編輯器會保持開啟。"
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "儲存回覆後即可新增檔案：請編輯該回覆。"
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "首次回覆"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "首次回覆(中位數)"
 msgid "First rows of the file"
 msgstr "檔案的前幾行"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "首次出現"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "首次出現於{since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "永久"
 msgid "Form"
 msgstr "表單"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "格式"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "星期五"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "發件人"
@@ -9478,6 +9930,10 @@ msgstr "來自已遮蔽的聯絡人"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "發件地址(可選)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "來自 AI 草稿"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google 已傳送確認碼"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "收到但沒有點選任何內容"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "問候語"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "依語言設定問候語"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "交給自動指派"
 msgid "Handed over"
 msgstr "已移交"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "已移交給團隊"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "已將個人信箱{inbox}移交給{next}"
@@ -9780,6 +10251,10 @@ msgstr "標識"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "標識"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "移交文字"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "說明文章"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "說明中心"
@@ -10025,6 +10501,10 @@ msgstr "小時"
 msgid "Hours"
 msgstr "營業時間"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "{name} 如何處理資料"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "合併後{name}的樣子"
@@ -10099,6 +10579,10 @@ msgstr "其訊息的樣子"
 msgid "How late it may be"
 msgstr "最大延遲"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "{name} 保留資料多久"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "已關閉的對話、附件和原始郵件的保留時長。只有所有者可更改。"
@@ -10118,6 +10602,10 @@ msgstr "已驗證網域下的人員如何在此登入。"
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "回覆應如何發出?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "代理應有的語氣，以及哪些話題一律移交給團隊。"
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "我想接收 {inboxName} 發來的關於 {listName} 的郵件。我可�
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "我來回覆"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "我已將此事轉給團隊。會有人在這裡回覆你。"
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "上方為已匯入的歷史記錄 · 下方為 Yuva 中的新內容"
 msgid "Imported history removed"
 msgstr "已移除匯入的歷史記錄"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "已匯入但未加標記，發起匯入的人看不到該聯絡人"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "正在匯入"
@@ -10437,6 +10933,11 @@ msgstr "1 小時後"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "在 API 許可權中新增許可權:我的組織使用的 API › Office 365 Exchange Online › 委託的許可權 › IMAP.AccessAsUser.All。同時從 Microsoft Graph 新增 offline_access。"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "營業時間內"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "在 Zoho Mail 中,開啟「設定 › 郵件帳戶 › IMAP 存取」並
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "收件匣"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "{name} 的收件匣"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "包含附件"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "包含內部備註"
 
@@ -10667,6 +11171,10 @@ msgstr "包含今天截至目前的資料;用於比較的日期是完整的一�
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "插入變數"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "插入文字"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "在 VS Code 中安裝該伺服器;它會開啟伺服器頁面,在那裡�
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "安裝"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "指示"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "內部"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "內部文章"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "IP 位址"
 msgid "is"
 msgstr "等於"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "晚於"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "是其中之一"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "早於"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "在最近 … 天內"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "小於"
 msgid "is more than"
 msgstr "大於"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "不是其中任何一個"
@@ -10784,6 +11318,10 @@ msgstr "不是其中任何一個"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "不是"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "不在最近 … 天內"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "它還請求了你在此處的角色無法授予的存取許可權:"
 msgid "It answers normally again"
 msgstr "它恢復正常回答"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "它還可以讓您其他已登入的應用程式登出。"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "它始終可以檢視和變更您的姓名、照片、語言、時區、上線狀態和通知，並可檢視您的工作區、簽名、寄件地址和已登入的應用程式。"
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "它可以不經審核，以你的名義向客戶傳送電子郵件和聊天回覆。"
@@ -10860,6 +11406,10 @@ msgstr "傳送給你所選列表的訂閱者。同時在多個列表中的人只
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "它沒有可傳送的郵件頻道，因此透過表單註冊的人會一直處於未確認狀態，也不會收到歡迎郵件。"
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "已有 10 個檔案，達到上限。請移除一個再新增其他檔案。"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "它會新增到列表末尾並開始啟用。"
@@ -10871,6 +11421,10 @@ msgstr "它會新增到列表末尾；上移可使其先於其他項套用。"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "它會新增到當前專案。新增 <0>--scope user</0> 可用於所有專案,或新增 <1>--scope project</1> 以便在 <2>.mcp.json</2> 中共享。"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "它會複製到這裡。重新命名或刪除已儲存的受眾不會變更任何群發。"
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "它在{offNames}中已關閉；那裡不會收到評分。"
 msgid "It is removed from every conversation."
 msgstr "它會從每個對話中移除。"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "它會從所有人員和已儲存的檢視中移除。使用它的規則會失敗，受眾中包含它的群發在您修改之前不會傳送。"
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "現在歸你了"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "它會保留此處選擇的清單、條件、規則和語言，供此收件匣的其他群發使用。"
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "必須在發起它的成員的瀏覽器中結束。請在這裡重新開
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "需要一個未封存的公開列表，以及一個可傳送的管道。"
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "這需要帳號、決定或操作。"
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "其同意記錄會一併刪除。由於對方已退訂,該地址會被�
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "其歷史記錄將被刪除。曾提到它的事件不再提到它。"
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "它的清單會遺失：此郵件不傳送給清單。"
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "其日誌也會一併刪除。它已更改的內容會保留在對話中。"
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "全部保留"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "保留我的版本"
 
@@ -11127,6 +11698,10 @@ msgstr "僅保留名稱"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "在問題解決前持續更新狀態頁面"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "保留文字"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "此致，"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "聯絡人型別"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "知識"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "標籤按主題整理對話；規則、回覆時間和報告可按其篩
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "最近 6 個月"
 msgid "Last 7 days"
 msgstr "最近 7 天"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "最近活躍"
@@ -11385,6 +11969,7 @@ msgstr "最後活動"
 msgid "Last change by {by}."
 msgstr "最後修改者：{by}。"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "最近檢查於"
@@ -11405,6 +11990,10 @@ msgstr "上次檢查：{last}。"
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "最後一天"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "最近一次錯誤（{at}）：<0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "最後更新"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "今天稍晚"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "最新活動"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "最近頁面"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "留空則為你能看到的所有收件箱。"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "留空則金鑰在被撤銷前一直有效。"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "留空則使用 Yuva 內建的文字，以客戶的語言顯示。"
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "連結到想法"
 msgid "Link to an incident"
 msgstr "連結到事件"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "你的隱私權頁面連結"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "已關聯"
@@ -11797,6 +12399,10 @@ msgstr "列表"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "列表已歸檔"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "最多列出 10 個頁面。"
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "最長:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "外觀"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "查看對方的版本"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "寄往 <0>{address}</0> 的郵件現在會送到那個工作區。重新
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "發往此地址的郵件曾被退回或被舉報為垃圾郵件,因此無法新增。"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "寄往此地址的郵件遭退回或被檢舉為垃圾郵件，因此未傳送對話記錄。"
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "僅 MCP"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "僅 MCP:此工作區的助手工具。"
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "訊息"
@@ -12558,6 +13174,10 @@ msgstr "訊息"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "訊息區塊"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "依語言設定訊息"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "訊息類型"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "訊息"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "已傳送的訊息會保留其副本。"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "未達到目標"
 msgid "Mobile app"
 msgstr "移動應用程式"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "模型"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "需稽覈"
@@ -12749,6 +13380,10 @@ msgstr "監控"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "每月"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "每月預算"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "我的門票郵件沒收到，什麼時候能收到？"
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "我的門票郵件沒收到，什麼時候能收到？"
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "我的門票郵件沒收到，什麼時候能收到？"
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "名稱和徽標"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "名稱和外觀"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "名稱和模型"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "不能設為所有者；之後可在成員頁面更改其角色。"
 msgid "Never runs; keeps its place in the list."
 msgstr "從不執行；保留在列表中的位置。"
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "新訂閱"
 msgid "New subscriptions a day"
 msgstr "每日新訂閱"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "新標記"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "新團隊"
@@ -13490,6 +14139,7 @@ msgstr "接下來選擇它們去哪裡。"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "否"
@@ -13503,9 +14153,21 @@ msgstr "沒有 {provider} 帳號使用該子域名。請在你的地址中檢查
 msgid "No activity in this period"
 msgstr "此期間沒有活動"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "沒有收到 AI 草稿。請再試一次。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "沒有 AI 草稿：{reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "無回答"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "供應商沒有回應"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "還沒有 API 金鑰。"
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "此套餐不提供 API"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "沒有已登入的應用程式。"
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "沒有未處理的自動郵件。"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "沒有已封鎖的地址"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "此收件匣還沒有開啟點選跟蹤傳送過群發，因此無從得知任何人的點選。"
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "還沒有頻道"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "還沒有頻道。"
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "沒有對話"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "這裡沒有對話。"
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "此期間沒有對話"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "沒有符合這些篩選條件的項目。"
 msgid "No events recorded."
 msgstr "沒有記錄到事件。"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "尚無匯出。"
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "沒有失敗"
@@ -13771,6 +14451,10 @@ msgstr "任何狀態頁面上都沒有進行中的事件或維護。"
 msgid "No incidents and no maintenance so far."
 msgstr "目前沒有事件,也沒有維護。"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "尚未連接金鑰。由所有者或管理員在此連接 Claude 或 OpenAI。"
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "無標籤"
@@ -13814,6 +14498,10 @@ msgstr "未選擇列表"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "沒有已鎖定的討論。"
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "已無法使用"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "還沒有照片"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "還沒有策略。對話沒有回覆時間目標。"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "還沒有主動訊息"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "無產品"
@@ -13936,6 +14628,10 @@ msgstr "沒有記錄"
 msgid "No replies yet."
 msgstr "還沒有回覆。"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "可能超出預算的請求不會啟動。一個月指 UTC 日曆月。"
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "此時段沒有響應時間目標"
@@ -13943,6 +14639,10 @@ msgstr "此時段沒有響應時間目標"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "最近 30 天沒有執行紀錄。"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "尚無已儲存的受眾"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "還沒有狀態頁面。請先在「狀態」中建立一個。"
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "無主題"
 
@@ -14012,6 +14713,14 @@ msgstr "還沒有訂閱者"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "無支援地址"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "尚無標記"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "還沒有人。有人寫信給你後會顯示在這裡。"
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "無(僅限本地中繼和測試伺服器)"
 msgid "None waiting"
 msgstr "沒有待處理"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "暫無"
@@ -14242,6 +14953,10 @@ msgstr "普通"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "不是內容類型：{badList}。請使用 application/pdf 或 image/* 這樣的形式。"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "不是路徑：{wrong}。請以 / 開頭，不要包含 ? 和 #。"
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "完全沒有"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "尚未檢查"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "尚未填完。傳送前請填完或移除。"
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "未傳送"
 msgid "Not set"
 msgstr "未設定"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "未設定"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "一分鐘後還沒收到?請檢視垃圾郵件資料夾,或在下面重�
 msgid "Not tracked"
 msgstr "不追蹤"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "未生效"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "還沒有完成任何內容"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "找不到任何內容"
 
@@ -14575,6 +15301,10 @@ msgstr "不會丟失任何內容:繼續後,複製會從中斷處接著進行。"
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "不會傳送或更改任何內容；這隻顯示該巨集將執行的操作。"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "不會傳送或儲存任何內容。費用計入預算。"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "這裡沒有符合你搜尋的內容。"
 msgid "Nothing needs attention right now."
 msgstr "目前沒有需要處理的事項。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "在客戶同意之前，對話中的任何內容都不會傳送給供應商。"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "不會自動開啟任何內容。"
@@ -14631,6 +15365,14 @@ msgstr "尚未發送任何內容。"
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "沒有已推遲的內容"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "代理所知的內容無法回答這個問題。"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "還沒有可用來回答的內容"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "此時段沒有完成或評價的內容。"
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "這裡沒有開啟、回覆或關閉任何內容。請嘗試更長的期
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "此期間沒有寄出任何郵件。"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "此對話將不剩任何內容。請選擇較晚的訊息。"
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "關"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "關閉：通知只提示有新回覆，使用聯絡人的語言。"
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "關閉：你的後端像以前一樣透過訊息 webhook 自行發送推播。開啟：應用程式未連線時，Yuva 會把回覆推播到聯絡人的裝置。"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "在您選擇的頁面上提供協助。訊息會顯示在聊天按鈕旁邊。"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "會在訂閱表單和偏好設定頁面中提供。私有列表由團隊和 API 填充。"
@@ -14891,6 +15643,10 @@ msgstr "較早的匹配"
 msgid "Older than the chosen range"
 msgstr "早於所選範圍"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "早於客戶的最新訊息"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "最早的在前"
@@ -14900,6 +15656,7 @@ msgstr "最早的在前"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "在 Windows 和 Linux 上使用 Ctrl 代替 Command"
 msgid "On your phone’s lock screen"
 msgstr "在手機鎖屏上"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "連線後，Webhook 金鑰只顯示一次。"
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "儲存後，{product}的帖子在各頻道中會是這個樣子"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "設定後，它會讀取此收件匣說明中心的已發布文章和你新增的文字。客戶看不到任何變化。"
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "關閉此卡片後，金鑰不會再顯示。"
@@ -15001,6 +15763,10 @@ msgstr "一鍵安裝、命令或 .vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "每月一封郵件,介紹新動態。"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "一次只執行一個匯出，24 小時內最多開始 5 個。"
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "每 {every} 一封郵件"
@@ -15008,6 +15774,10 @@ msgstr "每 {every} 一封郵件"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "其中一個在垃圾桶或垃圾郵件中、是未傳送的新郵件，或屬於其他型別。反饋只能與反饋合併。"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "每行一個路徑，最多 10 個，例如 /pricing 或 /billing/*。* 代表任意字元。"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "這裡只統計適用 SLA 策略的對話。"
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "只能檢查 DNS,無法檢查接收伺服器如何判定這封郵件。"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "僅在營業時間內"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "只填協議和主機，例如 https://www.example.com。"
 msgid "Only send during set hours"
 msgstr "僅在設定時段寄送"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "只會新增「設定」的「人員標記」中已有的標記。"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "只有該成員能閱讀。你只能看到它存在。"
@@ -15282,6 +16060,10 @@ msgstr "僅團隊可見"
 msgid "Only these products"
 msgstr "僅限這些產品"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "僅此訊息"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "僅回覆過的人"
@@ -15302,6 +16084,10 @@ msgstr "只有你能看到並使用它們。"
 msgid "only you see it"
 msgstr "僅你可見"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "只有您的團隊可以閱讀。「插入文字」會將內容複製到回覆中，您可以在那裡編輯。"
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "只有你的團隊可見，在你發布之前它不會更改任何元件。"
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "只有你的團隊可見"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "只有你的團隊能看到此名稱。"
 
@@ -15577,6 +16364,10 @@ msgstr "開啟設定"
 msgid "Open the unanswered"
 msgstr "開啟未回答的"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "開啟全文"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "時段之外寄送會等待，時段再次開始後繼續。"
 msgid "Outside them the product counts as closed."
 msgstr "除此之外，產品視為關閉。"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "本月預算已用超過 80%"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "已超過上限"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "所有者和管理員可更改共享巨集。你可以在任何對話中使用它。"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "所有者和管理員可更改此設定。"
@@ -15905,6 +16704,7 @@ msgstr "他們同意時所在的頁面(可選)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "頁面"
 
@@ -15937,6 +16737,10 @@ msgstr "組成部分"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "此產品的組成部分"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "使用的段落"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "已自動暫停:已發郵件中有 5% 或以上被退回。繼續之前,請檢查列表中是否有過時或拼錯的地址。"
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "已自動暫停。一條規則使用了已被刪除或在 400 多天前完成的群發,或已被刪除的人員標記。"
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "已自動暫停:SMTP 伺服器拒絕了該帳號、其加密方式,或連續傳送的郵件過多。請檢查頻道的群發帳號,然後繼續。"
 
@@ -16122,6 +16930,7 @@ msgstr "待處理的邀請"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "人們在你的網站上訂閱;群發傳送到列表。"
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "人員標記"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "未登入你的應用程式的人,無需後端的身份權杖即可發言。"
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "透過表單註冊的人,需要點選郵件中的連結確認後才算訂閱。"
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "語言未在此列出的使用者會看到這段文字：{other}。"
 
@@ -16192,6 +17017,10 @@ msgstr "此網域下地址的人員尚無法透過你的身份提供商登入。
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "使用較舊版本的人在更新之前無法使用應用程式。留空則不會封鎖任何人。"
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "擁有所選全部標記的人員，最多 {MAX_TAGS} 個"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "權限"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "人員"
 
@@ -16285,6 +17115,10 @@ msgstr "手機"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "照片"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "選擇群發"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "建議:提供者輪替憑證後,Yuva 會重新讀取。"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "準備中"
@@ -16757,6 +17592,10 @@ msgstr "優先順序已設為 {level}"
 msgid "Priority: {priority}"
 msgstr "優先順序：{priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "隱私權"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "私有"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro、team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "主動訊息"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "進度"
 msgid "Project"
 msgstr "專案"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "提示詞版本"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "已於 {when} 用 DNS 記錄驗證。"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "供應商"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "發布事件"
 msgid "Publish and unpublish help center articles"
 msgstr "發布和取消發布說明中心文章"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "在說明中心發布文章，或新增僅供代理使用的文字。"
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "立即發布"
@@ -16970,6 +17822,7 @@ msgstr "發佈、排程及取消發佈「最新動態」項目"
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "已發布"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "將這兩個元素放在每個頁面下方。讀者可在那裡為頁面評分並提問,你在這裡回覆。"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "問題"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "反問"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "閱讀"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "讀取分析屬性及其資料"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "閱讀和回覆對話、寫備註、編輯聯絡人。它還可以移除訊息內容，擁有者和管理員還可以用它刪除聯絡人。它無法變更工作區設定。"
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "閱讀量，30 天"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "就緒"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "於 {date} 拒收了你的郵件"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "區域"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "遠端圖片可能會讓發件人知道你已開啟郵件。"
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "遠端圖片可能會讓發件人知道你已開啟郵件。"
 msgid "Remove"
 msgstr "移除"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "移除 {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "移除{first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "移除 {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "將 {name} 從工作區中移除?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "移除匯入的歷史記錄"
 msgid "Remove imported history?"
 msgstr "移除匯入的歷史記錄?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "移除草稿的文字"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "移除金鑰"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "移除標籤 {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "移除標籤 {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "移除標籤"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "移除人員標記"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "移除標記"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "移除 {name} 金鑰？"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "移除此值"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "在 Microsoft 中移除 Yuva 的存取許可權"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "正在移除匯入的歷史記錄"
 msgid "Removing imported history…"
 msgstr "正在移除匯入的歷史記錄…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "重新開啟"
 msgid "Reopened"
 msgstr "已重新開啟"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "替換"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "更換 API 金鑰"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "回覆群發"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "回覆所有人"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "回覆感謝"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "立即重試"
 msgid "Returning you to {host}…"
 msgstr "正在返回 {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "正在返回應用程式…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "將返回到"
@@ -18461,6 +19369,7 @@ msgstr "輪流"
 msgid "Row actions"
 msgstr "行操作"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "規則 {rule}"
@@ -18569,6 +19478,7 @@ msgstr "星期六"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "星期六"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "儲存你常寫的回覆，然後用快速鍵把它們插入輸入框。
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "儲存你經常寫的答覆；客服可在編輯框中用 / 和快捷鍵插入。"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "儲存此受眾"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "儲存此篩選器"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "搜尋"
@@ -18874,6 +19792,7 @@ msgstr "搜尋連線"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "搜尋對話"
 
@@ -18961,6 +19880,7 @@ msgstr "搜尋或跳轉…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "搜尋人員"
 
@@ -19006,6 +19926,10 @@ msgstr "搜尋主題或聯絡人"
 msgid "Search subscribers"
 msgstr "搜尋訂閱者"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "搜尋標記"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "搜尋團隊"
@@ -19035,6 +19959,10 @@ msgstr "搜尋中…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "第二個密鑰"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "顯示前在頁面停留的秒數"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "檢視訂閱者"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "檢視日誌"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "看看代理根據目前所知會如何回答客戶。"
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "分號"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "傳送失敗：{reason}"
 msgid "Sending failed."
 msgstr "傳送失敗。"
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "傳送失敗"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "自 {since} 起傳送失敗"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "傳送已經開始。請改為暫停或取消。"
@@ -19640,6 +20581,19 @@ msgstr "已從此地址傳送 1 條訊息"
 msgid "sent a test"
 msgstr "傳送了測試"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "傳送了對話記錄"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "傳送了一則對話的記錄"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "將對話記錄傳送到 {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "傳送了一個附件"
@@ -19663,6 +20617,10 @@ msgstr "已傳送郵件"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "在某日或之後寄出"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "僅傳送到其已確認的地址，且僅在收件匣有可傳送的電子郵件管道時傳送。"
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "設定"
 msgid "Set up single sign-on with {protocol}"
 msgstr "已使用 {protocol} 設定單一登入"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "設定代理"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "正在設定租戶…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "在通知中顯示訊息內容"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "當沒有訪客語言的文字時顯示。"
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "登入"
 
@@ -20223,6 +21189,10 @@ msgstr "用你的電子郵件地址登入或建立帳號,即可關注你在文�
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "登入 {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "以管理員身分登入 Freshdesk，點選右上角的個人大頭貼，然後選擇 Profile settings。"
@@ -20230,6 +21200,10 @@ msgstr "以管理員身分登入 Freshdesk，點選右上角的個人大頭貼�
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "登入以參與討論"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "登入 Yuva 應用程式"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "登入:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "退出其他所有裝置…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "退出{device}？"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "{created}登入"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "{created}{via}登入 · 最近活躍{seen} · 將於{closes}自動結束"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "已在其他所有地方登出"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "已退出{device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "已登入的應用程式"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "在此期間有人儲存了這段文字。"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "你編輯時有人儲存了這段文字。"
 
@@ -20814,6 +21800,8 @@ msgstr "依此欄排序"
 msgid "Source"
 msgstr "來源"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "來源"
@@ -20851,6 +21839,10 @@ msgstr "SPF 在 {spfDomain} 上透過,而不是傳送域名 {from},因此 DMARC 
 msgid "SPF passes for {spfDomain}."
 msgstr "{spfDomain} 的 SPF 已透過。"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "拆分"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "一則對話已被拆分"
@@ -20862,6 +21854,15 @@ msgstr "拆分方式"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "從另一則對話拆分而來"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "從此處拆分…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "拆分為新對話"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS(埠 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "第 {n} 步，共 {0} 步"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "步驟"
@@ -21166,6 +22169,10 @@ msgstr "已禁止助理和金鑰向客戶傳送訊息，它們只寫草稿"
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "已禁止金鑰和助理排程群發"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "停止了 AI 代理"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "已加密儲存,且不會再次顯示,連你也看不到。"
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "更強"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "未找到子域名"
 msgid "Subject"
 msgstr "主題"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "主題（選填）"
@@ -21435,6 +22448,10 @@ msgstr "標籤頁"
 msgid "Tags"
 msgstr "標籤"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "標記用於描述人員，例如 VIP 或合作夥伴。客戶永遠看不到它們。"
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "{sender} 的團隊成員"
 msgid "Team note"
 msgstr "團隊備註"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "僅限團隊"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "團隊面板"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "再次測試"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "測試連線"
 
@@ -21672,6 +22695,10 @@ msgstr "測試已傳送。應該幾秒內就會送達。"
 msgid "Testing the connection…"
 msgstr "正在測試連線…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "正在 {name} 測試金鑰。這可能需要一分鐘。"
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "測試只會發給工作區成員,一次最多五人,主題前會加上 
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "“{name}”金鑰已就緒"
 msgid "The {field} filter was refused. {detail}"
 msgstr "篩選 {field} 遭拒。{detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "{name} 帳號沒有餘額或已達到支出上限"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "該地址已退回或投訴"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "客戶寫信的地址；發到該地址的郵件會進入此頻道。"
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "地址必須以 https 開頭。"
@@ -21774,6 +22809,79 @@ msgstr "你的客戶寫信的地址。對話會進入接收它的郵件頻道所
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "{first}可在寄件者欄位中選擇的地址。"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "代理只根據此處標為「{told}」的內容回答客戶。"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "代理不會自動用這種語言回答。"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "代理正在處理。這可能需要一分鐘。"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "代理可能會向任何聯絡你的人複述它。"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "代理會立即停止使用它。"
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "代理已關閉。"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "AI 代理已停止到{day}。提高預算即可立即繼續。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "AI 代理已停止：供應商回報金鑰或帳號有問題。"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "AI 代理已停止。請在 {name} 儲值或提高上限，然後測試連線。"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "AI 代理已停止。請在 {name} 為金鑰授予權限並測試，或更換金鑰。"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "AI 代理已停止。請更換金鑰；如果你已在 {name} 修復，請重新測試。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "AI 代理正在寫草稿…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "AI 代理將在以下收件匣停止"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "AI 代理會在所有收件匣停止。你以後可以重新連接金鑰。"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "AI 代理使用你自己的金鑰。供應商直接向你收費。"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "回答未通過檢查，或無法使用。"
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "回答無法使用"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "該應用程式會立即登出。如需在那裡再次使用,請重新登入。"
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "App Store 上現在是較舊的版本 {latest}，因此暫時不會封�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "查詢 App Store 過於頻繁。請等一分鐘，然後重新儲存。"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "該應用程式以你(<0>{email}</0>)的身份執行,權限與你的角色和產品一致。"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "以你的身份登入的應用程式(例如手機上的 Yuva),涵蓋你所有的工作區。如有遺失或不認識的,請將其登出。"
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "你已登入的瀏覽器和裝置，在你所有的工作區中有效。
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "你已登入的瀏覽器和裝置。如果有不認識的，請登出其餘的。"
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "預算中途用完了。"
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "聯絡人傳來訊息"
 msgid "The contact’s language"
 msgstr "聯絡人的語言"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "聯絡人的姓名、地址、備註和檔案都留在 Yuva。訊息中的電子郵件地址、卡號和 IBAN 會被遮蓋。"
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "對話"
@@ -22026,6 +23150,31 @@ msgstr "對話維持原樣,只會刪除已儲存的檢視。"
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "目前的位址會立即失效。請更新所有呼叫它的地方。"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "客戶要求真人服務。"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "客戶尚未同意使用 AI 代理。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "客戶只是打了招呼。"
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "客戶只是道了謝。"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "客戶看到的內容"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "客戶只傳送了檔案。"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "網域 {domain} 的驗證已失效：缺少 DNS 記錄，因此單一登
 msgid "The domain takes no mail"
 msgstr "該域名不接收郵件"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "這段文字所依據的草稿已不存在：它已被捨棄或傳送，或者它所回覆的訊息已被移除。傳送前請選擇如何處理草稿的文字。"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "傳送確認郵件和歡迎郵件的郵件頻道。它需要一個 SMTP 帳號。"
@@ -22126,6 +23279,7 @@ msgstr "狀態頁的郵件訂閱者不在此列出；請在各狀態頁上管理
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "這些元素使用產品的網頁聊天,而該產品還沒有。"
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "結束時間必須晚於開始時間。"
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "他們在覈取方塊或簽名旁看到的原話。"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "伺服器上的匯出失敗了。"
 
@@ -22218,11 +23373,16 @@ msgstr "檔案太大。"
 msgid "The file was refused."
 msgstr "檔案被拒絕。"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "檔案將超過 2 GiB。請選擇一個收件匣或較少的天數。"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "該檔案的各部分已被刪除。請選擇修正後的檔案重新上傳。"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "這些檔案將對所有人刪除。"
 
@@ -22394,6 +23554,10 @@ msgstr "邀請郵件和麵板使用此語言。"
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "İYS 檔案按 İYS 的列格式,每位訂閱者一行,訂閱為 ONAY,退訂為 RET,供土耳其的發件人自行上傳到 İYS。待確認的訂閱不包含在內。"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "金鑰和預算會立即刪除。代理的設定和文字會保留，供你重新連接時使用。"
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "建立後，金鑰和型別無法更改。"
@@ -22402,9 +23566,26 @@ msgstr "建立後，金鑰和型別無法更改。"
 msgid "The key and the type cannot change later."
 msgstr "之後金鑰和型別無法更改。"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "金鑰沒有所需模型的存取權"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "金鑰會先經過測試，加密儲存，並且不再顯示。"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "該金鑰會在這一天結束時失效。"
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "金鑰有效，但帳號沒有餘額或已達到支出上限。"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "金鑰有效。"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "最後一天早於第一天。"
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "上次送達率檢查發現有需要修復的地方。"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "代理所處理對話的最新訊息"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "你選擇的成員成為擁有者,並從此閱讀它。你仍然不閱�
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "無法讀取該訊息"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "這則訊息會移到與同一人的新開啟對話中。只有合併才能移回。"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "密碼已加密儲存,且不會再次顯示。"
 msgid "The password is too long."
 msgstr "密碼太長。"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "此人已有 20 個標記"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "對方會收到最近 200 則訊息，不含備註、草稿和轉寄。"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "此人不在任何允許的群組中"
@@ -22756,6 +23954,10 @@ msgstr "策略為 reject:未透過的郵件會被拒收。"
 msgid "The port must be 1 to 65535."
 msgstr "連接埠必須為 1 到 65535。"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "在新金鑰通過測試之前，目前的金鑰會保留。預算和文字也會保留。"
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "草稿儲存後才會顯示預覽。"
@@ -22780,6 +23982,7 @@ msgstr "產品之後無法更改。簽名金鑰僅顯示一次。"
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "產品無法更改。地址最多 2,000 個字元，描述最多 200 個字元。"
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "產品需要先有一個可以發送的郵件頻道。"
@@ -22792,6 +23995,18 @@ msgstr "金鑰可見的產品。不選則可見全部。"
 msgid "The provider asked to slow down"
 msgstr "供應商要求放慢速度"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "供應商拒絕回答"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "供應商沒有回應，或回報金鑰或帳號有問題。"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "供應商沒有回應。請重試。"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "提供者未完成登入"
@@ -22799,6 +24014,10 @@ msgstr "提供者未完成登入"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "提供者尚未驗證該電子郵件地址"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "供應商拒絕了此金鑰。"
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "目標適用於所有產品；產品可以有自己的目標。線條標
 msgid "The team does not cover this inbox"
 msgstr "團隊未涵蓋此收件匣"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "需要由團隊回答。"
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "團隊成員可以看到這些收件箱的對話。"
@@ -23152,6 +24375,10 @@ msgstr "測試仍然只會發給你選擇的成員,絕不會發給聯絡人。"
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "測試在某一步停止了。"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "對話內容會傳送給您連接的供應商，每份草稿都會在您的供應商帳戶中產生費用。"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "垃圾箱已變更。現在有 {n} 個。"
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "垃圾箱是空的。"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "美國和歐盟需要使用為該地區建立的專案的金鑰，費用高 10%。"
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "已沒有等待回覆的簽核。"
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "沒有這個產品,或你無權存取"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "還沒有可用來回答的內容。請發布文章，或新增可以告訴客戶的文字。"
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "訊息或回答過多。"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "此地址已退訂此列表。只有本人才能回來:選擇「給他�
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "這也會把你從所屬的所有工作區中移除。你的帖子會保留,顯示為已刪除讀者釋出。"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "此回答已被攔下；客戶不會收到："
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "此應用程式要求管理工作區，因此無法限制在部分產品內：它能看到你能看到的所有產品。"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "這篇文章已不再發佈。"
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "此群發已不是草稿,因此無法更改。"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "此群發已刪除，或其點選記錄已不可知。請選擇另一個或移除該規則。"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "此連線只撰寫草稿"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "此聯絡人還沒有電子郵件地址。"
 
@@ -23632,6 +24884,10 @@ msgstr "此對話"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "此對話"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "此對話沒有可回答的客戶訊息。"
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "此目標是漏斗的一個步驟。請先把它從漏斗中移除,或刪除該漏斗。"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "此問候語有翻譯，因此不能留空。"
 
@@ -23771,6 +25028,14 @@ msgstr "此收件匣已有狀態頁。"
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "此收件箱在關閉對話前要求填寫這些欄位。"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "此收件匣還沒有代理"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "此收件匣沒有設定營業時間，因此視為始終營業。"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "此收件匣還沒有郵件頻道。請在收件匣設定中新增。"
@@ -23802,6 +25067,10 @@ msgstr "這是草稿"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "這高於商店中的版本。所有人都會被封鎖，而且沒有較新的版本可以安裝。"
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "這是管理員金鑰。請建立一般的 API 金鑰。"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "這是剩下的唯一文字。請改為刪除整個項目。"
 msgid "This is their first conversation."
 msgstr "這是他們的第一次對話。"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "這是 Yuva 按標價自行統計的金額；實際付款以 {name} 的帳單為準。"
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "此金鑰屬於整個組織。請輸入要使用的 Claude 工作區 ID。"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "此金鑰沒有 {model} 的存取權。"
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "此成員已不在工作區中。"
 msgid "This message"
 msgstr "此訊息"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "此訊息及之後的所有內容"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "此訊息無法開始新對話：它已被移除，或該對話是意見回饋、垃圾郵件或在垃圾桶中。"
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "此遷移已結束,無法再上傳任何內容。要處理另一個檔案,請開始新的遷移。"
@@ -23936,6 +25226,19 @@ msgstr "此遷移不是 Zendesk 遷移。"
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "本月"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "本月預算已用完"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "本月預算已用完。提高預算即可繼續。"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "再次成功寄出郵件或變更 SMTP 帳戶後，此提示會消失。"
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "逾時"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS(埠 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "收件人"
 
@@ -24338,6 +25644,14 @@ msgstr "目前包含今天；用於比較的日期是完整的天數。"
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "權杖金鑰 (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "輸入 token"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "輸出 token"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "請幾分鐘後重試。"
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "請重試;如果持續出現,請告知此 Yuva 伺服器的維運人員。"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "試一試"
@@ -24561,12 +25877,14 @@ msgstr "雙字母按鍵需依次按下：先按 G，再按字母。"
 msgid "TXT record"
 msgstr "TXT 記錄"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "類型"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "輸入 {name} 以確認"
@@ -24634,6 +25952,7 @@ msgstr "無法送達"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "無法投遞"
 
@@ -24666,6 +25985,14 @@ msgstr "在「支援的帳戶類型」下,對於 Outlook.com、Hotmail 和 Live,
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "在工作區的每日上限下,傳送需要 {days} 天。"
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "理解問題"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "理解為"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "撤銷"
@@ -24684,7 +26011,14 @@ msgstr "在工作區中唯一；最多 64 個字元。"
 msgid "Unit"
 msgstr "單位"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "美國"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "未知"
@@ -24703,6 +26037,10 @@ msgstr "未知原因"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "不明寄件者"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "未知標記名稱，已略過"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "直到明天早上"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "無標題"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "上傳徽標"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "上傳 {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "可用率"
 msgid "Urgent"
 msgstr "緊急"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "每月美元"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "使用"
@@ -25113,11 +26458,17 @@ msgstr "使用自訂啟動按鈕顏色"
 msgid "Use a port from 1 to 65535."
 msgstr "請使用 1 到 65535 的埠。"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "使用已儲存的受眾"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "為群發使用單獨的帳號"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "請使用 {min} 到 {max} 之間的整數。"
 
@@ -25141,7 +26492,7 @@ msgstr "請使用 {domain} 上的地址。"
 msgid "Use an app password"
 msgstr "使用應用程式專用密碼"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "使用其他帳號"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "最多使用 200 個字元。"
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "最多使用 500 個字元。"
 
@@ -25189,6 +26541,10 @@ msgstr "使用目前清單"
 msgid "Use the dark theme"
 msgstr "使用深色主題"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "使用說明中心"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "使用淺色主題"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "使用常用選項"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "使用對方的版本"
 
@@ -25241,6 +26598,10 @@ msgstr "用於交給此團隊但未指定成員的對話。只考慮團隊成員
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "用於分配和篩選；描述顯示在團隊列表中名稱的下方。"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "僅用於成員先行閱讀的草稿。"
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "使用者名稱"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "使用者名稱"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "使用了僅限團隊的內容"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "值"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "值"
@@ -25412,9 +26778,17 @@ msgstr "每日訪客"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "訪客無需來自你後端的身份權杖即可聊天。"
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "訪客可以將對話以電子郵件寄給自己"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "在頁面設定中開啟郵件通知之前，訪客無法訂閱。"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "訪客將不再看到它。由它開始的對話會保留其訊息。"
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "訪客在頁面上訂閱後,事件或維護有更新時就會收到郵�
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "今日訪客"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "語言不在此清單中的訪客會看到上方的問候語。"
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "{0}是什麼，供你的團隊參考；客戶看不到。"
 msgid "What {first} sees and manages."
 msgstr "{first}能看到和管理的內容。"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "代理將對話轉給團隊時客戶看到的內容。"
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "什麼可能出問題?"
@@ -25831,6 +27213,10 @@ msgstr "對聯絡人的影響"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "十月的新動態"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "以你自己的帳號傳送給 {name} 的內容"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "當隊友在備註中輸入 @ 和你的名字時，該備註會顯示在
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "門票郵件始終未送達客戶時。"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "非營業時間"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "對話何時到來"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "他們是什麼時候同意的?"
@@ -26025,6 +27420,10 @@ msgstr "發生故障時"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "對話交給我所在的團隊且無人指派時。"
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "無人線上時，會向未登入的使用者詢問地址，以便回覆能送達。產品需要有郵件頻道。"
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "報告中一天和一週的起止位置；每位成員看到的數字相
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "這些人是在哪裡、什麼時候同意的?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "Claude 在哪裡處理請求，由你的 Claude 工作區設定。僅限美國的費用高 10%。"
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "當對話既沒有負責人也沒有團隊時，目標即將到期或已
 msgid "Who is it for?"
 msgstr "它面向誰?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "可以告訴誰"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "誰來閱讀?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "為什麼這樣回答"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252(西歐 Excel)"
@@ -26342,7 +27755,12 @@ msgstr "有未處理對話 · {waiting}"
 msgid "with attachments"
 msgstr "含附件"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "開啟草稿後，代理會為每則等待回覆的客戶訊息寫一份回答。由成員閱讀後傳送；客戶看不到代理的任何內容。"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "含內部備註"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "在此標籤頁中面板保持開啟時有效；與推送通知相互獨立。"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "工作區"
@@ -26479,9 +27898,18 @@ msgstr "工作區，最近 {days} 天"
 msgid "Workspaces"
 msgstr "工作區"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "全球"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "撰寫"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "請填寫問候語或移除此語言。"
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "給 {first} 撰寫回覆,對方回來時會看到"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "請寫一個不超過 300 個字元的主題。"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "請填寫文字或移除此語言。"
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "撰寫訊息和草稿"
 msgid "Write notes"
 msgstr "撰寫備註"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "撰寫回答"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "撰寫自動回覆,或將其關閉。"
@@ -26592,6 +28029,11 @@ msgstr "在備註中寫 @{shown} 會通知團隊的每位成員。"
 msgid "Written by"
 msgstr "作者"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "回答錯誤"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "寫道"
@@ -26617,6 +28059,7 @@ msgstr "寫道：{title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "是"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "你被邀請加入 Yuva 上的 {workspace} 工作區"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "你不屬於任何工作區,因此沒有可連線的內容。"
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "你可以關閉此頁面；匯入會在“匯入”列表中從當前位置繼續。"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "你可以關閉此標籤頁並返回應用程式。"
 
@@ -26760,6 +28204,10 @@ msgstr "離開的工作區只有在再次受邀後才能重新加入。"
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "30 天內可以從垃圾箱還原，之後會連同訊息與檔案永久刪除。"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "你可以隨時在「設定」的「個人資料」中讓該應用程式登出。"
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "你的指示如此要求。"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "你的指示，以及它用來回答的文章和文字"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "你的工作會定期呼叫 Yuva。缺少呼叫會讓監控失敗。"
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "你給 {first} 的回覆沒有發出。{0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "你在此工作區的角色無法授予此應用程式請求的任何存取許可權。"
 
@@ -27180,6 +28637,10 @@ msgstr "你的 Yuva 帳號"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva 也會在 3 天內每 30 分鐘自動測試一次。"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

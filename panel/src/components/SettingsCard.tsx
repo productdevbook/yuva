@@ -334,6 +334,7 @@ export function SaveCard({
   onCancel,
   extra,
   after,
+  locked,
   children,
   ...card
 }: {
@@ -357,6 +358,7 @@ export function SaveCard({
   onCancel?: () => void
   extra?: React.ReactNode
   after?: React.ReactNode
+  locked?: boolean
 }) {
   const errorText = useErrorText()
   const [was, setWas] = useState(saving)
@@ -423,7 +425,11 @@ export function SaveCard({
           </>
         }
       >
-        {children && <FieldGroup className="gap-3">{children}</FieldGroup>}
+        {children && (
+          <FieldGroup inert={locked} className={cn("gap-3", locked && "opacity-60")}>
+            {children}
+          </FieldGroup>
+        )}
       </Card>
     </form>
   )

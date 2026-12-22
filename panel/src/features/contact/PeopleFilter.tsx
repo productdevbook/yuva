@@ -10,7 +10,7 @@ import { useFilterNames } from "@/features/contact/filterNames"
 import { useFieldFormat } from "@/features/fields/value"
 import type { CustomField } from "@/lib/api"
 import { lazy } from "@/lib/lazy"
-import { useCustomFields } from "@/lib/workspace"
+import { useContactTags, useCustomFields } from "@/lib/workspace"
 
 const PeopleFilterFields = lazy(() =>
   import("@/features/contact/PeopleFilterFields").then((m) => ({ default: m.PeopleFilterFields }))
@@ -61,13 +61,30 @@ function AttributeChip({ name, value, onRemove }: { name: string; value: string;
   )
 }
 
-export function ActiveFilters({ directory: { value, set, filters } }: { directory: Directory }) {
+function TagFilters({ ids, onChange }: { ids: string[]; onChange: (ids: string[]) => void }) {
+  const { t } = useLingui()
+  const tags = useContactTags().data
+  return ids.map((id) => {
+    const name = tags && (tags.find((x) => x.id === id)?.name ?? t`Unknown`)
+    return (
+      <FilterChip
+        key={id}
+        text={name ? `${t`People tags`}: ${name}` : t`People tags`}
+        onRemove={() => onChange(ids.filter((x) => x !== id))}
+      />
+    )
+  })
+}
+
+export function ActiveFilters({ directory: { value, set, filters, matching } }: { directory: Directory }) {
   const names = useFilterNames()
   return (
     <div className="flex flex-wrap gap-2 empty:hidden">
       <ScopeChip />
       {filters.map((f) => {
         const remove = () => set({ [f]: "" })
+        if (f === "tag_id")
+          return <TagFilters key={f} ids={matching.tag_id ?? []} onChange={(ids) => set({ tag_id: ids.join(",") })} />
         return f === "open" || f === "blocked" || f === "undeliverable" ? (
           <FilterChip key={f} text={names[f]} onRemove={remove} />
         ) : (

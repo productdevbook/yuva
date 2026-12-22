@@ -193,6 +193,10 @@ msgstr "Articoli che i tuoi clienti leggono prima di scriverti."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Articoli che i tuoi clienti leggono prima di scriverti. Per ora nulla è pubblico."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Chiedi cosa mancava dopo un “no”"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Campanella"
@@ -272,6 +276,15 @@ msgstr "Raccolte"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Le raccolte raggruppano gli articoli così i visitatori possono sfogliarli. Gli articoli possono restare senza raccolta."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Commenti"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Commenti: {shown}. Aprili nella casella"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Crea raccolta"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Crea centro assistenza"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Una volta pubblicato, i clienti lo trovano nella pagina pubblica, nel widget e nella tua app."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "I clienti non vedranno più questo articolo."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Ogni ricerca ha trovato qualcosa."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Tutte le traduzioni, le loro revisioni e i loro contatori vengono eliminati."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Tutti"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Failed"
@@ -485,6 +510,10 @@ msgstr "Come reimposto la mia password?"
 msgid "Icon"
 msgstr "Icona"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Gli indirizzi delle immagini non si possono indovinare, ma non sono privati: chi ne ha uno può aprire l’immagine."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "Importa"
@@ -518,6 +547,11 @@ msgstr "Negli ultimi 30 giorni il {share} dei lettori che hanno votato lo ha tro
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "Dentro"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Interno"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "URL del logo"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Posta"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Rendi pubblico"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Un percorso per riga. Il widget della chat suggerisce lì questo articol
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Solo il {0} dei lettori lo ha trovato utile. I lettori ti hanno scritto subito dopo averlo letto."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Solo per il tuo team?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Lo leggono solo i colleghi che vedono questa casella. Non può essere inviato a un cliente."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Apri il sito"
@@ -702,6 +748,10 @@ msgstr "Apri il sito"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Open the drafts"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Aprirlo a tutti?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Spina"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Anteprima dell’articolo"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Pubblico"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Pubblici e interni"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Letto, senza conversazione"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "I lettori vedono la versione pubblicata finché non pubblichi le modifiche."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "I lettori che rispondono “no” possono scrivere un commento. Arriva nella casella come feedback."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Suggerisci nelle pagine"
 msgid "Team"
 msgstr "Team"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Solo il team"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "La bozza è identica alla versione pubblicata."
@@ -961,9 +1027,17 @@ msgstr "Si riutilizza l'accesso in sola lettura di questa migrazione."
 msgid "This article"
 msgstr "Questo articolo"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Questo articolo è pubblicato, quindi solo i membri che possono pubblicare possono cambiare questa scelta."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Questo articolo è troppo lungo per essere confrontato qui."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Questo articolo diventerà pubblico."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Cosa hanno fatto i lettori"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Cosa leggono i visitatori"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Chi può leggerlo"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

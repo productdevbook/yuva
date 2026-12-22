@@ -5,6 +5,7 @@ import { Link, useRouter } from "@hamur/adapter-react"
 import { MailIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { SignedInAppsCard } from "@/features/account/SignedInApps"
 import { DeleteAccount } from "@/features/auth/DeleteAccount"
 import { Card, CardPreview, DangerCard, PreviewBox, SaveCard } from "@/components/SettingsCard"
 import { Lead } from "@/components/SettingsBlocks"
@@ -143,6 +144,7 @@ export function ProfilePage() {
       </Card>
       <Passkeys />
       <Sessions />
+      <SignedInAppsCard />
       <SlackAccount />
       <DangerCard
         title={<Trans>Delete your account</Trans>}

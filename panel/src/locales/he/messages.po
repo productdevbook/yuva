@@ -113,8 +113,12 @@ msgstr "{0, plural, one {מאמר #} other {# מאמרים}}"
 msgid "{0, plural, one {# assigned conversation} other {# assigned conversations}}"
 msgstr "{0, plural, one {שיחה # מוקצית} two {# שיחות מוקצות} other {# שיחות מוקצות}}"
 
+#. placeholder {0}: m.files.length
 #. placeholder {0}: msg.attachments
+#. placeholder {0}: r.files.length
 #: src/features/migrations/PreviewThread.tsx
+#: src/features/settings/inbox/macroSummary.tsx
+#: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "{0, plural, one {# attachment} other {# attachments}}"
 msgstr "{0, plural, one {קובץ מצורף #} two {# קבצים מצורפים} other {# קבצים מצורפים}}"
 
@@ -660,6 +664,10 @@ msgstr "{by} הזמין אותך בתפקיד {role}. ההזמנה תקפה עד
 msgid "{by} over"
 msgstr "{by} מעל"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{cached} cached"
+msgstr "{cached} מהמטמון"
+
 #: src/features/overview/Trend.tsx
 msgid "{came} conversations came in, {finished} finished."
 msgstr "{came} שיחות נכנסו, {finished} הסתיימו."
@@ -710,6 +718,8 @@ msgstr "{conversations, plural, =0 {אין שיחות.} one {שיחה #.} other 
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeValues.tsx
+#: src/features/reports/HoursCard.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{conversations, plural, one {# conversation} other {# conversations}}"
 msgstr "{conversations, plural, one {שיחה #} other {# שיחות}}"
 
@@ -739,6 +749,7 @@ msgid "{count, plural, one {# mailbox} other {# mailboxes}}"
 msgstr "{count, plural, one {תיבת דואר #} two {# תיבות דואר} other {# תיבות דואר}}"
 
 #: src/features/conversation/header/Facts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "{count, plural, one {# message} other {# messages}}"
 msgstr "{count, plural, one {הודעה #} two {# הודעות} other {# הודעות}}"
 
@@ -1112,7 +1123,7 @@ msgstr "{minutes, plural, one {# minute after someone starts to match {match}} o
 msgid "{minutes, plural, one {The longest has waited # minute.} other {The longest has waited # minutes.}}"
 msgstr "{minutes, plural, one {הממתין הארוך ביותר ממתין דקה #.} two {הממתין הארוך ביותר ממתין # דקות.} other {הממתין הארוך ביותר ממתין # דקות.}}"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "{minutes, plural, one {This request is valid # more minute.} other {This request is valid # more minutes.}}"
 msgstr "{minutes, plural, one {הבקשה הזו תקפה עוד דקה #.} other {הבקשה הזו תקפה עוד # דקות.}}"
 
@@ -1296,6 +1307,10 @@ msgstr "הכוכב הוסר מ-{n}"
 msgid "{n} waiting for the customer"
 msgstr "{n} ממתינות ללקוח"
 
+#: src/features/conversation/composer/SavedFileChips.tsx
+msgid "{name} · no longer exists"
+msgstr "{name} · כבר לא קיים"
+
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
 msgstr "{name} נחשב תמיד כפתוח; חלון הצ׳אט אף פעם לא אומר שאינך זמין."
@@ -1413,6 +1428,10 @@ msgstr "ל-{name} יש תיבות דואר אישיות. החליטו מה יק�
 msgid "{name} paused itself"
 msgstr "{name} השהה את עצמו"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{name} refuses the key"
+msgstr "{name} דוחה את המפתח"
+
 #: src/features/conversation/Collision.tsx
 msgid "{name} replied before you."
 msgstr "{name} השיב/ה לפניך."
@@ -1507,6 +1526,10 @@ msgstr "{out, plural, one {שורה # הושמטה.} two {# שורות הושמ�
 #: src/features/status/useReport.tsx
 msgid "{part} is not working"
 msgstr "{part} לא עובד"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{passages, plural, one {The agent searches # passage} other {The agent searches # passages}}"
+msgstr "{passages, plural, one {הסוכן מחפש בקטע אחד (#)} two {הסוכן מחפש בשני קטעים (#)} other {הסוכן מחפש ב-# קטעים}}"
 
 #: src/features/broadcasts/Checklist.tsx
 #: src/features/broadcasts/DraftParts.tsx
@@ -1769,6 +1792,10 @@ msgstr "{sent} מתוך {all} הושלמו"
 msgid "{shown} of {all} shown"
 msgstr "מוצגים {shown} מתוך {all}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "{since} by {who}"
+msgstr "{since} על ידי {who}"
+
 #: src/features/contact/Companies.tsx
 msgid "{size, plural, one {# person} other {# people}}"
 msgstr "{size, plural, one {אדם #} other {# אנשים}}"
@@ -1780,6 +1807,14 @@ msgstr "{size} · בחר קובץ אחר"
 #: src/features/reports/sla/SlaAside.tsx
 msgid "{soonN} close to their time"
 msgstr "{soonN} קרובות לזמן שלהן"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "{spent} of {whole} spent in {month}"
+msgstr "נוצלו {spent} מתוך {whole} ב{month}"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "{spent} so far. When the budget is spent, the AI agent stops until {day}."
+msgstr "{spent} עד כה. כשהתקציב נגמר, סוכן ה-AI נעצר עד {day}."
 
 #: src/features/broadcasts/ListChecks.tsx
 msgid "{subscribed} subscribed"
@@ -1797,6 +1832,10 @@ msgstr "{title} נסגר"
 msgid "{total} · {open} open"
 msgstr "{total} · {open} פתוחות"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "{total} in all, by Yuva’s own count."
+msgstr "{total} בסך הכול, לפי החישוב של Yuva."
+
 #: src/features/conversation/composer/MailSize.tsx
 msgid "{total} of {max}"
 msgstr "{total} מתוך {max}"
@@ -1804,6 +1843,10 @@ msgstr "{total} מתוך {max}"
 #: src/features/overview/Todo.tsx
 msgid "{unassigned, plural, one {# conversation has nobody assigned} other {# conversations have nobody assigned}}"
 msgstr "{unassigned, plural, one {לשיחה # אין אחראי} two {ל-# שיחות אין אחראי} other {ל-# שיחות אין אחראי}}"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "{unread, plural, one {# article is still to be read.} other {# articles are still to be read.}}"
+msgstr "{unread, plural, one {מאמר אחד (#) עדיין לא נקרא.} two {שני מאמרים (#) עדיין לא נקראו.} other {# מאמרים עדיין לא נקראו.}}"
 
 #: src/features/public/Helpful.tsx
 msgid "{up} yes, {down} no"
@@ -2175,6 +2218,10 @@ msgstr "לקוח שאינו יכול להיכנס יכול לשלוח מפתח A
 msgid "A client that cannot sign in can send an API key as <0>Authorization: Bearer</0>. Make one in <1>API keys</1>."
 msgstr "לקוח שאינו יכול להיכנס יכול לשלוח מפתח API בתור <0>Authorization: Bearer</0>. צור אחד ב<1>מפתחות API</1>."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A condition or rule is not complete. Until it is, this cannot be sent, resumed or saved as an audience."
+msgstr "תנאי או כלל אינם שלמים. עד שיושלמו אי אפשר לשלוח את זה, לחדש או לשמור כקהל."
+
 #: src/features/migrations/signInResults.ts
 msgid "A Conditional Access policy of your Microsoft 365 organization does not allow this sign-in. Ask your admin to allow it, or upload an export file of the mailbox instead."
 msgstr "מדיניות גישה מותנית בארגון Microsoft 365 שלך אינה מאפשרת את הכניסה הזאת. בקש מהמנהל שלך לאפשר אותה, או העלה במקום זאת קובץ ייצוא של תיבת הדואר."
@@ -2186,6 +2233,10 @@ msgstr "איש קשר"
 #: src/features/settings/connections/apiText.ts
 msgid "A contact changed"
 msgstr "איש קשר השתנה"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "A contact must also match every rule here. Days are counted in the broadcast’s time zone."
+msgstr "איש קשר חייב להתאים גם לכל כלל כאן. הימים נספרים באזור הזמן של השליחה ההמונית."
 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "A contact must match every condition. Without the attribute, only “is not” and “is not set” match."
@@ -2200,6 +2251,7 @@ msgid "A contact was deleted"
 msgstr "איש קשר נמחק"
 
 #: src/features/linked/ReplyOutcome.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "A conversation"
 msgstr "שיחה"
 
@@ -2266,6 +2318,10 @@ msgstr "שיחה הועברה לפח"
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation was restored from the Trash"
 msgstr "שיחה שוחזרה מהפח"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "A conversation’s transcript can be sent 3 times an hour. Try again later."
+msgstr "אפשר לשלוח תמליל של שיחה 3 פעמים בשעה. נסו שוב מאוחר יותר."
 
 #: src/features/reports/GroupTable.tsx
 msgid "A cross marks a figure that misses its target."
@@ -2470,6 +2526,10 @@ msgstr "לא ניתן היה למסור הודעה"
 msgid "A message from the contact, or a reply or note from someone else."
 msgstr "הודעה מאיש הקשר, או תשובה או הערה ממישהו אחר."
 
+#: src/features/conversation/composer/ReplyForm.tsx
+msgid "A message takes at most 10 files, so not every file of {from} was added."
+msgstr "הודעה יכולה לכלול עד 10 קבצים, ולכן לא כל הקבצים של {from} נוספו."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "A message takes at most 3 articles."
 msgstr "הודעה מקבלת עד 3 מאמרים."
@@ -2550,6 +2610,12 @@ msgstr "חלק במוצר שלך שהלקוחות תלויים בו."
 msgid "a passkey"
 msgstr "מפתח גישה"
 
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/settings/rules/ActionRow.tsx
+#: src/features/settings/rules/text.ts
+msgid "A people tag was deleted"
+msgstr "תגית אנשים נמחקה"
+
 #: src/features/status/StatusSettings.tsx
 msgid "A percentage next to each component."
 msgstr "אחוז לצד כל רכיב."
@@ -2589,6 +2655,10 @@ msgstr "לנכס יכולים להיות לכל היותר 20 משפכים. מח
 #: src/features/settings/connections/apiText.ts
 msgid "A published What's new entry was deleted"
 msgstr "רשומה שפורסמה ב״מה חדש״ נמחקה"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "A question"
+msgstr "שאלה"
 
 #: src/features/reports/ratings/RatingsTable.tsx
 msgid "A rating counts for the conversation’s product and the member it was assigned to."
@@ -2650,6 +2720,18 @@ msgstr "שורה שהכתובת שלה שייכת לאדם מוכר נוספת �
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "כלל שולח אותה, אבל מפתח API או סוכן שמרו את הטקסט שלה אחרון; היא מוחזקת עד שבעלים או מנהל ישמרו אותה."
 
+#: src/lib/errors.ts
+msgid "A rule uses a broadcast that was deleted or sent without click tracking. Pick another one."
+msgstr "כלל משתמש בשליחה המונית שנמחקה או נשלחה בלי מעקב אחר לחיצות. בחרו אחרת."
+
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "כלל משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, או בתגית אנשים שנמחקה."
+
+#: src/lib/errors.ts
+msgid "A saved file no longer exists. Remove it, then insert the reply or macro again."
+msgstr "קובץ שמור כבר לא קיים. הסירו אותו והוסיפו שוב את התשובה או את המאקרו."
+
 #: src/features/settings/you/events.ts
 msgid "A scheduled mail could not be sent"
 msgstr "לא ניתן היה לשלוח הודעה מתוזמנת"
@@ -2703,6 +2785,10 @@ msgstr "A signing certificate expires within 30 days. Sign-ins stop working when
 #: src/features/settings/you/events.ts
 msgid "A snoozed conversation comes back"
 msgstr "שיחה בנודניק חוזרת"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "A source of this draft was withdrawn"
+msgstr "מקור של הטיוטה הזאת הוסר"
 
 #: src/features/settings/connections/apiText.ts
 msgid "A status component changed or got a new state"
@@ -2787,6 +2873,10 @@ msgstr "מספר שלם מ-1 עד 10,000,000"
 msgid "A withdrawn invite’s link stops working. An accepted invite leaves this list and the person shows in Members."
 msgstr "קישור של הזמנה שנמשכה מפסיק לעבוד. הזמנה שהתקבלה עוזבת את הרשימה והאדם מופיע בחברי הצוות."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "A workspace has at most {MAX_TAGS} tags. Delete one you no longer use."
+msgstr "בסביבת עבודה יש לכל היותר {MAX_TAGS} תגיות. מחקו תגית שאינכם משתמשים בה עוד."
+
 #: src/lib/errors.ts
 msgid "A workspace holds at most 100 automation rules. Delete one first."
 msgstr "סביבת עבודה מכילה עד 100 כללי אוטומציה. מחקו אחד קודם."
@@ -2803,14 +2893,26 @@ msgstr "סביבת עבודה מחזיקה את הצוות, תיבות הדוא�
 msgid "A ZIP file with everything you hold about this person."
 msgstr "קובץ ZIP עם כל מה שאתם שומרים על האדם הזה."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "A ZIP file. Spam, the Trash, personal mailboxes and drafts are left out; attachments are only named."
+msgstr "קובץ ZIP. ספאם, אשפה, תיבות אישיות וטיוטות אינם נכללים; מהקבצים המצורפים מופיע רק השם."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
 msgstr "אודות"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "about {low} to {high} for 1,000 conversations"
+msgstr "בערך {low} עד {high} ל-1,000 שיחות"
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "about done by {end}"
 msgstr "יסתיים בערך עד {end}"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "About one article"
+msgstr "על מאמר אחד"
 
 #: src/features/contact/ContactPage.tsx
 msgid "About this person"
@@ -2830,6 +2932,7 @@ msgstr "תשובה מאושרת"
 
 #: src/features/migrations/FrameSide.tsx
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/Delegates.tsx
@@ -2903,12 +3006,19 @@ msgstr "פעילות"
 msgid "Activity in a conversation I follow"
 msgstr "פעילות בשיחה שאני עוקב אחריה"
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/Details.tsx
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "כללי פעילות"
+
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/details/Participants.tsx
 #: src/features/migrations/TeamAddresses.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/Delegates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Add"
 msgstr "הוספה"
 
@@ -2951,6 +3061,7 @@ msgstr "Add a domain"
 #: src/features/public/Languages.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Add a language"
 msgstr "הוספת שפה"
 
@@ -2981,6 +3092,11 @@ msgstr "הוספת אדם"
 msgid "Add a person"
 msgstr "הוספת אדם"
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Add a proactive message"
+msgstr "הוספת הודעה יזומה"
+
 #: src/features/setup/AddChannelPage.tsx
 msgid "Add a product"
 msgstr "הוספת מוצר"
@@ -2988,6 +3104,10 @@ msgstr "הוספת מוצר"
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "Add a remote server with the Streamable HTTP transport and the server URL. Many clients take a configuration like this:"
 msgstr "הוסף שרת מרוחק עם תעבורת Streamable HTTP וכתובת השרת. לקוחות רבים מקבלים תצורה כזו:"
+
+#: src/features/broadcasts/AudienceFields.tsx
+msgid "Add a rule"
+msgstr "הוספת כלל"
 
 #: src/features/migrations/ways.ts
 msgid "Add a rule for {address} that also delivers its mail to the address below, keeping delivery to the mailbox."
@@ -3152,6 +3272,11 @@ msgstr "הוספת הערה"
 msgid "Add one so customers can write to {name}."
 msgstr "הוסיפו אחד כדי שלקוחות יוכלו לכתוב אל {name}."
 
+#: src/features/contact/PersonTags.tsx
+#: src/features/conversation/details/Person.tsx
+msgid "Add or remove tags"
+msgstr "הוספה או הסרה של תגיות"
+
 #: src/features/conversation/details/Participants.tsx
 msgid "Add participant"
 msgstr "הוספת משתתף"
@@ -3159,6 +3284,11 @@ msgstr "הוספת משתתף"
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Add people on their first sign-in"
 msgstr "Add people on their first sign-in"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Add people tags"
+msgstr "הוספת תגיות לאדם"
 
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -3182,6 +3312,17 @@ msgstr "הוספת תשובה"
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "Add subscriber"
 msgstr "הוספת מנוי"
+
+#: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Add tag"
+msgstr "הוספת תגית"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Add text"
+msgstr "הוספת טקסט"
 
 #: src/features/setup/InstallStep.tsx
 msgid "Add the code to every page that should show it. If you do not run the site yourself, send the code to your developer."
@@ -3305,6 +3446,10 @@ msgstr "הוסיף/ה את הדומיין {domain} להתחברות יחידה"
 msgid "Added to the end of your e-mailed replies, per product. Chat replies and notes carry none."
 msgstr "מתווסף לסוף התשובות שנשלחות בדוא״ל, לפי מוצר. תשובות צ׳אט והערות אינן נושאות אותו."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Added to the message when it is inserted. Files are added and removed at once."
+msgstr "מצורפים להודעה בעת ההוספה. קבצים נוספים ומוסרים מיד."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "Adding and removing take effect at once; a team has at most 500 members."
 msgstr "הוספה והסרה נכנסות לתוקף מיד; בצוות יש עד 500 חברים."
@@ -3315,6 +3460,7 @@ msgstr "הוספה והסרה נכנסות לתוקף מיד; צוות רואה 
 
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -3447,6 +3593,18 @@ msgstr "תאריך הסכמה"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/composer/Suggestion.tsx
+msgid "AI"
+msgstr "AI"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/pages.ts
+msgid "AI agent"
+msgstr "סוכן AI"
+
 #: src/features/settings/you/NotificationsPage.tsx
 msgid "Alert me while the tab is in the background"
 msgstr "התרע לי כשהלשונית ברקע"
@@ -3539,6 +3697,10 @@ msgstr "הכול תקין"
 #: src/features/migrations/MigrationsPage.tsx
 msgid "All imports"
 msgstr "כל הייבואים"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "All inboxes"
+msgstr "כל התיבות"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All labels"
@@ -3863,6 +4025,10 @@ msgstr "כתובת דוא״ל, מספר טלפון או כתובת אתר."
 msgid "an e-mailed code"
 msgstr "קוד שנשלח בדוא״ל"
 
+#: src/features/settings/ai/text.ts
+msgid "An edited draft is waiting. Send or discard it first."
+msgstr "טיוטה ערוכה ממתינה. יש לשלוח או לבטל אותה קודם."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "An empty token field keeps the current token."
 msgstr "שדה אסימון ריק משאיר את האסימון הנוכחי."
@@ -3890,6 +4056,14 @@ msgstr "תמונת https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "ייבוא כבר פועל במרכז העזרה הזה."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts."
+msgstr "בתיבת דואר יכולים להיות לכל היותר {most} טקסטים."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
+msgstr "בתיבה יש לכל היותר {MAX_SAVED} קהלים שמורים. מחקו אחד קודם."
 
 #: src/features/status/MonitorPage.tsx
 msgid "An incident is still open."
@@ -4054,6 +4228,10 @@ msgstr "עמוד אחר אימת את הדומיין הזה קודם, ורק ת�
 msgid "Another person already has this e-mail address."
 msgstr "כתובת האימייל הזאת כבר שייכת לאדם אחר."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Another saved audience of this inbox has this name."
+msgstr "לקהל שמור אחר בתיבה הזאת יש השם הזה."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "תשובה שמורה אחרת כבר משתמשת בקיצור הזה."
@@ -4069,6 +4247,10 @@ msgstr "דף סטטוס אחר כבר משתמש בכתובת הזו."
 #: src/lib/errors.ts
 msgid "Another status page already verified this domain. Only one page can hold a name."
 msgstr "עמוד סטטוס אחר כבר אימת את הדומיין הזה. רק עמוד אחד יכול להחזיק שם."
+
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Another tag already has this name."
+msgstr "תגית אחרת כבר נושאת את השם הזה."
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Another team"
@@ -4086,6 +4268,10 @@ msgstr "לצוות אחר כבר יש את השם הזה."
 msgid "Another team already uses this handle."
 msgstr "צוות אחר כבר משתמש בכינוי הזה."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Another try is running in this workspace. Wait until it ends."
+msgstr "ניסיון אחר פועל כעת בסביבת העבודה הזאת. המתינו עד שיסתיים."
+
 #: src/lib/errors.ts
 msgid "Another workspace on this server has already verified this domain."
 msgstr "Another workspace on this server has already verified this domain."
@@ -4098,6 +4284,10 @@ msgstr "סביבת עבודה אחרת הוכיחה את הבעלות על הכ�
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Another workspace proved this address later"
 msgstr "סביבת עבודה אחרת הוכיחה את הכתובת הזו מאוחר יותר"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Answer"
+msgstr "תשובה"
 
 #: src/features/linking/DiscussionDialog.tsx
 msgid "Answer (optional)"
@@ -4161,6 +4351,10 @@ msgstr "עונה על שיחות בתיבות הדואר שלהן."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "עונה לדואר שנשלח אל {name} בזמן שהבעלים נעדר."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Answers questions from your help center and your own texts, with your own Claude or OpenAI key."
+msgstr "עונה על שאלות מתוך מרכז העזרה והטקסטים שלכם, עם מפתח Claude או OpenAI משלכם."
+
 #: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "כל"
@@ -4211,6 +4405,8 @@ msgstr "API"
 msgid "API channel"
 msgstr "ערוץ API"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/status/Updates.tsx
@@ -4398,7 +4594,10 @@ msgstr "הגיע ישירות אל {address}, {verifiedAt}."
 msgid "Arrived through forwarding, {verifiedAt}."
 msgstr "הגיע דרך העברה, {verifiedAt}."
 
+#: src/features/conversation/messages/FeedbackMessage.tsx
 #: src/features/discussions/ArticleSide.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Article"
 msgstr "מאמר"
 
@@ -4441,6 +4640,10 @@ msgstr "כאנשים ומנויים של רשימה"
 #: src/features/conversation/messages/Extras.tsx
 msgid "As sent"
 msgstr "כפי שנשלח"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Ask customers first"
+msgstr "לשאול קודם את הלקוחות"
 
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Ask everyone to confirm again"
@@ -4713,6 +4916,11 @@ msgstr "עד 20 קטגוריות; משוב בקטגוריה שהוסרה עוב�
 msgid "At most 20 conditions."
 msgstr "עד 20 תנאים."
 
+#: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "At most 20 proactive messages. Delete one to add another."
+msgstr "עד 20 הודעות יזומות. יש למחוק אחת כדי להוסיף אחרת."
+
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "At most 200 characters."
 msgstr "עד 200 תווים."
@@ -4738,6 +4946,10 @@ msgstr "עד 50 שדות. ערכי שדה שנמחק מתנקים מכל השי�
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "At most 50 fields. Contacts keep a deleted field's values as plain attributes."
 msgstr "עד 50 שדות. אנשי קשר שומרים את ערכי השדה שנמחק כמאפיינים רגילים."
+
+#: src/features/settings/products/TextLanguages.tsx
+msgid "At most 50 languages."
+msgstr "50 שפות לכל היותר."
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "At most 50 members; one without access to the inbox is passed over."
@@ -4778,10 +4990,13 @@ msgstr "צירוף קובץ"
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/Tools.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Attach files"
 msgstr "צירוף קבצים"
 
+#: src/features/conversation/composer/MacroPreview.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/Attachments.tsx
 msgid "Attachments"
 msgstr "קבצים מצורפים"
@@ -4957,6 +5172,10 @@ msgstr "רע, מתחת לאפס"
 msgid "Bcc"
 msgstr "עותק מוסתר"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Be friendly and brief. Hand over every question about refunds."
+msgstr "היה ידידותי ותמציתי. העבר כל שאלה על החזר כספי."
+
 #: src/features/status/text.ts
 msgid "Beat"
 msgstr "אות"
@@ -4988,6 +5207,10 @@ msgstr "לפני שמתחברים"
 #: src/features/broadcasts/DraftParts.tsx
 msgid "Before you send"
 msgstr "לפני השליחה"
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Being read"
+msgstr "בקריאה"
 
 #: src/features/settings/products/ProductChoice.tsx
 msgid "Belongs to {product}?"
@@ -5213,6 +5436,7 @@ msgstr "הביאו את ההיסטוריה של תיבת דואר או מערכ�
 #: src/features/broadcasts/BroadcastRoute.tsx
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/sending/Blocked.tsx
 #: src/features/inbox/filters/useChoices.ts
 msgid "Broadcast"
@@ -5261,6 +5485,10 @@ msgstr "שליחות המוניות דורשות אישור"
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Broadcasts skip these addresses. {0}"
 msgstr "שליחות המוניות מדלגות על הכתובות האלה. {0}"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Broadcasts that used it keep their copy."
+msgstr "שליחות המוניות שהשתמשו בו שומרות את העותק שלהן."
 
 #. placeholder {0}: broken.product.inbox.name
 #: src/features/broadcasts/sending/SendersPage.tsx
@@ -5313,6 +5541,7 @@ msgid "By label"
 msgstr "לפי תווית"
 
 #: src/features/broadcasts/ReportParts.tsx
+#: src/features/settings/ai/AgentCards.tsx
 msgid "By language"
 msgstr "לפי שפה"
 
@@ -5391,6 +5620,7 @@ msgstr "יכול לשלוח"
 #: src/components/SubmitRow.tsx
 #: src/features/account/ConnectPage.tsx
 #: src/features/auth/CreateWorkspace.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/merge/ContactMergePage.tsx
 #: src/features/conversation/composer/EditButtons.tsx
 #: src/features/conversation/composer/MacroPreview.tsx
@@ -5400,6 +5630,7 @@ msgstr "יכול לשלוח"
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/docs/FromConversation.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/team/RemoveMember.tsx
@@ -5563,6 +5794,10 @@ msgstr "שינוי קצב"
 msgid "Change that forwarding to the address below, so the mail of {address} reaches Yuva instead of {provider}."
 msgstr "שנה את ההעברה הזאת לכתובת שלמטה, כדי שהדואר של {address} יגיע ל-Yuva במקום ל-{provider}."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Change the budget"
+msgstr "שינוי התקציב"
+
 #: src/features/status/ComponentRow.tsx
 msgid "Change the state of {name}"
 msgstr "שינוי המצב של {name}"
@@ -5690,6 +5925,7 @@ msgstr "מפתח ערוץ"
 msgid "Channel that cannot send"
 msgstr "ערוץ שאינו יכול לשלוח"
 
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Channels"
@@ -5703,6 +5939,7 @@ msgstr "ערוצים ותיבות דואר"
 msgid "Channels by product"
 msgstr "ערוצים לפי מוצר"
 
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Chart"
 msgstr "תרשים"
@@ -5759,6 +5996,10 @@ msgstr "בדיקת DNS והתחלת חתימה"
 msgid "Check every"
 msgstr "בדיקה כל"
 
+#: src/features/settings/ai/text.ts
+msgid "Check it against the sources"
+msgstr "השוואה למקורות"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Check now"
 msgstr "בדיקה עכשיו"
@@ -5774,6 +6015,11 @@ msgstr "בדוק שאף מסנן או כלל מנהל אינו חוסם העבר
 #: src/features/migrations/Probe.tsx
 msgid "Check that the forwarding address is exactly the one above."
 msgstr "בדוק שכתובת ההעברה היא בדיוק זו שלמעלה."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Check the connection"
+msgstr "לבדיקת מצב החיבור"
 
 #: src/components/SettingsCard.tsx
 #: src/features/settings/rules/ruleError.ts
@@ -5924,6 +6170,10 @@ msgstr "בחרו מי משיב לשיחות של המוצר הזה, או הזמ�
 msgid "Chosen when mapping"
 msgstr "נבחר בעת המיפוי"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Claude workspace ID"
+msgstr "מזהה סביבת העבודה ב-Claude"
+
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
 #: src/features/contact/PersonField.tsx
@@ -5984,6 +6234,14 @@ msgstr "לחץ"
 msgid "Clicked"
 msgstr "לחצו"
 
+#: src/features/broadcasts/audience.ts
+msgid "Clicked a broadcast"
+msgstr "לחיצה בשליחה המונית"
+
+#: src/features/broadcasts/audience.ts
+msgid "clicked a link"
+msgstr "לחצו על קישור"
+
 #: src/features/broadcasts/LinkOverlay.tsx
 msgid "Clicks on the design"
 msgstr "הקלקות על העיצוב"
@@ -6009,14 +6267,18 @@ msgstr "השעון משתנה ב-{date}; השעות נשארות {start}–{end}
 #: src/components/BulkFailures.tsx
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
+#: src/features/conversation/composer/InternalArticle.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
 msgid "Close"
 msgstr "סגירה"
@@ -6131,6 +6393,7 @@ msgstr "אספו רעיונות"
 
 #: src/features/settings/ColorField.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Color"
 msgstr "צבע"
 
@@ -6236,6 +6499,7 @@ msgstr "הרכיב נמחק"
 msgid "Components"
 msgstr "רכיבים"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/TriggerFields.tsx
 #: src/features/settings/rules/ConditionRow.tsx
 msgid "Condition"
@@ -6301,6 +6565,7 @@ msgstr "אישר את הכתובת שלו"
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/Frame.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 msgid "Connect"
 msgstr "חיבור"
@@ -6337,6 +6602,16 @@ msgstr "Connect a tracker"
 msgid "Connect an assistant"
 msgstr "חיבור עוזר"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Connect Claude or OpenAI"
+msgstr "חיבור Claude או OpenAI"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TryIt.tsx
+msgid "Connect Claude or OpenAI first."
+msgstr "חברו קודם את Claude או OpenAI."
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Connect GitHub or Linear to create and link issues from feedback and ideas."
 msgstr "Connect GitHub or Linear to create and link issues from feedback and ideas."
@@ -6359,6 +6634,7 @@ msgstr "Connect, change and disconnect GitHub and Linear trackers"
 
 #: src/features/account/ConnectPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/slack/SlackPage.tsx
@@ -6490,6 +6766,10 @@ msgstr "תוכן"
 msgid "Continue"
 msgstr "המשך"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Continue only if you just started this sign-in on this device. If you did not, deny it: another app may be posing as this one."
+msgstr "המשיכו רק אם התחלתם עכשיו את ההתחברות הזו במכשיר הזה. אם לא, דחו אותה: ייתכן שאפליקציה אחרת מתחזה לזו."
+
 #: src/features/migrations/SignInStep.tsx
 msgid "Continue the migration"
 msgstr "המשך בהעברה"
@@ -6503,6 +6783,7 @@ msgstr "המשך עם הדואר החדש יותר"
 msgid "Continue with your organisation's sign-in"
 msgstr "Continue with your organisation's sign-in"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/settings/rules/TryPast.tsx
 msgid "Conversation"
@@ -6548,6 +6829,7 @@ msgstr "שיחה לניסיון"
 #: src/features/inbox/InboxPage.tsx
 #: src/features/migrations/DoneStep.tsx
 #: src/features/migrations/ReviewStep.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/summary/Changes.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/WhyFirstReply.tsx
@@ -6596,6 +6878,10 @@ msgstr "שיחות שאיש לא כתב בהן אחרי הייבוא יימחק�
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "Conversations over target"
 msgstr "שיחות מעל היעד"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Conversations started: {started}"
+msgstr "שיחות שהתחילו: {started}"
 
 #: src/features/settings/inbox/PolicyPage.tsx
 msgid "Conversations that follow it lose their reply-time targets unless another policy matches them."
@@ -6706,6 +6992,15 @@ msgstr "מעתיק את {provider}"
 msgid "Copying continues where it stopped once it is connected again."
 msgstr "ההעתקה תמשיך מהמקום שבו נעצרה כשהחיבור יחזור."
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Cost"
+msgstr "עלות"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
+msgstr "העלות מוערכת לשלוש תשובות בשיחה, לפי היקף הידע של תיבת הדואר והשפה שלה."
+
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
 msgstr "לא ניתן היה לשלוח"
@@ -6776,6 +7071,10 @@ msgstr "Counts when a subscription becomes confirmed, not when it is still waiti
 #: src/features/public/CreatePage.tsx
 msgid "Create"
 msgstr "יצירה"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Create a key at {name}"
+msgstr "יצירת מפתח ב-{name}"
 
 #: src/features/settings/products/Dkim.tsx
 msgid "Create a key when your SMTP provider cannot sign with your domain or leaves the unsubscribe headers unsigned. Only the DNS record is shown; the private key never leaves the server."
@@ -6919,6 +7218,10 @@ msgstr "יצר/ה ייצוא של נתוני ניתוח"
 msgid "Created an export of a contact's data"
 msgstr "יצר/ה ייצוא של נתוני איש קשר"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Created an export of conversations"
+msgstr "יצר/ה ייצוא של שיחות"
+
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "נוצר על ידי"
@@ -6996,6 +7299,7 @@ msgstr "לקוח"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "לקוחות"
 
@@ -7007,9 +7311,17 @@ msgstr "הלקוחות עדיין לא רואים זאת."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "הלקוחות מקבלים את מה שהם כותבים, בלי שמישהו בודק זאת קודם."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Customers may be told"
+msgstr "מותר לספר ללקוחות"
+
 #: src/features/overview/Todo.tsx
 msgid "Customers read about outages there once it is"
 msgstr "לקוחות קוראים שם על תקלות ברגע שהדף פעיל"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers see it beside the agent’s messages, marked as AI."
+msgstr "הלקוחות רואים אותו לצד הודעות הסוכן, עם סימון AI."
 
 #: src/features/status/MonitorForm.tsx
 msgid "Customers see it on the page at once."
@@ -7027,10 +7339,22 @@ msgstr "הלקוחות רואים את המצבים האלה בעמוד. ניט�
 msgid "Customers see this name in the chat, in your apps and on e-mails."
 msgstr "הלקוחות רואים את השם הזה בצ׳אט, באפליקציות שלך ובאימיילים."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Customers whose language is not listed read the text above."
+msgstr "לקוחות ששפתם אינה ברשימה קוראים את הטקסט שלמעלה."
+
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "לקוחות כותבים בצ׳אט, באפליקציה או במייל; דירוגים, שיוך ו-SLA פועלים כאן."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
+msgstr "הודעות לקוחות יכולות לנצל חמישית מהתקציב, {share}, ביום; היום נוצלו {today}."
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Customers’ messages used up today’s share of {share}, so they get no AI answer until {until}. What members start goes on."
+msgstr "הודעות לקוחות ניצלו את החלק היומי, {share}, ולכן אין להן תשובת AI עד {until}. מה שחברי הצוות מתחילים ממשיך."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Daily limit"
@@ -7144,6 +7468,10 @@ msgstr "Default target"
 msgid "Degraded performance"
 msgstr "ביצועים מופחתים"
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Delay: {delay}"
+msgstr "השהיה: {delay}"
+
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/ProductSettingsPage.tsx
 msgid "Delegates"
@@ -7156,6 +7484,7 @@ msgstr "נציגים"
 #: src/features/broadcasts/DeleteBroadcasts.tsx
 #: src/features/broadcasts/lists/SubscriberBulk.tsx
 #: src/features/broadcasts/lists/SubscriberSheet.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
@@ -7171,15 +7500,19 @@ msgstr "נציגים"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RulePage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/ComponentRow.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/MonitorPage.tsx
@@ -7187,9 +7520,14 @@ msgstr "נציגים"
 msgid "Delete"
 msgstr "מחיקה"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/useDeletion.tsx
 msgid "Delete “{name}”?"
 msgstr "למחוק את „{name}”?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete “{title}”?"
+msgstr "למחוק את \"{title}\"?"
 
 #. placeholder {0}: list.name
 #: src/features/broadcasts/lists/ListSettings.tsx
@@ -7200,6 +7538,7 @@ msgstr "למחוק את {0}?"
 #: src/features/public/DeletePart.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/DeleteProduct.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/team/TeamPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -7389,6 +7728,15 @@ msgstr "למחוק את האנשים שנבחרו ({n})?"
 msgid "Delete the selected subscriptions ({n})?"
 msgstr "למחוק את המנויים שנבחרו ({n})?"
 
+#. placeholder {0}: tag.name
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Delete the tag {0}?"
+msgstr "למחוק את התגית {0}?"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Delete the text"
+msgstr "מחיקת הטקסט"
+
 #: src/features/inbox/views/useViewActions.tsx
 msgid "Delete the view {name}?"
 msgstr "למחוק את התצוגה {name}?"
@@ -7471,9 +7819,11 @@ msgstr "למחוק את תיבות הדואר האישיות שלכם ב-{name}?
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
@@ -7501,6 +7851,10 @@ msgstr "שיחה נמחקה לצמיתות"
 msgid "Deleted a DKIM key"
 msgstr "מחק/ה מפתח DKIM"
 
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Deleted an export of conversations"
+msgstr "מחק/ה ייצוא של שיחות"
+
 #: src/features/conversation/trashFacts.ts
 msgid "Deleted by {who} on {date}"
 msgstr "נמחקה על ידי {who} ב-{date}"
@@ -7519,6 +7873,7 @@ msgstr "תימחק לצמיתות ב-{until}"
 
 #: src/features/reports/WhyFirstReply.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Deleted inbox"
 msgstr "תיבת דואר שנמחקה"
 
@@ -7615,6 +7970,7 @@ msgid "Density"
 msgstr "צפיפות"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Deny"
 msgstr "דחייה"
 
@@ -7676,6 +8032,7 @@ msgstr "מפתחים"
 #: src/features/conversation/details/Device.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/messages/FeedbackMessage.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Device"
 msgstr "מכשיר"
 
@@ -7826,6 +8183,10 @@ msgstr "ה-DNS עדיין לא עונה עם המפתח הזה בשם שלמעל
 msgid "Do not send"
 msgstr "לא לשלוח"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Do not write secrets here: a customer could get the agent to repeat them."
+msgstr "אל תכתבו כאן סודות: לקוח עלול לגרום לסוכן לחזור עליהם."
+
 #: src/app/places.ts
 #: src/features/docs/DiscussionPage.tsx
 #: src/features/docs/DocPage.tsx
@@ -7916,6 +8277,7 @@ msgid "Down since {since}"
 msgstr "מושבת מאז {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "הורדה"
 
@@ -7946,6 +8308,10 @@ msgstr "הורדת השורות שדולגו"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Downloaded an export of a contact's data"
 msgstr "הוריד/ה ייצוא של נתוני איש קשר"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Downloaded an export of conversations"
+msgstr "הוריד/ה ייצוא של שיחות"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
@@ -7983,12 +8349,18 @@ msgstr "הטיוטה נשמרה"
 msgid "Draft text"
 msgstr "טקסט הטיוטה"
 
+#: src/features/conversation/composer/Tools.tsx
+#: src/features/conversation/useActions.ts
+msgid "Draft with AI"
+msgstr "טיוטה עם AI"
+
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 #: src/features/inbox/DraftList.tsx
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 #: src/features/inbox/viewNames.ts
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Drafts"
 msgstr "טיוטות"
@@ -8025,6 +8397,10 @@ msgstr "גררו שורה בידית שלה, או השתמשו בתפריט של
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Drag a row by its handle, or use its menu; the switch turns a rule on or off at once. At most 100."
 msgstr "גררו שורה בידית שלה, או השתמשו בתפריט שלה; המתג מפעיל או מכבה כלל מיד. עד 100."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Drag a row by its handle, or use its menu. When several fit a page, the first one whose time has passed shows."
+msgstr "גררו שורה בידית שלה, או השתמשו בתפריט שלה. כשכמה הודעות מתאימות לדף, מוצגת הראשונה שהזמן שלה עבר."
 
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Drop files here. <0>/</0> saved replies and macros. <1>{sendKeys}</1> sends."
@@ -8151,6 +8527,14 @@ msgstr "מנויי דוא״ל"
 msgid "E-mail subscribers are off"
 msgstr "מנויי הדוא״ל כבויים"
 
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "E-mail transcript"
+msgstr "שליחת תמליל באימייל"
+
+#: src/features/conversation/useActions.ts
+msgid "E-mail transcript…"
+msgstr "שליחת תמליל באימייל…"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "E-mail view"
 msgstr "תצוגת אימייל"
@@ -8190,6 +8574,10 @@ msgstr "כל נקודה היא חבר צוות: ימינה יותר פירושו
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "כל אחת נכנסת לערוץ האימייל של תיבת הדואר שלה עבור הכתובת שלה, ואם אין, לערוץ האימייל הוותיק ביותר של אותה תיבה, כך שתשובות מגיעות ללקוח. תיבת דואר בלי ערוץ אימייל שומרת אותן כהיסטוריה בלבד."
+
+#: src/features/settings/ai/AiPage.tsx
+msgid "Each inbox has an agent of its own, which answers only from that inbox’s knowledge."
+msgstr "לכל תיבת דואר סוכן משלה, שעונה רק מתוך הידע של אותה תיבה."
 
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Each key works with the permissions and products chosen when it was made."
@@ -8263,6 +8651,11 @@ msgstr "מיילים קודמים שכל מי שכאן כבר קיבל מצור�
 msgid "Earlier thread"
 msgstr "שרשור קודם"
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Economy"
+msgstr "חסכוני"
+
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/conversation/header/Header.tsx
@@ -8276,8 +8669,10 @@ msgstr "שרשור קודם"
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/setup/AddChannelPage.tsx
 #: src/features/status/ComponentRow.tsx
@@ -8287,7 +8682,9 @@ msgstr "עריכה"
 
 #. placeholder {0}: l.name
 #. placeholder {0}: r.title
+#. placeholder {0}: x.name
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Edit {0}"
 msgstr "עריכת {0}"
@@ -8295,6 +8692,7 @@ msgstr "עריכת {0}"
 #: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Edit {name}"
 msgstr "עריכת {name}"
 
@@ -8456,9 +8854,17 @@ msgstr "הזינו שם מארח או כתובת IP."
 msgid "Enter a host name or IP address."
 msgstr "הזן שם מארח או כתובת IP."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Enter a name."
+msgstr "הזינו שם."
+
 #: src/features/settings/products/Attachments.tsx
 msgid "Enter a size in MB, such as 10."
 msgstr "הזינו גודל ב-MB, למשל 10."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Enter a title of at least 3 characters."
+msgstr "הזינו כותרת של 3 תווים לפחות."
 
 #: src/features/migrations/TokenStep.tsx
 msgid "Enter a token again only to change it."
@@ -8517,6 +8923,10 @@ msgstr "הזינו קודם את הגרסה ב-Google Play, או השאירו ר
 msgid "Enter whole days from 1 to 36,500."
 msgstr "הזינו מספר שלם של ימים בין 1 ל-36,500."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Enter whole dollars from {least} to {most}."
+msgstr "הזינו סכום שלם בדולרים מ-{least} עד {most}."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Entity ID"
 msgstr "Entity ID"
@@ -8532,6 +8942,11 @@ msgstr "רשומה: {entry}"
 #: src/features/settings/products/Push.tsx
 msgid "Environment"
 msgstr "סביבה"
+
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "European Union"
+msgstr "האיחוד האירופי"
 
 #: src/features/settings/rules/RuleParts.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -8618,8 +9033,8 @@ msgstr "לכל דיון פתוח יש תשובה."
 
 #: src/features/account/SessionsBox.tsx
 #: src/features/settings/you/Sessions.tsx
-msgid "Every other browser and device is signed out. This one stays signed in."
-msgstr "כל שאר הדפדפנים והמכשירים ינותקו. המכשיר הזה יישאר מחובר."
+msgid "Every other browser and device is signed out, and so are your signed-in apps in every workspace. This one stays signed in."
+msgstr "כל שאר הדפדפנים והמכשירים מנותקים, וכך גם האפליקציות שלכם בכל סביבות העבודה. המכשיר הזה נשאר מחובר."
 
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Every permission except those that must be chosen: deleting for good, sending broadcasts, the audit log."
@@ -8657,6 +9072,7 @@ msgstr "בכל שנה"
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Everyone"
 msgstr "כולם"
 
@@ -8720,6 +9136,10 @@ msgstr "הפוסטים של כולם מתפרסמים מיד, חוץ מאלה ש
 msgid "Everything"
 msgstr "הכול"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Everything fits in one request"
+msgstr "הכול נכנס בבקשה אחת"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Everything in this workspace is deleted for every member, and its widgets, apps, e-mail addresses and API keys stop working immediately."
 msgstr "כל מה שבסביבת העבודה הזאת נמחק עבור כל חברי הצוות, והווידג׳טים, האפליקציות, כתובות האימייל ומפתחות ה-API שלה מפסיקים לעבוד מיד."
@@ -8765,6 +9185,7 @@ msgid "Expired {ends}"
 msgstr "פג {ends}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Expires {expires}"
 msgstr "בתוקף עד {expires}"
 
@@ -8774,6 +9195,7 @@ msgstr "תפוגה"
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Export"
 msgstr "ייצוא"
 
@@ -8784,6 +9206,11 @@ msgstr "ייצוא כל ההתאמות (CSV)"
 #: src/features/contact/ContactsPage.tsx
 msgid "Export all matching"
 msgstr "ייצוא כל ההתאמות"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Export conversations with their messages"
+msgstr "ייצוא שיחות עם ההודעות שלהן"
 
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/DataExportDialog.tsx
@@ -8810,6 +9237,11 @@ msgstr "ייצא/ה את רשומות ההסכמה של אנשי הקשר"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of the list {name}"
 msgstr "ייצא/ה את רשומות ההסכמה של הרשימה {name}"
+
+#: src/features/settings/pages.ts
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Exports"
+msgstr "ייצואים"
 
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "External id"
@@ -8948,6 +9380,18 @@ msgstr "קובץ"
 #: src/features/broadcasts/lists/import/Steps.tsx
 msgid "File and consent"
 msgstr "קובץ והסכמה"
+
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Files are deleted after 7 days, and sooner when a person, a conversation or a message is deleted for good."
+msgstr "הקבצים נמחקים אחרי 7 ימים, ומוקדם יותר אם אדם, שיחה או הודעה נמחקים לצמיתות."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files are still uploading. The editor stays open until they are done."
+msgstr "קבצים עדיין עולים. העורך נשאר פתוח עד שיסתיימו."
+
+#: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "Files can be added once the reply is saved: edit it."
+msgstr "אפשר להוסיף קבצים אחרי שהתשובה נשמרה: ערכו אותה."
 
 #: src/features/fields/RequiredFieldsDialog.tsx
 msgid "Fill in before closing"
@@ -9097,6 +9541,7 @@ msgstr "תשובה ראשונה"
 #: src/features/overview/ProductTable.tsx
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaConversations.tsx
 #: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
@@ -9144,6 +9589,7 @@ msgstr "חציון תשובה ראשונה"
 msgid "First rows of the file"
 msgstr "השורות הראשונות של הקובץ"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "נראה לראשונה"
@@ -9153,6 +9599,7 @@ msgid "First seen {since}"
 msgstr "נראה לראשונה {since}"
 
 #: src/features/broadcasts/Checklist.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/Queue.tsx
 #: src/features/broadcasts/sending/DomainTable.tsx
 #: src/features/broadcasts/sending/FixFirst.tsx
@@ -9321,6 +9768,10 @@ msgstr "ללא הגבלת זמן"
 msgid "Form"
 msgstr "טופס"
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "Format"
+msgstr "פורמט"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/FormatRow.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
@@ -9447,6 +9898,7 @@ msgstr "יום שישי"
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "מאת"
@@ -9478,6 +9930,10 @@ msgstr "מאיש קשר חסום"
 #: src/features/settings/products/ReplyFields.tsx
 msgid "From address (optional)"
 msgstr "כתובת שולח (אופציונלי)"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "From an AI draft"
+msgstr "מתוך טיוטת AI"
 
 #: src/features/migrations/parts.tsx
 msgid "From blocked contacts"
@@ -9683,14 +10139,24 @@ msgstr "Google שלחה קוד אישור"
 msgid "Google Takeout"
 msgstr "Google Takeout"
 
+#: src/features/broadcasts/audience.ts
+msgid "got it and clicked nothing"
+msgstr "קיבלו ולא לחצו על דבר"
+
 #: src/features/status/text.ts
 msgid "Grafana"
 msgstr "Grafana"
 
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/GreetingLanguages.tsx
 msgid "Greeting"
 msgstr "ברכה"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Greeting by language"
+msgstr "ברכה לפי שפה"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Greeting up to 500 characters."
@@ -9765,6 +10231,11 @@ msgstr "העבר להקצאה אוטומטית"
 msgid "Handed over"
 msgstr "הועברה"
 
+#: src/features/conversation/messages/Events.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Handed over to the team"
+msgstr "הועבר לצוות"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Handed the personal mailbox {inbox} to {next}"
 msgstr "תיבת הדואר האישית {inbox} הועברה אל {next}"
@@ -9780,6 +10251,10 @@ msgstr "כינוי"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "כינוי"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Handover text"
+msgstr "טקסט העברה"
 
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "has an attachment"
@@ -9875,6 +10350,7 @@ msgstr "מאמרי עזרה"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductParts.tsx
 #: src/features/public/kinds.ts
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Help center"
 msgstr "מרכז עזרה"
@@ -10025,6 +10501,10 @@ msgstr "שעות"
 msgid "Hours"
 msgstr "שעות פעילות"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How {name} handles data"
+msgstr "איך {name} מטפלת בנתונים"
+
 #: src/features/contact/merge/MergeResult.tsx
 msgid "How {name} looks after merging"
 msgstr "כך {name} נראה אחרי המיזוג"
@@ -10099,6 +10579,10 @@ msgstr "כך ההודעות שלו נראות"
 msgid "How late it may be"
 msgstr "כמה זמן מותר לאחר"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "How long {name} keeps it"
+msgstr "כמה זמן {name} שומרת אותם"
+
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "How long closed conversations, attachments and raw e-mails are kept. Only owners change this."
 msgstr "כמה זמן נשמרות שיחות סגורות, קבצים מצורפים והודעות דוא״ל גולמיות. רק בעלים משנים זאת."
@@ -10118,6 +10602,10 @@ msgstr "איך אנשים מהדומיינים המאומתים שלכם מתח�
 #: src/features/setup/ChannelFields.tsx
 msgid "How should replies go out?"
 msgstr "איך התשובות יוצאות?"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "How the agent should sound, and which topics it always hands over to the team."
+msgstr "איך הסוכן צריך להישמע, ואילו נושאים הוא תמיד מעביר לצוות."
 
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/ChatTab.tsx
@@ -10181,6 +10669,10 @@ msgstr "אני רוצה לקבל אימיילים על {listName} מ-{inboxName}
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "אני אענה"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "I’ve passed this to the team. A person will answer here."
+msgstr "העברתי את זה לצוות. אדם יענה לכם כאן."
 
 #: src/features/settings/products/FeedbackCategories.tsx
 msgid "Icon"
@@ -10377,6 +10869,10 @@ msgstr "היסטוריה מיובאת למעלה · חדש ב-Yuva למטה"
 msgid "Imported history removed"
 msgstr "ההיסטוריה המיובאת הוסרה"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Imported without tags, contact not visible to whoever started it"
+msgstr "יובא בלי תגיות, מי שהתחיל את הייבוא לא רואה את איש הקשר"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Importing"
 msgstr "מייבא"
@@ -10437,6 +10933,11 @@ msgstr "בעוד שעה"
 #: src/features/migrations/guides.ts
 msgid "In API permissions, add a permission: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. Add offline_access from Microsoft Graph too."
 msgstr "ב-API permissions, הוסף הרשאה: APIs my organization uses › Office 365 Exchange Online › Delegated permissions › IMAP.AccessAsUser.All. הוסף גם offline_access מ-Microsoft Graph."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "In business hours"
+msgstr "בשעות הפעילות"
 
 #: src/features/migrations/guides.ts
 msgid "In Certificates & secrets, add a new client secret and copy its Value, which is shown only once."
@@ -10617,6 +11118,7 @@ msgstr "ב-Zoho Mail, פתח Settings › Mail accounts › IMAP access והפע
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RuleParts.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Inbox"
 msgstr "תיבת דואר"
 
@@ -10625,6 +11127,7 @@ msgid "Inbox for {name}"
 msgstr "תיבת דואר של {name}"
 
 #: src/features/migrations/parts.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/inbox/InboxScope.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -10648,6 +11151,7 @@ msgid "Include attachments"
 msgstr "לכלול קבצים מצורפים"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Include internal notes"
 msgstr "לכלול הערות פנימיות"
 
@@ -10667,6 +11171,10 @@ msgstr "כולל את היום עד כה; הימים שמשווים אליהם �
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert a variable"
 msgstr "הוספת משתנה"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Insert text"
+msgstr "הוספת הטקסט"
 
 #: src/features/settings/inbox/replyVariables.tsx
 msgid "Insert variable"
@@ -10705,6 +11213,18 @@ msgstr "התקן את השרת ב-VS Code; הוא פותח את דף השרת, �
 #: src/features/conversation/messages/FeedbackMessage.tsx
 msgid "Installation"
 msgstr "התקנה"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Instructions"
+msgstr "הנחיות"
+
+#: src/features/conversation/composer/InsertMenu.tsx
+msgid "Internal"
+msgstr "פנימי"
+
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Internal article"
+msgstr "מאמר פנימי"
 
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Internal notes, drafts, labels and assignees are never forwarded."
@@ -10764,9 +11284,22 @@ msgstr "כתובת IP"
 msgid "is"
 msgstr "שווה ל"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "אחרי"
+
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "הוא אחד מ"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "לפני"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "ב-… הימים האחרונים"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10776,6 +11309,7 @@ msgstr "קטן מ"
 msgid "is more than"
 msgstr "גדול מ"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
 msgid "is none of"
 msgstr "אינו אחד מ"
@@ -10784,6 +11318,10 @@ msgstr "אינו אחד מ"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "אינו"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "לא ב-… הימים האחרונים"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -10824,6 +11362,14 @@ msgstr "הוא ביקש גם גישה שהתפקיד שלך כאן לא יכול
 msgid "It answers normally again"
 msgstr "הוא עונה שוב כרגיל"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can also sign out your other signed-in apps."
+msgstr "היא יכולה גם לנתק את שאר האפליקציות שהתחברתם אליהן."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "It can always see and change your name, photo, language, time zone, availability and notifications, and see your workspaces, signatures, sending addresses and signed-in apps."
+msgstr "היא תמיד יכולה לראות ולשנות את השם, התמונה, השפה, אזור הזמן, הזמינות וההתראות שלכם, ולראות את סביבות העבודה, החתימות, כתובות השליחה והאפליקציות שהתחברתם אליהן."
+
 #: src/features/oauth/Consent.tsx
 msgid "It can send e-mails and chat replies to customers as you, without review."
 msgstr "הוא יכול לשלוח ללקוחות אימיילים ותשובות בצ׳אט בשמכם, ללא בדיקה."
@@ -10860,6 +11406,10 @@ msgstr "הוא נשלח למנויים של הרשימות שבחרתם. מי ש
 msgid "It has no e-mail channel that can send, so people who sign up on a form wait unconfirmed and nobody gets a welcome mail."
 msgstr "אין לו ערוץ דוא״ל שיכול לשלוח, ולכן נרשמים דרך טופס ממתינים ללא אישור ואיש לא מקבל הודעת ברוכים הבאים."
 
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "It holds 10 files, the most allowed. Remove one to add another."
+msgstr "יש כאן 10 קבצים, המספר המרבי. הסירו אחד כדי להוסיף אחר."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "It is added at the end of the list and starts on."
 msgstr "הוא נוסף בסוף הרשימה ופועל."
@@ -10871,6 +11421,10 @@ msgstr "הוא נוסף בסוף הרשימה; העבירו אותו למעלה 
 #: src/features/settings/connections/AssistantSteps.tsx
 msgid "It is added for you in the current project. Add <0>--scope user</0> for every project, or <1>--scope project</1> to share it in <2>.mcp.json</2>."
 msgstr "הוא מתווסף בשבילך בפרויקט הנוכחי. הוסף <0>--scope user</0> לכל הפרויקטים, או <1>--scope project</1> כדי לשתף אותו ב-<2>.mcp.json</2>."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It is copied here. Renaming or deleting a saved audience changes no broadcast."
+msgstr "הוא מועתק לכאן. שינוי שם או מחיקה של קהל שמור לא משנים שום שליחה המונית."
 
 #: src/features/settings/inbox/MacroPage.tsx
 msgid "It is deleted for everyone. Replies sent with it and the changes it made stay in conversations."
@@ -10898,9 +11452,17 @@ msgstr "הוא כבוי ב-{offNames}; שם לא מתקבלים דירוגים."
 msgid "It is removed from every conversation."
 msgstr "הוא מוסר מכל שיחה."
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "It is taken off everyone and out of saved views. Rules that name it fail, and broadcasts whose audience names it are not sent until you change them."
+msgstr "היא תוסר מכל האנשים ומהתצוגות השמורות. כללים שמזכירים אותה ייכשלו, ודיוורים שהקהל שלהם מזכיר אותה לא יישלחו עד שתשנו אותם."
+
 #: src/features/conversation/actions.ts
 msgid "It is yours now"
 msgstr "זה שלך עכשיו"
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "It keeps the lists, conditions, rules and languages chosen here, for other broadcasts of this inbox."
+msgstr "הוא שומר את הרשימות, התנאים, הכללים והשפות שנבחרו כאן, לשליחות המוניות אחרות של התיבה הזאת."
 
 #: src/features/migrations/signInResults.ts
 msgid "It must end in the browser of the member who started it. Start it again here and finish it in this browser."
@@ -10909,6 +11471,10 @@ msgstr "הוא חייב להסתיים בדפדפן של חבר הצוות שה�
 #: src/features/broadcasts/lists/HostedPage.tsx
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "נדרשת רשימה ציבורית שאינה בארכיון, וערוץ שיכול לשלוח."
+
+#: src/features/settings/ai/text.ts
+msgid "It needs an account, a decision or an action."
+msgstr "נדרשים כאן חשבון, החלטה או פעולה."
 
 #: src/lib/errors.ts
 msgid "It no longer exists or you cannot see it."
@@ -11021,6 +11587,10 @@ msgstr "רשומת ההסכמה שלו נמחקת איתו. מכיוון שהו�
 msgid "Its history is deleted. Incidents that named it no longer do."
 msgstr "ההיסטוריה שלו נמחקת. אירועים שהזכירו אותו כבר לא מזכירים אותו."
 
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Its lists would be lost: this e-mail is not sent to lists."
+msgstr "הרשימות שלו יאבדו: הדוא״ל הזה לא נשלח לרשימות."
+
 #: src/features/settings/rules/RulePage.tsx
 msgid "Its log goes with it. What it already changed stays in conversations."
 msgstr "היומן שלו נמחק איתו. מה שכבר שינה נשאר בשיחות."
@@ -11105,6 +11675,7 @@ msgid "Keep everything"
 msgstr "לשמור הכול"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Keep mine"
 msgstr "להשאיר את שלי"
 
@@ -11127,6 +11698,10 @@ msgstr "שמירת השם בלבד"
 #: src/features/overview/Todo.tsx
 msgid "Keep the status page up to date until it is solved"
 msgstr "עדכנו את דף הסטטוס עד שהבעיה נפתרת"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Keep the text"
+msgstr "השארת הטקסט"
 
 #: src/features/migrations/UploadProgress.tsx
 msgid "Keep this page open. If the connection drops, the upload goes on when it is back; after a reload, pick the same file and only the missing parts are sent."
@@ -11204,6 +11779,11 @@ msgstr "בברכה,"
 #: src/features/contact/PeopleHead.tsx
 msgid "Kinds of people"
 msgstr "סוגי אנשים"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Knowledge"
+msgstr "ידע"
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "Known only from the receiving server’s results of the test mail."
@@ -11284,6 +11864,9 @@ msgstr "תוויות ממיינות שיחות לפי נושא; כללים, זמ
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/status/StatusSettings.tsx
 msgid "Language"
@@ -11372,6 +11955,7 @@ msgstr "6 החודשים האחרונים"
 msgid "Last 7 days"
 msgstr "7 הימים האחרונים"
 
+#: src/features/broadcasts/audience.ts
 #: src/features/settings/team/MembersPage.tsx
 msgid "Last active"
 msgstr "פעיל לאחרונה"
@@ -11385,6 +11969,7 @@ msgstr "פעילות אחרונה"
 msgid "Last change by {by}."
 msgstr "שינוי אחרון על ידי {by}."
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/SenderTab.tsx
 msgid "Last checked"
 msgstr "נבדק לאחרונה"
@@ -11405,6 +11990,10 @@ msgstr "נבדק לאחרונה {last}."
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Last day"
 msgstr "היום האחרון"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Last error ({at}): <0>{error}</0>"
+msgstr "השגיאה האחרונה ({at}): <0>{error}</0>"
 
 #: src/features/reports/period.ts
 msgid "Last month"
@@ -11480,6 +12069,7 @@ msgid "Last update"
 msgstr "עדכון אחרון"
 
 #: src/features/account/AppsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
@@ -11508,6 +12098,10 @@ msgstr "מאוחר יותר היום"
 #: src/features/inbox/filters/useChoices.ts
 msgid "Latest activity"
 msgstr "הפעילות האחרונה"
+
+#: src/features/conversation/details/useLinks.ts
+msgid "Latest page"
+msgstr "הדף האחרון"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
@@ -11585,6 +12179,10 @@ msgstr "אם נשאר ריק, כל תיבת דואר שאתם רואים."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Left empty, the key works until it is revoked."
 msgstr "אם נשאר ריק, המפתח פועל עד שהוא מבוטל."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Left empty, Yuva’s own text is used, in the customer’s language."
+msgstr "אם השדה ריק, נעשה שימוש בטקסט של Yuva בשפת הלקוח."
 
 #: src/features/status/ComponentForms.tsx
 msgid "Left off the public page and its overall state."
@@ -11739,6 +12337,10 @@ msgstr "קישור לרעיון"
 msgid "Link to an incident"
 msgstr "קשרו לאירוע"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Link to your privacy page"
+msgstr "קישור לדף הפרטיות שלכם"
+
 #: src/features/settings/you/SlackAccount.tsx
 msgid "Linked"
 msgstr "מקושר"
@@ -11797,6 +12399,10 @@ msgstr "רשימה"
 #: src/features/broadcasts/lists/ListSettings.tsx
 msgid "List archived"
 msgstr "הרשימה הועברה לארכיון"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "List at most 10 pages."
+msgstr "יש לרשום לכל היותר 10 דפים."
 
 #: src/features/settings/products/Attachments.tsx
 msgid "List at most 100 types."
@@ -11936,6 +12542,10 @@ msgstr "הארוך ביותר:"
 #: src/features/public/SummaryWaiting.tsx
 msgid "Look"
 msgstr "מראה"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Look at their version"
+msgstr "הצגת הגרסה שלהם"
 
 #: src/features/settings/team/useMemberStatus.ts
 msgid "Looking at a conversation"
@@ -12092,6 +12702,10 @@ msgstr "דואר אל <0>{address}</0> מגיע עכשיו לסביבת העבו
 #: src/lib/errors.ts
 msgid "Mail to this address bounced or was reported as spam, so it cannot be added."
 msgstr "דואר לכתובת הזאת הוחזר או דווח כספאם, ולכן אי אפשר להוסיף אותה."
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Mail to this address bounced or was reported as spam, so the transcript was not sent."
+msgstr "אימייל לכתובת הזו חזר או דווח כספאם, ולכן התמליל לא נשלח."
 
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Mail to this domain lands in a shared inbox, so an owner or admin must approve it."
@@ -12362,6 +12976,7 @@ msgid "MCP only"
 msgstr "MCP בלבד"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "MCP only: the assistant tools of this workspace."
 msgstr "MCP בלבד: כלי העוזר של סביבת העבודה הזאת."
 
@@ -12551,6 +13166,7 @@ msgstr "Mert"
 #: src/features/compose/MailForm.tsx
 #: src/features/settings/products/AppUpdates.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/setup/SitePreview.tsx
 msgid "Message"
 msgstr "הודעה"
@@ -12558,6 +13174,10 @@ msgstr "הודעה"
 #: src/features/broadcasts/reviewText.ts
 msgid "Message block"
 msgstr "בלוק הודעה"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Message by language"
+msgstr "הודעה לפי שפה"
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Message for your admin"
@@ -12579,6 +13199,10 @@ msgstr "סוג הודעה"
 #: src/features/migrations/ReviewStep.tsx
 msgid "Messages"
 msgstr "הודעות"
+
+#: src/features/settings/inbox/SavedFiles.tsx
+msgid "Messages already sent keep their copy."
+msgstr "הודעות שכבר נשלחו שומרות את העותק שלהן."
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Messages and feedback"
@@ -12715,6 +13339,13 @@ msgstr "מחמיץ את היעד"
 msgid "Mobile app"
 msgstr "אפליקציית מובייל"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Model"
+msgstr "מודל"
+
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "בפיקוח"
@@ -12749,6 +13380,10 @@ msgstr "מוניטורים"
 #: src/features/settings/you/ReportMail.tsx
 msgid "Monthly"
 msgstr "חודשי"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "Monthly budget"
+msgstr "תקציב חודשי"
 
 #: src/features/reports/ReportFilters.tsx
 msgid "Months"
@@ -12954,6 +13589,7 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/broadcasts/DraftPage.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
 #: src/features/broadcasts/NewBroadcastDialog.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
@@ -12963,6 +13599,7 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
@@ -12970,12 +13607,14 @@ msgstr "הדוא״ל עם הכרטיס שלי לא הגיע; מתי הוא יג�
 #: src/features/settings/inbox/LabelsPage.tsx
 #: src/features/settings/inbox/MacroPage.tsx
 #: src/features/settings/inbox/MacrosPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/ClosedDays.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/FilterEditor.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
@@ -13014,6 +13653,10 @@ msgstr "שם ולוגו"
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Name and look"
 msgstr "שם ומראה"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Name and model"
+msgstr "שם ומודל"
 
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Name and photo"
@@ -13135,6 +13778,7 @@ msgstr "אף פעם לא בעלים; שנו את התפקיד של חבר צוו
 msgid "Never runs; keeps its place in the list."
 msgstr "אף פעם לא פועל; שומר על מקומו ברשימה."
 
+#: src/features/account/SignedInApps.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13358,6 +14002,11 @@ msgstr "הרשמות חדשות"
 msgid "New subscriptions a day"
 msgstr "הרשמות חדשות ביום"
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "New tag"
+msgstr "תגית חדשה"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "New team"
 msgstr "צוות חדש"
@@ -13490,6 +14139,7 @@ msgstr "בשלב הבא, בחר לאן הם הולכים."
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "לא"
@@ -13503,9 +14153,21 @@ msgstr "אין חשבון {provider} עם תת-הדומיין הזה. בדוק �
 msgid "No activity in this period"
 msgstr "אין פעילות בתקופה זו"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft came. Try again."
+msgstr "לא הגיעה טיוטת AI. כדאי לנסות שוב."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "No AI draft: {reason}"
+msgstr "אין טיוטת AI: {reason}"
+
 #: src/features/settings/connections/Deliveries.tsx
 msgid "no answer"
 msgstr "ללא תשובה"
+
+#: src/features/settings/ai/text.ts
+msgid "No answer from the provider"
+msgstr "אין תשובה מהספק"
 
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/DeveloperTab.tsx
@@ -13519,6 +14181,10 @@ msgstr "עדיין אין מפתחות API."
 #: src/features/migrations/signInResults.ts
 msgid "No API on this plan"
 msgstr "אין API בתוכנית הזאת"
+
+#: src/features/account/SignedInApps.tsx
+msgid "No app is signed in."
+msgstr "אין אפליקציה מחוברת."
 
 #: src/features/migrations/guides.ts
 msgid "No App passwords page? Your admin must allow 2-Step Verification and IMAP in the Google Admin console."
@@ -13539,6 +14205,10 @@ msgstr "אין דואר אוטומטי פתוח."
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "No blocked addresses"
 msgstr "אין כתובות חסומות"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "No broadcast of this inbox was sent with click tracking yet, so nobody’s clicks are known."
+msgstr "עדיין לא נשלחה מהתיבה הזאת שליחה המונית עם מעקב אחר לחיצות, ולכן לא ידועות לחיצות של איש."
 
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
@@ -13563,6 +14233,7 @@ msgid "No channels yet"
 msgstr "עדיין אין ערוצים"
 
 #: src/features/product/ProductAbout.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 msgid "No channels yet."
 msgstr "עדיין אין ערוצים."
 
@@ -13617,8 +14288,13 @@ msgid "No conversations"
 msgstr "אין שיחות"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "אין כאן שיחות."
+
+#: src/features/reports/HoursCard.tsx
+msgid "No conversations in this period"
+msgstr "אין שיחות בתקופה זו"
 
 #: src/features/docs/FromConversation.tsx
 msgid "No conversations to choose from."
@@ -13710,6 +14386,10 @@ msgstr "אין רשומה שמתאימה למסננים האלה."
 msgid "No events recorded."
 msgstr "לא נרשמו אירועים."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "No exports yet."
+msgstr "עדיין אין ייצואים."
+
 #: src/features/status/MonitorDays.tsx
 msgid "No failures"
 msgstr "אין כשלים"
@@ -13771,6 +14451,10 @@ msgstr "אין אירוע או תחזוקה פתוחים באף דף סטטוס.
 msgid "No incidents and no maintenance so far."
 msgstr "עד כה אין אירועים ואין תחזוקה."
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "No key is connected. An owner or admin connects Claude or OpenAI here."
+msgstr "לא מחובר מפתח. בעלים או מנהל מחברים כאן את Claude או OpenAI."
+
 #: src/features/migrations/MapStep.tsx
 msgid "No label"
 msgstr "ללא תווית"
@@ -13814,6 +14498,10 @@ msgstr "לא נבחרה רשימה"
 #: src/features/docs/DocsPage.tsx
 msgid "No locked discussions."
 msgstr "אין דיונים נעולים."
+
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "No longer available"
+msgstr "כבר לא זמין"
 
 #: src/features/migrations/text.ts
 msgid "No longer in the mailbox"
@@ -13888,6 +14576,10 @@ msgstr "עדיין אין תמונה"
 msgid "No policies yet. Conversations have no reply-time targets."
 msgstr "עדיין אין מדיניות. לשיחות אין יעדי זמן תשובה."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "No proactive messages yet"
+msgstr "אין עדיין הודעות יזומות"
+
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ללא מוצר"
@@ -13936,6 +14628,10 @@ msgstr "אין רשומה"
 msgid "No replies yet."
 msgstr "עדיין אין תשובות."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "No request starts that could pass it. A month is a calendar month in UTC."
+msgstr "לא מתחילה בקשה שעלולה לחרוג ממנו. חודש הוא חודש קלנדרי לפי UTC."
+
 #: src/features/reports/sla/SlaReport.tsx
 msgid "No response time targets in this period"
 msgstr "אין יעדי זמן תגובה בתקופה הזו"
@@ -13943,6 +14639,10 @@ msgstr "אין יעדי זמן תגובה בתקופה הזו"
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "אין הרצות ב-30 הימים האחרונים."
+
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "No saved audiences yet"
+msgstr "עדיין אין קהלים שמורים"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -13994,6 +14694,7 @@ msgstr "אין עדיין דף סטטוס. צרו אחד קודם בסעיף ס�
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/reports/sla/SlaConversations.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "ללא נושא"
 
@@ -14012,6 +14713,14 @@ msgstr "עדיין אין מנויים"
 #: src/features/migrations/ChooseStep.tsx
 msgid "No support address"
 msgstr "אין כתובת תמיכה"
+
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+#: src/features/settings/rules/ActionRow.tsx
+msgid "No tags yet"
+msgstr "עדיין אין תגיות"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "No target has started yet."
@@ -14217,6 +14926,7 @@ msgstr "עדיין אף אחד. אנשים מופיעים כשהם כותבים 
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/targets/TargetsDialog.tsx
 #: src/features/settings/products/SenderTab.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
@@ -14231,6 +14941,7 @@ msgstr "ללא (רק ממסרים מקומיים ושרתי בדיקה)"
 msgid "None waiting"
 msgstr "אין ממתינים"
 
+#: src/features/contact/PersonTags.tsx
 #: src/features/conversation/details/Labels.tsx
 msgid "None yet"
 msgstr "עדיין אין"
@@ -14242,6 +14953,10 @@ msgstr "רגיל"
 #: src/features/settings/products/Attachments.tsx
 msgid "Not a content type: {badList}. Use forms such as application/pdf or image/*."
 msgstr "לא סוג תוכן: {badList}. השתמשו בצורות כמו application/pdf או image/*."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Not a path: {wrong}. Start with / and leave out ? and #."
+msgstr "זה לא נתיב: {wrong}. יש להתחיל ב-/ ולהשמיט ? ו-#."
 
 #: src/features/settings/products/Install.tsx
 msgid "Not a secret: it is part of your web pages. Rotate it to stop old embeds from starting new chats."
@@ -14274,6 +14989,10 @@ msgstr "בכלל לא"
 #: src/features/broadcasts/sending/SendingSummary.tsx
 msgid "Not checked yet"
 msgstr "עדיין לא נבדק"
+
+#: src/features/broadcasts/Incomplete.tsx
+msgid "Not complete yet. Complete or remove it before you send."
+msgstr "עדיין לא שלם. השלימו או הסירו לפני השליחה."
 
 #: src/features/broadcasts/audience.ts
 msgid "Not confirmed yet"
@@ -14381,6 +15100,10 @@ msgstr "לא נשלח"
 msgid "Not set"
 msgstr "לא הוגדר"
 
+#: src/features/settings/ai/AiPage.tsx
+msgid "Not set up"
+msgstr "לא הוגדר"
+
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Not set yet, so Linear webhooks are refused."
 msgstr "Not set yet, so Linear webhooks are refused."
@@ -14429,6 +15152,7 @@ msgstr "לא הגיע אחרי דקה? בדוק בתיקיית הספאם או �
 msgid "Not tracked"
 msgstr "לא במעקב"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
 msgstr "לא עובד"
@@ -14505,8 +15229,10 @@ msgid "Nothing done yet"
 msgstr "עדיין לא נעשה דבר"
 
 #: src/app/CommandMenu.tsx
+#: src/features/contact/TagsDialog.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/PickDialog.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "Nothing found"
 msgstr "לא נמצא דבר"
 
@@ -14575,6 +15301,10 @@ msgstr "שום דבר לא הולך לאיבוד: כשזה ממשיך, ההעת�
 msgid "Nothing is sent or changed; this only shows what the macro would do."
 msgstr "שום דבר לא נשלח או משתנה; זה רק מראה מה המאקרו היה עושה."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Nothing is sent or stored. The cost counts towards the budget."
+msgstr "שום דבר לא נשלח ולא נשמר. העלות נספרת בתקציב."
+
 #: src/features/broadcasts/SendingBanner.tsx
 msgid "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
 msgstr "Nothing is sent while it is paused, but people who sign in are still counted, so nobody is missed."
@@ -14616,6 +15346,10 @@ msgstr "שום דבר לא מתאים לחיפוש שלך כאן."
 msgid "Nothing needs attention right now."
 msgstr "כרגע שום דבר לא דורש תשומת לב."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Nothing of a conversation goes to the provider until its customer has agreed."
+msgstr "שום דבר משיחה לא מגיע לספק לפני שהלקוח הסכים."
+
 #: src/features/status/MonitorForm.tsx
 msgid "Nothing opens by itself."
 msgstr "שום דבר לא נפתח מעצמו."
@@ -14631,6 +15365,14 @@ msgstr "עדיין לא נשלח דבר."
 #: src/features/notifications/NotificationsPage.tsx
 msgid "Nothing snoozed"
 msgstr "שום דבר לא הושהה"
+
+#: src/features/settings/ai/text.ts
+msgid "Nothing the agent knows answers this."
+msgstr "שום דבר שהסוכן יודע אינו עונה על כך."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Nothing to answer from yet"
+msgstr "עדיין אין ממה לענות"
 
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -14661,6 +15403,7 @@ msgid "Nothing was finished or rated in this period."
 msgstr "שום דבר לא הסתיים או דורג בתקופה הזו."
 
 #: src/features/reports/GroupTable.tsx
+#: src/features/reports/HoursCard.tsx
 #: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
@@ -14673,6 +15416,10 @@ msgstr "כאן לא נפתח, נענה או נסגר דבר. נסו תקופה �
 #: src/features/broadcasts/TriggeredReportBox.tsx
 msgid "Nothing was sent in this period."
 msgstr "לא נשלח דבר בתקופה הזו."
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Nothing would stay in this conversation. Choose a later message."
+msgstr "לא יישאר דבר בשיחה הזו. בחרו הודעה מאוחרת יותר."
 
 #: src/features/settings/you/SignaturePage.tsx
 msgid "Nothing. Replies from this product go out without a signature."
@@ -14811,6 +15558,7 @@ msgstr "כבוי"
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
 #: src/features/reports/sla/SlaAside.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
@@ -14861,6 +15609,10 @@ msgstr "כבוי: ההתראה רק אומרת שיש תשובה חדשה, בש�
 msgid "Off: your backend sends its own push from the message webhook, as before. On: Yuva pushes a reply to the contact's devices when the app is not connected."
 msgstr "כבוי: ה-backend שלכם שולח התראת Push משלו מה-webhook של ההודעה, כמו קודם. פעיל: Yuva שולחת את התשובה למכשירי איש הקשר כשהאפליקציה אינה מחוברת."
 
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Offer help on the pages you choose. The message shows next to the chat button."
+msgstr "הציעו עזרה בדפים שתבחרו. ההודעה מופיעה ליד כפתור הצ׳אט."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Offered on subscribe forms and the preference page. Private lists are filled by the team and the API."
 msgstr "מוצע בטפסי הרשמה ובדף ההעדפות. רשימות פרטיות מתמלאות על ידי הצוות וה-API."
@@ -14891,6 +15643,10 @@ msgstr "התאמה ישנה יותר"
 msgid "Older than the chosen range"
 msgstr "ישן מהטווח שנבחר"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Older than the customer’s last message"
+msgstr "ישנה יותר מההודעה האחרונה של הלקוח"
+
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Oldest first"
 msgstr "הישן ביותר קודם"
@@ -14900,6 +15656,7 @@ msgstr "הישן ביותר קודם"
 #: src/features/settings/connections/EndpointStatus.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -14964,6 +15721,7 @@ msgstr "ב-Windows וב-Linux השתמשו ב-Ctrl במקום ב-Command"
 msgid "On your phone’s lock screen"
 msgstr "במסך הנעילה של הטלפון"
 
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "On: {name}"
@@ -14985,6 +15743,10 @@ msgstr "לאחר החיבור, סוד ה-webhook מוצג פעם אחת."
 msgid "Once saved, {product}’s posts look like this in the channels"
 msgstr "לאחר השמירה, פוסטים של {product} ייראו כך בערוצים"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Once set up, it reads the published articles of this inbox’s help center and the texts you add. Customers see nothing of it."
+msgstr "לאחר ההגדרה הוא קורא את המאמרים שפורסמו במרכז העזרה של תיבת הדואר ואת הטקסטים שתוסיפו. הלקוחות לא רואים מזה דבר."
+
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Once you close this card the key is not shown again."
 msgstr "לאחר סגירת הכרטיס הזה המפתח לא יוצג שוב."
@@ -15001,6 +15763,10 @@ msgstr "קליק אחד, פקודה או ‎.vscode/mcp.json"
 msgid "One e-mail a month about what is new."
 msgstr "אימייל אחד בחודש על מה חדש."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "One export runs at a time, and at most 5 start in 24 hours."
+msgstr "ייצוא אחד רץ בכל פעם, ולכל היותר 5 מתחילים ב-24 שעות."
+
 #: src/features/broadcasts/PaceFields.tsx
 msgid "One mail every {every}"
 msgstr "הודעה אחת כל {every}"
@@ -15008,6 +15774,10 @@ msgstr "הודעה אחת כל {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "אחד מהם בפח האשפה או בספאם, הוא דוא״ל חדש שלא נשלח, או מסוג אחר. משוב ממוזג רק עם משוב."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
+msgstr "נתיב אחד בכל שורה, עד 10, למשל /pricing או /billing/*. הסימן * מייצג תווים כלשהם."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "One per line, 1 to 20. Only pages on these origins can use the widget."
@@ -15125,6 +15895,10 @@ msgstr "רק שיחות תחת מדיניות SLA נספרות כאן."
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
 msgstr "ניתן היה לבדוק רק DNS, לא איך שרתי הקבלה שופטים את הדואר."
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Only during business hours"
+msgstr "רק בשעות הפעילות"
 
 #: src/features/inbox/bulk/BulkFailures.tsx
 msgid "Only e-mail can go to a mail inbox"
@@ -15249,6 +16023,10 @@ msgstr "רק סכמה ושם מארח, כמו https://www.example.com."
 msgid "Only send during set hours"
 msgstr "שלח רק בשעות מסוימות"
 
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Only tags that exist in Settings under People tags are added."
+msgstr "נוספות רק תגיות שקיימות בהגדרות תחת תגיות של אנשים."
+
 #: src/features/setup/OwnerField.tsx
 msgid "Only that member reads it. You see only that it exists."
 msgstr "רק אותו חבר קורא אותה. אתם רואים רק שהיא קיימת."
@@ -15282,6 +16060,10 @@ msgstr "רק הצוות רואה את זה"
 msgid "Only these products"
 msgstr "רק המוצרים האלה"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Only this message"
+msgstr "רק ההודעה הזו"
+
 #: src/features/broadcasts/Recipients.tsx
 msgid "Only those who replied"
 msgstr "רק מי שהשיבו"
@@ -15302,6 +16084,10 @@ msgstr "רק אתם רואים אותן ומשתמשים בהן."
 msgid "only you see it"
 msgstr "רק אתם רואים אותו"
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "Only your team can read it. Insert text copies its words into the reply, where you can edit them."
+msgstr "רק הצוות שלך יכול לקרוא אותו. הוספת הטקסט מעתיקה את תוכנו לתשובה, ושם אפשר לערוך אותו."
+
 #: src/features/status/IncidentPage.tsx
 msgid "Only your team sees it, and it changes no component until you publish it."
 msgstr "רק הצוות שלכם רואה אותו, והוא לא משנה אף רכיב עד שתפרסמו אותו."
@@ -15321,6 +16107,7 @@ msgid "Only your team sees this"
 msgstr "רק הצוות שלכם רואה את זה"
 
 #: src/features/broadcasts/DraftPage.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Only your team sees this name."
 msgstr "רק הצוות שלכם רואה את השם הזה."
 
@@ -15577,6 +16364,10 @@ msgstr "פתיחת ההגדרות"
 msgid "Open the unanswered"
 msgstr "פתיחת אלה שלא נענו"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Open the whole text"
+msgstr "פתיחת הטקסט המלא"
+
 #: src/features/setup/InstallStep.tsx
 #: src/features/setup/SetupPreview.tsx
 msgid "open to anonymous visitors"
@@ -15812,6 +16603,10 @@ msgstr "מחוץ להן השליחה ממתינה וממשיכה כשהשעות 
 msgid "Outside them the product counts as closed."
 msgstr "מחוץ לשעות אלה המוצר נחשב סגור."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "Over 80% of this month’s budget is spent"
+msgstr "נוצלו יותר מ-80% מתקציב החודש"
+
 #: src/features/conversation/header/AssignList.tsx
 msgid "over cap"
 msgstr "מעל המגבלה"
@@ -15849,6 +16644,10 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "בעלים ומנהלים משנים מאקרו משותפים. אפשר להשתמש בו בכל שיחה."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "בעלים ומנהלים משנים הגדרה זו."
@@ -15905,6 +16704,7 @@ msgstr "הדף שבו הסכימו (אופציונלי)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "דפים"
 
@@ -15937,6 +16737,10 @@ msgstr "רכיבים"
 #: src/features/product/ProductParts.tsx
 msgid "Parts of this product"
 msgstr "רכיבי המוצר הזה"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Passages used"
+msgstr "הקטעים שבשימוש"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
@@ -16076,6 +16880,10 @@ msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list f
 msgstr "הושהה מעצמו: 5% או יותר מהדואר שנשלח הוחזר. בדוק ברשימה כתובות ישנות או שגויות לפני שתמשיך."
 
 #: src/lib/enums.ts
+msgid "Paused on its own: a rule uses an earlier broadcast that was deleted or finished more than 400 days ago, or a people tag that was deleted."
+msgstr "הושהה מעצמו. כלל משתמש בשליחה המונית קודמת שנמחקה או הסתיימה לפני יותר מ-400 ימים, או בתגית אנשים שנמחקה."
+
+#: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."
 msgstr "הושהה מעצמו: שרת ה-SMTP דחה את החשבון, את ההצפנה שלו או יותר מדי הודעות ברצף. בדוק את חשבון השליחות ההמוניות של הערוץ ואז המשך."
 
@@ -16122,6 +16930,7 @@ msgstr "הזמנות ממתינות"
 #: src/features/contact/PeopleTable.tsx
 #: src/features/overview/Sections.tsx
 #: src/features/product/ProductPage.tsx
+#: src/features/settings/inbox/PeopleTagsPage.tsx
 msgid "People"
 msgstr "People"
 
@@ -16165,6 +16974,21 @@ msgstr "People sign in with a code or a passkey again, and single sign-on stops 
 msgid "People subscribe on your site; broadcasts go to the list."
 msgstr "אנשים נרשמים באתר שלך; שליחות המוניות הולכות לרשימה."
 
+#: src/features/broadcasts/audience.ts
+#: src/features/broadcasts/lists/import/importText.ts
+#: src/features/broadcasts/RuleRow.tsx
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/PeopleFilter.tsx
+#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleTable.tsx
+#: src/features/contact/PersonTags.tsx
+#: src/features/contact/TagsDialog.tsx
+#: src/features/conversation/details/Person.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/pages.ts
+msgid "People tags"
+msgstr "תגיות של אנשים"
+
 #: src/features/settings/products/ChatFields.tsx
 msgid "People who are not signed in to your app can write without an identity token from your backend."
 msgstr "אנשים שאינם מחוברים לאפליקציה שלך יכולים לכתוב בלי אסימון זהות מצד השרת שלך."
@@ -16182,6 +17006,7 @@ msgid "People who sign up on a form confirm by clicking a link in a mail before 
 msgstr "אנשים שנרשמים בטופס מאשרים בלחיצה על קישור באימייל לפני שהם מנויים."
 
 #: src/features/settings/products/AppUpdates.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "People whose language is not listed here see this text: {other}."
 msgstr "אנשים ששפתם אינה מופיעה כאן רואים את הטקסט הזה: {other}."
 
@@ -16192,6 +17017,10 @@ msgstr "אנשים עם כתובות בדומיין הזה עדיין לא יכ�
 #: src/features/settings/products/AppUpdates.tsx
 msgid "People with an older version are locked out of the app until they update. Leave it empty to lock nobody out."
 msgstr "אנשים עם גרסה ישנה יותר לא יוכלו להשתמש באפליקציה עד שיעדכנו אותה. השאירו ריק כדי לא לחסום אף אחד."
+
+#: src/features/contact/PeopleFilterFields.tsx
+msgid "People with every tag you pick, at most {MAX_TAGS}"
+msgstr "אנשים עם כל התגיות שבחרתם, לכל היותר {MAX_TAGS}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "People with this domain stop signing in through your provider. Removing the last verified domain turns off required single sign-on."
@@ -16237,6 +17066,7 @@ msgstr "הרשאות"
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Person"
 msgstr "אדם"
 
@@ -16285,6 +17115,10 @@ msgstr "טלפון"
 #: src/features/settings/you/ProfileCards.tsx
 msgid "Photo"
 msgstr "תמונה"
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Pick a broadcast"
+msgstr "בחירת שליחה המונית"
 
 #: src/features/settings/rules/ActionRow.tsx
 msgid "Pick a canned reply"
@@ -16659,6 +17493,7 @@ msgid "Preferred: Yuva reads it again when the provider rotates its certificate.
 msgstr "מועדף: Yuva קורא אותו שוב כשהספק מחליף את התעודה שלו."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "מכין"
@@ -16757,6 +17592,10 @@ msgstr "העדיפות הוגדרה ל{level}"
 msgid "Priority: {priority}"
 msgstr "עדיפות: {priority}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Privacy"
+msgstr "פרטיות"
+
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/lists/ListsTable.tsx
@@ -16766,6 +17605,10 @@ msgstr "פרטי"
 #: src/features/broadcasts/ConditionRow.tsx
 msgid "pro, team"
 msgstr "pro, team"
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Proactive messages"
+msgstr "הודעות יזומות"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/PeopleTable.tsx
@@ -16856,6 +17699,10 @@ msgstr "התקדמות"
 msgid "Project"
 msgstr "פרויקט"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+msgid "Prompt version"
+msgstr "גרסת ההנחיות"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Protocol"
 msgstr "Protocol"
@@ -16889,10 +17736,11 @@ msgid "Proven with the DNS record on {when}."
 msgstr "הוכחה ברשומת DNS ב-{when}."
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/workspace/OidcForm.tsx
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Provider"
-msgstr "Provider"
+msgstr "ספק"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListFields.tsx
@@ -16938,6 +17786,10 @@ msgstr "פרסום אירוע"
 msgid "Publish and unpublish help center articles"
 msgstr "פרסום וביטול פרסום של מאמרים במרכז העזרה"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Publish articles in the help center, or add a text for the agent alone."
+msgstr "פרסמו מאמרים במרכז העזרה, או הוסיפו טקסט לסוכן בלבד."
+
 #: src/features/status/IncidentForm.tsx
 msgid "Publish now"
 msgstr "פרסום עכשיו"
@@ -16970,6 +17822,7 @@ msgstr "פרסום, תזמון וביטול פרסום של רשומות ב״מ�
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/usePageMenu.tsx
 #: src/features/public/writing/states.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentPage.tsx
 msgid "Published"
 msgstr "מפורסם"
@@ -17030,8 +17883,13 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "הציבו את שני האלמנטים האלה בתחתית כל דף. הקוראים מדרגים את הדף ושואלים שם, ואתם עונים כאן."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "שאלה"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Question back"
+msgstr "שאלת הבהרה"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Questions"
@@ -17170,6 +18028,10 @@ msgstr "קריאה"
 #: src/features/settings/connections/apiText.ts
 msgid "Read analytics properties and their numbers"
 msgstr "קריאת נכסי אנליטיקה והמספרים שלהם"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Read and answer conversations, write notes and edit contacts. It can also remove message content and, for owners and admins, delete contacts. It cannot change workspace settings."
+msgstr "קריאת שיחות ומענה עליהן, כתיבת הערות ועריכת אנשי קשר. היא יכולה גם להסיר תוכן של הודעות, ולבעלים ולמנהלים גם למחוק אנשי קשר. היא לא יכולה לשנות את הגדרות סביבת העבודה."
 
 #: src/features/settings/products/Delegates.tsx
 msgid "Read and send"
@@ -17319,6 +18181,8 @@ msgstr "קריאות, 30 ימים"
 #: src/features/broadcasts/sending/SendersPage.tsx
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
+#: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Ready"
 msgstr "מוכן"
 
@@ -17471,6 +18335,8 @@ msgid "Refused your mail on {date}"
 msgstr "דחה את הדואר שלך ב-{date}"
 
 #: src/features/migrations/TokenStep.tsx
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/setup/ChannelFields.tsx
 msgid "Region"
 msgstr "אזור"
@@ -17502,17 +18368,20 @@ msgid "Remote images can tell the sender that you opened the mail."
 msgstr "תמונות מרוחקות יכולות לומר לשולח שפתחת את האימייל."
 
 #: src/components/ListCard.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/broadcasts/Waiting.tsx
 #: src/features/conversation/composer/DesignChip.tsx
 #: src/features/conversation/messages/MessageItems.tsx
 #: src/features/conversation/useChanges.tsx
 #: src/features/public/OwnDomain.tsx
 #: src/features/settings/connections/WebhookPage.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/workspace/SsoPage.tsx
 #: src/features/settings/workspace/WorkspaceCards.tsx
@@ -17523,8 +18392,10 @@ msgstr "תמונות מרוחקות יכולות לומר לשולח שפתחת 
 msgid "Remove"
 msgstr "הסרה"
 
+#. placeholder {0}: language(lang)
 #. placeholder {0}: name(tag)
 #: src/features/settings/products/GeneralCards.tsx
+#: src/features/settings/products/TextLanguages.tsx
 msgid "Remove {0}"
 msgstr "הסרת {0}"
 
@@ -17561,8 +18432,10 @@ msgstr "הסרת {first}…"
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/conversation/composer/Attached.tsx
 #: src/features/conversation/composer/MacroChips.tsx
+#: src/features/conversation/composer/SavedFileChips.tsx
 #: src/features/migrations/Mapping.tsx
 #: src/features/public/Languages.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}"
@@ -17572,6 +18445,7 @@ msgstr "הסרת {name}"
 msgid "Remove {name} from the workspace?"
 msgstr "להסיר את {name} מסביבת העבודה?"
 
+#: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "Remove {name}?"
@@ -17646,6 +18520,14 @@ msgstr "הסרת היסטוריה מיובאת"
 msgid "Remove imported history?"
 msgstr "להסיר היסטוריה מיובאת?"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Remove its text"
+msgstr "הסרת הטקסט שלה"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove key"
+msgstr "הסרת המפתח"
+
 #: src/features/conversation/composer/MacroChips.tsx
 msgid "Remove label {labelName}"
 msgstr "הסרת התווית {labelName}"
@@ -17655,6 +18537,19 @@ msgstr "הסרת התווית {labelName}"
 #: src/features/settings/rules/text.ts
 msgid "Remove labels"
 msgstr "הסרת תוויות"
+
+#: src/features/conversation/messages/RuleText.tsx
+#: src/features/settings/rules/text.ts
+msgid "Remove people tags"
+msgstr "הסרת תגיות מהאדם"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Remove tag"
+msgstr "הסרת תגית"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Remove the {name} key?"
+msgstr "להסיר את המפתח של {name}?"
 
 #: src/features/settings/products/Push.tsx
 msgid "Remove the APNs key?"
@@ -17735,6 +18630,7 @@ msgstr "הסרת הערך הזה"
 msgid "Remove Yuva's access in Microsoft"
 msgstr "הסרת הגישה של Yuva ב-Microsoft"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 #: src/features/settings/you/AddressesPage.tsx
 #: src/features/settings/you/Passkeys.tsx
@@ -17807,6 +18703,7 @@ msgstr "מסיר היסטוריה מיובאת"
 msgid "Removing imported history…"
 msgstr "מסיר היסטוריה מיובאת…"
 
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/status/Components.tsx
 msgid "Rename"
@@ -17837,15 +18734,18 @@ msgstr "פתיחה מחדש"
 msgid "Reopened"
 msgstr "נפתחה מחדש"
 
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/products/Push.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "החלפה"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the API key"
-msgstr "Replace the API key"
+msgstr "החלפת מפתח ה-API"
 
 #: src/features/settings/connections/IssueTrackersPage.tsx
 msgid "Replace the token"
@@ -18019,6 +18919,10 @@ msgstr "מענה לשליחה המונית"
 #: src/features/linked/ReplyDialog.tsx
 msgid "Reply to everyone"
 msgstr "מענה לכולם"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Reply to thanks"
+msgstr "תגובה לתודה"
 
 #: src/features/discussions/Composer.tsx
 msgid "Reply to the discussion instead"
@@ -18272,6 +19176,10 @@ msgstr "ניסיון חוזר עכשיו"
 msgid "Returning you to {host}…"
 msgstr "מחזיר אותך אל {host}…"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Returning you to the app…"
+msgstr "מחזירים אתכם לאפליקציה…"
+
 #: src/features/oauth/Consent.tsx
 msgid "Returns you to"
 msgstr "מחזיר אותך אל"
@@ -18461,6 +19369,7 @@ msgstr "לפי תור"
 msgid "Row actions"
 msgstr "פעולות שורה"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
 msgstr "כלל {rule}"
@@ -18569,6 +19478,7 @@ msgstr "יום שבת"
 
 #: src/components/SaveForm.tsx
 #: src/components/SettingsCard.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
 #: src/features/broadcasts/SendingDialogs.tsx
 #: src/features/contact/EditPersonDialog.tsx
@@ -18579,6 +19489,7 @@ msgstr "יום שבת"
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/MonitorForm.tsx
@@ -18642,6 +19553,11 @@ msgstr "שמרו תשובות שאתם כותבים הרבה, ואז הכניס�
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "שמרו את התשובות שאתם כותבים הרבה; נציגים מוסיפים אותן בעורך עם / והקיצור."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Save this audience"
+msgstr "שמירת הקהל הזה"
+
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/PeopleNav.tsx
 #: src/features/contact/SaveViewDialog.tsx
@@ -18649,6 +19565,7 @@ msgid "Save this filter"
 msgstr "שמירת המסנן הזה"
 
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
@@ -18820,6 +19737,7 @@ msgstr "SDK"
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
+#: src/features/settings/ai/AiPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "חיפוש"
@@ -18874,6 +19792,7 @@ msgstr "חיפוש חיבורים"
 #: src/features/inbox/ListHead.tsx
 #: src/features/inbox/Search.tsx
 #: src/features/linked/LinkPicker.tsx
+#: src/features/settings/ai/TryIt.tsx
 msgid "Search conversations"
 msgstr "חיפוש שיחות"
 
@@ -18961,6 +19880,7 @@ msgstr "חיפוש או מעבר אל…"
 #: src/features/contact/ContactsPage.tsx
 #: src/features/contact/MergeDialog.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "Search people"
 msgstr "חיפוש אנשים"
 
@@ -19006,6 +19926,10 @@ msgstr "חיפוש נושא או אדם"
 msgid "Search subscribers"
 msgstr "חיפוש מנויים"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Search tags"
+msgstr "חיפוש תגיות"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "Search teams"
 msgstr "חיפוש צוותים"
@@ -19035,6 +19959,10 @@ msgstr "מחפש…"
 #: src/features/migrations/TokenStep.tsx
 msgid "Second secret"
 msgstr "סוד שני"
+
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Seconds on the page before it shows"
+msgstr "שניות בדף לפני ההצגה"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Seconds, 1 to 30."
@@ -19069,6 +19997,10 @@ msgstr "הצגת מנויים"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "הצגת היומן"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "See what the agent would answer a customer from what it knows now."
+msgstr "ראו מה הסוכן היה עונה ללקוח לפי מה שהוא יודע עכשיו."
 
 #: src/features/overview/Sections.tsx
 msgid "See who visits your site and app, without cookies."
@@ -19199,6 +20131,7 @@ msgstr "נקודה-פסיק"
 #: src/features/conversation/ForwardDialog.tsx
 #: src/features/conversation/messages/Draft.tsx
 #: src/features/conversation/messages/Forward.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/settings/connections/BotSending.tsx
@@ -19500,6 +20433,14 @@ msgstr "השליחה נכשלה: {reason}"
 msgid "Sending failed."
 msgstr "השליחה נכשלה."
 
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails"
+msgstr "השליחה נכשלת"
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "Sending fails since {since}"
+msgstr "השליחה נכשלת מאז {since}"
+
 #: src/lib/errors.ts
 msgid "Sending has already started. Pause or cancel it instead."
 msgstr "השליחה כבר התחילה. השהה או בטל אותה במקום זאת."
@@ -19640,6 +20581,19 @@ msgstr "נשלחה הודעה אחת מהכתובת הזאת"
 msgid "sent a test"
 msgstr "שלח ניסיון"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Sent a transcript"
+msgstr "נשלח תמליל"
+
+#: src/features/settings/workspace/auditSentence.ts
+msgid "Sent a transcript of a conversation"
+msgstr "נשלח תמליל של שיחה"
+
+#: src/features/conversation/messages/Events.tsx
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "Sent a transcript to {email}"
+msgstr "נשלח תמליל אל {email}"
+
 #: src/lib/alerts.ts
 msgid "Sent an attachment"
 msgstr "שלח קובץ מצורף"
@@ -19663,6 +20617,10 @@ msgstr "דואר שנשלח"
 #: src/features/inbox/filters/FilterItems.tsx
 msgid "sent on or after a day"
 msgstr "נשלחו ביום או אחריו"
+
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Sent only to an address they confirmed, and only while the inbox has an e-mail channel that can send."
+msgstr "נשלח רק לכתובת שאישרו, ורק כל עוד לתיבה יש ערוץ אימייל שיכול לשלוח."
 
 #: src/features/conversation/actions.ts
 msgid "Sent to {first}"
@@ -19784,6 +20742,10 @@ msgstr "הגדרה"
 msgid "Set up single sign-on with {protocol}"
 msgstr "הגדיר/ה התחברות יחידה עם {protocol}"
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "Set up the agent"
+msgstr "הגדרת הסוכן"
+
 #: src/features/overview/Aside.tsx
 #: src/features/overview/SetupSteps.tsx
 msgid "Set up Yuva"
@@ -19810,6 +20772,8 @@ msgstr "מגדיר את הדייר…"
 #: src/features/broadcasts/lists/ListPage.tsx
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/Frame.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/products/ChannelBasics.tsx
 #: src/features/settings/SettingsPage.tsx
 #: src/features/setup/InstallStep.tsx
@@ -19988,6 +20952,7 @@ msgstr "הצגת טקסט ההודעה בהתראה"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/Problems.tsx
 #: src/features/notifications/NotificationsPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Show more"
@@ -20170,6 +21135,7 @@ msgstr "מוצג כשאין טקסט בשפת המבקר."
 
 #: src/features/auth/CodeStep.tsx
 #: src/features/migrations/text.ts
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Sign in"
 msgstr "כניסה"
 
@@ -20223,6 +21189,10 @@ msgstr "היכנס או צור חשבון עם כתובת האימייל שלך 
 msgid "Sign in through your organisation"
 msgstr "Sign in through your organisation"
 
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to {clientName}"
+msgstr "התחברות אל {clientName}"
+
 #: src/features/migrations/guides.ts
 msgid "Sign in to Freshdesk as an admin, open your profile picture at the top right and choose Profile settings."
 msgstr "היכנסו ל-Freshdesk כמנהלים, פתחו את תמונת הפרופיל שלכם בפינה הימנית העליונה ובחרו Profile settings."
@@ -20230,6 +21200,10 @@ msgstr "היכנסו ל-Freshdesk כמנהלים, פתחו את תמונת הפ�
 #: src/features/account/ConnectPage.tsx
 msgid "Sign in to join the discussion"
 msgstr "היכנס כדי להצטרף לדיון"
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "Sign in to the Yuva app"
+msgstr "התחברות לאפליקציית Yuva"
 
 #: src/app/SsoDialog.tsx
 msgid "Sign in to this workspace"
@@ -20287,6 +21261,7 @@ msgstr "כניסה:"
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 #: src/features/auth/Entry.tsx
 #: src/features/settings/you/ProfilePage.tsx
 #: src/features/settings/you/Sessions.tsx
@@ -20304,6 +21279,7 @@ msgid "Sign out everywhere else…"
 msgstr "התנתקות מכל מקום אחר…"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Sign out of {device}?"
 msgstr "להתנתק מ-{device}?"
 
@@ -20354,6 +21330,10 @@ msgstr "Signature"
 msgid "Signed in"
 msgstr "Signed in"
 
+#: src/features/account/SignedInApps.tsx
+msgid "signed in {created}"
+msgstr "התחברות {created}"
+
 #: src/features/account/SessionsBox.tsx
 msgid "Signed in {created} {via} · last active {seen} · closes by itself on {closes}"
 msgstr "התחבר {created} {via} · פעיל לאחרונה {seen} · נסגר מעצמו ב-{closes}"
@@ -20387,8 +21367,13 @@ msgid "Signed out everywhere else"
 msgstr "נותקת מכל מקום אחר"
 
 #: src/features/account/SessionsBox.tsx
+#: src/features/account/SignedInApps.tsx
 msgid "Signed out of {device}"
 msgstr "התנתקתם מ-{device}"
+
+#: src/features/account/SignedInApps.tsx
+msgid "Signed-in apps"
+msgstr "אפליקציות שהתחברתם אליהן"
 
 #: src/lib/enums.ts
 msgid "Signed-in user"
@@ -20750,6 +21735,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "מישהו שמר את הטקסט הזה בינתיים."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "מישהו שמר את הטקסט הזה בזמן שערכתם."
 
@@ -20814,6 +21800,8 @@ msgstr "מיון לפי העמודה הזו"
 msgid "Source"
 msgstr "מקור"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
 msgid "Sources"
 msgstr "מקורות"
@@ -20851,6 +21839,10 @@ msgstr "SPF עובר עבור {spfDomain}, לא עבור דומיין השליח
 msgid "SPF passes for {spfDomain}."
 msgstr "SPF עובר עבור {spfDomain}."
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split"
+msgstr "פיצול"
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Split a conversation"
 msgstr "שיחה פוצלה"
@@ -20862,6 +21854,15 @@ msgstr "פיצול לפי"
 #: src/features/conversation/messages/Events.tsx
 msgid "Split from another conversation"
 msgstr "פוצלה משיחה אחרת"
+
+#: src/features/conversation/messages/MessageItems.tsx
+#: src/features/conversation/useActions.ts
+msgid "Split from here…"
+msgstr "פיצול מכאן…"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "Split into a new conversation"
+msgstr "פיצול לשיחה חדשה"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Split messages into a new conversation"
@@ -21027,6 +22028,7 @@ msgid "STARTTLS (port 587)"
 msgstr "STARTTLS (פורט 587)"
 
 #: src/features/migrations/FrameSide.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/status/IncidentForm.tsx
 #: src/features/status/Incidents.tsx
 #: src/features/status/Monitors.tsx
@@ -21118,6 +22120,7 @@ msgid "Step {n} of {0}"
 msgstr "שלב {n} מתוך {0}"
 
 #: src/features/broadcasts/lists/import/Steps.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/AssistantPage.tsx
 msgid "Steps"
 msgstr "שלבים"
@@ -21166,6 +22169,10 @@ msgstr "נאסר על עוזרים ומפתחות לשלוח הודעות ללק
 msgid "Stopped keys and assistants from scheduling broadcasts"
 msgstr "נאסר על מפתחות ועוזרים לתזמן שליחות המוניות"
 
+#: src/features/conversation/messages/Events.tsx
+msgid "Stopped the AI agent"
+msgstr "סוכן ה-AI נעצר"
+
 #: src/lib/enums.ts
 msgid "Stopped this inbox’s mail of this kind"
 msgstr "Stopped this inbox’s mail of this kind"
@@ -21182,6 +22189,11 @@ msgstr "נשמר מוצפן ולא מוצג שוב לעולם, גם לא לך."
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "Stored encrypted and never shown again."
 msgstr "Stored encrypted and never shown again."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Connected.tsx
+msgid "Stronger"
+msgstr "חזק יותר"
 
 #: src/features/contact/merge/MergeValues.tsx
 msgid "Struck-out values are not taken over."
@@ -21209,6 +22221,7 @@ msgstr "תת-הדומיין לא נמצא"
 msgid "Subject"
 msgstr "נושא"
 
+#: src/features/conversation/SplitDialog.tsx
 #: src/features/settings/products/OutOfOffice.tsx
 msgid "Subject (optional)"
 msgstr "נושא (אופציונלי)"
@@ -21435,6 +22448,10 @@ msgstr "לשוניות"
 msgid "Tags"
 msgstr "תגיות"
 
+#: src/features/settings/inbox/PeopleTagsPage.tsx
+msgid "Tags describe people, such as VIP or partner. Customers never see them."
+msgstr "תגיות מתארות אנשים, למשל VIP או שותף. לקוחות לעולם אינם רואים אותן."
+
 #: src/features/broadcasts/Waiting.tsx
 msgid "Take {name} off the waiting list"
 msgstr "Take {name} off the waiting list"
@@ -21606,6 +22623,11 @@ msgstr "חבר צוות עבור {sender}"
 msgid "Team note"
 msgstr "הערת צוות"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Team only"
+msgstr "לצוות בלבד"
+
 #: src/features/account/AccountPage.tsx
 msgid "Team panel"
 msgstr "לוח צוות"
@@ -21657,6 +22679,7 @@ msgid "Test again"
 msgstr "בדיקה חוזרת"
 
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/Connected.tsx
 msgid "Test connection"
 msgstr "בדיקת חיבור"
 
@@ -21672,6 +22695,10 @@ msgstr "הבדיקה נשלחה. היא אמורה להגיע תוך כמה שנ
 msgid "Testing the connection…"
 msgstr "בודק את החיבור…"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Testing the key at {name}. This can take a minute."
+msgstr "המפתח נבדק ב-{name}. זה עשוי לקחת דקה."
+
 #: src/features/broadcasts/DraftParts.tsx
 #: src/features/broadcasts/TestForm.tsx
 msgid "Tests go only to members of the workspace, at most five at a time, with [Test] before the subject."
@@ -21679,6 +22706,9 @@ msgstr "בדיקות הולכות רק לחברי סביבת העבודה, לכ�
 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/products/EmailSettings.tsx
 #: src/features/settings/rules/ConditionRow.tsx
@@ -21738,6 +22768,10 @@ msgstr "המפתח “{name}” מוכן"
 msgid "The {field} filter was refused. {detail}"
 msgstr "המסנן {field} נדחה. {detail}"
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The {name} account has no credit or reached its spend limit"
+msgstr "בחשבון {name} אין יתרה או שהוא הגיע למגבלת ההוצאה"
+
 #: src/features/migrations/signInResults.ts
 #: src/features/migrations/text.ts
 msgid "The {provider} user you signed in with is not an admin, and only admins can read every ticket. Sign in again as an admin."
@@ -21763,6 +22797,7 @@ msgstr "הכתובת הוחזרה או התלוננה"
 msgid "The address customers write to; mail that arrives there lands on this channel."
 msgstr "הכתובת שלקוחות כותבים אליה; דואר שמגיע אליה נוחת בערוץ הזה."
 
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/KeyFields.tsx
 msgid "The address must start with https."
 msgstr "הכתובת חייבת להתחיל ב-https."
@@ -21774,6 +22809,79 @@ msgstr "הכתובת שהלקוחות שלך כותבים אליה. שיחות �
 #: src/features/settings/team/MemberAddresses.tsx
 msgid "The addresses {first} can choose in the From field."
 msgstr "הכתובות ש-{first} יכול לבחור בשדה ״מאת״."
+
+#: src/features/settings/ai/Knowledge.tsx
+msgid "The agent answers customers only from what is listed here as “{told}”."
+msgstr "הסוכן עונה ללקוחות רק מתוך מה שמופיע כאן כ\"{told}\"."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent does not answer in this language by itself."
+msgstr "הסוכן לא עונה מעצמו בשפה הזאת."
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "The agent is working on it. This can take a minute."
+msgstr "הסוכן עובד על זה. זה עשוי לקחת דקה."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent may repeat it to anyone who writes to you."
+msgstr "הסוכן עשוי לחזור על כך לכל מי שכותב לכם."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "The agent stops using it at once."
+msgstr "הסוכן מפסיק להשתמש בו מיד."
+
+#: src/features/settings/ai/text.ts
+msgid "The agent was turned off."
+msgstr "הסוכן כובה."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
+msgstr "סוכן ה-AI נעצר עד {day}. הגדילו את התקציב כדי שימשיך מיד."
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "The AI agent has stopped: the provider reports a problem with the key or the account."
+msgstr "סוכן ה-AI נעצר: הספק מדווח על בעיה במפתח או בחשבון."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Add credit or raise the limit at {name}, then test the key."
+msgstr "סוכן ה-AI נעצר. הוסיפו יתרה או העלו את המגבלה ב-{name}, ואז בדקו את החיבור."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Give the key access at {name}, then test it, or replace the key."
+msgstr "סוכן ה-AI נעצר. תנו למפתח גישה ב-{name} ובדקו אותו, או החליפו את המפתח."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
+msgstr "סוכן ה-AI נעצר. החליפו את המפתח, או בדקו אותו שוב אם תיקנתם אותו ב-{name}."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The AI agent is writing a draft…"
+msgstr "סוכן ה-AI כותב טיוטה…"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in"
+msgstr "תיבות הדואר שבהן סוכן ה-AI ייעצר"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The AI agent stops in every inbox. You can connect a key again later."
+msgstr "סוכן ה-AI נעצר בכל תיבות הדואר. אפשר לחבר מפתח שוב מאוחר יותר."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The AI agent works with your own key. The provider bills you directly."
+msgstr "סוכן ה-AI עובד עם המפתח שלכם. הספק מחייב אתכם ישירות."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer did not pass the check, or was not usable."
+msgstr "התשובה לא עברה את הבדיקה או שלא הייתה שמישה."
+
+#: src/features/settings/ai/text.ts
+msgid "The answer was not usable"
+msgstr "התשובה לא הייתה שמישה"
+
+#: src/features/account/SignedInApps.tsx
+msgid "The app is signed out at once. To use it there again, sign in again."
+msgstr "האפליקציה מנותקת מיד. כדי להשתמש בה שם שוב, התחברו מחדש."
 
 #: src/features/migrations/Access.tsx
 msgid "The app registration you created for Yuva is not needed any more either: delete it in Microsoft Entra › App registrations."
@@ -21790,6 +22898,14 @@ msgstr "ב-App Store נמצאת כעת הגרסה הישנה יותר {latest}, 
 #: src/features/settings/products/AppUpdates.tsx
 msgid "The App Store was asked too often. Wait a minute, then save again."
 msgstr "נשלחו יותר מדי פניות ל-App Store. המתינו דקה ושמרו שוב."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "The app works as you, <0>{email}</0>, with your role and your products."
+msgstr "האפליקציה פועלת בשמכם, <0>{email}</0>, עם התפקיד והמוצרים שלכם."
+
+#: src/features/account/SignedInApps.tsx
+msgid "The apps signed in as you, such as Yuva on your phone, in all your workspaces. Sign out of one you lost or do not know."
+msgstr "האפליקציות שמחוברות בשמכם, כמו Yuva בטלפון, בכל סביבות העבודה שלכם. נתקו אפליקציה שאבדה לכם או שאינכם מכירים."
 
 #: src/features/overview/RecentActivity.tsx
 msgid "The article “{title}” was published"
@@ -21850,6 +22966,10 @@ msgstr "הדפדפנים והמכשירים שבהם אתם מחוברים, תק
 #: src/features/settings/you/Sessions.tsx
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "הדפדפנים והמכשירים שאתם מחוברים בהם. נתקו את השאר אם אינכם מכירים אחד מהם."
+
+#: src/features/settings/ai/text.ts
+msgid "The budget ran out on the way."
+msgstr "התקציב נגמר באמצע הדרך."
 
 #: src/features/settings/rules/text.ts
 msgid "The canned reply was deleted"
@@ -22003,6 +23123,10 @@ msgstr "איש הקשר כותב הודעה"
 msgid "The contact’s language"
 msgstr "השפה של איש הקשר"
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The contact’s name, address, notes and files stay in Yuva. E-mail addresses, card numbers and IBANs in a message are masked."
+msgstr "השם, הכתובת, ההערות והקבצים של איש הקשר נשארים ב-Yuva. כתובות אימייל, מספרי כרטיסים ומספרי IBAN בהודעה מוסתרים."
+
 #: src/features/conversation/messages/Forward.tsx
 msgid "The conversation"
 msgstr "השיחה"
@@ -22026,6 +23150,31 @@ msgstr "השיחות נשארות במקומן. רק התצוגה השמורה �
 #: src/features/status/MonitorPage.tsx
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "הכתובת הנוכחית מפסיקה לעבוד מיד. עדכנו כל מה שקורא לה."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer asked for a person."
+msgstr "הלקוח ביקש לדבר עם אדם."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer has not agreed to the AI agent yet."
+msgstr "הלקוח עדיין לא הסכים לסוכן ה-AI."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said hello."
+msgstr "הלקוח רק אמר שלום."
+
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The customer only said thanks."
+msgstr "הלקוח רק אמר תודה."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "The customer reads"
+msgstr "מה שהלקוח קורא"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer sent only files."
+msgstr "הלקוח שלח רק קבצים."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
@@ -22110,6 +23259,10 @@ msgstr "הדומיין {domain} איבד את האימות: רשומת ה-DNS ח
 msgid "The domain takes no mail"
 msgstr "הדומיין לא מקבל דואר"
 
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "The draft this text came from is gone: it was discarded or sent, or a message it answers was removed. Choose what to do with its text before you send."
+msgstr "הטיוטה שממנה הגיע הטקסט הזה כבר לא קיימת: היא בוטלה או נשלחה, או שהוסרה הודעה שהיא עונה עליה. יש לבחור מה לעשות בטקסט שלה לפני השליחה."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "The e-mail channel that sends the confirmation and welcome mails. It needs an SMTP account."
 msgstr "ערוץ האימייל ששולח את אימיילי האישור והברוכים הבאים. הוא צריך חשבון SMTP."
@@ -22126,6 +23279,7 @@ msgstr "מנויי הדוא״ל של עמודי סטטוס אינם מופיעי
 msgid "The elements use the product’s web chat, and it has none yet."
 msgstr "האלמנטים משתמשים בצ׳אט האתר של המוצר, ועדיין אין לו אחד."
 
+#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "The end must be after the start."
 msgstr "הסיום חייב להיות אחרי ההתחלה."
@@ -22157,6 +23311,7 @@ msgid "The exact words they saw next to the checkbox or signature."
 msgstr "המילים המדויקות שראו ליד תיבת הסימון או החתימה."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
 msgstr "הייצוא נכשל בשרת."
 
@@ -22218,11 +23373,16 @@ msgstr "הקובץ גדול מדי."
 msgid "The file was refused."
 msgstr "הקובץ נדחה."
 
+#: src/features/settings/workspace/ExportsPage.tsx
+msgid "The file would be larger than 2 GiB. Choose one inbox or fewer days."
+msgstr "הקובץ יהיה גדול מ-2 GiB. בחרו תיבה אחת או פחות ימים."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "חלקי הקובץ נמחקו. בחר קובץ מתוקן להעלאה."
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "The files are gone for everyone."
 msgstr "הקבצים נעלמו עבור כולם."
 
@@ -22394,6 +23554,10 @@ msgstr "הודעת ההזמנה והלוח משתמשים בשפה הזו."
 msgid "The İYS file has one row per subscriber in İYS's columns, ONAY for subscribed and RET for unsubscribed, for Turkish senders to upload to İYS themselves. Pending subscriptions are left out."
 msgstr "קובץ İYS מכיל שורה אחת לכל מנוי בעמודות של İYS, ONAY למנוי ו-RET למי שהסיר את עצמו, כדי ששולחים טורקיים יעלו אותו ל-İYS בעצמם. הרשמות ממתינות מדולגות."
 
+#: src/features/settings/ai/Connected.tsx
+msgid "The key and the budget are deleted at once. The agents’ settings and texts stay for when you connect again."
+msgstr "המפתח והתקציב נמחקים מיד. ההגדרות והטקסטים של הסוכנים נשארים לחיבור הבא."
+
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "The key and the type cannot change after creation."
 msgstr "אי אפשר לשנות את המפתח ואת הסוג אחרי היצירה."
@@ -22402,9 +23566,26 @@ msgstr "אי אפשר לשנות את המפתח ואת הסוג אחרי היצ
 msgid "The key and the type cannot change later."
 msgstr "אי אפשר לשנות את המפתח ואת הסוג אחר כך."
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/text.ts
+msgid "The key has no access to the model it needs"
+msgstr "למפתח אין גישה למודל הנדרש"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The key is tested first, stored encrypted and never shown again."
+msgstr "המפתח נבדק קודם, נשמר מוצפן ולא מוצג שוב לעולם."
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "The key stops working at the end of this day."
 msgstr "המפתח מפסיק לעבוד בסוף היום הזה."
+
+#: src/features/settings/ai/text.ts
+msgid "The key works, but the account has no credit or reached its spend limit."
+msgstr "המפתח עובד, אבל בחשבון אין יתרה או שהוא הגיע למגבלת ההוצאה."
+
+#: src/features/settings/ai/Connected.tsx
+msgid "The key works."
+msgstr "המפתח עובד."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The language of the automatic messages Yuva sends for {name}."
@@ -22446,6 +23627,10 @@ msgstr "היום האחרון קודם ליום הראשון."
 #: src/features/broadcasts/reviewText.ts
 msgid "The last deliverability check found something to fix."
 msgstr "בדיקת יכולת המסירה האחרונה מצאה משהו לתקן."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The latest messages of a conversation the agent works on"
+msgstr "ההודעות האחרונות בשיחה שהסוכן עובד עליה"
 
 #: src/features/broadcasts/sending/FixFirst.tsx
 msgid "The law asks every broadcast to say who sends it; Yuva sends none without it."
@@ -22572,6 +23757,10 @@ msgstr "החבר שתבחרו הופך לבעלים וקורא אותה מעתה
 #: src/features/migrations/text.ts
 msgid "The message could not be read"
 msgstr "לא ניתן היה לקרוא את ההודעה"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "The message moves to a new, open conversation with the same person. Only a merge brings it back."
+msgstr "ההודעה עוברת לשיחה חדשה ופתוחה עם אותו אדם. רק מיזוג מחזיר אותה."
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "The metadata was pasted. Paste it again when your provider renews its certificate."
@@ -22716,6 +23905,15 @@ msgstr "הסיסמה נשמרת מוצפנת ולא מוצגת שוב לעולם
 msgid "The password is too long."
 msgstr "הסיסמה ארוכה מדי."
 
+#: src/features/contact/TagsDialog.tsx
+#: src/features/settings/rules/text.ts
+msgid "The person already has 20 tags"
+msgstr "לאדם כבר יש 20 תגיות"
+
+#: src/features/conversation/TranscriptDialog.tsx
+msgid "The person gets the latest 200 messages, without notes, drafts and forwards."
+msgstr "האדם מקבל את 200 ההודעות האחרונות, בלי הערות, טיוטות והעברות."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the person is in none of the allowed groups"
 msgstr "האדם אינו שייך לאף אחת מהקבוצות המותרות"
@@ -22756,6 +23954,10 @@ msgstr "המדיניות היא reject: דואר שנכשל נדחה."
 msgid "The port must be 1 to 65535."
 msgstr "הפורט חייב להיות בין 1 ל-65535."
 
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The present key stays until the new one has passed the test. The budget and the texts stay too."
+msgstr "המפתח הנוכחי נשאר עד שהחדש עובר את הבדיקה. גם התקציב והטקסטים נשארים."
+
 #: src/features/compose/DesignCard.tsx
 msgid "The preview shows once the draft is saved."
 msgstr "התצוגה המקדימה תופיע לאחר שמירת הטיוטה."
@@ -22780,6 +23982,7 @@ msgstr "אי אפשר לשנות את המוצר אחר כך. סוד החתימ�
 msgid "The product cannot be changed. Address up to 2,000 characters, description up to 200."
 msgstr "אי אפשר לשנות את המוצר. כתובת עד 2,000 תווים, תיאור עד 200."
 
+#: src/features/conversation/TranscriptDialog.tsx
 #: src/features/status/EmailSubscribers.tsx
 msgid "The product needs an e-mail channel that can send first."
 msgstr "המוצר צריך קודם ערוץ אימייל שיכול לשלוח."
@@ -22792,6 +23995,18 @@ msgstr "המוצרים שהמפתח רואה. אם לא נבחר אף אחד, ה
 msgid "The provider asked to slow down"
 msgstr "הספק ביקש להאט"
 
+#: src/features/settings/ai/text.ts
+msgid "The provider declined to answer"
+msgstr "הספק סירב לענות"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer, or reports a problem with the key or the account."
+msgstr "הספק לא ענה, או שהוא מדווח על בעיה במפתח או בחשבון."
+
+#: src/features/settings/ai/text.ts
+msgid "The provider did not answer. Try again."
+msgstr "הספק לא ענה. נסו שוב."
+
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider did not complete the sign-in"
 msgstr "הספק לא השלים את ההתחברות"
@@ -22799,6 +24014,10 @@ msgstr "הספק לא השלים את ההתחברות"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "the provider has not verified the e-mail address"
 msgstr "הספק לא אימת את כתובת האימייל"
+
+#: src/features/settings/ai/text.ts
+msgid "The provider refused this key."
+msgstr "הספק דחה את המפתח הזה."
 
 #: src/features/settings/workspace/OidcForm.tsx
 msgid "The provider's address, exactly as its discovery document names it. Yuva reads it on save."
@@ -23117,6 +24336,10 @@ msgstr "היעדים חלים על כל המוצרים; למוצר יכולים 
 msgid "The team does not cover this inbox"
 msgstr "הצוות אינו מכסה את תיבת הדואר הזו"
 
+#: src/features/conversation/ai/AiStatus.tsx
+msgid "The team has to answer."
+msgstr "הצוות צריך לענות."
+
 #: src/features/settings/team/TeamPage.tsx
 msgid "The team’s members see the conversations of these inboxes."
 msgstr "חברי הצוות רואים את השיחות של תיבות הדואר האלה."
@@ -23152,6 +24375,10 @@ msgstr "הבדיקה עדיין הולכת רק לחברי הצוות שבחרת
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "הבדיקה נעצרה בשלב."
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
+msgstr "טקסט השיחה נשלח לספק שחיברת, וכל טיוטה עולה כסף בחשבון שלך אצלו."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -23212,6 +24439,10 @@ msgstr "הפח השתנה. כעת יש בו {n}."
 #: src/features/inbox/EmptyList.tsx
 msgid "The Trash is empty."
 msgstr "הפח ריק."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "The United States and the European Union need a key of a project made for that region and cost 10% more."
+msgstr "ארצות הברית והאיחוד האירופי דורשים מפתח של פרויקט שנוצר לאזור הזה ועולים 10% יותר."
 
 #: src/features/migrations/Access.tsx
 msgid "The uploaded file is deleted when the migration ends. Yuva keeps only what it imported."
@@ -23359,6 +24590,14 @@ msgstr "אין יותר בקשת אישור שממתינה לתשובה."
 #: src/features/product/ProductPage.tsx
 msgid "There is no such product, or it is not open to you"
 msgstr "אין מוצר כזה, או שהוא לא פתוח בפניך"
+
+#: src/features/settings/ai/text.ts
+msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
+msgstr "עדיין אין ממה לענות. פרסמו מאמר או הוסיפו טקסט שמותר לספר ללקוחות."
+
+#: src/features/settings/ai/text.ts
+msgid "There were too many messages or answers."
+msgstr "היו יותר מדי הודעות או תשובות."
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "These apply to every product that has no target of its own for the figure."
@@ -23518,13 +24757,25 @@ msgstr "הכתובת הזאת הסירה את עצמה מהרשימה הזאת. 
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "זה מסיר אותך גם מכל סביבת עבודה ששייכת אליה. הפוסטים שלך נשארים, ומוצגים כאילו מקורא שנמחק."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "This answer was held back; the customer does not get it:"
+msgstr "התשובה הזאת עוכבה; הלקוח לא מקבל אותה:"
+
 #: src/features/oauth/ProductScope.tsx
 msgid "This app asks to manage the workspace, so it cannot be limited to some products: it sees every product you see."
 msgstr "האפליקציה הזו מבקשת לנהל את סביבת העבודה, ולכן אי אפשר להגביל אותה לחלק מהמוצרים: היא רואה כל מוצר שאתם רואים."
 
+#: src/features/conversation/composer/InternalArticle.tsx
+msgid "This article is no longer published."
+msgstr "המאמר הזה כבר לא מפורסם."
+
 #: src/lib/errors.ts
 msgid "This broadcast is no longer a draft, so it cannot be changed."
 msgstr "השליחה ההמונית הזאת כבר לא טיוטה, ולכן אי אפשר לשנות אותה."
+
+#: src/features/broadcasts/RuleRow.tsx
+msgid "This broadcast was deleted, or its clicks are no longer known. Pick another one or remove the rule."
+msgstr "השליחה ההמונית הזאת נמחקה, או שהלחיצות שלה כבר לא ידועות. בחרו אחרת או הסירו את הכלל."
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "This browser cannot receive push notifications."
@@ -23617,6 +24868,7 @@ msgid "This connection only writes drafts"
 msgstr "החיבור הזה כותב טיוטות בלבד"
 
 #: src/features/compose/NewConversation.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "This contact has no e-mail address yet."
 msgstr "לאיש הקשר הזה עדיין אין כתובת אימייל."
 
@@ -23632,6 +24884,10 @@ msgstr "השיחה הזו"
 #: src/features/settings/inbox/FieldPreview.tsx
 msgid "This conversation"
 msgstr "השיחה הזאת"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "This conversation has no message from the customer to answer."
+msgstr "בשיחה הזאת אין הודעה של הלקוח שאפשר לענות עליה."
 
 #: src/lib/errors.ts
 msgid "This conversation is already a discussion."
@@ -23730,6 +24986,7 @@ msgid "This goal is a step of a funnel. Take it out of the funnel, or delete the
 msgstr "היעד הזה הוא שלב במשפך. הוצא אותו מהמשפך, או מחק את המשפך, קודם."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "This greeting has translations, so it cannot be empty."
 msgstr "לברכה הזו יש תרגומים, ולכן היא לא יכולה להיות ריקה."
 
@@ -23771,6 +25028,14 @@ msgstr "לתיבת הדואר הזו כבר יש דף סטטוס."
 msgid "This inbox asks for these fields before a conversation is closed."
 msgstr "תיבת הדואר הזו דורשת את השדות האלה לפני סגירת שיחה."
 
+#: src/features/settings/ai/AgentPage.tsx
+msgid "This inbox has no agent yet"
+msgstr "לתיבת הדואר הזאת עדיין אין סוכן"
+
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "This inbox has no business hours, so it counts as always open."
+msgstr "לתיבת הדואר הזאת אין שעות פעילות, ולכן היא נחשבת תמיד פתוחה."
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "This inbox has no e-mail channel yet. Add one in the inbox settings."
 msgstr "לתיבת הדואר הזאת עדיין אין ערוץ אימייל. הוסף אחד בהגדרות תיבת הדואר."
@@ -23802,6 +25067,10 @@ msgstr "זו טיוטה"
 #: src/features/settings/products/AppUpdates.tsx
 msgid "This is above the version in the store. Everyone would be locked out, with no newer version to update to."
 msgstr "זה גבוה מהגרסה שבחנות. כולם ייחסמו, בלי גרסה חדשה יותר לעדכן אליה."
+
+#: src/features/settings/ai/text.ts
+msgid "This is an admin key. Create a normal API key."
+msgstr "זהו מפתח ניהול. צרו מפתח API רגיל."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -23852,9 +25121,22 @@ msgstr "זה הטקסט היחיד שנותר. מחקו את הפריט כולו
 msgid "This is their first conversation."
 msgstr "זו השיחה הראשונה שלהם."
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "This is Yuva’s own count from the list prices; the invoice of {name} is what you pay."
+msgstr "זה החישוב של Yuva לפי מחירי המחירון; התשלום הוא לפי החשבונית של {name}."
+
 #: src/lib/errors.ts
 msgid "This issue or this item has as many links as allowed."
 msgstr "This issue or this item has as many links as allowed."
+
+#: src/features/settings/ai/text.ts
+msgid "This key belongs to a whole organization. Enter the ID of the Claude workspace to use."
+msgstr "המפתח הזה שייך לארגון שלם. הזינו את מזהה סביבת העבודה ב-Claude שבה יש להשתמש."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/text.ts
+msgid "This key has no access to {model}."
+msgstr "למפתח הזה אין גישה ל-{model}."
 
 #: src/features/account/ConnectPage.tsx
 msgid "This link is incomplete"
@@ -23921,6 +25203,14 @@ msgstr "חבר הצוות הזה כבר לא נמצא בסביבת העבודה.
 msgid "This message"
 msgstr "ההודעה הזאת"
 
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message and everything after it"
+msgstr "ההודעה הזו וכל מה שאחריה"
+
+#: src/features/conversation/SplitDialog.tsx
+msgid "This message cannot start a new conversation: it was removed, or the conversation is feedback, spam or in the Trash."
+msgstr "ההודעה הזו לא יכולה לפתוח שיחה חדשה: היא הוסרה, או שהשיחה היא משוב, ספאם או באשפה."
+
 #: src/features/migrations/UploadStep.tsx
 msgid "This migration has ended, so nothing more can be uploaded. Start a new one for another file."
 msgstr "ההעברה הזאת הסתיימה, ולכן אי אפשר להעלות עוד. התחל חדשה לקובץ אחר."
@@ -23936,6 +25226,19 @@ msgstr "ההעברה הזו אינה העברת Zendesk."
 #: src/features/reports/period.ts
 msgid "This month"
 msgstr "החודש"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "This month’s budget is spent"
+msgstr "תקציב החודש נוצל"
+
+#: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/text.ts
+msgid "This month’s budget is spent. Raise it to go on."
+msgstr "תקציב החודש נוצל. הגדילו אותו כדי להמשיך."
+
+#: src/features/settings/products/ChannelText.tsx
+msgid "This notice goes away when a mail is sent again or the SMTP account changes."
+msgstr "ההודעה הזו נעלמת כשדוא״ל נשלח שוב בהצלחה או כשחשבון ה-SMTP משתנה."
 
 #: src/app/ShortcutSheet.tsx
 msgid "This page"
@@ -24259,6 +25562,8 @@ msgstr "זמן קצוב"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/status/IncidentForm.tsx
 msgid "Title"
@@ -24280,6 +25585,7 @@ msgstr "TLS (פורט 465)"
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "אל"
 
@@ -24338,6 +25644,14 @@ msgstr "היום נכלל עד כה; הימים שמשווים אליהם הם �
 #: src/features/settings/products/Push.tsx
 msgid "Token key (.p8)"
 msgstr "מפתח אסימון (.p8)"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens in"
+msgstr "טוקנים נכנסים"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Tokens out"
+msgstr "טוקנים יוצאים"
 
 #: src/features/settings/products/DeveloperTab.tsx
 msgid "Tokens signed with the current secret stop working at once."
@@ -24453,6 +25767,8 @@ msgstr "נסה שוב בעוד כמה דקות."
 msgid "Try again; if this keeps happening, tell the operator of this Yuva server."
 msgstr "נסה שוב; אם זה ממשיך לקרות, ספר למפעיל של שרת Yuva הזה."
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
 msgstr "נסו"
@@ -24561,12 +25877,14 @@ msgstr "מקשים של שתי אותיות נלחצים בזה אחר זה: ק�
 msgid "TXT record"
 msgstr "רשומת TXT"
 
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/notifications/FeedToolbar.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Type"
 msgstr "סוג"
 
+#: src/features/settings/ai/Connected.tsx
 #: src/features/settings/products/DeleteProduct.tsx
 msgid "Type {name} to confirm"
 msgstr "הקלידו {name} לאישור"
@@ -24634,6 +25952,7 @@ msgstr "לא ניתן למסור"
 
 #: src/features/contact/PeopleTable.tsx
 #: src/features/conversation/details/Person.tsx
+#: src/features/conversation/TranscriptDialog.tsx
 msgid "Undeliverable"
 msgstr "לא ניתן למסירה"
 
@@ -24666,6 +25985,14 @@ msgstr "תחת Supported account types, בחר חשבונות Microsoft אישי
 msgid "Under the workspace’s daily limit, sending takes {days} days."
 msgstr "במסגרת המגבלה היומית של סביבת העבודה, השליחה לוקחת {days} ימים."
 
+#: src/features/settings/ai/text.ts
+msgid "Understand the question"
+msgstr "הבנת השאלה"
+
+#: src/features/settings/ai/TryIt.tsx
+msgid "Understood as"
+msgstr "הובן כך"
+
 #: src/lib/toast.ts
 msgid "Undo"
 msgstr "ביטול"
@@ -24684,7 +26011,14 @@ msgstr "ייחודי בסביבת העבודה; עד 64 תווים."
 msgid "Unit"
 msgstr "יחידה"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "United States"
+msgstr "ארצות הברית"
+
+#: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
+#: src/features/contact/PeopleFilter.tsx
 #: src/features/settings/rules/authorText.ts
 msgid "Unknown"
 msgstr "לא ידוע"
@@ -24703,6 +26037,10 @@ msgstr "סיבה לא ידועה"
 #: src/features/inbox/drafts/DraftCard.tsx
 msgid "Unknown sender"
 msgstr "שולח לא ידוע"
+
+#: src/features/broadcasts/lists/import/Review.tsx
+msgid "Unknown tag names, ignored"
+msgstr "שמות תגיות לא מוכרים, המערכת התעלמה מהם"
 
 #. placeholder {0}: unknown[0]
 #: src/features/settings/inbox/MacroPage.tsx
@@ -24931,6 +26269,7 @@ msgid "Until tomorrow morning"
 msgstr "עד מחר בבוקר"
 
 #: src/features/overview/RecentActivity.tsx
+#: src/features/settings/ai/Knowledge.tsx
 msgid "Untitled"
 msgstr "ללא כותרת"
 
@@ -25043,6 +26382,7 @@ msgid "Upload logo"
 msgstr "העלאת לוגו"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "העלאת {name}"
 
@@ -25077,6 +26417,11 @@ msgstr "זמינות"
 msgid "Urgent"
 msgstr "דחוף"
 
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "US dollars a month"
+msgstr "דולר אמריקאי לחודש"
+
+#: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Use"
 msgstr "שימוש"
@@ -25113,11 +26458,17 @@ msgstr "שימוש בצבע מותאם לכפתור הפתיחה"
 msgid "Use a port from 1 to 65535."
 msgstr "השתמש בפורט מ-1 עד 65535."
 
+#: src/features/broadcasts/AudienceFields.tsx
+#: src/features/broadcasts/SavedAudiences.tsx
+msgid "Use a saved audience"
+msgstr "שימוש בקהל שמור"
+
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Use a separate account for broadcasts"
 msgstr "שימוש בחשבון נפרד לשליחות המוניות"
 
 #: src/features/public/SettingsForm.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
 msgid "Use a whole number from {min} to {max}."
 msgstr "השתמשו במספר שלם בין {min} ל-{max}."
 
@@ -25141,7 +26492,7 @@ msgstr "השתמשו בכתובת בדומיין {domain}."
 msgid "Use an app password"
 msgstr "שימוש בסיסמת אפליקציה"
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "Use another account"
 msgstr "שימוש בחשבון אחר"
 
@@ -25154,6 +26505,7 @@ msgid "Use at most 200 characters."
 msgstr "השתמש ב-200 תווים לכל היותר."
 
 #: src/features/settings/products/ChatFields.tsx
+#: src/features/settings/products/ChatTab.tsx
 msgid "Use at most 500 characters."
 msgstr "השתמש ב-500 תווים לכל היותר."
 
@@ -25189,6 +26541,10 @@ msgstr "שימוש ברשימה הנוכחית"
 msgid "Use the dark theme"
 msgstr "שימוש בערכת העיצוב הכהה"
 
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Use the help center"
+msgstr "שימוש במרכז העזרה"
+
 #: src/features/auth/AuthBar.tsx
 msgid "Use the light theme"
 msgstr "שימוש בערכת העיצוב הבהירה"
@@ -25222,6 +26578,7 @@ msgid "Use the usual choice"
 msgstr "שימוש בבחירה הרגילה"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Use their version"
 msgstr "שימוש בגרסה שלהם"
 
@@ -25241,6 +26598,10 @@ msgstr "משמש לשיחות שהוקצו לצוות הזה ללא חבר. רק
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "משמש בהקצאה ובמסננים; התיאור מוצג מתחת לשם ברשימת הצוותים."
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "בשימוש רק בטיוטות שחבר צוות קורא קודם."
+
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
@@ -25254,6 +26615,10 @@ msgstr "שם משתמש"
 #: src/features/settings/products/SmtpFields.tsx
 msgid "Username"
 msgstr "שם משתמש"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "Uses team-only content"
+msgstr "משתמש בתוכן לצוות בלבד"
 
 #: src/features/migrations/signInResults.ts
 msgid "Usually the client secret is wrong or expired, or the redirect URL is not a Web redirect URI of the app registration. Check both, then sign in again."
@@ -25272,6 +26637,7 @@ msgid "value"
 msgstr "ערך"
 
 #: src/features/broadcasts/lists/import/ConstantFields.tsx
+#: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/workspace/SsoDomains.tsx
 msgid "Value"
 msgstr "ערך"
@@ -25412,9 +26778,17 @@ msgstr "מבקרים ביום"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "מבקרים יכולים לשוחח בלי אסימון זהות מצד השרת שלך."
 
+#: src/features/settings/products/ChatSettings.tsx
+msgid "Visitors can e-mail themselves the conversation"
+msgstr "מבקרים יכולים לשלוח לעצמם את השיחה באימייל"
+
 #: src/features/status/Reach.tsx
 msgid "Visitors cannot subscribe until you turn e-mail notices on in the page settings."
 msgstr "מבקרים לא יכולים להירשם כמנויים עד שתפעילו הודעות דוא״ל בהגדרות העמוד."
+
+#: src/features/settings/products/ProactiveMessages.tsx
+msgid "Visitors no longer see it. Conversations that started on it keep their messages."
+msgstr "המבקרים לא יראו אותה יותר. שיחות שהתחילו ממנה שומרות על ההודעות שלהן."
 
 #. placeholder {0}: property.name
 #: src/features/product/ProductVisitors.tsx
@@ -25436,6 +26810,10 @@ msgstr "מבקרים נרשמים בדף ומקבלים הודעת דוא״ל כ
 #: src/features/overview/Figures.tsx
 msgid "Visitors today"
 msgstr "מבקרים היום"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Visitors whose language is not listed here see the greeting above."
+msgstr "מבקרים ששפתם לא מופיעה כאן רואים את הברכה שלמעלה."
 
 #: src/features/overview/Sections.tsx
 msgid "visitors, last 7 days"
@@ -25775,6 +27153,10 @@ msgstr "מהו {0}, עבור הצוות שלכם; לקוחות לא רואים �
 msgid "What {first} sees and manages."
 msgstr "מה ש-{first} רואה ומנהל."
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "What a customer reads when the agent passes the conversation to the team."
+msgstr "מה שלקוח קורא כשהסוכן מעביר את השיחה לצוות."
+
 #: src/features/status/Components.tsx
 msgid "What can break?"
 msgstr "מה יכול להישבר?"
@@ -25831,6 +27213,10 @@ msgstr "מה קורה לאנשים"
 #: src/features/broadcasts/ContentFields.tsx
 msgid "What is new in October"
 msgstr "מה חדש באוקטובר"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "What is sent to {name}, under your own account"
+msgstr "מה נשלח אל {name}, בחשבון שלכם"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "What is this inbox for?"
@@ -26001,6 +27387,15 @@ msgstr "כשחבר צוות כותב @ ואת שמך בהערה, ההערה מו
 msgid "When a ticket e-mail never reaches the customer."
 msgstr "כשהדוא״ל עם הכרטיס אף פעם לא מגיע ללקוח."
 
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "When closed"
+msgstr "כשסגור"
+
+#: src/features/reports/HoursCard.tsx
+msgid "When conversations arrive"
+msgstr "מתי מגיעות שיחות"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "When did they agree?"
 msgstr "מתי הם הסכימו?"
@@ -26025,6 +27420,10 @@ msgstr "כשהוא נופל"
 #: src/features/settings/you/events.ts
 msgid "When it is given to a team I am in and nobody is assigned."
 msgstr "כשהיא ניתנת לצוות שאני חבר בו ואף אחד לא הוקצה."
+
+#: src/features/settings/products/ChatFields.tsx
+msgid "When nobody is available, signed-out users are asked for an address so replies reach them. Needs an e-mail channel in the product."
+msgstr "כשאף אחד לא זמין, משתמשים שאינם מחוברים מתבקשים למסור כתובת כדי שהתשובות יגיעו אליהם. נדרש ערוץ דוא״ל במוצר."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "When nobody is available, the window asks where to send the reply."
@@ -26122,6 +27521,10 @@ msgstr "איפה יום ושבוע מתחילים ומסתיימים בדוחו�
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "Where and when did these people agree?"
 msgstr "איפה ומתי האנשים האלה הסכימו?"
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Where Claude processes the requests is set in your Claude workspace. US only costs 10% more there."
+msgstr "המקום שבו Claude מעבד את הבקשות נקבע בסביבת העבודה שלכם ב-Claude. ארה\"ב בלבד עולה שם 10% יותר."
 
 #. placeholder {0}: inbox.name
 #: src/features/settings/products/ProductSettingsPage.tsx
@@ -26257,6 +27660,11 @@ msgstr "מי מקבל הודעה שמועד היעד מתקרב או הוחמץ 
 msgid "Who is it for?"
 msgstr "למי זה?"
 
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Who may be told"
+msgstr "למי מותר לספר"
+
 #: src/features/setup/OwnerField.tsx
 msgid "Who reads it?"
 msgstr "מי קורא אותה?"
@@ -26301,6 +27709,11 @@ msgstr "Why they get it"
 msgid "Why they get this mail"
 msgstr "Why they get this mail"
 
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/features/conversation/useActions.ts
+msgid "Why this answer"
+msgstr "למה התשובה הזאת"
+
 #: src/features/broadcasts/lists/import/importText.ts
 msgid "Windows-1252 (Western Excel)"
 msgstr "Windows-1252 (Excel מערבי)"
@@ -26342,7 +27755,12 @@ msgstr "עם שיחה פתוחה · {waiting}"
 msgid "with attachments"
 msgstr "עם קבצים מצורפים"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "With drafts on, the agent writes an answer to each customer message that waits. A member reads it and sends it; customers see nothing of the agent."
+msgstr "כשהטיוטות פעילות, הסוכן כותב תשובה לכל הודעת לקוח שממתינה. חבר צוות קורא אותה ושולח; הלקוחות לא רואים דבר מהסוכן."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
 msgid "with internal notes"
 msgstr "עם הערות פנימיות"
 
@@ -26454,6 +27872,7 @@ msgid "Works while the panel is open in this tab; separate from push notificatio
 msgstr "פועל כשהלוח פתוח בלשונית הזו; נפרד מהתראות דחיפה."
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 #: src/features/settings/pages.ts
 msgid "Workspace"
 msgstr "סביבת עבודה"
@@ -26479,9 +27898,18 @@ msgstr "סביבת עבודה, {days} הימים האחרונים"
 msgid "Workspaces"
 msgstr "סביבות עבודה"
 
+#: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Worldwide"
+msgstr "כל העולם"
+
 #: src/features/public/writing/WritingPage.tsx
 msgid "Write"
 msgstr "כתיבה"
+
+#: src/features/settings/products/GreetingLanguages.tsx
+msgid "Write a greeting or remove this language."
+msgstr "יש לכתוב ברכה או להסיר את השפה הזו."
 
 #: src/features/conversation/useActions.ts
 msgid "Write a note"
@@ -26510,6 +27938,11 @@ msgstr "כתבו תשובה ל-{first}, היא תוצג כשיחזור"
 #: src/features/broadcasts/reviewText.ts
 msgid "Write a subject of at most 300 characters."
 msgstr "כתוב נושא של עד 300 תווים."
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ProactiveDialog.tsx
+msgid "Write a text or remove this language."
+msgstr "יש לכתוב טקסט או להסיר את השפה הזו."
 
 #: src/features/product/ProductHelp.tsx
 #: src/features/public/SummaryWaiting.tsx
@@ -26552,6 +27985,10 @@ msgstr "כתיבת הודעות וטיוטות"
 msgid "Write notes"
 msgstr "כתיבת הערות"
 
+#: src/features/settings/ai/text.ts
+msgid "Write the answer"
+msgstr "כתיבת התשובה"
+
 #: src/features/settings/products/emailForm.ts
 msgid "Write the auto-reply, or turn it off."
 msgstr "כתוב את התשובה האוטומטית, או כבה אותה."
@@ -26592,6 +28029,11 @@ msgstr "כתיבת @{shown} בהערה מתריעה לכל חבר בצוות."
 msgid "Written by"
 msgstr "נכתב על ידי"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+msgid "Wrong answer"
+msgstr "תשובה שגויה"
+
 #: src/features/conversation/messages/Said.tsx
 msgid "wrote"
 msgstr "כתב"
@@ -26617,6 +28059,7 @@ msgstr "כתב: {title}"
 #: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
+#: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "כן"
@@ -26670,6 +28113,7 @@ msgid "You are invited to the {workspace} workspace on Yuva"
 msgstr "הוזמנתם לסביבת העבודה {workspace} ב-Yuva"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "You are not a member of any workspace, so there is nothing to connect."
 msgstr "אינך חבר באף סביבת עבודה, ולכן אין מה לחבר."
 
@@ -26725,7 +28169,7 @@ msgstr "You can change the delay, the pace, the sending hours and turn click cou
 msgid "You can close this page; the import goes on from where it is in the Imports list."
 msgstr "אפשר לסגור את העמוד הזה; הייבוא ממשיך מאותו מקום ברשימת הייבואים."
 
-#: src/features/oauth/Consent.tsx
+#: src/features/oauth/ConsentParts.tsx
 msgid "You can close this tab and go back to the app."
 msgstr "אפשר לסגור את הלשונית הזו ולחזור לאפליקציה."
 
@@ -26760,6 +28204,10 @@ msgstr "אפשר להצטרף מחדש לסביבת עבודה שעזבתם רק
 #: src/features/conversation/useChanges.tsx
 msgid "You can restore it from the Trash for 30 days, then it is deleted for good with its messages and files."
 msgstr "אפשר לשחזר אותו מהפח במשך 30 יום, ואז הוא נמחק לצמיתות עם ההודעות והקבצים שלו."
+
+#: src/features/oauth/MemberAppConsent.tsx
+msgid "You can sign the app out at any time in Settings, under Profile."
+msgstr "אפשר לנתק את האפליקציה בכל עת בהגדרות, תחת פרופיל."
 
 #: src/features/docs/DiscussionPage.tsx
 msgid "You can still reply in a locked thread."
@@ -27009,6 +28457,14 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
+#: src/features/settings/ai/text.ts
+msgid "Your instructions say so."
+msgstr "כך קובעות ההנחיות שלכם."
+
+#: src/features/settings/ai/KeyForm.tsx
+msgid "Your instructions, and the articles and texts it answers from"
+msgstr "ההנחיות שלכם, והמאמרים והטקסטים שמהם הוא עונה"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Your job calls Yuva on a schedule. A missing call fails the monitor."
 msgstr "המשימה שלכם קוראת ל־Yuva במרווחים קבועים. קריאה חסרה מפילה את המוניטור."
@@ -27109,6 +28565,7 @@ msgid "Your reply to {first} was not sent. {0}"
 msgstr "התשובה שלך אל {first} לא נשלחה. {0}"
 
 #: src/features/oauth/Consent.tsx
+#: src/features/oauth/MemberAppConsent.tsx
 msgid "Your role in this workspace cannot give any of the access this app asks for."
 msgstr "התפקיד שלך בסביבת העבודה הזאת אינו יכול להעניק אף אחת מהגישות שהאפליקציה הזאת מבקשת."
 
@@ -27180,6 +28637,10 @@ msgstr "חשבון Yuva שלך"
 #: src/features/broadcasts/Activity.tsx
 msgid "Yuva"
 msgstr "Yuva"
+
+#: src/features/settings/ai/Connected.tsx
+msgid "Yuva also tests it by itself every 30 minutes for 3 days."
+msgstr "Yuva גם בודקת אותו בעצמה כל 30 דקות במשך 3 ימים."
 
 #: src/features/migrations/SignInNotes.tsx
 msgid "Yuva asks for the scope {scopes} and refuses a sign-in that grants more."

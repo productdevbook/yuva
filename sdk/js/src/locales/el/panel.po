@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Άσχημα"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Ακύρωση"
 
@@ -81,6 +82,10 @@ msgstr "Αλλαγές και νέα"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Η συνομιλία δεν είναι διαθέσιμη αυτή τη στιγμή."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Ελέγξτε το email σας για επιβεβαίωση"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Δεν ήταν δυνατή η αποθήκευση της διεύθυ
 msgid "Could not send your rating. Try again."
 msgstr "Δεν ήταν δυνατή η αποστολή της αξιολόγησής σας. Δοκιμάστε ξανά."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Δεν ήταν δυνατή η αποστολή. Δοκιμάστε ξανά."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Μειωμένες επιδόσεις"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Παράβλεψη"
 
@@ -146,6 +157,7 @@ msgstr "Αφήστε τα αρχεία για επισύναψη"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Διεύθυνση email"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Διεύθυνση email (προαιρετικό)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Στείλτε μου αυτή τη συνομιλία με email"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Εισαγάγετε μια έγκυρη διεύθυνση email."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Περισσότερα από την ομάδα"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Περισσότερες επιλογές"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Σίγαση ήχου απαντήσεων"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Νέα συνομιλία"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Νέο μήνυμα"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Διαβάστηκε"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Αποστολή"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Στείλτε μας ένα μήνυμα και θα απαντήσουμε εδώ."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Αποστολή…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Στάλθηκε"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Στάλθηκε στο {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Το αρχείο είναι πολύ μεγάλο."
 msgid "These might help"
 msgstr "Αυτά ίσως βοηθήσουν"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Αυτή η διεύθυνση δεν μπορεί να λάβει email"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Αυτή η συνομιλία δεν είναι πλέον διαθέσιμη."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Πάρα πολλές προσπάθειες. Περιμένετε λίγο και δοκιμάστε ξανά."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Δοκιμή ξανά"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Δοκιμάστε ξανά αργότερα"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Το στείλαμε ξανά."
 msgid "We'll reply as soon as we can"
 msgstr "Θα απαντήσουμε το συντομότερο δυνατό"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Λείπουμε αυτή τη στιγμή"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Λείπουμε. Επιστροφή: {date} στις {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Λείπουμε. Επιστροφή: {weekday} στις {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Λείπουμε. Επιστρέφουμε σήμερα στις {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Λείπουμε. Επιστρέφουμε αύριο στις {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

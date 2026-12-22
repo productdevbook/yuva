@@ -65,6 +65,10 @@ msgstr "Wijzigingslogboek verwijderd"
 msgid "Choose a picture"
 msgstr "Kies een afbeelding"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "Kies een openbare lijst van deze mailbox waarvan de aanmeldpagina aanstaat en het kanaal kan verzenden."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "Filters wissen"
@@ -237,6 +241,10 @@ msgstr "Nieuw"
 msgid "New post"
 msgstr "Nieuw bericht"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "Nog geen lijst van deze mailbox heeft een aanmeldpagina."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "Geen bericht komt overeen."
@@ -248,6 +256,10 @@ msgstr "Nog niets verteld"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "Eén tot drie labels."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "Lijsten openen"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "Status"
 msgid "Submit draft"
 msgstr "Concept indienen"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "Lijst om je per e-mail te abonneren"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "Geabonneerd: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "De API-sleutel die het heeft ingepland, is ingetrokken."
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "Het lid dat het heeft ingepland, mag misschien niet meer publiceren."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "De openbare pagina’s verbergen de link: de aanmeldpagina van deze lijst is nu niet beschikbaar."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "De openbare pagina’s linken naar de aanmeldpagina van deze lijst."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

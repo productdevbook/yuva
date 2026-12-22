@@ -7,6 +7,7 @@ import {
   type ChatPreChatTiming,
   type DiscussionMode,
 } from "@/lib/api"
+import { cleanGreetings, sameGreetings, type Greetings } from "@/features/settings/products/greetings"
 
 export const MAX_ORIGINS = 20
 const DEFAULT_COLOR = "#d4431c"
@@ -25,7 +26,9 @@ export type ChatForm = {
   askWhen: ChatPreChatTiming
   replyPreview: boolean
   replySound: boolean
+  transcript: boolean
   greeting: string
+  greetings: Greetings
   position: ChatLauncherPosition
   customColor: boolean
   color: string
@@ -44,7 +47,9 @@ export function chatForm(c?: ChatChannel): ChatForm {
     askWhen: c?.pre_chat.timing ?? "before_first_message",
     replyPreview: c?.reply_preview ?? true,
     replySound: c?.reply_sound ?? false,
+    transcript: c?.transcript ?? true,
     greeting: c?.greeting ?? "",
+    greetings: c?.greeting_translations ?? {},
     position: c?.launcher.position ?? "right",
     customColor: !!c?.launcher.color,
     color: c?.launcher.color ?? DEFAULT_COLOR,
@@ -92,7 +97,9 @@ export function chatChannelInput(f: ChatForm, stored?: ChatChannel): ChatInputRe
         : { pre_chat: { name: f.askName, email: f.askEmail, timing: f.askWhen } }),
       ...(s?.replyPreview === f.replyPreview ? {} : { reply_preview: f.replyPreview }),
       ...(s?.replySound === f.replySound ? {} : { reply_sound: f.replySound }),
+      ...(s?.transcript === f.transcript ? {} : { transcript: f.transcript }),
       greeting: f.greeting.trim(),
+      ...(sameGreetings(s?.greetings ?? {}, f.greetings) ? {} : { greeting_translations: cleanGreetings(f.greetings) }),
       launcher: { position: f.position, ...(f.customColor ? { color: f.color.toLowerCase() } : {}) },
       discussions: f.discussions,
       announce_updates: f.announceUpdates,
@@ -103,14 +110,19 @@ export function chatChannelInput(f: ChatForm, stored?: ChatChannel): ChatInputRe
 export type ChatField =
   | "allowed_origins"
   | "greeting"
+  | `greeting_translations.${string}`
   | "launcher.color"
   | "launcher.position"
   | "pre_chat.name"
   | "pre_chat.email"
   | "pre_chat.timing"
 
-export function chatErrorField(err: unknown): ChatField | null {
+export function isGreetingField(field: ChatField | null) {
+  return field === "greeting" || !!field?.startsWith("greeting_translations.")
+}
+
+export function chatErrorField(err: unknown, object: "chat" | "branding" = "chat"): ChatField | null {
   if (!(err instanceof ApiError) || err.status !== 400 || !err.detail) return null
-  const m = /\bchat\.([a-z_]+(?:\.[a-z_]+)?)/.exec(err.detail)
-  return (m?.[1] as ChatField | undefined) ?? null
+  const m = /\b(chat|branding)\.([a-z_]+(?:\.[a-z0-9_-]+)?)/.exec(err.detail)
+  return m?.[1] === object ? (m[2] as ChatField) : null
 }

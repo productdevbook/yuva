@@ -78,6 +78,10 @@ export class Replies {
     document.removeEventListener("visibilitychange", this.#onVisible)
   }
 
+  get showing(): boolean {
+    return this.#shown !== null
+  }
+
   get muted(): boolean {
     return this.#read().muted ?? false
   }
@@ -160,12 +164,7 @@ export class Replies {
   hide(): void {
     this.#shown = null
     this.#live.textContent = ""
-    const element = this.#bubble?.element
-    if (!element || element.hidden) return
-    const root = element.getRootNode() as Document | ShadowRoot
-    const held = element.contains(root.activeElement)
-    element.hidden = true
-    if (held) root.querySelector<HTMLElement>(".launcher")?.focus()
+    this.#bubble?.hide()
   }
 
   #words(message: ClientMessage): { name: string; text: string } {

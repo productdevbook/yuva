@@ -22,8 +22,7 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 5. **[Exists]** (the web widget's side is 4.5, the shadcn blocks' in 5) The next opening time is computed by the server (`opens_at`),
    once, for every client, so daylight saving is handled in one place. It skips the closed days of M49
    (`BusinessHours.closures`).
-6. **[Exists]** (the server side, the widget and the headless client; the mobile SDKs do not send their locale yet) The
-   greeting is per language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
+6. **[Exists]** The greeting is per language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
 7. **[Exists]** (the widget side is 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
@@ -138,7 +137,7 @@ On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the 
 is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
 never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
 set headers on a WebSocket; `inbox.updated` frames use it. The widget and the headless client send
-`Accept-Language` with their own locale on session and channel requests **[Exists]**; the mobile SDKs will **[New]**.
+`Accept-Language` with their own locale on session and channel requests, and so do the mobile SDKs **[Exists]**.
 
 As built: migration 00186 (`chat_channels.greeting_translations`); the inbox's texts are in its `branding` JSON.
 Keys are stored and returned in lower case. Two more messages: `<field>.greeting_translations keys must be unique: <tag>`
@@ -154,6 +153,9 @@ text as it was sends it no `inbox.updated`. In `sdk/js` the client sends the hea
 conversation requests, lower case; a `locale` that is no language tag is left out, since other characters would make
 browsers preflight the header. The widget sends its catalog's tag, so `es-AR` goes as `es-mx` and an unsupported
 language as `en`. When `locale` changes, the client reconnects the WebSocket from its last event and the widget fetches the channel settings again.
+The Swift and Kotlin SDKs send the app's language in `Accept-Language` with every request and as `locale` on the WebSocket, where
+a tag the server would refuse is left out. When the app's language has changed since the session was read, the next `start()`, which
+every screen calls, reads the session again and reconnects.
 
 ### 2.5 Latest page **[Exists]**
 
@@ -449,7 +451,7 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
   `sessionStorage`. The hook starts a session when it mounts, so here an abandoned form does not mean that no contact
   exists. The away line is in the header only, as the block has no Home; without `opens_at` the line is as before
   (the reply time, else "Away"). `ask_email_offline` no longer asks when an address was typed.
-- **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.
+- **[Exists]** Swift and Kotlin send their locale (greeting language, 2.4). They get no pre-chat form.
 - Every new string is in all widget catalogs. `yuva.js` grows by at most 3 KB gzip; the bubble and its
   scheduler load on first use.
 

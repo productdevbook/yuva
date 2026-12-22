@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react"
 
+import type { AiDrafts } from "@/features/conversation/ai/useAiDrafts"
 import type { ConversationActions } from "@/features/conversation/actions"
 import type { Changes } from "@/features/conversation/useChanges"
 import type { Channel, Contact, Conversation, Inbox } from "@/lib/api"
@@ -15,6 +16,7 @@ export type Current = {
   editable: boolean
   actions: ConversationActions
   changes: Changes
+  ai: AiDrafts
 }
 
 export const CurrentContext = createContext<Current | null>(null)

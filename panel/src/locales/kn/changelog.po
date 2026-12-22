@@ -65,6 +65,10 @@ msgstr "ಚೇಂಜ್‌ಲಾಗ್ ಅಳಿಸಲಾಗಿದೆ"
 msgid "Choose a picture"
 msgstr "ಚಿತ್ರ ಆಯ್ಕೆಮಾಡಿ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Choose a public list of this inbox that has its sign-up page on and a channel that can send."
+msgstr "ಸೈನ್-ಅಪ್ ಪುಟ ಆನ್ ಇರುವ ಮತ್ತು ಕಳುಹಿಸಬಲ್ಲ ಚಾನಲ್ ಇರುವ ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಸಾರ್ವಜನಿಕ ಪಟ್ಟಿಯನ್ನು ಆರಿಸಿ."
+
 #: src/features/changelog/Entries.tsx
 msgid "Clear the filters"
 msgstr "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ"
@@ -237,6 +241,10 @@ msgstr "ಹೊಸ"
 msgid "New post"
 msgstr "ಹೊಸ ಪೋಸ್ಟ್"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "No list of this inbox has a sign-up page yet."
+msgstr "ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಯಾವುದೇ ಪಟ್ಟಿಗೆ ಇನ್ನೂ ಸೈನ್-ಅಪ್ ಪುಟವಿಲ್ಲ."
+
 #: src/features/changelog/Entries.tsx
 msgid "No post matches."
 msgstr "ಯಾವ ಪೋಸ್ಟ್ ಹೊಂದುತ್ತಿಲ್ಲ."
@@ -248,6 +256,10 @@ msgstr "ಇನ್ನೂ ಏನನ್ನೂ ತಿಳಿಸಿಲ್ಲ"
 #: src/features/changelog/EntryDetails.tsx
 msgid "One to three labels."
 msgstr "ಒಂದರಿಂದ ಮೂರು ಲೇಬಲ್‌ಗಳು."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Open Lists"
+msgstr "ಪಟ್ಟಿಗಳನ್ನು ತೆರೆಯಿರಿ"
 
 #: src/features/changelog/UpdatesPage.tsx
 msgid "Open page"
@@ -403,6 +415,10 @@ msgstr "ಸ್ಥಿತಿ"
 msgid "Submit draft"
 msgstr "ಕರಡು ಸಲ್ಲಿಸಿ"
 
+#: src/features/changelog/useSubscribeList.tsx
+msgid "Subscribe by e-mail list"
+msgstr "ಇಮೇಲ್ ಮೂಲಕ ಚಂದಾದಾರರಾಗುವ ಪಟ್ಟಿ"
+
 #: src/features/changelog/MailEntry.tsx
 msgid "Subscribed: {subscribed}"
 msgstr "ಚಂದಾದಾರರು: {subscribed}"
@@ -430,6 +446,14 @@ msgstr "ಇದನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ API ಕೀ �
 #: src/features/changelog/text.tsx
 msgid "The member who scheduled it may no longer publish."
 msgstr "ಇದನ್ನು ಶೆಡ್ಯೂಲ್ ಮಾಡಿದ ಸದಸ್ಯರು ಇನ್ನು ಪ್ರಕಟಿಸಲು ಸಾಧ್ಯವಾಗದಿರಬಹುದು."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages hide the link: this list’s sign-up page is not available now."
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು ಲಿಂಕ್ ಅನ್ನು ಮರೆಮಾಡುತ್ತವೆ: ಈ ಪಟ್ಟಿಯ ಸೈನ್-ಅಪ್ ಪುಟ ಈಗ ಲಭ್ಯವಿಲ್ಲ."
+
+#: src/features/changelog/useSubscribeList.tsx
+msgid "The public pages link to this list’s sign-up page."
+msgstr "ಸಾರ್ವಜನಿಕ ಪುಟಗಳು ಈ ಪಟ್ಟಿಯ ಸೈನ್-ಅಪ್ ಪುಟಕ್ಕೆ ಲಿಂಕ್ ನೀಡುತ್ತವೆ."
 
 #: src/features/changelog/EntryPage.tsx
 msgid "This changelog no longer exists."

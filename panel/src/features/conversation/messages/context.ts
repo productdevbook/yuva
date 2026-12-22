@@ -21,6 +21,7 @@ export type ThreadContext = {
   onForward?: (m: Message, to: Member) => void
   onForwardMail?: (m: Message) => void
   onReply?: (m: Message, all: boolean) => void
+  onSplit?: (m: Message) => void
   onUnsubscribe?: (m: Message) => void
   onRemove?: (m: Message) => void
   canRemove?: (m: Message) => boolean
@@ -38,7 +39,7 @@ function nameOf(a: MessageAuthor, ctx: ThreadContext, t: ReturnType<typeof useLi
     return ctx.contact?.name || ctx.contact?.emails[0] || t`Contact`
   }
   if (a.type === "system") return t`System`
-  if (a.type === "bot") return a.name || t`Bot`
+  if (a.type === "bot") return a.name || (a.ai ? t`AI agent` : t`Bot`)
   const member = a.member_id ? ctx.members.get(a.member_id) : undefined
   return member ? memberName(member) : t`Deleted member`
 }

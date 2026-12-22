@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react/macro"
+import { Link } from "@hamur/adapter-react"
 import { CopyIcon } from "lucide-react"
 
-import { Facts } from "@/components/Facts"
+import { Facts, type FactRow } from "@/components/Facts"
 import { IconButton } from "@/components/IconButton"
 import { Badge } from "@/components/ui/badge"
 import type { ThreadContext } from "@/features/conversation/messages/context"
@@ -9,11 +10,37 @@ import { Files } from "@/features/conversation/messages/Files"
 import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
 import { Highlight, Time } from "@/features/conversation/messages/parts"
 import { Said } from "@/features/conversation/messages/Said"
+import { articleLink } from "@/features/help/centerQueries"
+import { useHelpCenter } from "@/features/help/queries"
 import type { Feedback, Message } from "@/lib/api"
 import { useFeedbackCategories } from "@/lib/categories"
+import { useLanguageName } from "@/lib/format"
 import { usePageActions } from "@/lib/pageActions"
 import { SHORTCUTS } from "@/lib/shortcuts"
 import { toast } from "@/lib/toast"
+
+type Article = NonNullable<Feedback["article"]>
+
+function ArticleValue({ article, inboxId }: { article: Article; inboxId: string }) {
+  const center = useHelpCenter(inboxId)
+  const language = useLanguageName()
+  return (
+    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {center ? (
+        <Link
+          dir="auto"
+          to={articleLink(center.id, article.id, article.locale)}
+          className="underline underline-offset-4 hover:text-foreground"
+        >
+          {article.title}
+        </Link>
+      ) : (
+        <span dir="auto">{article.title}</span>
+      )}
+      <Badge variant="outline">{language(article.locale)}</Badge>
+    </span>
+  )
+}
 
 function useFeedbackRows(f: Feedback): [string, string][] {
   const { t } = useLingui()
@@ -50,14 +77,19 @@ export function FeedbackMessage({
   const { t } = useLingui()
   const category = useFeedbackCategories().find(feedback.category, ctx.inboxId)
   const rows = useFeedbackRows(feedback)
-  const { score } = feedback
+  const language = useLanguageName()
+  const { score, article } = feedback
+  const copied: [string, string][] = [[t`Category`, category.name]]
+  const shown: FactRow[] = []
+  if (article) {
+    copied.push([t`Article`, `${article.title} (${language(article.locale)})`])
+    shown.push([t`Article`, <ArticleValue key="article" article={article} inboxId={ctx.inboxId ?? ""} />])
+  }
   const copy = () =>
-    void navigator.clipboard
-      .writeText([[t`Category`, category.name], ...rows].map(([k, v]) => `${k}: ${v}`).join("\n"))
-      .then(
-        () => toast(t`Copied`),
-        () => toast(t`Could not copy`)
-      )
+    void navigator.clipboard.writeText([...copied, ...rows].map(([k, v]) => `${k}: ${v}`).join("\n")).then(
+      () => toast(t`Copied`),
+      () => toast(t`Could not copy`)
+    )
   usePageActions({
     title: t`Feedback`,
     actions: [{ id: "copy", label: t`Copy the feedback details`, keys: SHORTCUTS.copyDetails, run: copy }],
@@ -80,7 +112,7 @@ export function FeedbackMessage({
     >
       <Files items={m.attachments} />
       <div className="flex items-start gap-2 px-3 pt-2">
-        <Facts rows={rows} />
+        <Facts rows={[...shown, ...rows]} />
         <IconButton size="icon-xs" label={t`Copy the feedback details`} onClick={copy}>
           <CopyIcon />
         </IconButton>

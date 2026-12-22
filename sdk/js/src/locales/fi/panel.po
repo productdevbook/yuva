@@ -67,6 +67,7 @@ msgid "Bad"
 msgstr "Huono"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Cancel"
 msgstr "Peruuta"
 
@@ -81,6 +82,10 @@ msgstr "Muutokset ja uutiset"
 #: src/panel/chat.ts
 msgid "Chat is not available right now."
 msgstr "Chat ei ole juuri nyt käytettävissä."
+
+#: src/panel/transcript.ts
+msgid "Check your e-mail to confirm"
+msgstr "Vahvista sähköpostistasi"
 
 #: src/panel/chat.ts
 msgid "Check your inbox"
@@ -131,12 +136,18 @@ msgstr "Sähköpostiosoitettasi ei voitu tallentaa. Yritä uudelleen."
 msgid "Could not send your rating. Try again."
 msgstr "Arviotasi ei voitu lähettää. Yritä uudelleen."
 
+#: src/panel/transcript.ts
+msgid "Could not send. Try again."
+msgstr "Lähetys epäonnistui. Yritä uudelleen."
+
 #: src/panel/home.ts
 msgid "Degraded performance"
 msgstr "Heikentynyt suorituskyky"
 
 #: src/panel/chat.ts
+#: src/panel/proactive.ts
 #: src/panel/replies.ts
+#: src/panel/transcript.ts
 msgid "Dismiss"
 msgstr "Sulje"
 
@@ -146,6 +157,7 @@ msgstr "Pudota tiedostot liittääksesi ne"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "E-mail address"
 msgstr "Sähköpostiosoite"
 
@@ -154,11 +166,17 @@ msgid "E-mail address (optional)"
 msgstr "Sähköpostiosoite (valinnainen)"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
+msgid "E-mail me this conversation"
+msgstr "Lähetä tämä keskustelu minulle sähköpostilla"
+
+#: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
 #: src/panel/details.ts
+#: src/panel/transcript.ts
 msgid "Enter a valid e-mail address."
 msgstr "Anna kelvollinen sähköpostiosoite."
 
@@ -239,12 +257,20 @@ msgid "More from the team"
 msgstr "Lisää tiimiltä"
 
 #: src/panel/chat.ts
+msgid "More options"
+msgstr "Lisää vaihtoehtoja"
+
+#: src/panel/chat.ts
 msgid "Mute reply sound"
 msgstr "Mykistä vastausten ääni"
 
 #: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Uusi keskustelu"
+
+#: src/panel/proactive.ts
+msgid "New message"
+msgstr "Uusi viesti"
 
 #: src/panel/replies.ts
 msgid "New reply"
@@ -321,6 +347,7 @@ msgid "Seen"
 msgstr "Nähty"
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Send"
 msgstr "Lähetä"
 
@@ -337,12 +364,17 @@ msgid "Send us a message and we will reply here."
 msgstr "Lähetä meille viesti, niin vastaamme tässä."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Sending…"
 msgstr "Lähetetään…"
 
 #: src/panel/chat.ts
 msgid "Sent"
 msgstr "Lähetetty"
+
+#: src/panel/transcript.ts
+msgid "Sent to {address}"
+msgstr "Lähetetty osoitteeseen {address}"
 
 #: src/panel/chat.ts
 msgid "Show older conversations"
@@ -397,6 +429,10 @@ msgstr "Tiedosto on liian suuri."
 msgid "These might help"
 msgstr "Näistä voi olla apua"
 
+#: src/panel/transcript.ts
+msgid "This address cannot receive mail"
+msgstr "Tämä osoite ei voi vastaanottaa sähköpostia"
+
 #: src/panel/chat.ts
 msgid "This conversation is no longer available."
 msgstr "Tämä keskustelu ei ole enää saatavilla."
@@ -420,8 +456,13 @@ msgid "Too many attempts. Wait a moment and try again."
 msgstr "Liian monta yritystä. Odota hetki ja yritä uudelleen."
 
 #: src/panel/chat.ts
+#: src/panel/transcript.ts
 msgid "Try again"
 msgstr "Yritä uudelleen"
+
+#: src/panel/transcript.ts
+msgid "Try again later"
+msgstr "Yritä myöhemmin uudelleen"
 
 #: src/panel/chat.ts
 msgid "Typing…"
@@ -459,9 +500,25 @@ msgstr "Lähetimme sen uudelleen."
 msgid "We'll reply as soon as we can"
 msgstr "Vastaamme niin pian kuin mahdollista"
 
-#: src/panel/chat.ts
+#: src/panel/away.ts
 msgid "We're away right now"
 msgstr "Emme ole juuri nyt paikalla"
+
+#: src/panel/away.ts
+msgid "We're away. Back {date} at {time}"
+msgstr "Emme ole paikalla. Paluu: {date} klo {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back {weekday} at {time}"
+msgstr "Emme ole paikalla. Paluu: {weekday} klo {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back today at {time}"
+msgstr "Emme ole paikalla. Palaamme tänään klo {time}"
+
+#: src/panel/away.ts
+msgid "We're away. Back tomorrow at {time}"
+msgstr "Emme ole paikalla. Palaamme huomenna klo {time}"
 
 #: src/panel/home.ts
 msgid "What's new"

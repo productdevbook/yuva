@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/LinkButton"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContact } from "@/features/contact/queries"
 import { useConversationActions } from "@/features/conversation/actions"
+import { useAiDrafts } from "@/features/conversation/ai/useAiDrafts"
 import { Collision } from "@/features/conversation/Collision"
 import { useComposer, type Composer } from "@/features/conversation/composer/handle"
 import { ReplyBar } from "@/features/conversation/composer/ReplyBar"
@@ -24,6 +25,7 @@ import { Timeline } from "@/features/conversation/messages/Timeline"
 import { Notices } from "@/features/conversation/Notices"
 import { isLink, isPick, type Open } from "@/features/conversation/open"
 import { useConversation } from "@/features/conversation/queries"
+import { canSplit } from "@/features/conversation/split"
 import { useActions } from "@/features/conversation/useActions"
 import { useChanges } from "@/features/conversation/useChanges"
 import { useColleagues } from "@/features/conversation/useColleagues"
@@ -38,6 +40,7 @@ import { useErrorText } from "@/lib/errors"
 import { lazy } from "@/lib/lazy"
 import { writesMailbox } from "@/lib/mailbox"
 import { usePageActions } from "@/lib/pageActions"
+import { useSession } from "@/lib/session"
 import { useContactName } from "@/lib/source"
 import { toast } from "@/lib/toast"
 import { cn } from "@/lib/utils"
@@ -55,6 +58,13 @@ const PrintDialog = lazy(() =>
 )
 const UnsubscribeDialog = lazy(() =>
   import("@/features/conversation/UnsubscribeDialog").then((m) => ({ default: m.UnsubscribeDialog }))
+)
+const SplitDialog = lazy(() => import("@/features/conversation/SplitDialog").then((m) => ({ default: m.SplitDialog })))
+const PersonTagsDialog = lazy(() =>
+  import("@/features/contact/TagsDialog").then((m) => ({ default: m.PersonTagsDialog }))
+)
+const TranscriptDialog = lazy(() =>
+  import("@/features/conversation/TranscriptDialog").then((m) => ({ default: m.TranscriptDialog }))
 )
 const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
 
@@ -106,6 +116,7 @@ function Loaded({
 }: Props & { c: Conversation; contact?: Contact; channel?: Channel }) {
   const { t } = useLingui()
   const contactName = useContactName()
+  const me = useSession().membership.member_id
   const inbox = useInboxes().data?.find((i) => i.id === c.inbox_id)
   const name = contact ? contactName(c, channel, contact.name, contact.emails[0]) : "…"
   const actions = useConversationActions(c, name, onNext, onReturn)
@@ -113,8 +124,10 @@ function Loaded({
   const trashed = !!c.trashed_at
   const editable = !trashed && writesMailbox(inbox)
   const letters = c.inbox_purpose === "mail" || (c.channel_kind === "email" && c.kind !== "feedback")
-  const current: Current = { c, contact, channel, inbox, name, letters, trashed, editable, actions, changes }
   const thread = useThread(c, contact, channel)
+  const { shown, suggestion } = thread
+  const ai = useAiDrafts({ c, inbox, editable, shown, suggestion })
+  const current: Current = { c, contact, channel, inbox, name, letters, trashed, editable, actions, changes, ai }
   const { messages } = thread
   const composer = useComposer()
   const find = useFind(thread.shown)
@@ -135,6 +148,7 @@ function Loaded({
     find,
     expandQuoted,
     onForward: (messageId) => setOpen({ forward: messageId }),
+    onSplit: editable && canSplit(c, inbox, me) ? (messageId) => setOpen({ split: messageId }) : undefined,
     onUnsubscribe: (messageId) => setOpen({ unsubscribe: messageId }),
   })
   const groups = useActions({
@@ -165,6 +179,8 @@ function Loaded({
     open && typeof open === "object" && "unsubscribe" in open
       ? thread.items.find((m) => m.id === open.unsubscribe)
       : undefined
+  const splitting =
+    open && typeof open === "object" && "split" in open ? thread.items.find((m) => m.id === open.split) : undefined
   const count = messages.hasNextPage ? undefined : thread.shown.filter((m) => m.kind === "message" && !m.draft).length
   return (
     <CurrentContext value={current}>
@@ -224,6 +240,9 @@ function Loaded({
         {open === "merge" && <MergeDialog chosen={[c]} onClose={() => setOpen(null)} />}
         {isLink(open) && <LinkDialog kind={open} c={c} messages={thread.shown} onClose={() => setOpen(null)} />}
         {open === "print" && <PrintDialog title={title} thread={thread} ctx={ctx} onClose={() => setOpen(null)} />}
+        {open === "tags" && <PersonTagsDialog contactId={c.contact_id} onClose={() => setOpen(null)} />}
+        {open === "transcript" && <TranscriptDialog c={c} onClose={() => setOpen(null)} />}
+        {splitting && <SplitDialog c={c} m={splitting} onClose={() => setOpen(null)} />}
         {leaving && <UnsubscribeDialog m={leaving} ctx={ctx} onClose={() => setOpen(null)} />}
         {open && typeof open === "object" && "forward" in open && (
           <ForwardDialog c={c} messageId={open.forward} messages={thread.shown} onClose={() => setOpen(null)} />

@@ -20,6 +20,6 @@ export function useReplyStatus({ note, editing, notified, saveState }: Reply) {
     const name = owner ? memberName(owner) : t`the owner`
     return t`Sending on behalf of ${name}`
   }
-  const saved = { saving: t`Saving…`, saved: t`Saved`, failed: t`Not saved`, idle: "" }
+  const saved = { saving: t`Saving…`, saved: t`Saved`, failed: t`Not saved`, waiting: "", idle: "" }
   return { hint: hint(), saved: saved[saveState] }
 }

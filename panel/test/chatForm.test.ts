@@ -15,6 +15,8 @@ const { SessionProvider } = await import("@/lib/session")
 const { GreetingField, PreChatFields } = await import("@/features/settings/products/ChatFields")
 const { ChatSettings } = await import("@/features/settings/products/ChatSettings")
 const { chatChannelInput, chatErrorField, chatForm } = await import("@/features/settings/products/chatForm")
+const { changes, draftOf, problems } = await import("@/features/settings/products/draft")
+const { GreetingLanguages } = await import("@/features/settings/products/GreetingLanguages")
 
 const ws = "ws_1"
 const chat = {
@@ -61,6 +63,18 @@ async function render(child: unknown, { role = "owner", channels = [channel] as 
 
 const page = (options?: Parameters<typeof render>[1]) => render(h(ChatSettings, { channel } as never), options)
 const control = (html: string, id: string) => html.match(new RegExp(`<[^>]* id="${id}"[^>]*>`))?.[0] ?? ""
+
+test("the transcript setting is on by default and sent only when it changes", () => {
+  const stored = { ...chat, transcript: true }
+  const sent = (transcript: boolean) => {
+    const input = chatChannelInput({ ...chatForm(stored as never), transcript }, stored as never)
+    assert.ok(input.ok)
+    return input.value.transcript
+  }
+  assert.equal(chatForm().transcript, true)
+  assert.equal(sent(true), undefined)
+  assert.equal(sent(false), false)
+})
 
 test("only the changed notification and pre-chat settings are sent, so another member's change is kept", () => {
   const sent = (draft: object) => {
@@ -146,4 +160,94 @@ test("an agent reads the settings and changes none", async () => {
     assert.doesNotMatch(control(owner, id), /disabled=""|aria-disabled="true"/, id)
     assert.match(control(agent, id), /disabled=""|aria-disabled="true"/, id)
   }
+})
+
+const translated = { ...chat, greeting: "Hello", greeting_translations: { tr: "Merhaba", "pt-br": "Olá" } }
+
+test("greetings by language are sent only when they changed, and removing the last one clears them", () => {
+  const sent = (draft: object, stored: object = translated) => {
+    const input = chatChannelInput({ ...chatForm(stored as never), ...draft }, stored as never)
+    assert.ok(input.ok)
+    return input.value.greeting_translations
+  }
+  assert.equal(sent({ greeting: "Hi" }), undefined)
+  assert.equal(sent({ greetings: { "pt-br": "Olá", tr: " Merhaba " } }), undefined)
+  assert.deepEqual(sent({ greetings: { tr: "Merhaba", "pt-br": "Olá", de: " Hallo " } }), {
+    de: "Hallo",
+    "pt-br": "Olá",
+    tr: "Merhaba",
+  })
+  assert.deepEqual(sent({ greetings: {} }), {})
+})
+
+const look = { logo_url: "https://www.example.com/logo.png", greeting: "Hello" }
+const branding = { ...look, greeting_translations: { tr: "Selam" } }
+const inboxWith = (b: object) =>
+  ({
+    id: "in_1",
+    name: "Acme",
+    description: "",
+    languages: [],
+    branding: b,
+    business_hours: { enabled: false, intervals: [] },
+    feedback_categories: [],
+  }) as never
+
+test("saving the product's greetings keeps its color and logo", () => {
+  const body = (b: object, draft: object) =>
+    JSON.parse(JSON.stringify(changes(inboxWith(b), { ...draftOf(inboxWith(b)), ...draft })))
+  const colored = { ...branding, color: "#2563eb" }
+  const kept = { ...look, color: "#2563eb" }
+  assert.deepEqual(body(colored, {}), {})
+  assert.deepEqual(body(colored, { greetings: { tr: "Merhaba" } }), {
+    branding: { ...kept, greeting_translations: { tr: "Merhaba" } },
+  })
+  assert.deepEqual(body(colored, { greetings: {} }), { branding: { ...kept, greeting_translations: {} } })
+  assert.deepEqual(body(colored, { color: "#000000" }), { branding: { ...kept, color: "#000000" } })
+  assert.deepEqual(body(branding, { greeting: "Hi" }), {
+    branding: { logo_url: branding.logo_url, greeting: "Hi" },
+  })
+})
+
+test("an empty text, or texts without a greeting, cannot be saved", () => {
+  const bad = (draft: object) => {
+    const { greeting, greetings } = problems({ ...draftOf(inboxWith(branding)), ...draft })
+    return { greeting, greetings }
+  }
+  assert.deepEqual(bad({}), { greeting: false, greetings: false })
+  assert.deepEqual(bad({ greetings: { tr: "Selam", de: " " } }), { greeting: false, greetings: true })
+  assert.deepEqual(bad({ greeting: " " }), { greeting: true, greetings: false })
+  assert.deepEqual(bad({ greeting: "", greetings: {} }), { greeting: false, greetings: false })
+})
+
+test("a refused greeting text shows at its language", async () => {
+  const detail = "branding.greeting_translations.pt-br must be plain text"
+  const error = new ApiError(400, { code: "validation_failed", detail })
+  const refused = chatErrorField(error, "branding")
+  assert.equal(refused, "greeting_translations.pt-br")
+  assert.equal(chatErrorField(error), null)
+  const html = await render(
+    h(GreetingLanguages, {
+      id: "g",
+      texts: { "pt-br": "Olá", tr: "Selam" },
+      refused,
+      detail,
+      onChange: () => {},
+    } as never)
+  )
+  const [before, after] = html.split('id="g-pt-br"')
+  assert.doesNotMatch(before!, /role="alert"/)
+  assert.equal(after!.match(/role="alert"/g)?.length, 1)
+  assert.ok(after!.indexOf(detail) < after!.indexOf('id="g-tr"'))
+})
+
+test("agents see the greetings by language and cannot add or remove one", async () => {
+  const show = (disabled: boolean, texts: object) =>
+    render(h(GreetingLanguages, { id: "g", texts, refused: null, disabled, onChange: () => {} } as never))
+  const [owner, agent] = [await show(false, { tr: "Selam" }), await show(true, { tr: "Selam" })]
+  assert.match(owner, /aria-label="Remove Turkish"/)
+  assert.match(owner, /aria-label="Add a language"/)
+  assert.match(control(agent, "g-tr"), / disabled=""/)
+  assert.doesNotMatch(agent, /Remove Turkish|Add a language/)
+  assert.doesNotMatch(await show(true, {}), /Greeting by language/)
 })

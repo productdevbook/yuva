@@ -6,6 +6,7 @@ import {
   createYuvaClient,
   type ClientAttachment,
   type ClientContact,
+  type ClientContactUpdate,
   type ClientConversation,
   type ClientInbox,
   type ClientMessage,
@@ -14,6 +15,7 @@ import {
   type IdentityTokenSource,
   type YuvaClient,
 } from "useyuva"
+import { askFor, type YuvaChatAsk } from "@/lib/yuva-chat-utils"
 
 type Rating = Parameters<YuvaClient["rate"]>[1]
 
@@ -21,6 +23,9 @@ const PAGE_SIZE = 30
 const TYPING_REPEAT_MS = 3000
 const TYPING_IDLE_MS = 5000
 const TYPING_SHOWN_MS = 6000
+const OPENING_RETRY_MS = 60_000
+const RELOAD_WAIT_MS = 50
+const MAX_TIMER_MS = 2 ** 31 - 1
 
 export interface UseYuvaChatOptions {
   server?: string
@@ -45,10 +50,20 @@ export interface YuvaChatMessage {
   author: ClientMessage["author"]
   body: string
   attachments: ClientAttachment[]
+  redacted: boolean
   files: YuvaChatFile[]
   createdAt: string
   status: YuvaChatMessageStatus
 }
+
+export interface YuvaChatDraft {
+  body: string
+  files: File[]
+  name: string
+  email: string
+}
+
+export type YuvaChatDraftChange = Partial<YuvaChatDraft> | ((draft: YuvaChatDraft) => Partial<YuvaChatDraft>)
 
 export interface YuvaChatSendInput {
   body?: string
@@ -67,12 +82,15 @@ export interface YuvaChatState {
   activeId: string | null
   conversation: ClientConversation | null
   open(id: string | null): Promise<void>
+  removed: boolean
   threadLoading: boolean
   messages: YuvaChatMessage[]
   hasEarlier: boolean
   loadEarlier(): Promise<void>
   typing: ClientMessage["author"] | null
   memberReadAt: string | null
+  draft: YuvaChatDraft
+  setDraft(change: YuvaChatDraftChange, conversationId?: string | null): void
   send(input: YuvaChatSendInput): Promise<void>
   retry(id: string): Promise<void>
   discard(id: string): void
@@ -81,6 +99,19 @@ export interface YuvaChatState {
   rate(rating: Rating, comment?: string): Promise<void>
   openAttachment(attachment: ClientAttachment): Promise<void>
   saveEmail(email: string): Promise<void>
+  asking: YuvaChatAsk | null
+  saveDetails(details: ClientContactUpdate): Promise<void>
+  skipDetails(): void
+}
+
+const NEW_DRAFT = ""
+const emptyDraft: YuvaChatDraft = { body: "", files: [], name: "", email: "" }
+
+function moveDraft(drafts: Record<string, YuvaChatDraft>, from: string, to: string): Record<string, YuvaChatDraft> {
+  const { [from]: draft, ...rest } = drafts
+  const kept = rest[to]
+  if (!draft || (kept && (kept.body || kept.files.length > 0 || kept.name || kept.email))) return rest
+  return { ...rest, [to]: draft }
 }
 
 function newId(): string {
@@ -96,10 +127,27 @@ function fromServer(message: ClientMessage): YuvaChatMessage {
     author: message.author,
     body: message.body,
     attachments: message.attachments,
+    redacted: !!message.redacted,
     files: [],
     createdAt: message.created_at,
     status: "sent",
   }
+}
+
+const skippedKey = (client: YuvaClient) => `yuva:${client.channel}:pre-chat-skipped`
+
+function readSkipped(client: YuvaClient): string | null {
+  try {
+    return sessionStorage.getItem(skippedKey(client))
+  } catch {
+    return null
+  }
+}
+
+function writeSkipped(client: YuvaClient, contactId: string): void {
+  try {
+    sessionStorage.setItem(skippedKey(client), contactId)
+  } catch {}
 }
 
 function preview(body: string): string {
@@ -160,13 +208,22 @@ export function useYuvaChat({
   const [conversations, setConversations] = React.useState<ClientConversation[]>([])
   const [conversationCursor, setConversationCursor] = React.useState<string | undefined>()
   const [activeId, setActiveId] = React.useState<string | null>(null)
+  const [removed, setRemoved] = React.useState(false)
   const [threadLoading, setThreadLoading] = React.useState(false)
   const [messages, setMessages] = React.useState<YuvaChatMessage[]>([])
   const [messageCursor, setMessageCursor] = React.useState<string | undefined>()
   const [typing, setTypingAuthor] = React.useState<ClientMessage["author"] | null>(null)
+  const [skippedBy, setSkippedBy] = React.useState<string | null>(null)
+  const [drafts, setDrafts] = React.useState<Record<string, YuvaChatDraft>>({})
+  const [, redraw] = React.useReducer((count: number) => count + 1, 0)
 
+  const owner = React.useRef<YuvaClient | null>(null)
   const active = React.useRef<string | null>(null)
   const generation = React.useRef(0)
+  const listed = React.useRef(conversations)
+  React.useEffect(() => {
+    listed.current = conversations
+  }, [conversations])
   const files = React.useRef(new Map<string, File[]>())
   const typingShown = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const typingOut = React.useRef({ on: false, at: 0, idle: null as ReturnType<typeof setTimeout> | null })
@@ -189,33 +246,44 @@ export function useYuvaChat({
 
   const loadConversations = React.useCallback(async (target: YuvaClient) => {
     const page = await target.listConversations({ limit: 20 })
-    setConversations(page.items)
+    if (owner.current !== target) return
+    setConversations((list) => {
+      const shown = list.find((item) => item.id === active.current)
+      return shown && !page.items.some((item) => item.id === shown.id)
+        ? upsertConversation(page.items, shown)
+        : page.items
+    })
     setConversationCursor(page.next_cursor)
   }, [])
 
-  const loadThread = React.useCallback(async (target: YuvaClient, id: string) => {
+  const loadThread = React.useCallback(async (target: YuvaClient, id: string, again = false) => {
     const mine = ++generation.current
-    active.current = id
-    setActiveId(id)
-    setThreadLoading(true)
-    setMessages([])
-    setMessageCursor(undefined)
-    clearTypingShown()
-    setTypingAuthor(null)
+    if (!again) {
+      active.current = id
+      setActiveId(id)
+      setThreadLoading(true)
+      setMessages([])
+      setMessageCursor(undefined)
+      clearTypingShown()
+      setTypingAuthor(null)
+    }
     try {
-      const [conversation, page] = await Promise.all([
-        target.getConversation(id),
-        target.listMessages(id, { order: "desc", limit: PAGE_SIZE }),
+      // Each answer is shown as it arrives: one that waits for the other goes stale behind realtime.
+      await Promise.all([
+        target.getConversation(id).then((conversation) => {
+          if (generation.current === mine) setConversations((list) => upsertConversation(list, conversation))
+        }),
+        target.listMessages(id, { order: "desc", limit: PAGE_SIZE }).then((page) => {
+          if (generation.current !== mine) return
+          setMessages((list) =>
+            page.items.map(fromServer).reduce(
+              merge,
+              list.filter((item) => item.status !== "sent")
+            )
+          )
+          setMessageCursor(page.next_cursor)
+        }),
       ])
-      if (generation.current !== mine) return
-      setConversations((list) => upsertConversation(list, conversation))
-      setMessages((list) =>
-        page.items.map(fromServer).reduce(
-          merge,
-          list.filter((item) => item.status !== "sent")
-        )
-      )
-      setMessageCursor(page.next_cursor)
     } finally {
       if (generation.current === mine) setThreadLoading(false)
     }
@@ -223,17 +291,44 @@ export function useYuvaChat({
 
   React.useEffect(() => {
     if (!client) return
+    owner.current = client
     let live = true
+    let reloading: ReturnType<typeof setTimeout> | undefined
+    // A split arrives as conversation.updated and resync_required, which one reload answers.
+    const reloadSoon = () => {
+      clearTimeout(reloading)
+      reloading = setTimeout(() => {
+        void loadConversations(client).catch(() => undefined)
+        if (active.current) void loadThread(client, active.current, true).catch(() => undefined)
+      }, RELOAD_WAIT_MS)
+    }
     const apply = (event: ClientRealtimeMessage) => {
       if (event.type === "inbox.updated") setInbox(event.data)
       else if (event.type === "contact.updated") setContact(event.data)
       else if (event.type === "presence")
         setInbox((current) => (current ? { ...current, presence: event.data } : current))
       else if (event.type === "conversation.created") setConversations((list) => upsertConversation(list, event.data))
-      else if (event.type === "conversation.updated") {
+      else if (event.type === "conversation.removed") {
+        const { id } = event.data
+        setConversations((list) => list.filter((item) => item.id !== id))
+        setDrafts((all) => moveDraft(all, id, NEW_DRAFT))
+        if (active.current === id) {
+          forget()
+          setRemoved(true)
+        }
+      } else if (event.type === "conversation.updated") {
         const { id, status, can_rate, rating } = event.data
-        setConversations((list) => list.map((item) => (item.id === id ? { ...item, status, can_rate, rating } : item)))
-      } else if (event.type === "message.created" || event.type === "message.updated") {
+        const known = listed.current.find((item) => item.id === id)
+        const split_at = event.data.split_at ?? known?.split_at
+        setConversations((list) =>
+          list.map((item) => (item.id === id ? { ...item, status, can_rate, rating, split_at } : item))
+        )
+        if (known && split_at !== known.split_at) reloadSoon()
+      } else if (
+        event.type === "message.created" ||
+        event.type === "message.updated" ||
+        event.type === "message.redacted"
+      ) {
         const message = event.data
         const incoming = message.direction === "out"
         if (message.conversation_id === active.current) {
@@ -242,6 +337,15 @@ export function useYuvaChat({
             clearTypingShown()
             setTypingAuthor(null)
           }
+        }
+        if (event.type === "message.redacted") {
+          setConversations((list) =>
+            list.map((item) =>
+              item.id === message.conversation_id && item.last_message?.id === message.id
+                ? { ...item, last_message: { ...item.last_message, text: "", redacted: true } }
+                : item
+            )
+          )
         }
         if (event.type === "message.created") {
           setConversations((list) => {
@@ -254,6 +358,7 @@ export function useYuvaChat({
                 id: message.id,
                 author_type: message.author.type,
                 text: preview(message.body),
+                redacted: message.redacted,
                 created_at: message.created_at,
               },
               last_message_at: message.created_at,
@@ -272,10 +377,7 @@ export function useYuvaChat({
         if (!event.data.typing) return setTypingAuthor(null)
         setTypingAuthor(event.data.author)
         typingShown.current = setTimeout(() => setTypingAuthor(null), TYPING_SHOWN_MS)
-      } else if (event.type === "resync_required") {
-        void loadConversations(client).catch(() => undefined)
-        if (active.current) void loadThread(client, active.current).catch(() => undefined)
-      }
+      } else if (event.type === "resync_required") reloadSoon()
     }
     const offs = [
       client.on("event", apply),
@@ -287,6 +389,7 @@ export function useYuvaChat({
     ]
     // oxlint-disable-next-line react/set-state-in-effect -- loading from the client is syncing with an external system
     setLoading(true)
+    setSkippedBy(readSkipped(client))
     ;(async () => {
       const session = await client.start()
       if (!live) return
@@ -304,17 +407,56 @@ export function useYuvaChat({
     })
     return () => {
       live = false
+      owner.current = null
+      clearTimeout(reloading)
       for (const off of offs) off()
       client.disconnect()
       clearTypingShown()
       forget()
       setConversations([])
+      setDrafts({})
     }
   }, [client, loadConversations, loadThread, forget])
+
+  const openNow = inbox?.open_now
+  const opensAt = inbox?.opens_at
+  React.useEffect(() => {
+    if (!client || openNow !== false || !opensAt) return
+    const at = Date.parse(opensAt)
+    let live = true
+    let timer: ReturnType<typeof setTimeout>
+    const watch = () => {
+      const now = Date.now()
+      // A device clock that runs ahead asks early and finds the inbox still closed, so it asks again less and less often.
+      const wait =
+        now < at
+          ? Math.min(at, new Date(now).setHours(24, 0, 0, 0)) - now + 100
+          : Math.min(Math.max(now - at, OPENING_RETRY_MS), MAX_TIMER_MS)
+      timer = setTimeout(() => {
+        redraw()
+        if (Date.now() < at) return watch()
+        client
+          .channelSettings()
+          .then((next) => {
+            if (live) setInbox(next)
+          })
+          .catch(() => undefined)
+          .finally(() => {
+            if (live) watch()
+          })
+      }, wait)
+    }
+    watch()
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
+  }, [client, openNow, opensAt])
 
   const open = React.useCallback(
     async (id: string | null) => {
       if (!client) return
+      setRemoved(false)
       if (id === null) {
         forget()
         return
@@ -327,6 +469,7 @@ export function useYuvaChat({
   const loadMoreConversations = React.useCallback(async () => {
     if (!client || !conversationCursor) return
     const page = await client.listConversations({ limit: 20, cursor: conversationCursor })
+    if (owner.current !== client) return
     setConversations((list) => [...list, ...page.items.filter((item) => !list.some((known) => known.id === item.id))])
     setConversationCursor(page.next_cursor)
   }, [client, conversationCursor])
@@ -343,7 +486,7 @@ export function useYuvaChat({
 
   const deliver = React.useCallback(
     async (local: YuvaChatMessage) => {
-      if (!client) return
+      if (!client || owner.current !== client) return
       const clientId = local.clientId!
       const input = { body: local.body || undefined, files: files.current.get(clientId), client_id: clientId }
       setMessages((list) => merge(list, { ...local, status: "sending" }))
@@ -352,17 +495,21 @@ export function useYuvaChat({
         let sent: ClientMessage
         if (id) {
           sent = await client.sendMessage(id, input)
+          if (owner.current !== client) return
         } else {
           const created = await client.startConversation({ ...input, help_article_id: helpArticle.current })
+          if (owner.current !== client) return
           sent = created.message
           active.current = created.conversation.id
           setActiveId(created.conversation.id)
           setConversations((list) => upsertConversation(list, created.conversation))
+          setDrafts((all) => moveDraft(all, NEW_DRAFT, created.conversation.id))
         }
         files.current.delete(clientId)
         if (sent.conversation_id === active.current) setMessages((list) => merge(list, fromServer(sent)))
       } catch (failure) {
         if (!(failure instanceof ApiError)) throw failure
+        if (owner.current !== client) return
         setMessages((list) => merge(list, { ...local, status: "error" }))
       }
     },
@@ -382,6 +529,7 @@ export function useYuvaChat({
         author: { type: "contact" },
         body: text,
         attachments: [],
+        redacted: false,
         files: picked.map((file) => ({ name: file.name, size: file.size, type: file.type })),
         createdAt: new Date().toISOString(),
         status: "sending",
@@ -408,6 +556,18 @@ export function useYuvaChat({
       return list.filter((item) => item.id !== id)
     })
   }, [])
+
+  const setDraft = React.useCallback(
+    (change: YuvaChatDraftChange, conversationId: string | null = active.current) => {
+      if (owner.current !== client) return
+      const key = conversationId ?? NEW_DRAFT
+      setDrafts((all) => {
+        const draft = all[key] ?? emptyDraft
+        return { ...all, [key]: { ...draft, ...(typeof change === "function" ? change(draft) : change) } }
+      })
+    },
+    [client]
+  )
 
   const setTyping = React.useCallback(
     (on: boolean) => {
@@ -436,6 +596,7 @@ export function useYuvaChat({
     const id = active.current
     if (!client || !id) return
     const state = await client.markRead(id)
+    if (owner.current !== client) return
     setConversations((list) => list.map((item) => (item.id === id ? { ...item, unread: state.unread } : item)))
   }, [client])
 
@@ -444,6 +605,7 @@ export function useYuvaChat({
       const id = active.current
       if (!client || !id) return
       const updated = await client.rate(id, rating, comment)
+      if (owner.current !== client) return
       setConversations((list) => upsertConversation(list, updated))
     },
     [client]
@@ -467,12 +629,45 @@ export function useYuvaChat({
   const saveEmail = React.useCallback(
     async (email: string) => {
       if (!client) return
-      setContact(await client.setEmail(email))
+      const saved = await client.setEmail(email)
+      if (owner.current === client) setContact(saved)
     },
     [client]
   )
 
   const conversation = conversations.find((item) => item.id === activeId) ?? null
+  const ask = askFor(inbox, contact)
+  const askNow = ask?.before
+    ? activeId === null && messages.length === 0
+    : (ask?.required || skippedBy !== contact?.id) &&
+      conversation?.kind !== "feedback" &&
+      messages.some((item) => item.author.type === "contact")
+  const asking = askNow ? ask : null
+  const askingAfter = !!asking && !asking.before
+
+  const contactId = contact?.id
+  const skipDetails = React.useCallback(() => {
+    if (!client || !contactId) return
+    writeSkipped(client, contactId)
+    setSkippedBy(contactId)
+  }, [client, contactId])
+
+  const saveDetails = React.useCallback(
+    async (details: ClientContactUpdate) => {
+      if (!client) return
+      try {
+        const saved = await client.updateContact(details)
+        if (owner.current !== client) return
+        setContact(saved)
+        if (askingAfter) skipDetails()
+      } catch (failure) {
+        if (owner.current !== client || !(failure instanceof ApiError) || failure.code !== "forbidden") throw failure
+        setInbox((current) => (current ? { ...current, chat: { ...current.chat, pre_chat: undefined } } : current))
+      }
+    },
+    [client, askingAfter, skipDetails]
+  )
+
   const lastIncoming = [...messages].reverse().find((item) => item.direction === "out" && item.status === "sent")?.id
   const unread = conversation?.unread ?? false
   React.useEffect(() => {
@@ -492,12 +687,15 @@ export function useYuvaChat({
     activeId,
     conversation,
     open,
+    removed,
     threadLoading,
     messages,
     hasEarlier: !!messageCursor,
     loadEarlier,
     typing,
     memberReadAt: conversation?.last_read_by_member_at ?? null,
+    draft: drafts[activeId ?? NEW_DRAFT] ?? emptyDraft,
+    setDraft,
     send,
     retry,
     discard,
@@ -506,5 +704,8 @@ export function useYuvaChat({
     rate,
     openAttachment,
     saveEmail,
+    asking,
+    saveDetails,
+    skipDetails,
   }
 }

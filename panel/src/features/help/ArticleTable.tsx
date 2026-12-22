@@ -159,13 +159,20 @@ export function ArticleTable({
                   <span className="flex items-start gap-2">
                     <Icon aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                     <span className="flex min-w-0 flex-col">
-                      <Link
-                        to={list.to(a)}
-                        dir="auto"
-                        className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
-                      >
-                        {title || <Trans>Untitled</Trans>}
-                      </Link>
+                      <span className="flex min-w-0 items-center gap-2">
+                        <Link
+                          to={list.to(a)}
+                          dir="auto"
+                          className="truncate font-medium outline-none after:absolute after:inset-0 focus-visible:underline"
+                        >
+                          {title || <Trans>Untitled</Trans>}
+                        </Link>
+                        {a.visibility === "internal" && (
+                          <Badge variant="secondary">
+                            <Trans>Internal</Trans>
+                          </Badge>
+                        )}
+                      </span>
                       <span className="text-xs text-muted-foreground sm:hidden">
                         {own && <TextState state={own.state} />}
                       </span>

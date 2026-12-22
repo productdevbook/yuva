@@ -193,6 +193,10 @@ msgstr "Müşterilerinizin size yazmadan önce okuduğu makaleler."
 msgid "Articles your customers read before they write to you. Nothing is public yet."
 msgstr "Müşterilerinizin size yazmadan önce okuduğu makaleler. Henüz hiçbir şey herkese açık değil."
 
+#: src/features/help/HelpSettings.tsx
+msgid "Ask what was missing after No"
+msgstr "Hayır’dan sonra neyin eksik olduğunu sor"
+
 #: src/features/help/text.ts
 msgid "Bell"
 msgstr "Zil"
@@ -272,6 +276,15 @@ msgstr "Koleksiyonlar"
 msgid "Collections group articles so visitors can browse. Articles can stay without one."
 msgstr "Koleksiyonlar, ziyaretçiler gezinebilsin diye makaleleri gruplar. Makaleler koleksiyonsuz da kalabilir."
 
+#: src/features/help/ArticleDetails.tsx
+#: src/features/help/SearchGaps.tsx
+msgid "Comments"
+msgstr "Yorumlar"
+
+#: src/features/help/CommentsLink.tsx
+msgid "Comments: {shown}. Open them in the inbox"
+msgstr "Yorumlar: {shown}. Gelen kutusunda aç"
+
 #: src/features/help/ArticlePage.tsx
 #: src/features/help/Compare.tsx
 msgid "Compare with published"
@@ -301,6 +314,14 @@ msgstr "Koleksiyon oluştur"
 #: src/features/help/HelpPage.tsx
 msgid "Create help center"
 msgstr "Yardım merkezi oluştur"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers find it on the public page, in the widget and in your app once it is published."
+msgstr "Yayınlandığında müşteriler onu herkese açık sayfada, widget’ta ve uygulamanızda bulur."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Customers will no longer see this article."
+msgstr "Müşteriler bu makaleyi artık görmeyecek."
 
 #: src/features/help/ArticleBulk.tsx
 #: src/features/help/Collections.tsx
@@ -425,6 +446,10 @@ msgstr "Her arama bir sonuç buldu."
 msgid "Every translation, its revisions and its counters are deleted."
 msgstr "Tüm çeviriler, revizyonları ve sayaçları silinir."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Everyone"
+msgstr "Herkes"
+
 #: src/features/help/importText.ts
 msgid "Failed"
 msgstr "Başarısız"
@@ -485,6 +510,10 @@ msgstr "Parolamı nasıl sıfırlarım?"
 msgid "Icon"
 msgstr "Simge"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Image addresses cannot be guessed, but they are not private: whoever has one can open the image."
+msgstr "Görsel adresleri tahmin edilemez ama gizli değildir: adresi bilen görseli açabilir."
+
 #: src/features/help/HelpImport.tsx
 msgid "Import"
 msgstr "İçe aktar"
@@ -518,6 +547,11 @@ msgstr "Son 30 günde oy veren okurların {share} kadarı yararlı buldu."
 #: src/features/help/CollectionForm.tsx
 msgid "Inside"
 msgstr "İçinde"
+
+#: src/features/help/Articles.tsx
+#: src/features/help/ArticleTable.tsx
+msgid "Internal"
+msgstr "Ekip içi"
 
 #: src/features/help/Collections.tsx
 msgid "Its articles stay, with no collection. Its sub-collections become top-level collections."
@@ -579,6 +613,10 @@ msgstr "Logo adresi"
 #: src/features/help/text.ts
 msgid "Mail"
 msgstr "Posta"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Make public"
+msgstr "Herkese aç"
 
 #: src/features/help/HelpPage.tsx
 msgid "Manage collections"
@@ -695,6 +733,14 @@ msgstr "Her satıra bir yol. Sohbet widget’ı bu makaleyi orada önerir."
 msgid "Only {0} of readers found it helpful. Readers wrote to you right after reading it."
 msgstr "Okurların yalnızca {0} kadarı yararlı buldu. Okurlar makaleyi okuduktan hemen sonra size yazdı."
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Only for your team?"
+msgstr "Yalnızca ekibiniz için mi?"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
+msgstr "Yalnızca bu gelen kutusunu gören ekip arkadaşlarınız okur. Müşteriye gönderilemez."
+
 #: src/features/help/HelpPage.tsx
 msgid "Open site"
 msgstr "Siteyi aç"
@@ -702,6 +748,10 @@ msgstr "Siteyi aç"
 #: src/features/help/ImportDetail.tsx
 msgid "Open the drafts"
 msgstr "Taslakları aç"
+
+#: src/features/help/ArticleReaders.tsx
+msgid "Open to everyone?"
+msgstr "Herkese açılsın mı?"
 
 #: src/features/help/ArticleDetails.tsx
 msgid "Other words visitors might type, such as synonyms."
@@ -726,6 +776,14 @@ msgstr "Fiş"
 #: src/features/help/ArticlePage.tsx
 msgid "Preview of the article"
 msgstr "Makale önizlemesi"
+
+#: src/features/help/Articles.tsx
+msgid "Public"
+msgstr "Herkese açık"
+
+#: src/features/help/Articles.tsx
+msgid "Public and internal"
+msgstr "Herkese açık ve ekip içi"
 
 #: src/features/help/HelpPage.tsx
 msgid "Public pages"
@@ -765,6 +823,10 @@ msgstr "Okundu, konuşma yok"
 #: src/features/help/ArticlePage.tsx
 msgid "Readers see the published copy until you publish the changes."
 msgstr "Değişiklikleri yayınlayana kadar okurlar yayındaki kopyayı görür."
+
+#: src/features/help/HelpSettings.tsx
+msgid "Readers who answer No can write a comment. It arrives as feedback in the inbox."
+msgstr "Hayır yanıtını veren okurlar yorum yazabilir. Yorum, gelen kutusuna geri bildirim olarak düşer."
 
 #: src/features/help/HelpTop.tsx
 msgid "Readers wrote to you right after reading it."
@@ -937,6 +999,10 @@ msgstr "Sayfalarda öner"
 msgid "Team"
 msgstr "Ekip"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "Team only"
+msgstr "Yalnızca ekip"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Taslak yayındaki kopyayla aynı."
@@ -961,9 +1027,17 @@ msgstr "Bu taşımanın salt okunur oturumu yeniden kullanılır."
 msgid "This article"
 msgstr "Bu makale"
 
+#: src/features/help/ArticleReaders.tsx
+msgid "This article is published, so only members who may publish can change this."
+msgstr "Bu makale yayında olduğu için bunu yalnızca yayınlama yetkisi olan üyeler değiştirebilir."
+
 #: src/features/help/Compare.tsx
 msgid "This article is too long to compare here."
 msgstr "Bu makale burada karşılaştırmak için çok uzun."
+
+#: src/features/help/ArticleReaders.tsx
+msgid "This article will become public."
+msgstr "Bu makale herkese açık olacak."
 
 #: src/features/help/ArticlePage.tsx
 msgid "This help center no longer exists."
@@ -1046,6 +1120,11 @@ msgstr "Okurların yaptıkları"
 #: src/features/help/SearchGaps.tsx
 msgid "What visitors read"
 msgstr "Ziyaretçiler ne okuyor"
+
+#: src/features/help/ArticleReaders.tsx
+#: src/features/help/Articles.tsx
+msgid "Who can read this"
+msgstr "Kimler okuyabilir"
 
 #: src/features/help/SearchGaps.tsx
 msgid "Words visitors typed that found nothing. A new article for each is the fastest fix."

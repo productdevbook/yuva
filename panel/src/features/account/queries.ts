@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { api, unwrap, type MailboxOnLeave, type ReaderAccount } from "@/lib/api"
+import { api, unwrap, type MailboxOnLeave, type MemberApp, type ReaderAccount } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { meKey } from "@/lib/session"
 
@@ -117,6 +117,26 @@ export function useLeaveWorkspace() {
         })
       ),
     onSuccess: () => void qc.invalidateQueries({ queryKey: meKey }),
+  })
+}
+
+export function useMyApps() {
+  return useQuery({
+    queryKey: keys.myApps,
+    queryFn: () => unwrap(api.GET("/v1/me/apps")).then((r) => r.items),
+    refetchOnWindowFocus: "always",
+  })
+}
+
+export function useSignOutApp() {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: (app: MemberApp) =>
+      unwrap(api.DELETE("/v1/me/apps/{grantId}", { params: { path: { grantId: app.id } } })),
+    onSettled: (_, __, app) => {
+      void qc.invalidateQueries({ queryKey: keys.myApps })
+      void qc.invalidateQueries({ queryKey: keys.oauthGrants(app.workspace_id) })
+    },
   })
 }
 

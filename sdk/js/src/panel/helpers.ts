@@ -67,7 +67,13 @@ export const plainText = (value: string) =>
     .replace(/\s+/g, " ")
     .trim()
 export const time = (value: string) => Date.parse(value)
-export const byCreated = (a: ClientMessage, b: ClientMessage) => time(a.created_at) - time(b.created_at)
+// Date keeps milliseconds; the server puts a proactive message one microsecond before its answer.
+const exact = (value: string) => value.replace("Z", "")
+export function byCreated({ created_at: a }: ClientMessage, { created_at: b }: ClientMessage): number {
+  const difference = time(a) - time(b)
+  if (difference !== 0 || a === b) return difference
+  return exact(a) < exact(b) ? -1 : 1
+}
 export const byActivity = (a: ClientConversation, b: ClientConversation) =>
   time(b.last_message_at ?? b.created_at) - time(a.last_message_at ?? a.created_at)
 export const authorKey = (m: ClientMessage) =>
@@ -103,11 +109,15 @@ export function limitSize(locale: string, bytes: number): string {
   )
 }
 
+export function daysFromToday(date: Date): number {
+  const start = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
+  return Math.round((start(date) - start(new Date())) / 86_400_000)
+}
+
 export function dayLabel(locale: string, value: string): string {
   const date = new Date(value)
   const now = new Date()
-  const start = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()
-  const diff = Math.round((start(date) - start(now)) / 86_400_000)
+  const diff = daysFromToday(date)
   if (diff === 0 || diff === -1) return new Intl.RelativeTimeFormat(locale, { numeric: "auto" }).format(diff, "day")
   return new Intl.DateTimeFormat(locale, {
     month: "short",

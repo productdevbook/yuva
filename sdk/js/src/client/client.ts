@@ -44,10 +44,13 @@ import {
   type ClientSession,
   type ClientInfo,
   type ClientSessionInfo,
+  type ClientTranscript,
+  type ClientTranscriptCreate,
   type PageRatingCreate,
   type Rating,
   type Request,
 } from "./api"
+import { freshConversation, freshConversations, freshMessage, freshMessages } from "./fresh"
 import { Realtime } from "./realtime"
 import { openReaderPopup, type ReaderSession, type ReaderSignInOptions } from "./reader"
 import { jwtSubject } from "./subject"
@@ -101,6 +104,7 @@ export interface MessageInput {
 export interface ConversationInput extends MessageInput {
   subject?: string
   help_article_id?: string
+  proactive_message_id?: string
 }
 
 export interface HelpOptions {
@@ -262,6 +266,7 @@ export class YuvaClient {
   #starting: Promise<ClientSessionInfo> | null = null
   #renewing: Promise<void> | null = null
   #realtime: Realtime | null = null
+  #answers = new Set<ClientRealtimeMessage[]>()
   #reader: ReaderSession | null | undefined
   #handlers = new Map<keyof YuvaClientEvents, Set<(value: never) => void>>()
 
@@ -433,6 +438,9 @@ export class YuvaClient {
       event: (message) => {
         if (message.type === "ready") this.#emit("connection", { state: "open", attempt: 0 })
         if (message.type === "inbox.updated" && this.#session) this.#session = { ...this.#session, inbox: message.data }
+        if (message.type === "contact.updated" && this.#session)
+          this.#session = { ...this.#session, contact: message.data }
+        for (const frames of this.#answers) frames.push(message)
         this.#emit("event", message)
         if (message.type === "conversation.removed") this.#emit("conversationRemoved", { id: message.data.id })
       },
@@ -455,28 +463,69 @@ export class YuvaClient {
     this.#realtime?.nudge()
   }
 
+  // An answer is a snapshot: what realtime brought while it was on its way is newer and stays.
+  async #fresh<T>(answer: () => Promise<T>, update: (value: T, frames: ClientRealtimeMessage[]) => T): Promise<T> {
+    const frames: ClientRealtimeMessage[] = []
+    this.#answers.add(frames)
+    try {
+      return update(await answer(), frames)
+    } finally {
+      this.#answers.delete(frames)
+    }
+  }
+
+  #freshStart(answer: () => Promise<ClientConversationCreated>): Promise<ClientConversationCreated> {
+    return this.#fresh(answer, (created, frames) =>
+      frames.length === 0
+        ? created
+        : {
+            ...created,
+            conversation: freshConversation(created.conversation, frames),
+            message: freshMessage(created.message, frames),
+          }
+    )
+  }
+
   listConversations(page: Page = {}): Promise<ClientConversationPage> {
-    return this.#authed(`/client/v1/conversations${query({ ...page })}`)
+    return this.#fresh<ClientConversationPage>(
+      () => this.#authed(`/client/v1/conversations${query({ ...page })}`),
+      (answer, frames) =>
+        frames.length === 0 ? answer : { ...answer, items: freshConversations(answer.items, frames, !page.cursor) }
+    )
   }
 
   getConversation(id: string): Promise<ClientConversation> {
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(id)}`)
+    return this.#fresh<ClientConversation>(
+      () => this.#authed(`/client/v1/conversations/${encodeURIComponent(id)}`),
+      freshConversation
+    )
   }
 
   startConversation(input: ConversationInput): Promise<ClientConversationCreated> {
     const request = input.page_url === undefined ? { ...input, ...currentPage() } : input
-    return this.#authed("/client/v1/conversations", this.#messageRequest(request))
+    const sent = this.#messageRequest(request)
+    return this.#freshStart(() => this.#authed("/client/v1/conversations", sent))
   }
 
   listMessages(conversationId: string, page: Page & { order?: "asc" | "desc" } = {}): Promise<ClientMessagePage> {
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages${query({ ...page })}`)
+    return this.#fresh<ClientMessagePage>(
+      () =>
+        this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages${query({ ...page })}`),
+      (answer, frames) => {
+        if (frames.length === 0) return answer
+        const newest =
+          page.order === "desc" ? (page.cursor ? undefined : "first") : answer.next_cursor ? undefined : "last"
+        return { ...answer, items: freshMessages(answer.items, frames, conversationId, newest) }
+      }
+    )
   }
 
   sendMessage(conversationId: string, input: MessageInput): Promise<ClientMessage> {
     const page = this.#clientInfo === false || input.page_url !== undefined ? {} : currentPage()
-    return this.#authed(
-      `/client/v1/conversations/${encodeURIComponent(conversationId)}/messages`,
-      this.#messageRequest({ ...input, ...page })
+    const sent = this.#messageRequest({ ...input, ...page })
+    return this.#fresh<ClientMessage>(
+      () => this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/messages`, sent),
+      freshMessage
     )
   }
 
@@ -489,7 +538,19 @@ export class YuvaClient {
 
   rate(conversationId: string, rating: Rating, comment?: string): Promise<ClientConversation> {
     const body: ClientRatingCreate = { rating, comment: comment?.trim() || undefined }
-    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/rating`, {
+    return this.#fresh<ClientConversation>(
+      () =>
+        this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/rating`, {
+          method: "POST",
+          json: body,
+        }),
+      freshConversation
+    )
+  }
+
+  sendTranscript(conversationId: string, email?: string): Promise<ClientTranscript> {
+    const body: ClientTranscriptCreate = { email: email?.trim() || undefined }
+    return this.#authed(`/client/v1/conversations/${encodeURIComponent(conversationId)}/transcript`, {
       method: "POST",
       json: body,
     })
@@ -519,17 +580,16 @@ export class YuvaClient {
     const client_id = fields.client_id ?? randomId()
     const headers = this.#idempotency(client_id)
     if (files.length === 0)
-      return this.#authed("/client/v1/feedback", { method: "POST", headers, json: { ...fields, client_id } })
+      return this.#freshStart(() =>
+        this.#authed("/client/v1/feedback", { method: "POST", headers, json: { ...fields, client_id } })
+      )
     const scalars = Object.entries({ ...fields, client_id })
       .filter(([, value]) => value !== undefined && value !== null)
       .map(([name, value]): [string, string] => [name, String(value)])
     const boundary = `yuva-${client_id.replace(/[^\w-]/g, "").slice(0, 60)}-${client_id.length}`
     headers["Content-Type"] = `multipart/form-data; boundary=${boundary}`
-    return this.#authed("/client/v1/feedback", {
-      method: "POST",
-      headers,
-      body: multipart(scalars, files, boundary),
-    })
+    const body = multipart(scalars, files, boundary)
+    return this.#freshStart(() => this.#authed("/client/v1/feedback", { method: "POST", headers, body }))
   }
 
   get reader(): ReaderSession | null {
@@ -687,9 +747,13 @@ export class YuvaClient {
     const headers = this.#idempotency(client_id)
     const page_url = page.page_url ?? undefined
     const page_title = page_url ? page.page_title : undefined
-    const help_article_id = page.help_article_id
+    const { help_article_id, proactive_message_id } = page
     if (files.length === 0)
-      return { method: "POST", headers, json: { body, subject, client_id, page_url, page_title, help_article_id } }
+      return {
+        method: "POST",
+        headers,
+        json: { body, subject, client_id, page_url, page_title, help_article_id, proactive_message_id },
+      }
     const fields: [string, string][] = []
     if (subject) fields.push(["subject", subject])
     if (body) fields.push(["body", body])
@@ -697,6 +761,7 @@ export class YuvaClient {
     if (page_url) fields.push(["page_url", page_url])
     if (page_title) fields.push(["page_title", page_title])
     if (help_article_id) fields.push(["help_article_id", help_article_id])
+    if (proactive_message_id) fields.push(["proactive_message_id", proactive_message_id])
     const boundary = `yuva-${client_id.replace(/[^\w-]/g, "").slice(0, 60)}-${client_id.length}`
     headers["Content-Type"] = `multipart/form-data; boundary=${boundary}`
     return { method: "POST", headers, body: multipart(fields, files, boundary) }

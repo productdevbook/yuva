@@ -35,6 +35,7 @@ export function useChoices(address: InboxAddress): Choice[] {
   const categories = useFeedbackCategories(address.product || undefined).list
   const fields = useCustomFields("conversation").data ?? []
   const feedback = address.kind === "feedback"
+  const article = address.params.get("help_article_id")
   const choices: Choice[] = [
     {
       key: "kind",
@@ -84,6 +85,7 @@ export function useChoices(address: InboxAddress): Choice[] {
             ],
     },
     { key: "broadcast_id", label: t`Broadcast`, options: broadcasts },
+    { key: "help_article_id", label: t`Article`, options: article ? [[article, t`About one article`]] : [] },
     { key: "sla_state", label: t`SLA`, options: SLA_STATES.map((s) => [s, slaText[s]]) },
     ...fields.toSorted(byPosition).map((f): Choice => ({
       key: `field.${f.key}`,
