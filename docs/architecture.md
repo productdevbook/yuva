@@ -1966,8 +1966,8 @@ inline thread inside a product's own panel.
 - The panel is the "lined" design: rules 20px in from each side with a "+" where section rules meet
   them, numbered mono section labels, Geist and Geist Mono when the host page loads them (else the
   system fonts; the widget never fetches fonts), the channel's colour as accent, `prefers-color-scheme`
-  for light and dark. It opens on Home (availability, the latest conversation, a button for a new
-  message); a thread follows shadcn's message and bubble patterns. The e-mail confirmation card reads
+  for light and dark unless the page sets `theme="light|dark"`. It opens on Home
+  (availability, the latest conversation, a button for a new message); a thread follows shadcn's message and bubble patterns. The e-mail confirmation card reads
   `email_confirmation` on the client contact and the `contact.updated` frame: `sent` (until
   `expires_at`, then it asks for the address again), `undeliverable` (an inline field to fix the
   address) and `confirmed` (a quiet line).
@@ -1979,6 +1979,13 @@ inline thread inside a product's own panel.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
+  conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
+  `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
+  `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
+- The page places the chat with the CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (`20px`), not a
+  channel setting: what else sits in that corner is known only to the page. Safe-area insets are added and the panel
+  shrinks to stay in the viewport.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own

@@ -19,7 +19,7 @@ npx shadcn@latest add https://useyuva.com/r/yuva-discussions.json
 | `yuva-subscribe` | component | Mailing list sign-up form with an unticked consent box, or a switch per list for signed-in users. |
 | `yuva-chat` | block | Live chat panel: conversation list, thread and composer, with a slot for the e-mail confirmation card. Built on shadcn's `message`, `bubble`, `message-scroller`, `marker`, `attachment`, `input-group`, `kbd`, `spinner`, `empty` and `item`. |
 | `yuva-chat-thread` | component | One conversation with grouped messages, day separators, attachments, typing and a jump-to-latest button. |
-| `yuva-chat-composer` | component | Message box with file chips, an Enter to send hint and a send button. |
+| `yuva-chat-composer` | component | Message box with file chips, file drop (on itself, or on the element of `dropArea`), an Enter to send hint and a send button. |
 | `yuva-chat-conversations` | component | The visitor's conversations as rows, with an empty state. |
 | `yuva-help` | block | The help center: search, best matches or popular articles, collections, the article view with a Yes and No rating and related articles, and a Message us row. |
 | `yuva-help-search` | component | Search field with live results, highlighted words and counted clicks. |
