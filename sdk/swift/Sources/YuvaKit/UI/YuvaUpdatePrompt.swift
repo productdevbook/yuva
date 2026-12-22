@@ -59,6 +59,7 @@ final class UpdateAnchorView: UIView {
     init(kind: AnchorKind) {
         self.kind = kind
         super.init(frame: .zero)
+        tintAdjustmentMode = .normal
     }
 
     @available(*, unavailable)

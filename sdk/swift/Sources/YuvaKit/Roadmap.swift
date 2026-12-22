@@ -171,7 +171,7 @@ extension YuvaClient {
     var roadmapReader: String? { session.flatMap { $0.contact.identified ? $0.contact.id : nil } }
 
     public func roadmap() async throws -> YuvaRoadmap {
-        try await publicRequest("GET", "/roadmap", fresh: true)
+        try await publicRequest("GET", "/roadmap")
     }
 
     public func ideas(
