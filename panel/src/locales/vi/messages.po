@@ -3969,6 +3969,10 @@ msgstr "Một trang khác đã dùng địa chỉ này, hiện tại hoặc trư
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Một trang khác đã xác minh tên miền này trước, và chỉ yêu cầu đã xác minh mới giữ được một tên. Hãy xóa tên miền, hoặc bắt đầu lại khi trang kia nhả nó ra."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Một người khác đã có địa chỉ email này."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Một câu trả lời đã lưu khác đã dùng phím tắt này."
@@ -5797,6 +5801,7 @@ msgstr "Chọn khi ánh xạ"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Trùng lặp"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Sửa"
 msgid "Edit {0}"
 msgstr "Sửa {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Sửa {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "gỡ {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Xóa {email}"
@@ -23640,6 +23648,10 @@ msgstr "Trang này chưa công khai nên khách truy cập không thấy gì cho
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Kỳ này"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Người này cũng viết đến một hộp thư mà bạn không có quyền truy cập. Hãy nhờ quản trị viên thay đổi địa chỉ email của họ."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

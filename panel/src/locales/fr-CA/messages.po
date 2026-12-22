@@ -3969,6 +3969,10 @@ msgstr "Une autre page utilise déjà cette adresse, maintenant ou auparavant."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Une autre page a vérifié ce domaine en premier, et seule une revendication vérifiée détient un nom. Supprimez le domaine ou recommencez quand l'autre page le libère."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Une autre personne a déjà cette adresse courriel."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Une autre réponse enregistrée utilise déjà ce raccourci."
@@ -5797,6 +5801,7 @@ msgstr "Choisi lors du mappage"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Doublons"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Modifier"
 msgid "Edit {0}"
 msgstr "Modifier {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Modifier {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "retirer {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Retirer {email}"
@@ -23640,6 +23648,10 @@ msgstr "Cette page n’est pas encore publique : les visiteurs ne voient rien ta
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Cette période"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Cette personne écrit aussi à une boîte à laquelle vous n’avez pas accès. Demandez à un administrateur de modifier ses adresses courriel."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

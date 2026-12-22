@@ -3969,6 +3969,10 @@ msgstr "ಈ ವಿಳಾಸವನ್ನು ಈಗ ಅಥವಾ ಮೊದಲು �
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "ಇನ್ನೊಂದು ಪುಟ ಈ ಡೊಮೇನ್ ಅನ್ನು ಮೊದಲು ಪರಿಶೀಲಿಸಿದೆ, ಮತ್ತು ಪರಿಶೀಲಿತ ಹಕ್ಕು ಮಾತ್ರ ಹೆಸರನ್ನು ಹಿಡಿದಿಡುತ್ತದೆ. ಡೊಮೇನ್ ತೆಗೆಯಿರಿ, ಅಥವಾ ಆ ಪುಟ ಬಿಟ್ಟಾಗ ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "ಈ ಇಮೇಲ್ ವಿಳಾಸ ಈಗಾಗಲೇ ಇನ್ನೊಬ್ಬ ವ್ಯಕ್ತಿಯದ್ದಾಗಿದೆ."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "ಇನ್ನೊಂದು ಉಳಿಸಿದ ಉತ್ತರ ಈಗಾಗಲೇ ಈ ಶಾರ್ಟ್‌ಕಟ್ ಬಳಸುತ್ತದೆ."
@@ -5797,6 +5801,7 @@ msgstr "ಮ್ಯಾಪಿಂಗ್ ಮಾಡುವಾಗ ಆಯ್ಕೆಮಾ�
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ನಕಲುಗಳು"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "ಸಂಪಾದಿಸಿ"
 msgid "Edit {0}"
 msgstr "{0} ಸಂಪಾದಿಸಿ"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} ಸಂಪಾದಿಸಿ"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} ತೆಗೆಯಿರಿ"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ತೆಗೆದುಹಾಕಿ"
@@ -23640,6 +23648,10 @@ msgstr "ಈ ಪುಟ ಇನ್ನೂ ಸಾರ್ವಜನಿಕವಾಗಿಲ
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "ಈ ಅವಧಿ"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "ಈ ವ್ಯಕ್ತಿ ನಿಮಗೆ ಪ್ರವೇಶವಿಲ್ಲದ ಇನ್‌ಬಾಕ್ಸ್‌ಗೂ ಬರೆಯುತ್ತಾರೆ. ಅವರ ಇಮೇಲ್ ವಿಳಾಸಗಳನ್ನು ಬದಲಾಯಿಸಲು ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

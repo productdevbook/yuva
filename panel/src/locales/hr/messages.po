@@ -3969,6 +3969,10 @@ msgstr "Druga stranica već koristi ovu adresu, sada ili prije."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Druga je stranica ovu domenu provjerila prije, a naziv drži samo provjeren zahtjev. Uklonite domenu ili počnite ispočetka kad je druga stranica oslobodi."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Druga osoba već ima ovu e-adresu."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Drugi spremljeni odgovor već koristi ovu prečicu."
@@ -5797,6 +5801,7 @@ msgstr "Odabire se pri mapiranju"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Duplikati"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Uredi"
 msgid "Edit {0}"
 msgstr "Uredi {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Uredi {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "ukloni {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Ukloni {email}"
@@ -23640,6 +23648,10 @@ msgstr "Ova stranica još nije javna pa posjetitelji ne vide ništa dok je ne ob
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Ovo razdoblje"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Ova osoba piše i u pretinac kojem nemate pristup. Zamolite administratora da promijeni njezine e-adrese."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

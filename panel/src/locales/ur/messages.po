@@ -3969,6 +3969,10 @@ msgstr "ایک اور صفحہ یہ پتا پہلے سے استعمال کرتا
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "کسی اور صفحے نے یہ ڈومین پہلے تصدیق کیا ہے، اور نام صرف تصدیق شدہ دعویٰ ہی رکھتا ہے۔ ڈومین ہٹائیں، یا دوسرا صفحہ چھوڑ دے تو دوبارہ شروع کریں۔"
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "یہ ای میل پتہ پہلے ہی کسی اور فرد کا ہے۔"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "ایک اور محفوظ شدہ جواب پہلے ہی یہ شارٹ کٹ استعمال کرتا ہے۔"
@@ -5797,6 +5801,7 @@ msgstr "میپنگ کے وقت منتخب ہوتا ہے"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ڈپلیکیٹس"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "ترمیم کریں"
 msgid "Edit {0}"
 msgstr "{0} میں ترمیم کریں"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} میں ترمیم کریں"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} ہٹائیں"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ہٹائیں"
@@ -23640,6 +23648,10 @@ msgstr "یہ صفحہ ابھی عوامی نہیں ہے، اس لیے جب تک 
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "یہ مدت"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "یہ فرد ایسے ان باکس کو بھی لکھتا ہے جس تک آپ کی رسائی نہیں ہے۔ اس کے ای میل پتے بدلنے کے لیے کسی ایڈمن سے کہیں۔"
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

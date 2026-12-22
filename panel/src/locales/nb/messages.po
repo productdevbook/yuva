@@ -3969,6 +3969,10 @@ msgstr "En annen side bruker allerede denne adressen, nå eller tidligere."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "En annen side har bekreftet dette domenet først, og bare et bekreftet krav holder et navn. Fjern domenet, eller start på nytt når den andre siden slipper det."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "En annen person har allerede denne e-postadressen."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Et annet lagret svar bruker allerede denne snarveien."
@@ -5797,6 +5801,7 @@ msgstr "Velges ved tilordning"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Duplikater"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Rediger"
 msgid "Edit {0}"
 msgstr "Rediger {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Rediger {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "fjern {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Fjern {email}"
@@ -23640,6 +23648,10 @@ msgstr "Denne siden er ikke offentlig ennå, så besøkende ser ingenting før d
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Denne perioden"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Denne personen skriver også til en postboks du ikke har tilgang til. Be en administrator om å endre e-postadressene til personen."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

@@ -3963,6 +3963,10 @@ msgstr "Another page already uses this address, now or before."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Another person already has this e-mail address."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Another saved reply already uses this shortcut."
@@ -5791,6 +5795,7 @@ msgstr "Chosen when mapping"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7896,6 +7901,7 @@ msgid "Duplicates"
 msgstr "Duplicates"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8106,6 +8112,7 @@ msgstr "Edit"
 msgid "Edit {0}"
 msgstr "Edit {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Edit {name}"
@@ -17277,6 +17284,7 @@ msgid "remove {drop}"
 msgstr "remove {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Remove {email}"
@@ -23634,6 +23642,10 @@ msgstr "This page is not public yet, so visitors see nothing until you publish t
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "This period"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

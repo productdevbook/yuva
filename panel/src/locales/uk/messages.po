@@ -3969,6 +3969,10 @@ msgstr "Іншу сторінку вже використовує ця адре�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Інша сторінка підтвердила цей домен раніше, а ім'я утримує лише підтверджена заявка. Видаліть домен або почніть заново, коли та сторінка його звільнить."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Ця адреса електронної пошти вже є в іншої людини."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Інша збережена відповідь уже використовує цей скорочений запис."
@@ -5797,6 +5801,7 @@ msgstr "Вибирається під час зіставлення"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Дублікати"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Змінити"
 msgid "Edit {0}"
 msgstr "Змінити {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Змінити {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "видалити {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Прибрати {email}"
@@ -23640,6 +23648,10 @@ msgstr "Ця сторінка ще не публічна, тож відвіду�
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Цей період"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Ця людина пише й до скриньки, до якої у вас немає доступу. Попросіть адміністратора змінити її адреси електронної пошти."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

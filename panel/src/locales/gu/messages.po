@@ -3969,6 +3969,10 @@ msgstr "બીજું પેજ આ સરનામું પહેલેથ�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "બીજા પેજે આ ડોમેન પહેલાં ચકાસ્યું છે, અને નામ ફક્ત ચકાસાયેલો દાવો જ રાખે છે. ડોમેન દૂર કરો, અથવા બીજું પેજ છોડે ત્યારે ફરીથી શરૂ કરો."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "આ ઇમેઇલ સરનામું પહેલેથી બીજી વ્યક્તિ પાસે છે."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "બીજો સેવ કરેલો જવાબ આ શૉર્ટકટ વાપરે છે."
@@ -5797,6 +5801,7 @@ msgstr "મેપિંગ વખતે પસંદ થાય છે"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ડુપ્લિકેટ"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "સંપાદિત કરો"
 msgid "Edit {0}"
 msgstr "{0} સંપાદિત કરો"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} સંપાદિત કરો"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} દૂર કરો"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} દૂર કરો"
@@ -23640,6 +23648,10 @@ msgstr "આ પેજ હજી જાહેર નથી, તેથી તમ�
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "આ સમયગાળો"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "આ વ્યક્તિ એવા ઇનબૉક્સમાં પણ લખે છે જેની તમને ઍક્સેસ નથી. તેમના ઇમેઇલ સરનામાં બદલવા માટે ઍડમિનને કહો."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

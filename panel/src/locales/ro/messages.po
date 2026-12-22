@@ -3969,6 +3969,10 @@ msgstr "O altă pagină folosește deja această adresă, acum sau înainte."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "O altă pagină a verificat acest domeniu prima, iar un nume este deținut doar de o revendicare verificată. Elimină domeniul sau începe din nou când cealaltă pagină îl eliberează."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Altă persoană are deja această adresă de e-mail."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "O altă răspuns salvat folosește deja această scurtătură."
@@ -5797,6 +5801,7 @@ msgstr "Ales la mapare"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Dubluri"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Editează"
 msgid "Edit {0}"
 msgstr "Editează {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Editează {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "elimină {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Elimină {email}"
@@ -23640,6 +23648,10 @@ msgstr "Această pagină nu este încă publică, deci vizitatorii nu văd nimic
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Această perioadă"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Această persoană scrie și către o căsuță la care nu ai acces. Cere unui administrator să îi modifice adresele de e-mail."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

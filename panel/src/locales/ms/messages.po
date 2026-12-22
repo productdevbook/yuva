@@ -3969,6 +3969,10 @@ msgstr "Halaman lain sudah menggunakan alamat ini, sekarang atau sebelum ini."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Halaman lain mengesahkan domain ini dahulu, dan hanya tuntutan yang disahkan memegang sesuatu nama. Alih keluar domain, atau mula semula apabila halaman lain melepaskannya."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Orang lain sudah mempunyai alamat e-mel ini."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Balasan tersimpan lain sudah menggunakan pintasan ini."
@@ -5797,6 +5801,7 @@ msgstr "Dipilih semasa pemetaan"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Pendua"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Sunting"
 msgid "Edit {0}"
 msgstr "Sunting {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Sunting {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "buang {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Buang {email}"
@@ -23640,6 +23648,10 @@ msgstr "Halaman ini belum awam, jadi pelawat tidak nampak apa-apa sehingga anda 
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Tempoh ini"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Orang ini juga menulis ke peti masuk yang tidak dapat anda akses. Minta pentadbir menukar alamat e-melnya."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

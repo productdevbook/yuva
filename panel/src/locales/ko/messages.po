@@ -3969,6 +3969,10 @@ msgstr "이 주소는 현재 또는 과거에 다른 페이지에서 사용 중�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "다른 페이지가 이 도메인을 먼저 확인했으며, 이름은 확인된 신청만 보유합니다. 도메인을 제거하거나, 다른 페이지가 놓아 주면 처음부터 다시 시작하세요."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "다른 사람이 이미 이 이메일 주소를 사용하고 있습니다."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "이미 다른 저장된 답장이 이 단축키를 사용 중입니다."
@@ -5797,6 +5801,7 @@ msgstr "매핑할 때 선택됨"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "중복"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "편집"
 msgid "Edit {0}"
 msgstr "{0} 편집"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} 편집"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} 제거"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} 제거"
@@ -23640,6 +23648,10 @@ msgstr "이 페이지는 아직 공개되지 않았으므로 게시하기 전까
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "이 기간"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "이 사람은 내가 접근할 수 없는 받은 편지함에도 글을 보냅니다. 이메일 주소를 변경하려면 관리자에게 요청하세요."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

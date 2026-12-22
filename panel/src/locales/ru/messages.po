@@ -3969,6 +3969,10 @@ msgstr "Другая страница уже использует этот ад�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Другая страница подтвердила этот домен раньше, а имя удерживает только подтверждённая заявка. Удалите домен или начните заново, когда та страница его освободит."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Этот адрес электронной почты уже есть у другого человека."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Другой сохранённый ответ уже использует это сокращение."
@@ -5797,6 +5801,7 @@ msgstr "Выбирается при сопоставлении"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Дубликаты"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Изменить"
 msgid "Edit {0}"
 msgstr "Изменить {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Изменить {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "удалить {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Убрать {email}"
@@ -23640,6 +23648,10 @@ msgstr "Эта страница ещё не опубликована, поэто
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Этот период"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Этот человек пишет и в ящик, к которому у вас нет доступа. Попросите администратора изменить его адреса электронной почты."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

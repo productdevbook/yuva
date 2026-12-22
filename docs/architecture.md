@@ -3404,6 +3404,8 @@ have an open conversation, with search over names, addresses and external ids.
   under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
   the contact; `attributes` still replaces the whole object, and the two are never sent together.
   Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
+  The panel edits contact custom fields in place on the person page and in the conversation's Person section,
+  one key per save; attributes without a definition stay read-only.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only

@@ -3969,6 +3969,10 @@ msgstr "Túto adresu už používa iná stránka, teraz alebo v minulosti."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Iná stránka túto doménu overila skôr a názov drží len overený nárok. Doménu odstráňte, alebo začnite odznova, keď ju druhá stránka uvoľní."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Túto e-mailovú adresu už má iná osoba."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Iná uložená odpoveď už túto skratku používa."
@@ -5797,6 +5801,7 @@ msgstr "Vybrané pri mapovaní"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Duplicity"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Upraviť"
 msgid "Edit {0}"
 msgstr "Upraviť {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Upraviť {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "odstrániť {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Odstrániť {email}"
@@ -23640,6 +23648,10 @@ msgstr "Táto stránka zatiaľ nie je verejná, takže návštevníci nič neuvi
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Toto obdobie"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Táto osoba píše aj do schránky, ku ktorej nemáte prístup. O zmenu jej e-mailových adries požiadajte správcu."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

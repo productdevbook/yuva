@@ -62,6 +62,10 @@ diğer anahtarlar serbest biçimli kalır. Diğer özniteliklere dokunmadan tek 
 temizlemek için onu [`set_attributes`](contacts.md#6-tek-bir-özniteliği-değiştirme) içinde gönderin;
 `null` temizler.
 
+Panelde bir değeri değiştirmek için kişinin sayfasında ya da konuşmanın yanındaki Kişi bölümünde değere
+tıklayın; Temizle değeri boşaltır. Enter kaydeder, Escape vazgeçer. Kişi alanı olmayan öznitelikler orada
+görünür ama düzenlenmez.
+
 | Nerede | Uymayan bir değer |
 |---|---|
 | `/v1` (kişi oluşturma veya güncelleme, abonelik ekleme) | `400 field_invalid`, `field` anahtarı belirtir. `null` serbesttir ve değeri ayarsız bırakır. |

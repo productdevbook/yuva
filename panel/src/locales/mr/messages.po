@@ -3969,6 +3969,10 @@ msgstr "दुसरे पेज हा पत्ता आधीपासू�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "दुसऱ्या पेजने हे डोमेन आधी सत्यापित केले आहे, आणि नाव फक्त सत्यापित दावाच धरून ठेवतो. डोमेन काढा, किंवा दुसऱ्या पेजने सोडल्यावर पुन्हा सुरू करा."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "हा ई-मेल पत्ता आधीच दुसऱ्या व्यक्तीकडे आहे."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "दुसरे सेव्ह केलेले उत्तर हा शॉर्टकट आधीच वापरते."
@@ -5797,6 +5801,7 @@ msgstr "मॅपिंग करताना निवडले"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "डुप्लिकेट"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "संपादित करा"
 msgid "Edit {0}"
 msgstr "{0} संपादित करा"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} संपादित करा"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} काढा"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} काढा"
@@ -23640,6 +23648,10 @@ msgstr "हे पेज अजून सार्वजनिक नाही, 
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "हा कालावधी"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "ही व्यक्ती तुम्हाला अॅक्सेस नसलेल्या इनबॉक्समध्येही लिहिते. तिचे ई-मेल पत्ते बदलण्यासाठी अॅडमिनला सांगा."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

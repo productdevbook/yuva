@@ -14,7 +14,10 @@ export function FieldSelect({
   value: unknown
   onValue: (v: string | null) => void
   id: string
+  "aria-label"?: string
   "aria-invalid"?: boolean
+  disabled?: boolean
+  ref?: React.Ref<HTMLButtonElement>
 }) {
   const { t } = useLingui()
   return (

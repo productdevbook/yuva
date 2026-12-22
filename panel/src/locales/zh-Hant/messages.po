@@ -3969,6 +3969,10 @@ msgstr "此位址目前或曾經已被其他頁面使用。"
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "另一個頁面先驗證了此網域，只有已驗證的申請才能佔有名稱。請移除該網域，或在對方頁面釋出後重新開始。"
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "另一位聯絡人已有此電子郵件地址。"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "已有另一條預設回覆使用此快捷鍵。"
@@ -5797,6 +5801,7 @@ msgstr "對映時選擇"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "重複項目"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "編輯"
 msgid "Edit {0}"
 msgstr "編輯 {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "編輯{name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "移除 {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "移除 {email}"
@@ -23640,6 +23648,10 @@ msgstr "此頁面尚未公開，因此在你發布頁面之前訪客看不到任
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "此時段"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "此聯絡人也會寫信到您無權存取的收件匣。請管理員更改其電子郵件地址。"
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

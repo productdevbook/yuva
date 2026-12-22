@@ -3969,6 +3969,10 @@ msgstr "ਕੋਈ ਹੋਰ ਪੰਨਾ ਇਹ ਪਤਾ ਪਹਿਲਾਂ ਹ
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "ਕਿਸੇ ਹੋਰ ਪੰਨੇ ਨੇ ਇਹ ਡੋਮੇਨ ਪਹਿਲਾਂ ਤਸਦੀਕ ਕੀਤਾ ਹੈ, ਅਤੇ ਨਾਂ ਸਿਰਫ਼ ਤਸਦੀਕ ਕੀਤਾ ਦਾਅਵਾ ਹੀ ਰੱਖਦਾ ਹੈ। ਡੋਮੇਨ ਹਟਾਓ, ਜਾਂ ਦੂਜਾ ਪੰਨਾ ਛੱਡੇ ਤਾਂ ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ।"
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "ਇਹ ਈ-ਮੇਲ ਪਤਾ ਪਹਿਲਾਂ ਹੀ ਕਿਸੇ ਹੋਰ ਵਿਅਕਤੀ ਦਾ ਹੈ।"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "ਇੱਕ ਹੋਰ ਸੰਭਾਲਿਆ ਜਵਾਬ ਇਹੀ ਸ਼ਾਰਟਕੱਟ ਵਰਤਦਾ ਹੈ।"
@@ -5797,6 +5801,7 @@ msgstr "ਮੈਪਿੰਗ ਵੇਲੇ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ਡੁਪਲੀਕੇਟ"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "ਸੰਪਾਦਿਤ ਕਰੋ"
 msgid "Edit {0}"
 msgstr "{0} ਸੋਧੋ"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} ਸੋਧੋ"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} ਹਟਾਓ"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ਹਟਾਓ"
@@ -23640,6 +23648,10 @@ msgstr "ਇਹ ਪੰਨਾ ਅਜੇ ਜਨਤਕ ਨਹੀਂ ਹੈ, ਇਸ �
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "ਇਹ ਮਿਆਦ"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "ਇਹ ਵਿਅਕਤੀ ਅਜਿਹੇ ਇਨਬਾਕਸ ਨੂੰ ਵੀ ਲਿਖਦਾ ਹੈ ਜਿਸ ਤੱਕ ਤੁਹਾਡੀ ਪਹੁੰਚ ਨਹੀਂ ਹੈ। ਇਸਦੇ ਈ-ਮੇਲ ਪਤੇ ਬਦਲਣ ਲਈ ਕਿਸੇ ਐਡਮਿਨ ਨੂੰ ਕਹੋ।"
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

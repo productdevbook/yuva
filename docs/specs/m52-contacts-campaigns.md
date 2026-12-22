@@ -27,8 +27,7 @@ Tags: [New], [Change] (with the reason), [Exists].
 ## 2. Edit a person
 
 - [Exists] `PATCH /v1/contacts/{id}` replaces `attributes` as a whole and validates contact custom fields
-  (`400 field_invalid`, `field` = the key). `emails` replaces the list. The panel dialog edits the name and only
-  adds an address; `PersonFacts` and the conversation's `Person` section only display values.
+  (`400 field_invalid`, `field` = the key). `emails` replaces the list.
 - [Exists] `ContactUpdate.set_attributes`: object, up to 50 keys. Each key is set; `null` removes it; keys not named
   stay. Applied under the contact's row lock, so a host app's write between a member's read and save is kept.
   Reason: a whole-object replace from the panel would drop attributes the host app wrote meanwhile.
@@ -42,14 +41,18 @@ Tags: [New], [Change] (with the reason), [Exists].
 - [Exists] MCP `update_contact` takes `set_attributes`, and its description prefers it. Reason: same race.
 - [Exists] Who: whoever has the contacts write rule (`contacts:write`; agents for visible contacts; an agent's
   e-mail change on a contact also in a hidden inbox stays `403 forbidden`, with its current message).
-- [New] Panel, person page "About" and conversation "Person" section: every contact custom field is listed in
+- [Exists] Panel, person page "About" and conversation "Person" section: every contact custom field is listed in
   field order, empty ones as "—", edited in place with `FieldInput` (text, number, date, select, checkbox),
   clearable; each save sends one key in `set_attributes`. Attributes without a definition stay read-only.
   States: saving (input disabled), error under that field (`field_invalid`: "This value does not fit the field.",
   other errors: their text), value reverts to the stored one on failure.
-- [New] Panel, Edit person dialog: lists the addresses with Remove on each and "Add an e-mail address"; an
+  - As built: a value is a button that opens the input. Text, number and date save on Enter or on leaving the input,
+    select and checkbox on the choice; Escape cancels, Clear sends `null`.
+- [Exists] Panel, Edit person dialog: lists the addresses with Remove on each and "Add an e-mail address"; an
   address can be corrected by removing and adding in one save. `email_taken` and the agent's `forbidden` show
   under the list.
+  - As built: one address is added per save, at the end of the list. The API's `forbidden` text is English, so the
+    panel shows its own translated one.
 
 ## 3. Export all contacts
 

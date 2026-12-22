@@ -3969,6 +3969,10 @@ msgstr "ଅନ୍ୟ ଏକ ପୃଷ୍ଠା ଏହି ଠିକଣା ପୂ�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "ଅନ୍ୟ ଏକ ପୃଷ୍ଠା ଏହି ଡୋମେନକୁ ପ୍ରଥମେ ଯାଞ୍ଚ କରିଛି, ଏବଂ କେବଳ ଯାଞ୍ଚ ହୋଇଥିବା ଦାବି ଏକ ନାମ ଧରି ରଖେ। ଡୋମେନ ହଟାନ୍ତୁ, କିମ୍ବା ସେହି ପୃଷ୍ଠା ଛାଡ଼ିଲେ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।"
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "ଏହି ଇମେଲ୍ ଠିକଣା ପୂର୍ବରୁ ଅନ୍ୟ ଜଣେ ବ୍ୟକ୍ତିଙ୍କର ଅଛି।"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "ଅନ୍ୟ ଏକ ସେଭ୍ ହୋଇଥିବା ଉତ୍ତର ପୂର୍ବରୁ ଏହି ସର୍ଟକଟ୍ ବ୍ୟବହାର କରୁଛି।"
@@ -5797,6 +5801,7 @@ msgstr "ମ୍ୟାପ୍ କଲାବେଳେ ବଛାଯାଏ"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ଡୁପ୍ଲିକେଟ୍"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "ସମ୍ପାଦନ କରନ୍ତୁ"
 msgid "Edit {0}"
 msgstr "{0} ସମ୍ପାଦନ କରନ୍ତୁ"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} ସମ୍ପାଦନ କରନ୍ତୁ"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} ହଟାନ୍ତୁ"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ହଟାନ୍ତୁ"
@@ -23640,6 +23648,10 @@ msgstr "ଏହି ପୃଷ୍ଠା ଏପର୍ଯ୍ୟନ୍ତ ସାର୍
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "ଏହି ଅବଧି"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "ଏହି ବ୍ୟକ୍ତି ଏପରି ଏକ ଇନବକ୍ସକୁ ମଧ୍ୟ ଲେଖନ୍ତି ଯାହାକୁ ଆପଣଙ୍କର ପ୍ରବେଶ ନାହିଁ। ତାଙ୍କର ଇମେଲ୍ ଠିକଣା ବଦଳାଇବାକୁ ଜଣେ ଆଡମିନଙ୍କୁ କୁହନ୍ତୁ।"
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

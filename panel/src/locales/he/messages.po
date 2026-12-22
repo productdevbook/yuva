@@ -3969,6 +3969,10 @@ msgstr "דף אחר כבר משתמש בכתובת הזו, כעת או בעבר.
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "עמוד אחר אימת את הדומיין הזה קודם, ורק תביעה מאומתת מחזיקה שם. הסירו את הדומיין, או התחילו מחדש כשהעמוד האחר ישחרר אותו."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "כתובת האימייל הזאת כבר שייכת לאדם אחר."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "תשובה שמורה אחרת כבר משתמשת בקיצור הזה."
@@ -5797,6 +5801,7 @@ msgstr "נבחר בעת המיפוי"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "כפילויות"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "עריכה"
 msgid "Edit {0}"
 msgstr "עריכת {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "עריכת {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "הסרת {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "הסרת {email}"
@@ -23640,6 +23648,10 @@ msgstr "הדף הזה עדיין לא ציבורי, ולכן מבקרים לא �
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "התקופה הזו"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "האדם הזה כותב גם לתיבת דואר שאין לך גישה אליה. יש לבקש ממנהל לשנות את כתובות האימייל שלו."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

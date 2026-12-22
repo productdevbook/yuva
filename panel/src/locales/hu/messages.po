@@ -3969,6 +3969,10 @@ msgstr "Ezt a címet egy másik oldal már használja, most vagy korábban."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Egy másik oldal előbb ellenőrizte ezt a domaint, és nevet csak ellenőrzött igény tart. Távolítsa el a domaint, vagy kezdje újra, ha a másik oldal elengedi."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Ez az e-mail-cím már egy másik személyhez tartozik."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Egy másik mentett válasz már használja ezt a billentyűparancsot."
@@ -5797,6 +5801,7 @@ msgstr "A leképezéskor választható"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Duplikátumok"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Szerkesztés"
 msgid "Edit {0}"
 msgstr "{0} szerkesztése"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} szerkesztése"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} eltávolítása"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} eltávolítása"
@@ -23640,6 +23648,10 @@ msgstr "Ez az oldal még nem nyilvános, ezért a látogatók addig nem látnak 
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Ez az időszak"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Ez a személy olyan postafiókba is ír, amelyhez nincs hozzáférésed. Kérj meg egy adminisztrátort, hogy módosítsa az e-mail-címeit."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

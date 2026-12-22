@@ -3969,6 +3969,10 @@ msgstr "En annan sida använder redan den här adressen, nu eller tidigare."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "En annan sida har verifierat den här domänen först, och bara ett verifierat anspråk håller ett namn. Ta bort domänen eller börja om när den andra sidan släpper den."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "En annan person har redan den här e-postadressen."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Ett annat sparat svar använder redan den här genvägen."
@@ -5797,6 +5801,7 @@ msgstr "Väljs vid mappning"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "Dubbletter"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "Redigera"
 msgid "Edit {0}"
 msgstr "Redigera {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Redigera {name}"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "ta bort {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Ta bort {email}"
@@ -23640,6 +23648,10 @@ msgstr "Den här sidan är inte publik än, så besökare ser inget förrän du 
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "Den här perioden"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Den här personen skriver också till en brevlåda som du inte har åtkomst till. Be en administratör att ändra personens e-postadresser."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

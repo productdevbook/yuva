@@ -3969,6 +3969,10 @@ msgstr "இந்த முகவரியை வேறொரு பக்கம
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "வேறொரு பக்கம் இந்த டொமைனை முதலில் சரிபார்த்துள்ளது, சரிபார்க்கப்பட்ட உரிமைகோரல் மட்டுமே பெயரை வைத்திருக்கும். டொமைனை நீக்குங்கள், அல்லது அந்தப் பக்கம் விட்டபின் மீண்டும் தொடங்குங்கள்."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "இந்த மின்னஞ்சல் முகவரி ஏற்கனவே வேறொரு நபருக்கு உள்ளது."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "இந்தக் குறுக்குவழியை மற்றொரு சேமித்த பதில் ஏற்கனவே பயன்படுத்துகிறது."
@@ -5797,6 +5801,7 @@ msgstr "இணைக்கும்போது தேர்ந்தெடு�
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "நகல்கள்"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "திருத்து"
 msgid "Edit {0}"
 msgstr "{0} ஐத் திருத்து"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} ஐத் திருத்து"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} ஐ நீக்கு"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} ஐ அகற்று"
@@ -23640,6 +23648,10 @@ msgstr "இந்தப் பக்கம் இன்னும் பொது
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "இந்தக் காலம்"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "உங்களுக்கு அணுகல் இல்லாத ஒரு இன்பாக்ஸுக்கும் இந்த நபர் எழுதுகிறார். அவரது மின்னஞ்சல் முகவரிகளை மாற்ற ஒரு நிர்வாகியிடம் கேளுங்கள்."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."

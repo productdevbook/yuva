@@ -3969,6 +3969,10 @@ msgstr "മറ്റൊരു പേജ് ഈ വിലാസം ഇപ്പ�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "മറ്റൊരു പേജ് ഈ ഡൊമെയ്ൻ ആദ്യം പരിശോധിച്ചു, പരിശോധിച്ച അവകാശവാദം മാത്രമേ പേര് കൈവശം വയ്ക്കൂ. ഡൊമെയ്ൻ നീക്കം ചെയ്യുക, അല്ലെങ്കിൽ ആ പേജ് ഒഴിയുമ്പോൾ വീണ്ടും തുടങ്ങുക."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "ഈ ഇമെയിൽ വിലാസം ഇതിനകം മറ്റൊരു വ്യക്തിയുടേതാണ്."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "മറ്റൊരു സേവ് ചെയ്ത മറുപടി ഇതിനകം ഈ കുറുക്കുവഴി ഉപയോഗിക്കുന്നു."
@@ -5797,6 +5801,7 @@ msgstr "മാപ്പ് ചെയ്യുമ്പോൾ തിരഞ്ഞ�
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -7902,6 +7907,7 @@ msgid "Duplicates"
 msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾ"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
 #: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
@@ -8112,6 +8118,7 @@ msgstr "എഡിറ്റ് ചെയ്യുക"
 msgid "Edit {0}"
 msgstr "{0} എഡിറ്റ് ചെയ്യുക"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} എഡിറ്റ് ചെയ്യുക"
@@ -17283,6 +17290,7 @@ msgid "remove {drop}"
 msgstr "{drop} നീക്കം ചെയ്യുക"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} നീക്കം ചെയ്യുക"
@@ -23640,6 +23648,10 @@ msgstr "ഈ പേജ് ഇതുവരെ പൊതുവായിട്ടി
 #: src/features/reports/sla/SlaDaily.tsx
 msgid "This period"
 msgstr "ഈ കാലയളവ്"
+
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "നിങ്ങൾക്ക് ആക്സസ് ഇല്ലാത്ത ഒരു ഇൻബോക്സിലേക്കും ഈ വ്യക്തി എഴുതുന്നു. അവരുടെ ഇമെയിൽ വിലാസങ്ങൾ മാറ്റാൻ ഒരു അഡ്മിനോട് ആവശ്യപ്പെടുക."
 
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
