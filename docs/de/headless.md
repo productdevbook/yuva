@@ -613,6 +613,7 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 | `conversations:read` | Unterhaltungen, Nachrichten, Anhänge, Labels, Textbausteine, den Event-Feed und Realtime |
 | `conversations:write` | Status, Zuständige, Zurückstellen, Priorität, Labels; Unterhaltungen verschieben und gesammelt ändern |
 | `conversations:delete` | Unterhaltungen in den Papierkorb legen, wiederherstellen, den Papierkorb auflisten. In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. Nur für Schlüssel und verbundene Apps von Inhabern und Admins verfügbar. |
+| `conversations:export` | `/v1/conversation-exports`: Unterhaltungen mit ihren Nachrichten als ZIP mit JSON oder CSV exportieren, die Exporte auflisten, herunterladen und löschen. In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. Nur für Schlüssel und verbundene Apps von Inhabern und Admins verfügbar; ein auf Postfächer begrenzter Schlüssel exportiert nur diese. |
 | `messages:write` | Nachrichten und Entwürfe: anlegen, bearbeiten, verwerfen |
 | `messages:redact` | [Den Inhalt einer Nachricht entfernen](#eine-nachricht-entfernen). In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. |
 | `drafts:send` | Einen Entwurf senden, zusammen mit `messages:write` |
@@ -633,7 +634,7 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 | `status:manage` | Statusseiten ändern, Zustände setzen, Vorfall-Updates senden, Monitore verwalten, Konversationen mit Vorfällen verknüpfen und ihnen antworten. Enthält `status:read` nicht. |
 | `help:read` | [Hilfecenter](help-center.md): Center, Sammlungen, Artikel mit Entwürfen und Revisionen, Suche, Bericht |
 | `help:write` | Sammlungen und Artikel anlegen und ändern, Entwürfe speichern, Bilder hochladen |
-| `help:publish` | Hilfe-Artikel veröffentlichen, zurückziehen und veröffentlichte löschen. In keiner anderen Berechtigung enthalten: Nennen Sie sie ausdrücklich. |
+| `help:publish` | Hilfe-Artikel veröffentlichen, zurückziehen und veröffentlichte löschen; zusammen mit `inboxes:manage` auch die Texte schreiben, die der KI-Agent Kunden sagen darf. In keiner anderen Berechtigung enthalten: Nennen Sie sie ausdrücklich. |
 | `roadmap:read` | [Roadmap-Boards](roadmap-board.md): Boards, Phasenverlauf, das Ergebnis einer Antwort an verknüpftes Feedback |
 | `roadmap:write` | Boards anlegen, ändern und löschen, Feedback mit Ideen verknüpfen, an verknüpftes Feedback antworten. Ideen zu lesen und zu verknüpfen braucht zusätzlich `conversations:read`. |
 | `roadmap:stage` | Die Phase einer Idee verschieben, was den Fortschritt ihres verknüpften Feedbacks setzt. In keinem anderen Scope enthalten: Nennen Sie ihn ausdrücklich. |

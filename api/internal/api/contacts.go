@@ -1116,6 +1116,10 @@ func (s *Server) deleteContact(ctx context.Context, p principal, id uuid.UUID) e
 		if err := dropContactDataExports(ctx, q, events, p.workspaceID, id); err != nil {
 			return err
 		}
+		if exports, err = dropConversationExports(ctx, q, p.workspaceID); err != nil {
+			return err
+		}
+		keys = append(keys, exports...)
 		if err := forgetContact(ctx, q, p.workspaceID, id, false); err != nil {
 			return err
 		}

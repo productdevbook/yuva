@@ -72,6 +72,24 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiAudience.
+const (
+	AiAudienceCustomers AiAudience = "customers"
+	AiAudienceTeam      AiAudience = "team"
+)
+
+// Valid indicates whether the value is a known member of the AiAudience enum.
+func (e AiAudience) Valid() bool {
+	switch e {
+	case AiAudienceCustomers:
+		return true
+	case AiAudienceTeam:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiBudgetState.
 const (
 	AiBudgetOk      AiBudgetState = "ok"
@@ -132,6 +150,90 @@ func (e AiConnectionState) Valid() bool {
 	}
 }
 
+// Defines values for AiDocumentKind.
+const (
+	AiDocumentText AiDocumentKind = "text"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentKind enum.
+func (e AiDocumentKind) Valid() bool {
+	switch e {
+	case AiDocumentText:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiDocumentState.
+const (
+	AiDocumentReady   AiDocumentState = "ready"
+	AiDocumentWaiting AiDocumentState = "waiting"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentState enum.
+func (e AiDocumentState) Valid() bool {
+	switch e {
+	case AiDocumentReady:
+		return true
+	case AiDocumentWaiting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiHandoverReason.
+const (
+	AiHandoverAsked        AiHandoverReason = "asked"
+	AiHandoverBudget       AiHandoverReason = "budget"
+	AiHandoverInstructions AiHandoverReason = "instructions"
+	AiHandoverNeedsPerson  AiHandoverReason = "needs_person"
+	AiHandoverNotInSources AiHandoverReason = "not_in_sources"
+	AiHandoverProvider     AiHandoverReason = "provider"
+	AiHandoverUnsure       AiHandoverReason = "unsure"
+)
+
+// Valid indicates whether the value is a known member of the AiHandoverReason enum.
+func (e AiHandoverReason) Valid() bool {
+	switch e {
+	case AiHandoverAsked:
+		return true
+	case AiHandoverBudget:
+		return true
+	case AiHandoverInstructions:
+		return true
+	case AiHandoverNeedsPerson:
+		return true
+	case AiHandoverNotInSources:
+		return true
+	case AiHandoverProvider:
+		return true
+	case AiHandoverUnsure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiKnowledgeUse.
+const (
+	AiKnowledgeSearch AiKnowledgeUse = "search"
+	AiKnowledgeWhole  AiKnowledgeUse = "whole"
+)
+
+// Valid indicates whether the value is a known member of the AiKnowledgeUse enum.
+func (e AiKnowledgeUse) Valid() bool {
+	switch e {
+	case AiKnowledgeSearch:
+		return true
+	case AiKnowledgeWhole:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiModelChoice.
 const (
 	AiModelEconomy  AiModelChoice = "economy"
@@ -144,6 +246,33 @@ func (e AiModelChoice) Valid() bool {
 	case AiModelEconomy:
 		return true
 	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiOutcome.
+const (
+	AiOutcomeAnswer   AiOutcome = "answer"
+	AiOutcomeAsk      AiOutcome = "ask"
+	AiOutcomeGreeting AiOutcome = "greeting"
+	AiOutcomeHandOver AiOutcome = "hand_over"
+	AiOutcomeThanks   AiOutcome = "thanks"
+)
+
+// Valid indicates whether the value is a known member of the AiOutcome enum.
+func (e AiOutcome) Valid() bool {
+	switch e {
+	case AiOutcomeAnswer:
+		return true
+	case AiOutcomeAsk:
+		return true
+	case AiOutcomeGreeting:
+		return true
+	case AiOutcomeHandOver:
+		return true
+	case AiOutcomeThanks:
 		return true
 	default:
 		return false
@@ -183,6 +312,63 @@ func (e AiRegion) Valid() bool {
 	case AiRegionGlobal:
 		return true
 	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepStep.
+const (
+	AiStepAnswer     AiStepStep = "answer"
+	AiStepCheck      AiStepStep = "check"
+	AiStepUnderstand AiStepStep = "understand"
+)
+
+// Valid indicates whether the value is a known member of the AiStepStep enum.
+func (e AiStepStep) Valid() bool {
+	switch e {
+	case AiStepAnswer:
+		return true
+	case AiStepCheck:
+		return true
+	case AiStepUnderstand:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiStepError.
+const (
+	AiStepErrorBusy    AiStepError = "busy"
+	AiStepErrorCredit  AiStepError = "credit"
+	AiStepErrorCut     AiStepError = "cut"
+	AiStepErrorDown    AiStepError = "down"
+	AiStepErrorKey     AiStepError = "key"
+	AiStepErrorModel   AiStepError = "model"
+	AiStepErrorRefused AiStepError = "refused"
+	AiStepErrorSchema  AiStepError = "schema"
+)
+
+// Valid indicates whether the value is a known member of the AiStepError enum.
+func (e AiStepError) Valid() bool {
+	switch e {
+	case AiStepErrorBusy:
+		return true
+	case AiStepErrorCredit:
+		return true
+	case AiStepErrorCut:
+		return true
+	case AiStepErrorDown:
+		return true
+	case AiStepErrorKey:
+		return true
+	case AiStepErrorModel:
+		return true
+	case AiStepErrorRefused:
+		return true
+	case AiStepErrorSchema:
 		return true
 	default:
 		return false
@@ -1119,6 +1305,7 @@ const (
 	ContactsRead        ApiKeyScope = "contacts:read"
 	ContactsWrite       ApiKeyScope = "contacts:write"
 	ConversationsDelete ApiKeyScope = "conversations:delete"
+	ConversationsExport ApiKeyScope = "conversations:export"
 	ConversationsRead   ApiKeyScope = "conversations:read"
 	ConversationsWrite  ApiKeyScope = "conversations:write"
 	DraftsSend          ApiKeyScope = "drafts:send"
@@ -1184,6 +1371,8 @@ func (e ApiKeyScope) Valid() bool {
 	case ContactsWrite:
 		return true
 	case ConversationsDelete:
+		return true
+	case ConversationsExport:
 		return true
 	case ConversationsRead:
 		return true
@@ -1310,7 +1499,11 @@ const (
 	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
 	AuditAiConnected                             AuditAction = "ai.connected"
 	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiDocumentAdded                         AuditAction = "ai.document_added"
+	AuditAiDocumentAudienceChanged               AuditAction = "ai.document_audience_changed"
+	AuditAiDocumentDeleted                       AuditAction = "ai.document_deleted"
 	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
+	AuditAiSettingsChanged                       AuditAction = "ai.settings_changed"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1345,9 +1538,13 @@ const (
 	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
+	AuditConversationExportCreated               AuditAction = "conversation_export.created"
+	AuditConversationExportDeleted               AuditAction = "conversation_export.deleted"
+	AuditConversationExportDownloaded            AuditAction = "conversation_export.downloaded"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
 	AuditConversationRestored                    AuditAction = "conversation.restored"
 	AuditConversationSplit                       AuditAction = "conversation.split"
+	AuditConversationTranscriptSent              AuditAction = "conversation.transcript_sent"
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
@@ -1429,7 +1626,15 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditAiDisconnected:
 		return true
+	case AuditAiDocumentAdded:
+		return true
+	case AuditAiDocumentAudienceChanged:
+		return true
+	case AuditAiDocumentDeleted:
+		return true
 	case AuditAiKeyReplaced:
+		return true
+	case AuditAiSettingsChanged:
 		return true
 	case AuditAnalyticsExportCreated:
 		return true
@@ -1499,11 +1704,19 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditConversationDeleted:
 		return true
+	case AuditConversationExportCreated:
+		return true
+	case AuditConversationExportDeleted:
+		return true
+	case AuditConversationExportDownloaded:
+		return true
 	case AuditConversationMerged:
 		return true
 	case AuditConversationRestored:
 		return true
 	case AuditConversationSplit:
+		return true
+	case AuditConversationTranscriptSent:
 		return true
 	case AuditConversationTrashed:
 		return true
@@ -1679,32 +1892,33 @@ func (e AuditActorKind) Valid() bool {
 
 // Defines values for AuditTargetType.
 const (
-	AuditTargetAnalyticsExport  AuditTargetType = "analytics_export"
-	AuditTargetApiKey           AuditTargetType = "api_key"
-	AuditTargetAuditLog         AuditTargetType = "audit_log"
-	AuditTargetAutomationRule   AuditTargetType = "automation_rule"
-	AuditTargetBroadcast        AuditTargetType = "broadcast"
-	AuditTargetChannel          AuditTargetType = "channel"
-	AuditTargetContact          AuditTargetType = "contact"
-	AuditTargetContactTag       AuditTargetType = "contact_tag"
-	AuditTargetContacts         AuditTargetType = "contacts"
-	AuditTargetConversation     AuditTargetType = "conversation"
-	AuditTargetConversations    AuditTargetType = "conversations"
-	AuditTargetEmailDesign      AuditTargetType = "email_design"
-	AuditTargetInbox            AuditTargetType = "inbox"
-	AuditTargetInvite           AuditTargetType = "invite"
-	AuditTargetIssueIntegration AuditTargetType = "issue_integration"
-	AuditTargetList             AuditTargetType = "list"
-	AuditTargetMailbox          AuditTargetType = "mailbox"
-	AuditTargetMember           AuditTargetType = "member"
-	AuditTargetMessage          AuditTargetType = "message"
-	AuditTargetOAuthGrant       AuditTargetType = "oauth_grant"
-	AuditTargetSso              AuditTargetType = "sso"
-	AuditTargetSsoDomain        AuditTargetType = "sso_domain"
-	AuditTargetTeam             AuditTargetType = "team"
-	AuditTargetTrash            AuditTargetType = "trash"
-	AuditTargetWebhook          AuditTargetType = "webhook"
-	AuditTargetWorkspace        AuditTargetType = "workspace"
+	AuditTargetAnalyticsExport    AuditTargetType = "analytics_export"
+	AuditTargetApiKey             AuditTargetType = "api_key"
+	AuditTargetAuditLog           AuditTargetType = "audit_log"
+	AuditTargetAutomationRule     AuditTargetType = "automation_rule"
+	AuditTargetBroadcast          AuditTargetType = "broadcast"
+	AuditTargetChannel            AuditTargetType = "channel"
+	AuditTargetContact            AuditTargetType = "contact"
+	AuditTargetContactTag         AuditTargetType = "contact_tag"
+	AuditTargetContacts           AuditTargetType = "contacts"
+	AuditTargetConversation       AuditTargetType = "conversation"
+	AuditTargetConversationExport AuditTargetType = "conversation_export"
+	AuditTargetConversations      AuditTargetType = "conversations"
+	AuditTargetEmailDesign        AuditTargetType = "email_design"
+	AuditTargetInbox              AuditTargetType = "inbox"
+	AuditTargetInvite             AuditTargetType = "invite"
+	AuditTargetIssueIntegration   AuditTargetType = "issue_integration"
+	AuditTargetList               AuditTargetType = "list"
+	AuditTargetMailbox            AuditTargetType = "mailbox"
+	AuditTargetMember             AuditTargetType = "member"
+	AuditTargetMessage            AuditTargetType = "message"
+	AuditTargetOAuthGrant         AuditTargetType = "oauth_grant"
+	AuditTargetSso                AuditTargetType = "sso"
+	AuditTargetSsoDomain          AuditTargetType = "sso_domain"
+	AuditTargetTeam               AuditTargetType = "team"
+	AuditTargetTrash              AuditTargetType = "trash"
+	AuditTargetWebhook            AuditTargetType = "webhook"
+	AuditTargetWorkspace          AuditTargetType = "workspace"
 )
 
 // Valid indicates whether the value is a known member of the AuditTargetType enum.
@@ -1729,6 +1943,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetContacts:
 		return true
 	case AuditTargetConversation:
+		return true
+	case AuditTargetConversationExport:
 		return true
 	case AuditTargetConversations:
 		return true
@@ -3111,6 +3327,24 @@ func (e ClientReadEventType) Valid() bool {
 	}
 }
 
+// Defines values for ClientTranscriptState.
+const (
+	ClientTranscriptConfirmEmail ClientTranscriptState = "confirm_email"
+	ClientTranscriptSent         ClientTranscriptState = "sent"
+)
+
+// Valid indicates whether the value is a known member of the ClientTranscriptState enum.
+func (e ClientTranscriptState) Valid() bool {
+	switch e {
+	case ClientTranscriptConfirmEmail:
+		return true
+	case ClientTranscriptSent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientTypingEventType.
 const (
 	ClientTypingEventTypeTyping ClientTypingEventType = "typing"
@@ -3381,6 +3615,66 @@ func (e ConversationEventType) Valid() bool {
 	case ConversationEventTypeConversationTrashed:
 		return true
 	case ConversationEventTypeConversationUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportError.
+const (
+	ConversationExportInternal ConversationExportError = "internal"
+	ConversationExportTooLarge ConversationExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportError enum.
+func (e ConversationExportError) Valid() bool {
+	switch e {
+	case ConversationExportInternal:
+		return true
+	case ConversationExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportState.
+const (
+	ConversationExportDone    ConversationExportState = "done"
+	ConversationExportFailed  ConversationExportState = "failed"
+	ConversationExportPending ConversationExportState = "pending"
+	ConversationExportRunning ConversationExportState = "running"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportState enum.
+func (e ConversationExportState) Valid() bool {
+	switch e {
+	case ConversationExportDone:
+		return true
+	case ConversationExportFailed:
+		return true
+	case ConversationExportPending:
+		return true
+	case ConversationExportRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationExportFormat.
+const (
+	ConversationExportCSV  ConversationExportFormat = "csv"
+	ConversationExportJSON ConversationExportFormat = "json"
+)
+
+// Valid indicates whether the value is a known member of the ConversationExportFormat enum.
+func (e ConversationExportFormat) Valid() bool {
+	switch e {
+	case ConversationExportCSV:
+		return true
+	case ConversationExportJSON:
 		return true
 	default:
 		return false
@@ -4571,6 +4865,7 @@ const (
 	SplitTo                   EventType = "split_to"
 	StatusChanged             EventType = "status_changed"
 	TeamAssigned              EventType = "team_assigned"
+	TranscriptSent            EventType = "transcript_sent"
 	Unassigned                EventType = "unassigned"
 )
 
@@ -4606,6 +4901,8 @@ func (e EventType) Valid() bool {
 	case StatusChanged:
 		return true
 	case TeamAssigned:
+		return true
+	case TranscriptSent:
 		return true
 	case Unassigned:
 		return true
@@ -5150,6 +5447,7 @@ func (e HomeUpcomingKind) Valid() bool {
 
 // Defines values for HostedLimit.
 const (
+	LimitAiMaxDocuments          HostedLimit = "YUVA_AI_MAX_DOCUMENTS"
 	LimitChangelogMaxEntries     HostedLimit = "YUVA_CHANGELOG_MAX_ENTRIES"
 	LimitHelpMaxArticles         HostedLimit = "YUVA_HELP_MAX_ARTICLES"
 	LimitMigrationMaxActive      HostedLimit = "YUVA_MIGRATION_MAX_ACTIVE"
@@ -5162,6 +5460,8 @@ const (
 // Valid indicates whether the value is a known member of the HostedLimit enum.
 func (e HostedLimit) Valid() bool {
 	switch e {
+	case LimitAiMaxDocuments:
+		return true
 	case LimitChangelogMaxEntries:
 		return true
 	case LimitHelpMaxArticles:
@@ -9834,6 +10134,10 @@ type Ai struct {
 	Spending *AiSpending `json:"spending,omitempty"`
 }
 
+// AiAudience - `customers`: customers may be told what the text says.
+// - `team`: only for drafts that a member reads first.
+type AiAudience string
+
 // AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
 //   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
 //   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
@@ -9901,6 +10205,182 @@ type AiConnectionInput struct {
 // AiConnectionState defines model for AiConnectionState.
 type AiConnectionState string
 
+// AiDocument defines model for AiDocument.
+type AiDocument struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body The text as Markdown. Absent in lists.
+	Body *string `json:"body,omitempty"`
+
+	// Characters The length of the text.
+	Characters int32     `json:"characters"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// CreatedByMemberId Absent for a document an API key added and once the member left.
+	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
+	Id                uuid.UUID  `json:"id"`
+	InboxId           uuid.UUID  `json:"inbox_id"`
+
+	// Kind `text`: typed in. More kinds are added over time.
+	Kind AiDocumentKind `json:"kind"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// State - `waiting`: the present text is not read yet.
+	// - `ready`: the agent uses the present text.
+	//
+	// More states are added over time.
+	State     AiDocumentState `json:"state"`
+	Title     string          `json:"title"`
+	UpdatedAt time.Time       `json:"updated_at"`
+}
+
+// AiDocumentCreate defines model for AiDocumentCreate.
+type AiDocumentCreate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// Body Markdown.
+	Body string `json:"body"`
+
+	// Locale The language of the text; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
+}
+
+// AiDocumentKind `text`: typed in. More kinds are added over time.
+type AiDocumentKind string
+
+// AiDocumentPage defines model for AiDocumentPage.
+type AiDocumentPage struct {
+	Items []AiDocument `json:"items"`
+
+	// NextCursor Absent on the last page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentState - `waiting`: the present text is not read yet.
+// - `ready`: the agent uses the present text.
+//
+// More states are added over time.
+type AiDocumentState string
+
+// AiDocumentUpdate defines model for AiDocumentUpdate.
+type AiDocumentUpdate struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience *AiAudience `json:"audience,omitempty"`
+
+	// Body Markdown.
+	Body *string `json:"body,omitempty"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  *string      `json:"title,omitempty"`
+}
+
+// AiHandoverReason - `asked`: the customer asked for a person.
+//   - `not_in_sources`: nothing the agent knows answers it.
+//   - `needs_person`: it needs an account, a decision or an action.
+//   - `instructions`: the team's instructions say so.
+//   - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+//     not usable.
+//   - `provider`: the provider did not answer or refused the key.
+//   - `budget`: the budget ran out on the way.
+//
+// More reasons are added over time.
+type AiHandoverReason string
+
+// AiInbox defines model for AiInbox.
+type AiInbox struct {
+	// AskConsent Whether a customer has to agree before the agent answers.
+	AskConsent bool `json:"ask_consent"`
+
+	// HandoverText What a customer reads when the agent hands over to the team; empty for the built-in text.
+	HandoverText string `json:"handover_text"`
+
+	// HandoverTranslations `handover_text` by language tag in lower case.
+	HandoverTranslations map[string]string `json:"handover_translations"`
+	InboxId              uuid.UUID         `json:"inbox_id"`
+
+	// Instructions What the team tells the agent about how to answer.
+	Instructions string `json:"instructions"`
+
+	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
+	// is published in.
+	Knowledge AiKnowledge   `json:"knowledge"`
+	Model     AiModelChoice `json:"model"`
+
+	// Name The agent's name; `AI agent` by default.
+	Name string `json:"name"`
+
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
+	OtherLanguages bool `json:"other_languages"`
+
+	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
+
+	// SetUp `false` until the agent is set up; the other fields are then the defaults.
+	SetUp bool `json:"set_up"`
+
+	// UseHelpCenter Whether the agent uses the published articles of the inbox's help center.
+	UseHelpCenter bool `json:"use_help_center"`
+}
+
+// AiInboxUpdate defines model for AiInboxUpdate.
+type AiInboxUpdate struct {
+	AskConsent *bool `json:"ask_consent,omitempty"`
+
+	// HandoverText Empty for the built-in text.
+	HandoverText *string `json:"handover_text,omitempty"`
+
+	// HandoverTranslations `handover_text` by language tag. Tags compare without case and are returned in lower case;
+	// `{}` clears them.
+	HandoverTranslations *map[string]string `json:"handover_translations,omitempty"`
+	Instructions         *string            `json:"instructions,omitempty"`
+	Model                *AiModelChoice     `json:"model,omitempty"`
+	Name                 *string            `json:"name,omitempty"`
+
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// PrivacyUrl An https URL; `null` removes it.
+	PrivacyUrl nullable.Nullable[string] `json:"privacy_url,omitempty"`
+
+	// UseHelpCenter `false` makes the agent forget the articles at once; `true` reads them again.
+	UseHelpCenter *bool `json:"use_help_center,omitempty"`
+}
+
+// AiKnowledge What the agent has read. An article counts in one language, the center's default or the first it
+// is published in.
+type AiKnowledge struct {
+	Articles int32 `json:"articles"`
+
+	// CustomerPassages The passages whose text customers may be told.
+	CustomerPassages int32 `json:"customer_passages"`
+
+	// CustomerTokens The estimated size of `customer_passages` in tokens.
+	CustomerTokens int64 `json:"customer_tokens"`
+
+	// Documents All documents, also those that are still waiting to be read.
+	Documents int32 `json:"documents"`
+	Passages  int32 `json:"passages"`
+}
+
+// AiKnowledgeUse - `whole`: everything the agent knows fits in one request, so nothing is searched.
+// - `search`: the agent searched for passages.
+type AiKnowledgeUse string
+
 // AiModel defines model for AiModel.
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
@@ -9923,6 +10403,41 @@ type AiModelPrices struct {
 	CacheWrite float64 `json:"cache_write"`
 	Input      float64 `json:"input"`
 	Output     float64 `json:"output"`
+}
+
+// AiOutcome - `answer`: an answer with its sources.
+// - `ask`: a question back to the customer.
+// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+// - `hand_over`: the team has to answer.
+type AiOutcome string
+
+// AiPassage A part of a help article or a document; it has either `article_id` or `document_id`.
+type AiPassage struct {
+	ArticleId *uuid.UUID `json:"article_id,omitempty"`
+
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience   AiAudience `json:"audience"`
+	DocumentId *uuid.UUID `json:"document_id,omitempty"`
+
+	// Headings The headings of the sections in this passage, each with the one it stands under before it (`Billing › Refunds`).
+	Headings []string `json:"headings"`
+
+	// Locale A BCP 47 language tag.
+	//
+	// Examples: en, tr
+	Locale LanguageTag `json:"locale"`
+
+	// Text Markdown.
+	Text string `json:"text"`
+
+	// Title The article's or document's title.
+	Title string `json:"title"`
+}
+
+// AiPassages defines model for AiPassages.
+type AiPassages struct {
+	Items []AiPassage `json:"items"`
 }
 
 // AiProvider defines model for AiProvider.
@@ -9962,6 +10477,95 @@ type AiSpending struct {
 	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
 	//   ends or the budget is raised.
 	State AiBudgetState `json:"state"`
+}
+
+// AiStep defines model for AiStep.
+type AiStep struct {
+	CacheReadTokens  int64   `json:"cache_read_tokens"`
+	CacheWriteTokens int64   `json:"cache_write_tokens"`
+	CostUsd          float64 `json:"cost_usd"`
+
+	// Error Only for a call that gave no usable answer.
+	Error *AiStepError `json:"error,omitempty"`
+
+	// InputTokens Without the tokens read from or written to the provider's cache.
+	InputTokens int64 `json:"input_tokens"`
+
+	// Model The provider's name of the model.
+	Model string `json:"model"`
+
+	// Ms How long the call took.
+	Ms           int64 `json:"ms"`
+	OutputTokens int64 `json:"output_tokens"`
+
+	// Step `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+	// with its sources.
+	Step AiStepStep `json:"step"`
+}
+
+// AiStepStep `understand` finds out what to search for, `answer` writes the answer and `check` compares it
+// with its sources.
+type AiStepStep string
+
+// AiStepError - `busy`, `down`: the provider was overloaded or did not answer; the call is repeated.
+// - `refused`: the provider declined the request.
+// - `cut`: the answer was longer than allowed.
+// - `schema`: the answer did not have the agreed form; the call is repeated once.
+// - `key`, `credit`, `model`: as in `AiConnection.last_error`.
+type AiStepError string
+
+// AiTry defines model for AiTry.
+type AiTry struct {
+	// CostUsd The cost of all steps by Yuva's own count.
+	CostUsd float64 `json:"cost_usd"`
+
+	// Knowledge - `whole`: everything the agent knows fits in one request, so nothing is searched.
+	// - `search`: the agent searched for passages.
+	Knowledge AiKnowledgeUse `json:"knowledge"`
+
+	// Language The language of the customer.
+	//
+	// Examples: en, tr
+	Language LanguageTag `json:"language"`
+
+	// Outcome - `answer`: an answer with its sources.
+	// - `ask`: a question back to the customer.
+	// - `greeting`, `thanks`: a fixed line, as the customer only greeted or thanked.
+	// - `hand_over`: the team has to answer.
+	Outcome AiOutcome `json:"outcome"`
+
+	// PromptVersion The version of the agent's built-in rules.
+	PromptVersion int32 `json:"prompt_version"`
+
+	// Question The question as the agent understood it, complete without the messages before it. E-mail
+	// addresses, card numbers and IBANs are replaced.
+	Question string `json:"question"`
+
+	// Reason Only for `hand_over`.
+	Reason *AiHandoverReason `json:"reason,omitempty"`
+
+	// RefusedText An answer that did not pass the check, or that could not be checked, so the customer would not
+	// get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+	// out before the check.
+	RefusedText *string `json:"refused_text,omitempty"`
+
+	// Sources The passages the answer names, a refused one included.
+	Sources []AiPassage `json:"sources"`
+
+	// Steps Each call to the model in order, repeated ones included.
+	Steps []AiStep `json:"steps"`
+
+	// Text What the customer would read, as plain text. Absent for `hand_over`.
+	Text *string `json:"text,omitempty"`
+}
+
+// AiTryRequest Either `question` or `conversation_id`.
+type AiTryRequest struct {
+	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Model The inbox's choice when absent.
+	Model    *AiModelChoice `json:"model,omitempty"`
+	Question *string        `json:"question,omitempty"`
 }
 
 // AiUpdate defines model for AiUpdate.
@@ -11218,8 +11822,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -11236,6 +11840,7 @@ type AnalyticsRangeProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -11797,6 +12402,9 @@ type ApiKeyList struct {
 //	  - `conversations:delete`: move conversations to the trash, restore them, list the trash,
 //	    delete conversations in it for good and empty it. For owners and admins: never offered to agents' tokens. Never implied: a key made
 //	    without naming its scopes does not hold it.
+//	  - `conversations:export`: export conversations with their messages as a ZIP, list, download and
+//	    delete the exports. For owners and admins: never offered to agents' tokens, nor to a
+//	    request that names no scope. Never implied: a key made without naming its scopes does not hold it.
 //	  - `messages:write`: outgoing and incoming messages, drafts: create, edit, discard; for
 //	    OAuth tokens also replies to reader threads and their accepted answer. Forwarding a
 //	    conversation by e-mail also needs `conversations:read`.
@@ -11888,7 +12496,7 @@ type ApiKeyList struct {
 //	    inbox it covers with the workspace's power.
 //	  - `reports:read`: reports and their CSV export, over the inboxes the caller can see.
 //
-// `conversations:delete`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
+// `conversations:delete`, `conversations:export`, `messages:redact`, `lists:*`, `broadcasts:*`, `migrations:manage`, `analytics:*`, `status:*`, `help:*`, `roadmap:*`, `changelog:*`, `audit:read`, `integrations:*`, `issues:write`, `fields:manage`, `views:write`, `automations:*` and `reports:read` are never added to keys made before they existed.
 type ApiKeyScope string
 
 // ApiKeyUpdate Only the fields sent change. Scopes, inbox limit and expiry cannot change.
@@ -12259,6 +12867,10 @@ type Attributes map[string]interface{}
 //     target is the conversation the others went into; `inbox_id`, `source_count`.
 //     `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 //     `message_count` (the messages, notes and forwards moved).
+//     `conversation.transcript_sent`: `inbox_id` (never the address).
+//   - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+//     (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+//     goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 //   - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 //     deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 //     its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12342,6 +12954,9 @@ type Attributes map[string]interface{}
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
+//   - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+//     their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+//     `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12435,6 +13050,10 @@ type AuditEntry struct {
 	//   target is the conversation the others went into; `inbox_id`, `source_count`.
 	//   `conversation.split`: the target is the new conversation; `source_id`, `inbox_id`,
 	//   `message_count` (the messages, notes and forwards moved).
+	//   `conversation.transcript_sent`: `inbox_id` (never the address).
+	// - `conversation_export.created` (`POST /v1/conversation-exports`), `conversation_export.downloaded`
+	//   (each download), `conversation_export.deleted` (`DELETE`; not when it expires or its content
+	//   goes): `format`, `include_notes`, and `inbox_id` and `contact_id` when it was filtered by them.
 	// - `conversations.deleted` (`POST /v1/conversations/delete`): `count`, the conversations
 	//   deleted for good. `trash.emptied` (`POST /v1/conversations/trash/empty`, written when
 	//   its job is done): `count`. The target is the workspace; never ids, subjects or content.
@@ -12518,6 +13137,9 @@ type AuditEntry struct {
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
+	// - `ai.settings_changed`: `fields` among the settings of `PATCH /v1/inboxes/{inboxId}/ai`, never
+	//   their texts. `ai.document_added`, `ai.document_deleted`: `document_id`, `title`, `audience`.
+	//   `ai.document_audience_changed`: `document_id`, `title`, `from`, `to`. The target is the inbox.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13647,8 +14269,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -13668,6 +14290,7 @@ type BroadcastProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -14389,7 +15012,10 @@ type BusinessHoursInterval struct {
 type CannedReply struct {
 	Body      string    `json:"body"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -14397,7 +15023,7 @@ type CannedReply struct {
 	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
 	InboxIds ScopedInboxIds `json:"inbox_ids"`
 
-	// SavedBy Who last set its text; absent for replies last saved before this was recorded, which
+	// SavedBy Who last set its text or changed its files; absent for replies last saved before this was recorded, which
 	// automation rules send only while `bots_may_send` is on.
 	SavedBy *AutomationRuleAuthor `json:"saved_by,omitempty"`
 
@@ -14550,8 +15176,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14568,6 +15194,7 @@ type ChangelogConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -15267,6 +15894,9 @@ type ChatChannel struct {
 
 	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
 	ReplySound bool `json:"reply_sound"`
+
+	// Transcript Visitors may have a copy of their conversation e-mailed to their verified address.
+	Transcript bool `json:"transcript"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -15306,6 +15936,9 @@ type ChatChannelInput struct {
 
 	// ReplySound Defaults to false; on an update, absent keeps the current setting.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript Defaults to true; on an update, absent keeps the current setting.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -15459,6 +16092,12 @@ type ClientChatSettings struct {
 	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
 	// channels; absent (an older server) means `false`.
 	ReplySound *bool `json:"reply_sound,omitempty"`
+
+	// Transcript The contact may ask for a copy of a conversation by e-mail
+	// (`POST /client/v1/conversations/{conversationId}/transcript`): the channel allows it and the
+	// inbox has an e-mail channel that can send. Always `false` on `app` channels; absent (an
+	// older server) means `false`.
+	Transcript *bool `json:"transcript,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -16561,6 +17200,25 @@ type ClientSubscriptionStatus struct {
 	// complaint) ended it; only the person subscribes again.
 	State SubscriptionState `json:"state"`
 }
+
+// ClientTranscript defines model for ClientTranscript.
+type ClientTranscript struct {
+	// State `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+	// contact opens the confirmation link mailed to the address.
+	State ClientTranscriptState `json:"state"`
+}
+
+// ClientTranscriptCreate defines model for ClientTranscriptCreate.
+type ClientTranscriptCreate struct {
+	// Email Where to; the contact's verified address when absent.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
+}
+
+// ClientTranscriptState `sent`: it goes to a verified address of the contact. `confirm_email`: it goes out once the
+// contact opens the confirmation link mailed to the address.
+type ClientTranscriptState string
 
 // ClientTyping defines model for ClientTyping.
 type ClientTyping struct {
@@ -17842,6 +18500,75 @@ type ConversationEvent struct {
 
 // ConversationEventType defines model for ConversationEvent.Type.
 type ConversationEventType string
+
+// ConversationExport defines model for ConversationExport.
+type ConversationExport struct {
+	// Conversations How many conversations the ZIP holds, when it is `done`.
+	Conversations *int64    `json:"conversations,omitempty"`
+	CreatedAt     time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ConversationExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt    time.Time                 `json:"expires_at"`
+	Filters      ConversationExportFilters `json:"filters"`
+	FinishedAt   *time.Time                `json:"finished_at,omitempty"`
+	Format       ConversationExportFormat  `json:"format"`
+	Id           uuid.UUID                 `json:"id"`
+	IncludeNotes bool                      `json:"include_notes"`
+
+	// Messages How many messages the ZIP holds, when it is `done`.
+	Messages *int64 `json:"messages,omitempty"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	State     ConversationExportState `json:"state"`
+}
+
+// ConversationExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ConversationExportError string
+
+// ConversationExportState defines model for ConversationExport.State.
+type ConversationExportState string
+
+// ConversationExportCreate defines model for ConversationExportCreate.
+type ConversationExportCreate struct {
+	// ContactId Only conversations with this contact.
+	ContactId *uuid.UUID               `json:"contact_id,omitempty"`
+	Format    ConversationExportFormat `json:"format"`
+
+	// InboxId Only conversations of this inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// IncludeNotes Add the team's notes and forwards to the messages.
+	IncludeNotes *bool `json:"include_notes,omitempty"`
+
+	// Since Only conversations with a message from this time on.
+	Since *time.Time `json:"since,omitempty"`
+
+	// Until Only conversations with a message before this time.
+	Until *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFilters defines model for ConversationExportFilters.
+type ConversationExportFilters struct {
+	ContactId *uuid.UUID `json:"contact_id,omitempty"`
+	InboxId   *uuid.UUID `json:"inbox_id,omitempty"`
+	Since     *time.Time `json:"since,omitempty"`
+	Until     *time.Time `json:"until,omitempty"`
+}
+
+// ConversationExportFormat defines model for ConversationExportFormat.
+type ConversationExportFormat string
+
+// ConversationExportList defines model for ConversationExportList.
+type ConversationExportList struct {
+	Items []ConversationExport `json:"items"`
+}
 
 // ConversationForward defines model for ConversationForward.
 type ConversationForward struct {
@@ -19647,8 +20374,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19665,6 +20392,7 @@ type EmailDesignProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -20077,8 +20805,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -20095,6 +20823,7 @@ type EmailImageProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -21514,8 +22243,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21532,6 +22261,7 @@ type HelpConflictProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -22234,6 +22964,7 @@ type HomeWaitingConversation struct {
 // `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 // `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 // `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 type HostedLimit string
 
 // IdeaRef The idea a feedback conversation is linked to.
@@ -22821,8 +23552,8 @@ type InboxUpdate struct {
 	// Purpose `mail` to `support` is always allowed. `support` to `mail` answers `409
 	// purpose_mismatch`, naming what blocks it, while the inbox has a `chat`, `app` or `api`
 	// channel, an untrashed conversation whose `channel_kind` is not `email` (moved in, or
-	// left by a deleted channel), a help center, status page, roadmap board or What's new, or
-	// is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
+	// left by a deleted channel), a help center, status page, roadmap board, What's new or a
+	// document of its AI agent, or is named in an SLA policy's `inbox_ids`, or while `assignment_mode` is not `off` (send `assignment_mode:
 	// off` in the same request), or while mail inboxes belong to it (`product_inbox_id`). A
 	// mail inbox that becomes `support` leaves its product. Teams granted the inbox do not block it. Conversations of
 	// the inbox lose their running SLA targets at once. Audited as `inbox.purpose_changed`.
@@ -23432,7 +24163,10 @@ type Macro struct {
 	// Body The reply text that fills the composer; absent for a macro of actions only.
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -24285,6 +25019,10 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
+	// see `createMessage`.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+
 	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -24339,7 +25077,10 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
-	SendAt   *time.Time   `json:"send_at,omitempty"`
+
+	// SavedFileIds Repeat the field once per saved file id.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+	SendAt       *time.Time   `json:"send_at,omitempty"`
 
 	// Signature `false` sends an e-mailed reply without the author's signature; see `MessageCreate`.
 	Signature *bool `json:"signature,omitempty"`
@@ -24519,6 +25260,11 @@ type MessageEvent struct {
 
 	// ConversationId `split_from` and `split_to` only: the conversation this one was split from, or the one its messages went to. It may be gone by now.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
+
+	// Email `transcript_sent` only: the address it was mailed to; absent once the contact was deleted.
+	//
+	// Examples: owner@example.com
+	Email *Email `json:"email,omitempty"`
 
 	// FeedbackProgress `feedback_progress` only: the new progress, `null` when it was cleared.
 	FeedbackProgress nullable.Nullable[FeedbackProgress] `json:"feedback_progress,omitempty"`
@@ -25275,8 +26021,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -25293,6 +26039,7 @@ type MigrationFileProblem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -26651,8 +27398,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26669,6 +27416,7 @@ type Problem struct {
 	// `YUVA_HELP_MAX_ARTICLES`: the workspace has as many help articles as the server allows.
 	// `YUVA_ROADMAP_MAX_IDEAS`: the workspace has as many roadmap ideas as the server allows.
 	// `YUVA_CHANGELOG_MAX_ENTRIES`: the workspace has as many What's new entries as the server allows.
+	// `YUVA_AI_MAX_DOCUMENTS`: the inbox has as many AI documents as the server allows.
 	Limit *HostedLimit `json:"limit,omitempty"`
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
@@ -27524,6 +28272,24 @@ type RoadmapSuggestions string
 
 // Role defines model for Role.
 type Role string
+
+// SavedFile A file a canned reply or macro holds.
+type SavedFile struct {
+	ContentType string `json:"content_type"`
+	Filename    string `json:"filename"`
+
+	// Id Send it with `saved_file_ids` on `createMessage`.
+	Id        uuid.UUID `json:"id"`
+	SizeBytes int64     `json:"size_bytes"`
+}
+
+// SavedFileUpload defines model for SavedFileUpload.
+type SavedFileUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
+// SavedFiles The files it holds, in the order they were added.
+type SavedFiles = []SavedFile
 
 // SavedView defines model for SavedView.
 type SavedView struct {
@@ -29933,6 +30699,22 @@ type TeamUpdate struct {
 // Examples: Europe/Istanbul
 type TimeZone = string
 
+// Transcript defines model for Transcript.
+type Transcript struct {
+	// To The address it goes to.
+	//
+	// Examples: owner@example.com
+	To Email `json:"to"`
+}
+
+// TranscriptCreate defines model for TranscriptCreate.
+type TranscriptCreate struct {
+	// To One of the contact's addresses.
+	//
+	// Examples: owner@example.com
+	To *Email `json:"to,omitempty"`
+}
+
 // TrashEmpty defines model for TrashEmpty.
 type TrashEmpty struct {
 	// ConfirmCount The number of conversations in the trash the person confirmed.
@@ -31036,6 +31818,9 @@ type WorkspaceUpdate struct {
 // ActivityId defines model for ActivityId.
 type ActivityId = uuid.UUID
 
+// AiDocumentId defines model for AiDocumentId.
+type AiDocumentId = uuid.UUID
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -31128,6 +31913,9 @@ type ContactTagId = uuid.UUID
 
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
+
+// ConversationExportId defines model for ConversationExportId.
+type ConversationExportId = uuid.UUID
 
 // ConversationId defines model for ConversationId.
 type ConversationId = uuid.UUID
@@ -31306,6 +32094,9 @@ type ReportTo = openapi_types.Date
 
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
+
+// SavedFileId defines model for SavedFileId.
+type SavedFileId = uuid.UUID
 
 // Search defines model for Search.
 type Search = string
@@ -31501,6 +32292,12 @@ type MarkClientConversationReadParams struct {
 	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 }
 
+// SendClientTranscriptParams defines parameters for SendClientTranscript.
+type SendClientTranscriptParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+}
+
 // SetClientTypingParams defines parameters for SetClientTyping.
 type SetClientTypingParams struct {
 	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
@@ -31661,6 +32458,24 @@ type SetAiConnectionParams struct {
 
 // TestAiConnectionParams defines parameters for TestAiConnection.
 type TestAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiDocumentParams defines parameters for DeleteAiDocument.
+type DeleteAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiDocumentParams defines parameters for GetAiDocument.
+type GetAiDocumentParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiDocumentParams defines parameters for UpdateAiDocument.
+type UpdateAiDocumentParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -32451,6 +33266,30 @@ type UpdateCannedReplyParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// CreateCannedReplyFileParams defines parameters for CreateCannedReplyFile.
+type CreateCannedReplyFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteCannedReplyFileParams defines parameters for DeleteCannedReplyFile.
+type DeleteCannedReplyFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadCannedReplyFileParams defines parameters for DownloadCannedReplyFile.
+type DownloadCannedReplyFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChangelogsParams defines parameters for ListChangelogs.
 type ListChangelogsParams struct {
 	// InboxId Only the changelog of this inbox.
@@ -33167,6 +34006,42 @@ type ListContactVisitsParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListConversationExportsParams defines parameters for ListConversationExports.
+type ListConversationExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateConversationExportParams defines parameters for CreateConversationExport.
+type CreateConversationExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteConversationExportParams defines parameters for DeleteConversationExport.
+type DeleteConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetConversationExportParams defines parameters for GetConversationExport.
+type GetConversationExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadConversationExportParams defines parameters for DownloadConversationExport.
+type DownloadConversationExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListConversationsParams defines parameters for ListConversations.
 type ListConversationsParams struct {
 	InboxId *uuid.UUID `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
@@ -33602,6 +34477,15 @@ type UnstarConversationParams struct {
 
 // StarConversationParams defines parameters for StarConversation.
 type StarConversationParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SendConversationTranscriptParams defines parameters for SendConversationTranscript.
+type SendConversationTranscriptParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -34500,6 +35384,59 @@ type UpdateInboxParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// GetInboxAiParams defines parameters for GetInboxAi.
+type GetInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateInboxAiParams defines parameters for UpdateInboxAi.
+type UpdateInboxAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListAiDocumentsParams defines parameters for ListAiDocuments.
+type ListAiDocumentsParams struct {
+	// Cursor The `next_cursor` of the previous page.
+	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Page size, 1 to 100; 25 by default.
+	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateAiDocumentParams defines parameters for CreateAiDocument.
+type CreateAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SearchAiKnowledgeParams defines parameters for SearchAiKnowledge.
+type SearchAiKnowledgeParams struct {
+	Q string `form:"q" json:"q"`
+
+	// Locale The language of `q`; the help center's default language when absent, the inbox's without a center.
+	Locale *LanguageTag `form:"locale,omitempty" json:"locale,omitempty"`
+
+	// Limit 1 to 20; 10 by default.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TryAiParams defines parameters for TryAi.
+type TryAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListChannelsParams defines parameters for ListChannels.
 type ListChannelsParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -34887,6 +35824,30 @@ type GetMacroParams struct {
 
 // UpdateMacroParams defines parameters for UpdateMacro.
 type UpdateMacroParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateMacroFileParams defines parameters for CreateMacroFile.
+type CreateMacroFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMacroFileParams defines parameters for DeleteMacroFile.
+type DeleteMacroFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadMacroFileParams defines parameters for DownloadMacroFile.
+type DownloadMacroFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37101,6 +38062,9 @@ type RateClientConversationJSONRequestBody = ClientRatingCreate
 // MarkClientConversationReadJSONRequestBody defines body for MarkClientConversationRead for application/json ContentType.
 type MarkClientConversationReadJSONRequestBody = ClientReadCreate
 
+// SendClientTranscriptJSONRequestBody defines body for SendClientTranscript for application/json ContentType.
+type SendClientTranscriptJSONRequestBody = ClientTranscriptCreate
+
 // SetClientTypingJSONRequestBody defines body for SetClientTyping for application/json ContentType.
 type SetClientTypingJSONRequestBody = TypingCreate
 
@@ -37154,6 +38118,9 @@ type UpdateAiJSONRequestBody = AiUpdate
 
 // SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
 type SetAiConnectionJSONRequestBody = AiConnectionInput
+
+// UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
+type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
 
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
@@ -37272,6 +38239,9 @@ type CreateCannedReplyJSONRequestBody = CannedReplyCreate
 // UpdateCannedReplyJSONRequestBody defines body for UpdateCannedReply for application/json ContentType.
 type UpdateCannedReplyJSONRequestBody = CannedReplyUpdate
 
+// CreateCannedReplyFileMultipartRequestBody defines body for CreateCannedReplyFile for multipart/form-data ContentType.
+type CreateCannedReplyFileMultipartRequestBody = SavedFileUpload
+
 // CreateChangelogJSONRequestBody defines body for CreateChangelog for application/json ContentType.
 type CreateChangelogJSONRequestBody = ChangelogCreate
 
@@ -37356,6 +38326,9 @@ type MergeContactJSONRequestBody = ContactMerge
 // CreateContactNoteJSONRequestBody defines body for CreateContactNote for application/json ContentType.
 type CreateContactNoteJSONRequestBody = ContactNoteCreate
 
+// CreateConversationExportJSONRequestBody defines body for CreateConversationExport for application/json ContentType.
+type CreateConversationExportJSONRequestBody = ConversationExportCreate
+
 // CreateConversationJSONRequestBody defines body for CreateConversation for application/json ContentType.
 type CreateConversationJSONRequestBody = ConversationCreate
 
@@ -37409,6 +38382,9 @@ type MarkConversationReadJSONRequestBody = ConversationReadCreate
 
 // SplitConversationJSONRequestBody defines body for SplitConversation for application/json ContentType.
 type SplitConversationJSONRequestBody = ConversationSplitRequest
+
+// SendConversationTranscriptJSONRequestBody defines body for SendConversationTranscript for application/json ContentType.
+type SendConversationTranscriptJSONRequestBody = TranscriptCreate
 
 // SetMemberTypingJSONRequestBody defines body for SetMemberTyping for application/json ContentType.
 type SetMemberTypingJSONRequestBody = TypingCreate
@@ -37524,6 +38500,15 @@ type CreateInboxJSONRequestBody = InboxCreate
 // UpdateInboxJSONRequestBody defines body for UpdateInbox for application/json ContentType.
 type UpdateInboxJSONRequestBody = InboxUpdate
 
+// UpdateInboxAiJSONRequestBody defines body for UpdateInboxAi for application/json ContentType.
+type UpdateInboxAiJSONRequestBody = AiInboxUpdate
+
+// CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
+type CreateAiDocumentJSONRequestBody = AiDocumentCreate
+
+// TryAiJSONRequestBody defines body for TryAi for application/json ContentType.
+type TryAiJSONRequestBody = AiTryRequest
+
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = ChannelCreate
 
@@ -37580,6 +38565,9 @@ type CreateMacroJSONRequestBody = MacroCreate
 
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
+
+// CreateMacroFileMultipartRequestBody defines body for CreateMacroFile for multipart/form-data ContentType.
+type CreateMacroFileMultipartRequestBody = SavedFileUpload
 
 // PreviewMacroJSONRequestBody defines body for PreviewMacro for application/json ContentType.
 type PreviewMacroJSONRequestBody = MacroPreviewRequest
@@ -43202,6 +44190,52 @@ type ClientInterface interface {
 	// Corresponds with POST /client/v1/conversations/{conversationId}/read (the `MarkClientConversationRead` operationId).
 	MarkClientConversationRead(ctx context.Context, conversationId ConversationId, params *MarkClientConversationReadParams, body MarkClientConversationReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SendClientTranscriptWithBody E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendClientTranscript E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscript(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SetClientTypingWithBody Tell members the contact is typing
 	//
 	// Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -44120,6 +45154,51 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 	TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAiDocument Delete an AI document
+	//
+	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+	//
+	// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+	DeleteAiDocument(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAiDocument Get an AI document
+	//
+	// One document with its text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+	GetAiDocument(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiDocumentWithBody Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiDocument Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAnalyticsProperties List analytics properties
 	//
@@ -46270,6 +47349,50 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/canned-replies/{cannedReplyId} (the `UpdateCannedReply` operationId).
 	UpdateCannedReply(ctx context.Context, cannedReplyId CannedReplyId, params *UpdateCannedReplyParams, body UpdateCannedReplyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateCannedReplyFileWithBody Add a file to a canned reply
+	//
+	// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+	// automation rule's reply copy it onto the message. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+	CreateCannedReplyFileWithBody(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteCannedReplyFile Remove a file from a canned reply
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Permissions as for adding one.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+	DeleteCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadCannedReplyFile Download a file of a canned reply
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Owners, admins and API keys.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+	DownloadCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListChangelogs List changelogs
 	//
 	// The changelogs of the inboxes the caller can see, oldest first.
@@ -47747,6 +48870,124 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/contacts/{contactId}/visits (the `ListContactVisits` operationId).
 	ListContactVisits(ctx context.Context, contactId ContactId, params *ListContactVisitsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListConversationExports List the workspace's conversation exports
+	//
+	// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+	// inboxes sees only the exports made for inboxes it sees.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+	ListConversationExports(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateConversationExportWithBody Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithBody(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateConversationExport Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExport(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteConversationExport Delete a conversation export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+	// in the audit log as `conversation_export.deleted`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+	DeleteConversationExport(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetConversationExport A conversation export and its state
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+	GetConversationExport(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadConversationExport Download a conversation export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `conversation_export.downloaded`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+	DownloadConversationExport(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListConversations List conversations
 	//
 	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -48771,6 +50012,11 @@ type ClientInterface interface {
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
@@ -48951,6 +50197,11 @@ type ClientInterface interface {
 	// `application/octet-stream` gets the type detected from its content. In an e-mail
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -49344,6 +50595,60 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendConversationTranscriptWithBody E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SendConversationTranscript E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscript(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SetMemberTypingWithBody Tell others you are typing
 	//
@@ -51417,6 +52722,139 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/inboxes/{inboxId} (the `UpdateInbox` operationId).
 	UpdateInbox(ctx context.Context, inboxId InboxId, params *UpdateInboxParams, body UpdateInboxJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetInboxAi An inbox's AI agent
+	//
+	// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+	// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+	// inbox, a personal mailbox included. Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+	GetInboxAi(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInboxAiWithBody Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithBody(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateInboxAi Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAi(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAiDocuments List an inbox's AI documents
+	//
+	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+	ListAiDocuments(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAiDocumentWithBody Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAiDocument Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocument(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SearchAiKnowledge Search what an inbox's AI agent knows
+	//
+	// The passages of published help articles and documents that the words of `q` find, best first,
+	// without a model: a word few passages have counts more than one that many have. Each article is
+	// searched in one language: `locale`, else the center's default, else the first it is published
+	// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+	// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+	// Scopes: `inboxes:read` and `help:read`.
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+	SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAiWithBody Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TryAi Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListChannels List an inbox's channels
 	//
 	// Scope: `inboxes:read`.
@@ -52421,6 +53859,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 	UpdateMacro(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMacroFileWithBody Add a file to a macro
+	//
+	// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+	// onto the message; `macro_id` alone sends no file. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files updates `updated_at`.
+	//
+	// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+	CreateMacroFileWithBody(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMacroFile Remove a file from a macro
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files updates `updated_at`.
+	//
+	// Permissions as for adding one.
+	//
+	// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+	DeleteMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadMacroFile Download a file of a macro
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Same permissions as editing the macro.
+	//
+	// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+	DownloadMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PreviewMacroWithBody Preview a macro on a conversation
 	//
@@ -57949,6 +59425,72 @@ func (c *Client) MarkClientConversationRead(ctx context.Context, conversationId 
 	return c.Client.Do(req)
 }
 
+// SendClientTranscriptWithBody E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *Client) SendClientTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendClientTranscriptRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendClientTranscript E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *Client) SendClientTranscript(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendClientTranscriptRequest(c.Server, conversationId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SetClientTypingWithBody Tell members the contact is typing
 //
 // Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -59498,6 +61040,91 @@ func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionPar
 // Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTestAiConnectionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAiDocument Delete an AI document
+//
+// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+//
+// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+func (c *Client) DeleteAiDocument(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAiDocumentRequest(c.Server, documentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAiDocument Get an AI document
+//
+// One document with its text. Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+func (c *Client) GetAiDocument(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAiDocumentRequest(c.Server, documentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiDocumentWithBody Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *Client) UpdateAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiDocument Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *Client) UpdateAiDocument(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiDocumentRequest(c.Server, documentId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -63027,6 +64654,80 @@ func (c *Client) UpdateCannedReply(ctx context.Context, cannedReplyId CannedRepl
 	return c.Client.Do(req)
 }
 
+// CreateCannedReplyFileWithBody Add a file to a canned reply
+//
+// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+// automation rule's reply copy it onto the message. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Scope: `canned_replies:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+func (c *Client) CreateCannedReplyFileWithBody(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCannedReplyFileRequestWithBody(c.Server, cannedReplyId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteCannedReplyFile Remove a file from a canned reply
+//
+// Messages already sent with the file keep their copies. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Permissions as for adding one.
+//
+// Scope: `canned_replies:write`.
+//
+// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+func (c *Client) DeleteCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCannedReplyFileRequest(c.Server, cannedReplyId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadCannedReplyFile Download a file of a canned reply
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Owners, admins and API keys.
+//
+// Scope: `canned_replies:write`.
+//
+// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+func (c *Client) DownloadCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadCannedReplyFileRequest(c.Server, cannedReplyId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListChangelogs List changelogs
 //
 // The changelogs of the inboxes the caller can see, oldest first.
@@ -65544,6 +67245,184 @@ func (c *Client) ListContactVisits(ctx context.Context, contactId ContactId, par
 	return c.Client.Do(req)
 }
 
+// ListConversationExports List the workspace's conversation exports
+//
+// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+// inboxes sees only the exports made for inboxes it sees.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+func (c *Client) ListConversationExports(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListConversationExportsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateConversationExportWithBody Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *Client) CreateConversationExportWithBody(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateConversationExportRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateConversationExport Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *Client) CreateConversationExport(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateConversationExportRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteConversationExport Delete a conversation export
+//
+// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+// in the audit log as `conversation_export.deleted`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+func (c *Client) DeleteConversationExport(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteConversationExportRequest(c.Server, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetConversationExport A conversation export and its state
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+func (c *Client) GetConversationExport(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetConversationExportRequest(c.Server, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadConversationExport Download a conversation export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `conversation_export.downloaded`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+func (c *Client) DownloadConversationExport(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadConversationExportRequest(c.Server, exportId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListConversations List conversations
 //
 // Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -66888,6 +68767,11 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+//
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
@@ -67078,6 +68962,11 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // `application/octet-stream` gets the type detected from its content. In an e-mail
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+//
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -67622,6 +69511,80 @@ func (c *Client) UnstarConversation(ctx context.Context, conversationId Conversa
 // Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 func (c *Client) StarConversation(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStarConversationRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendConversationTranscriptWithBody E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *Client) SendConversationTranscriptWithBody(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendConversationTranscriptRequestWithBody(c.Server, conversationId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SendConversationTranscript E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *Client) SendConversationTranscript(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSendConversationTranscriptRequest(c.Server, conversationId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -71024,6 +72987,229 @@ func (c *Client) UpdateInbox(ctx context.Context, inboxId InboxId, params *Updat
 	return c.Client.Do(req)
 }
 
+// GetInboxAi An inbox's AI agent
+//
+// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+// inbox, a personal mailbox included. Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+func (c *Client) GetInboxAi(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInboxAiRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInboxAiWithBody Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *Client) UpdateInboxAiWithBody(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInboxAiRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateInboxAi Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *Client) UpdateInboxAi(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateInboxAiRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAiDocuments List an inbox's AI documents
+//
+// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAiDocumentsRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAiDocumentWithBody Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAiDocumentRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAiDocument Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *Client) CreateAiDocument(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAiDocumentRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchAiKnowledge Search what an inbox's AI agent knows
+//
+// The passages of published help articles and documents that the words of `q` find, best first,
+// without a model: a word few passages have counts more than one that many have. Each article is
+// searched in one language: `locale`, else the center's default, else the first it is published
+// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+// Scopes: `inboxes:read` and `help:read`.
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+func (c *Client) SearchAiKnowledge(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchAiKnowledgeRequest(c.Server, inboxId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAiWithBody Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAiWithBody(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequestWithBody(c.Server, inboxId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TryAi Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *Client) TryAi(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTryAiRequest(c.Server, inboxId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListChannels List an inbox's channels
 //
 // Scope: `inboxes:read`.
@@ -72729,6 +74915,74 @@ func (c *Client) UpdateMacroWithBody(ctx context.Context, macroId MacroId, param
 // Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 func (c *Client) UpdateMacro(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateMacroRequest(c.Server, macroId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMacroFileWithBody Add a file to a macro
+//
+// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+// onto the message; `macro_id` alone sends no file. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files updates `updated_at`.
+//
+// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+func (c *Client) CreateMacroFileWithBody(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMacroFileRequestWithBody(c.Server, macroId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMacroFile Remove a file from a macro
+//
+// Messages already sent with the file keep their copies. A change of
+// the files updates `updated_at`.
+//
+// Permissions as for adding one.
+//
+// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+func (c *Client) DeleteMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMacroFileRequest(c.Server, macroId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadMacroFile Download a file of a macro
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Same permissions as editing the macro.
+//
+// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+func (c *Client) DownloadMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadMacroFileRequest(c.Server, macroId, savedFileId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -81448,6 +83702,68 @@ func NewMarkClientConversationReadRequestWithBody(server string, conversationId 
 	return req, nil
 }
 
+// NewSendClientTranscriptRequest calls the generic SendClientTranscript builder with application/json body
+func NewSendClientTranscriptRequest(server string, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendClientTranscriptRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewSendClientTranscriptRequestWithBody constructs an http.Request for the SendClientTranscript method, with any body, and a specified content type
+func NewSendClientTranscriptRequestWithBody(server string, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/client/v1/conversations/%s/transcript", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewSetClientTypingRequest calls the generic SetClientTyping builder with application/json body
 func NewSetClientTypingRequest(server string, conversationId ConversationId, params *SetClientTypingParams, body SetClientTypingJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -83598,6 +85914,166 @@ func NewTestAiConnectionRequest(server string, params *TestAiConnectionParams) (
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAiDocumentRequest constructs an http.Request for the DeleteAiDocument method
+func NewDeleteAiDocumentRequest(server string, documentId AiDocumentId, params *DeleteAiDocumentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAiDocumentRequest constructs an http.Request for the GetAiDocument method
+func NewGetAiDocumentRequest(server string, documentId AiDocumentId, params *GetAiDocumentParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAiDocumentRequest calls the generic UpdateAiDocument builder with application/json body
+func NewUpdateAiDocumentRequest(server string, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewUpdateAiDocumentRequestWithBody constructs an http.Request for the UpdateAiDocument method, with any body, and a specified content type
+func NewUpdateAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "documentId", documentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/documents/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -90034,6 +92510,207 @@ func NewUpdateCannedReplyRequestWithBody(server string, cannedReplyId CannedRepl
 	return req, nil
 }
 
+// NewCreateCannedReplyFileRequestWithBody constructs an http.Request for the CreateCannedReplyFile method, with any body, and a specified content type
+func NewCreateCannedReplyFileRequestWithBody(server string, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteCannedReplyFileRequest constructs an http.Request for the DeleteCannedReplyFile method
+func NewDeleteCannedReplyFileRequest(server string, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadCannedReplyFileRequest constructs an http.Request for the DownloadCannedReplyFile method
+func NewDownloadCannedReplyFileRequest(server string, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListChangelogsRequest constructs an http.Request for the ListChangelogs method
 func NewListChangelogsRequest(server string, params *ListChangelogsParams) (*http.Request, error) {
 	var err error
@@ -95340,6 +98017,288 @@ func NewListContactVisitsRequest(server string, contactId ContactId, params *Lis
 	return req, nil
 }
 
+// NewListConversationExportsRequest constructs an http.Request for the ListConversationExports method
+func NewListConversationExportsRequest(server string, params *ListConversationExportsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateConversationExportRequest calls the generic CreateConversationExport builder with application/json body
+func NewCreateConversationExportRequest(server string, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateConversationExportRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateConversationExportRequestWithBody constructs an http.Request for the CreateConversationExport method, with any body, and a specified content type
+func NewCreateConversationExportRequestWithBody(server string, params *CreateConversationExportParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteConversationExportRequest constructs an http.Request for the DeleteConversationExport method
+func NewDeleteConversationExportRequest(server string, exportId ConversationExportId, params *DeleteConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetConversationExportRequest constructs an http.Request for the GetConversationExport method
+func NewGetConversationExportRequest(server string, exportId ConversationExportId, params *GetConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadConversationExportRequest constructs an http.Request for the DownloadConversationExport method
+func NewDownloadConversationExportRequest(server string, exportId ConversationExportId, params *DownloadConversationExportParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "exportId", exportId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversation-exports/%s/download", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListConversationsRequest constructs an http.Request for the ListConversations method
 func NewListConversationsRequest(server string, params *ListConversationsParams) (*http.Request, error) {
 	var err error
@@ -97850,6 +100809,79 @@ func NewStarConversationRequest(server string, conversationId ConversationId, pa
 			}
 
 			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSendConversationTranscriptRequest calls the generic SendConversationTranscript builder with application/json body
+func NewSendConversationTranscriptRequest(server string, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSendConversationTranscriptRequestWithBody(server, conversationId, params, "application/json", bodyReader)
+}
+
+// NewSendConversationTranscriptRequestWithBody constructs an http.Request for the SendConversationTranscript method, with any body, and a specified content type
+func NewSendConversationTranscriptRequestWithBody(server string, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversationId", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/conversations/%s/transcript", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
 		}
 
 	}
@@ -104752,6 +107784,436 @@ func NewUpdateInboxRequestWithBody(server string, inboxId InboxId, params *Updat
 	return req, nil
 }
 
+// NewGetInboxAiRequest constructs an http.Request for the GetInboxAi method
+func NewGetInboxAiRequest(server string, inboxId InboxId, params *GetInboxAiParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateInboxAiRequest calls the generic UpdateInboxAi builder with application/json body
+func NewUpdateInboxAiRequest(server string, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateInboxAiRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewUpdateInboxAiRequestWithBody constructs an http.Request for the UpdateInboxAi method, with any body, and a specified content type
+func NewUpdateInboxAiRequestWithBody(server string, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListAiDocumentsRequest constructs an http.Request for the ListAiDocuments method
+func NewListAiDocumentsRequest(server string, inboxId InboxId, params *ListAiDocumentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/documents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateAiDocumentRequest calls the generic CreateAiDocument builder with application/json body
+func NewCreateAiDocumentRequest(server string, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAiDocumentRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewCreateAiDocumentRequestWithBody constructs an http.Request for the CreateAiDocument method, with any body, and a specified content type
+func NewCreateAiDocumentRequestWithBody(server string, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/documents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSearchAiKnowledgeRequest constructs an http.Request for the SearchAiKnowledge method
+func NewSearchAiKnowledgeRequest(server string, inboxId InboxId, params *SearchAiKnowledgeParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/search", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "q", params.Q, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Locale != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "locale", *params.Locale, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTryAiRequest calls the generic TryAi builder with application/json body
+func NewTryAiRequest(server string, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewTryAiRequestWithBody(server, inboxId, params, "application/json", bodyReader)
+}
+
+// NewTryAiRequestWithBody constructs an http.Request for the TryAi method, with any body, and a specified content type
+func NewTryAiRequestWithBody(server string, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "inboxId", inboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/inboxes/%s/ai/try", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListChannelsRequest constructs an http.Request for the ListChannels method
 func NewListChannelsRequest(server string, inboxId InboxId, params *ListChannelsParams) (*http.Request, error) {
 	var err error
@@ -107978,6 +111440,207 @@ func NewUpdateMacroRequestWithBody(server string, macroId MacroId, params *Updat
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateMacroFileRequestWithBody constructs an http.Request for the CreateMacroFile method, with any body, and a specified content type
+func NewCreateMacroFileRequestWithBody(server string, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteMacroFileRequest constructs an http.Request for the DeleteMacroFile method
+func NewDeleteMacroFileRequest(server string, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadMacroFileRequest constructs an http.Request for the DownloadMacroFile method
+func NewDownloadMacroFileRequest(server string, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -121382,6 +125045,52 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /client/v1/conversations/{conversationId}/read (the `MarkClientConversationRead` operationId).
 	MarkClientConversationReadWithResponse(ctx context.Context, conversationId ConversationId, params *MarkClientConversationReadParams, body MarkClientConversationReadJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkClientConversationReadResponse, error)
 
+	// SendClientTranscriptWithBodyWithResponse E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error)
+
+	// SendClientTranscriptWithResponse E-mail the contact a copy of the conversation
+	//
+	// Mails the contact the public messages of one of their conversations, as
+	// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+	// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+	// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+	// confirmation link goes out within that request's limits, and confirming it sends the
+	// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+	// contact's `email_confirmation` does.
+	//
+	// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+	// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+	// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+	// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+	// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+	// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+	// with `Retry-After`).
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+	SendClientTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error)
+
 	// SetClientTypingWithBodyWithResponse Tell members the contact is typing
 	//
 	// Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -122360,6 +126069,55 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
 	TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error)
+
+	// DeleteAiDocumentWithResponse Delete an AI document
+	//
+	// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+	// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+	DeleteAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*DeleteAiDocumentResponse, error)
+
+	// GetAiDocumentWithResponse Get an AI document
+	//
+	// One document with its text. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+	GetAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*GetAiDocumentResponse, error)
+
+	// UpdateAiDocumentWithBodyWithResponse Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error)
+
+	// UpdateAiDocumentWithResponse Change an AI document
+	//
+	// Absent fields stay as they are. A changed text, title or language is read again in the
+	// background; until then the agent uses what it read before. A changed `audience` holds at once.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+	// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+	// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+	// recorded as `ai.document_audience_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+	UpdateAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error)
 
 	// ListAnalyticsPropertiesWithResponse List analytics properties
 	//
@@ -124628,6 +128386,54 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/canned-replies/{cannedReplyId} (the `UpdateCannedReply` operationId).
 	UpdateCannedReplyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *UpdateCannedReplyParams, body UpdateCannedReplyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCannedReplyResponse, error)
 
+	// CreateCannedReplyFileWithBodyWithResponse Add a file to a canned reply
+	//
+	// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+	// automation rule's reply copy it onto the message. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+	CreateCannedReplyFileWithBodyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCannedReplyFileResponse, error)
+
+	// DeleteCannedReplyFileWithResponse Remove a file from a canned reply
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Permissions as for adding one.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+	DeleteCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DeleteCannedReplyFileResponse, error)
+
+	// DownloadCannedReplyFileWithResponse Download a file of a canned reply
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Owners, admins and API keys.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+	DownloadCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DownloadCannedReplyFileResponse, error)
+
 	// ListChangelogsWithResponse List changelogs
 	//
 	// The changelogs of the inboxes the caller can see, oldest first.
@@ -126205,6 +130011,132 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/contacts/{contactId}/visits (the `ListContactVisits` operationId).
 	ListContactVisitsWithResponse(ctx context.Context, contactId ContactId, params *ListContactVisitsParams, reqEditors ...RequestEditorFn) (*ListContactVisitsResponse, error)
 
+	// ListConversationExportsWithResponse List the workspace's conversation exports
+	//
+	// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+	// inboxes sees only the exports made for inboxes it sees.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+	ListConversationExportsWithResponse(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*ListConversationExportsResponse, error)
+
+	// CreateConversationExportWithBodyWithResponse Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithBodyWithResponse(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error)
+
+	// CreateConversationExportWithResponse Export conversations with their messages
+	//
+	// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+	// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+	// days (`expires_at`) and then deleted.
+	//
+	// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+	// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+	// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+	// `size_bytes` and the `path` to download each from.
+	//
+	// A conversation is exported whole when one of the messages the export would hold was written
+	// from `since` on and before `until`, or, when it has none, when it was created then. Without
+	// filters every conversation is.
+	//
+	// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+	// `include_notes`, notes and forwards. A redacted message is there without content.
+	//
+	// Every finished export of the workspace is deleted with its file when a contact or a
+	// conversation is deleted for good or a message is redacted, so no copy outlives what was
+	// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+	// fails with `error` `too_large`; narrow the filters.
+	//
+	// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+	// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+	// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+	// inboxes exports those inboxes only. Recorded in the audit log as
+	// `conversation_export.created`. Not offered through MCP.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+	CreateConversationExportWithResponse(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error)
+
+	// DeleteConversationExportWithResponse Delete a conversation export
+	//
+	// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+	// in the audit log as `conversation_export.deleted`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+	DeleteConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*DeleteConversationExportResponse, error)
+
+	// GetConversationExportWithResponse A conversation export and its state
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+	GetConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*GetConversationExportResponse, error)
+
+	// DownloadConversationExportWithResponse Download a conversation export
+	//
+	// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+	// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+	// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+	// of `Yuva-Workspace`. Each download is recorded in the audit log as
+	// `conversation_export.downloaded`.
+	//
+	// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+	// `403 forbidden`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+	DownloadConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*DownloadConversationExportResponse, error)
+
 	// ListConversationsWithResponse List conversations
 	//
 	// Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -127249,6 +131181,11 @@ type ClientWithResponsesInterface interface {
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
@@ -127429,6 +131366,11 @@ type ClientWithResponsesInterface interface {
 	// `application/octet-stream` gets the type detected from its content. In an e-mail
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -127836,6 +131778,60 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/conversations/{conversationId}/star (the `StarConversation` operationId).
 	StarConversationWithResponse(ctx context.Context, conversationId ConversationId, params *StarConversationParams, reqEditors ...RequestEditorFn) (*StarConversationResponse, error)
+
+	// SendConversationTranscriptWithBodyWithResponse E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error)
+
+	// SendConversationTranscriptWithResponse E-mail the contact a transcript
+	//
+	// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+	// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+	// zone, text and attachment names, and the conversation's number, in the contact's language,
+	// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+	// to it joins the conversation. The transcript is not a message: the timeline gets a
+	// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+	// without it.
+	//
+	// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+	// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+	// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+	// `409 suppressed` when mail to the address bounced or was reported as spam,
+	// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+	// hour (`429 rate_limited` with `Retry-After`).
+	//
+	// API keys and assistants may send it only while the workspace lets them deliver
+	// (`403 bot_sending_disabled` otherwise).
+	//
+	// Scopes: `conversations:read` and `messages:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+	SendConversationTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error)
 
 	// SetMemberTypingWithBodyWithResponse Tell others you are typing
 	//
@@ -130025,6 +134021,145 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/inboxes/{inboxId} (the `UpdateInbox` operationId).
 	UpdateInboxWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxParams, body UpdateInboxJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxResponse, error)
 
+	// GetInboxAiWithResponse An inbox's AI agent
+	//
+	// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+	// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+	// inbox, a personal mailbox included. Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+	GetInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*GetInboxAiResponse, error)
+
+	// UpdateInboxAiWithBodyWithResponse Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error)
+
+	// UpdateInboxAiWithResponse Set up or change an inbox's AI agent
+	//
+	// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+	// its help center's published articles are then read in the background. `409 purpose_mismatch`
+	// for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+	// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+	// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+	// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+	UpdateInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error)
+
+	// ListAiDocumentsWithResponse List an inbox's AI documents
+	//
+	// The texts added for the AI agent beside the help center, newest first, without their `body`.
+	// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+	ListAiDocumentsWithResponse(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*ListAiDocumentsResponse, error)
+
+	// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error)
+
+	// CreateAiDocumentWithResponse Add a text for the AI agent
+	//
+	// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+	// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+	// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+	// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+	//
+	// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+	// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+	// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+	CreateAiDocumentWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error)
+
+	// SearchAiKnowledgeWithResponse Search what an inbox's AI agent knows
+	//
+	// The passages of published help articles and documents that the words of `q` find, best first,
+	// without a model: a word few passages have counts more than one that many have. Each article is
+	// searched in one language: `locale`, else the center's default, else the first it is published
+	// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+	// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+	// Scopes: `inboxes:read` and `help:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+	SearchAiKnowledgeWithResponse(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*SearchAiKnowledgeResponse, error)
+
+	// TryAiWithBodyWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
+
+	// TryAiWithResponse Try an inbox's AI agent
+	//
+	// Answers a question as the agent would answer a customer, from the texts customers may be told,
+	// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+	// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+	// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+	// minute when the provider is slow.
+	//
+	// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+	// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+	// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+	// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+	// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+	// (`429 rate_limited`). Owners and admins with a member session.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+	TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error)
+
 	// ListChannelsWithResponse List an inbox's channels
 	//
 	// Scope: `inboxes:read`.
@@ -131097,6 +135232,48 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 	UpdateMacroWithResponse(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMacroResponse, error)
+
+	// CreateMacroFileWithBodyWithResponse Add a file to a macro
+	//
+	// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+	// onto the message; `macro_id` alone sends no file. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files updates `updated_at`.
+	//
+	// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+	CreateMacroFileWithBodyWithResponse(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMacroFileResponse, error)
+
+	// DeleteMacroFileWithResponse Remove a file from a macro
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files updates `updated_at`.
+	//
+	// Permissions as for adding one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+	DeleteMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*DeleteMacroFileResponse, error)
+
+	// DownloadMacroFileWithResponse Download a file of a macro
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Same permissions as editing the macro.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+	DownloadMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*DownloadMacroFileResponse, error)
 
 	// PreviewMacroWithBodyWithResponse Preview a macro on a conversation
 	//
@@ -137694,6 +141871,89 @@ func (r MarkClientConversationReadResponse) ContentType() string {
 	return ""
 }
 
+type SendClientTranscriptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ClientTranscript
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SendClientTranscriptResponse) GetJSON202() *ClientTranscript {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SendClientTranscriptResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SendClientTranscriptResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendClientTranscriptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendClientTranscriptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendClientTranscriptResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SetClientTypingResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -140602,6 +144862,192 @@ func (r TestAiConnectionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r TestAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAiDocumentResponse) GetJSON200() *AiDocument {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAiDocumentResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -147133,6 +151579,221 @@ func (r UpdateCannedReplyResponse) ContentType() string {
 	return ""
 }
 
+type CreateCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedFile
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
+	ApplicationproblemJSON415 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateCannedReplyFileResponse) GetJSON201() *SavedFile {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON415() *Problem {
+	return r.ApplicationproblemJSON415
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateCannedReplyFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteCannedReplyFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadCannedReplyFileResponse200Headers the declared response headers of an HTTP 200 response for DownloadCannedReplyFile
+type DownloadCannedReplyFileResponse200Headers struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadCannedReplyFileResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadCannedReplyFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListChangelogsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -152453,6 +157114,338 @@ func (r ListContactVisitsResponse) ContentType() string {
 	return ""
 }
 
+type ListConversationExportsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConversationExportList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListConversationExportsResponse) GetJSON200() *ConversationExportList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListConversationExportsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListConversationExportsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListConversationExportsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListConversationExportsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListConversationExportsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListConversationExportsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *ConversationExport
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r CreateConversationExportResponse) GetJSON202() *ConversationExport {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r CreateConversationExportResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ConversationExport
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetConversationExportResponse) GetJSON200() *ConversationExport {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadConversationExportResponse200Headers the declared response headers of an HTTP 200 response for DownloadConversationExport
+type DownloadConversationExportResponse200Headers struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadConversationExportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadConversationExportResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DownloadConversationExportResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadConversationExportResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadConversationExportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadConversationExportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadConversationExportResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListConversationsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -154794,6 +159787,89 @@ func (r StarConversationResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r StarConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SendConversationTranscriptResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *Transcript
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SendConversationTranscriptResponse) GetJSON202() *Transcript {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r SendConversationTranscriptResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r SendConversationTranscriptResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SendConversationTranscriptResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SendConversationTranscriptResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SendConversationTranscriptResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -161424,6 +166500,483 @@ func (r UpdateInboxResponse) ContentType() string {
 	return ""
 }
 
+type GetInboxAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiInbox
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetInboxAiResponse) GetJSON200() *AiInbox {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r GetInboxAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r GetInboxAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInboxAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInboxAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInboxAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateInboxAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiInbox
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateInboxAiResponse) GetJSON200() *AiInbox {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateInboxAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateInboxAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateInboxAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateInboxAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateInboxAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAiDocumentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiDocumentPage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAiDocumentsResponse) GetJSON200() *AiDocumentPage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ListAiDocumentsResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAiDocumentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAiDocumentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAiDocumentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAiDocumentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAiDocumentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *AiDocument
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateAiDocumentResponse) GetJSON201() *AiDocument {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateAiDocumentResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAiDocumentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAiDocumentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAiDocumentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAiDocumentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchAiKnowledgeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiPassages
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchAiKnowledgeResponse) GetJSON200() *AiPassages {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r SearchAiKnowledgeResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchAiKnowledgeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchAiKnowledgeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchAiKnowledgeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchAiKnowledgeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TryAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AiTry
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TryAiResponse) GetJSON200() *AiTry {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r TryAiResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r TryAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TryAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TryAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TryAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListChannelsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -165019,6 +170572,221 @@ func (r UpdateMacroResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateMacroResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedFile
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
+	ApplicationproblemJSON415 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateMacroFileResponse) GetJSON201() *SavedFile {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON415() *Problem {
+	return r.ApplicationproblemJSON415
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateMacroFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMacroFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadMacroFileResponse200Headers the declared response headers of an HTTP 200 response for DownloadMacroFile
+type DownloadMacroFileResponse200Headers struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadMacroFileResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadMacroFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -179753,6 +185521,64 @@ func (c *ClientWithResponses) MarkClientConversationReadWithResponse(ctx context
 	return ParseMarkClientConversationReadResponse(rsp)
 }
 
+// SendClientTranscriptWithBodyWithResponse E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *ClientWithResponses) SendClientTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error) {
+	rsp, err := c.SendClientTranscriptWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendClientTranscriptResponse(rsp)
+}
+
+// SendClientTranscriptWithResponse E-mail the contact a copy of the conversation
+//
+// Mails the contact the public messages of one of their conversations, as
+// `sendConversationTranscript` does. It only ever goes to a verified address of the contact:
+// `sent` when `email` is one, or is absent and the contact has one. Any other `email` is kept
+// like one set with `PUT /client/v1/contact/email`: the answer is `confirm_email`, a
+// confirmation link goes out within that request's limits, and confirming it sends the
+// transcript. `confirm_email` says nothing about whether the link could be delivered; the
+// contact's `email_confirmation` does.
+//
+// Allowed while `chat.transcript` of the inbox is true, else `403 forbidden` ("transcripts are
+// off") or, when only the e-mail channel is missing, `409 no_email_channel`. Always `403` on
+// `app` channels. `409 no_contact_address` when `email` is absent and the contact has no
+// verified address, `409 suppressed` when mail to their verified address bounced or was reported
+// as spam, `409 transcript_empty` when there is no message to send. At most 3 for a conversation
+// and 5 for a contact in a day, counting those that wait for a confirmation (`429 rate_limited`
+// with `Retry-After`).
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /client/v1/conversations/{conversationId}/transcript (the `SendClientTranscript` operationId).
+func (c *ClientWithResponses) SendClientTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendClientTranscriptParams, body SendClientTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendClientTranscriptResponse, error) {
+	rsp, err := c.SendClientTranscript(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendClientTranscriptResponse(rsp)
+}
+
 // SetClientTypingWithBodyWithResponse Tell members the contact is typing
 //
 // Members with access receive a `typing` event on `/v1/realtime`. Call it at most every few
@@ -181114,6 +186940,79 @@ func (c *ClientWithResponses) TestAiConnectionWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseTestAiConnectionResponse(rsp)
+}
+
+// DeleteAiDocumentWithResponse Delete an AI document
+//
+// The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+// `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/ai/documents/{documentId} (the `DeleteAiDocument` operationId).
+func (c *ClientWithResponses) DeleteAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *DeleteAiDocumentParams, reqEditors ...RequestEditorFn) (*DeleteAiDocumentResponse, error) {
+	rsp, err := c.DeleteAiDocument(ctx, documentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAiDocumentResponse(rsp)
+}
+
+// GetAiDocumentWithResponse Get an AI document
+//
+// One document with its text. Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ai/documents/{documentId} (the `GetAiDocument` operationId).
+func (c *ClientWithResponses) GetAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *GetAiDocumentParams, reqEditors ...RequestEditorFn) (*GetAiDocumentResponse, error) {
+	rsp, err := c.GetAiDocument(ctx, documentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAiDocumentResponse(rsp)
+}
+
+// UpdateAiDocumentWithBodyWithResponse Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *ClientWithResponses) UpdateAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error) {
+	rsp, err := c.UpdateAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiDocumentResponse(rsp)
+}
+
+// UpdateAiDocumentWithResponse Change an AI document
+//
+// Absent fields stay as they are. A changed text, title or language is read again in the
+// background; until then the agent uses what it read before. A changed `audience` holds at once.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
+// document's `audience`, needs an owner or admin signed in to the panel or an API key that also
+// has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
+// recorded as `ai.document_audience_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai/documents/{documentId} (the `UpdateAiDocument` operationId).
+func (c *ClientWithResponses) UpdateAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *UpdateAiDocumentParams, body UpdateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiDocumentResponse, error) {
+	rsp, err := c.UpdateAiDocument(ctx, documentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiDocumentResponse(rsp)
 }
 
 // ListAnalyticsPropertiesWithResponse List analytics properties
@@ -184205,6 +190104,72 @@ func (c *ClientWithResponses) UpdateCannedReplyWithResponse(ctx context.Context,
 	return ParseUpdateCannedReplyResponse(rsp)
 }
 
+// CreateCannedReplyFileWithBodyWithResponse Add a file to a canned reply
+//
+// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+// automation rule's reply copy it onto the message. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Scope: `canned_replies:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+func (c *ClientWithResponses) CreateCannedReplyFileWithBodyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCannedReplyFileResponse, error) {
+	rsp, err := c.CreateCannedReplyFileWithBody(ctx, cannedReplyId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCannedReplyFileResponse(rsp)
+}
+
+// DeleteCannedReplyFileWithResponse Remove a file from a canned reply
+//
+// Messages already sent with the file keep their copies. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Permissions as for adding one.
+//
+// Scope: `canned_replies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+func (c *ClientWithResponses) DeleteCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DeleteCannedReplyFileResponse, error) {
+	rsp, err := c.DeleteCannedReplyFile(ctx, cannedReplyId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCannedReplyFileResponse(rsp)
+}
+
+// DownloadCannedReplyFileWithResponse Download a file of a canned reply
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Owners, admins and API keys.
+//
+// Scope: `canned_replies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+func (c *ClientWithResponses) DownloadCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DownloadCannedReplyFileResponse, error) {
+	rsp, err := c.DownloadCannedReplyFile(ctx, cannedReplyId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadCannedReplyFileResponse(rsp)
+}
+
 // ListChangelogsWithResponse List changelogs
 //
 // The changelogs of the inboxes the caller can see, oldest first.
@@ -186406,6 +192371,168 @@ func (c *ClientWithResponses) ListContactVisitsWithResponse(ctx context.Context,
 	return ParseListContactVisitsResponse(rsp)
 }
 
+// ListConversationExportsWithResponse List the workspace's conversation exports
+//
+// The exports asked for, newest first, at most 50, until each expires. A key or token limited to
+// inboxes sees only the exports made for inboxes it sees.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports (the `ListConversationExports` operationId).
+func (c *ClientWithResponses) ListConversationExportsWithResponse(ctx context.Context, params *ListConversationExportsParams, reqEditors ...RequestEditorFn) (*ListConversationExportsResponse, error) {
+	rsp, err := c.ListConversationExports(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListConversationExportsResponse(rsp)
+}
+
+// CreateConversationExportWithBodyWithResponse Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *ClientWithResponses) CreateConversationExportWithBodyWithResponse(ctx context.Context, params *CreateConversationExportParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error) {
+	rsp, err := c.CreateConversationExportWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationExportResponse(rsp)
+}
+
+// CreateConversationExportWithResponse Export conversations with their messages
+//
+// A background job writes one ZIP to the server's storage; poll `getConversationExport` until
+// `state` is `done`, then download it with `downloadConversationExport`. Files are kept seven
+// days (`expires_at`) and then deleted.
+//
+// `json` is `conversations.ndjson`, one conversation per line with its `messages`; `csv` is
+// `conversations.csv` and `messages.csv`, whose cells never start a spreadsheet formula. HTML
+// bodies are in `json` only. Attachments are named, not included: `id`, `filename`,
+// `size_bytes` and the `path` to download each from.
+//
+// A conversation is exported whole when one of the messages the export would hold was written
+// from `since` on and before `until`, or, when it has none, when it was created then. Without
+// filters every conversation is.
+//
+// Left out: spam, the trash, personal mailboxes, drafts, timeline events and, unless
+// `include_notes`, notes and forwards. A redacted message is there without content.
+//
+// Every finished export of the workspace is deleted with its file when a contact or a
+// conversation is deleted for good or a message is redacted, so no copy outlives what was
+// removed; an export still running starts over. Ask for it again. A ZIP larger than 2 GiB
+// fails with `error` `too_large`; narrow the filters.
+//
+// A workspace runs one export at a time and starts at most 5 in 24 hours (`429 rate_limited`).
+// An `inbox_id` or `contact_id` that does not exist or that the caller cannot see answers
+// `404`, the caller's own personal mailbox `409 personal_mailbox`. A key or token limited to
+// inboxes exports those inboxes only. Recorded in the audit log as
+// `conversation_export.created`. Not offered through MCP.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversation-exports (the `CreateConversationExport` operationId).
+func (c *ClientWithResponses) CreateConversationExportWithResponse(ctx context.Context, params *CreateConversationExportParams, body CreateConversationExportJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateConversationExportResponse, error) {
+	rsp, err := c.CreateConversationExport(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateConversationExportResponse(rsp)
+}
+
+// DeleteConversationExportWithResponse Delete a conversation export
+//
+// Deletes the export and its file before it expires; one still running leaves no file. Recorded
+// in the audit log as `conversation_export.deleted`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/conversation-exports/{exportId} (the `DeleteConversationExport` operationId).
+func (c *ClientWithResponses) DeleteConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DeleteConversationExportParams, reqEditors ...RequestEditorFn) (*DeleteConversationExportResponse, error) {
+	rsp, err := c.DeleteConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteConversationExportResponse(rsp)
+}
+
+// GetConversationExportWithResponse A conversation export and its state
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports/{exportId} (the `GetConversationExport` operationId).
+func (c *ClientWithResponses) GetConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *GetConversationExportParams, reqEditors ...RequestEditorFn) (*GetConversationExportResponse, error) {
+	rsp, err := c.GetConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetConversationExportResponse(rsp)
+}
+
+// DownloadConversationExportWithResponse Download a conversation export
+//
+// The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+// `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+// headers, so the workspace can also be named with the `workspace_id` query parameter instead
+// of `Yuva-Workspace`. Each download is recorded in the audit log as
+// `conversation_export.downloaded`.
+//
+// Owners and admins, and API keys and tokens with the scope `conversations:export`; agents get
+// `403 forbidden`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/conversation-exports/{exportId}/download (the `DownloadConversationExport` operationId).
+func (c *ClientWithResponses) DownloadConversationExportWithResponse(ctx context.Context, exportId ConversationExportId, params *DownloadConversationExportParams, reqEditors ...RequestEditorFn) (*DownloadConversationExportResponse, error) {
+	rsp, err := c.DownloadConversationExport(ctx, exportId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadConversationExportResponse(rsp)
+}
+
 // ListConversationsWithResponse List conversations
 //
 // Most recent activity (message or note) first, or by SLA due time, waiting time or priority (`sort`), in the inboxes the caller can see. `q` is a
@@ -187642,6 +193769,11 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+//
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
@@ -187828,6 +193960,11 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // `application/octet-stream` gets the type detected from its content. In an e-mail
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+//
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -188330,6 +194467,72 @@ func (c *ClientWithResponses) StarConversationWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseStarConversationResponse(rsp)
+}
+
+// SendConversationTranscriptWithBodyWithResponse E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *ClientWithResponses) SendConversationTranscriptWithBodyWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error) {
+	rsp, err := c.SendConversationTranscriptWithBody(ctx, conversationId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendConversationTranscriptResponse(rsp)
+}
+
+// SendConversationTranscriptWithResponse E-mail the contact a transcript
+//
+// Mails the contact a copy of the conversation: its latest 200 public messages (no drafts,
+// notes, forwards, timeline events or redacted messages) with author, time in the inbox's time
+// zone, text and attachment names, and the conversation's number, in the contact's language,
+// else the inbox's. In an e-mail conversation, mail the contact was not on is left out. An answer
+// to it joins the conversation. The transcript is not a message: the timeline gets a
+// `transcript_sent` event with the address, and the audit log `conversation.transcript_sent`
+// without it.
+//
+// `to` is one of the contact's addresses (`400 validation_failed` otherwise); when it is absent
+// the address they last wrote from, else their first one. `409 no_email_channel` when the inbox
+// has no e-mail channel that can send, `409 no_contact_address` when the contact has no address,
+// `409 suppressed` when mail to the address bounced or was reported as spam,
+// `409 transcript_empty` when there is no message to send. At most 3 for a conversation in an
+// hour (`429 rate_limited` with `Retry-After`).
+//
+// API keys and assistants may send it only while the workspace lets them deliver
+// (`403 bot_sending_disabled` otherwise).
+//
+// Scopes: `conversations:read` and `messages:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/conversations/{conversationId}/transcript (the `SendConversationTranscript` operationId).
+func (c *ClientWithResponses) SendConversationTranscriptWithResponse(ctx context.Context, conversationId ConversationId, params *SendConversationTranscriptParams, body SendConversationTranscriptJSONRequestBody, reqEditors ...RequestEditorFn) (*SendConversationTranscriptResponse, error) {
+	rsp, err := c.SendConversationTranscript(ctx, conversationId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSendConversationTranscriptResponse(rsp)
 }
 
 // SetMemberTypingWithBodyWithResponse Tell others you are typing
@@ -191312,6 +197515,199 @@ func (c *ClientWithResponses) UpdateInboxWithResponse(ctx context.Context, inbox
 	return ParseUpdateInboxResponse(rsp)
 }
 
+// GetInboxAiWithResponse An inbox's AI agent
+//
+// The AI agent of a support inbox: its settings and how much it knows. An inbox whose agent was
+// never set up answers the defaults with `set_up: false`. `409 purpose_mismatch` for a mail
+// inbox, a personal mailbox included. Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai (the `GetInboxAi` operationId).
+func (c *ClientWithResponses) GetInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *GetInboxAiParams, reqEditors ...RequestEditorFn) (*GetInboxAiResponse, error) {
+	rsp, err := c.GetInboxAi(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInboxAiResponse(rsp)
+}
+
+// UpdateInboxAiWithBodyWithResponse Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *ClientWithResponses) UpdateInboxAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error) {
+	rsp, err := c.UpdateInboxAiWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInboxAiResponse(rsp)
+}
+
+// UpdateInboxAiWithResponse Set up or change an inbox's AI agent
+//
+// Absent fields stay as they are; the first call sets the agent up, also with an empty object, and
+// its help center's published articles are then read in the background. `409 purpose_mismatch`
+// for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. What customers get to see or what steers
+// the answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`,
+// `ask_consent`, `other_languages`) only owners and admins signed in to the panel change: `403
+// member_session_required` for API keys and OAuth tokens. Recorded as `ai.settings_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/inboxes/{inboxId}/ai (the `UpdateInboxAi` operationId).
+func (c *ClientWithResponses) UpdateInboxAiWithResponse(ctx context.Context, inboxId InboxId, params *UpdateInboxAiParams, body UpdateInboxAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInboxAiResponse, error) {
+	rsp, err := c.UpdateInboxAi(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateInboxAiResponse(rsp)
+}
+
+// ListAiDocumentsWithResponse List an inbox's AI documents
+//
+// The texts added for the AI agent beside the help center, newest first, without their `body`.
+// `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/documents (the `ListAiDocuments` operationId).
+func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, inboxId InboxId, params *ListAiDocumentsParams, reqEditors ...RequestEditorFn) (*ListAiDocumentsResponse, error) {
+	rsp, err := c.ListAiDocuments(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAiDocumentsResponse(rsp)
+}
+
+// CreateAiDocumentWithBodyWithResponse Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error) {
+	rsp, err := c.CreateAiDocumentWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAiDocumentResponse(rsp)
+}
+
+// CreateAiDocumentWithResponse Add a text for the AI agent
+//
+// Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
+// inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
+// from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
+// hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+//
+// Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
+// needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
+// OAuth tokens get `403 member_session_required`. Recorded as `ai.document_added`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/documents (the `CreateAiDocument` operationId).
+func (c *ClientWithResponses) CreateAiDocumentWithResponse(ctx context.Context, inboxId InboxId, params *CreateAiDocumentParams, body CreateAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAiDocumentResponse, error) {
+	rsp, err := c.CreateAiDocument(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAiDocumentResponse(rsp)
+}
+
+// SearchAiKnowledgeWithResponse Search what an inbox's AI agent knows
+//
+// The passages of published help articles and documents that the words of `q` find, best first,
+// without a model: a word few passages have counts more than one that many have. Each article is
+// searched in one language: `locale`, else the center's default, else the first it is published
+// in. Team-only passages are included and marked by `audience`. `q` is cut to 20 different words;
+// one without words is refused with `400 query_empty`. `409 purpose_mismatch` for a mail inbox.
+// Scopes: `inboxes:read` and `help:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/inboxes/{inboxId}/ai/search (the `SearchAiKnowledge` operationId).
+func (c *ClientWithResponses) SearchAiKnowledgeWithResponse(ctx context.Context, inboxId InboxId, params *SearchAiKnowledgeParams, reqEditors ...RequestEditorFn) (*SearchAiKnowledgeResponse, error) {
+	rsp, err := c.SearchAiKnowledge(ctx, inboxId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchAiKnowledgeResponse(rsp)
+}
+
+// TryAiWithBodyWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithBodyWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAiWithBody(ctx, inboxId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
+}
+
+// TryAiWithResponse Try an inbox's AI agent
+//
+// Answers a question as the agent would answer a customer, from the texts customers may be told,
+// or says why it would hand over to the team. Give either `question` or `conversation_id`: a
+// conversation is answered up to the customer's last message. Nothing is stored or sent, and an
+// `Idempotency-Key` is ignored; the calls count against the monthly budget. It can take over a
+// minute when the provider is slow.
+//
+// The conversation must belong to this inbox and not be in the trash or spam (`404`), and where
+// the agent asks for consent its customer must have agreed (`409 ai_consent_missing`).
+// `409 ai_not_connected` without a key, `409 ai_paused` when the budget is spent or the provider
+// refuses the key, `409 ai_no_knowledge` when there is no text for customers yet, `409
+// purpose_mismatch` for a mail inbox. A workspace runs one try at a time, reading files included
+// (`429 rate_limited`). Owners and admins with a member session.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/inboxes/{inboxId}/ai/try (the `TryAi` operationId).
+func (c *ClientWithResponses) TryAiWithResponse(ctx context.Context, inboxId InboxId, params *TryAiParams, body TryAiJSONRequestBody, reqEditors ...RequestEditorFn) (*TryAiResponse, error) {
+	rsp, err := c.TryAi(ctx, inboxId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTryAiResponse(rsp)
+}
+
 // ListChannelsWithResponse List an inbox's channels
 //
 // Scope: `inboxes:read`.
@@ -192809,6 +199205,66 @@ func (c *ClientWithResponses) UpdateMacroWithResponse(ctx context.Context, macro
 		return nil, err
 	}
 	return ParseUpdateMacroResponse(rsp)
+}
+
+// CreateMacroFileWithBodyWithResponse Add a file to a macro
+//
+// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+// onto the message; `macro_id` alone sends no file. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files updates `updated_at`.
+//
+// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+func (c *ClientWithResponses) CreateMacroFileWithBodyWithResponse(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMacroFileResponse, error) {
+	rsp, err := c.CreateMacroFileWithBody(ctx, macroId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMacroFileResponse(rsp)
+}
+
+// DeleteMacroFileWithResponse Remove a file from a macro
+//
+// Messages already sent with the file keep their copies. A change of
+// the files updates `updated_at`.
+//
+// Permissions as for adding one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+func (c *ClientWithResponses) DeleteMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*DeleteMacroFileResponse, error) {
+	rsp, err := c.DeleteMacroFile(ctx, macroId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMacroFileResponse(rsp)
+}
+
+// DownloadMacroFileWithResponse Download a file of a macro
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Same permissions as editing the macro.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+func (c *ClientWithResponses) DownloadMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*DownloadMacroFileResponse, error) {
+	rsp, err := c.DownloadMacroFile(ctx, macroId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadMacroFileResponse(rsp)
 }
 
 // PreviewMacroWithBodyWithResponse Preview a macro on a conversation
@@ -200684,6 +207140,74 @@ func ParseMarkClientConversationReadResponse(rsp *http.Response) (*MarkClientCon
 	return response, nil
 }
 
+// ParseSendClientTranscriptResponse parses an HTTP response from a SendClientTranscriptWithResponse call
+func ParseSendClientTranscriptResponse(rsp *http.Response) (*SendClientTranscriptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendClientTranscriptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ClientTranscript
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSetClientTypingResponse parses an HTTP response from a SetClientTypingWithResponse call
 func ParseSetClientTypingResponse(rsp *http.Response) (*SetClientTypingResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -202938,6 +209462,150 @@ func ParseTestAiConnectionResponse(rsp *http.Response) (*TestAiConnectionRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAiDocumentResponse parses an HTTP response from a DeleteAiDocumentWithResponse call
+func ParseDeleteAiDocumentResponse(rsp *http.Response) (*DeleteAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAiDocumentResponse parses an HTTP response from a GetAiDocumentWithResponse call
+func ParseGetAiDocumentResponse(rsp *http.Response) (*GetAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAiDocumentResponse parses an HTTP response from a UpdateAiDocumentWithResponse call
+func ParseUpdateAiDocumentResponse(rsp *http.Response) (*UpdateAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
@@ -208119,6 +214787,191 @@ func ParseUpdateCannedReplyResponse(rsp *http.Response) (*UpdateCannedReplyRespo
 	return response, nil
 }
 
+// ParseCreateCannedReplyFileResponse parses an HTTP response from a CreateCannedReplyFileWithResponse call
+func ParseCreateCannedReplyFileResponse(rsp *http.Response) (*CreateCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedFile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON415 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteCannedReplyFileResponse parses an HTTP response from a DeleteCannedReplyFileWithResponse call
+func ParseDeleteCannedReplyFileResponse(rsp *http.Response) (*DeleteCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadCannedReplyFileResponse parses an HTTP response from a DownloadCannedReplyFileWithResponse call
+func ParseDownloadCannedReplyFileResponse(rsp *http.Response) (*DownloadCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadCannedReplyFileResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseListChangelogsResponse parses an HTTP response from a ListChangelogsWithResponse call
 func ParseListChangelogsResponse(rsp *http.Response) (*ListChangelogsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -212347,6 +219200,278 @@ func ParseListContactVisitsResponse(rsp *http.Response) (*ListContactVisitsRespo
 	return response, nil
 }
 
+// ParseListConversationExportsResponse parses an HTTP response from a ListConversationExportsWithResponse call
+func ParseListConversationExportsResponse(rsp *http.Response) (*ListConversationExportsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListConversationExportsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConversationExportList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateConversationExportResponse parses an HTTP response from a CreateConversationExportWithResponse call
+func ParseCreateConversationExportResponse(rsp *http.Response) (*CreateConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest ConversationExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteConversationExportResponse parses an HTTP response from a DeleteConversationExportWithResponse call
+func ParseDeleteConversationExportResponse(rsp *http.Response) (*DeleteConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetConversationExportResponse parses an HTTP response from a GetConversationExportWithResponse call
+func ParseGetConversationExportResponse(rsp *http.Response) (*GetConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConversationExport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadConversationExportResponse parses an HTTP response from a DownloadConversationExportWithResponse call
+func ParseDownloadConversationExportResponse(rsp *http.Response) (*DownloadConversationExportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadConversationExportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadConversationExportResponse200Headers
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseListConversationsResponse parses an HTTP response from a ListConversationsWithResponse call
 func ParseListConversationsResponse(rsp *http.Response) (*ListConversationsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -214208,6 +221333,74 @@ func ParseStarConversationResponse(rsp *http.Response) (*StarConversationRespons
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSendConversationTranscriptResponse parses an HTTP response from a SendConversationTranscriptWithResponse call
+func ParseSendConversationTranscriptResponse(rsp *http.Response) (*SendConversationTranscriptResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SendConversationTranscriptResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Transcript
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
 
 	}
 
@@ -219446,6 +226639,393 @@ func ParseUpdateInboxResponse(rsp *http.Response) (*UpdateInboxResponse, error) 
 	return response, nil
 }
 
+// ParseGetInboxAiResponse parses an HTTP response from a GetInboxAiWithResponse call
+func ParseGetInboxAiResponse(rsp *http.Response) (*GetInboxAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInboxAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiInbox
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateInboxAiResponse parses an HTTP response from a UpdateInboxAiWithResponse call
+func ParseUpdateInboxAiResponse(rsp *http.Response) (*UpdateInboxAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateInboxAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiInbox
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAiDocumentsResponse parses an HTTP response from a ListAiDocumentsWithResponse call
+func ParseListAiDocumentsResponse(rsp *http.Response) (*ListAiDocumentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAiDocumentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiDocumentPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAiDocumentResponse parses an HTTP response from a CreateAiDocumentWithResponse call
+func ParseCreateAiDocumentResponse(rsp *http.Response) (*CreateAiDocumentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAiDocumentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest AiDocument
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchAiKnowledgeResponse parses an HTTP response from a SearchAiKnowledgeWithResponse call
+func ParseSearchAiKnowledgeResponse(rsp *http.Response) (*SearchAiKnowledgeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchAiKnowledgeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiPassages
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTryAiResponse parses an HTTP response from a TryAiWithResponse call
+func ParseTryAiResponse(rsp *http.Response) (*TryAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TryAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiTry
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListChannelsResponse parses an HTTP response from a ListChannelsWithResponse call
 func ParseListChannelsResponse(rsp *http.Response) (*ListChannelsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -222295,6 +229875,191 @@ func ParseUpdateMacroResponse(rsp *http.Response) (*UpdateMacroResponse, error) 
 		}
 		response.ApplicationproblemJSON409 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseCreateMacroFileResponse parses an HTTP response from a CreateMacroFileWithResponse call
+func ParseCreateMacroFileResponse(rsp *http.Response) (*CreateMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedFile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON415 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMacroFileResponse parses an HTTP response from a DeleteMacroFileWithResponse call
+func ParseDeleteMacroFileResponse(rsp *http.Response) (*DeleteMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadMacroFileResponse parses an HTTP response from a DownloadMacroFileWithResponse call
+func ParseDownloadMacroFileResponse(rsp *http.Response) (*DownloadMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadMacroFileResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

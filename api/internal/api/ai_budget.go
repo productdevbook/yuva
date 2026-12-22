@@ -238,16 +238,20 @@ func (s *Server) settleAI(ctx context.Context, h aiHold, res ai.Result, callErr 
 	return cost
 }
 
-// inAISlot runs work, one paid call or one answer, in a slot of the workspace, and snoozes the job when none is
-// free. It fails, and work never starts, when the database cannot tell. The time limit ends work before the
-// lease, so no more of them ever run than there are slots.
-func (s *Server) inAISlot(ctx context.Context, ws uuid.UUID, purpose aiPurpose, work func(context.Context) error) error {
+func (s *Server) takeAISlot(ctx context.Context, ws uuid.UUID, purpose aiPurpose) (func(), bool, error) {
 	key, n := "ai-other:", aiOtherSlots
 	switch purpose {
 	case aiForAnswer, aiForDraft, aiForSummary:
 		key, n = "ai-answer:", aiAnswerSlots
 	}
-	release, ok, err := s.limits.trySlot(ctx, key+ws.String(), n, aiSlotLease)
+	return s.limits.trySlot(ctx, key+ws.String(), n, aiSlotLease)
+}
+
+// inAISlot runs work, one paid call or one answer, in a slot of the workspace, and snoozes the job when none is
+// free. It fails, and work never starts, when the database cannot tell. The time limit ends work before the
+// lease, so no more of them ever run than there are slots.
+func (s *Server) inAISlot(ctx context.Context, ws uuid.UUID, purpose aiPurpose, work func(context.Context) error) error {
+	release, ok, err := s.takeAISlot(ctx, ws, purpose)
 	if err != nil {
 		return err
 	}

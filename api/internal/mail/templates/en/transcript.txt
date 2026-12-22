@@ -1,0 +1,9 @@
+Your conversation with {{.Inbox}} (#{{.Number}})
+
+This is a copy of your conversation #{{.Number}} with {{.Inbox}}. Times are in the time zone {{.Zone}}.{{if .Shortened}} Only the latest messages are shown.{{end}}
+{{range .Entries}}
+{{if .Author}}{{.Author}}{{else}}You{{end}}, {{.Time}}{{if .Text}}
+{{.Text}}{{end}}{{range .Files}}
+Attachment: {{.}}{{end}}
+{{end}}
+Reply to this e-mail to continue the conversation.

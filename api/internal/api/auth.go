@@ -182,6 +182,7 @@ var operationAccess = map[string]access{
 	"MarkClientConversationRead":  accessContact,
 	"SetClientTyping":             accessContact,
 	"RateClientConversation":      accessContact,
+	"SendClientTranscript":        accessContact,
 	"UpdateClientContact":         accessContact,
 	"SetClientContactEmail":       accessContact,
 	"RegisterClientPushDevice":    accessContact,
@@ -335,7 +336,7 @@ var (
 	errForbidden             = problem(http.StatusForbidden, "forbidden", "your role does not allow this")
 )
 
-var workspaceQueryOperations = map[string]bool{"DownloadAttachment": true, "DownloadAnalyticsExport": true, "DownloadContactDataExport": true}
+var workspaceQueryOperations = map[string]bool{"DownloadAttachment": true, "DownloadAnalyticsExport": true, "DownloadContactDataExport": true, "DownloadConversationExport": true, "DownloadCannedReplyFile": true, "DownloadMacroFile": true}
 
 // workspaceFromQuery lets clients that cannot set headers (WebSocket, links) name the workspace
 // with ?workspace_id=.
@@ -350,6 +351,9 @@ func workspaceFromQuery(r *http.Request) error {
 	r.Header.Set(workspaceHeader, v)
 	return nil
 }
+
+// unstoredOperations promise to store nothing, so no answer of theirs is kept for an Idempotency-Key.
+var unstoredOperations = map[string]bool{"TryAi": true}
 
 func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oas.StrictHandlerFunc {
 	return func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
@@ -427,8 +431,10 @@ func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oa
 			case p.isGrant():
 				callerType, callerID = callerOAuthGrant, p.grantID
 			}
-			if replayed, err := s.claimIdempotency(ctx, w, r, p.workspaceID, callerType, callerID); err != nil || replayed {
-				return nil, err
+			if !unstoredOperations[operationID] {
+				if replayed, err := s.claimIdempotency(ctx, w, r, p.workspaceID, callerType, callerID); err != nil || replayed {
+					return nil, err
+				}
 			}
 		}
 		if p.workspaceID != (uuid.UUID{}) {

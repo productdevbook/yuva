@@ -460,6 +460,48 @@ func TestContactDataExportTooLargeAndExpiry(t *testing.T) {
 	}
 }
 
+func TestContactDataExportWithoutItsJobIsFailed(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	path := exportsPath(tm.contact)
+	done, _ := finishedExport(h, tm.owner, tm.ws, tm.contact, nil)
+	lost := map[string]string{}
+	for _, status := range []string{"queued", "running", "running"} {
+		id := requestExport(tm.owner, tm.contact, nil)
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE contact_data_exports SET status = $2 WHERE id = $1", id, status); err != nil {
+			t.Fatal(err)
+		}
+		lost[id] = status
+	}
+	for _, j := range h.jobs("contact_data_export", tm.ws) {
+		h.dropJob(j.id)
+	}
+	clean := func() {
+		t.Helper()
+		if err := h.srv.CleanWorkspaceContactDataExports(context.Background(), uuid.MustParse(tm.ws)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	h.clock.Advance(11 * time.Hour)
+	clean()
+	for id, status := range lost {
+		if r := tm.owner.expect(http.StatusOK, "GET", path+"/"+id, nil); r.str("status") != status {
+			t.Fatalf("a job may still run: %s", r.raw)
+		}
+	}
+	tm.owner.expectProblem(http.StatusTooManyRequests, "rate_limited", "POST", path, nil)
+	h.clock.Advance(time.Hour + time.Minute)
+	clean()
+	for id := range lost {
+		if r := tm.owner.expect(http.StatusOK, "GET", path+"/"+id, nil); r.str("status") != "failed" || r.str("error") != "internal" || r.body["finished_at"] == nil {
+			t.Fatalf("after 12 hours: %s", r.raw)
+		}
+	}
+	openExport(t, tm.owner, tm.contact, done)
+	requestExport(tm.owner, tm.contact, nil)
+}
+
 func TestContactDataExportGoesWithItsContent(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

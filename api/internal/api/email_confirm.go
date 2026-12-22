@@ -409,6 +409,10 @@ func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eve
 	if err != nil {
 		return false, err
 	}
+	transcripts, err := q.ListConfirmationTranscripts(ctx, store.ListConfirmationTranscriptsParams{WorkspaceID: ws, ContactID: ct.ID, Email: c.Email, Now: now})
+	if err != nil {
+		return false, err
+	}
 	if err := q.DeleteContactEmailConfirmations(ctx, store.DeleteContactEmailConfirmationsParams{
 		WorkspaceID: ws, ContactID: ct.ID, Keep: c.ID,
 	}); err != nil {
@@ -422,5 +426,5 @@ func (s *Server) confirmEmail(ctx context.Context, q *store.Queries, events *eve
 		return false, err
 	}
 	events.add(realtime.ContactUpdated, nil, nil, body)
-	return true, nil
+	return true, queueConfirmedTranscripts(ctx, q, events, ws, c.ID, transcripts)
 }

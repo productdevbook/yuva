@@ -76,6 +76,11 @@ func (s *Server) recordBounce(ctx context.Context, ws uuid.UUID, messageID *uuid
 		if messageID == nil || !failMessage {
 			return nil
 		}
+		if m, err := q.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: *messageID}); err != nil && !store.IsNotFound(err) {
+			return err
+		} else if err == nil && m.Kind == string(oas.MessageKindEvent) {
+			return nil
+		}
 		detail := "The message bounced"
 		if len(details) > 0 {
 			detail += ": " + strings.Join(details, "; ")

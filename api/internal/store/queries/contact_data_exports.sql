@@ -42,6 +42,12 @@ WHERE workspace_id = @workspace_id AND id = @id AND status = 'running' AND conta
 UPDATE contact_data_exports SET status = 'failed', error = sqlc.arg(error)::text, finished_at = sqlc.arg(now)::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND status IN ('queued', 'running');
 
+-- A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+-- name: FailStuckContactDataExports :many
+UPDATE contact_data_exports SET status = 'failed', error = 'internal', finished_at = sqlc.arg(now)::timestamptz
+WHERE workspace_id = @workspace_id AND status IN ('queued', 'running') AND created_at <= @created_before
+RETURNING storage_key;
+
 -- name: DeleteContactDataExport :one
 DELETE FROM contact_data_exports WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND id = @id
 RETURNING storage_key;

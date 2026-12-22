@@ -108,6 +108,21 @@ func (c *client) claudeComplete(ctx context.Context, cred Cred, model Model, req
 	return out, nil
 }
 
+func (c *client) claudeCount(ctx context.Context, cred Cred, model Model, stable string) (int64, error) {
+	var res *http.Response
+	cl := c.claude(cred, &res)
+	// The provider wants a message; its few tokens stay in the count.
+	count, err := cl.Messages.CountTokens(ctx, anthropic.MessageCountTokensParams{
+		Model:    anthropic.Model(model.ID),
+		System:   anthropic.MessageCountTokensParamsSystemUnion{OfTextBlockArray: []anthropic.TextBlockParam{{Text: stable}}},
+		Messages: []anthropic.MessageParam{anthropic.NewUserMessage(anthropic.NewTextBlock("?"))},
+	})
+	if err != nil {
+		return 0, claudeError(err, res)
+	}
+	return count.InputTokens, nil
+}
+
 func claudeError(err error, res *http.Response) error {
 	var api *anthropic.Error
 	if !errors.As(err, &api) {

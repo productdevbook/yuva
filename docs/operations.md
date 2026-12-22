@@ -681,7 +681,8 @@ A downloaded contact list is recorded as `contacts.exported` and a broadcast's r
 `broadcast.recipients_exported`, each with `count` (the rows in the file) and `filters` (the names of the filters
 used, never their values), once the file is complete. An archive of one person's data is recorded as
 `contact.data_export_created` when it is asked for (`include_internal_notes`) and as `contact.data_downloaded` on each
-download.
+download. An export of conversations is recorded as `conversation_export.created`, `conversation_export.downloaded`
+on each download and `conversation_export.deleted`, with `format`, `include_notes` and the ids it was filtered by.
 
 Team changes are recorded as `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` and `team.inbox_access_revoked`.

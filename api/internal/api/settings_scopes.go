@@ -141,6 +141,24 @@ func appliesIn(ids []uuid.UUID, inbox uuid.UUID) bool {
 	return len(ids) == 0 || slices.Contains(ids, inbox)
 }
 
+// keepUnseen adds to checked inbox_ids those of cur the writer does not see. cur is of a row locked for the write, so
+// a deleted inbox is stripped from it before or after.
+func keepUnseen(ids, cur []uuid.UUID, seen map[uuid.UUID]bool) ([]uuid.UUID, error) {
+	if seen == nil {
+		return ids, nil
+	}
+	out := slices.Clone(ids)
+	for _, id := range cur {
+		if !seen[id] && !slices.Contains(ids, id) {
+			out = append(out, id)
+		}
+	}
+	if len(out) > maxScopedInboxes {
+		return nil, errValidation("inbox_ids holds at most 100 inboxes")
+	}
+	return sortedIDs(out), nil
+}
+
 // scopedInboxes checks the inbox_ids a writer sends: inboxes it sees, locked until the write
 // commits so a deleted inbox either fails it or is stripped afterwards. The ids of cur the writer
 // does not see are kept, unless their inbox is gone.
@@ -201,6 +219,21 @@ func scopedInboxes(ctx context.Context, q *store.Queries, p principal, sent, cur
 // stripInboxScopes takes a deleted inbox out of what is offered per inbox. What was offered only
 // there is deleted with it: an empty inbox_ids would offer it everywhere.
 func stripInboxScopes(ctx context.Context, q *store.Queries, events *eventBatch, workspaceID, inboxID uuid.UUID, now time.Time) error {
+	owners, err := q.LockCannedRepliesOnlyIn(ctx, store.LockCannedRepliesOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	macros, err := q.LockMacrosOnlyIn(ctx, store.LockMacrosOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID})
+	if err != nil {
+		return err
+	}
+	if owners = append(owners, macros...); len(owners) > 0 {
+		keys, err := q.DeleteSavedFilesOf(ctx, store.DeleteSavedFilesOfParams{WorkspaceID: workspaceID, OwnerIds: owners})
+		if err != nil {
+			return err
+		}
+		events.deleteStored(workspaceID, keys)
+	}
 	if err := q.DeleteCannedRepliesOnlyIn(ctx, store.DeleteCannedRepliesOnlyInParams{WorkspaceID: workspaceID, InboxID: inboxID}); err != nil {
 		return err
 	}

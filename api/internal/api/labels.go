@@ -157,9 +157,9 @@ func (s *Server) DeleteLabel(ctx context.Context, req oas.DeleteLabelRequestObje
 	return oas.DeleteLabel204Response{}, nil
 }
 
-func cannedBody(c store.CannedReply, seen map[uuid.UUID]bool) oas.CannedReply {
+func cannedBody(c store.CannedReply, seen map[uuid.UUID]bool, files []oas.SavedFile) oas.CannedReply {
 	out := oas.CannedReply{
-		Id: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: scopeBody(c.InboxIds, seen), Variables: usedVariables(c.Body),
+		Id: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: scopeBody(c.InboxIds, seen), Variables: usedVariables(c.Body), Files: files,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt,
 	}
 	if c.SavedByKind != nil {
@@ -192,10 +192,18 @@ func (s *Server) ListCannedReplies(ctx context.Context, req oas.ListCannedReplie
 	if err != nil {
 		return nil, err
 	}
+	ids := make([]uuid.UUID, len(rows))
+	for i, r := range rows {
+		ids[i] = r.ID
+	}
+	files, err := savedFilesOf(ctx, s.st.Queries, p.workspaceID, ids...)
+	if err != nil {
+		return nil, err
+	}
 	out := oas.ListCannedReplies200JSONResponse{Items: []oas.CannedReply{}}
 	for _, r := range rows {
 		if scopeVisible(r.InboxIds, seen, req.Params.InboxId) {
-			out.Items = append(out.Items, cannedBody(r, seen))
+			out.Items = append(out.Items, cannedBody(r, seen, files[r.ID]))
 		}
 	}
 	return out, nil
@@ -259,7 +267,7 @@ func (s *Server) CreateCannedReply(ctx context.Context, req oas.CreateCannedRepl
 	if err != nil {
 		return nil, err
 	}
-	return oas.CreateCannedReply201JSONResponse(cannedBody(out, seen)), nil
+	return oas.CreateCannedReply201JSONResponse(cannedBody(out, seen, []oas.SavedFile{})), nil
 }
 
 // refuseDraftsOnlyCanned keeps a drafts-only grant from changing what a send_reply rule sends.
@@ -282,50 +290,66 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	c, seen, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId)
-	if err != nil {
+	if _, _, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
-	if err := s.refuseDraftsOnlyCanned(ctx, p, c.ID); err != nil {
+	if err := s.refuseDraftsOnlyCanned(ctx, p, req.CannedReplyId); err != nil {
 		return nil, err
-	}
-	if req.Body.Shortcut != nil {
-		c.Shortcut = *req.Body.Shortcut
-	}
-	if req.Body.Title != nil {
-		c.Title = *req.Body.Title
-	}
-	before := c.Body
-	if req.Body.Body != nil {
-		c.Body = *req.Body.Body
-	}
-	if err := validCanned(&c); err != nil {
-		return nil, err
-	}
-	if req.Body.Body != nil {
-		if err := checkVariables(c.Body, "body"); err != nil {
-			return nil, err
-		}
-	}
-	arg := store.UpdateCannedReplyParams{
-		WorkspaceID: p.workspaceID, ID: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, Now: s.now(),
-		SavedByKind: c.SavedByKind, SavedByMemberID: c.SavedByMemberID, SavedByApiKeyID: c.SavedByApiKeyID,
-	}
-	if c.Body != before {
-		kind, member, key := savedBy(p)
-		arg.SavedByKind, arg.SavedByMemberID, arg.SavedByApiKeyID = &kind, member, key
 	}
 	var out store.CannedReply
-	err = s.st.InTx(ctx, func(q *store.Queries) error {
+	var seen map[uuid.UUID]bool
+	var files map[uuid.UUID][]oas.SavedFile
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
+		var inboxIDs []uuid.UUID
 		if req.Body.InboxIds != nil {
-			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, c.InboxIds)
+			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, nil)
 			if err != nil {
 				return err
 			}
-			arg.InboxIds = ids
+			inboxIDs = ids
 		}
-		var err error
-		out, err = q.UpdateCannedReply(ctx, arg)
+		if _, err := q.LockCannedReply(ctx, store.LockCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId}); err != nil {
+			return err
+		}
+		c, sees, err := s.cannedFor(ctx, q, p, req.CannedReplyId)
+		if err != nil {
+			return err
+		}
+		seen = sees
+		if inboxIDs != nil {
+			if inboxIDs, err = keepUnseen(inboxIDs, c.InboxIds, seen); err != nil {
+				return err
+			}
+		}
+		before := c.Body
+		if req.Body.Shortcut != nil {
+			c.Shortcut = *req.Body.Shortcut
+		}
+		if req.Body.Title != nil {
+			c.Title = *req.Body.Title
+		}
+		if req.Body.Body != nil {
+			c.Body = *req.Body.Body
+		}
+		if err := validCanned(&c); err != nil {
+			return err
+		}
+		if req.Body.Body != nil {
+			if err := checkVariables(c.Body, "body"); err != nil {
+				return err
+			}
+		}
+		arg := store.UpdateCannedReplyParams{
+			WorkspaceID: p.workspaceID, ID: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: inboxIDs, Now: s.now(),
+		}
+		if c.Body != before {
+			kind, member, key := savedBy(p)
+			arg.Resaved, arg.SavedByKind, arg.SavedByMemberID, arg.SavedByApiKeyID = true, &kind, member, key
+		}
+		if out, err = q.UpdateCannedReply(ctx, arg); err != nil {
+			return err
+		}
+		files, err = savedFilesOf(ctx, q, p.workspaceID, out.ID)
 		return err
 	})
 	if store.IsUniqueViolation(err) {
@@ -337,7 +361,7 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err != nil {
 		return nil, err
 	}
-	return oas.UpdateCannedReply200JSONResponse(cannedBody(out, seen)), nil
+	return oas.UpdateCannedReply200JSONResponse(cannedBody(out, seen, files[out.ID])), nil
 }
 
 func (s *Server) DeleteCannedReply(ctx context.Context, req oas.DeleteCannedReplyRequestObject) (oas.DeleteCannedReplyResponseObject, error) {
@@ -351,12 +375,27 @@ func (s *Server) DeleteCannedReply(ctx context.Context, req oas.DeleteCannedRepl
 	if err := s.refuseDraftsOnlyCanned(ctx, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
-	n, err := s.st.DeleteCannedReply(ctx, store.DeleteCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		_, err := q.LockCannedReply(ctx, store.LockCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})
+		if store.IsNotFound(err) {
+			return errCannedReplyGone
+		}
+		if err != nil {
+			return err
+		}
+		if _, _, err := s.cannedFor(ctx, q, p, req.CannedReplyId); err != nil {
+			return err
+		}
+		keys, err := q.DeleteSavedFilesOf(ctx, store.DeleteSavedFilesOfParams{WorkspaceID: p.workspaceID, OwnerIds: []uuid.UUID{req.CannedReplyId}})
+		if err != nil {
+			return err
+		}
+		events.deleteStored(p.workspaceID, keys)
+		_, err = q.DeleteCannedReply(ctx, store.DeleteCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId})
+		return err
+	})
 	if err != nil {
 		return nil, err
-	}
-	if n == 0 {
-		return nil, errCannedReplyGone
 	}
 	return oas.DeleteCannedReply204Response{}, nil
 }

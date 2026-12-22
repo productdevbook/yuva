@@ -220,6 +220,25 @@ so identity tokens and mail for its keys find the target.
   ends without an outcome when none did: the business time the target ran between the two messages is given back, not the time
   it was pending or snoozed (read from the timeline's `status_changed` events); the rest of its SLA stays. Audit `conversation.split` with `source_id`,
   `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
+- A transcript (#279) is mail about a conversation, not a message in it. `POST /v1/conversations/{id}/transcript`
+  `{to?}` (scopes `conversations:read` and `messages:write`, write access, bots only while they may send) mails it to
+  one of the contact's addresses; `POST /client/v1/conversations/{id}/transcript` `{email?}` does so for the visitor,
+  only to a verified address. Any other address is kept as `typed_email` and gets the confirmation link;
+  `email_confirmations.transcript_conversation_ids` remembers the conversations (no foreign key: after a merge they
+  follow `conversation_redirects`), and confirming the address with any of its links sends what was asked for, through
+  a River job `confirmed_transcript` per conversation: a message locks its conversation and then its author, so nothing
+  holds the contact while it waits for a conversation. The answer
+  `confirm_email` is the same for an address of another contact and for a suppressed one, so it reveals neither. A
+  timeline event `transcript_sent` with the address is written when the mail is queued, and its `message_emails` row
+  carries the conversation's token in the Message-ID: an answer joins the conversation, and a bounce or complaint
+  suppresses the address without failing a message. Replies never thread under that row. The River job
+  `transcript_mail` holds only the event's id and reads the messages when it sends: the latest 200 public ones up to
+  the event, at most 1 MB of text, without redacted ones and, in an e-mail conversation, without mail the contact was
+  not on. It drops the mail when the address left the contact or was suppressed, the channel is gone or the
+  conversation is in the trash. `Auto-Submitted: auto-generated`; the channel's address is the `Reply-To`. Limits: a
+  member 3 per conversation and hour; a visitor 3 per conversation and 5 per contact a day, those waiting for a
+  confirmation included. Audit `conversation.transcript_sent` with `inbox_id` for member sends. No MCP tool and none
+  in the mobile SDKs, whose apps keep the history.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
   number of open conversations over target (`HomeInbox.sla_breached`, `HomeProduct.open_sla_breached`)
@@ -379,7 +398,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **As built (#141, migration 00113).** While `bots_may_send` is off a rule reply needs both the rule
   and its canned reply last saved by a member who is owner or admin at run time; a rule's
   `saved_by` changes when its trigger, idle minutes, inbox, conditions, actions or `enabled` change,
-  not on rename or reorder, and canned replies record `saved_by` when their body changes (replies
+  not on rename or reorder, and canned replies record `saved_by` when their body or files change (replies
   saved before 00113 count as unknown and must be saved again). Rule replies are also capped at three
   per conversation in 24 hours. A rule whose conditions did not match commits a `not_matched` run, so a
   retry never evaluates it again on a later state; database errors are retried by River, business
@@ -440,7 +459,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **Endpoints and scopes.** `/v1/macros`. Read with `conversations:read` (shared ones, plus the caller's own). Personal macros need a member session or OAuth token. Shared macros are written by owners, admins and keys with `canned_replies:write`.
 - **Composer.** The `/` menu and the command palette list canned replies and macros together. Choosing a macro fills the composer and holds its actions.
 - **Applying on send.** `MessageCreate` gains `then: ConversationUpdate` plus `macro_id`. The server applies them in the same transaction as the message, so the existing undo hold (which only delays the POST) covers both. The timeline event names the macro.
-- **Unchanged.** Canned replies stay as they are. `then` is also how "send and close" can become atomic later.
+- **Unchanged.** Canned replies stay as they are (files came with #272, below). `then` is also how "send and close" can become atomic later.
 
 - **As built (#142, migration 00100).** Actions are `add_labels`, `remove_labels`, `assignee_id` (null
   unassigns), `status`, `snooze_minutes` (implies snoozed) and `priority`; members only, no team yet.
@@ -449,6 +468,26 @@ while it is on; a reopened conversation gets no new resolution target.
   `macro_applied` event says `skipped: ["assignee"]`; an assignee in `then` is still refused. Removing
   a member clears them from macros, deleting a label strips it, both in the same transaction; saves
   check labels and the assignee under `FOR SHARE` locks. A repeated `client_id` applies nothing.
+
+**Files of canned replies and macros (#272, migration 00200).** Price lists and guides go out with the same
+answer every time, so a canned reply or macro holds up to 10 files (`files`), added, downloaded and removed
+one by one under `/v1/canned-replies/{id}/files` and `/v1/macros/{id}/files` by whoever may edit it. The server's
+size and type limits hold there; a connection approved for drafts only changes none
+(`403 bot_sending_disabled`), since a rule may send them.
+- A message gets its own copy: `saved_file_ids` on `POST /v1/conversations/{id}/messages` copies the bytes to
+  new attachments after the uploaded `files`, at most 10 together, under the channel's limits and the e-mail
+  total. So changing or deleting the reply never changes what a customer received. A file that is gone, or
+  whose reply or macro the caller does not see, is `422 saved_file_gone` with its id in `field`; a repeated
+  `client_id` still answers the stored message. `macro_id` alone sends no files: the composer shows them and
+  the member may drop one. No MCP tool.
+- A rule's reply carries all files of its canned reply, or the run fails with the limit's code. They are copied
+  before the rule's transaction, which holds the conversation's lock, and compared under it: when the files
+  changed meanwhile the rule runs again. Adding or removing a file sets the canned reply's `saved_by`, so a
+  file from a bot needs a manager's save like a text does, and a save that leaves the text alone keeps the
+  stored `saved_by`.
+- `saved_files` has one owner, a canned reply or a macro. Its stored files are deleted by `storage_delete`
+  jobs queued in the transaction that deletes the rows: with the file, the reply or macro, an inbox that alone
+  offered it, the member who owned a personal macro, an account and the workspace.
 
 **Saved views (#143).**
 - **Table.** `saved_views (workspace_id, id, name, visibility: personal | workspace | team, owner_member_id, team_id, filters jsonb, position, …)`.
@@ -731,7 +770,8 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   notifications on the default queue: `webhooks` (10 workers, webhook deliveries only), `outbound`
   (10: member Web Push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
   through a channel's SMTP: replies, list mail, deliverability and migration probes) and `imports`
-  (2: help-center imports). Each job kind sets its queue in its own insert options.
+  (2: help-center imports). `ai_index` (2) cuts articles and documents into passages for the AI agent, so a
+  large import never delays replies. Each job kind sets its queue in its own insert options.
 - Rate limits count in Postgres so every replica shares them (#134): `rate_limits` (UNLOGGED, one
   row per key) holds a fixed window that starts with the key's first request; one upsert per check
   counts and answers, and several keys go in one statement when a batch is checked (analytics server
@@ -909,6 +949,7 @@ scoped API keys, and every key-authored message names its bot.
 |---|---|
 | `conversations:read` | list, get and count conversations; list messages and pending drafts; attachments, message e-mail and raw source; list labels and canned replies; follow a conversation (tokens only) |
 | `conversations:write` | create, update (status, assignee, snooze, priority, labels), move and bulk-update conversations |
+| `conversations:export` | conversations with their messages as a ZIP: ask for, list, download, delete (never implied; owners and admins, offered to an OAuth request only when it names it) |
 | `messages:write` | outgoing and incoming messages, drafts: create, edit, discard |
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
 | `notes:write` | notes |
@@ -917,7 +958,7 @@ scoped API keys, and every key-authored message names its bot.
 | `inboxes:read` | workspace, members, inboxes, inbox members, channels |
 | `inboxes:manage` | create, update and delete inboxes and channels, inbox access, secret and key rotation |
 | `labels:write` | create, update and delete labels |
-| `canned_replies:write` | create, update and delete canned replies |
+| `canned_replies:write` | create, update and delete canned replies and shared macros, and their files |
 | `webhooks:manage` | webhooks, their deliveries and attempts |
 | `workspace:manage` | update the workspace, usage |
 | `migrations:manage` | migrations: detect, create, change, connect, test, scan, start, pause, resume, cancel, finish, remove imported history, errors, probe, uploads |
@@ -942,10 +983,10 @@ scoped API keys, and every key-authored message names its bot.
 | `issues:write` | create, link and unlink GitHub and Linear issues on feedback and ideas |
 
 A call without its scope gets `403 insufficient_scope` with the missing scope in `scope`. Keys made
-before scopes existed hold every scope above. Scopes added later (`lists:*`, `broadcasts:*`, `integrations:*`, `issues:write`) are never
-added to existing keys, and `broadcasts:send`, `status:manage`, `roadmap:stage`, `changelog:publish` and `audit:read` are never implied: a key made without
+before scopes existed hold every scope above. Scopes added later (`conversations:export`, `lists:*`, `broadcasts:*`, `integrations:*`, `issues:write`) are never
+added to existing keys, and `conversations:export`, `broadcasts:send`, `status:manage`, `roadmap:stage`, `changelog:publish` and `audit:read` are never implied: a key made without
 naming its scopes holds every scope but those. `yuva api-key create` takes `--scope` (repeatable, default
-every scope but those five) and `--inbox` (repeatable).
+every scope but those) and `--inbox` (repeatable).
 
 A key may be limited to some inboxes. It then sees what an agent with access to exactly those
 inboxes sees; it cannot hold `inboxes:manage`, `webhooks:manage`, `workspace:manage`, `migrations:manage`, `integrations:manage` or `audit:read` (refused when
@@ -1244,7 +1285,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   returned), `create_chat_channel` (`CreateChannel` with kind `chat`; anonymous on and discussions
   `off` unless given), `update_chat_channel` (`GetChannel`, then `UpdateChannel` with the current
   chat settings and the added and removed origins, anonymous, discussions, greeting,
-  `greeting_translations`, `reply_preview`, `reply_sound` and `pre_chat` changed),
+  `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` and `pre_chat` changed),
   `list_proactive_messages`, `create_proactive_message`, `update_proactive_message` and `delete_proactive_message`
   (the operations of the same names),
   `create_app_channel` (`CreateChannel` with kind `app`; platforms both and anonymous off unless given),
@@ -2087,7 +2128,7 @@ parts are quoted-printable UTF-8 through the server mailer (`YUVA_SMTP_*`); the 
 out through the inbox's e-mail channel like a reply, its HTML stored as the message e-mail's
 `full_html` while the message itself stays text. List confirmation and welcome mails (`list_confirm`,
 `list_welcome`) are rendered the same way under the inbox's brand and go out through the list's e-mail
-channel, never through the server mailer. The continuity mail renders only its subject (its
+channel, never through the server mailer; so do transcripts (`transcript`), through the inbox's channel. The continuity mail renders only its subject (its
 body is the members' replies) and push payloads stay text.
 
 ### Live chat and async messaging (web)
@@ -2152,7 +2193,9 @@ inline thread inside a product's own panel.
   exact origins whose pages may use it, whether anonymous visitors may chat, whether to ask for an
   e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
   preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
-  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), and what to ask
+  default; both `false` to `app` channels; absent on an update keeps them, migration 00184), whether visitors may ask
+  for a transcript by e-mail (`transcript`, on by default, absent on an update keeps it, migration 00201; clients see
+  `true` only when an e-mail channel of the inbox can send, never on `app` channels), and what to ask
   anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
   off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
@@ -5987,7 +6030,8 @@ they belong to no channel. (#136, migration 00095)
   `workspace.broadcasts_denied`, `workspace.broadcasts_suspended` and
   `workspace.broadcast_limit_changed`; `conversation.trashed`, `conversation.restored`,
   `conversation.deleted` (actor `system`), `conversations.deleted` (target type `conversations`),
-  `trash.emptied` (target type `trash`) and `message.redacted` (target type `message`); the
+  `trash.emptied` (target type `trash`), `conversation_export.created`, `conversation_export.downloaded` and
+  `conversation_export.deleted` (target type `conversation_export`) and `message.redacted` (target type `message`); the
   single sign-on actions (targets `sso` and `sso_domain`, see Single sign-on (M33)). Revocations and deletes write their entry only when the row
   changed, so repeated or concurrent calls record one; a password sent again unchanged records
   nothing. No row holds message content, a secret, a password, a webhook URL (only its host), or a
@@ -6048,7 +6092,8 @@ they belong to no channel. (#136, migration 00095)
   address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
   `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
   copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
-  file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
+  file. One unfinished 12 hours after it was asked for lost its job (an older server discarded it, or a kill on the
+  last attempt) and is marked failed by the same job, so it stops counting. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
   transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
   messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
@@ -6058,6 +6103,23 @@ they belong to no channel. (#136, migration 00095)
   redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
   for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the
   contact, so the retention job still finds the file.
+- Conversations as a ZIP (#280): `POST /v1/conversation-exports` `{format, inbox_id?, contact_id?, since?, until?,
+  include_notes?}` queues the job `conversation_export` (import queue), which writes
+  `conversation-exports/<workspace>/<id>.zip`, at most 2 GiB: `conversations.ndjson`, or `conversations.csv` and
+  `messages.csv` with formula-safe cells. It is for periods and inboxes and stays apart from the archive of one
+  person's data above, whose ZIP and lock code it shares. Owners and admins, and keys and tokens with
+  `conversations:export`; not in MCP, since it takes a whole workspace's mail out at once. A key or token limited to
+  inboxes exports those only (`inbox_ids` is fixed when it asks) and sees only exports whose inboxes it sees. Whole
+  conversations are chosen by a message in the period, else by their creation. Left out: spam, trash, personal
+  mailboxes (they belong to their member), drafts, events, redacted content, and notes and forwards unless asked for;
+  attachments are references, so the file stays small and access to them stays checked. Table
+  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days, failed after 12 unfinished hours as above. Its filters have
+  no foreign keys, so an export never widens because its contact or inbox went. Deleting a contact, deleting a
+  conversation for good or redacting a message deletes every finished export of the workspace with its file, in the
+  same transaction, whatever it was filtered by: checking what a ZIP holds would cost more than making it again. One
+  still running is kept: its `generation` goes up, and the job, which pages by conversation number and compares it after each page and when it
+  finishes, deletes what it wrote and reads again, at most 10 times an attempt. Discarded drafts delete nothing.
+  Audit `conversation_export.created`, `.downloaded` and `.deleted` with `format`, `include_notes` and the filter ids.
 - Deleting contacts in bulk (#199): `POST /v1/contacts/delete` takes up to 100 `ids` and
   `confirm_count`, the number of different ids the person confirmed; another number answers `409
   count_changed` with `count`. Each contact is deleted as `DELETE /v1/contacts/{id}` does, in its
@@ -6126,6 +6188,25 @@ they belong to no channel. (#136, migration 00095)
   counted in full. The key test before a first connection is counted without a limit. Owners and admins
   get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
   and cost by day, inbox, purpose and model, without people or text.
+- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in for it) and
+  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`).
+  Passages are read through one function, `aiPassages`, whose query alone filters by workspace, inbox and
+  audience. Taking a text from customers (unpublishing or deleting an article or translation, deleting a
+  document, making it team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
+  in the same transaction. A text customers may be told is written by an owner or admin in the panel or by a
+  key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
+  Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and
+  the article and before a document.
+- A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
+  public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the
+  channel kind, the platform, the title of the help article the customer came from, whether the team is open and
+  how many files the customer sent. It never holds a name, address, attribute, note, page address, file or
+  other conversation that Yuva stores beside them (`ai_leak_test.go`); what customers write about themselves in
+  their messages is sent as they wrote it. `aiConversation` stands before every model call that uses a
+  conversation: the caller sees it, it is in the support inbox whose knowledge is used, not trashed or spam,
+  and the customer agreed where the inbox asks for that. Links in an answer that are not in the passages given
+  or a source article's own address, images and HTML are removed. `POST /v1/inboxes/{inboxId}/ai/try` stores
+  no question and no answer, not even for an `Idempotency-Key`; only its cost is counted.
 
 ## Hosting for others later
 

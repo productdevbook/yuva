@@ -306,6 +306,7 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |
 | Yeni yanıtlarda ses çal (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta ziyaretçinin kapatabildiği kısa bir [ses](#sohbet-kapalıyken-gelen-yanıtlar) çalar. |
+| E-postayla konuşma dökümü (`transcript`) | Varsayılan olarak açık. Ziyaretçi bir konuşmanın kopyasını [e-postayla isteyebilir](#konuşma-dökümleri), yalnızca onayladığı bir adrese. Gelen kutusunda bir e-posta kanalı gerekir. API veya [MCP](mcp.md) ile ayarlanır. |
 | Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Bkz. [ziyaretçi neler görür](#ziyaretçi-neler-görür). |
 
 Panelde sahipler ve yöneticiler bu ayarları kanalın sayfasından, ürün ayarlarındaki Kanallar bölümünden
@@ -319,6 +320,25 @@ Widget bunları okur: çok büyük ya da başka türde bir dosyayı yüklemeden 
 izinli türlerle sınırlar ve hiçbir tür izinli değilse ek düğmesini ile ekran görüntüsü seçiciyi gizler. Sürüklenip
 bırakılan dosyalar da aynı kurallara uyar; hiçbir tür izinli değilse hiçbir şey eklenmez. Sahipler ve
 yöneticiler bunları panelde kanalın ayarlarındaki Ekler bölümünden belirler.
+
+### Konuşma dökümleri
+
+Ziyaretçi bir konuşmanın kopyasını e-postayla isteyebilir. Widget'ta bunun için henüz bir düğme yok; kendi sohbetiniz
+istemci API'sini ziyaretçinin oturum jetonuyla çağırır:
+
+```sh
+curl -X POST https://support.example.com/client/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $SESSION_TOKEN" -H "Origin: https://www.example.com" \
+  -H "Content-Type: application/json" -d '{"email": "jane@example.com"}'
+```
+
+- `{"state": "sent"}`: adres doğrulanmıştır ya da `email` verilmemiştir ve ziyaretçinin doğrulanmış bir adresi vardır.
+- `{"state": "confirm_email"}`: ziyaretçi önce adrese gönderilen onay bağlantısını açar; döküm bunun ardından gönderilir.
+  Kimsenin onaylamadığı bir adrese konuşmadan hiçbir şey gitmez.
+
+Yalnızca oturumdaki gelen kutusunun `chat.transcript` alanı `true` iken sunun: ayar açıktır ve gelen kutusunda
+gönderebilen bir e-posta kanalı vardır. Bir ziyaretçi bir konuşma için günde en çok 3, toplamda günde en çok 5 döküm alır. Mobil
+SDK'larda döküm yoktur. Dökümün içeriği [Konuşma dökümü gönderme](email.md#konuşma-dökümü-gönderme) bölümünde anlatılır.
 
 ### Proaktif mesajlar
 

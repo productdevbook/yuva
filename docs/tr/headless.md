@@ -593,6 +593,7 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 | `conversations:read` | Konuşmalar, mesajlar, ekler, etiketler, hazır yanıtlar, olay akışı ve gerçek zamanlı bağlantı |
 | `conversations:write` | Durum, atanan kişi, erteleme, öncelik, etiketler; konuşmaları taşıma ve toplu güncelleme |
 | `conversations:delete` | Konuşmaları Çöp kutusuna taşıma, geri alma, Çöp kutusunu listeleme. Başka hiçbir yetkiye dahil değildir: adıyla verin. Yalnızca sahiplerin ve yöneticilerin anahtarlarına ve bağlı uygulamalarına sunulur. |
+| `conversations:export` | `/v1/conversation-exports`: konuşmaları mesajlarıyla birlikte JSON ya da CSV içeren bir ZIP olarak dışa aktarma, dışa aktarmaları listeleme, indirme ve silme. Başka hiçbir yetkiye dahil değildir: adıyla verin. Yalnızca sahiplerin ve yöneticilerin anahtarlarına ve bağlı uygulamalarına sunulur; gelen kutularına sınırlı bir anahtar yalnızca onları dışa aktarır. |
 | `messages:write` | Mesajlar ve taslaklar: oluşturma, düzenleme, atma |
 | `messages:redact` | [Bir mesajın içeriğini kaldırma](#bir-mesajı-kaldırma). Başka hiçbir yetkiye dahil değildir: adıyla verin. |
 | `drafts:send` | `messages:write` ile birlikte taslak gönderme |
@@ -613,7 +614,7 @@ Gereken yetki olmadan yapılan çağrı `403 insufficient_scope` döner.
 | `status:manage` | Durum sayfalarını değiştirme, durum ayarlama, olay güncellemesi gönderme, monitörleri yönetme, konuşmaları olaylara bağlama ve onlara yanıt verme. `status:read` içermez. |
 | `help:read` | [Yardım merkezleri](help-center.md): merkezler, koleksiyonlar, taslakları ve revizyonlarıyla makaleler, arama, rapor |
 | `help:write` | Koleksiyon ve makale oluşturma ve değiştirme, taslak kaydetme, görsel yükleme |
-| `help:publish` | Yardım makalelerini yayınlama, yayından kaldırma ve yayımlanmış olanları silme. Başka hiçbir yetkiye dahil değildir: adıyla verin. |
+| `help:publish` | Yardım makalelerini yayınlama, yayından kaldırma ve yayımlanmış olanları silme; `inboxes:manage` ile birlikte, yapay zekâ temsilcisinin müşterilere söyleyebileceği metinleri yazma. Başka hiçbir yetkiye dahil değildir: adıyla verin. |
 | `roadmap:read` | [Yol haritası panoları](roadmap-board.md): panolar, aşama geçmişi, bağlı geri bildirimlere yanıtın sonucu |
 | `roadmap:write` | Pano oluşturma, değiştirme ve silme, geri bildirimleri fikirlere bağlama, bağlı geri bildirimlere yanıt. Fikirleri okumak ve bağlamak ayrıca `conversations:read` ister. |
 | `roadmap:stage` | Bir fikrin aşamasını taşıma; bağlı geri bildirimlerinin ilerlemesini atar. Başka hiçbir yetkiye dahil değildir: adıyla verin. |

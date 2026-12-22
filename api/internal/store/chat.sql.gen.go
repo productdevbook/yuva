@@ -429,7 +429,7 @@ func (q *Queries) DeleteStaleConnections(ctx context.Context, arg DeleteStaleCon
 }
 
 const findChatChannelByKey = `-- name: FindChatChannelByKey :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, cc.transcript, c.inbox_id, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 JOIN workspaces w ON w.id = cc.workspace_id
 WHERE cc.public_key = $1 AND w.deleted_at IS NULL
@@ -454,6 +454,7 @@ type FindChatChannelByKeyRow struct {
 	PreChatEmail         string
 	PreChatTiming        string
 	GreetingTranslations []byte
+	Transcript           bool
 	InboxID              uuid.UUID
 	Kind                 string
 	AttachmentMaxBytes   *int64
@@ -484,6 +485,7 @@ func (q *Queries) FindChatChannelByKey(ctx context.Context, publicKey string) (F
 		&i.PreChatEmail,
 		&i.PreChatTiming,
 		&i.GreetingTranslations,
+		&i.Transcript,
 		&i.InboxID,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
@@ -552,7 +554,7 @@ func (q *Queries) FindEmailConfirmationByHeaderAnyWorkspace(ctx context.Context,
 }
 
 const getChatChannel = `-- name: GetChatChannel :one
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations, transcript FROM chat_channels WHERE workspace_id = $1 AND channel_id = $2
 `
 
 type GetChatChannelParams struct {
@@ -582,6 +584,7 @@ func (q *Queries) GetChatChannel(ctx context.Context, arg GetChatChannelParams) 
 		&i.PreChatEmail,
 		&i.PreChatTiming,
 		&i.GreetingTranslations,
+		&i.Transcript,
 	)
 	return i, err
 }
@@ -639,6 +642,27 @@ func (q *Queries) GetClientAttachment(ctx context.Context, arg GetClientAttachme
 		&i.ContentID,
 		&i.Inline,
 	)
+	return i, err
+}
+
+const getConfirmedEmail = `-- name: GetConfirmedEmail :one
+SELECT contact_id, email FROM email_confirmations WHERE workspace_id = $1 AND id = $2 AND confirmed_at IS NOT NULL
+`
+
+type GetConfirmedEmailParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+type GetConfirmedEmailRow struct {
+	ContactID uuid.UUID
+	Email     string
+}
+
+func (q *Queries) GetConfirmedEmail(ctx context.Context, arg GetConfirmedEmailParams) (GetConfirmedEmailRow, error) {
+	row := q.db.QueryRow(ctx, getConfirmedEmail, arg.WorkspaceID, arg.ID)
+	var i GetConfirmedEmailRow
+	err := row.Scan(&i.ContactID, &i.Email)
 	return i, err
 }
 
@@ -803,7 +827,7 @@ func (q *Queries) GetLatestPublicMessagePosition(ctx context.Context, arg GetLat
 }
 
 const getSessionChannel = `-- name: GetSessionChannel :one
-SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
+SELECT cc.workspace_id, cc.channel_id, cc.public_key, cc.allowed_origins, cc.allow_anonymous, cc.ask_email_offline, cc.greeting, cc.launcher_position, cc.launcher_color, cc.platforms, cc.discussions, cc.announce_updates, cc.reply_preview, cc.reply_sound, cc.pre_chat_name, cc.pre_chat_email, cc.pre_chat_timing, cc.greeting_translations, cc.transcript, c.kind, c.attachment_max_bytes, c.attachment_types FROM chat_channels cc
 JOIN channels c ON c.workspace_id = cc.workspace_id AND c.id = cc.channel_id
 WHERE cc.workspace_id = $1 AND cc.channel_id = $2
 `
@@ -832,6 +856,7 @@ type GetSessionChannelRow struct {
 	PreChatEmail         string
 	PreChatTiming        string
 	GreetingTranslations []byte
+	Transcript           bool
 	Kind                 string
 	AttachmentMaxBytes   *int64
 	AttachmentTypes      []string
@@ -859,6 +884,7 @@ func (q *Queries) GetSessionChannel(ctx context.Context, arg GetSessionChannelPa
 		&i.PreChatEmail,
 		&i.PreChatTiming,
 		&i.GreetingTranslations,
+		&i.Transcript,
 		&i.Kind,
 		&i.AttachmentMaxBytes,
 		&i.AttachmentTypes,
@@ -1118,7 +1144,7 @@ func (q *Queries) ListAvailableMembers(ctx context.Context, arg ListAvailableMem
 }
 
 const listChatChannels = `-- name: ListChatChannels :many
-SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
+SELECT workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations, transcript FROM chat_channels WHERE workspace_id = $1 AND channel_id = ANY($2::uuid[])
 `
 
 type ListChatChannelsParams struct {
@@ -1154,10 +1180,50 @@ func (q *Queries) ListChatChannels(ctx context.Context, arg ListChatChannelsPara
 			&i.PreChatEmail,
 			&i.PreChatTiming,
 			&i.GreetingTranslations,
+			&i.Transcript,
 		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listConfirmationTranscripts = `-- name: ListConfirmationTranscripts :many
+SELECT DISTINCT unnest(transcript_conversation_ids)::uuid AS conversation_id FROM email_confirmations
+WHERE workspace_id = $1 AND contact_id = $2 AND email = $3 AND expires_at > $4
+ORDER BY conversation_id
+`
+
+type ListConfirmationTranscriptsParams struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	Email       string
+	Now         time.Time
+}
+
+// Any link to the address confirms it, so a transcript asked for with another link counts too.
+func (q *Queries) ListConfirmationTranscripts(ctx context.Context, arg ListConfirmationTranscriptsParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listConfirmationTranscripts,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.Email,
+		arg.Now,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var conversation_id uuid.UUID
+		if err := rows.Scan(&conversation_id); err != nil {
+			return nil, err
+		}
+		items = append(items, conversation_id)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -2304,11 +2370,11 @@ const saveChatChannel = `-- name: SaveChatChannel :one
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
                            greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
                            reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing,
-                           greeting_translations)
+                           greeting_translations, transcript)
 VALUES ($1, $2, $3, $4, $5, $6,
         $7, $8, $9, $10, $11, $12,
         $13, $14, $15, $16, $17,
-        $18)
+        $18, $19)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
@@ -2316,8 +2382,8 @@ ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
     reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
     pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing,
-    greeting_translations = excluded.greeting_translations
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations
+    greeting_translations = excluded.greeting_translations, transcript = excluded.transcript
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations, transcript
 `
 
 type SaveChatChannelParams struct {
@@ -2339,6 +2405,7 @@ type SaveChatChannelParams struct {
 	PreChatEmail         string
 	PreChatTiming        string
 	GreetingTranslations []byte
+	Transcript           bool
 }
 
 func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams) (ChatChannel, error) {
@@ -2361,6 +2428,7 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		arg.PreChatEmail,
 		arg.PreChatTiming,
 		arg.GreetingTranslations,
+		arg.Transcript,
 	)
 	var i ChatChannel
 	err := row.Scan(
@@ -2382,6 +2450,7 @@ func (q *Queries) SaveChatChannel(ctx context.Context, arg SaveChatChannelParams
 		&i.PreChatEmail,
 		&i.PreChatTiming,
 		&i.GreetingTranslations,
+		&i.Transcript,
 	)
 	return i, err
 }
@@ -2429,7 +2498,7 @@ func (q *Queries) SeeContactSession(ctx context.Context, arg SeeContactSessionPa
 const setChatChannelKey = `-- name: SetChatChannelKey :one
 UPDATE chat_channels SET public_key = $1
 WHERE workspace_id = $2 AND channel_id = $3
-RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations
+RETURNING workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline, greeting, launcher_position, launcher_color, platforms, discussions, announce_updates, reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing, greeting_translations, transcript
 `
 
 type SetChatChannelKeyParams struct {
@@ -2460,8 +2529,40 @@ func (q *Queries) SetChatChannelKey(ctx context.Context, arg SetChatChannelKeyPa
 		&i.PreChatEmail,
 		&i.PreChatTiming,
 		&i.GreetingTranslations,
+		&i.Transcript,
 	)
 	return i, err
+}
+
+const setConfirmationTranscript = `-- name: SetConfirmationTranscript :exec
+UPDATE email_confirmations t SET transcript_conversation_ids = array_append(array_remove(t.transcript_conversation_ids, $1::uuid), $1::uuid)
+WHERE t.workspace_id = $2 AND t.id = (
+    SELECT c.id FROM email_confirmations c
+    WHERE c.workspace_id = $2 AND c.contact_id = $3 AND c.email = $4 AND c.expires_at > $5
+      AND c.confirmed_at IS NULL AND c.bounced_at IS NULL AND c.complained_at IS NULL
+    ORDER BY c.created_at DESC, c.id DESC
+    LIMIT 1
+    FOR UPDATE SKIP LOCKED)
+`
+
+type SetConfirmationTranscriptParams struct {
+	ConversationID uuid.UUID
+	WorkspaceID    uuid.UUID
+	ContactID      uuid.UUID
+	Email          string
+	Now            time.Time
+}
+
+// A row a confirmation is taking is skipped: it locks the contact after it, the caller before.
+func (q *Queries) SetConfirmationTranscript(ctx context.Context, arg SetConfirmationTranscriptParams) error {
+	_, err := q.db.Exec(ctx, setConfirmationTranscript,
+		arg.ConversationID,
+		arg.WorkspaceID,
+		arg.ContactID,
+		arg.Email,
+		arg.Now,
+	)
+	return err
 }
 
 const setContactIdentity = `-- name: SetContactIdentity :one

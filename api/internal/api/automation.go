@@ -36,6 +36,7 @@ var limitAutomationActions = limit{600, time.Minute}
 
 var (
 	errRuleSkip         = errors.New("automation rule does not apply")
+	errRuleFilesChanged = errors.New("the canned reply's files changed while the rule ran")
 	errRuleUncharged    = errors.New("automation rule matched before the rate limit counted it")
 	errRuleLabelGone    = problem(http.StatusConflict, "label_gone", "a label the rule adds or removes was deleted")
 	errRuleCannedGone   = problem(http.StatusConflict, "canned_reply_gone", "the rule's canned reply was deleted")
@@ -368,12 +369,12 @@ func (s *Server) runAutomationRules(ctx context.Context, a AutomationRunArgs) er
 				return err
 			}
 		}
-		err = s.runRule(ctx, w, a, r.ID, match, job)
+		err = s.runRuleWithFiles(ctx, w, a, r, match, job)
 		if errors.Is(err, errRuleUncharged) {
 			if err := charge(); err != nil {
 				return err
 			}
-			err = s.runRule(ctx, w, a, r.ID, true, job)
+			err = s.runRuleWithFiles(ctx, w, a, r, true, job)
 		}
 		if err != nil {
 			return err
@@ -395,9 +396,124 @@ func (s *Server) ruleMatchesNow(ctx context.Context, a AutomationRunArgs, r stor
 	return s.ruleMatches(ctx, s.st.Queries, c, a, ruleConditions(r), s.now(), job)
 }
 
+// ruleReply reads a rule's canned reply and its files, or says why the rule may not send them.
+func (s *Server) ruleReply(ctx context.Context, q *store.Queries, w store.Workspace, r store.AutomationRule, cannedID uuid.UUID, c store.Conversation, a AutomationRunArgs, now time.Time) (store.CannedReply, []store.SavedFile, error) {
+	// The files come first: one a bot adds or removes meanwhile then comes with the saved_by that refuses it.
+	files, err := q.ListSavedFiles(ctx, store.ListSavedFilesParams{WorkspaceID: c.WorkspaceID, OwnerIds: []uuid.UUID{cannedID}})
+	if err != nil {
+		return store.CannedReply{}, nil, err
+	}
+	cr, err := q.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: c.WorkspaceID, ID: cannedID})
+	if store.IsNotFound(err) {
+		return cr, nil, errRuleCannedGone
+	}
+	if err != nil {
+		return cr, nil, err
+	}
+	if !appliesIn(cr.InboxIds, c.InboxID) {
+		return cr, nil, errRuleCannedInbox
+	}
+	if err := s.ruleReplyAllowed(ctx, q, w, r, cr, c, a, now); err != nil {
+		return cr, nil, err
+	}
+	if len(files) > 0 {
+		if err := s.savedFilesFit(ctx, q, c, files); err != nil {
+			return cr, nil, err
+		}
+		emailed, err := isEmailConversation(ctx, q, c)
+		if err != nil {
+			return cr, nil, err
+		}
+		if emailed {
+			sizes := make([]int64, len(files))
+			for i, f := range files {
+				sizes[i] = f.SizeBytes
+			}
+			if err := mailFilesFit(sizes...); err != nil {
+				return cr, nil, err
+			}
+		}
+	}
+	return cr, files, nil
+}
+
+// ruleFiles are the copies of a canned reply's files a rule's reply carries.
+type ruleFiles struct {
+	copies []*upload
+	gone   error
+	sent   bool
+}
+
+func (f *ruleFiles) take(files []store.SavedFile) ([]*upload, error) {
+	if !slices.EqualFunc(files, f.copies, func(a store.SavedFile, b *upload) bool { return a.ID == b.saved.id }) {
+		return nil, errRuleFilesChanged
+	}
+	if f.gone != nil {
+		return nil, f.gone
+	}
+	f.sent = true
+	return f.copies, nil
+}
+
+// copyRuleFiles copies the files a rule's reply will carry before the rule's transaction, which
+// holds the conversation's lock. A reply the rule may not send is left for the transaction to refuse.
+func (s *Server) copyRuleFiles(ctx context.Context, w store.Workspace, r store.AutomationRule, a AutomationRunArgs) (*ruleFiles, []string, error) {
+	out := &ruleFiles{}
+	actions := ruleActions(r)
+	i := slices.IndexFunc(actions, func(act oas.AutomationAction) bool { return act.Type == oas.AutomationActionSendReply })
+	if i < 0 {
+		return out, nil, nil
+	}
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: a.WorkspaceID, ID: a.ConversationID})
+	if store.IsNotFound(err) {
+		return out, nil, nil
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	_, files, err := s.ruleReply(ctx, s.st.Queries, w, r, *actions[i].CannedReplyId, c, a, s.now())
+	var refused *apiError
+	if errors.As(err, &refused) {
+		return out, nil, nil
+	}
+	if err != nil {
+		return nil, nil, err
+	}
+	out.copies = savedCopies(a.WorkspaceID, files)
+	stored, err := s.putUploads(ctx, &messageInput{files: out.copies})
+	if isSavedFileGone(err) {
+		out.gone, err = err, nil
+	}
+	return out, stored, err
+}
+
+const ruleFileTries = 3
+
+// runRuleWithFiles runs a rule with copies of its reply's files, again when they changed in between.
+func (s *Server) runRuleWithFiles(ctx context.Context, w store.Workspace, a AutomationRunArgs, r store.AutomationRule, charged bool, job ruleJob) error {
+	if !charged {
+		return s.runRule(ctx, w, a, r.ID, false, job, &ruleFiles{})
+	}
+	var err error
+	for range ruleFileTries {
+		files, stored, copyErr := s.copyRuleFiles(ctx, w, r, a)
+		if copyErr != nil {
+			return copyErr
+		}
+		err = s.runRule(ctx, w, a, r.ID, true, job, files)
+		if !files.sent {
+			s.deleteObjects(ctx, stored)
+		}
+		if !errors.Is(err, errRuleFilesChanged) {
+			return err
+		}
+	}
+	return err
+}
+
 // runRule applies one rule in one transaction. charged says the rate limit already counted its
 // actions; a rule that matches uncharged rolls back with errRuleUncharged to be charged and run again.
-func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRunArgs, ruleID uuid.UUID, charged bool, job ruleJob) error {
+func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRunArgs, ruleID uuid.UUID, charged bool, job ruleJob, files *ruleFiles) error {
 	var (
 		rule    store.AutomationRule
 		planned []oas.AutomationAction
@@ -461,7 +577,7 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 			return errRuleUncharged
 		}
 		p := ruleMailbox(principal{workspaceID: a.WorkspaceID, rule: ev.rule, botsMaySend: w.BotsMaySend}, job.in)
-		results, err := s.applyRule(ctx, q, ev, p, w, r, job.in, c, a, planned, now)
+		results, err := s.applyRule(ctx, q, ev, p, w, r, job.in, c, a, planned, files, now)
 		if err != nil {
 			return err
 		}
@@ -476,10 +592,13 @@ func (s *Server) runRule(ctx context.Context, w store.Workspace, a AutomationRun
 		}
 		return err
 	})
+	if err != nil {
+		files.sent = false
+	}
 	if err == nil || errors.Is(err, errRuleSkip) {
 		return nil
 	}
-	if errors.Is(err, errRuleUncharged) {
+	if errors.Is(err, errRuleUncharged) || errors.Is(err, errRuleFilesChanged) {
 		return err
 	}
 	var ae *apiError
@@ -702,7 +821,7 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 // applyRule applies every action of the rule through the code /v1 uses, or fails as a whole:
 // notes and the reply first, then one conversation change, then the webhook with the result.
 func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, w store.Workspace, r store.AutomationRule,
-	in store.Inbox, c store.Conversation, a AutomationRunArgs, actions []oas.AutomationAction, now time.Time) ([]oas.AutomationRunAction, error) {
+	in store.Inbox, c store.Conversation, a AutomationRunArgs, actions []oas.AutomationAction, files *ruleFiles, now time.Time) ([]oas.AutomationRunAction, error) {
 	results := make([]oas.AutomationRunAction, len(actions))
 	var (
 		upd           oas.ConversationUpdate
@@ -780,29 +899,24 @@ func (s *Server) applyRule(ctx context.Context, q *store.Queries, ev *eventBatch
 		}
 	}
 	if note != nil {
-		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindNote), *note, now); err != nil {
+		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindNote), *note, nil, now); err != nil {
 			return nil, err
 		}
 	}
 	if reply != nil {
-		cr, err := q.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: c.WorkspaceID, ID: *reply})
-		if store.IsNotFound(err) {
-			return nil, errRuleCannedGone
-		}
+		cr, saved, err := s.ruleReply(ctx, q, w, r, *reply, c, a, now)
 		if err != nil {
 			return nil, err
 		}
-		if !appliesIn(cr.InboxIds, c.InboxID) {
-			return nil, errRuleCannedInbox
-		}
-		if err := s.ruleReplyAllowed(ctx, q, w, r, cr, c, a, now); err != nil {
+		copies, err := files.take(saved)
+		if err != nil {
 			return nil, err
 		}
 		v, err := replyValuesFor(ctx, q, c, nil)
 		if err != nil {
 			return nil, err
 		}
-		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindMessage), v.expand(cr.Body), now); err != nil {
+		if err := s.ruleMessage(ctx, q, ev, p, c, string(oas.MessageKindMessage), v.expand(cr.Body), copies, now); err != nil {
 			return nil, err
 		}
 	}
@@ -942,8 +1056,8 @@ func savedByManager(ctx context.Context, q *store.Queries, ws uuid.UUID, kind *s
 
 // ruleMessage writes a rule's note or reply as /v1 would, by the system and naming the rule. It
 // does not move the conversation's last activity, so a rule never starts a new quiet period.
-func (s *Server) ruleMessage(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, c store.Conversation, kind, body string, now time.Time) error {
-	in := &messageInput{kind: kind, body: body}
+func (s *Server) ruleMessage(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, c store.Conversation, kind, body string, files []*upload, now time.Time) error {
+	in := &messageInput{kind: kind, body: body, files: files}
 	if err := s.validateMessage(p, in); err != nil {
 		return err
 	}
@@ -979,13 +1093,17 @@ func (s *Server) ruleMessage(ctx context.Context, q *store.Queries, ev *eventBat
 			return err
 		}
 	}
+	atts, total, err := addAttachments(ctx, q, c, msg.ID, files, now)
+	if err != nil {
+		return err
+	}
 	if err := q.TouchConversationByRule(ctx, store.TouchConversationByRuleParams{WorkspaceID: c.WorkspaceID, ID: c.ID, Now: now, IsMessage: deliver}); err != nil {
 		return err
 	}
-	if err := s.addUsage(ctx, q, c.WorkspaceID, 0, 1, 0); err != nil {
+	if err := s.addUsage(ctx, q, c.WorkspaceID, 0, 1, total); err != nil {
 		return err
 	}
-	ev.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, nil), summary))
+	ev.conversation(realtime.MessageCreated, c, withEmail(messageBody(msg, atts), summary))
 	return nil
 }
 

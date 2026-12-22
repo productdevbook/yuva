@@ -585,6 +585,7 @@ A call without the needed scope answers `403 insufficient_scope`.
 | `conversations:read` | Conversations, messages, attachments, labels, canned replies, the event feed and realtime |
 | `conversations:write` | Status, assignee, snooze, priority, labels; move and bulk-update conversations |
 | `conversations:delete` | Move conversations to the Trash, restore them, list the Trash. Not included in any other scope: name it. Offered only to owners' and admins' keys and tokens. |
+| `conversations:export` | `/v1/conversation-exports`: export conversations with their messages as a ZIP of JSON or CSV, list, download and delete the exports. Not included in any other scope: name it. Offered only to owners' and admins' keys and tokens; a key limited to inboxes exports only those. |
 | `messages:write` | Messages and drafts: create, edit, discard |
 | `messages:redact` | [Remove a message's content](#removing-a-message). Not included in any other scope: name it. |
 | `drafts:send` | Send a draft, together with `messages:write` |
@@ -605,7 +606,7 @@ A call without the needed scope answers `403 insufficient_scope`.
 | `status:manage` | Change status pages, set states, post incident updates, manage monitors, link conversations to incidents and reply to them. Does not include `status:read`. |
 | `help:read` | [Help centers](help-center.md): centers, collections, articles with drafts and revisions, search, the report |
 | `help:write` | Create and change collections and articles, save drafts, upload images |
-| `help:publish` | Publish, unpublish and delete published help articles. Not included in any other scope: name it. |
+| `help:publish` | Publish, unpublish and delete published help articles; with `inboxes:manage`, also write the texts the AI agent may tell customers. Not included in any other scope: name it. |
 | `roadmap:read` | [Roadmap boards](roadmap-board.md): boards, stage history, what became of a reply to linked feedback |
 | `roadmap:write` | Create, change and delete boards, link feedback to ideas, reply to linked feedback. Linking and reading ideas also need `conversations:read`. |
 | `roadmap:stage` | Move an idea's stage, which sets the progress of its linked feedback. Not included in any other scope: name it. |

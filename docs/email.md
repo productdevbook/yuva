@@ -230,6 +230,32 @@ the same text and files. A mail your SMTP server refused goes to every recipient
 goes to its `To` addresses only, because `Cc` and `Bcc` already have it; first clear the mark on the
 contact. Broadcasts, status notices and automatic mail are not sent again this way.
 
+## Sending a transcript
+
+`POST /v1/conversations/{id}/transcript` mails the contact a copy of the conversation: its latest 200
+messages with author, time, text and the names of attached files. Notes, drafts, forwards and removed
+messages are never in it. In an e-mail conversation, mail between you and somebody else that the
+contact was not on is left out.
+
+```sh
+curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"to": "jane@example.com"}'
+```
+
+- `to` is one of the contact's addresses. Without it, the transcript goes to the address they last wrote from,
+  else to their first one.
+- It needs the scopes `conversations:read` and `messages:write`. API keys and assistants also need
+  **Bots may send** in the workspace.
+- It goes out through the conversation's e-mail channel, else one of the inbox that can send, in the
+  contact's language when that is English, Turkish or German, else in the inbox's or English. An answer joins
+  the conversation.
+- The timeline shows who sent it and to which address; the audit log records it without the address.
+- At most 3 for a conversation in an hour.
+
+The panel has no button for it yet. Visitors of a chat can ask for one themselves: see
+[Transcripts](widget.md#transcripts).
+
 ## When a channel cannot send
 
 Yuva marks a channel as failing when 3 attempts in a row fail for its SMTP account over at least 15

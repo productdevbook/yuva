@@ -232,6 +232,11 @@ func (s *Server) removeMember(ctx context.Context, p principal, memberID uuid.UU
 		if err := s.audit(ctx, q, p, oas.AuditMemberRemoved, oas.AuditTargetMember, target.ID, d); err != nil {
 			return err
 		}
+		files, err := dropMemberMacroFiles(ctx, q, p.workspaceID, target.ID)
+		if err != nil {
+			return err
+		}
+		events.deleteStored(p.workspaceID, files)
 		if err := q.DeleteMember(ctx, store.DeleteMemberParams{WorkspaceID: p.workspaceID, ID: target.ID}); err != nil {
 			return err
 		}

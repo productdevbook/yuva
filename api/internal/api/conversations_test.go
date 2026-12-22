@@ -22,6 +22,11 @@ type file struct {
 
 func (c *client) upload(path string, fields map[string]string, files []file) response {
 	c.h.t.Helper()
+	return c.uploadAs(path, "files", fields, files)
+}
+
+func (c *client) uploadAs(path, field string, fields map[string]string, files []file) response {
+	c.h.t.Helper()
 	var buf bytes.Buffer
 	w := multipart.NewWriter(&buf)
 	for k, v := range fields {
@@ -29,7 +34,7 @@ func (c *client) upload(path string, fields map[string]string, files []file) res
 	}
 	for _, f := range files {
 		hdr := textproto.MIMEHeader{}
-		hdr.Set("Content-Disposition", fmt.Sprintf(`form-data; name="files"; filename=%q`, f.name))
+		hdr.Set("Content-Disposition", fmt.Sprintf(`form-data; name=%q; filename=%q`, field, f.name))
 		hdr.Set("Content-Type", f.contentType)
 		pw, _ := w.CreatePart(hdr)
 		_, _ = pw.Write(f.data)

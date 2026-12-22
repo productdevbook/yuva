@@ -444,6 +444,12 @@ func (s *Server) UpdateHelpCenter(ctx context.Context, req oas.UpdateHelpCenterR
 		if err != nil {
 			return err
 		}
+		// They decide in which language an article is given to the AI agent.
+		if c.DefaultLocale != cur.DefaultLocale || !slices.Equal(c.Locales, cur.Locales) {
+			if err := dropAIContexts(ctx, q, c.WorkspaceID, c.InboxID); err != nil {
+				return err
+			}
+		}
 		if sent, raw := customDomainField(b.CustomDomain); sent {
 			d, err := s.setOwnDomain(ctx, q, ev, helpOwn(c), raw)
 			if err != nil {
@@ -481,6 +487,9 @@ func (s *Server) DeleteHelpCenter(ctx context.Context, req oas.DeleteHelpCenterR
 			return err
 		}
 		inbox = c.InboxID
+		if err := forgetCenter(ctx, q, c); err != nil {
+			return err
+		}
 		releaseOwnCloudflare(ev, helpOwn(c))
 		_, err = q.DeleteHelpCenter(ctx, store.DeleteHelpCenterParams{WorkspaceID: p.workspaceID, ID: c.ID})
 		return err

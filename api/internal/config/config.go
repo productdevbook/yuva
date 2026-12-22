@@ -42,6 +42,9 @@ type Config struct {
 
 	AI     bool
 	AIStub bool
+	// AIMaxDocuments caps the texts added for one inbox's AI agent (YUVA_AI_MAX_DOCUMENTS; 200, 50 with
+	// open signup).
+	AIMaxDocuments int
 
 	OperatorEmails []string
 
@@ -418,6 +421,13 @@ func Load(version string) (Config, error) {
 	}
 	if c.AIStub && c.SignupOpen {
 		return c, errors.New("YUVA_AI_STUB is for development and cannot be used with YUVA_SIGNUP=open")
+	}
+	maxDocuments := "200"
+	if c.SignupOpen {
+		maxDocuments = "50"
+	}
+	if c.AIMaxDocuments, err = strconv.Atoi(env("YUVA_AI_MAX_DOCUMENTS", maxDocuments)); err != nil || c.AIMaxDocuments < 1 {
+		return c, errors.New("YUVA_AI_MAX_DOCUMENTS must be a positive number of documents")
 	}
 	if c.SignupWorkspacesPerPerson, err = strconv.Atoi(env("YUVA_SIGNUP_WORKSPACES_PER_PERSON", "3")); err != nil || c.SignupWorkspacesPerPerson < 1 {
 		return c, errors.New("YUVA_SIGNUP_WORKSPACES_PER_PERSON must be a positive number of workspaces")

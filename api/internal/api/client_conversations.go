@@ -310,10 +310,25 @@ func (s *Server) validateClientInput(in *messageInput) error {
 	return nil
 }
 
+func (s *Server) putUpload(ctx context.Context, f *upload) error {
+	if f.saved == nil {
+		return s.objects.Put(ctx, f.key, f.file, f.size, f.contentType)
+	}
+	r, err := s.objects.Open(ctx, f.saved.key)
+	if errors.Is(err, storage.ErrNotFound) {
+		return savedFileGone(f.saved.id)
+	}
+	if err != nil {
+		return err
+	}
+	defer r.Close()
+	return s.objects.Put(ctx, f.key, r, f.size, f.contentType)
+}
+
 func (s *Server) putUploads(ctx context.Context, in *messageInput) ([]string, error) {
 	var stored []string
 	for _, f := range in.files {
-		if err := s.objects.Put(ctx, f.key, f.file, f.size, f.contentType); err != nil {
+		if err := s.putUpload(ctx, f); err != nil {
 			s.deleteObjects(ctx, stored)
 			return nil, err
 		}

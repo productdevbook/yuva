@@ -2,11 +2,11 @@
 INSERT INTO chat_channels (workspace_id, channel_id, public_key, allowed_origins, allow_anonymous, ask_email_offline,
                            greeting, launcher_position, launcher_color, platforms, discussions, announce_updates,
                            reply_preview, reply_sound, pre_chat_name, pre_chat_email, pre_chat_timing,
-                           greeting_translations)
+                           greeting_translations, transcript)
 VALUES (@workspace_id, @channel_id, @public_key, @allowed_origins, @allow_anonymous, @ask_email_offline,
         @greeting, sqlc.narg(launcher_position), sqlc.narg(launcher_color), @platforms, @discussions, @announce_updates,
         @reply_preview, @reply_sound, @pre_chat_name, @pre_chat_email, @pre_chat_timing,
-        @greeting_translations)
+        @greeting_translations, @transcript)
 ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     allowed_origins = excluded.allowed_origins, allow_anonymous = excluded.allow_anonymous,
     ask_email_offline = excluded.ask_email_offline, greeting = excluded.greeting,
@@ -14,7 +14,7 @@ ON CONFLICT (workspace_id, channel_id) DO UPDATE SET
     platforms = excluded.platforms, discussions = excluded.discussions, announce_updates = excluded.announce_updates,
     reply_preview = excluded.reply_preview, reply_sound = excluded.reply_sound,
     pre_chat_name = excluded.pre_chat_name, pre_chat_email = excluded.pre_chat_email, pre_chat_timing = excluded.pre_chat_timing,
-    greeting_translations = excluded.greeting_translations
+    greeting_translations = excluded.greeting_translations, transcript = excluded.transcript
 RETURNING *;
 
 -- name: GetChatChannel :one
@@ -376,6 +376,26 @@ UPDATE email_confirmations SET confirmed_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND token_hash = @token_hash AND expires_at > @now
   AND confirmed_at IS NULL AND bounced_at IS NULL AND complained_at IS NULL
 RETURNING id, contact_id, inbox_id, email;
+
+-- A row a confirmation is taking is skipped: it locks the contact after it, the caller before.
+-- name: SetConfirmationTranscript :exec
+UPDATE email_confirmations t SET transcript_conversation_ids = array_append(array_remove(t.transcript_conversation_ids, @conversation_id::uuid), @conversation_id::uuid)
+WHERE t.workspace_id = @workspace_id AND t.id = (
+    SELECT c.id FROM email_confirmations c
+    WHERE c.workspace_id = @workspace_id AND c.contact_id = @contact_id AND c.email = @email AND c.expires_at > @now
+      AND c.confirmed_at IS NULL AND c.bounced_at IS NULL AND c.complained_at IS NULL
+    ORDER BY c.created_at DESC, c.id DESC
+    LIMIT 1
+    FOR UPDATE SKIP LOCKED);
+
+-- Any link to the address confirms it, so a transcript asked for with another link counts too.
+-- name: ListConfirmationTranscripts :many
+SELECT DISTINCT unnest(transcript_conversation_ids)::uuid AS conversation_id FROM email_confirmations
+WHERE workspace_id = @workspace_id AND contact_id = @contact_id AND email = @email AND expires_at > @now
+ORDER BY conversation_id;
+
+-- name: GetConfirmedEmail :one
+SELECT contact_id, email FROM email_confirmations WHERE workspace_id = @workspace_id AND id = @id AND confirmed_at IS NOT NULL;
 
 -- name: DeleteEmailConfirmation :exec
 DELETE FROM email_confirmations WHERE workspace_id = @workspace_id AND id = @id;

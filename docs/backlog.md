@@ -3110,7 +3110,8 @@ hands over to a person. Every workspace uses its own Claude or OpenAI key. Desig
   - Greeting and thanks have their own outcome; 'thanks, but it still fails' is a question; a second ask in
     a row hands over
   - C gets the question, context line and instructions and also checks ask; a true sentence about another
-    platform is refused (recorded case)
+    platform is refused (recorded case). Open: the case is written by hand until Y-406 and Y-407 record a real
+    model's answers with the owner's key
   - One gate before every model call that uses a conversation's text (spec 9.1); another inbox's, unseen,
     personal, trashed or spam conversation answers 404, missing consent 409 ai_consent_missing
   - POST /v1/inboxes/{inboxId}/ai/try returns text, outcome, sources, steps and cost and stores and sends

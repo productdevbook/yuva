@@ -66,6 +66,7 @@ type mcpChannel struct {
 	Greetings         map[string]string `json:"greeting_translations,omitempty" jsonschema:"the channel's greeting by language tag; other languages see greeting"`
 	ReplyPreview      *bool             `json:"reply_preview,omitempty" jsonschema:"the closed chat widget may preview a new reply"`
 	ReplySound        *bool             `json:"reply_sound,omitempty" jsonschema:"the chat widget may play a sound for a new reply"`
+	Transcript        *bool             `json:"transcript,omitempty" jsonschema:"visitors may have a copy of their conversation e-mailed to their verified address"`
 	PreChat           *mcpPreChat       `json:"pre_chat,omitempty" jsonschema:"what the chat widget asks anonymous visitors for, and when"`
 	Platforms         []string          `json:"platforms,omitempty" jsonschema:"ios and android, for an app channel"`
 	Updates           *oas.AppUpdates   `json:"updates,omitempty" jsonschema:"an app channel's update prompt, the versions in the stores and the minimum versions"`
@@ -100,6 +101,7 @@ func channelOut(ch oas.Channel) mcpChannel {
 	if c := ch.Chat; c != nil {
 		out.PublicKey, out.Discussions, out.Greeting = c.PublicKey, string(c.Discussions), c.Greeting
 		out.AllowAnonymous, out.ReplyPreview, out.ReplySound = &c.AllowAnonymous, &c.ReplyPreview, &c.ReplySound
+		out.Transcript = &c.Transcript
 		out.Greetings = c.GreetingTranslations
 		out.PreChat = &mcpPreChat{Name: string(c.PreChat.Name), Email: string(c.PreChat.Email), Timing: string(c.PreChat.Timing)}
 		out.AllowedOrigins = make([]string, len(c.AllowedOrigins))
@@ -149,6 +151,7 @@ type createChatChannelIn struct {
 	Greetings      map[string]string `json:"greeting_translations,omitempty" jsonschema:"the greeting by language tag such as tr or pt-BR, at most 50 of up to 500 characters each; needs greeting, which every other language sees"`
 	ReplyPreview   *bool             `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply; true when absent"`
 	ReplySound     *bool             `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply; false when absent"`
+	Transcript     *bool             `json:"transcript,omitempty" jsonschema:"visitors may have a copy of their conversation e-mailed to their verified address; true when absent"`
 	PreChat        *mcpPreChat       `json:"pre_chat,omitempty" jsonschema:"ask anonymous visitors for a name and an e-mail address; nothing is asked when absent"`
 }
 
@@ -162,6 +165,7 @@ type updateChatChannelIn struct {
 	Greetings      map[string]string `json:"greeting_translations,omitempty" jsonschema:"the greeting by language tag such as tr or pt-BR, at most 50 of up to 500 characters each; replaces all languages, and {} removes them, which an empty greeting needs"`
 	ReplyPreview   *bool             `json:"reply_preview,omitempty" jsonschema:"the closed widget may preview a new reply"`
 	ReplySound     *bool             `json:"reply_sound,omitempty" jsonschema:"the widget may play a sound for a new reply"`
+	Transcript     *bool             `json:"transcript,omitempty" jsonschema:"visitors may have a copy of their conversation e-mailed to their verified address"`
 	PreChat        *mcpPreChat       `json:"pre_chat,omitempty" jsonschema:"ask anonymous visitors for a name and an e-mail address; both off asks nothing"`
 }
 
@@ -663,7 +667,7 @@ func (c *mcpCall) updateChatChannel(ctx context.Context, in updateChatChannelIn)
 	chat := oas.ChatChannelInput{
 		AllowedOrigins: origins, AllowAnonymous: &cur.Chat.AllowAnonymous, AskEmailOffline: &cur.Chat.AskEmailOffline,
 		Discussions: &cur.Chat.Discussions, Greeting: &cur.Chat.Greeting, Launcher: &cur.Chat.Launcher, AnnounceUpdates: &cur.Chat.AnnounceUpdates,
-		ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, PreChat: in.PreChat.input(), GreetingTranslations: greetingsInput(in.Greetings),
+		ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, Transcript: in.Transcript, PreChat: in.PreChat.input(), GreetingTranslations: greetingsInput(in.Greetings),
 	}
 	if in.AllowAnonymous != nil {
 		chat.AllowAnonymous = in.AllowAnonymous
@@ -738,7 +742,7 @@ var mcpSetupTools = []mcpTool{
 				origins[i] = oas.Origin(o)
 			}
 			chat := oas.ChatChannelInput{AllowedOrigins: origins, AllowAnonymous: boolPtr(true), Discussions: new(oas.DiscussionModeOff),
-				ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, PreChat: in.PreChat.input(), GreetingTranslations: greetingsInput(in.Greetings)}
+				ReplyPreview: in.ReplyPreview, ReplySound: in.ReplySound, Transcript: in.Transcript, PreChat: in.PreChat.input(), GreetingTranslations: greetingsInput(in.Greetings)}
 			if in.AllowAnonymous != nil {
 				chat.AllowAnonymous = in.AllowAnonymous
 			}
@@ -757,7 +761,7 @@ var mcpSetupTools = []mcpTool{
 			return channelOut(oas.Channel(res.(oas.CreateChannel201JSONResponse))), nil
 		}),
 	defineTool("update_chat_channel", "Change a chat channel",
-		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode, the greeting and its translations, the reply preview, the reply sound or the name and e-mail form (pre_chat) of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
+		"Adds or removes allowed origins, turns anonymous visitors on or off, and sets the discussions mode, the greeting and its translations, the reply preview, the reply sound, transcripts by e-mail or the name and e-mail form (pre_chat) of a chat channel; what is not given stays as it is. Owners and admins only. Maps to PATCH /v1/channels/{id}.",
 		idempotent, chatEnums,
 		mcpTool{ops: []string{"GetChannel", "UpdateChannel"}, allow: mayManage, denied: errNotManager},
 		func(ctx context.Context, c *mcpCall, in updateChatChannelIn) (mcpChannel, error) {

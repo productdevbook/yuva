@@ -472,6 +472,9 @@ func forgetContactAddresses(ctx context.Context, q *store.Queries, ws, contactID
 	if err := q.ScrubForwardRecipients(ctx, store.ScrubForwardRecipientsParams{WorkspaceID: ws, Emails: emails}); err != nil {
 		return err
 	}
+	if err := q.ScrubTranscriptAddresses(ctx, store.ScrubTranscriptAddressesParams{WorkspaceID: ws, Emails: emails}); err != nil {
+		return err
+	}
 	if err := q.ScrubMessageEmailAddresses(ctx, store.ScrubMessageEmailAddressesParams{WorkspaceID: ws, Emails: emails}); err != nil {
 		return err
 	}

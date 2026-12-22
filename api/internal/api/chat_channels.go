@@ -58,7 +58,7 @@ func chatChannelBody(c store.ChatChannel) *oas.ChatChannel {
 		PublicKey: c.PublicKey, AllowAnonymous: c.AllowAnonymous, AskEmailOffline: c.AskEmailOffline,
 		Greeting: c.Greeting, AllowedOrigins: make([]oas.Origin, len(c.AllowedOrigins)),
 		Launcher: oas.ChatLauncher{Color: c.LauncherColor}, Discussions: oas.DiscussionMode(c.Discussions), AnnounceUpdates: c.AnnounceUpdates,
-		ReplyPreview: c.ReplyPreview, ReplySound: c.ReplySound, PreChat: preChatBody(c),
+		ReplyPreview: c.ReplyPreview, ReplySound: c.ReplySound, Transcript: c.Transcript, PreChat: preChatBody(c),
 		GreetingTranslations: languageTexts(c.GreetingTranslations),
 	}
 	for i, o := range c.AllowedOrigins {
@@ -140,7 +140,7 @@ func appChannelParams(workspaceID, channelID uuid.UUID, in *oas.AppChannelInput,
 func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInput, cur *store.ChatChannel) (store.SaveChatChannelParams, error) {
 	out := store.SaveChatChannelParams{
 		WorkspaceID: workspaceID, ChannelID: channelID, AskEmailOffline: true, Platforms: []string{},
-		Discussions: string(oas.DiscussionModeModerated), ReplyPreview: true,
+		Discussions: string(oas.DiscussionModeModerated), ReplyPreview: true, Transcript: true,
 		PreChatName: string(oas.PreChatOff), PreChatEmail: string(oas.PreChatOff), PreChatTiming: string(oas.PreChatBeforeFirstMessage),
 	}
 	if cur != nil {
@@ -149,6 +149,7 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 			out.Discussions = cur.Discussions
 		}
 		out.AnnounceUpdates, out.ReplyPreview, out.ReplySound = cur.AnnounceUpdates, cur.ReplyPreview, cur.ReplySound
+		out.Transcript = cur.Transcript
 		out.PreChatName, out.PreChatEmail, out.PreChatTiming = cur.PreChatName, cur.PreChatEmail, cur.PreChatTiming
 	} else {
 		out.PublicKey = newChatKey()
@@ -187,6 +188,9 @@ func chatChannelParams(workspaceID, channelID uuid.UUID, in *oas.ChatChannelInpu
 	}
 	if in.ReplySound != nil {
 		out.ReplySound = *in.ReplySound
+	}
+	if in.Transcript != nil {
+		out.Transcript = *in.Transcript
 	}
 	if in.PreChat != nil {
 		if err := setPreChat(&out, *in.PreChat); err != nil {

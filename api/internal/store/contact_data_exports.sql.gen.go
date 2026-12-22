@@ -265,6 +265,39 @@ func (q *Queries) FailContactDataExport(ctx context.Context, arg FailContactData
 	return result.RowsAffected(), nil
 }
 
+const failStuckContactDataExports = `-- name: FailStuckContactDataExports :many
+UPDATE contact_data_exports SET status = 'failed', error = 'internal', finished_at = $1::timestamptz
+WHERE workspace_id = $2 AND status IN ('queued', 'running') AND created_at <= $3
+RETURNING storage_key
+`
+
+type FailStuckContactDataExportsParams struct {
+	Now           time.Time
+	WorkspaceID   uuid.UUID
+	CreatedBefore time.Time
+}
+
+// A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+func (q *Queries) FailStuckContactDataExports(ctx context.Context, arg FailStuckContactDataExportsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, failStuckContactDataExports, arg.Now, arg.WorkspaceID, arg.CreatedBefore)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var storage_key string
+		if err := rows.Scan(&storage_key); err != nil {
+			return nil, err
+		}
+		items = append(items, storage_key)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const finishContactDataExport = `-- name: FinishContactDataExport :execrows
 UPDATE contact_data_exports SET status = 'done', size_bytes = $1, finished_at = $2::timestamptz, expires_at = $3
 WHERE workspace_id = $4 AND id = $5 AND status = 'running' AND contact_id IS NOT NULL

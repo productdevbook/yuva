@@ -51,6 +51,16 @@ func (s *Stub) Check(_ context.Context, cred Cred) (Models, error) {
 	}}, nil
 }
 
+func (s *Stub) CountTokens(_ context.Context, cred Cred, choice Choice, stable string) (int64, error) {
+	if err := s.check(cred); err != nil {
+		return 0, err
+	}
+	if _, err := ModelOf(cred.Provider, choice); err != nil {
+		return 0, err
+	}
+	return stubTokens(stable), nil
+}
+
 func (s *Stub) Complete(ctx context.Context, cred Cred, req Request) (Result, error) {
 	if err := s.check(cred); err != nil {
 		return Result{}, err
