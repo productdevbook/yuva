@@ -225,6 +225,13 @@ export function useActions({
       explained,
       quiet
     ),
+    ...entry(
+      "saveQuestion",
+      t`Save question`,
+      () => ai.setSaving(ai.savable(focusedMessage()) ?? null),
+      !!ai.savable(),
+      quiet
+    ),
     ...entry("history", t`Other conversations`, () => onDetails("earlier"), true, quiet),
     ...entry("fields", t`Fields`, () => onDetails("fields"), editable, quiet),
     ...entry("sla", t`SLA targets`, () => onDetails("sla"), !!c.sla, quiet),

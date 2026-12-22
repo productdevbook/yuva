@@ -29,11 +29,12 @@ export function useAiDrafts({
   suggestion?: Message
 }) {
   const qc = useQueryClient()
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   const errorText = useErrorText()
   const [requested, setRequested] = useState<(Asked & { id: string }) | null>(null)
   const [late, setLate] = useState(false)
   const [why, setWhy] = useState<string | null>(null)
+  const [saving, setSaving] = useState<AiRun | null>(null)
   const path = { conversationId: c.id }
   const key = keys.aiRuns(ws, c.id)
   const agent = useQuery({
@@ -95,6 +96,7 @@ export function useAiDrafts({
   const writing = request.isPending || (!!requested && !ended && !late)
   const stopped = ai?.connection?.state === "failing" || ai?.spending?.state === "spent"
   const explained = [suggestion, ...shown.toReversed()].filter((m) => runOf(runs, m?.id))
+  const canSave = (run: AiRun) => canManage && editable && !c.spam && run.verdict === "wrong"
   return {
     offered:
       editable && !c.spam && ready && !!ai?.connection && shown.some((m) => m.direction === "in" && !!m.body.trim()),
@@ -115,6 +117,13 @@ export function useAiDrafts({
     target: (focused?: string) => explained.find((m) => m?.id === focused) ?? explained[0],
     why,
     toggleWhy: (messageId: string) => setWhy((id) => (id === messageId ? null : messageId)),
+    canSave,
+    savable: (focused?: string) => {
+      const wrong = explained.flatMap((m) => runOf(runs, m?.id) ?? []).filter(canSave)
+      return wrong.find((r) => r.reply_message_id === focused) ?? wrong[0]
+    },
+    saving,
+    setSaving,
     toggleWrong: (run: AiRun) => {
       if (!verdict.isPending) verdict.mutate(run)
     },

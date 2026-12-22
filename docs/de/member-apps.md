@@ -61,6 +61,18 @@ Zugangsdaten es hat. Es ist ein Befehl des Server-Images und braucht kein Postgr
 
 Betreiben Sie einen Prozess: Die Grenzen zählt er in seinem Speicher. Nach einem Neustart beginnen sie neu.
 
+### Einen Server darauf einstellen
+
+Setzen Sie auf jedem Yuva-Server, dessen Mitglieder Ihre App nutzen, die Adresse des Relays und starten Sie ihn neu:
+
+```sh
+YUVA_PUSH_RELAY=https://push.example.com
+```
+
+Seinen Schlüssel holt der Server beim ersten Push vom Relay. Ein Relay auf einer privaten Adresse braucht auch
+`YUVA_WEBHOOK_ALLOW_PRIVATE=true`. Ein Server nutzt ein einziges Relay für alle Mitglieds-Apps: Solange es Ihres
+ist, bekommen Yuvas eigene Apps aus den Stores von diesem Server keinen Push.
+
 ### Aufrufe
 
 | Aufruf | Wirkung |

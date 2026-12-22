@@ -61,6 +61,18 @@ credentials it has. It is a command of the server image and needs no Postgres.
 
 Run one process: the limits are counted in its memory. A restart begins them anew.
 
+### Point a server at it
+
+On each Yuva server whose members use your app, set the relay's address and restart:
+
+```sh
+YUVA_PUSH_RELAY=https://push.example.com
+```
+
+The server asks the relay for its key with the first push. A relay on a private address also needs
+`YUVA_WEBHOOK_ALLOW_PRIVATE=true`. A server uses one relay for all its member apps, so Yuva's own apps from
+the stores get no push from that server while it uses yours.
+
 ### Calls
 
 | Call | Does |

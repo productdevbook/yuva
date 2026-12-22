@@ -411,6 +411,11 @@ msgstr "{0, plural, other {Tampilkan semua # produk}}"
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, other {Ada yang menunggu balasan selama # hari}}"
 
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, other {Agen menjawab lagi # pertanyaan. Tidak ada yang dikirim ke pelanggan.}}"
+
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
 msgid "{0} · member since {since}"
@@ -781,6 +786,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, other {# produk}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, other {# pertanyaan belum dijawab.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -2582,6 +2591,10 @@ msgstr "Versi baru aplikasi tersedia dengan peningkatan dan perbaikan terbaru."
 msgid "A new version of Yuva is ready."
 msgstr "Versi baru Yuva sudah siap."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "Proses yang lebih baru sudah menjawab pertanyaan ini. Lihat dulu jawaban barunya."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "Halaman muncul di sini setelah mendapat penilaian atau pertanyaan pertamanya."
@@ -3300,6 +3313,11 @@ msgstr "Tambah orang"
 msgid "Add product"
 msgstr "Tambah produk"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Tambah pertanyaan"
+
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
 msgstr "Tambahkan penilaian dan pertanyaan di bawah dokumentasi pada situs Anda sendiri. Semuanya masuk ke sini bersama halaman yang dimaksud."
@@ -3979,6 +3997,10 @@ msgstr "Balasan, catatan, dan percakapan yang ditugaskan kepada agen menjadi mil
 msgid "An analytics property of the inbox raised an alert"
 msgstr "Properti analitik kotak masuk memicu peringatan"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Jawaban"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "Jawaban diterima di <0>{title}</0>"
@@ -4045,6 +4067,10 @@ msgstr "Satu entri di zip diekstrak menjadi lebih dari 100 kali ukurannya, sehin
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Tanda seru dan 1 sampai 20 huruf kecil."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "Sumber yang diharapkan digunakan."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "Alamat gambar https."
@@ -4056,6 +4082,10 @@ msgstr "Gambar https."
 #: src/features/public/errors.ts
 msgid "An import is already running in this help center."
 msgstr "Impor sudah berjalan di pusat bantuan ini."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "Satu kotak masuk dapat memiliki paling banyak {most} pertanyaan tersimpan. Hapus satu dulu."
 
 #: src/features/settings/ai/text.ts
 msgid "An inbox can have at most {most} texts."
@@ -4285,7 +4315,7 @@ msgstr "Ruang kerja lain telah membuktikan alamat {name}"
 msgid "Another workspace proved this address later"
 msgstr "Ruang kerja lain membuktikan alamat ini belakangan"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Jawaban"
 
@@ -5585,6 +5615,10 @@ msgstr "Oleh tim"
 #: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Masuk"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Hasil sekarang"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -6993,6 +7027,7 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Penyalinan dilanjutkan dari tempat berhenti setelah terhubung lagi."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Biaya"
@@ -7500,6 +7535,7 @@ msgstr "Delegasi"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7561,7 @@ msgstr "Hapus"
 msgid "Delete “{name}”?"
 msgstr "Hapus “{name}”?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Hapus “{title}”?"
@@ -7819,6 +7856,7 @@ msgstr "Hapus kotak surat pribadi Anda di {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -8474,6 +8512,10 @@ msgstr "Email"
 msgid "E-mail address"
 msgstr "Alamat email"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "Alamat email, nomor kartu, dan IBAN diganti saat disimpan."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8665,6 +8707,7 @@ msgstr "Ekonomis"
 #: src/features/oauth/DraftPreview.tsx
 #: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -9163,6 +9206,16 @@ msgstr "PT Contoh"
 #: src/features/status/MonitorForm.tsx
 msgid "Expected every"
 msgstr "Diharapkan setiap"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Hasil yang diharapkan"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Sumber yang diharapkan"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
@@ -10147,7 +10200,7 @@ msgstr "menerimanya dan tidak mengeklik apa pun"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10222,6 +10275,10 @@ msgstr "Serahkan {name}"
 msgid "Hand over to {who}"
 msgstr "Serahkan ke {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Penyerahan ke tim"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10232,7 +10289,7 @@ msgid "Handed over"
 msgstr "Diserahkan"
 
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Diserahkan ke tim"
 
@@ -11336,6 +11393,10 @@ msgstr "salah satu dari"
 #: src/features/settings/rules/text.ts
 msgid "is set"
 msgstr "diatur"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Apakah jawaban ini benar?"
 
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
@@ -13342,6 +13403,7 @@ msgstr "Aplikasi seluler"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Model"
@@ -14386,6 +14448,10 @@ msgstr "Tidak ada entri yang cocok dengan filter ini."
 msgid "No events recorded."
 msgstr "Tidak ada peristiwa tercatat."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Tidak ada sumber yang diharapkan yang digunakan."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Belum ada ekspor."
@@ -14500,6 +14566,7 @@ msgid "No locked discussions."
 msgstr "Tidak ada diskusi terkunci."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Tidak lagi tersedia"
 
@@ -14643,6 +14710,10 @@ msgstr "Tidak ada eksekusi dalam 30 hari terakhir."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Belum ada audiens tersimpan"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Belum ada pertanyaan tersimpan"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14982,6 +15053,22 @@ msgstr "Bukan admin"
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Bukan origin: {notOrigins}. Gunakan skema dan host saja, seperti https://www.example.com."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Tidak dijawab pada proses terakhir: agen atau percakapan pelanggan tidak dapat digunakan."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Tidak dijawab pada proses terakhir: anggaran habis."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Tidak dijawab pada proses terakhir: penyedia tidak menjawab."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Tidak sesuai harapan"
+
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
 msgstr "Sama sekali tidak"
@@ -15082,6 +15169,10 @@ msgstr "tidak dijalankan"
 
 #: src/features/migrations/ConnectParts.tsx
 msgid "Not run"
+msgstr "Belum dijalankan"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
 msgstr "Belum dijalankan"
 
 #: src/features/compose/MailForm.tsx
@@ -17883,11 +17974,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Letakkan kedua elemen ini di bawah setiap halaman. Pembaca menilai halaman dan bertanya di sana, dan Anda menjawab di sini."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Pertanyaan"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Pertanyaan balik"
 
@@ -18920,7 +19012,7 @@ msgstr "Balasan untuk siaran massal"
 msgid "Reply to everyone"
 msgstr "Balas ke semua orang"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Balasan atas terima kasih"
 
@@ -19275,6 +19367,11 @@ msgstr "Pencabutan mengakhiri akses seketika; untuk memakainya lagi, hubungkan l
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Pencabutan mengakhiri akses seketika; untuk memakainya lagi, hubungkan lagi."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Benar"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Segera setelah berlangganan, orang menerima email singkat yang mengonfirmasinya, dengan tautan berhenti berlangganan."
@@ -19403,10 +19500,18 @@ msgstr "Aturan berjalan dalam urutan ini, masing-masing paling banyak sekali per
 msgid "Run a check"
 msgstr "Jalankan pemeriksaan"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Jalankan lagi"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Urutan jalan"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Jalankan lagi setelah ada perubahan untuk melihat apa yang hasilnya berbeda."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19487,6 +19592,7 @@ msgstr "Sabtu"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19647,13 @@ msgstr "Simpan catatan"
 msgid "Save now"
 msgstr "Simpan sekarang"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Simpan pertanyaan"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Simpan target"
@@ -19553,6 +19666,10 @@ msgstr "Simpan balasan yang sering Anda tulis, lalu sisipkan ke kotak balasan de
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Simpan jawaban yang sering Anda tulis; agen menyisipkannya di kotak penulisan dengan / dan pintasan."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Simpan pertanyaan ini untuk ditanyakan lagi setelah ada perubahan."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19681,10 @@ msgstr "Simpan audiens ini"
 msgid "Save this filter"
 msgstr "Simpan filter ini"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Simpan pertanyaan pelanggan, di sini atau di “Coba”. Jalankan lagi pertanyaannya setelah ada perubahan untuk melihat apa yang hasilnya berbeda."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19694,11 @@ msgstr "Simpan filter ini"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Tersimpan"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Pertanyaan tersimpan"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19715,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Tersimpan; tetap di Draf sampai Anda mengirimnya."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Tersimpan."
 
@@ -19738,6 +19865,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Cari"
@@ -21803,6 +21932,7 @@ msgstr "Sumber"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Sumber"
 
@@ -22875,6 +23005,10 @@ msgstr "Agen AI bekerja dengan kunci Anda sendiri. Penyedia menagih Anda langsun
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Jawaban tidak lolos pemeriksaan atau tidak dapat dipakai."
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Jawaban sebaiknya memakai setidaknya salah satunya."
+
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
 msgstr "Jawaban tidak dapat dipakai"
@@ -23180,6 +23314,10 @@ msgstr "Pelanggan hanya mengirim file."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Pelanggan mengetuk jempol naik atau turun saat percakapan ditutup."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Pesan pelanggan telah dihapus atau dipindahkan, jadi pertanyaan ini tidak bisa disimpan lagi."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Bagian putus-putus belum lengkap, hari pembandingnya lengkap."
@@ -23309,6 +23447,10 @@ msgstr "Peristiwa yang Anda pilih dikirim ke alamat ini saat terjadi."
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Kata-kata persis yang mereka lihat di samping kotak centang atau tanda tangan."
+
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Perkiraan biaya naik sejak Anda melihatnya. Periksa lalu konfirmasi lagi."
 
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
@@ -24392,6 +24534,10 @@ msgstr "E-mail tiket belum sampai; kapan akan sampai?"
 msgid "The ticket mail is late; I opened an issue."
 msgstr "E-mail tiket terlambat; saya membuka isu."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Hasil sebelumnya"
+
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
 msgstr "Waktu yang diminta penulis sudah lewat. Pilih waktu baru."
@@ -24818,6 +24964,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Tindakan ini tidak dapat dibatalkan; ketik “{name}” untuk mengonfirmasi."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -25071,6 +25218,10 @@ msgstr "Ini di atas versi di toko. Semua orang akan diblokir, tanpa versi lebih 
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Ini kunci admin. Buat kunci API biasa."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Perkiraan biayanya sekitar {cost} dan dihitung ke anggaran."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -26270,6 +26421,7 @@ msgstr "Sampai besok pagi"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Tanpa judul"
 
@@ -26880,6 +27032,7 @@ msgstr "menunggu"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Menunggu"
@@ -28029,6 +28182,11 @@ msgstr "Menulis @{shown} di catatan memberi tahu setiap anggota tim."
 msgid "Written by"
 msgstr "Ditulis oleh"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Salah"
+
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
 msgid "Wrong answer"
@@ -28621,6 +28779,10 @@ msgstr "Tim Anda melihat nama dan warna ini di panel, pelanggan Anda di jendela 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Tim Anda masuk ke Yuva lewat penyedia identitas perusahaan Anda."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Penilaian tim Anda"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

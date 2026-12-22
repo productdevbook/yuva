@@ -299,7 +299,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, args []stri
 		Chat:             api.ChatSettings{EmailDelay: cfg.ChatEmailDelay, AnonymousContactsPerHour: cfg.AnonymousContactsPerHour, DiscussionEmailDelay: cfg.DiscussionEmailDelay},
 		Webhooks:         api.WebhookSettings{AllowPrivate: cfg.WebhookAllowPrivate},
 		SMTPAllowPrivate: cfg.SMTPAllowPrivate,
-		Push:             api.PushSettings{Keys: pushKeys},
+		Push:             api.PushSettings{Keys: pushKeys, Relay: cfg.PushRelay},
 		Slack:            api.SlackSettings{ClientID: cfg.SlackClientID, ClientSecret: cfg.SlackClientSecret, SigningSecret: cfg.SlackSigningSecret},
 		AI:               api.AISettings{Off: !cfg.AI, Provider: ai.New(cfg.AIStub), MaxDocuments: cfg.AIMaxDocuments},
 		DisableMCP:       !cfg.MCP,

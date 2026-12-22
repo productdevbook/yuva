@@ -198,6 +198,8 @@ type PushArgs struct {
 	Urgency        string          `json:"urgency"`
 	Topic          string          `json:"topic,omitempty"`
 	MessageID      *uuid.UUID      `json:"message_id,omitempty"`
+	// Scope is what an app's grant needs for what the push shows, besides conversations:read.
+	Scope oas.ApiKeyScope `json:"-"`
 }
 
 func (PushArgs) Kind() string { return "push_send" }
@@ -224,21 +226,45 @@ func (w *pushWorker) Work(ctx context.Context, job *river.Job[PushArgs]) error {
 
 func (w *pushWorker) Timeout(*river.Job[PushArgs]) time.Duration { return pushAttemptTimeout }
 
-// pushStillAllowed says whether the person may still see the inbox a push is about: the payload
-// was built when the job was queued, and access can be lost before an attempt or a retry.
-func (s *Server) pushStillAllowed(ctx context.Context, a PushArgs, person uuid.UUID) (bool, error) {
+// pushStillShown says whether the person may see now what a push shows: its text was written when the job
+// was queued. The message, when the push quotes one, is still in the conversation and not redacted, the
+// conversation is there and not in the trash, and the person reads the inbox it is in now.
+func (s *Server) pushStillShown(ctx context.Context, ws, message *uuid.UUID, payload json.RawMessage, person uuid.UUID) (bool, error) {
 	var n oas.PushNotification
-	if a.WorkspaceID == nil || json.Unmarshal(a.Payload, &n) != nil || n.InboxId == nil {
+	if err := json.Unmarshal(payload, &n); err != nil {
+		return false, err
+	}
+	if ws == nil || n.InboxId == nil {
 		return true, nil
 	}
-	m, err := s.st.GetMemberByPerson(ctx, store.GetMemberByPersonParams{WorkspaceID: *a.WorkspaceID, PersonID: person})
+	inbox := *n.InboxId
+	if n.ConversationId != nil {
+		if message != nil {
+			m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: *ws, ID: *message})
+			if store.IsNotFound(err) || (err == nil && (m.RedactedAt != nil || m.ConversationID != *n.ConversationId)) {
+				return false, nil
+			}
+			if err != nil {
+				return false, err
+			}
+		}
+		c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: *ws, ID: *n.ConversationId})
+		if store.IsNotFound(err) || (err == nil && c.TrashedAt != nil) {
+			return false, nil
+		}
+		if err != nil {
+			return false, err
+		}
+		inbox = c.InboxID
+	}
+	m, err := s.st.GetMemberByPerson(ctx, store.GetMemberByPersonParams{WorkspaceID: *ws, PersonID: person})
 	if store.IsNotFound(err) {
 		return false, nil
 	}
 	if err != nil {
 		return false, err
 	}
-	return memberHasInbox(ctx, s.st.Queries, *a.WorkspaceID, *n.InboxId, m.ID)
+	return memberHasInbox(ctx, s.st.Queries, *ws, inbox, m.ID)
 }
 
 // SendPush makes one attempt to deliver a push. A subscription the push service reports gone
@@ -259,9 +285,6 @@ func (s *Server) SendPush(ctx context.Context, a PushArgs) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	if ok, err := s.pushStillAllowed(ctx, a, sub.PersonID); err != nil || !ok {
-		return false, err
-	}
 	drop := func(reason error) (bool, error) {
 		s.log.InfoContext(ctx, "push subscription removed", slog.String("subscription_id", sub.ID.String()), slog.Any("reason", reason))
 		_, err := s.st.DropPushSubscription(ctx, store.DropPushSubscriptionParams{ID: sub.ID, Endpoint: sub.Endpoint})
@@ -269,6 +292,9 @@ func (s *Server) SendPush(ctx context.Context, a PushArgs) (bool, error) {
 	}
 	if _, err := s.checkPushEndpoint(sub.Endpoint); err != nil {
 		return drop(err)
+	}
+	if ok, err := s.pushStillShown(ctx, a.WorkspaceID, a.MessageID, a.Payload, sub.PersonID); err != nil || !ok {
+		return false, err
 	}
 	r := s.push.Send(ctx, push.Subscription{Endpoint: sub.Endpoint, P256dh: sub.P256dh, Auth: sub.Auth}, push.Message{
 		Payload: a.Payload, TTL: time.Duration(a.TTL) * time.Second, Urgency: a.Urgency, Topic: a.Topic,
