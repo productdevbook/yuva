@@ -75,6 +75,9 @@ them fell back to the peer address and shared one limit.
   that figure, and the measured rate is written in `docs/architecture.md`. [Exists] Three runs on
   2026-12-21 took 3,369, 4,799 and 4,952 events a second and at most 252 MiB, and met every query
   target. The median divided by 1.3 (3,691) would fail the slowest of the three, so the floor is 3,000.
+- [Exists] Hosted runners differ by up to a factor of two: a fourth run, on a slow one, took 2,637 events a
+  second and 3.02 s for the 10M funnel against 3 s. The workflow therefore runs the test on three runners,
+  and at least two of them must meet every target.
 
 ## 5. CLA check (#254)
 
