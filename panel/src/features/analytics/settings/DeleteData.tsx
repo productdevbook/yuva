@@ -83,13 +83,13 @@ export function DeleteData({ p }: { p: AnalyticsProperty }) {
         <div className="grid grid-cols-2 gap-3">
           <Field>
             <FieldLabel htmlFor="del-from">
-              <Trans>From</Trans>
+              <Trans context="date range">From</Trans>
             </FieldLabel>
             <Input id="del-from" type="date" value={from} max={to} onChange={(e) => setFrom(e.target.value)} />
           </Field>
           <Field>
             <FieldLabel htmlFor="del-to">
-              <Trans>To</Trans>
+              <Trans context="date range">To</Trans>
             </FieldLabel>
             <Input id="del-to" type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
           </Field>

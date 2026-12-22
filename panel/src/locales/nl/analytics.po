@@ -1028,6 +1028,7 @@ msgstr "Formaat"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Van"
 
@@ -2431,8 +2432,9 @@ msgstr "Aantal keren dat de pagina als niet nuttig is beoordeeld."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "Aan"
+msgstr "Tot en met"
 
 #: src/features/analytics/text.ts
 msgid "Today"
