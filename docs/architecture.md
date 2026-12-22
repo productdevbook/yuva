@@ -212,8 +212,8 @@ so identity tokens and mail for its keys find the target.
   followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
   contact's, is carried over and the original's goes back to a message that stayed; marking as read locks the
   conversation before it looks a message up, so a place never lands on a moved one. `split_from_id` names the
-  original and `split_at` is set on both, for the contact too: after the original's `conversation.updated` their
-  stream gets `resync_required`, so released clients reload the messages. The
+  original and `split_at` is set on both, for the contact too: just before the original's `conversation.updated`,
+  whose id a client resumes after, their stream gets `resync_required`, so released clients reload the messages. The
   timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
   it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
   starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
@@ -5935,7 +5935,7 @@ they belong to no channel. (#136, migration 00095)
   redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
   it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
   mail (in the contact's other conversations only mail of ours that names the redacted one counts, or that
-  went before a split, which may have separated the two), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  went before the splits that separated the two, followed through the timelines' split events), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the

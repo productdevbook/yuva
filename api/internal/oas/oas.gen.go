@@ -15608,7 +15608,7 @@ type ClientConversationStatus struct {
 }
 
 // ClientConversationUpdatedEvent The conversation's status, a feedback's progress or `split_at` changed. When a split moved
-// messages out of it, a `resync_required` frame follows.
+// messages out of it, a `resync_required` frame comes just before.
 type ClientConversationUpdatedEvent struct {
 	ConversationId uuid.UUID                          `json:"conversation_id"`
 	CreatedAt      time.Time                          `json:"created_at"`
