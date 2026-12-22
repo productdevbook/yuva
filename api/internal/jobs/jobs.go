@@ -63,6 +63,7 @@ const (
 	ReportMailInterval          = time.Hour
 	SSODomainSweepInterval      = time.Hour
 	AppStoreSweepInterval       = time.Minute
+	AISweepInterval             = time.Minute
 )
 
 // StatusNoticeQueue holds the status notice jobs, so a notice about an outage never waits behind a
@@ -223,6 +224,9 @@ func New(pool *pgxpool.Pool, q *store.Queries, log *slog.Logger, broadcastWorker
 		river.NewPeriodicJob(river.PeriodicInterval(AppStoreSweepInterval), func() (river.JobArgs, *river.InsertOpts) {
 			return AppStoreSweepArgs{}, nil
 		}, &river.PeriodicJobOpts{ID: "app_store_sweep", RunOnStart: true}),
+		river.NewPeriodicJob(river.PeriodicInterval(AISweepInterval), func() (river.JobArgs, *river.InsertOpts) {
+			return AISweepArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "ai_sweep", RunOnStart: true}),
 	}
 	if sesTenants {
 		periodic = append(periodic, river.NewPeriodicJob(river.PeriodicInterval(SESTenantStatusInterval), func() (river.JobArgs, *river.InsertOpts) {
@@ -389,6 +393,17 @@ type IssueSweepArgs struct{}
 func (IssueSweepArgs) Kind() string { return "issue_sweep" }
 
 func (ChangelogSweepArgs) InsertOpts() river.InsertOpts {
+	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
+		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
+	}}}
+}
+
+// AISweepArgs is worked by the api package: it queues a test of every failing AI connection that is due.
+type AISweepArgs struct{}
+
+func (AISweepArgs) Kind() string { return "ai_sweep" }
+
+func (AISweepArgs) InsertOpts() river.InsertOpts {
 	return river.InsertOpts{UniqueOpts: river.UniqueOpts{ByArgs: true, ByState: []rivertype.JobState{
 		rivertype.JobStateAvailable, rivertype.JobStatePending, rivertype.JobStateRunning, rivertype.JobStateScheduled, rivertype.JobStateRetryable,
 	}}}

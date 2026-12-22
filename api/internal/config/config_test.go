@@ -154,6 +154,21 @@ func TestInvitationsAreKeptByDefault(t *testing.T) {
 	}
 }
 
+func TestAISwitch(t *testing.T) {
+	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
+	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])
+	for value, want := range map[string]bool{"": true, "on": true, "off": false} {
+		t.Setenv("YUVA_AI", value)
+		if c, err := Load("test"); err != nil || c.AI != want {
+			t.Errorf("YUVA_AI=%q: %v, %v", value, c.AI, err)
+		}
+	}
+	t.Setenv("YUVA_AI", "maybe")
+	if _, err := Load("test"); err == nil {
+		t.Error("YUVA_AI=maybe is accepted")
+	}
+}
+
 func TestAIStubNeedsClosedSignup(t *testing.T) {
 	t.Setenv("YUVA_PUBLIC_URL", "http://localhost:8809")
 	t.Setenv("YUVA_MASTER_KEY", devSecrets["YUVA_MASTER_KEY"])

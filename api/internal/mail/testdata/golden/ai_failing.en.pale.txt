@@ -1,0 +1,9 @@
+The AI agent of Acme Support has stopped
+
+The AI agent of Acme Support cannot use its Claude key, so it does not answer. Messages reach your team as usual.
+
+The account at Claude has no credit or reached its spend limit. Add credit or raise the limit there.
+
+Yuva tests the key again every 30 minutes for 3 days and turns the AI agent back on by itself once it works. After that, test it in the settings.
+
+Open the settings: https://yuva.example.com/settings/ai?workspace=1

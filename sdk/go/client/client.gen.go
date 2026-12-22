@@ -72,6 +72,102 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiConnectionError.
+const (
+	AiConnectionErrorCredit AiConnectionError = "credit"
+	AiConnectionErrorKey    AiConnectionError = "key"
+	AiConnectionErrorModel  AiConnectionError = "model"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionError enum.
+func (e AiConnectionError) Valid() bool {
+	switch e {
+	case AiConnectionErrorCredit:
+		return true
+	case AiConnectionErrorKey:
+		return true
+	case AiConnectionErrorModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionState.
+const (
+	AiConnectionFailing AiConnectionState = "failing"
+	AiConnectionOk      AiConnectionState = "ok"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionState enum.
+func (e AiConnectionState) Valid() bool {
+	switch e {
+	case AiConnectionFailing:
+		return true
+	case AiConnectionOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiModelChoice.
+const (
+	AiModelEconomy  AiModelChoice = "economy"
+	AiModelStronger AiModelChoice = "stronger"
+)
+
+// Valid indicates whether the value is a known member of the AiModelChoice enum.
+func (e AiModelChoice) Valid() bool {
+	switch e {
+	case AiModelEconomy:
+		return true
+	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiProvider.
+const (
+	AiProviderAnthropic AiProvider = "anthropic"
+	AiProviderOpenai    AiProvider = "openai"
+)
+
+// Valid indicates whether the value is a known member of the AiProvider enum.
+func (e AiProvider) Valid() bool {
+	switch e {
+	case AiProviderAnthropic:
+		return true
+	case AiProviderOpenai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRegion.
+const (
+	AiRegionEu     AiRegion = "eu"
+	AiRegionGlobal AiRegion = "global"
+	AiRegionUs     AiRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the AiRegion enum.
+func (e AiRegion) Valid() bool {
+	switch e {
+	case AiRegionEu:
+		return true
+	case AiRegionGlobal:
+		return true
+	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertmanagerAlertStatus.
 const (
 	AlertmanagerAlertStatusFiring   AlertmanagerAlertStatus = "firing"
@@ -1190,6 +1286,10 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
+	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
+	AuditAiConnected                             AuditAction = "ai.connected"
+	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1299,6 +1399,14 @@ const (
 // Valid indicates whether the value is a known member of the AuditAction enum.
 func (e AuditAction) Valid() bool {
 	switch e {
+	case AuditAiBudgetChanged:
+		return true
+	case AuditAiConnected:
+		return true
+	case AuditAiDisconnected:
+		return true
+	case AuditAiKeyReplaced:
+		return true
 	case AuditAnalyticsExportCreated:
 		return true
 	case AuditApiKeyCreated:
@@ -9672,6 +9780,126 @@ type ActivityTarget struct {
 // ActivityTargetType defines model for ActivityTarget.Type.
 type ActivityTargetType string
 
+// Ai defines model for Ai.
+type Ai struct {
+	// Connection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+	// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+	// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+	Connection *AiConnection `json:"connection,omitempty"`
+
+	// MonthlyBudgetUsd Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+	// admins signed in to the panel.
+	MonthlyBudgetUsd *int32 `json:"monthly_budget_usd,omitempty"`
+
+	// PricesReadOn The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+	PricesReadOn *openapi_types.Date `json:"prices_read_on,omitempty"`
+
+	// Providers The providers a workspace can connect, with the two models of each.
+	Providers []AiProviderModels `json:"providers"`
+}
+
+// AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+type AiConnection struct {
+	// CheckedAt When the key was last tested, also when the provider did not answer.
+	CheckedAt time.Time `json:"checked_at"`
+
+	// ConnectedAt When the present key was stored.
+	ConnectedAt time.Time `json:"connected_at"`
+
+	// ConnectedByMemberId The member who stored the present key; absent once they left.
+	ConnectedByMemberId *uuid.UUID `json:"connected_by_member_id,omitempty"`
+
+	// FailingSince Only while `failing`.
+	FailingSince *time.Time `json:"failing_since,omitempty"`
+
+	// KeyHint The key's last 4 characters. For owners and admins signed in to the panel.
+	KeyHint *string `json:"key_hint,omitempty"`
+
+	// LastError Only while `failing`.
+	LastError *AiConnectionError `json:"last_error,omitempty"`
+
+	// LastErrorAt Only while `failing`.
+	LastErrorAt *time.Time `json:"last_error_at,omitempty"`
+
+	// Models The model choices the key could use at the last test that passed.
+	Models   []AiModelChoice `json:"models"`
+	Provider AiProvider      `json:"provider"`
+
+	// ProviderWorkspaceId The Claude workspace a key of a whole organization works in. For owners and admins signed
+	// in to the panel.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`.
+	Region *AiRegion         `json:"region,omitempty"`
+	State  AiConnectionState `json:"state"`
+}
+
+// AiConnectionError - `key`: the provider refuses the key.
+// - `credit`: the account has no credit or reached its spend limit.
+// - `model`: the key has no access to the model.
+type AiConnectionError string
+
+// AiConnectionInput defines model for AiConnectionInput.
+type AiConnectionInput struct {
+	// Key An API key of the workspace's own account at the provider; not an admin key.
+	Key      string     `json:"key"`
+	Provider AiProvider `json:"provider"`
+
+	// ProviderWorkspaceId Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+	// organization.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`; `global` without it.
+	Region *AiRegion `json:"region,omitempty"`
+}
+
+// AiConnectionState defines model for AiConnectionState.
+type AiConnectionState string
+
+// AiModel defines model for AiModel.
+type AiModel struct {
+	Choice AiModelChoice `json:"choice"`
+
+	// Id The provider's name of the model.
+	//
+	// Examples: claude-haiku-5-5
+	Id string `json:"id"`
+
+	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+	Prices *AiModelPrices `json:"prices,omitempty"`
+}
+
+// AiModelChoice defines model for AiModelChoice.
+type AiModelChoice string
+
+// AiModelPrices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+type AiModelPrices struct {
+	CacheRead  float64 `json:"cache_read"`
+	CacheWrite float64 `json:"cache_write"`
+	Input      float64 `json:"input"`
+	Output     float64 `json:"output"`
+}
+
+// AiProvider defines model for AiProvider.
+type AiProvider string
+
+// AiProviderModels defines model for AiProviderModels.
+type AiProviderModels struct {
+	Models   []AiModel  `json:"models"`
+	Provider AiProvider `json:"provider"`
+}
+
+// AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+// region and cost 10% more.
+type AiRegion string
+
+// AiUpdate defines model for AiUpdate.
+type AiUpdate struct {
+	MonthlyBudgetUsd int32 `json:"monthly_budget_usd"`
+}
+
 // AlertmanagerAlert defines model for AlertmanagerAlert.
 type AlertmanagerAlert struct {
 	Annotations  *map[string]string       `json:"annotations,omitempty"`
@@ -10921,7 +11149,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -12038,6 +12267,9 @@ type Attributes map[string]interface{}
 //   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 //     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 //     parameters used, never their values. The target is the broadcast.
+//   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+//     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+//     `to`, in US dollars a month. The target is the workspace.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12208,6 +12440,9 @@ type AuditEntry struct {
 	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 	//   parameters used, never their values. The target is the broadcast.
+	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+	//   `to`, in US dollars a month. The target is the workspace.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13337,7 +13572,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14239,7 +14475,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19282,7 +19519,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19711,7 +19949,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21147,7 +21386,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -24905,7 +25145,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26148,7 +26389,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -31113,6 +31355,36 @@ type ListActivityParams struct {
 	// Limit Page size, 1 to 50; 20 by default.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiParams defines parameters for GetAi.
+type GetAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiParams defines parameters for UpdateAi.
+type UpdateAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiConnectionParams defines parameters for DeleteAiConnection.
+type DeleteAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetAiConnectionParams defines parameters for SetAiConnection.
+type SetAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestAiConnectionParams defines parameters for TestAiConnection.
+type TestAiConnectionParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36567,6 +36839,12 @@ type MarkReaderNotificationsReadJSONRequestBody = ReaderNotificationsRead
 
 // CreateReaderTokenJSONRequestBody defines body for CreateReaderToken for application/json ContentType.
 type CreateReaderTokenJSONRequestBody = ReaderTokenCreate
+
+// UpdateAiJSONRequestBody defines body for UpdateAi for application/json ContentType.
+type UpdateAiJSONRequestBody = AiUpdate
+
+// SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
+type SetAiConnectionJSONRequestBody = AiConnectionInput
 
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
@@ -43416,6 +43694,96 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/activity (the `ListActivity` operationId).
 	ListActivity(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAi The AI agent's connection
+	//
+	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+	// is never returned. Owners and admins signed in to the panel also get the key's last
+	// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
+	// do not. Scope: `inboxes:read`.
+	//
+	// Corresponds with GET /v1/ai (the `GetAi` operationId).
+	GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiWithBody Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithBody(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAi Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAi(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAiConnection Disconnect the AI provider
+	//
+	// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+	// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+	//
+	// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+	DeleteAiConnection(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAiConnectionWithBody Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// `ai.key_replaced`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithBody(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// `ai.key_replaced`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnection(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestAiConnection Test the connected key
+	//
+	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+	// Owners and admins with a member session.
+	//
+	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+	TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAnalyticsProperties List analytics properties
 	//
@@ -58516,6 +58884,166 @@ func (c *Client) CreateReaderToken(ctx context.Context, body CreateReaderTokenJS
 // Corresponds with GET /v1/activity (the `ListActivity` operationId).
 func (c *Client) ListActivity(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListActivityRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAi The AI agent's connection
+//
+// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+// is never returned. Owners and admins signed in to the panel also get the key's last
+// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
+// do not. Scope: `inboxes:read`.
+//
+// Corresponds with GET /v1/ai (the `GetAi` operationId).
+func (c *Client) GetAi(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAiRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAiWithBody Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *Client) UpdateAiWithBody(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAi Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *Client) UpdateAi(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAiConnection Disconnect the AI provider
+//
+// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+//
+// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+func (c *Client) DeleteAiConnection(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAiConnectionRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAiConnectionWithBody Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// `ai.key_replaced`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *Client) SetAiConnectionWithBody(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAiConnectionRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetAiConnection Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// `ai.key_replaced`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *Client) SetAiConnection(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetAiConnectionRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestAiConnection Test the connected key
+//
+// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+// Owners and admins with a member session.
+//
+// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+func (c *Client) TestAiConnection(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestAiConnectionRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -82197,6 +82725,242 @@ func NewListActivityRequest(server string, params *ListActivityParams) (*http.Re
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAiRequest constructs an http.Request for the GetAi method
+func NewGetAiRequest(server string, params *GetAiParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAiRequest calls the generic UpdateAi builder with application/json body
+func NewUpdateAiRequest(server string, params *UpdateAiParams, body UpdateAiJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAiRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewUpdateAiRequestWithBody constructs an http.Request for the UpdateAi method, with any body, and a specified content type
+func NewUpdateAiRequestWithBody(server string, params *UpdateAiParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAiConnectionRequest constructs an http.Request for the DeleteAiConnection method
+func NewDeleteAiConnectionRequest(server string, params *DeleteAiConnectionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSetAiConnectionRequest calls the generic SetAiConnection builder with application/json body
+func NewSetAiConnectionRequest(server string, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetAiConnectionRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSetAiConnectionRequestWithBody constructs an http.Request for the SetAiConnection method, with any body, and a specified content type
+func NewSetAiConnectionRequestWithBody(server string, params *SetAiConnectionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTestAiConnectionRequest constructs an http.Request for the TestAiConnection method
+func NewTestAiConnectionRequest(server string, params *TestAiConnectionParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai/connection/test")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -120540,6 +121304,102 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/activity (the `ListActivity` operationId).
 	ListActivityWithResponse(ctx context.Context, params *ListActivityParams, reqEditors ...RequestEditorFn) (*ListActivityResponse, error)
 
+	// GetAiWithResponse The AI agent's connection
+	//
+	// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+	// is never returned. Owners and admins signed in to the panel also get the key's last
+	// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
+	// do not. Scope: `inboxes:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/ai (the `GetAi` operationId).
+	GetAiWithResponse(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*GetAiResponse, error)
+
+	// UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithBodyWithResponse(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error)
+
+	// UpdateAiWithResponse Change the AI agent's monthly budget
+	//
+	// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+	// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+	// admins with a member session; recorded as `ai.budget_changed`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+	UpdateAiWithResponse(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error)
+
+	// DeleteAiConnectionWithResponse Disconnect the AI provider
+	//
+	// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+	// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+	DeleteAiConnectionWithResponse(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*DeleteAiConnectionResponse, error)
+
+	// SetAiConnectionWithBodyWithResponse Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// `ai.key_replaced`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithBodyWithResponse(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error)
+
+	// SetAiConnectionWithResponse Connect Claude or OpenAI, or replace the key
+	//
+	// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+	// leaves the present connection as it was. The test lists the models and asks the Economy
+	// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+	// about a minute when the provider is slow. The other provider may replace the present one;
+	// the monthly budget stays.
+	//
+	// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+	// the Economy model, or it belongs to a whole Claude organization and needs
+	// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+	// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+	// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+	// `ai.key_replaced`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+	SetAiConnectionWithResponse(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error)
+
+	// TestAiConnectionWithResponse Test the connected key
+	//
+	// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+	// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+	// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+	// Owners and admins with a member session.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+	TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error)
+
 	// ListAnalyticsPropertiesWithResponse List analytics properties
 	//
 	// The properties the caller can see, oldest first, with today's visitors (in each property's
@@ -138304,6 +139164,358 @@ func (r ListActivityResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListActivityResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAiResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAiResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAiResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateAiResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAiResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAiResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAiResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAiResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetAiConnectionResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r SetAiConnectionResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r SetAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetAiConnectionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestAiConnectionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Ai
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON502 the response for an HTTP 502 `application/problem+json` response
+	ApplicationproblemJSON502 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TestAiConnectionResponse) GetJSON200() *Ai {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON502 returns the response for an HTTP 502 `application/problem+json` response
+func (r TestAiConnectionResponse) GetApplicationproblemJSON502() *Problem {
+	return r.ApplicationproblemJSON502
+}
+
+// GetBody returns the raw response body bytes
+func (r TestAiConnectionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestAiConnectionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestAiConnectionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestAiConnectionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -178317,6 +179529,144 @@ func (c *ClientWithResponses) ListActivityWithResponse(ctx context.Context, para
 	return ParseListActivityResponse(rsp)
 }
 
+// GetAiWithResponse The AI agent's connection
+//
+// The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+// is never returned. Owners and admins signed in to the panel also get the key's last
+// characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
+// do not. Scope: `inboxes:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/ai (the `GetAi` operationId).
+func (c *ClientWithResponses) GetAiWithResponse(ctx context.Context, params *GetAiParams, reqEditors ...RequestEditorFn) (*GetAiResponse, error) {
+	rsp, err := c.GetAi(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAiResponse(rsp)
+}
+
+// UpdateAiWithBodyWithResponse Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *ClientWithResponses) UpdateAiWithBodyWithResponse(ctx context.Context, params *UpdateAiParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error) {
+	rsp, err := c.UpdateAiWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiResponse(rsp)
+}
+
+// UpdateAiWithResponse Change the AI agent's monthly budget
+//
+// What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+// calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+// admins with a member session; recorded as `ai.budget_changed`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/ai (the `UpdateAi` operationId).
+func (c *ClientWithResponses) UpdateAiWithResponse(ctx context.Context, params *UpdateAiParams, body UpdateAiJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiResponse, error) {
+	rsp, err := c.UpdateAi(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiResponse(rsp)
+}
+
+// DeleteAiConnectionWithResponse Disconnect the AI provider
+//
+// Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+// connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/ai/connection (the `DeleteAiConnection` operationId).
+func (c *ClientWithResponses) DeleteAiConnectionWithResponse(ctx context.Context, params *DeleteAiConnectionParams, reqEditors ...RequestEditorFn) (*DeleteAiConnectionResponse, error) {
+	rsp, err := c.DeleteAiConnection(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAiConnectionResponse(rsp)
+}
+
+// SetAiConnectionWithBodyWithResponse Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// `ai.key_replaced`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *ClientWithResponses) SetAiConnectionWithBodyWithResponse(ctx context.Context, params *SetAiConnectionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error) {
+	rsp, err := c.SetAiConnectionWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAiConnectionResponse(rsp)
+}
+
+// SetAiConnectionWithResponse Connect Claude or OpenAI, or replace the key
+//
+// Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+// leaves the present connection as it was. The test lists the models and asks the Economy
+// model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+// about a minute when the provider is slow. The other provider may replace the present one;
+// the monthly budget stays.
+//
+// `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+// the Economy model, or it belongs to a whole Claude organization and needs
+// `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+// account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+// not answer. Owners and admins with a member session; recorded as `ai.connected` or
+// `ai.key_replaced`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/ai/connection (the `SetAiConnection` operationId).
+func (c *ClientWithResponses) SetAiConnectionWithResponse(ctx context.Context, params *SetAiConnectionParams, body SetAiConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*SetAiConnectionResponse, error) {
+	rsp, err := c.SetAiConnection(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetAiConnectionResponse(rsp)
+}
+
+// TestAiConnectionWithResponse Test the connected key
+//
+// Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+// `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+// `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+// Owners and admins with a member session.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/connection/test (the `TestAiConnection` operationId).
+func (c *ClientWithResponses) TestAiConnectionWithResponse(ctx context.Context, params *TestAiConnectionParams, reqEditors ...RequestEditorFn) (*TestAiConnectionResponse, error) {
+	rsp, err := c.TestAiConnection(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestAiConnectionResponse(rsp)
+}
+
 // ListAnalyticsPropertiesWithResponse List analytics properties
 //
 // The properties the caller can see, oldest first, with today's visitors (in each property's
@@ -199686,6 +201036,286 @@ func ParseListActivityResponse(rsp *http.Response) (*ListActivityResponse, error
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAiResponse parses an HTTP response from a GetAiWithResponse call
+func ParseGetAiResponse(rsp *http.Response) (*GetAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAiResponse parses an HTTP response from a UpdateAiWithResponse call
+func ParseUpdateAiResponse(rsp *http.Response) (*UpdateAiResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAiResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAiConnectionResponse parses an HTTP response from a DeleteAiConnectionWithResponse call
+func ParseDeleteAiConnectionResponse(rsp *http.Response) (*DeleteAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetAiConnectionResponse parses an HTTP response from a SetAiConnectionWithResponse call
+func ParseSetAiConnectionResponse(rsp *http.Response) (*SetAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestAiConnectionResponse parses an HTTP response from a TestAiConnectionWithResponse call
+func ParseTestAiConnectionResponse(rsp *http.Response) (*TestAiConnectionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestAiConnectionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Ai
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON502 = &dest
 
 	}
 

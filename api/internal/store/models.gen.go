@@ -11,6 +11,28 @@ import (
 	"uuid"
 )
 
+type AiConnection struct {
+	WorkspaceID         uuid.UUID
+	Provider            string
+	Region              string
+	PriceFactor         *int16
+	SealedKey           []byte
+	KeyHint             string
+	ProviderWorkspaceID *string
+	HasStronger         bool
+	State               string
+	FailingSince        *time.Time
+	FailingNotifiedAt   *time.Time
+	LastError           *string
+	LastErrorAt         *time.Time
+	CheckedAt           time.Time
+	MonthlyBudgetUsd    int32
+	ConnectedByMemberID *uuid.UUID
+	ConnectedAt         time.Time
+	CreatedAt           time.Time
+	UpdatedAt           time.Time
+}
+
 type AnalyticsAlert struct {
 	ID           uuid.UUID
 	WorkspaceID  uuid.UUID

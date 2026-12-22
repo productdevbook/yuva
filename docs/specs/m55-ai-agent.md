@@ -75,7 +75,7 @@ only the answer itself uses the inbox's choice.
 As built: `Model.Cost` prices a call in millionths of a dollar, rounded up, with the long-prompt prices of both
 providers and the regional factor in percent (100 or 110).
 
-### 2.2 Connection **[New]**
+### 2.2 Connection **[Exists]**
 
 - One row per workspace: provider, region, sealed key, key hint (last 4 characters), state. Sealed with
   `secret.Key` and a context of its own (`ai-key:` + workspace id); listed in `sealedColumns` in the same
@@ -97,6 +97,21 @@ providers and the regional factor in percent (100 or 110).
   the connection, and reservations (8.2) assume 1.1 until there is one.
 - Owners and admins, signed in to the panel. Keys, OAuth tokens and MCP get `403 member_session_required`
   **[Exists]**.
+
+As built (Y-397):
+
+- `api/internal/api/ai_connection.go`, table `ai_connections`. The budget is a column of the connection, so
+  replacing the key keeps it and removing the key deletes it; a new connection starts at 10. Handing
+  conversations over and turning channels off on removal come with the items that add them (Y-403, Y-410).
+- A key without access to Economy is `ai_key_refused` too, with a message that names the model. OpenAI admin keys
+  (`sk-admin-`) are refused like Claude's. When the workspace id is needed, the problem's `field` is
+  `provider_workspace_id`: the panel shows the field on that, not on the text.
+- `POST /v1/ai/connection/test` answers `200` with `state: failing` when the stored key is refused, since the test
+  itself worked; `502 ai_provider_error` only when the provider gave no usable answer, which leaves the state.
+- The outcome of a test is dropped when the key was replaced while it ran.
+- Prices are shown to owners and admins in the panel only, like the hint and the budget. An API key, an OAuth token or
+  an app of an owner reads what an agent reads.
+- The test calls themselves are not metered yet; the meter is Y-398.
 
 ### 2.3 Addresses
 
@@ -152,15 +167,20 @@ As built:
   a project's own default may be priced differently.
 - The stub reads passages and messages from the lines `PassageLine` and `TurnLine` write, so prompts are built
   with these two. Only words of four letters or more count as shared. `stub:slow` waits 8 seconds.
-- `YUVA_AI_STUB` is read and checked at start; nothing calls a provider until the connection (2.2) exists.
+- `YUVA_AI_STUB` is read and checked at start.
 
-### 2.5 When the provider fails **[New]**
+### 2.5 When the provider fails **[New]**, state, mail and tests of a failing connection **[Exists]**
 
 | Error | What happens |
 |---|---|
 | `busy`, `down` | Two more tries after 2 s and 10 s or the given wait, at most 60 s after the message in all; then handover (`provider`) |
 | `refused`, `cut`, `schema` | No retry (`schema`: one; `cut` while reading a PDF: the part is halved, 3.3). Handover (`unsure`) |
 | `key`, `credit`, `model` | Connection becomes `failing`. This conversation is handed over; new messages take the normal path as if the AI were off. Owners and admins get one mail per incident through the path for failing channels (M49 2.11) and an attention card. A test runs every 30 minutes for 3 days; success restores it by itself |
+
+As built (Y-397): `failAI` marks the connection failing and queues the mail `ai_failing`, which has its own job and
+template beside those for channels and links to `/settings/ai`. Until something answers customers, only a test
+finds a failure. A sweep each minute queues `ai_test` for connections last tested 30 minutes ago; a provider that is
+`busy` or `down` counts as a try. The 3 days run from `failing_since`; afterwards Test or a new key restores it.
 
 ## 3. Knowledge
 
@@ -612,7 +632,7 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
 - **[New]** Job arguments, logs, traces and metrics hold ids, model, counts and error kinds, never text.
   Provider error texts are reduced to the kinds of 2.4, since some repeat the request.
 - **[New]** Audit: `ai.connected`, `ai.key_replaced` (provider, region, hint), `ai.disconnected`,
-  `ai.budget_changed` (from, to), `ai.settings_changed` (field names), `ai.mode_changed` (channel, from, to),
+  `ai.budget_changed` (from, to) (these four **[Exists]**), `ai.settings_changed` (field names), `ai.mode_changed` (channel, from, to),
   `ai.document_added`, `ai.document_deleted`, `ai.document_audience_changed`. Targets workspace, inbox, channel.
   No entry per answer; the run is the record.
 
@@ -620,7 +640,7 @@ and by inbox, purpose and day in the report. The panel says it is Yuva's calcula
 
 - **[Change]** "Nothing is sent to third parties except what a channel is configured to send"
   (`architecture.md`, Privacy) gains: the workspace's chosen model provider, for inboxes with the AI on, under
-  the workspace's own account.
+  the workspace's own account. **[Exists]** in `architecture.md`.
 - **What is sent**: 5.2, the passages, and files being read. The setup page lists this before the key is
   entered, with links to the provider's data terms. Facts stated in the guide with their date: neither provider
   trains on API data by default; OpenAI keeps abuse logs up to 30 days; Claude's pages say "not retained by
@@ -657,7 +677,7 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 
 | Table | Columns |
 |---|---|
-| `ai_connections` (key `workspace_id`) | provider, region, price_factor, sealed_key, key_hint, provider_workspace_id, has_stronger, state, last_error, last_error_at, checked_at, monthly_budget_usd, created_by_member_id, times |
+| `ai_connections` (key `workspace_id`) **[Exists]** | provider, region, price_factor (percent, empty until a call told it), sealed_key, key_hint, provider_workspace_id, has_stronger, state (`ok`, `failing`), failing_since, failing_notified_at, last_error (`key`, `credit`, `model`), last_error_at, checked_at, monthly_budget_usd, connected_by_member_id and connected_at (of the present key), times |
 | `ai_budgets` (key `workspace_id`, month) | spent_micros (reservations included), day, day_customer_micros, warned_at, day_stopped_at |
 | `ai_inboxes` (key inbox) | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, times |
 | `ai_channels` (key channel) | inbox_id, mode, closed_mode |
@@ -682,10 +702,10 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 
 | Operation | Who | Result |
 |---|---|---|
-| `GET /v1/ai` | read | `Ai`: connection without the key, model choices with prices, state; key hint, budget and spending for owners and admins only |
-| `PUT /v1/ai/connection` `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
-| `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` | panel | `200 Ai`, `204` |
-| `PATCH /v1/ai` `{monthly_budget_usd}` | panel | `200 Ai` |
+| `GET /v1/ai` **[Exists]** | read | `Ai`: connection without the key, model choices, state; key hint, prices and budget for owners and admins in the panel only. Spending comes with Y-398 |
+| `PUT /v1/ai/connection` **[Exists]** `{provider, key, region?, provider_workspace_id?}` | panel | tests, then stores |
+| `POST /v1/ai/connection/test`, `DELETE /v1/ai/connection` **[Exists]** | panel | `200 Ai`, `204` |
+| `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
 | `GET`, `PATCH /v1/inboxes/{inboxId}/ai` | read, manage | `AiInbox` with channels and knowledge counts; `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
 | `PUT /v1/channels/{channelId}/ai` `{mode, closed_mode?}` | panel | `200` |
 | `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text or multipart file) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
@@ -706,7 +726,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | Status, code | Message |
 |---|---|
 | 400 `validation_failed` | `provider must be anthropic or openai`; `region is only for openai`; `monthly_budget_usd must be 1 to 10000`; `name must be 1 to 40 characters`; `instructions must be at most 4000 characters`; `audience must be customers or team` |
-| 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id` |
+| 400 `ai_key_refused` | `the provider refused this key`; `this is an admin key; create a normal API key`; `this key needs the Claude workspace id`; `this key has no access to {model}` |
 | 400 `ai_no_credit` | `the key works but the account has no credit or reached its spend limit` |
 | 409 `ai_not_connected` | `connect Claude or OpenAI first` |
 | 409 `ai_no_knowledge` | `publish an article or add a document before the AI can answer` |
@@ -718,7 +738,8 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 502 `ai_provider_error` | `the provider did not answer; try again` |
 
 `YUVA_AI=off` removes the feature: its routes answer `404`, no model is called and the panel hides it; the sweep
-still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key.
+still lets conversations in `handling` go (6.5). Default `on`; it does nothing without a key. **[Exists]** for the
+routes above; a key or token gets the `404` too, before its rights are checked.
 
 ### 10.3 Client API **[New]**
 

@@ -6023,8 +6023,16 @@ they belong to no channel. (#136, migration 00095)
   query and day (kept 90 days; queries shaped like an e-mail address, a URL or a number are stored as
   `(scrubbed)`), with no address, cookie, session or id. Articles and their revisions are the
   workspace's content: workspace deletion takes them, and retention days do not apply.
-- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks);
-  the monthly GeoIP download from DB-IP fetches a file and sends nothing about anyone.
+- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks) and
+  what the AI agent (M55) sends to the workspace's chosen model provider, Claude or OpenAI, under the
+  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered; for
+  the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
+  fetches a file and sends nothing about anyone.
+- The provider key is sealed in `ai_connections` under a context of its own (`ai-key:` and the workspace
+  id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
+  it; owners and admins signed in to the panel see its last 4 characters. Only they connect, test,
+  replace or remove it: API keys, OAuth tokens and MCP get `403 member_session_required`. Removing it
+  deletes the row. `YUVA_AI=off` makes every AI endpoint answer `404` and stops the tests.
 
 ## Hosting for others later
 
@@ -6081,6 +6089,8 @@ they belong to no channel. (#136, migration 00095)
     they returned.
   - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
     lookup; everything after it is scoped by the workspace of the channel.
+  - AI agent (M55): the sweep of failing connections lists the workspaces whose key is due for a test;
+    everything after it is scoped by the workspace.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

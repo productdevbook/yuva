@@ -40,6 +40,7 @@ type Config struct {
 	SignupWorkspacesPerIP     int
 	SignupBlockedDomains      []string
 
+	AI     bool
 	AIStub bool
 
 	OperatorEmails []string
@@ -408,6 +409,9 @@ func Load(version string) (Config, error) {
 		c.SignupOpen = true
 	default:
 		return c, errors.New("YUVA_SIGNUP must be invite or open")
+	}
+	if c.AI, err = switchEnv("YUVA_AI", true); err != nil {
+		return c, err
 	}
 	if c.AIStub, err = boolEnv("YUVA_AI_STUB", false); err != nil {
 		return c, err

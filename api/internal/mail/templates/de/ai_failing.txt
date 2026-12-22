@@ -1,0 +1,9 @@
+Der KI-Agent von {{.Workspace}} steht still
+
+Der KI-Agent von {{.Workspace}} kann seinen Schlüssel für {{.Provider}} nicht verwenden und antwortet deshalb nicht. Nachrichten erreichen Ihr Team wie gewohnt.
+
+{{if eq .Error "credit"}}Das Konto bei {{.Provider}} hat kein Guthaben oder sein Ausgabenlimit erreicht. Laden Sie dort Guthaben auf oder erhöhen Sie das Limit.{{else if eq .Error "model"}}Der Schlüssel hat keinen Zugriff auf das Modell. Erlauben Sie es bei {{.Provider}} oder verbinden Sie einen anderen Schlüssel.{{else}}{{.Provider}} lehnt den Schlüssel ab. Ersetzen Sie ihn in den Einstellungen.{{end}}
+
+Yuva prüft den Schlüssel 3 Tage lang alle 30 Minuten und schaltet den KI-Agenten von selbst wieder ein, sobald er funktioniert. Danach prüfen Sie ihn in den Einstellungen.
+
+Einstellungen öffnen: {{.URL}}

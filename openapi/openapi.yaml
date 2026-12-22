@@ -655,6 +655,12 @@ tags:
       that its snooze ended, that it was assigned to their team, that it was rated `bad`, the replies that were not delivered and, with e-mail on for
       `followed_activity`, the replies and notes of others since they follow it, and links to it; at most one e-mail per conversation and member
       per hour. It goes to the person's sign-in address in their locale.
+  - name: ai
+    description: |
+      The AI agent works with a Claude or OpenAI key that the workspace connects itself; Yuva
+      supplies no model and the workspace pays the provider. A workspace has at most one connection.
+      Only owners and admins signed in to the panel connect, test or remove a key or change the
+      budget. `YUVA_AI=off` removes the feature: these endpoints answer `404`.
   - name: slack
     description: |
       A workspace connects Slack through OAuth v2 with the Slack app the server's operator
@@ -23210,6 +23216,164 @@ paths:
           $ref: "#/components/responses/Problem"
         "503":
           $ref: "#/components/responses/Problem"
+  /v1/ai:
+    get:
+      operationId: getAi
+      summary: The AI agent's connection
+      description: |
+        The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+        is never returned. Owners and admins signed in to the panel also get the key's last
+        characters, the monthly budget and the models' prices; agents, API keys and OAuth tokens
+        do not. Scope: `inboxes:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    patch:
+      operationId: updateAi
+      summary: Change the AI agent's monthly budget
+      description: |
+        What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+        calculation from the list prices. `409 ai_not_connected` without a connection. Owners and
+        admins with a member session; recorded as `ai.budget_changed`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiUpdate"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/connection:
+    put:
+      operationId: setAiConnection
+      summary: Connect Claude or OpenAI, or replace the key
+      description: |
+        Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+        leaves the present connection as it was. The test lists the models and asks the Economy
+        model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+        about a minute when the provider is slow. The other provider may replace the present one;
+        the monthly budget stays.
+
+        `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+        the Economy model, or it belongs to a whole Claude organization and needs
+        `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+        account has no credit or reached its spend limit. `502 ai_provider_error`: the provider did
+        not answer. Owners and admins with a member session; recorded as `ai.connected` or
+        `ai.key_replaced`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiConnectionInput"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "502":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteAiConnection
+      summary: Disconnect the AI provider
+      description: |
+        Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+        connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "204":
+          description: Disconnected.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/connection/test:
+    post:
+      operationId: testAiConnection
+      summary: Test the connected key
+      description: |
+        Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+        `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+        `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+        Owners and admins with a member session.
+      tags: [ai]
+      security:
+        - session: []
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+      responses:
+        "200":
+          description: The AI agent's connection.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ai"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "502":
+          $ref: "#/components/responses/Problem"
   /v1/slack:
     get:
       operationId: getSlack
@@ -26419,6 +26583,9 @@ components:
         - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
           when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
           parameters used, never their values. The target is the broadcast.
+        - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+          last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+          `to`, in US dollars a month. The target is the workspace.
 
         Details never make an action fail: when they would be too long, lists are replaced by
         `<name>_count` and `truncated` is `true`.
@@ -26531,7 +26698,11 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+        - ai.connected
+        - ai.key_replaced
+        - ai.disconnected
+        - ai.budget_changed
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookDisabled, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditConversationSplit, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditContactTagCreated, AuditContactTagDeleted, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported, AuditAiConnected, AuditAiKeyReplaced, AuditAiDisconnected, AuditAiBudgetChanged]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -52479,7 +52650,8 @@ components:
           type: string
           description: |
             `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-            on saved views: the filter parameter refused.
+            on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+            the key needs it.
           examples: [order_id]
         limit:
           $ref: "#/components/schemas/HostedLimit"
@@ -52512,6 +52684,175 @@ components:
             conversation's id.
         detail:
           type: string
+    Ai:
+      type: object
+      required: [providers]
+      properties:
+        connection:
+          $ref: "#/components/schemas/AiConnection"
+        providers:
+          type: array
+          description: The providers a workspace can connect, with the two models of each.
+          items:
+            $ref: "#/components/schemas/AiProviderModels"
+        prices_read_on:
+          type: string
+          format: date
+          description: The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+        monthly_budget_usd:
+          type: integer
+          format: int32
+          description: |
+            Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+            admins signed in to the panel.
+    AiProvider:
+      type: string
+      enum: [anthropic, openai]
+      x-enum-varnames: [AiProviderAnthropic, AiProviderOpenai]
+    AiRegion:
+      type: string
+      description: |
+        Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+        region and cost 10% more.
+      enum: [global, us, eu]
+      x-enum-varnames: [AiRegionGlobal, AiRegionUs, AiRegionEu]
+    AiModelChoice:
+      type: string
+      enum: [economy, stronger]
+      x-enum-varnames: [AiModelEconomy, AiModelStronger]
+    AiConnectionState:
+      type: string
+      enum: [ok, failing]
+      x-enum-varnames: [AiConnectionOk, AiConnectionFailing]
+    AiConnectionError:
+      type: string
+      description: |
+        - `key`: the provider refuses the key.
+        - `credit`: the account has no credit or reached its spend limit.
+        - `model`: the key has no access to the model.
+      enum: [key, credit, model]
+      x-enum-varnames: [AiConnectionErrorKey, AiConnectionErrorCredit, AiConnectionErrorModel]
+    AiConnection:
+      type: object
+      description: |
+        Absent when no key is connected. It is `failing` once the provider refuses the key, the
+        account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+        again every 30 minutes for 3 days; a test that passes makes it `ok`.
+      required: [provider, models, state, checked_at, connected_at]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        region:
+          $ref: "#/components/schemas/AiRegion"
+          description: Only for `openai`.
+        models:
+          type: array
+          description: The model choices the key could use at the last test that passed.
+          items:
+            $ref: "#/components/schemas/AiModelChoice"
+        state:
+          $ref: "#/components/schemas/AiConnectionState"
+        failing_since:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+        last_error:
+          $ref: "#/components/schemas/AiConnectionError"
+          description: Only while `failing`.
+        last_error_at:
+          type: string
+          format: date-time
+          description: Only while `failing`.
+        checked_at:
+          type: string
+          format: date-time
+          description: When the key was last tested, also when the provider did not answer.
+        connected_at:
+          type: string
+          format: date-time
+          description: When the present key was stored.
+        connected_by_member_id:
+          type: string
+          format: uuid
+          description: The member who stored the present key; absent once they left.
+        key_hint:
+          type: string
+          description: The key's last 4 characters. For owners and admins signed in to the panel.
+        provider_workspace_id:
+          type: string
+          description: |
+            The Claude workspace a key of a whole organization works in. For owners and admins signed
+            in to the panel.
+    AiProviderModels:
+      type: object
+      required: [provider, models]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        models:
+          type: array
+          items:
+            $ref: "#/components/schemas/AiModel"
+    AiModel:
+      type: object
+      required: [choice, id]
+      properties:
+        choice:
+          $ref: "#/components/schemas/AiModelChoice"
+        id:
+          type: string
+          description: The provider's name of the model.
+          examples: [claude-haiku-5-5]
+        prices:
+          $ref: "#/components/schemas/AiModelPrices"
+    AiModelPrices:
+      type: object
+      description: |
+        List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+      required: [input, cache_read, cache_write, output]
+      properties:
+        input:
+          type: number
+          format: double
+        cache_read:
+          type: number
+          format: double
+        cache_write:
+          type: number
+          format: double
+        output:
+          type: number
+          format: double
+    AiUpdate:
+      type: object
+      required: [monthly_budget_usd]
+      properties:
+        monthly_budget_usd:
+          type: integer
+          format: int32
+          minimum: 1
+          maximum: 10000
+    AiConnectionInput:
+      type: object
+      required: [provider, key]
+      properties:
+        provider:
+          $ref: "#/components/schemas/AiProvider"
+        key:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: An API key of the workspace's own account at the provider; not an admin key.
+        region:
+          $ref: "#/components/schemas/AiRegion"
+          description: Only for `openai`; `global` without it.
+        provider_workspace_id:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: |
+            Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+            organization.
     SlackConnection:
       type: object
       required: [available, connected, reply_command, redirect_url, events_url]

@@ -20,6 +20,7 @@ import (
 
 	"github.com/go-webauthn/webauthn/webauthn"
 
+	"github.com/productdevbook/yuva/api/internal/ai"
 	"github.com/productdevbook/yuva/api/internal/api"
 	"github.com/productdevbook/yuva/api/internal/awsses"
 	"github.com/productdevbook/yuva/api/internal/cfsaas"
@@ -291,6 +292,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger, args []stri
 		SMTPAllowPrivate: cfg.SMTPAllowPrivate,
 		Push:             api.PushSettings{Keys: pushKeys},
 		Slack:            api.SlackSettings{ClientID: cfg.SlackClientID, ClientSecret: cfg.SlackClientSecret, SigningSecret: cfg.SlackSigningSecret},
+		AI:               api.AISettings{Off: !cfg.AI, Provider: ai.New(cfg.AIStub)},
 		DisableMCP:       !cfg.MCP,
 		DisablePanel:     !cfg.Panel,
 		DisableWidget:    !cfg.Widget,
