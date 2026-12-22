@@ -276,6 +276,69 @@ func TestAIIndexArticles(t *testing.T) {
 	}
 }
 
+func TestAIForgetsTeamOnlyArticles(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ht := newHelpTeam(t, h, "en", "de")
+	h.connectAIRow(ht.ws, ai.OpenAI)
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{})
+	id, _ := ht.article(ht.owner, "en", "Refund limits", "Approve goldfish refunds by hand.")
+	ht.owner.expect(http.StatusCreated, "PUT", ht.path("/articles/"+id+"/translations/de"), map[string]any{"base_version": 0, "title": "Erstattung", "body": "Goldfish von Hand."})
+	ht.publish(ht.owner, id, "en")
+	ht.publish(ht.owner, id, "de")
+	hidden := ht.owner.expect(http.StatusCreated, "POST", ht.path("/articles"), map[string]any{
+		"locale": "en", "title": "Never told", "body": "The goldfish stays here.", "visibility": "internal",
+	}).str("id")
+	ht.publish(ht.owner, hidden, "en")
+	h.runAIIndex(ht.ws)
+	if n := ht.passages("true"); n != 2 || ht.passages("article_id = '"+hidden+"'") != 0 {
+		t.Fatalf("%d passages, %d of the team-only article", n, ht.passages("article_id = '"+hidden+"'"))
+	}
+	if whole, _ := ht.aiContext(false, "whole"); !strings.Contains(whole, "by hand") || strings.Contains(whole, "stays here") {
+		t.Fatalf("the whole text: %s", whole)
+	}
+
+	visibility := func(v string) {
+		t.Helper()
+		ht.owner.expect(http.StatusOK, "PATCH", ht.path("/articles/"+id), map[string]any{"visibility": v})
+	}
+	ws, inbox := uuid.MustParse(ht.ws), uuid.MustParse(ht.inbox)
+	forgotten := func(when string) {
+		t.Helper()
+		if ht.passages("true") != 0 {
+			t.Errorf("%s: %d passages", when, ht.passages("true"))
+		}
+		for _, teamToo := range []bool{false, true} {
+			if found, err := h.srv.FindAIPassages(context.Background(), ws, inbox, teamToo, "en", []string{"goldfish"}); err != nil || len(found) != 0 {
+				t.Errorf("%s: found %v, %v", when, found, err)
+			}
+		}
+	}
+	visibility("internal")
+	if ht.contexts() != 0 {
+		t.Error("the built text stays when an article becomes team-only")
+	}
+	forgotten("made team-only")
+	ht.owner.expect(http.StatusOK, "PUT", ht.path("/articles/"+id+"/translations/en"), map[string]any{"base_version": 1, "title": "Refund limits", "body": "Approve goldfish refunds twice."})
+	ht.publish(ht.owner, id, "en")
+	h.runAIIndex(ht.ws)
+	forgotten("published again")
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": false})
+	ht.owner.expect(http.StatusOK, "PATCH", ht.aiPath(""), map[string]any{"use_help_center": true})
+	h.runAIIndex(ht.ws)
+	forgotten("all articles read again")
+
+	visibility("public")
+	visibility("internal")
+	h.runAIIndex(ht.ws)
+	forgotten("hidden before it was read")
+	visibility("public")
+	h.runAIIndex(ht.ws)
+	if ht.passages("true") != 2 {
+		t.Errorf("%d passages of the article opened again", ht.passages("true"))
+	}
+}
+
 // connectAIRow stores a connection to provider that no test calls.
 func (h *harness) connectAIRow(ws, provider string) {
 	h.t.Helper()

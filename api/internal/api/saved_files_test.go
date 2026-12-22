@@ -523,3 +523,42 @@ func TestSavedFilesGoWithTheirOwner(t *testing.T) {
 		h.checkDeletesQueued(tm.ws, keys)
 	})
 }
+
+func TestRuleReplyWithFilesAndTagsWaitsForTheConversation(t *testing.T) {
+	h := privateHarness(t)
+	et := newEmailTeam(t, h, false)
+	path := cannedPath(et.owner, nil)
+	et.owner.savedFile(path, "prices.txt")
+	vip := et.newTag("vip")
+	rule := et.rule(et.owner, map[string]any{"name": "Prices", "trigger": "message_received", "actions": []map[string]any{
+		{"type": "send_reply", "canned_reply_id": strings.TrimPrefix(path, "/v1/canned-replies/")}, tagAction("add_contact_tags", vip)}})
+	conv := et.open(h, unique("customer")+"@example.net", "Prices?", map[string]string{"Authentication-Results": dmarcPass("example.net")})
+	ctx := t.Context()
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(context.Background()) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE id = $1 FOR UPDATE", conv); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	job := h.automationJobs(et.ws)[0]
+	go func() { done <- h.srv.RunAutomations(ctx, job) }()
+	waitBlocked(t, h, "%name: LockConversation :one%")
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	replies := byRule(messages(et.owner, conv), "message")
+	if len(replies) != 1 || !slices.Equal(filenames(replies[0]["attachments"], "filename"), []string{"prices.txt"}) {
+		t.Fatalf("replies %v", replies)
+	}
+	expectTags(t, tagsOf(et.owner, et.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("contact_id")), vip)
+	if runs := ruleRuns(et.owner, rule); len(runs) != 1 || runs[0]["outcome"] != "applied" {
+		t.Fatalf("runs %v", runs)
+	}
+	h.checkNoStrayCopies(et.ws)
+}

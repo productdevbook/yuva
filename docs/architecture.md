@@ -2196,7 +2196,6 @@ inline thread inside a product's own panel.
   default; both `false` to `app` channels; absent on an update keeps them, migration 00184), whether visitors may ask
   for a transcript by e-mail (`transcript`, on by default, absent on an update keeps it, migration 00201; clients see
   `true` only when an e-mail channel of the inbox can send, never on `app` channels), and what to ask
-  anonymous visitors for (`pre_chat` `{name, email, timing}`, each field `off`, `optional` or `required`, off by
   anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
   off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;

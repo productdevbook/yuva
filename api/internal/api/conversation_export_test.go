@@ -17,6 +17,7 @@ import (
 
 	"github.com/productdevbook/yuva/api/internal/api"
 	"github.com/productdevbook/yuva/api/internal/storage"
+	"github.com/productdevbook/yuva/api/internal/store"
 )
 
 const bulkExports = "/v1/conversation-exports"
@@ -599,5 +600,23 @@ func TestConversationExportTooLargeAndExpiry(t *testing.T) {
 	clean()
 	if n := h.count("SELECT count(*) FROM conversation_exports WHERE workspace_id = $1", tm.ws); n != 0 || h.stored(file) {
 		t.Fatalf("%d rows left after expiry, file %v", n, h.stored(file))
+	}
+}
+
+func TestConversationExportReadsNoPersonalMail(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	pm := et.personalMailbox(h)
+	conv := et.open(h, unique("mover")+"@example.org", "Hello", nil)
+	arg := store.ListMessagesToExportParams{WorkspaceID: uuid.MustParse(et.ws), ConversationID: uuid.MustParse(conv), Kinds: []string{"message"}, Lim: 10}
+	if rows, err := h.st.ListMessagesToExport(t.Context(), arg); err != nil || len(rows) != 1 {
+		t.Fatalf("%d messages, %v", len(rows), err)
+	}
+	if _, err := h.st.Pool.Exec(t.Context(), "UPDATE conversations SET inbox_id = $2, channel_id = NULL WHERE id = $1", conv, pm.inbox); err != nil {
+		t.Fatal(err)
+	}
+	if rows, err := h.st.ListMessagesToExport(t.Context(), arg); err != nil || len(rows) != 0 {
+		t.Fatalf("%d messages read from a personal mailbox, %v", len(rows), err)
 	}
 }
