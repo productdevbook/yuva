@@ -2559,6 +2559,10 @@ msgstr "ஒரு செய்தி சேர்க்கப்பட்டத�
 msgid "A message was removed from a thread"
 msgstr "உரையாடலிலிருந்து ஒரு செய்தி நீக்கப்பட்டது"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "மாதிரி ஒரு விலை, தேதி அல்லது தொலைபேசி எண்ணைத் தவறாகப் படிக்கலாம். யாராவது உரையைச் சரிபார்க்கும் வரை, அது வரைவுகளில் மட்டுமே பயன்படுத்தப்படும்."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "உங்கள் வாடிக்கையாளர்களுக்கு முன்பே ஒரு கண்காணிப்பு சிக்கலைக் கண்டறிந்து பக்கத்தை உங்களுக்காக மாற்றுகிறது."
@@ -2630,6 +2634,10 @@ msgstr "வாடிக்கையாளர்கள் சார்ந்த�
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "ஒரு பாஸ்கீ"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "ஒரு PDF-இல் அதிகபட்சம் 100 பக்கங்கள் இருக்கலாம்."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "டொமைனைச் சேர்"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "முனையைச் சேர்"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "கோப்பைச் சேர்"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4103,8 +4117,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "ஒரு இன்பாக்ஸில் அதிகபட்சம் {most} சேமித்த கேள்விகள் இருக்கலாம். முதலில் ஒன்றை நீக்குங்கள்."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "ஒரு இன்பாக்ஸில் அதிகபட்சம் {most} உரைகள் இருக்கலாம்."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "ஒரு இன்பாக்ஸில் அதிகபட்சம் {most} உரைகளும் கோப்புகளும் இருக்கலாம்."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5264,7 +5278,7 @@ msgstr "இணைப்பதற்கு முன்"
 msgid "Before you send"
 msgstr "அனுப்பும் முன்"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "படிக்கப்படுகிறது"
 
@@ -6098,6 +6112,11 @@ msgstr "நிறுவலைச் சரிபார்க்கவும்"
 msgid "Check the records"
 msgstr "பதிவுகளைச் சரிபார்க்கவும்"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "உரையைச் சரிபார்"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "இந்த உரையாடலில் இது எதை எழுதுகிறது, மாற்றுகிறது என்பதைச் சரிபார்க்கவும். நீங்கள் அனுப்பும் வரை எதுவும் அனுப்பப்படாது."
@@ -6119,6 +6138,7 @@ msgid "Checkboxes always show."
 msgstr "தேர்வுப்பெட்டிகள் எப்போதும் தெரியும்."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "சரிபார்க்கப்பட்டது"
 
@@ -6340,7 +6360,7 @@ msgstr "{date} அன்று கடிகாரங்கள் மாறுக
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6672,6 +6692,8 @@ msgstr "Claude அல்லது OpenAI-ஐ இணை"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7058,7 +7080,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "மீண்டும் இணைந்ததும் நகலெடுப்பு நின்ற இடத்திலிருந்து தொடரும்."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "செலவு"
@@ -7369,6 +7394,7 @@ msgstr "வாடிக்கையாளர்"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "வாடிக்கையாளர்கள்"
@@ -7385,7 +7411,7 @@ msgstr "வாடிக்கையாளர்கள் இதை இன்ன�
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "வாடிக்கையாளர்கள் எழுதியதைப் பெறுகிறார்கள், முதலில் யாரும் மதிப்பாய்வு செய்யாமல்."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "வாடிக்கையாளர்களிடம் சொல்லலாம்"
 
@@ -7421,6 +7447,10 @@ msgstr "பட்டியலில் இல்லாத மொழியைப�
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "வாடிக்கையாளர்கள் அரட்டை, ஆப் அல்லது மின்னஞ்சல் மூலம் எழுதுகிறார்கள்; மதிப்பீடு, ஒதுக்கீடு, SLA இங்கே செயல்படும்."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "வாடிக்கையாளர்கள், சரிபார்த்த பின்"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8354,6 +8384,7 @@ msgid "Down since {since}"
 msgstr "{since} முதல் செயலிழப்பு"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "பதிவிறக்கு"
@@ -8944,6 +8975,7 @@ msgstr "ஒரு பெயரை உள்ளிடவும்."
 msgid "Enter a size in MB, such as 10."
 msgstr "MB இல் அளவை உள்ளிடவும், எ.கா. 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "குறைந்தது 3 எழுத்துகள் கொண்ட தலைப்பை உள்ளிடவும்."
@@ -9346,6 +9378,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9465,6 +9498,10 @@ msgstr "பட்டியல் வாரியாகப் புள்ளி�
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "கோப்பு"
 
@@ -10200,6 +10237,10 @@ msgstr "{people} பேருக்குச் செல்லும்."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "வாடிக்கையாளருக்குச் செல்லும்"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "தொடர்ந்தால் உறுதிப்படுத்தியதை விட அதிகம் செலவாகலாம்."
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11789,7 +11830,7 @@ msgid "Keep everything"
 msgstr "அனைத்தையும் வைத்திரு"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "என்னுடையதை வைத்திரு"
 
@@ -11978,7 +12019,9 @@ msgstr "லேபிள்கள் உரையாடல்களைத் த�
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12663,7 +12706,7 @@ msgstr "மிக நீண்டது:"
 msgid "Look"
 msgstr "தோற்றம்"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "அவர்களின் பதிப்பைப் பார்"
 
@@ -15311,6 +15354,10 @@ msgstr "ஒரு நிமிடத்துக்குப் பிறகு�
 msgid "Not tracked"
 msgstr "கண்காணிக்கப்படாது"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "பயன்படுத்தப்படவில்லை"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15692,6 +15739,10 @@ msgstr "விதிகள் பட்டியலில் எண் {place} �
 msgid "Numbered list"
 msgstr "எண்ணிட்ட பட்டியல்"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "எண்கள், தேதிகள், முகவரிகள் குறிக்கப்பட்டுள்ளன. அவற்றை மூலக் கோப்புடன் ஒப்பிடுங்கள்."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15937,6 +15988,10 @@ msgstr "ஒவ்வொரு {every}-க்கும் ஓர் அஞ்ச�
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "அவற்றில் ஒன்று குப்பை அல்லது ஸ்பேமில் உள்ளது, அனுப்பப்படாத புதிய மின்னஞ்சல், அல்லது வேறு வகையைச் சேர்ந்தது. கருத்து கருத்துடன் மட்டுமே இணையும்."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "ஒரு பக்கத்தில் ஒரே முறையில் படிக்கக்கூடியதை விட அதிக உரை உள்ளது."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16668,6 +16723,7 @@ msgid "Origin"
 msgstr "மூலம்"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "அசல்"
@@ -16858,6 +16914,14 @@ msgstr "React, Next.js மற்றும் Nuxt க்கான தொகு�
 msgid "Page"
 msgstr "பக்கம்"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "பக்கம் {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "பக்கம் {number}-ஐக் காட்ட முடியவில்லை."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "அவர்கள் ஒப்புக்கொண்ட பக்கம் (விருப்பம்)"
@@ -16867,13 +16931,23 @@ msgstr "அவர்கள் ஒப்புக்கொண்ட பக்க�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "பக்கங்கள்"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "படிக்க மீதமுள்ள பக்கங்கள்"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "பழைய விசையை உட்பொதித்த பக்கங்கள், நீங்கள் துணுக்கைப் புதுப்பிக்கும் வரை அரட்டைகளைத் தொடங்க முடியாது. ஏற்கெனவே அரட்டையடிக்கும் பார்வையாளர்களின் அமர்வு தொடரும்."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "படிக்கப்பட்ட பக்கங்கள் வைத்திருக்கப்படும், அவற்றுக்கு மீண்டும் கட்டணம் இல்லை."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17065,6 +17139,10 @@ msgstr "{when} வரை இடைநிறுத்தப்பட்டது.
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "இடைநிறுத்தப்பட்டது. நீங்கள் தொடரும் வரை {from} இலிருந்து எதுவும் படிக்கப்படாது."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, உரை அல்லது HTML, {max} வரை."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17464,6 +17542,7 @@ msgid "Pick the file to import."
 msgstr "இறக்குமதி செய்ய கோப்பைத் தேர்ந்தெடுங்கள்."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "கோப்பைத் தேர்ந்தெடுங்கள், அல்லது இங்கே விடுங்கள்"
 
@@ -18245,6 +18324,10 @@ msgstr "உரையாடல்கள், செய்திகள், லே�
 msgid "Read help centers, collections and articles"
 msgstr "உதவி மையங்கள், தொகுப்புகள், கட்டுரைகளைப் படிக்கவும்"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "அதிகபட்சம் {most} செலவில் படி"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "அஞ்சல் பட்டியல்கள், சந்தாதாரர்கள், ஒப்புதல் பதிவுகளைப் படி"
@@ -18294,6 +18377,10 @@ msgstr "வழிகாட்டியைப் படியுங்கள்"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "பணியிடம், உறுப்பினர்கள், இன்பாக்ஸ்கள், சேனல்களைப் படி"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "இந்த PDF-ஐப் படிக்கவா?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18350,7 +18437,7 @@ msgstr "வாசிப்புகள், 30 நாட்கள்"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "தயார்"
 
@@ -18908,6 +18995,11 @@ msgstr "மீண்டும் திறக்கப்பட்டது"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "மாற்று"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "கோப்பை மாற்று"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21685,6 +21777,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "கடந்த 90 நாட்களில் அரட்டை சாளரத்தை ஏற்றிய தளங்கள், புதியது முதலில். நேரலையில் புதுப்பிக்கும்."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "அளவு"
@@ -21901,6 +21994,10 @@ msgstr "சில இணைப்புகள் https: க்குப் ப�
 msgid "Some of the values are not valid."
 msgstr "சில மதிப்புகள் சரியானவை அல்ல."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "சில பக்கங்களைப் படிக்க முடியவில்லை."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "கோப்பின் சில பகுதிகள் வரவில்லை. அவற்றை அனுப்ப அதே கோப்பை மீண்டும் தேர்ந்தெடுங்கள்."
@@ -21920,6 +22017,11 @@ msgstr "ஒருவர் ஏற்கனவே இங்கிருந்த�
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "யாரோ ஒரு முன்னனுப்புதலுக்குப் பதிலளிக்கிறார்"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "யாரோ இந்த உரையை மாற்றியுள்ளனர். மீண்டும் சரிபாருங்கள்."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21946,6 +22048,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "இதற்கிடையில் யாரோ இந்த உரையைச் சேமித்தனர்."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "நீங்கள் திருத்தும்போது யாரோ இந்த உரையைச் சேமித்தனர்."
@@ -22840,8 +22943,8 @@ msgstr "{sender}-க்கான குழு உறுப்பினர்"
 msgid "Team note"
 msgstr "குழுக் குறிப்பு"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "குழு மட்டும்"
 
@@ -22924,6 +23027,7 @@ msgstr "சோதனைகள் பணியிட உறுப்பினர�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23039,13 +23143,21 @@ msgstr "ஏஜென்ட் இந்த மொழியில் தானா
 msgid "The agent is working on it. This can take a minute."
 msgstr "ஏஜென்ட் செயல்படுகிறது. இதற்கு ஒரு நிமிடம் ஆகலாம்."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "உங்களுக்கு எழுதும் எவரிடமும் ஏஜென்ட் இதைச் சொல்லலாம்."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "ஏஜென்ட் அதன் உரையைப் பயன்படுத்தலாம். கோப்பு வாடிக்கையாளர்களுக்கு ஒருபோதும் அனுப்பப்படாது."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "ஏஜென்ட் உடனே இதைப் பயன்படுத்துவதை நிறுத்தும்."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "ஏஜென்ட் உடனே பழைய உரையைப் பயன்படுத்துவதை நிறுத்தும்."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23569,6 +23681,20 @@ msgstr "புலம் இந்த இன்பாக்ஸ்களின் 
 msgid "The file"
 msgstr "கோப்பு"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "கோப்பைப் படிக்க முடியவில்லை"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "கோப்பில் 400,000-க்கும் அதிகமான எழுத்துகள் கொண்ட உரை உள்ளது."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "கோப்பில் உரை இல்லை."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "கோப்பில் செய்திகள் இல்லை."
@@ -23584,6 +23710,15 @@ msgstr "கோப்பு {size}; இந்தச் சேவையகம் {
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "கோப்பு பழைய mboxo கோப்பு"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "கோப்பு படிக்கப்படுகிறது."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "கோப்பு சேதமடைந்துள்ளது அல்லது படிக்க முடியாது."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23602,7 +23737,13 @@ msgstr "கோப்பு 20 MB-ஐ விடப் பெரியது. ச�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "கோப்பு இந்தச் சேவையகம் ஒரு ஏற்றுமதிக் கோப்புக்கு ஏற்பதை விடப் பெரியது. ஏற்றுமதியைப் பிரியுங்கள், அல்லது சேவையக இயக்குநரிடம் கேளுங்கள்."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "கோப்பு பாதுகாக்கப்பட்டுள்ளது. பாதுகாப்பை நீக்கிவிட்டு மீண்டும் சேருங்கள்."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "கோப்பு மிகப் பெரியது."
@@ -24082,6 +24223,10 @@ msgstr "பழமையானது {0} முதல் காத்திரு
 msgid "The original changed after this translation was written."
 msgstr "இந்த மொழிபெயர்ப்பு எழுதப்பட்ட பிறகு மூலம் மாறிவிட்டது."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "மூலக் கோப்பைக் காட்ட முடியவில்லை. அதற்குப் பதிலாகப் பதிவிறக்குங்கள்."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "மற்ற இன்பாக்ஸுக்கு மின்னஞ்சல் சேனல் இல்லை; எனவே இந்த மின்னஞ்சல் உரையாடல் அங்கே நகர முடியாது. முதலில் அதற்கு மின்னஞ்சல் சேனலைச் சேருங்கள்."
@@ -24125,6 +24270,11 @@ msgstr "பக்கமோ சம்பவமோ பொதுவில் இல
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "பக்கம் இனி இந்த டொமைனில் பதிலளிக்காது. இந்தச் சேவையகத்தில் அதன் முகவரி தொடர்ந்து செயல்படும்."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF-இன் பக்கங்கள் {provider}-க்கு அனுப்பப்படும், அது அவற்றின் உரையை எழுதித் தரும்."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24241,6 +24391,7 @@ msgstr "வழங்குநர் மெதுவாகச் செல்ல�
 msgid "The provider declined to answer"
 msgstr "வழங்குநர் பதிலளிக்க மறுத்தார்"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "வழங்குநர் பதிலளிக்கவில்லை, அல்லது விசையில் அல்லது கணக்கில் சிக்கல் இருப்பதாகத் தெரிவிக்கிறார்."
@@ -24617,6 +24768,10 @@ msgstr "சோதனை இன்னும் நீங்கள் தேர்
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "சோதனை ஒரு படியில் நின்றது."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "உரை சரியாக உள்ளது"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25232,6 +25387,7 @@ msgstr "இந்த மின்னஞ்சல் முகவரி திர
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "இந்த உள்ளீடு திட்டமிடப்பட்டுள்ளது. வெளியிட அனுமதியுள்ள உறுப்பினர் அதைச் செய்வார்."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "இந்தக் கோப்பு வகை அனுமதிக்கப்படவில்லை."
@@ -25495,6 +25651,7 @@ msgid "This month’s budget is spent"
 msgstr "இந்த மாத பட்ஜெட் தீர்ந்துவிட்டது"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "இந்த மாத பட்ஜெட் தீர்ந்துவிட்டது. தொடர அதை உயர்த்துங்கள்."
@@ -25834,6 +25991,7 @@ msgstr "காலக்கெடு"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25868,6 +26026,10 @@ msgstr "<0>{cap} க்கும் குறைவான</0> திறந்த
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "யாரையும் சந்தா செய்யாமல் வாடிக்கையாளர் பட்டியலைக் கொண்டு வர."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "சரிபார்க்க வேண்டும்"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26027,6 +26189,7 @@ msgstr "இந்தச் சேவையகத்துக்கு இந்�
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "மீண்டும் முயல்"
@@ -26570,6 +26733,11 @@ msgstr "இயங்குகிறது"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "{max} மற்றும் 100,000 வரிசைகள் வரை, தலைப்பு வரிசையுடன். துருக்கிய அல்லது மேற்கத்திய குறியாக்கங்களில் Excel கோப்புகளும் காற்புள்ளி, அரைப்புள்ளி அல்லது தாவலால் பிரிக்கப்பட்ட நெடுவரிசைகளும் இருப்பது போலவே படிக்கப்படும்."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "{most} வரை"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "100 எழுத்துகள் வரை."
@@ -26661,6 +26829,7 @@ msgid "Upload logo"
 msgstr "லோகோவைப் பதிவேற்று"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name}-இன் பதிவேற்றம்"
@@ -26857,7 +27026,7 @@ msgid "Use the usual choice"
 msgstr "வழக்கமான தேர்வைப் பயன்படுத்து"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "அவர்களின் பதிப்பைப் பயன்படுத்து"
 
@@ -26877,7 +27046,7 @@ msgstr "உறுப்பினர் இல்லாமல் இந்தக�
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "ஒதுக்கீடு மற்றும் வடிகட்டிகளில் பயன்படுத்தப்படும்; விளக்கம் குழுப் பட்டியலில் பெயரின் கீழ் தெரியும்."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "ஒரு உறுப்பினர் முதலில் படிக்கும் வரைவுகளில் மட்டுமே பயன்படுத்தப்படும்."
 
@@ -27948,8 +28117,10 @@ msgstr "உரையாடலுக்குப் பொறுப்பாள�
 msgid "Who is it for?"
 msgstr "இது யாருக்கு?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "யாரிடம் சொல்லலாம்"
 

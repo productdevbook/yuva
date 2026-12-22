@@ -2559,6 +2559,10 @@ msgstr "新增了訊息時"
 msgid "A message was removed from a thread"
 msgstr "一則訊息已從對話中移除"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "模型可能會讀錯價格、日期或電話號碼。在有人檢查文字之前，它僅用於草稿。"
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "監控會比客戶更早發現問題,並自動更新頁面。"
@@ -2630,6 +2634,10 @@ msgstr "客戶所依賴的產品組成部分。"
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "通行金鑰"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF 最多可以有 100 頁。"
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "新增網域"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "新增端點"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "新增檔案"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4103,8 +4117,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "一個收件匣最多可以有 {most} 個已儲存的問題。請先刪除一個。"
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "一個收件匣最多可以有 {most} 則文字。"
+msgid "An inbox can have at most {most} texts and files."
+msgstr "一個收件匣最多可以有 {most} 則文字和檔案。"
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5264,7 +5278,7 @@ msgstr "連線之前"
 msgid "Before you send"
 msgstr "傳送前"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "讀取中"
 
@@ -6098,6 +6112,11 @@ msgstr "檢查安裝"
 msgid "Check the records"
 msgstr "檢查記錄"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "檢查文字"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "檢查它在此對話中寫入和更改的內容。在你傳送之前不會發出任何內容。"
@@ -6119,6 +6138,7 @@ msgid "Checkboxes always show."
 msgstr "核取方塊始終顯示。"
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "已檢查"
 
@@ -6340,7 +6360,7 @@ msgstr "時鐘將於 {date} 調整；寄送時段仍為當地時間 {start}–{e
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6672,6 +6692,8 @@ msgstr "連接 Claude 或 OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7058,7 +7080,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "重新連線後，複製會從停止處繼續。"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "費用"
@@ -7369,6 +7394,7 @@ msgstr "客戶"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "客戶"
@@ -7385,7 +7411,7 @@ msgstr "客戶暫時看不到。"
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "客戶收到的就是他們所寫的內容，無人事先稽核。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "可以告訴客戶"
 
@@ -7421,6 +7447,10 @@ msgstr "語言不在清單中的客戶會看到上面的文字。"
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "客戶透過聊天、App 或郵件來信；評分、指派與 SLA 在這裡運作。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "客戶（檢查後）"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8354,6 +8384,7 @@ msgid "Down since {since}"
 msgstr "自 {since} 起停擺"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "下載"
@@ -8944,6 +8975,7 @@ msgstr "請輸入名稱。"
 msgid "Enter a size in MB, such as 10."
 msgstr "請輸入以 MB 為單位的大小，例如 10。"
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "請輸入至少 3 個字元的標題。"
@@ -9346,6 +9378,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9465,6 +9498,10 @@ msgstr "依列表統計"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "檔案"
 
@@ -10200,6 +10237,10 @@ msgstr "將寄給 {people} 人。"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "傳送給客戶"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "繼續讀取的費用可能超過已確認的金額。"
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11789,7 +11830,7 @@ msgid "Keep everything"
 msgstr "全部保留"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "保留我的版本"
 
@@ -11978,7 +12019,9 @@ msgstr "標籤按主題整理對話；規則、回覆時間和報告可按其篩
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12663,7 +12706,7 @@ msgstr "最長:"
 msgid "Look"
 msgstr "外觀"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "查看對方的版本"
 
@@ -15311,6 +15354,10 @@ msgstr "一分鐘後還沒收到?請檢視垃圾郵件資料夾,或在下面重�
 msgid "Not tracked"
 msgstr "不追蹤"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "不使用"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15692,6 +15739,10 @@ msgstr "在規則列表中排第 {place} · {when}更改"
 msgid "Numbered list"
 msgstr "編號清單"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "數字、日期和地址已標示。請與原件對照。"
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15937,6 +15988,10 @@ msgstr "每 {every} 一封郵件"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "其中一個在垃圾桶或垃圾郵件中、是未傳送的新郵件，或屬於其他型別。反饋只能與反饋合併。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "有一頁的文字超出一次可讀取的量。"
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16668,6 +16723,7 @@ msgid "Origin"
 msgstr "來源"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "原件"
@@ -16858,6 +16914,14 @@ msgstr "適用於 React、Next.js 和 Nuxt 的軟體包：<0>npm install useyuva
 msgid "Page"
 msgstr "頁面"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "第 {number} 頁"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "無法顯示第 {number} 頁。"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "他們同意時所在的頁面(可選)"
@@ -16867,13 +16931,23 @@ msgstr "他們同意時所在的頁面(可選)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "頁面"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "待讀取的頁數"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "嵌入了舊金鑰的頁面在你更新程式碼片段之前無法再開始聊天。正在聊天的訪客保留其會話。"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "已讀取的頁面會保留，不會再次收費。"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17065,6 +17139,10 @@ msgstr "已暫停至{when}。你的動態仍會更新；在此之前不會推送
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "已暫停。恢復之前不會從 {from} 讀取任何內容。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF、Word (.docx)、Markdown、文字或 HTML，最大 {max}。"
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17464,6 +17542,7 @@ msgid "Pick the file to import."
 msgstr "請選擇要匯入的檔案。"
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "選擇檔案,或拖到這裡"
 
@@ -18245,6 +18324,10 @@ msgstr "讀取對話、訊息、標籤和快捷回覆"
 msgid "Read help centers, collections and articles"
 msgstr "讀取說明中心、合集和文章"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "讀取，最多 {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "讀取郵件列表、訂閱者和同意記錄"
@@ -18294,6 +18377,10 @@ msgstr "閱讀指南"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "讀取工作區、成員、收件匣和頻道"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "要讀取此 PDF 嗎？"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18350,7 +18437,7 @@ msgstr "閱讀量，30 天"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "就緒"
 
@@ -18908,6 +18995,11 @@ msgstr "已重新開啟"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "替換"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "取代檔案"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21685,6 +21777,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "最近 90 天載入過聊天視窗的站點，最新的在前。即時更新。"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "大小"
@@ -21901,6 +21994,10 @@ msgstr "有些連結使用 http: 而不是 https:。"
 msgid "Some of the values are not valid."
 msgstr "有些值無效。"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "部分頁面無法讀取。"
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "檔案的某些部分沒有送達。請再次選擇同一個檔案來傳送它們。"
@@ -21920,6 +22017,11 @@ msgstr "已有人在這裡退訂此郵寄清單。"
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "有人回覆了轉寄"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "有人變更了這段文字。請重新檢查。"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21946,6 +22048,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "在此期間有人儲存了這段文字。"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "你編輯時有人儲存了這段文字。"
@@ -22840,8 +22943,8 @@ msgstr "{sender} 的團隊成員"
 msgid "Team note"
 msgstr "團隊備註"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "僅限團隊"
 
@@ -22924,6 +23027,7 @@ msgstr "測試只會發給工作區成員,一次最多五人,主題前會加上 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23039,13 +23143,21 @@ msgstr "代理不會自動用這種語言回答。"
 msgid "The agent is working on it. This can take a minute."
 msgstr "代理正在處理。這可能需要一分鐘。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "代理可能會向任何聯絡你的人複述它。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "代理可以使用其文字。檔案本身絕不會傳送給客戶。"
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "代理會立即停止使用它。"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "代理會立即停止使用舊文字。"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23569,6 +23681,20 @@ msgstr "該欄位僅在這些收件箱的對話中顯示並阻止關閉；留空
 msgid "The file"
 msgstr "檔案"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "無法讀取檔案"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "檔案的文字超過 400,000 個字元。"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "檔案中沒有文字。"
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "檔案中沒有訊息。"
@@ -23584,6 +23710,15 @@ msgstr "檔案為 {size};此伺服器接受最大 {max} 的匯出檔案。請拆
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "檔案是較舊的 mboxo 格式"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "正在讀取檔案。"
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "檔案已損毀或無法讀取。"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23602,7 +23737,13 @@ msgstr "檔案大於 20 MB。請拆分成更小的檔案。"
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "檔案大於此伺服器接受的單個匯出檔案大小。請拆分匯出,或聯絡伺服器維運人員。"
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "檔案受保護。請解除保護後重新新增。"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "檔案太大。"
@@ -24082,6 +24223,10 @@ msgstr "最早的從 {0} 起一直在等待：“{1}”。"
 msgid "The original changed after this translation was written."
 msgstr "此翻譯撰寫後,原文已變更。"
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "無法顯示原件。請改為下載。"
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "另一個收件匣沒有郵件頻道,因此此郵件對話無法移到那裡。請先為它新增郵件頻道。"
@@ -24125,6 +24270,11 @@ msgstr "頁面或事件未公開"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "頁面將不再在此網域上回應。它在此伺服器上的位址仍可使用。"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF 的頁面會傳送給 {provider}，由其寫出文字。"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24241,6 +24391,7 @@ msgstr "供應商要求放慢速度"
 msgid "The provider declined to answer"
 msgstr "供應商拒絕回答"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "供應商沒有回應，或回報金鑰或帳號有問題。"
@@ -24617,6 +24768,10 @@ msgstr "測試仍然只會發給你選擇的成員,絕不會發給聯絡人。"
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "測試在某一步停止了。"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "文字正確"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25232,6 +25387,7 @@ msgstr "此電子郵件地址已退回或投訴,因此回覆未傳送。請在�
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "此項目已設為排程發佈,由有發佈權限的成員完成。"
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "不允許此檔案類型。"
@@ -25495,6 +25651,7 @@ msgid "This month’s budget is spent"
 msgstr "本月預算已用完"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "本月預算已用完。提高預算即可繼續。"
@@ -25834,6 +25991,7 @@ msgstr "逾時"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25868,6 +26026,10 @@ msgstr "分配給未處理對話<0>少於 {cap} 個</0>的成員。"
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "匯入客戶列表而不讓任何人訂閱。"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "待檢查"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26027,6 +26189,7 @@ msgstr "為此伺服器信任此證書。僅當它是你自己的伺服器且指
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "重試"
@@ -26570,6 +26733,11 @@ msgstr "正常運作"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "最多 {max} 和 100,000 行,帶標題行。土耳其語或西歐編碼的 Excel 檔案,以及用逗號、分號或製表符分隔的列,會按原樣讀取。"
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "最多 {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "最多 100 個字元。"
@@ -26661,6 +26829,7 @@ msgid "Upload logo"
 msgstr "上傳徽標"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "上傳 {name}"
@@ -26857,7 +27026,7 @@ msgid "Use the usual choice"
 msgstr "使用常用選項"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "使用對方的版本"
 
@@ -26877,7 +27046,7 @@ msgstr "用於交給此團隊但未指定成員的對話。只考慮團隊成員
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "用於分配和篩選；描述顯示在團隊列表中名稱的下方。"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "僅用於成員先行閱讀的草稿。"
 
@@ -27948,8 +28117,10 @@ msgstr "當對話既沒有負責人也沒有團隊時，目標即將到期或已
 msgid "Who is it for?"
 msgstr "它面向誰?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "可以告訴誰"
 

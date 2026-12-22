@@ -126,6 +126,10 @@ msgstr "পাঠকরা যে শব্দ ব্যবহার করে�
 msgid "Address"
 msgstr "ঠিকানা"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI এজেন্ট"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "সহায়তা কেন্দ্র তৈরি করুন"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "প্রকাশের পরে গ্রাহকরা এটি পাবলিক পেজে, উইজেটে ও আপনার অ্যাপে খুঁজে পান।"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "এতে কী আছে তা গ্রাহকদের বলা যাবে, লিংক ছাড়া।"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "এতে কী আছে তা গ্রাহকদের বলা যাবে।"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "গ্রাহকরা আর এই নিবন্ধটি দেখতে পাবেন না।"
@@ -379,6 +391,10 @@ msgstr "বিবরণ"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "পার্থক্য"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "ব্যবহার করবেন না"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "সব অনুবাদ, তাদের সংশোধন ও কা
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "সবাই"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "যে কেউ আপনাকে লিখলে তাঁকে এই নিবন্ধে কী আছে তা বলা যেতে পারে।"
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "মাত্র {0} পাঠক এটি সহায়ক মনে 
 msgid "Only for your team?"
 msgstr "শুধু আপনার টিমের জন্য?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "শুধু যে সদস্যরা প্রকাশ করতে পারেন তাঁরাই এটি বদলাতে পারেন।"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "যে সহকর্মীরা এই ইনবক্স দেখেন শুধু তাঁরাই এটি পড়েন। এটি গ্রাহককে পাঠানো যায় না।"
@@ -1003,6 +1027,14 @@ msgstr "টিম"
 msgid "Team only"
 msgstr "শুধু টিম"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "গ্রাহকদের বলুন"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "এজেন্ট এই নিবন্ধটি জানে না।"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "ড্রাফট প্রকাশিত কপির মতোই।"
@@ -1088,6 +1120,14 @@ msgstr "শিরোনামহীন"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "আপডেট হয়েছে"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "ব্যবহার করুন"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "শুধু সেই ড্রাফটে ব্যবহার হয় যা আগে একজন সদস্য পড়েন।"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

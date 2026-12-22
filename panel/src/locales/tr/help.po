@@ -126,6 +126,10 @@ msgstr "Okurların kullandığı kelimeleri makalenin arama kelimelerine eklemek
 msgid "Address"
 msgstr "Adres"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Yapay zekâ temsilcisi"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Yardım merkezi oluştur"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Yayınlandığında müşteriler onu herkese açık sayfada, widget’ta ve uygulamanızda bulur."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "İçeriği müşterilere söylenebilir, ama bağlantısı verilmez."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "İçeriği müşterilere söylenebilir."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Müşteriler bu makaleyi artık görmeyecek."
@@ -379,6 +391,10 @@ msgstr "Açıklama"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Farklar"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Kullanma"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Tüm çeviriler, revizyonları ve sayaçları silinir."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Herkes"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Size yazan herkese bu makalede yazanlar söylenebilir."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Okurların yalnızca {0} kadarı yararlı buldu. Okurlar makaleyi okuduk
 msgid "Only for your team?"
 msgstr "Yalnızca ekibiniz için mi?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Bunu yalnızca yayımlama yetkisi olan üyeler değiştirebilir."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Yalnızca bu gelen kutusunu gören ekip arkadaşlarınız okur. Müşteriye gönderilemez."
@@ -1003,6 +1027,14 @@ msgstr "Ekip"
 msgid "Team only"
 msgstr "Yalnızca ekip"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Müşterilere söyle"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Temsilci bu makaleyi bilmez."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Taslak yayındaki kopyayla aynı."
@@ -1088,6 +1120,14 @@ msgstr "Başlıksız"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Son güncelleme"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Kullan"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Yalnızca önce bir üyenin okuduğu taslaklarda kullanılır."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

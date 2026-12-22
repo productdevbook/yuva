@@ -126,6 +126,10 @@ msgstr "Att lägga till de ord läsare använder i en artikels sökord hjälper 
 msgid "Address"
 msgstr "Adress"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI-agent"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Skapa hjälpcenter"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Kunder hittar den på den offentliga sidan, i widgeten och i din app när den är publicerad."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Kunder får veta vad som står i den, utan en länk."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Kunder får veta vad som står i den."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Kunder kommer inte längre att se den här artikeln."
@@ -379,6 +391,10 @@ msgstr "Beskrivning"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Skillnader"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Använd inte"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Alla översättningar, deras revisioner och räknare raderas."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Alla"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Alla som skriver till er får veta vad som står i den här artikeln."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Bara {0} av läsarna tyckte den var till hjälp. Läsare skrev till dig 
 msgid "Only for your team?"
 msgstr "Bara för ditt team?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Bara medlemmar som får publicera kan ändra detta."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Bara teammedlemmar som ser den här brevlådan läser den. Den kan inte skickas till en kund."
@@ -1003,6 +1027,14 @@ msgstr "Team"
 msgid "Team only"
 msgstr "Bara teamet"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Berätta för kunder"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Agenten känner inte till den här artikeln."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Utkastet är detsamma som den publicerade kopian."
@@ -1088,6 +1120,14 @@ msgstr "Utan titel"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Uppdaterad"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Använd"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Används bara i utkast som en medlem läser först."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

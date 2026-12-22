@@ -11,7 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useMessages } from "@/features/conversation/queries"
 import { useHelpCenters } from "@/features/help/centerQueries"
 import { articleTitle } from "@/features/help/text"
-import { useAiDocuments, useAiQuestionMutations, useInboxAi, usePublicArticles } from "@/features/settings/ai/queries"
+import { toldOfArticle } from "@/features/settings/ai/changes"
+import { useAiDocuments, useAiQuestionMutations, useInboxAi, useCenterArticles } from "@/features/settings/ai/queries"
 import {
   isArticle,
   newQuestion,
@@ -72,7 +73,7 @@ function Sources({
   const center = centers.data?.find((c) => c.inbox_id === inboxId)
   const reads = !!agent.data?.use_help_center
   const documents = useAiDocuments(inboxId)
-  const articles = usePublicArticles(center?.id ?? "", reads)
+  const articles = useCenterArticles(center?.id ?? "", reads)
   const { hasNextPage, isFetchingNextPage, isFetchNextPageError, fetchNextPage } = articles
   useEffect(() => {
     if (hasNextPage && !isFetchingNextPage && !isFetchNextPageError) void fetchNextPage()
@@ -88,6 +89,7 @@ function Sources({
   for (const d of documents.data) if (d.audience === "customers") titles.set(`document:${d.id}`, d.title)
   if (center && reads)
     for (const a of articles.data?.pages.flatMap((p) => p.items) ?? []) {
+      if (toldOfArticle(a) !== "customers") continue
       const locales = a.translations.filter((x) => x.published_at).map((x) => x.locale)
       if (locales.length === 0) continue
       const first = locales.includes(center.default_locale) ? center.default_locale : locales[0]

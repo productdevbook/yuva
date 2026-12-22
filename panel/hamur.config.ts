@@ -10,6 +10,7 @@ import chunks from "./modules/chunks"
 import dist from "./modules/dist"
 import emojibase from "./modules/emojibase"
 import lingui from "./modules/lingui"
+import pdfjs from "./modules/pdfjs"
 
 const server = "http://127.0.0.1:8809"
 const proxied = [
@@ -34,7 +35,7 @@ export default defineConfig(({ dev }) => ({
   framework: "react",
   preset: "static",
   ssr: false,
-  use: [alias(), chunks(), lingui(), emojibase(), tailwind(), fonts({ priority: ["npm"] }), pwa(), dist()],
+  use: [alias(), chunks(), lingui(), emojibase(), pdfjs(), tailwind(), fonts({ priority: ["npm"] }), pwa(), dist()],
   app: {
     rootId: "root",
     caseSensitive: false,
@@ -77,7 +78,7 @@ export default defineConfig(({ dev }) => ({
       ],
     },
   },
-  serviceWorker: { register: false, exclude: lazyCatalogs },
+  serviceWorker: { register: false, exclude: [...lazyCatalogs, "src/features/settings/ai/{Original.tsx,pdf.ts}"] },
   build: { minChunkSize: 32768 },
   devServer: { port: 5173 },
   ...(dev ? { routeRules: Object.fromEntries(proxied.map((path) => [path, { proxy: server + path }])) } : {}),

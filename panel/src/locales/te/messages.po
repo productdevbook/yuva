@@ -2559,6 +2559,10 @@ msgstr "సందేశం జోడించబడింది"
 msgid "A message was removed from a thread"
 msgstr "సంభాషణ నుండి ఒక సందేశం తొలగించబడింది"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "మోడల్ ఒక ధర, తేదీ లేదా ఫోన్ నంబర్‌ను తప్పుగా చదవవచ్చు. ఎవరైనా టెక్స్ట్‌ను సరిచూసే వరకు, అది డ్రాఫ్ట్‌లలో మాత్రమే వాడబడుతుంది."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "మానిటర్ మీ కస్టమర్ల కంటే ముందే సమస్యను గుర్తించి, మీ కోసం పేజీని మారుస్తుంది."
@@ -2630,6 +2634,10 @@ msgstr "కస్టమర్లు ఆధారపడే మీ ఉత్పత
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "ఒక పాస్‌కీ"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "ఒక PDFలో గరిష్ఠంగా 100 పేజీలు ఉండవచ్చు."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "డొమైన్ జోడించండి"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "ఎండ్‌పాయింట్‌ను జోడించండి"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "ఫైల్ జోడించండి"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4103,8 +4117,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "ఒక ఇన్‌బాక్స్‌లో గరిష్ఠంగా {most} సేవ్ చేసిన ప్రశ్నలు ఉండవచ్చు. ముందుగా ఒకదాన్ని తొలగించండి."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "ఒక ఇన్‌బాక్స్‌లో గరిష్ఠంగా {most} టెక్స్ట్‌లు ఉండవచ్చు."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "ఒక ఇన్‌బాక్స్‌లో గరిష్ఠంగా {most} టెక్స్ట్‌లు, ఫైల్‌లు ఉండవచ్చు."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5264,7 +5278,7 @@ msgstr "మీరు కనెక్ట్ చేసే ముందు"
 msgid "Before you send"
 msgstr "పంపే ముందు"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "చదవబడుతోంది"
 
@@ -6098,6 +6112,11 @@ msgstr "ఇన్‌స్టాలేషన్‌ను తనిఖీ చే�
 msgid "Check the records"
 msgstr "రికార్డ్‌లను తనిఖీ చేయండి"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "టెక్స్ట్ సరిచూడండి"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "ఈ సంభాషణలో అది ఏమి రాస్తుందో మరియు మారుస్తుందో తనిఖీ చేయండి. మీరు పంపే వరకు ఏదీ పంపబడదు."
@@ -6119,6 +6138,7 @@ msgid "Checkboxes always show."
 msgstr "చెక్‌బాక్స్‌లు ఎల్లప్పుడూ కనిపిస్తాయి."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "తనిఖీ చేయబడింది"
 
@@ -6340,7 +6360,7 @@ msgstr "{date} న గడియారాలు మారతాయి; సమయ�
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6672,6 +6692,8 @@ msgstr "Claude లేదా OpenAI కనెక్ట్ చేయండి"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7058,7 +7080,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "మళ్లీ కనెక్ట్ అయినప్పుడు కాపీ ఆగిన చోటి నుండి కొనసాగుతుంది."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "ఖర్చు"
@@ -7369,6 +7394,7 @@ msgstr "కస్టమర్"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "కస్టమర్‌లు"
@@ -7385,7 +7411,7 @@ msgstr "కస్టమర్లు దీన్ని ఇంకా చూడల
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "కస్టమర్‌లకు వారు రాసినదే అందుతుంది, ముందుగా ఎవరూ సమీక్షించరు."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "కస్టమర్‌లకు చెప్పవచ్చు"
 
@@ -7421,6 +7447,10 @@ msgstr "జాబితాలో లేని భాష గల కస్టమ�
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "కస్టమర్లు చాట్, యాప్ లేదా ఈ-మెయిల్ ద్వారా రాస్తారు; రేటింగ్‌లు, కేటాయింపు, SLA ఇక్కడ పనిచేస్తాయి."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "కస్టమర్‌లు, సరిచూసిన తర్వాత"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8354,6 +8384,7 @@ msgid "Down since {since}"
 msgstr "{since} నుండి నిలిచిపోయింది"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "డౌన్‌లోడ్"
@@ -8944,6 +8975,7 @@ msgstr "పేరు నమోదు చేయండి."
 msgid "Enter a size in MB, such as 10."
 msgstr "MBలో పరిమాణాన్ని నమోదు చేయండి, ఉదా. 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "కనీసం 3 అక్షరాల శీర్షిక నమోదు చేయండి."
@@ -9346,6 +9378,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9465,6 +9498,10 @@ msgstr "జాబితా వారీగా గణాంకాలు"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "ఫైల్"
 
@@ -10200,6 +10237,10 @@ msgstr "{people} మందికి వెళ్తుంది."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "కస్టమర్‌కు వెళ్తుంది"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "కొనసాగిస్తే నిర్ధారించిన దానికంటే ఎక్కువ ఖర్చు కావచ్చు."
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11789,7 +11830,7 @@ msgid "Keep everything"
 msgstr "అన్నీ ఉంచు"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "నాదాన్ని ఉంచండి"
 
@@ -11978,7 +12019,9 @@ msgstr "లేబుల్‌లు సంభాషణలను అంశం వ
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12663,7 +12706,7 @@ msgstr "అత్యధికం:"
 msgid "Look"
 msgstr "రూపం"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "వారి వెర్షన్‌ను చూడండి"
 
@@ -15311,6 +15354,10 @@ msgstr "ఒక నిమిషం తర్వాత కూడా రాలే�
 msgid "Not tracked"
 msgstr "ట్రాక్ చేయబడదు"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "వాడటం లేదు"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15692,6 +15739,10 @@ msgstr "నియమాల జాబితాలో సంఖ్య {place} · {
 msgid "Numbered list"
 msgstr "సంఖ్యల జాబితా"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "సంఖ్యలు, తేదీలు, చిరునామాలు గుర్తించబడ్డాయి. వాటిని అసలు ఫైల్‌తో పోల్చండి."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15937,6 +15988,10 @@ msgstr "ప్రతి {every} కు ఒక మెయిల్"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "వాటిలో ఒకటి ట్రాష్ లేదా స్పామ్‌లో ఉంది, పంపని కొత్త ఇ-మెయిల్, లేదా వేరే రకానికి చెందినది. ఫీడ్‌బ్యాక్ ఫీడ్‌బ్యాక్‌తో మాత్రమే విలీనమవుతుంది."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "ఒక పేజీలో ఒకేసారి చదవగలిగిన దానికంటే ఎక్కువ టెక్స్ట్ ఉంది."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16668,6 +16723,7 @@ msgid "Origin"
 msgstr "మూలం"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "అసలు"
@@ -16858,6 +16914,14 @@ msgstr "React, Next.js మరియు Nuxt కోసం ప్యాకేజ�
 msgid "Page"
 msgstr "పేజీ"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "పేజీ {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "పేజీ {number}ని చూపలేకపోయాం."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "వారు అంగీకరించిన పేజీ (ఐచ్ఛికం)"
@@ -16867,13 +16931,23 @@ msgstr "వారు అంగీకరించిన పేజీ (ఐచ్�
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "పేజీలు"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "చదవాల్సిన మిగిలిన పేజీలు"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "పాత కీని ఎంబెడ్ చేసిన పేజీలు, మీరు స్నిప్పెట్‌ను అప్‌డేట్ చేసే వరకు చాట్‌లను ప్రారంభించలేవు. ఇప్పటికే చాట్ చేస్తున్న సందర్శకుల సెషన్ కొనసాగుతుంది."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "చదివిన పేజీలు ఉంచబడతాయి, వాటికి మళ్లీ చెల్లించాల్సిన అవసరం లేదు."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17065,6 +17139,10 @@ msgstr "{when} వరకు పాజ్ చేయబడింది. మీ ఫ
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "పాజ్ చేయబడింది. మీరు కొనసాగించే వరకు {from} నుండి ఏదీ చదవబడదు."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, టెక్స్ట్ లేదా HTML, {max} వరకు."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17464,6 +17542,7 @@ msgid "Pick the file to import."
 msgstr "దిగుమతి చేయాల్సిన ఫైల్‌ను ఎంచుకోండి."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "ఫైల్‌ను ఎంచుకోండి, లేదా ఇక్కడ వదలండి"
 
@@ -18245,6 +18324,10 @@ msgstr "సంభాషణలు, సందేశాలు, లేబుల్�
 msgid "Read help centers, collections and articles"
 msgstr "సహాయ కేంద్రాలు, సేకరణలు, వ్యాసాలను చదవండి"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "గరిష్ఠంగా {most}తో చదవండి"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "మెయిలింగ్ లిస్ట్‌లు, సబ్‌స్క్రైబర్‌లు మరియు సమ్మతి రికార్డ్‌లను చదవండి"
@@ -18294,6 +18377,10 @@ msgstr "గైడ్ చదవండి"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "వర్క్‌స్పేస్, సభ్యులు, ఇన్‌బాక్స్‌లు మరియు ఛానెల్‌లను చదవండి"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "ఈ PDFను చదవాలా?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18350,7 +18437,7 @@ msgstr "రీడ్‌లు, 30 రోజులు"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "సిద్ధంగా ఉంది"
 
@@ -18908,6 +18995,11 @@ msgstr "మళ్లీ తెరవబడింది"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "భర్తీ చేయండి"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "ఫైల్‌ను మార్చండి"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21685,6 +21777,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "గత 90 రోజుల్లో చాట్ విండోను లోడ్ చేసిన సైట్‌లు, కొత్తది ముందు. లైవ్‌గా అప్‌డేట్ అవుతుంది."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "పరిమాణం"
@@ -21901,6 +21994,10 @@ msgstr "కొన్ని లింక్‌లు https: కు బదుల�
 msgid "Some of the values are not valid."
 msgstr "కొన్ని విలువలు చెల్లవు."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "కొన్ని పేజీలను చదవలేకపోయాం."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "ఫైల్‌లోని కొన్ని భాగాలు చేరలేదు. వాటిని పంపడానికి అదే ఫైల్‌ను మళ్లీ ఎంచుకోండి."
@@ -21920,6 +22017,11 @@ msgstr "ఎవరో ఇప్పటికే ఇక్కడి నుండి
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "ఎవరో ఒక ఫార్వర్డ్‌కు జవాబిస్తారు"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "ఎవరో ఈ టెక్స్ట్‌ను మార్చారు. మళ్లీ సరిచూడండి."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21946,6 +22048,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "ఈలోగా ఎవరో ఈ వచనాన్ని సేవ్ చేశారు."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "మీరు సవరిస్తున్నప్పుడు ఎవరో ఈ వచనాన్ని సేవ్ చేశారు."
@@ -22840,8 +22943,8 @@ msgstr "{sender} కోసం బృంద సభ్యుడు"
 msgid "Team note"
 msgstr "బృందం గమనిక"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "బృందం మాత్రమే"
 
@@ -22924,6 +23027,7 @@ msgstr "టెస్ట్‌లు వర్క్‌స్పేస్ సభ�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23039,13 +23143,21 @@ msgstr "ఏజెంట్ ఈ భాషలో తనంతట తాను స�
 msgid "The agent is working on it. This can take a minute."
 msgstr "ఏజెంట్ పని చేస్తోంది. దీనికి ఒక నిమిషం పట్టవచ్చు."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "మీకు రాసే ఎవరికైనా ఏజెంట్ దీన్ని చెప్పవచ్చు."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "ఏజెంట్ దాని టెక్స్ట్‌ను వాడవచ్చు. ఫైల్ మాత్రం కస్టమర్‌లకు ఎప్పుడూ పంపబడదు."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "ఏజెంట్ వెంటనే దీన్ని వాడటం ఆపుతుంది."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "ఏజెంట్ వెంటనే పాత టెక్స్ట్‌ను వాడటం ఆపుతుంది."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23569,6 +23681,20 @@ msgstr "ఫీల్డ్ ఈ ఇన్‌బాక్స్‌ల సంభా
 msgid "The file"
 msgstr "ఫైల్"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "ఫైల్‌ను చదవలేకపోయాం"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "ఫైల్‌లో 400,000 కంటే ఎక్కువ అక్షరాల టెక్స్ట్ ఉంది."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "ఫైల్‌లో టెక్స్ట్ లేదు."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "ఫైల్‌లో సందేశాలు లేవు."
@@ -23584,6 +23710,15 @@ msgstr "ఫైల్ {size}; ఈ సర్వర్ {max} వరకు ఎగు
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "ఫైల్ పాత mboxo ఫైల్"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "ఫైల్ చదవబడుతోంది."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "ఫైల్ పాడైంది లేదా చదవడం సాధ్యం కాదు."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23602,7 +23737,13 @@ msgstr "ఫైల్ 20 MB కంటే పెద్దది. దాన్న�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ఫైల్ ఈ సర్వర్ ఒక ఎగుమతి ఫైల్‌కు తీసుకునే దాని కంటే పెద్దది. ఎగుమతిని విభజించండి, లేదా సర్వర్ ఆపరేటర్‌ను అడగండి."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "ఫైల్ రక్షించబడి ఉంది. రక్షణను తీసివేసి, మళ్లీ జోడించండి."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ఫైల్ చాలా పెద్దది."
@@ -24082,6 +24223,10 @@ msgstr "అత్యంత పాతది {0} నుండి వేచి ఉ�
 msgid "The original changed after this translation was written."
 msgstr "ఈ అనువాదం రాసిన తర్వాత అసలు మారింది."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "అసలు ఫైల్‌ను చూపలేకపోయాం. బదులుగా డౌన్‌లోడ్ చేయండి."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "మరో ఇన్‌బాక్స్‌కు ఇమెయిల్ ఛానెల్ లేదు, కాబట్టి ఈ ఇమెయిల్ సంభాషణ అక్కడికి వెళ్లలేదు. ముందుగా దానికి ఇమెయిల్ ఛానెల్‌ను జోడించండి."
@@ -24125,6 +24270,11 @@ msgstr "పేజీ లేదా ఘటన పబ్లిక్ కాదు"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "పేజీ ఇకపై ఈ డొమైన్‌లో స్పందించదు. ఈ సర్వర్‌లో దాని చిరునామా పని చేస్తూనే ఉంటుంది."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF పేజీలు {provider}కు పంపబడతాయి, అది వాటి టెక్స్ట్‌ను రాస్తుంది."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24241,6 +24391,7 @@ msgstr "ప్రొవైడర్ నెమ్మదించమని అడ�
 msgid "The provider declined to answer"
 msgstr "ప్రొవైడర్ సమాధానం ఇవ్వడానికి నిరాకరించింది"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "ప్రొవైడర్ సమాధానం ఇవ్వలేదు, లేదా కీ లేదా ఖాతాలో సమస్య ఉందని తెలియజేస్తోంది."
@@ -24617,6 +24768,10 @@ msgstr "టెస్ట్ ఇప్పటికీ మీరు ఎంచుక
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "టెస్ట్ ఒక దశలో ఆగింది."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "టెక్స్ట్ సరిగ్గా ఉంది"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25232,6 +25387,7 @@ msgstr "ఈ ఇమెయిల్ చిరునామా బౌన్స్ �
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "ఈ ఎంట్రీ షెడ్యూల్ చేయబడింది. ప్రచురించడానికి అనుమతి ఉన్న సభ్యుడు దాన్ని చేస్తారు."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "ఈ ఫైల్ రకం అనుమతించబడదు."
@@ -25495,6 +25651,7 @@ msgid "This month’s budget is spent"
 msgstr "ఈ నెల బడ్జెట్ అయిపోయింది"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "ఈ నెల బడ్జెట్ అయిపోయింది. కొనసాగించడానికి దాన్ని పెంచండి."
@@ -25834,6 +25991,7 @@ msgstr "టైమ్‌అవుట్"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25868,6 +26026,10 @@ msgstr "<0>{cap} కంటే తక్కువ</0> తెరిచిన స�
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "ఎవరినీ సబ్‌స్క్రైబ్ చేయకుండా కస్టమర్ జాబితాను తీసుకురావడానికి."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "సరిచూడాలి"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26027,6 +26189,7 @@ msgstr "ఈ సర్వర్ కోసం ఈ సర్టిఫికెట�
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "మళ్లీ ప్రయత్నించండి"
@@ -26570,6 +26733,11 @@ msgstr "పనిచేస్తోంది"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "{max} మరియు 100,000 అడ్డు వరుసల వరకు, హెడర్ అడ్డు వరుసతో. టర్కిష్ లేదా పాశ్చాత్య ఎన్‌కోడింగ్‌లలో Excel ఫైల్‌లు మరియు కామాలు, సెమీకోలన్‌లు లేదా ట్యాబ్‌లతో వేరు చేసిన నిలువు వరుసలు ఉన్నట్లే చదవబడతాయి."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "{most} వరకు"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "గరిష్టంగా 100 అక్షరాలు."
@@ -26661,6 +26829,7 @@ msgid "Upload logo"
 msgstr "లోగోను అప్‌లోడ్ చేయండి"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name} అప్‌లోడ్"
@@ -26857,7 +27026,7 @@ msgid "Use the usual choice"
 msgstr "సాధారణ ఎంపికను ఉపయోగించండి"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "వారి వెర్షన్‌ను ఉపయోగించండి"
 
@@ -26877,7 +27046,7 @@ msgstr "సభ్యుడు లేకుండా ఈ బృందానిక
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "కేటాయింపు మరియు ఫిల్టర్‌లలో ఉపయోగించబడుతుంది; వివరణ బృందాల జాబితాలో పేరు కింద కనిపిస్తుంది."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "ముందుగా ఒక సభ్యుడు చదివే డ్రాఫ్ట్‌లలో మాత్రమే వాడబడుతుంది."
 
@@ -27948,8 +28117,10 @@ msgstr "సంభాషణకు బాధ్యుడు గానీ బృం
 msgid "Who is it for?"
 msgstr "ఇది ఎవరి కోసం?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "ఎవరికి చెప్పవచ్చు"
 
