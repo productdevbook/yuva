@@ -31,10 +31,11 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   AES-256-GCM key; the relay accepts no visible text from a server.
 - **[Exists]** The relay is `yuva push-relay`, a subcommand in the server binary and image, not a
   separate `push-relay/` tree: it reuses `api/internal/apppush` and needs no new CI image (#367).
-- **[New]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
+- **[Exists]** Apps live in `apps/ios` and `apps/android` (AGPL-3.0; store builds are published by the
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
-  As built: `apps/ios` signs in and holds the workspaces (#369); `apps/android` is still **[New]**.
+  As built: `apps/ios` (#369) and `apps/android` (#374) sign in and hold the workspaces; the rest of the screens
+  is **[New]** where nothing else is said.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -238,7 +239,7 @@ server's problem JSON.
 
 Every list has loading, empty, error with retry, and offline (cached, with the time) states.
 
-- **Server** (iOS **[Exists]**, #369)**:** "useyuva.com" or "Your own server" (URL; https only). Errors: unreachable; not a Yuva
+- **Server** (**[Exists]**, iOS #369, Android #374)**:** "useyuva.com" or "Your own server" (URL; https only). Errors: unreachable; not a Yuva
   server; the refusal above; the metadata issuer differs from the URL ("Use the address <issuer>").
   As built: "useyuva.com" signs in at `https://app.useyuva.com`, where the hosted server is. Of a typed address only
   the host and port count, and `https://` may be left out. The last error has a button that goes on with the
@@ -246,11 +247,11 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
 - **Accounts and workspaces:** switcher of signed-in workspaces across servers with unread counts
   from `GET /v1/me`; "Add workspace", "Add server". `invalid_grant` shows "You were signed out" on
   that workspace only; `not_a_member` removes it; `sso_required` offers signing in again.
-  iOS **[Exists]** (#369). As built: removing a member deletes the grant, so a removed member's app gets
+  **[Exists]** (iOS #369, Android #374). As built: removing a member deletes the grant, so a removed member's app gets
   `invalid_grant` and shows "You were signed out"; the workspace is removed on `not_a_member` or when `GET /v1/me`
   no longer lists the membership the token is for. While the operator has the apps off, the workspace says so and
   keeps its tokens. Signing out without a connection takes the workspace off the device at once; the refresh
-  token waits in the Keychain until `/oauth/revoke` answers. Until the inbox (#370) a workspace opens on its
+  token waits in the Keychain or the encrypted store until `/oauth/revoke` answers. Until the inbox (#370) a workspace opens on its
   unread count and who is signed in.
 - **Inbox:** Mine, Unassigned, All, Starred, Snoozed, Closed; inbox filter; search; pull to refresh;
   swipe to close, snooze, assign. Agents see only their inboxes **[Exists]**.
@@ -274,7 +275,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
-- **Large screens:** list and detail side by side on iPad, tablets and unfolded phones.
+- **Large screens:** list and detail side by side on iPad, tablets and unfolded phones. Android **[Exists]** (#374)
+  for the workspaces: from 600 dp.
 
 ## Data on the device
 
@@ -283,7 +285,11 @@ device only) and the Android Keystore. iOS tokens **[Exists]** (#369), as built:
 repeated with the same token when the answer is lost, for less than the server's 60 seconds, and the new pair
 is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
 a grant to revoke is noted in the Keychain before the account is forgotten. The access group, and a lock so that the app and the extension do not refresh at
-once, come with the extension. The cache holds lists and conversations opened in the last 30 days, in
+once, come with the extension.
+Android tokens **[Exists]** (#374), as built: the same order of refreshing, saving and revoking. Tokens, grants still to
+revoke and a sign-in waiting for the browser are encrypted with an AES-256-GCM key that never leaves the Keystore, in
+app-private files that no backup or device transfer copies; so a sign-in also ends when the system has stopped the app
+behind the browser. The cache holds lists and conversations opened in the last 30 days, in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
 `DELETE /v1/me/devices/{id}` and `/oauth/revoke`), `invalid_grant` and `not_a_member`. Redaction,
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
@@ -327,7 +333,9 @@ webhook: devices and grants are private to the person.
 - **[Exists]** `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered). **[Exists]** for sign-in and refresh on iOS
-  (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain.
+  (`apps/ios/YuvaTests`, #369) and Android (`apps/android/app/src/test`, #374): requests sharing one refresh, a lost
+  answer, revocation, SSO, the Keychain or the encrypted store. The Keystore itself is tested on an emulator
+  (`src/androidTest`), not in CI.
 
 ## Docs
 
