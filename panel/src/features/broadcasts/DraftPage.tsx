@@ -97,16 +97,17 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
     setOpen(what)
   }
   const fix = (spot: Spot) => (spot === "test" ? start("test") : show(spot))
-  const design: PageAction[] = d.design_id
-    ? [
-        {
-          id: "broadcast-design",
-          label: t`Edit design`,
-          keys: "o",
-          run: () => void navigate(at(designLink(d.design_id))),
-        },
-      ]
-    : []
+  const design: PageAction[] =
+    d.design_id && !readOnly
+      ? [
+          {
+            id: "broadcast-design",
+            label: t`Edit design`,
+            keys: "o",
+            run: () => void navigate(at(designLink(d.design_id))),
+          },
+        ]
+      : []
   const mine: PageAction[] =
     readOnly || !draft ? [] : [{ id: "broadcast-test", label: t`Send a test`, keys: "t", run: () => start("test") }]
   const remove: PageAction[] =
@@ -300,6 +301,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
             <div className="p-4">
               <Suspense fallback={<Skeleton className="h-96 w-full" />}>
                 <MailPreview
+                  picked={!!d.design_id}
                   doc={doc}
                   inboxId={b.inbox_id}
                   locale={version ?? undefined}

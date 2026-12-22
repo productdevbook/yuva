@@ -189,7 +189,7 @@ function Incident({ page, incident: i, onBack }: { page: StatusPage; incident: S
 
 export function IncidentPage() {
   const { t } = useLingui()
-  const { pageId, incidentId } = useRoute("status-incidents-pageId-incidentId").params
+  const { pageId, incidentId } = useRoute("status-pages-pageId-incidents-incidentId").params
   const { go } = useGo()
   const page = useStatusPage(pageId)
   const incident = useIncident(pageId, incidentId)

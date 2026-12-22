@@ -72,7 +72,7 @@ const ICONS = { broadcast: MegaphoneIcon, incident: ActivityIcon, maintenance: C
 function address(u: Home["upcoming"][number]) {
   if (u.kind === "broadcast") return `/broadcasts/${u.id}`
   if (u.kind === "whats_new") return `/updates/${u.changelog_id}/entries/${u.id}`
-  return `/status/incidents/${u.status_page_id}/${u.id}`
+  return `/status-pages/${u.status_page_id}/incidents/${u.id}`
 }
 
 export function Upcoming({ items }: { items: Home["upcoming"] }) {

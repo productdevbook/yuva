@@ -2586,6 +2586,7 @@ msgstr "ذاتی میل باکس صرف اپنے مالک کے لیے کھلتا
 msgid "A policy that is off keeps its place in the list."
 msgstr "بند پالیسی فہرست میں اپنی جگہ برقرار رکھتی ہے۔"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ایک پروڈکٹ جسے آپ نہیں دیکھ سکتے"
@@ -3504,6 +3505,7 @@ msgstr "نیا فارورڈنگ ایڈریس بنانے کے بعد پرانے �
 msgid "After merging"
 msgstr "ضم کرنے کے بعد"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "پہلے پیغام کے بعد"
@@ -3772,6 +3774,7 @@ msgstr "دوبارہ اجازت دیں"
 msgid "Allow anonymous users"
 msgstr "گمنام صارفین کو اجازت دیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "گمنام وزیٹرز کو اجازت دیں"
@@ -4622,6 +4625,7 @@ msgstr "بند کرنے کے بعد ریٹنگ مانگیں"
 msgid "Ask for a sign-off"
 msgstr "منظوری مانگیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "آف لائن ہونے پر ای میل پتہ مانگیں"
@@ -4635,10 +4639,12 @@ msgstr "منظوری مانگیں"
 msgid "Ask for changes"
 msgstr "تبدیلیاں مانگیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ای میل مانگیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "نام مانگیں"
@@ -5139,6 +5145,7 @@ msgstr "صرف تب سگنل بھیجتا ہے جب کام کامیاب ہو۔"
 msgid "before {0}"
 msgstr "{0} سے پہلے"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "پہلے پیغام سے پہلے"
@@ -5286,10 +5293,12 @@ msgstr "اس ورک اسپیس میں بوٹس کو بھیجنے کی اجازت
 msgid "Bots may send"
 msgstr "بوٹس بھیج سکتے ہیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "نیچے بائیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "نیچے دائیں"
@@ -8139,6 +8148,7 @@ msgstr "دستاویزات"
 msgid "Docs site"
 msgstr "دستاویزات کی سائٹ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "دستاویزات کے مباحثے"
@@ -10086,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10203,7 @@ msgid "handle"
 msgstr "ہینڈل"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "ہینڈل"
 
@@ -12048,10 +12060,12 @@ msgstr "تازہ ترین سرگرمی"
 msgid "Latest page"
 msgstr "آخری صفحہ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "لانچر کا رنگ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "لانچر کی جگہ"
@@ -13262,6 +13276,7 @@ msgstr "موبائل ایپ"
 msgid "Model"
 msgstr "ماڈل"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "زیر نگرانی"
@@ -14049,6 +14064,10 @@ msgstr "اب چنیں وہ کہاں جائیں۔"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "نہیں"
@@ -14499,6 +14518,7 @@ msgstr "ابھی کوئی پالیسی نہیں۔ گفتگوؤں کے جواب �
 msgid "No proactive messages yet"
 msgstr "ابھی کوئی پیشگی پیغام نہیں"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "کوئی پروڈکٹ نہیں"
@@ -15007,6 +15027,7 @@ msgid "Not sent"
 msgstr "نہیں بھیجا گیا"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "مقرر نہیں"
 
@@ -15294,6 +15315,7 @@ msgstr "ابھی جواب دینے کے لیے کچھ نہیں"
 msgid "Nothing to pick from yet."
 msgstr "ابھی چننے کے لیے کچھ نہیں۔"
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15492,11 @@ msgstr "بند"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15587,7 @@ msgstr "پرانی پہلے"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16071,7 @@ msgstr "کھلی"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16359,7 @@ msgstr "اختیاری"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "مشترکہ میکروز مالکان اور ایڈمنز تبدیل کرتے ہیں۔ آپ اسے کسی بھی گفتگو میں استعمال کر سکتے ہیں۔"
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "یہ ترتیب مالکان اور ایڈمنز تبدیل کرتے ہیں۔"
@@ -17343,6 +17373,7 @@ msgstr "پلیٹ فارم"
 msgid "Platforms"
 msgstr "پلیٹ فارمز"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "نئے جوابات پر آواز چلائیں"
@@ -17549,6 +17580,7 @@ msgstr "پیشگی پیغامات"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18939,6 +18971,7 @@ msgstr "درخواست کی باڈی"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "لازمی"
@@ -20708,6 +20741,7 @@ msgstr "ٹیننٹ سیٹ اپ ہو رہا ہے…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20861,7 @@ msgstr "دکھائیں"
 msgid "Show a message when a newer version is out"
 msgstr "نیا ورژن آنے پر پیغام دکھائیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "نئے جوابات کا پیش منظر دکھائیں"
@@ -20928,6 +20963,7 @@ msgstr "دن دکھائیں"
 msgid "Show the name next to the logo"
 msgstr "لوگو کے ساتھ نام دکھائیں"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "چیٹ بٹن پر نئی اپ ڈیٹس کی تعداد دکھائیں"
@@ -26803,6 +26839,7 @@ msgstr "روزانہ وزیٹرز"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "وزیٹرز آپ کے بیک اینڈ کے شناختی ٹوکن کے بغیر چیٹ کر سکتے ہیں۔"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "وزیٹر گفتگو خود کو ای میل کر سکتے ہیں"
@@ -27129,6 +27166,7 @@ msgstr "اس پروڈکٹ کے ویب ہکس"
 msgid "Website"
 msgstr "ویب سائٹ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27552,7 @@ msgstr "جب مجھے تفویض کردہ گفتگو کا اسنوز ختم ہو
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "ان کا وقت آنے پر شرائط دوبارہ جانچی جاتی ہیں اور جو اب میل نہیں کھاتا اسے چھوڑ دیا جاتا ہے۔ جسے آپ ہٹائیں اسے یہ ای میل کبھی نہیں ملتی۔"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "کب پوچھا جائے"
@@ -28092,6 +28131,10 @@ msgstr "لکھا: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ہاں"

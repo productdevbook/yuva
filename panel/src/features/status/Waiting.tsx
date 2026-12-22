@@ -28,7 +28,7 @@ export function Waiting({ page }: { page: StatusPage }) {
     <Box title={t`Waiting for you`} count={total}>
       <BoxRows label={t`Waiting for you`}>
         {open.map((i) => {
-          const to = at(`/status/incidents/${page.id}/${i.id}`)
+          const to = at(`/status-pages/${page.id}/incidents/${i.id}`)
           const last = i.updates.toSorted((a, b) => b.created_at.localeCompare(a.created_at))[0]
           return (
             <BoxRow
@@ -63,7 +63,7 @@ export function Waiting({ page }: { page: StatusPage }) {
               }
               text={<Trans>Renew it before then, or the checks fail and the page shows the component as down.</Trans>}
               action={
-                <LinkButton variant="outline" size="sm" to={at(`/status/monitors/${page.id}/${m.id}`)}>
+                <LinkButton variant="outline" size="sm" to={at(`/status-pages/${page.id}/monitors/${m.id}`)}>
                   <Trans>Open the monitor</Trans>
                 </LinkButton>
               }

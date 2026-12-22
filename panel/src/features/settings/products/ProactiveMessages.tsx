@@ -102,12 +102,15 @@ export function ProactiveMessages({ channel }: { channel: Channel }) {
                         <CardRow className={cn("gap-2 py-0", canManage && "pe-2")}>
                           {canManage && handle}
                           <RowText message={m} onOpen={() => setOpen(m)} />
-                          <Switch
-                            aria-label={t`On: ${name}`}
-                            checked={m.enabled}
-                            disabled={!canManage}
-                            onCheckedChange={(enabled) => flip({ id: m.id, enabled })}
-                          />
+                          {canManage ? (
+                            <Switch
+                              aria-label={t`On: ${name}`}
+                              checked={m.enabled}
+                              onCheckedChange={(enabled) => flip({ id: m.id, enabled })}
+                            />
+                          ) : (
+                            <span className="text-[13px] text-muted-foreground">{m.enabled ? t`On` : t`Off`}</span>
+                          )}
                           {canManage && (
                             <RowMenu
                               name={name}

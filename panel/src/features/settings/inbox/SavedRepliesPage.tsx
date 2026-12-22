@@ -32,6 +32,7 @@ import { useAuthorText } from "@/features/settings/rules/authorText"
 import { useAuthorityCheck, useAutomationRules } from "@/features/settings/rules/queries"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { SHORTCUT, slugify } from "@/features/settings/slugify"
+import { useReturnFocus } from "@/hooks/use-return-focus"
 import { api, unwrap, type CannedReply } from "@/lib/api"
 import { changesOf } from "@/lib/changes"
 import { formatDate } from "@/lib/format"
@@ -155,6 +156,7 @@ function useReplyForm(reply: CannedReply | undefined, others: CannedReply[]) {
 }
 
 function NewReply({ others, onClose }: { others: CannedReply[]; onClose: () => void }) {
+  useReturnFocus()
   const f = useReplyForm(undefined, others)
   return (
     <SaveCard

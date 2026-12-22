@@ -18,6 +18,7 @@ const asSeen = (s: string) =>
 
 export function MailPreview({
   doc,
+  picked,
   inboxId,
   locale,
   sender,
@@ -25,6 +26,7 @@ export function MailPreview({
   preheader,
 }: {
   doc: Doc | undefined
+  picked: boolean
   inboxId: string
   locale?: string
   sender: string
@@ -70,7 +72,10 @@ export function MailPreview({
             stale={render.isPlaceholderData}
           />
         ) : (
-          <EmptyPage icon={<MailIcon />} title={<Trans>No design yet</Trans>} />
+          <EmptyPage
+            icon={<MailIcon />}
+            title={picked ? <Trans>Nothing to preview</Trans> : <Trans>No design yet</Trans>}
+          />
         )}
       </div>
     </section>

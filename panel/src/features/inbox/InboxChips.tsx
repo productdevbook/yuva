@@ -50,7 +50,7 @@ export function InboxChips({ address, views }: { address: InboxAddress; views: V
       {products.length > 1 && (
         <MenuButton
           align="start"
-          className="w-56"
+          className="min-w-56"
           button={
             <Button variant="secondary" className="h-10 shrink-0 rounded-full px-4 font-normal md:h-8">
               {product && <ProductMark inbox={product.inbox} size="sm" />}

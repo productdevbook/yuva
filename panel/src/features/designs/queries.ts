@@ -4,7 +4,7 @@ import { api, unwrap } from "@/lib/api"
 import { useSession } from "@/lib/session"
 
 export function useDesignLocales(designId: string) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return (
     useQuery({
       queryKey: ["ws", ws, "designs", "locales", designId],
@@ -15,6 +15,7 @@ export function useDesignLocales(designId: string) {
         return locale && others.length > 0 ? [locale, ...others.toSorted()] : []
       },
       staleTime: 60_000,
+      enabled: canManage,
     }).data ?? []
   )
 }

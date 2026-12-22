@@ -2586,6 +2586,7 @@ msgstr "A személyes postafiókot csak a tulajdonosa nyithatja meg; mások záro
 msgid "A policy that is off keeps its place in the list."
 msgstr "A kikapcsolt szabályzat megtartja a helyét a listában."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Egy termék, amelyet Ön nem láthat"
@@ -3504,6 +3505,7 @@ msgstr "Új továbbítási cím után a régire küldött levelet elutasítjuk."
 msgid "After merging"
 msgstr "Az összevonás után"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Az első üzenet után"
@@ -3772,6 +3774,7 @@ msgstr "Újra engedélyezés"
 msgid "Allow anonymous users"
 msgstr "Névtelen felhasználók engedélyezése"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Névtelen látogatók engedélyezése"
@@ -4622,6 +4625,7 @@ msgstr "Értékelés kérése lezárás után"
 msgid "Ask for a sign-off"
 msgstr "Jóváhagyás kérése"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "E-mail-cím kérése, ha offline"
@@ -4635,10 +4639,12 @@ msgstr "Jóváhagyás kérése"
 msgid "Ask for changes"
 msgstr "Módosítás kérése"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "E-mail-cím kérése"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Név kérése"
@@ -5139,6 +5145,7 @@ msgstr "Csak akkor küld jelet, ha a feladat sikerült."
 msgid "before {0}"
 msgstr "{0} előtt"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Az első üzenet előtt"
@@ -5286,10 +5293,12 @@ msgstr "A botok ebben a munkaterületben nem küldhetnek, és ezt a választ nem
 msgid "Bots may send"
 msgstr "Botok küldhetnek"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Bal alul"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Jobb alul"
@@ -8139,6 +8148,7 @@ msgstr "Docs"
 msgid "Docs site"
 msgstr "Dokumentációs webhely"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Dokumentációs megbeszélések"
@@ -10086,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10192,6 +10203,7 @@ msgid "handle"
 msgstr "kezelőnév"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Kezelőnév"
 
@@ -12048,10 +12060,12 @@ msgstr "Legutóbbi tevékenység"
 msgid "Latest page"
 msgstr "Utolsó oldal"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "A csevegőgomb színe"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "A csevegőgomb helye"
@@ -13262,6 +13276,7 @@ msgstr "Mobilalkalmazás"
 msgid "Model"
 msgstr "Modell"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Moderált"
@@ -14049,6 +14064,10 @@ msgstr "Ezután válaszd ki, hova kerüljenek."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nem"
@@ -14499,6 +14518,7 @@ msgstr "Még nincsenek szabályzatok. A beszélgetéseknek nincsenek válaszidő
 msgid "No proactive messages yet"
 msgstr "Még nincsenek proaktív üzenetek"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Nincs termék"
@@ -15007,6 +15027,7 @@ msgid "Not sent"
 msgstr "Nem lett elküldve"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Nincs beállítva"
 
@@ -15294,6 +15315,7 @@ msgstr "Még nincs miből válaszolni"
 msgid "Nothing to pick from yet."
 msgstr "Még nincs mit választani."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15470,9 +15492,11 @@ msgstr "ki"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15563,6 +15587,7 @@ msgstr "Legrégebbi elöl"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16046,6 +16071,7 @@ msgstr "nyitott"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16333,6 +16359,7 @@ msgstr "nem kötelező"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16557,10 +16584,13 @@ msgstr "tulajdonos/tároló"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "A megosztott makrókat a tulajdonosok és adminok módosíthatják. Bármelyik beszélgetésben használhatod."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Ezt a beállítást a tulajdonosok és adminok módosíthatják."
@@ -17343,6 +17373,7 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platformok"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Hang lejátszása új válaszoknál"
@@ -17549,6 +17580,7 @@ msgstr "Proaktív üzenetek"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18939,6 +18971,7 @@ msgstr "Kérés törzse"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Kötelező"
@@ -20708,6 +20741,7 @@ msgstr "A bérlő beállítása…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20827,6 +20861,7 @@ msgstr "Megjelenítés"
 msgid "Show a message when a newer version is out"
 msgstr "Üzenet megjelenítése, ha újabb verzió jelent meg"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Új válaszok előnézetének megjelenítése"
@@ -20928,6 +20963,7 @@ msgstr "A napok megjelenítése"
 msgid "Show the name next to the logo"
 msgstr "Név mutatása a logó mellett"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Az újdonságok számának mutatása a csevegőgombon"
@@ -26803,6 +26839,7 @@ msgstr "Látogatók naponta"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "A látogatók a háttérrendszeredből származó identitástoken nélkül is csevegni tudnak."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "A látogatók elküldhetik maguknak a beszélgetést e-mailben"
@@ -27129,6 +27166,7 @@ msgstr "A termék webhookjai"
 msgid "Website"
 msgstr "Weboldal"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27514,6 +27552,7 @@ msgstr "Amikor véget ér egy hozzám rendelt beszélgetés elhalasztása, vagy 
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Amikor valaki sorra kerül, a feltételeket újra ellenőrizzük, és aki már nem felel meg, azt kihagyjuk. Akit eltávolítasz, az sosem kapja meg ezt az e-mailt."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Mikor kérdezzen"
@@ -28092,6 +28131,10 @@ msgstr "Megírva: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Igen"

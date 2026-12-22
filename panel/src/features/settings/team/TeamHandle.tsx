@@ -10,7 +10,7 @@ import { useSession } from "@/lib/session"
 
 const HANDLE = /^[a-z0-9][a-z0-9_-]{1,31}$/
 
-export function Handle({ team, editable }: { team: Team; editable: boolean }) {
+export function Handle({ team }: { team: Team }) {
   const { t } = useLingui()
   const { me } = useSession()
   const save = useSaveTeam(team)
@@ -57,7 +57,6 @@ export function Handle({ team, editable }: { team: Team; editable: boolean }) {
         prefix="@"
         maxLength={32}
         className="max-w-[400px]"
-        disabled={!editable}
         value={handle}
         error={
           taken ? (

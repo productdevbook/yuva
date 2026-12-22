@@ -22,7 +22,7 @@ const ICONS = {
 function href({ target }: Item) {
   if (target.type === "conversation") return `/inbox/${target.id}`
   if (target.type === "broadcast") return `/broadcasts/${target.id}`
-  if (target.type === "incident" && target.parent_id) return `/status/incidents/${target.parent_id}/${target.id}`
+  if (target.type === "incident" && target.parent_id) return `/status-pages/${target.parent_id}/incidents/${target.id}`
   if (target.type === "article" && target.parent_id) return `/knowledge/${target.parent_id}/articles/${target.id}`
   return undefined
 }

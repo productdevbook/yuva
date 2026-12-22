@@ -32,7 +32,7 @@ export function BandMenu({
   return (
     <MenuButton
       align="end"
-      className="max-h-80 w-56 overflow-y-auto"
+      className="max-h-80 min-w-56 overflow-y-auto"
       button={
         <Button
           variant={picked || strong ? "outline" : "ghost"}

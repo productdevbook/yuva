@@ -2,14 +2,14 @@ import { useLingui } from "@lingui/react/macro"
 import { Link } from "@hamur/adapter-react"
 
 import { STATUS_VIEWS, type InboxAddress } from "@/features/inbox/address"
-import { useCounts } from "@/features/inbox/queries"
+import { useListCounts } from "@/features/inbox/queries"
 import { useViewNames } from "@/features/inbox/viewNames"
 import { cn } from "@/lib/utils"
 
 export function StatusTabs({ address }: { address: InboxAddress }) {
   const { t, i18n } = useLingui()
   const names = useViewNames()
-  const counts = useCounts(undefined, null, address.product).data
+  const counts = useListCounts(address).data
   const number = new Intl.NumberFormat(i18n.locale)
   const count = { todo: counts?.all, waiting: counts?.pending, snoozed: counts?.snoozed, done: undefined }
   return (

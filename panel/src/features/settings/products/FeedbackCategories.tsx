@@ -16,13 +16,11 @@ export function FeedbackCategories({
   list,
   saved,
   locale,
-  locked,
   onChange,
 }: {
   list: InboxFeedbackCategory[]
   saved: InboxFeedbackCategory[]
   locale: string
-  locked: boolean
   onChange: (list: InboxFeedbackCategory[]) => void
 }) {
   const { t } = useLingui()
@@ -76,12 +74,7 @@ export function FeedbackCategories({
       </FieldDescription>
       {list.map((c, i) => (
         <div key={i} className="flex items-start gap-2">
-          <CategoryIconPicker
-            label={t`Icon`}
-            value={c.icon}
-            disabled={locked}
-            onChange={(icon) => patch(i, { icon })}
-          />
+          <CategoryIconPicker label={t`Icon`} value={c.icon} onChange={(icon) => patch(i, { icon })} />
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             {shown.map((lang) => {
               const missing = lang === locale && !c.names[lang]?.trim()
@@ -96,7 +89,6 @@ export function FeedbackCategories({
                     <InputGroupInput
                       value={c.names[lang] ?? ""}
                       maxLength={NAME_MAX}
-                      disabled={locked}
                       aria-label={`${language(lang)}: ${c.key}`}
                       aria-invalid={missing || undefined}
                       onChange={(e) => rename(i, lang, e.target.value)}
@@ -106,34 +98,30 @@ export function FeedbackCategories({
               )
             })}
           </div>
-          {!locked && (
-            <RowMenu
-              name={nameIn(c)}
-              actions={[
-                { label: t`Move up`, disabled: i === 0, run: () => move(i, -1) },
-                { label: t`Move down`, disabled: i === list.length - 1, run: () => move(i, 1) },
-                { label: t`Remove`, disabled: c.key === "other", destructive: true, run: () => remove(i) },
-              ]}
-            />
-          )}
+          <RowMenu
+            name={nameIn(c)}
+            actions={[
+              { label: t`Move up`, disabled: i === 0, run: () => move(i, -1) },
+              { label: t`Move down`, disabled: i === list.length - 1, run: () => move(i, 1) },
+              { label: t`Remove`, disabled: c.key === "other", destructive: true, run: () => remove(i) },
+            ]}
+          />
         </div>
       ))}
-      {!locked && (
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" disabled={list.length >= MAX_CATEGORIES} onClick={add}>
-            <Trans>Add a category</Trans>
-          </Button>
-          <div className="w-64">
-            <LanguagePicker
-              key={shown.length}
-              label={t`Add a language`}
-              value=""
-              exclude={shown}
-              onChange={(lang) => setExtra((x) => [...x, lang])}
-            />
-          </div>
+      <div className="flex flex-wrap gap-2">
+        <Button type="button" variant="outline" disabled={list.length >= MAX_CATEGORIES} onClick={add}>
+          <Trans>Add a category</Trans>
+        </Button>
+        <div className="w-64">
+          <LanguagePicker
+            key={shown.length}
+            label={t`Add a language`}
+            value=""
+            exclude={shown}
+            onChange={(lang) => setExtra((x) => [...x, lang])}
+          />
         </div>
-      )}
+      </div>
       {dialog}
     </FieldSet>
   )

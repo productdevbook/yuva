@@ -11,6 +11,7 @@ import type { Doc } from "@/features/designs/doc"
 import { designLink, useDesigns } from "@/features/designs/designQueries"
 import { versions } from "@/features/designs/versions"
 import { useLanguageName } from "@/lib/format"
+import { useSession } from "@/lib/session"
 
 const NONE = "none"
 const MAX = 300
@@ -127,6 +128,7 @@ export function ContentFields({
   onVersion: (tag: string | null) => void
 }) {
   const { t } = useLingui()
+  const { canManage } = useSession()
   const language = useLanguageName()
   const { d, locked, setText } = edit
   const tags = doc ? versions(doc) : []
@@ -136,7 +138,7 @@ export function ContentFields({
     (version ? doc?.translations?.[version]?.preheader : undefined) || (version && d.preheader) || doc?.preheader
   return (
     <>
-      <DesignField edit={edit} />
+      {canManage && <DesignField edit={edit} />}
       {tags.length > 1 && (
         <Choices
           label={t`Language`}

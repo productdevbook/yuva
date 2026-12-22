@@ -6,7 +6,8 @@ import { useRouter } from "@hamur/adapter-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { StatusNotice } from "@/features/broadcasts/StatusNotice"
-import { DangerCard, SaveCard } from "@/components/SettingsCard"
+import { FactsCard } from "@/components/FactsCard"
+import { Card, DangerCard, SaveCard } from "@/components/SettingsCard"
 import { CheckLine, Dot, KeyValues, Lead, RadioList } from "@/components/SettingsBlocks"
 import { Loaded } from "@/features/settings/Loaded"
 import { useWorkspaceSettings } from "@/features/settings/queries"
@@ -28,19 +29,25 @@ function Retention() {
   const n = Number(days)
   const wrong = deletes && (!Number.isInteger(n) || n < 1 || n > 36500)
   const num = new Intl.NumberFormat(i18n.locale)
+  const heading = {
+    title: <Trans>Closed conversations</Trans>,
+    text: <Trans>How long closed conversations, attachments and raw e-mails are kept. Only owners change this.</Trans>,
+  }
+  const kept = saved ? (
+    <Trans>Closed conversations are kept for {num.format(Number(saved))} days.</Trans>
+  ) : (
+    <Trans>Everything is kept.</Trans>
+  )
+  if (!isOwner)
+    return (
+      <Card {...heading}>
+        <p className="text-[13px]">{kept}</p>
+      </Card>
+    )
   return (
     <SaveCard
-      title={<Trans>Closed conversations</Trans>}
-      text={
-        <Trans>How long closed conversations, attachments and raw e-mails are kept. Only owners change this.</Trans>
-      }
-      note={
-        saved ? (
-          <Trans>Closed conversations are kept for {num.format(Number(saved))} days.</Trans>
-        ) : (
-          <Trans>Everything is kept.</Trans>
-        )
-      }
+      {...heading}
+      note={kept}
       changed={(deletes ? days : "") !== saved}
       ready={!wrong}
       saving={save.isPending}
@@ -50,7 +57,6 @@ function Retention() {
       <RadioList<"keep" | "delete">
         id="retention"
         label={t`Closed conversations`}
-        disabled={!isOwner}
         value={deletes ? "delete" : "keep"}
         onChange={(v) => setDeletes(v === "delete")}
         options={[
@@ -77,7 +83,6 @@ function Retention() {
               min={1}
               max={36500}
               className="w-24"
-              disabled={!isOwner}
               aria-invalid={(touched && wrong) || undefined}
               value={days}
               onBlur={() => setTouched(true)}
@@ -119,10 +124,54 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
     suspended: <Dot tone="late">{t`Suspended`}</Dot>,
   }[b.status]
   const share = b.daily_limit ? Math.min(100, (b.sent_today / b.daily_limit) * 100) : 0
+  const heading = {
+    title: <Trans>Broadcast sending</Trans>,
+    text: <Trans>The server’s operator sets the status and the daily limit; a day starts at UTC midnight.</Trans>,
+  }
+  const figures = (
+    <KeyValues
+      rows={[
+        [
+          t`Status`,
+          <span key="s" className="flex flex-wrap items-center gap-2">
+            {state}
+            {b.status_at && (
+              <span className="text-muted-foreground">
+                <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
+              </span>
+            )}
+          </span>,
+        ],
+        [
+          t`Today`,
+          <span key="d" className="flex flex-wrap items-center gap-3 tabular-nums">
+            {b.daily_limit === undefined ? (
+              <Trans>{num.format(b.sent_today)} recipients, no limit</Trans>
+            ) : (
+              <Trans>
+                {num.format(b.sent_today)} / {num.format(b.daily_limit)} recipients
+              </Trans>
+            )}
+            {b.daily_limit !== undefined && (
+              <span aria-hidden className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
+                <span className="block h-full bg-primary" style={{ width: `${share}%` }} />
+              </span>
+            )}
+          </span>,
+        ],
+      ]}
+    />
+  )
+  if (!canManage)
+    return (
+      <FactsCard {...heading}>
+        <StatusNotice />
+        {b.mode !== "off" && figures}
+      </FactsCard>
+    )
   return (
     <SaveCard
-      title={<Trans>Broadcast sending</Trans>}
-      text={<Trans>The server’s operator sets the status and the daily limit; a day starts at UTC midnight.</Trans>}
+      {...heading}
       note={<Trans>Owners and admins change this setting.</Trans>}
       changed={on !== b.by_keys || signoff !== b.require_signoff}
       saving={save.isPending}
@@ -137,74 +186,39 @@ function Broadcasts({ b }: { b: WorkspaceBroadcasts }) {
       <StatusNotice />
       {b.mode !== "off" && (
         <>
-          <KeyValues
-            rows={[
-              [
-                t`Status`,
-                <span key="s" className="flex flex-wrap items-center gap-2">
-                  {state}
-                  {b.status_at && (
-                    <span className="text-muted-foreground">
-                      <Trans>since {formatDate(b.status_at, i18n.locale)}</Trans>
-                    </span>
-                  )}
-                </span>,
-              ],
-              [
-                t`Today`,
-                <span key="d" className="flex flex-wrap items-center gap-3 tabular-nums">
-                  {b.daily_limit === undefined ? (
-                    <Trans>{num.format(b.sent_today)} recipients, no limit</Trans>
-                  ) : (
-                    <Trans>
-                      {num.format(b.sent_today)} / {num.format(b.daily_limit)} recipients
-                    </Trans>
-                  )}
-                  {b.daily_limit !== undefined && (
-                    <span aria-hidden className="h-1.5 w-28 overflow-hidden rounded-full bg-muted">
-                      <span className="block h-full bg-primary" style={{ width: `${share}%` }} />
-                    </span>
-                  )}
-                </span>,
-              ],
-            ]}
+          {figures}
+          <CheckLine
+            id="broadcasts-by-keys"
+            title={<Trans>Keys and assistants may send broadcasts</Trans>}
+            hint={
+              <Trans>
+                When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only
+                write drafts and send tests.
+              </Trans>
+            }
+            checked={on}
+            onChange={setOn}
           />
-          {canManage && (
-            <CheckLine
-              id="broadcasts-by-keys"
-              title={<Trans>Keys and assistants may send broadcasts</Trans>}
-              hint={
+          <CheckLine
+            id="broadcasts-require-signoff"
+            title={<Trans>Broadcasts need a sign-off</Trans>}
+            hint={
+              locked ? (
                 <Trans>
-                  When on, those with the “Schedule and send broadcasts” permission schedule them; when off, they only
-                  write drafts and send tests.
+                  Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn this
+                  off again.
                 </Trans>
-              }
-              checked={on}
-              onChange={setOn}
-            />
-          )}
-          {canManage && (
-            <CheckLine
-              id="broadcasts-require-signoff"
-              title={<Trans>Broadcasts need a sign-off</Trans>}
-              hint={
-                locked ? (
-                  <Trans>
-                    Another owner or admin has to approve a broadcast before it is scheduled. Only an owner can turn
-                    this off again.
-                  </Trans>
-                ) : (
-                  <Trans>
-                    Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two
-                    owners or admins, and only an owner can turn it off again.
-                  </Trans>
-                )
-              }
-              checked={signoff}
-              disabled={locked}
-              onChange={setSignoff}
-            />
-          )}
+              ) : (
+                <Trans>
+                  Another owner or admin has to approve a broadcast before it is scheduled. It needs at least two owners
+                  or admins, and only an owner can turn it off again.
+                </Trans>
+              )
+            }
+            checked={signoff}
+            disabled={locked}
+            onChange={setSignoff}
+          />
         </>
       )}
     </SaveCard>

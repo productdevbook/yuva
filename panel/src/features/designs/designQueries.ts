@@ -32,16 +32,17 @@ const k = {
 }
 
 export function useTemplates(locale: EmailTemplateLocale) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return useQuery({
     queryKey: k.templates(ws, locale),
     queryFn: () => unwrap(api.GET("/v1/email-templates", { params: { query: { locale } } })).then((r) => r.items),
     staleTime: 10 * 60_000,
+    enabled: canManage,
   })
 }
 
 export function useDesigns(inboxId: string, q: string, archived: boolean, enabled = true) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return useInfiniteQuery({
     queryKey: k.pages(ws, inboxId, q, archived),
     queryFn: ({ pageParam }) =>
@@ -61,16 +62,16 @@ export function useDesigns(inboxId: string, q: string, archived: boolean, enable
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor,
     placeholderData: keepPreviousData,
-    enabled,
+    enabled: enabled && canManage,
   })
 }
 
 export function useDesign(id: string) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return useQuery({
     queryKey: k.one(ws, id),
     queryFn: () => unwrap(api.GET("/v1/email-designs/{designId}", { params: { path: { designId: id } } })),
-    enabled: !!id,
+    enabled: canManage && !!id,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
     retry: (n, err) => !(err instanceof ApiError && err.status < 500) && n < 2,

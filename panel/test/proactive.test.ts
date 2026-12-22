@@ -118,10 +118,8 @@ test("agents read the messages and change nothing", async () => {
   const html = await section([stored], "agent")
   assert.match(html, /Name a/)
   assert.doesNotMatch(html, /Add a proactive message|Actions for|Move Name a/)
-  assert.match(
-    html,
-    /<[^>]*aria-label="On: Name a"[^>]*(?:aria-disabled="true"|data-disabled)|<[^>]*(?:aria-disabled="true"|data-disabled)[^>]*aria-label="On: Name a"/
-  )
+  assert.doesNotMatch(html, /role="switch"/)
+  assert.match(html, />On</)
   const fields = await render(h(ProactiveFields, { f: proactiveForm(stored), set: () => {}, disabled: true } as never))
   for (const id of ["name", "text", "text-tr", "pages", "delay"])
     assert.match(fields.match(new RegExp(`<[^>]* id="proactive-${id}"[^>]*>`))?.[0] ?? "", / disabled=""/)
