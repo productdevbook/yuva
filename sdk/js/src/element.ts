@@ -284,7 +284,10 @@ export class YuvaChatElement extends HTMLElement {
   }
 
   #styleLauncher(channel: string): void {
-    fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, { credentials: "omit" })
+    fetch(`${this.server}/client/v1/channels/${encodeURIComponent(channel)}`, {
+      credentials: "omit",
+      headers: { "Accept-Language": this.locale },
+    })
       .then((response) => {
         if (response.status === 403 || response.status === 404) this.#refuse()
         return response.ok ? (response.json() as Promise<components["schemas"]["ClientInbox"]>) : null

@@ -266,7 +266,7 @@ describe("<yuva-chat> realtime", () => {
     textarea()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
     await until(() => requests.includes("POST /client/v1/conversations") && sockets.length > 0)
     expect(sockets).toHaveLength(1)
-    expect(String(sockets[0]?.url)).toBe("ws://yuva.test/client/v1/realtime")
+    expect(String(sockets[0]?.url)).toBe("ws://yuva.test/client/v1/realtime?locale=en")
 
     sockets[0]!.receive({ type: "ready", last_event_id: 0 })
     sockets[0]!.receive({
@@ -350,6 +350,83 @@ describe("<yuva-chat> realtime", () => {
       window.happyDOM.setURL(previousURL)
       document.title = previousTitle
     }
+  })
+
+  describe("language", () => {
+    const greetings: Record<string, string> = { tr: "Merhaba", de: "Hallo" }
+    let asked: string[] = []
+
+    function serve(signedIn: boolean): void {
+      asked = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const language = new Headers(init?.headers).get("accept-language") ?? "none"
+        asked.push(`${route} ${language}`)
+        const greeted = { ...inbox, chat: { ...inbox.chat, greeting: greetings[language] ?? "Hi" } }
+        await new Promise((resolve) => setTimeout(resolve, 5))
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, greeted)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: greeted })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      const stored = { visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } }
+      localStorage.setItem("yuva:pk_test", JSON.stringify(signedIn ? stored : {}))
+    }
+
+    const chat = (locale: string) =>
+      mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale })
+    const greeting = (element: YuvaChatElement) => panel(element).querySelector(".bubble.greeting")?.textContent
+
+    test("changing the locale attribute shows the matching greeting", async () => {
+      serve(false)
+      const element = chat("tr-TR")
+      await compose(element)
+      expect(greeting(element)).toBe("Merhaba")
+      element.setAttribute("locale", "de")
+      await until(() => greeting(element) === "Hallo")
+      expect(greeting(element)).toBe("Hallo")
+      element.setAttribute("locale", "en")
+      await until(() => greeting(element) === "Hi")
+      expect(greeting(element)).toBe("Hi")
+      expect(sockets).toHaveLength(0)
+    })
+
+    test("a session follows the locale over HTTP and the WebSocket", async () => {
+      serve(true)
+      const element = chat("tr")
+      await compose(element)
+      await until(() => sockets.length > 0)
+      expect(asked).toContain("GET /client/v1/session tr")
+      expect(greeting(element)).toBe("Merhaba")
+      element.setAttribute("locale", "de")
+      await until(() => greeting(element) === "Hallo")
+      expect(greeting(element)).toBe("Hallo")
+      expect(sockets.map(({ url }) => new URL(url).searchParams.get("locale"))).toEqual(["tr", "de"])
+    })
+
+    test("a locale set while the chat loads wins", async () => {
+      for (const signedIn of [false, true]) {
+        serve(signedIn)
+        const element = chat("tr")
+        await until(() => asked.length > 0)
+        element.setAttribute("locale", "de")
+        await compose(element)
+        await until(() => greeting(element) === "Hallo")
+        expect(greeting(element)).toBe("Hallo")
+        element.remove()
+        sessionStorage.clear()
+      }
+    })
+
+    test("the closed launcher asks for the channel in its language", async () => {
+      serve(false)
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "tr" })
+      for (let i = 0; i < 100 && asked.length === 0; i++) await new Promise((resolve) => setTimeout(resolve, 20))
+      expect(asked).toEqual(["GET /client/v1/channels/pk_test tr"])
+    })
   })
 
   describe("status line", () => {

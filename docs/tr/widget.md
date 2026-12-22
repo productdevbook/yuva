@@ -265,12 +265,12 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `layout` | `launcher` (varsayılan) ya da sayfanızın içinde bir akış için `embedded`; ona bir yükseklik verin. |
 | `launcher` | `hidden`: yüzen düğme yoktur; sohbeti aşağıdaki metotlarla açın. |
 | `theme` | `light`, `dark` ya da `auto` (varsayılan, ziyaretçinin ayarı). Canlı değişir. |
-| `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
+| `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. Kanalın karşılaması da bu dili izler, sayfa açıkken değiştirdiğinizde de. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
 | `open` | Varsa panel açıktır. Odağı almadan açılır. |
 | `app-version`, `build` | Sitenizin ya da uygulamanızın sürümü; [uygulama ve cihaz bilgileriyle](headless.md) gönderilir. |
-| `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez. |
+| `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez, sonraki mesajlarla sayfa da gönderilmez; yeni bir konuşma başladığı sayfayı yine belirtir. |
 
 ### Diller
 
@@ -301,7 +301,7 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Anonim ziyaretçiler (`allow_anonymous`) | Kimlik token'ı olmayan ziyaretçiler sohbet edebilir. |
 | E-posta adresi isteme (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
-| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Tarayıcının dilleri sırasıyla belirler: varsayılan karşılamanın dilinde de bir metin ekleyin, yoksa listesinde `tr` de olan bir ziyaretçi onu görür. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
+| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Widget'ın `locale` değeri, yoksa tarayıcının dili belirler: `pt-BR` için ayrı bir metin yoksa `pt` metni kullanılır. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
 | Yanıt önizlemesi (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |

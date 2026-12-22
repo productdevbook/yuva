@@ -259,12 +259,12 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `layout` | `launcher` (default) or `embedded`, for a thread inside your page; give it a height. |
 | `launcher` | `hidden`: no floating launcher; open the chat with the methods below. |
 | `theme` | `light`, `dark` or `auto` (default, the visitor's setting). Changes live. |
-| `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. |
+| `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. The channel's greeting follows it, also when you change it while the page is open. |
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
 | `open` | Present: the panel is open. It opens without taking focus. |
 | `app-version`, `build` | Your site's or app's version, sent with the [app and device details](headless.md). |
-| `client-info` | `off`: send no app and device details. |
+| `client-info` | `off`: send no app and device details, and no page with later messages; a new conversation still names the page it starts on. |
 
 ### Languages
 
@@ -295,7 +295,7 @@ for that one on the element.
 | Anonymous visitors (`allow_anonymous`) | Visitors without an identity token may chat. |
 | Ask for e-mail (`ask_email_offline`) | Ask for an address when nobody is available. Unread replies are mailed after `YUVA_CHAT_EMAIL_DELAY` (default 5 minutes). Needs an e-mail channel in the inbox. |
 | Greeting (`greeting`) | Shown before the first message. |
-| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The browser's languages decide, in their order: add a text in the default greeting's language too, or a visitor who also lists `tr` gets that one. Set over the API or [MCP](mcp.md). |
+| Greeting by language (`greeting_translations`) | Up to 50 texts by language tag, such as `{"tr": "Merhaba", "pt-BR": "Olá"}`; every other language sees `greeting`, which is then required. The widget's `locale` decides, else the browser's language: `pt-BR` takes a `pt` text when it has none of its own. Set over the API or [MCP](mcp.md). |
 | Launcher (`launcher`) | `position` and `color` (`#rrggbb`). |
 | Announce updates (`announce_updates`) | Off by default. The launcher shows the number of unread [What's new](whats-new.md#4-in-the-widget) entries while no messages are unread. |
 | Reply preview (`reply_preview`) | On by default. Shows a [preview](#replies-while-the-chat-is-closed) of a new reply above the closed launcher. |

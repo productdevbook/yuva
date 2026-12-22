@@ -277,12 +277,12 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `layout` | `launcher` (Standard) oder `embedded` für einen Verlauf in Ihrer Seite; geben Sie ihm eine Höhe. |
 | `launcher` | `hidden`: kein schwebender Launcher; öffnen Sie den Chat mit den Methoden unten. |
 | `theme` | `light`, `dark` oder `auto` (Standard, die Einstellung des Besuchers). Ändert sich live. |
-| `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
+| `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. Die Begrüßung des Kanals richtet sich danach, auch wenn Sie das Attribut bei geöffneter Seite ändern. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
 | `open` | Vorhanden: Das Fenster ist offen. Es öffnet sich, ohne den Fokus zu nehmen. |
 | `app-version`, `build` | Version Ihrer Website oder App, gesendet mit den [App- und Geräteangaben](headless.md). |
-| `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet. |
+| `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet und mit späteren Nachrichten keine Seite; eine neue Unterhaltung nennt weiterhin die Seite, auf der sie beginnt. |
 
 ### Sprachen
 
@@ -313,7 +313,7 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 | Anonymous visitors (`allow_anonymous`) | Besucher ohne Identitäts-Token dürfen chatten. |
 | Ask for e-mail (`ask_email_offline`) | Fragt nach einer Adresse, wenn niemand erreichbar ist. Ungelesene Antworten werden nach `YUVA_CHAT_EMAIL_DELAY` (Standard 5 Minuten) per E-Mail geschickt. Braucht einen E-Mail-Kanal im Posteingang. |
 | Greeting (`greeting`) | Wird vor der ersten Nachricht angezeigt. |
-| Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Die Sprachen des Browsers entscheiden, in ihrer Reihenfolge: Fügen Sie auch einen Text in der Sprache der Standardbegrüßung hinzu, sonst bekommt ein Besucher, der auch `tr` angibt, diesen. Über die API oder [MCP](mcp.md) einstellbar. |
+| Begrüßung je Sprache (`greeting_translations`) | Bis zu 50 Texte je Sprach-Tag, etwa `{"tr": "Merhaba", "pt-BR": "Olá"}`; alle anderen Sprachen sehen `greeting`, das dann Pflicht ist. Es entscheidet das `locale` des Widgets, sonst die Sprache des Browsers: `pt-BR` nimmt einen Text für `pt`, wenn es keinen eigenen gibt. Über die API oder [MCP](mcp.md) einstellbar. |
 | Launcher (`launcher`) | `position` und `color` (`#rrggbb`). |
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Antwortvorschau (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |

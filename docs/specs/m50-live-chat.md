@@ -22,8 +22,8 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 5. **[New]** The next opening time is computed by the server (`opens_at`), once, for every client,
    so daylight saving is handled in one place. It skips the closed days of M49 (`BusinessHours.closures`),
    whichever of the two lands second adds that.
-6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
-   language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
+6. **[Exists]** (the server side, the widget and the headless client; the mobile SDKs do not send their locale yet) The
+   greeting is per language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
 7. **[New]** A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
@@ -131,8 +131,8 @@ On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the 
 `Accept-Language` walked tag, then parents, else the default string (no English fallback, the default
 is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
 never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
-set headers on a WebSocket; `inbox.updated` frames use it. The widget, headless client and SDKs send
-`Accept-Language` with their own locale on session and channel requests **[New]**.
+set headers on a WebSocket; `inbox.updated` frames use it. The widget and the headless client send
+`Accept-Language` with their own locale on session and channel requests **[Exists]**; the mobile SDKs will **[New]**.
 
 As built: migration 00186 (`chat_channels.greeting_translations`); the inbox's texts are in its `branding` JSON.
 Keys are stored and returned in lower case. Two more messages: `<field>.greeting_translations keys must be unique: <tag>`
@@ -144,7 +144,10 @@ that lists several languages takes the first one that has a text, before the def
 `en, tr;q=0.5` gets the Turkish text unless `en` has one too. `locale` on the WebSocket stands in for the
 handshake's `Accept-Language` in every localized text of the frames, and a value that is no language tag answers
 `400 validation_failed` (`locale must be a language tag such as en or tr`). A change that leaves a connection's own
-text as it was sends it no `inbox.updated`.
+text as it was sends it no `inbox.updated`. In `sdk/js` the client sends the header with all its session, channel and
+conversation requests, lower case; a `locale` that is no language tag is left out, since other characters would make
+browsers preflight the header. The widget sends its catalog's tag, so `es-AR` goes as `es-mx` and an unsupported
+language as `en`. When `locale` changes, the client reconnects the WebSocket from its last event and the widget fetches the channel settings again.
 
 ### 2.5 Latest page **[Exists]**
 
@@ -163,7 +166,8 @@ too long or holds a NUL character is dropped alone and the URL stays, at the sta
 start does. A message into a trashed conversation: the new conversation keeps the trashed one's start `page`, and its
 `latest_page` is the message's page, else the trashed one's latest with its own `seen_at`. List items carry it as
 well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
-`client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
+`client_info` sends for the same message. The widget and the headless client send the page with every
+message; a retry sends the page of that moment.
 
 ### 2.6 Proactive messages **[New]**
 
@@ -392,9 +396,11 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
   An `identityToken` function is read through its latest value, so a new one does not restart the chat; one that
   becomes null signs out. Another user without that step needs a new `key`.
 - **[Exists]** headless: `client.updateContact({name?, email?})`.
-- **[New]** headless: `sendMessage` sends the current page
-  unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
-  `createYuvaClient({locale})`.
+- **[Exists]** headless: `sendMessage` sends the current page
+  unless `clientInfo: false` or `page_url: null`, `createYuvaClient({locale})`. As built: `sendMessage` also takes its
+  own `page_url` and `page_title`, sent also with `clientInfo: false`; the start of a conversation sends the page
+  regardless of `clientInfo`. `setLocale(locale)` changes the language of a running client.
+- **[New]** headless: `startConversation` takes `proactive_message_id`.
 - **[New]** shadcn blocks: pre-chat form, away line; file drop **[Exists]** (4.9). No preview, sound or proactive bubble
   there: the host owns its page.
 - **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.

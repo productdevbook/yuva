@@ -55,19 +55,22 @@ Options:
 | `identityToken` | `() => string \| null \| Promise<…>`: an identity token signed by your backend. Without it the contact is an anonymous visitor (if the channel allows them). |
 | `storage` | `{ getItem, setItem }` keeping the session and visitor id. Defaults to `localStorage`, else memory. |
 | `fetch`, `WebSocket` | Replacements for the global ones. |
+| `locale` | Language tag sent as `Accept-Language` and to the WebSocket, so greetings and category names come in it. Without it the browser's languages decide. |
+| `clientInfo` | App and device details to add to the detected ones; `false` sends none, and no page with `sendMessage()`. |
 | `idempotencyKeys` | Send `client_id` as `Idempotency-Key` too. On by default outside browsers; off in browsers until the server allows the header cross-origin. |
 
 Session:
 
 - `start()` opens a session, or resumes the stored one for the same identity. Every other call starts one when needed; a session that ended (`401`) is renewed once and the call retried.
 - `session` (contact, inbox settings, expiry), `token`, `refresh()`, `channelSettings()` (the inbox's public settings without a session).
+- `locale`, `setLocale(locale)` changes the language and reconnects; call `refresh()` or `channelSettings()` for the settings in it.
 - `setIdentityToken(source)` switches identity; `reset()` forgets the session in memory; `signOut()` ends it on the server and in storage.
 - `openApp(kind, params)` opens the panel on an app: `"help"` (`{ article }`, `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). The Roadmap tile and app appear only when the inbox has a public roadmap board; voting and suggesting open the reader sign-in popup unless `identity-token` is set. The What's new tile and app appear only when the inbox has a published changelog with an entry; the visitor's read mark is kept in the browser, and the launcher shows the unread count when the channel's "announce updates" setting is on and no messages are unread. `whatsNew({ locale, cursor, limit })` and `whatsNewEntry(id)` read the feed; in React, `useWhatsNew({ locale })` returns `{ changelog, items, loading, error, hasMore, loadMore, reload }`.
 
 Conversations and messages:
 
-- `listConversations({ cursor, limit })`, `getConversation(id)`, `startConversation({ body, subject, files, client_id })`.
-- `listMessages(id, { order, cursor, limit })`, `sendMessage(id, { body, files, client_id })`. `client_id` (generated when absent) makes a retry safe: the server returns the stored message for a repeated `client_id`, and with `idempotencyKeys` the request also carries it as `Idempotency-Key`.
+- `listConversations({ cursor, limit })`, `getConversation(id)`, `startConversation({ body, subject, files, client_id, page_url, page_title })`.
+- `listMessages(id, { order, cursor, limit })`, `sendMessage(id, { body, files, client_id, page_url, page_title })`. In a browser both send the current page (origin and path, and the title) unless `page_url` is given; `null` sends none. `client_id` (generated when absent) makes a retry safe: the server returns the stored message for a repeated `client_id`, and with `idempotencyKeys` the request also carries it as `Idempotency-Key`; give such a retry the same `page_url` and `page_title`, since a changed request answers `409 idempotency_key_reused`.
 - `markRead(id, messageId?)`, `setTyping(id, typing)`, `setEmail(email)`, `updateContact({ name, email })` (what a pre-chat form asked for, one or both), `attachment(id)` (a `Blob`).
 
 Realtime:

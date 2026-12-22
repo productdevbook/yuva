@@ -93,6 +93,8 @@ Send the visitor's language as `Accept-Language` on `/client/v1` requests. `inbo
 `inbox.branding.greeting` then carry the greeting in that language (`de-AT` also takes a `de` text), or the default
 greeting when there is none. A browser cannot set headers on a WebSocket, so give `GET /client/v1/realtime` the
 same tag as `?locale=`: its `inbox.updated` frames use it. A value that is no language tag answers `400`.
+`createYuvaClient({ locale })` does both. `setLocale(locale)` changes it later and reconnects; call `refresh()` or
+`channelSettings()` for the settings in the new language. The widget sends its own `locale`.
 
 Set the texts with `greeting_translations` next to `greeting`, in `chat` on a chat channel or in `branding` on an
 inbox: an object of language tag to text, at most 50 of up to 500 characters each. A channel's greeting wins over
@@ -184,8 +186,9 @@ Anything else is dropped, also a title over 300 characters: the page never refus
 of the visitor's latest message that carried one as `latest_page` (`url`, `title`, `seen_at`) on the conversation,
 next to `page`, where it started. Only the last page is kept, no history, and it goes with the conversation; a merge
 keeps the newer one. `conversation.updated` is sent when the address changes, not for another message from the same
-page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
-with later messages yet.
+page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page with every message in a browser.
+`clientInfo: false` or `client-info="off"` keeps it out of later messages, but not out of a conversation's start;
+`page_url: null` in `startConversation()` or `sendMessage()` leaves it out of that one, and your own `page_url` replaces it.
 
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).

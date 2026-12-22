@@ -100,6 +100,8 @@ record of their browsing, and it goes with the row. `conversation.updated` (real
 changes, not for a new title or time. A conversation merge keeps the newer of the two; a split moves
 it with the message that brought it, and the original goes back to the page it started on; the conversation that replaces
 a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
+The widget and the headless client send the page with every message; `client-info="off"` (`clientInfo: false`)
+stops it on later messages, while a conversation's start still names its page.
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it
@@ -2097,6 +2099,8 @@ inline thread inside a product's own panel.
   conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
   `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
   `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
+- The widget sends its own language, not the browser's list, as `Accept-Language` and as the WebSocket's `locale`, so the
+  greeting matches the rest of the panel; a changed `locale` attribute reconnects and fetches the settings again.
 - The page places the chat with the CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (`20px`), not a
   channel setting: what else sits in that corner is known only to the page. Safe-area insets are added and the panel
   shrinks to stay in the viewport.

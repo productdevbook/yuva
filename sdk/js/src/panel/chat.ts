@@ -221,6 +221,7 @@ export class Chat implements PanelController {
       channel: channel ?? "",
       identityToken: () => host.identityToken(),
       clientInfo: clientInfo && { app_locale: locale, ...clientInfo },
+      locale,
     })
     this.#replies = new Replies({
       host,
@@ -346,6 +347,11 @@ export class Chat implements PanelController {
   }
 
   update(): void {
+    const { locale } = this.#host.config()
+    if (locale !== this.#client.locale) {
+      this.#client.setLocale(locale)
+      void this.#starting?.then(() => this.#refreshInbox())
+    }
     void this.#setLocale().then(() => {
       this.#emailKey = ""
       this.#rateKey = ""
