@@ -586,6 +586,9 @@ func (w *EventCleanupWorker) Work(ctx context.Context, _ *river.Job[EventCleanup
 		if _, err := w.Queries.RevokeDeadDeviceGrants(ctx, store.RevokeDeadDeviceGrantsParams{WorkspaceID: id, Now: w.Now(), Before: w.Now().Add(-UnusedDeviceGrantAge)}); err != nil {
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}
+		if err := w.Queries.DeleteRevokedGrantDevices(ctx, id); err != nil {
+			return fmt.Errorf("workspace %s: %w", id, err)
+		}
 		if _, err := w.Queries.DeleteExpiredOAuthCodes(ctx, store.DeleteExpiredOAuthCodesParams{WorkspaceID: id, Before: w.Now()}); err != nil {
 			return fmt.Errorf("workspace %s: %w", id, err)
 		}

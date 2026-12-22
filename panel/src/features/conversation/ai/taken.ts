@@ -1,3 +1,4 @@
+import type { Source } from "@/features/conversation/ai/source"
 import type { Message } from "@/lib/api"
 
 type Range = [start: number, end: number]
@@ -11,6 +12,30 @@ export const takenAt = (id: string, text: string, start: number): Taken => ({
   text,
   ranges: text ? [[start, start + text.length]] : [],
 })
+
+type Text = { body: string; taken?: Taken[]; source?: Source }
+
+export function joined(first: Text, second: Text) {
+  if (!first.body.trim() || !second.body.trim()) {
+    const { body, taken = [], source } = second.body.trim() ? second : first
+    return { body, taken, source }
+  }
+  const start = `${first.body.trimEnd()}\n\n`
+  const moved = (second.taken ?? []).map((x) => ({
+    ...x,
+    ranges: x.ranges.map(([a, b]): Range => [a + start.length, b + start.length]),
+  }))
+  return {
+    body: start + second.body,
+    taken: [...(first.taken ?? []), ...moved],
+    source: second.source ?? first.source,
+  }
+}
+
+export function asOwn<T extends Text>(text: T): T {
+  const id = text.source?.id
+  return { ...text, source: undefined, taken: text.taken?.filter((x) => x.id !== id) }
+}
 
 export function goneDrafts(taken: Taken[], items: Message[] | undefined) {
   const gone = items ? taken.filter((x) => x.ranges.length > 0 && !items.some((m) => m.id === x.id && m.draft)) : NONE

@@ -269,6 +269,19 @@ Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanal
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler
 [SDK README](../../sdk/js/README.md)'sinde.
 
+## Müşterinin mesajını göndermek
+
+Bir anahtar, müşterinin yazdığını `POST /v1/conversations/{id}/messages` ile `direction: "in"` olarak gönderir.
+Kapalı, beklemede ya da ertelenmiş bir konuşmaya ne olacağını `reopen` belirler:
+
+| `reopen` | Etkisi |
+| --- | --- |
+| `true` | Konuşma, sohbetten ya da e-postayla gelen bir mesajdaki gibi yeniden açılır: kurallar, atama ve SLA hedefleri işler. |
+| `false` | Mesaj geçmiş olarak saklanır. Durum değişmez ve yapay zekâ temsilcisi onu asla yanıtlamaz. |
+| gönderilmezse | Durum değişmez. Yalnızca yapay zekâ temsilcisinin kendi başına yanıtladığı bir kanalda (mod `automatic`) konuşma yeniden açılır. |
+
+Eski mesajları Yuva'ya kopyalarken `false` gönderin.
+
 ## Taslakla yanıtlayan bot
 
 1. Botunuzu gösteren, `message.created` için bir [webhook](webhooks.md) ekleyin.
@@ -690,6 +703,7 @@ hiçbir şeyde `via` olmaz. Yuva'nın kendi iOS ve Android uygulamaları yerleş
 | Asla | Üyeler, davetler, API anahtarları, tek oturum açma, geçiş anahtarları, oturumlar, diğer bağlı uygulamalar ve hesabı ya da çalışma alanını silme: `403 member_session_required`. |
 | Tek oturum açma | Tek oturum açma oturumundan onaylanan bir uygulama `GET /v1/me` içinde yalnızca o çalışma alanını görür ve kişinin her yerde geçerli bilgilerini değiştiremez (`403 sso_session_scope`). Böyle bir oturum gibi, onaydan sonra 30 gün açık kalır; ardından yenileme `400 invalid_grant` döndürür ve kişi sağlayıcı üzerinden yeniden giriş yapar. |
 | Cihaz başına bir izin | Her giriş, `device_name` ile adlandırılan ayrı bir izindir: birini iptal etmek üyenin diğer cihazlarını etkilemez. Bir üyenin bir çalışma alanında en çok 20 izni olur; sonraki giriş, en uzun süredir kullanılmayan cihazdan çıkış yapar. Her yeni giriş kişiye e-postayla bildirilir. |
+| Push | Uygulama 32 rastgele baytlık bir anahtar üretir ve cihazını `POST /v1/me/devices` ile kaydeder (`platform`, `environment`, `token`, `app_id`, `key`; bir oturum `403 member_app_required` alır). Bundan sonra [Web Push](configuration.md#web-push) tarayıcılara ne gönderiyorsa aynı ayarlarla onu alır. İçerik 12 baytlık nonce, AES-256-GCM şifreli metni ve etiketin base64 hâlidir; ek veri cihazın `id` değeridir. İçinden bir `PushNotification` ve üyenin okunmamış sayısı `badge` çıkar. `GET /v1/me/devices`, `DELETE /v1/me/devices/{deviceId}` ve `POST /v1/me/devices/{deviceId}/test` üye oturumunu da kabul eder. `conversations:read` yetkisi olmayan bir uygulamaya push gitmez. Uygulamadan çıkış yapmak cihazını siler. [`YUVA_PUSH_RELAY=off`](configuration.md#sunucu) ise `404 push_disabled` döner. |
 | Yenileme token'ları | 90 gün geçerlidir ve her yenilemede uzar (diğer istemcilerde 30 gün). Yanıt kaybolduysa aynı yenileme token'ı, yerine verilen henüz kullanılmamışken 60 saniye içinde yeniden gönderilebilir: uygulama yeni bir çift alır, kaybolan çift geçersiz olur. Daha sonraki her tekrar ya da kaybolan yenileme token'ının sonradan kullanılması `400 invalid_grant` döndürür ve cihazdan çıkış yapar; bu yüzden yenilemeleri tek tek yapın. |
 | `Idempotency-Key` | İzne değil üyeye aittir; yeniden giriş yaptıktan sonraki bir deneme iki kez göndermez. |
 

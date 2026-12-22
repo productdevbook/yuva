@@ -1,13 +1,15 @@
 import { useSyncExternalStore } from "react"
 
-import type { Taken } from "@/features/conversation/ai/taken"
+import { isLost, type Source } from "@/features/conversation/ai/source"
+import { asOwn, joined, type Taken } from "@/features/conversation/ai/taken"
 import type { HelpPick } from "@/features/conversation/composer/fields"
 import { pickKey, type DesignPick } from "@/features/conversation/design"
-import { readDraft, touchDraft, writeDraft } from "@/features/conversation/drafts"
+import { readDraft, touchDraft, useDraftKey, writeDraft } from "@/features/conversation/drafts"
 import type { MacroPick } from "@/features/conversation/macros"
 import { adoptDraft } from "@/features/conversation/ownDraft"
 import type { Attachment, Message, MessageFormat, SavedFile } from "@/lib/api"
 import { withoutPictures } from "@/lib/mailBody"
+import { memberStore, track } from "@/lib/memberData"
 
 export type SendRequest = {
   body: string
@@ -16,6 +18,7 @@ export type SendRequest = {
   close: boolean
   suggestion?: Message
   taken?: Taken[]
+  source?: Source
   articles?: HelpPick[]
   macro?: MacroPick
   format?: MessageFormat
@@ -27,7 +30,7 @@ export type SendRequest = {
   fromAddress?: string
   draftFrom?: string
   draftTo?: string
-  draft?: { id: string; fresh: boolean; kept: Attachment[] }
+  draft?: { id: string; fresh: boolean; kept: Attachment[]; source: string }
   sendAt?: Date
   design?: DesignPick
 }
@@ -37,22 +40,29 @@ export function sentBody({ body, format, files, draft, suggestion }: SendRequest
   return format === "markdown" ? body : withoutPictures(body, files.length + kept)
 }
 
-type SendFailure = { error: unknown; designed: boolean }
+export function draftToSend({ files, savedFiles, articles, macro, sendAt, suggestion, signature, draft }: SendRequest) {
+  if (files.length > 0 || savedFiles?.length || articles?.length || (macro && sendAt)) return undefined
+  if (suggestion && signature !== false) return suggestion.id
+  return draft?.fresh ? draft.id : undefined
+}
+
+type SendFailure = { error: unknown; designed: boolean; source?: Source }
 
 const failures = new Map<string, SendFailure>()
 const failureListeners = new Set<() => void>()
 
-export function setFailure(id: string, failure?: SendFailure) {
-  if (failure) failures.set(id, failure)
-  else failures.delete(id)
+export function setFailure(key: string, failure?: SendFailure) {
+  if (failure) failures.set(key, failure)
+  else failures.delete(key)
   failureListeners.forEach((l) => l())
 }
 
-export function clearSendFailure(id: string) {
-  if (failures.has(id)) setFailure(id)
+export function clearSendFailure(key: string) {
+  if (failures.has(key)) setFailure(key)
 }
 
-export function useSendFailure(id: string) {
+export function useSendFailure(conversationId: string) {
+  const key = useDraftKey(conversationId)
   return useSyncExternalStore(
     (l) => {
       failureListeners.add(l)
@@ -60,15 +70,20 @@ export function useSendFailure(id: string) {
         failureListeners.delete(l)
       }
     },
-    () => failures.get(id)
+    () => failures.get(key)
   )
 }
 
-export function restoreDraftOf(id: string, req: SendRequest) {
-  const now = readDraft(id)
-  writeDraft(id, {
-    mode: "message",
-    body: now.body || req.body,
+export function failSend(key: string, req: SendRequest, error: unknown): SendRequest {
+  setFailure(key, { error, designed: !!req.design, source: req.source })
+  return isLost(error) ? asOwn(req) : req
+}
+
+export function restoreDraftOf(key: string, req: SendRequest) {
+  const now = readDraft(key)
+  writeDraft(key, {
+    mode: now.body.trim() ? now.mode : "message",
+    ...joined(req, now),
     files: now.files.length ? now.files : req.files,
     savedFiles: now.savedFiles.length ? now.savedFiles : (req.savedFiles ?? []),
     articles: now.articles.length ? now.articles : (req.articles ?? []),
@@ -78,20 +93,20 @@ export function restoreDraftOf(id: string, req: SendRequest) {
     bcc: now.bcc?.length ? now.bcc : req.bcc,
     design: now.design ?? req.design,
     from: now.from ?? req.fromAddress,
-    taken: now.body ? now.taken : req.taken,
   })
   if (req.draft)
-    adoptDraft(id, {
+    adoptDraft(key, {
       id: req.draft.id,
-      body: sentBody(req).trim(),
+      body: req.draft.fresh ? sentBody(req).trim() : "",
       markdown: req.format === "markdown",
       unsigned: req.signature === false,
       design: pickKey(req.design),
       from: req.draftFrom ?? "",
       to: req.draftTo ?? "",
+      source: req.draft.source,
       kept: req.draft.kept,
     })
-  touchDraft(id)
+  touchDraft(key)
 }
 
 const UNDO_MS = 6000
@@ -106,6 +121,7 @@ export type PendingReply = {
   close: boolean
   clientId: string
   messageId?: string
+  draftId?: string
   sendAt?: Date
 }
 
@@ -113,13 +129,14 @@ const pending = new Map<string, PendingReply[]>()
 const pendingListeners = new Set<() => void>()
 const NO_PENDING: PendingReply[] = []
 
-function setPending(id: string, list: PendingReply[]) {
-  if (list.length) pending.set(id, list)
-  else pending.delete(id)
+function setPending(key: string, list: PendingReply[]) {
+  if (list.length) pending.set(key, list)
+  else pending.delete(key)
   pendingListeners.forEach((l) => l())
 }
 
-export function usePendingReplies(id: string) {
+export function usePendingReplies(conversationId: string) {
+  const key = useDraftKey(conversationId)
   return useSyncExternalStore(
     (l) => {
       pendingListeners.add(l)
@@ -127,29 +144,31 @@ export function usePendingReplies(id: string) {
         pendingListeners.delete(l)
       }
     },
-    () => pending.get(id) ?? NO_PENDING
+    () => pending.get(key) ?? NO_PENDING
   )
 }
 
 const lines = new Map<string, Promise<unknown>>()
 
-export function inLine(id: string, run: () => Promise<unknown>) {
-  const next = (lines.get(id) ?? Promise.resolve()).catch(() => undefined).then(run)
-  lines.set(id, next)
-  return next
+export function inLine(key: string, run: () => Promise<unknown>) {
+  const next = (lines.get(key) ?? Promise.resolve()).catch(() => undefined).then(run)
+  lines.set(key, next)
+  return track(next)
 }
 
 const outbox = new Map<string, ReturnType<typeof setTimeout>>()
-const runners = new Map<string, () => void>()
+type Runner = (leaving: boolean) => Promise<unknown>
 
-export function hold(key: string, run: () => void) {
+const runners = new Map<string, Runner>()
+
+export function hold(key: string, run: Runner) {
   runners.set(key, run)
   outbox.set(
     key,
     setTimeout(() => {
       outbox.delete(key)
       runners.delete(key)
-      run()
+      void track(run(false))
     }, UNDO_MS)
   )
 }
@@ -163,28 +182,45 @@ export function cancel(key: string) {
   return true
 }
 
-function flushOutbox() {
+function flushOutbox(leaving = false) {
+  const waits = runners.size > 0
   for (const [key, run] of runners) {
     cancel(key)
-    run()
+    void track(run(leaving))
   }
+  return waits
 }
 
+const preparing = new Set<Promise<void>>()
+
+export function prepare(send: Promise<void>) {
+  preparing.add(send)
+  return track(send.finally(() => preparing.delete(send)))
+}
+
+memberStore({
+  flush: () => flushOutbox(),
+  clear: () => {
+    outbox.forEach((timer) => clearTimeout(timer))
+    for (const kept of [outbox, runners, lines, pending, failures]) kept.clear()
+  },
+})
+
 window.addEventListener("beforeunload", (e) => {
-  if (outbox.size === 0) return
-  flushOutbox()
+  if (outbox.size === 0 && preparing.size === 0) return
+  flushOutbox(true)
   e.preventDefault()
 })
 
-export function dropPending(id: string, key: string) {
-  const now = pending.get(id) ?? []
-  if (now.some((p) => p.key === key))
+export function dropPending(key: string, entry: string) {
+  const now = pending.get(key) ?? []
+  if (now.some((p) => p.key === entry))
     setPending(
-      id,
-      now.filter((p) => p.key !== key)
+      key,
+      now.filter((p) => p.key !== entry)
     )
 }
 
-export function addPending(id: string, entry: PendingReply) {
-  setPending(id, [...(pending.get(id) ?? []), entry])
+export function addPending(key: string, entry: PendingReply) {
+  setPending(key, [...(pending.get(key) ?? []), entry])
 }

@@ -7,19 +7,21 @@ import { useErrorText } from "@/lib/errors"
 import {
   addPending,
   cancel,
+  draftToSend,
   dropPending,
+  failSend,
   hold,
   inLine,
   restoreDraftOf,
   sentBody,
-  setFailure,
   type PendingReply,
   type SendRequest,
 } from "@/features/conversation/outbox"
+import { aiDraftOf } from "@/features/conversation/ai/source"
 import { useIsChat, useIsLive } from "@/features/conversation/liveness"
 import { macroAssigns, macroSetsStatus, macroThen } from "@/features/conversation/macros"
 import { designFields, designPatch } from "@/features/conversation/design"
-import { writeDraft } from "@/features/conversation/drafts"
+import { useDraftKey } from "@/features/conversation/drafts"
 import { patchConversation, revertOf } from "@/features/conversation/patch"
 import { postMessage } from "@/features/conversation/queries"
 import {
@@ -51,6 +53,7 @@ export function useConversationActions(
   const ctx = useLiveContext()
   const errorText = useErrorText()
   const { membership } = useSession()
+  const place = useDraftKey(c.id)
   const first = firstName(contactName)
   const chat = useIsChat(c)
   const live = useIsLive(c)
@@ -78,7 +81,8 @@ export function useConversationActions(
     req: SendRequest,
     clientId = newId(),
     onSent?: () => void,
-    change?: ConversationUpdate
+    change?: ConversationUpdate,
+    leaving = false
   ): Promise<Message> => {
     const {
       files,
@@ -86,6 +90,7 @@ export function useConversationActions(
       format,
       to,
       suggestion,
+      source,
       articles = [],
       macro,
       close,
@@ -93,6 +98,8 @@ export function useConversationActions(
       bcc,
       signature,
       fromAddress,
+      draftFrom,
+      draftTo,
       draft,
       sendAt,
       design,
@@ -100,7 +107,7 @@ export function useConversationActions(
     const body = sentBody(req)
     const recipient = to ? [to] : undefined
     const send_at = sendAt?.toISOString()
-    const plain = files.length === 0 && savedFiles.length === 0 && articles.length === 0 && !(macro && send_at)
+    const outgoing = draftToSend(req)
     const then = macro || change ? { ...(macro ? macroThen(c, macro, close) : {}), ...change } : undefined
     const sending = {
       to: recipient,
@@ -112,7 +119,7 @@ export function useConversationActions(
     }
     let sent: Message
     let carried = !send_at
-    if (suggestion && plain) {
+    if (suggestion && outgoing === suggestion.id) {
       const path = { params: { path: { messageId: suggestion.id } } }
       if (body.trim() !== suggestion.body.trim() || design)
         await unwrap(
@@ -126,10 +133,24 @@ export function useConversationActions(
           })
         )
       sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
-    } else if (draft?.fresh && plain) {
-      sent = await unwrap(
-        api.POST("/v1/messages/{messageId}/send", { params: { path: { messageId: draft.id } }, body: sending })
-      )
+    } else if (outgoing) {
+      const path = { params: { path: { messageId: outgoing } } }
+      // A closing page answers no request, so a send behind this save would never start.
+      if (!leaving)
+        await unwrap(
+          api.PATCH("/v1/messages/{messageId}", {
+            ...path,
+            body: {
+              body: body.trim(),
+              format,
+              from_address: draftFrom || null,
+              to: draftTo ? [draftTo] : [],
+              ai_draft_id: aiDraftOf(source) ?? null,
+              ...designPatch(design),
+            },
+          })
+        )
+      sent = await unwrap(api.POST("/v1/messages/{messageId}/send", { ...path, body: sending }))
     } else {
       sent = await postMessage(c.id, {
         kind: "message",
@@ -146,6 +167,7 @@ export function useConversationActions(
         signature,
         from_address: fromAddress,
         send_at,
+        ai_draft_id: aiDraftOf(source),
         ...designFields(design),
         // oxlint-disable-next-line unicorn/no-thenable -- the API names this field `then`
         then,
@@ -175,8 +197,7 @@ export function useConversationActions(
     return Object.keys(change).length > 0 ? change : undefined
   }
   const notSent = (req: SendRequest, err: unknown) => {
-    setFailure(c.id, { error: err, designed: !!req.design })
-    restoreDraftOf(c.id, req)
+    restoreDraftOf(place, failSend(place, req, err))
     toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
   }
 
@@ -219,21 +240,19 @@ export function useConversationActions(
         saved_file_ids: savedFiles.length ? savedFiles.map((f) => f.id) : undefined,
         mentions: mentions.length ? mentions : undefined,
       }).then(addMessage),
-    send: (req: SendRequest): Promise<void> | undefined => {
+    send: (req: SendRequest): Promise<SendRequest | undefined> | undefined => {
       const { close } = req
-      writeDraft(c.id, { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
-        return inLine(c.id, () => deliver(req, undefined, undefined, answered(req)))
+        return inLine(place, () => deliver(req, undefined, undefined, answered(req)))
           .then(() => undefined)
           .catch((err) => {
-            setFailure(c.id, { error: err, designed: !!req.design })
             toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
-            throw err
+            return failSend(place, req, err)
           })
       }
       if (live) {
-        inLine(c.id, () => deliver(req)).then(
+        inLine(place, () => deliver(req)).then(
           () =>
             (req.macro ? Promise.resolve() : patch({ ...take(req), status: "closed" })).then(() => {
               onDone?.()
@@ -250,7 +269,6 @@ export function useConversationActions(
       const scheduled = !!req.sendAt
       const status: ConversationUpdate["status"] = close ? "closed" : "pending"
       const clientId = newId()
-      const plain = req.files.length === 0 && !req.savedFiles?.length && !req.articles?.length && !req.macro
       const entry: PendingReply = {
         key,
         body: sentBody(req),
@@ -260,14 +278,15 @@ export function useConversationActions(
         kept: req.suggestion?.attachments ?? req.draft?.kept ?? [],
         close,
         clientId,
-        messageId: plain ? (req.suggestion?.id ?? (req.draft?.fresh ? req.draft.id : undefined)) : undefined,
+        messageId: draftToSend(req),
+        draftId: req.draft?.id,
         sendAt: req.sendAt,
       }
-      const drop = () => dropPending(c.id, key)
+      const drop = () => dropPending(place, key)
       let delivered: Promise<Message | undefined> = Promise.resolve(undefined)
-      addPending(c.id, entry)
-      hold(key, () => {
-        delivered = deliver(req, clientId, drop).then(
+      addPending(place, entry)
+      hold(key, (leaving) => {
+        delivered = deliver(req, clientId, drop, undefined, leaving).then(
           (sent) => {
             const change = { ...take(req), ...(!settled && c.status !== status ? { status } : {}) }
             if (!scheduled && Object.keys(change).length > 0) patch(change).catch(failed)
@@ -279,22 +298,23 @@ export function useConversationActions(
             return undefined
           }
         )
+        return delivered
       })
       const undo = () => {
         if (cancel(key)) {
           drop()
-          restoreDraftOf(c.id, req)
+          restoreDraftOf(place, req)
         } else if (scheduled) {
           void delivered.then((sent) => {
             if (!sent) return
             unwrap(api.DELETE("/v1/messages/{messageId}/schedule", { params: { path: { messageId: sent.id } } })).then(
               (draft) => {
                 applyEvent(qc, ctx, { type: "draft.updated", data: draft })
-                restoreDraftOf(c.id, {
+                restoreDraftOf(place, {
                   ...req,
                   files: [],
                   savedFiles: [],
-                  draft: { id: draft.id, fresh: true, kept: draft.attachments },
+                  draft: { id: draft.id, fresh: true, kept: draft.attachments, source: draft.ai_draft_id ?? "" },
                   sendAt: undefined,
                 })
               },

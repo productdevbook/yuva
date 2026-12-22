@@ -61,12 +61,12 @@ export function useSendMail({ sendable, saveable, written, sender, stored }: Mai
         }
         const key = `mail:${saved.id}`
         onClose()
-        hold(key, () => {
+        hold(key, () =>
           post(saved.id).catch((e: unknown) => {
             const reason = errorText(e)
             toast(t`Your mail was not sent and is in Drafts. ${reason}`)
           })
-        })
+        )
         toast(t`Mail sent`, () => {
           if (cancel(key)) void navigate(`/inbox?view=drafts&new=mail&draft=${saved.id}`)
         })

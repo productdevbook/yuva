@@ -96,10 +96,12 @@ UPDATE push_subscriptions SET last_failure_at = @now::timestamptz, last_error = 
 -- name: GetNotificationEmail :one
 SELECT * FROM notification_emails WHERE workspace_id = $1 AND member_id = $2 AND conversation_id = $3;
 
--- name: RecordNotificationEmail :exec
+-- No row when another check has sent one since the caller read sent_at as @seen.
+-- name: RecordNotificationEmail :execrows
 INSERT INTO notification_emails (workspace_id, member_id, conversation_id, sent_at, through, failed_through)
 VALUES (@workspace_id, @member_id, @conversation_id, @now, @through, @failed_through)
-ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through, failed_through = excluded.failed_through;
+ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = excluded.sent_at, through = excluded.through, failed_through = excluded.failed_through
+WHERE notification_emails.sent_at = @seen;
 
 -- What the member's settings leave out is left out here, before the limit, so it never fills the page.
 -- name: ListNotifiableMessages :many

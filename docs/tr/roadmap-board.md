@@ -179,6 +179,9 @@ Kendi arayüzünüz için [shadcn bileşenleri](https://useyuva.com/shadcn) `use
 
 ## Uygulamanızda
 
+[iOS ve Android SDK'ları](mobile.md#görünümler) panoyu uygulamanızda gösterir: konuşmalar görünümünde bir satır
+ve kendine ait bir görünümle.
+
 Bir [uygulama kanalının](mobile.md) açık anahtarı, gelen kutusunun herkese açık panosunu oturum ve `Origin` başlığı
 olmadan okur:
 

@@ -2152,6 +2152,24 @@ type MemberAddress struct {
 	CreatedAt     time.Time
 }
 
+type MemberDevice struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	MemberID      uuid.UUID
+	GrantID       uuid.UUID
+	Platform      string
+	Environment   string
+	Token         string
+	AppID         string
+	Key           []byte
+	Name          string
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
+	LastSuccessAt *time.Time
+	LastFailureAt *time.Time
+	LastError     *string
+}
+
 type MemberFeed struct {
 	ID               uuid.UUID
 	WorkspaceID      uuid.UUID
@@ -2265,6 +2283,8 @@ type Message struct {
 	FailureNotified    bool
 	AuthorAi           bool
 	AiDraft            bool
+	History            bool
+	AiDraftID          *uuid.UUID
 }
 
 type MessageEmail struct {
@@ -2660,6 +2680,13 @@ type PushDevice struct {
 	AppID       string
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
+}
+
+type PushRelayKey struct {
+	RelayUrl  string
+	ServerID  string
+	Key       []byte
+	CreatedAt time.Time
 }
 
 type PushSubscription struct {

@@ -279,6 +279,20 @@ Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der
 [SDK-README](../../sdk/js/README.md).
 
+## Die Nachricht eines Kunden senden
+
+Ein Schlüssel sendet, was ein Kunde geschrieben hat, mit `direction: "in"` an
+`POST /v1/conversations/{id}/messages`. Was mit einer geschlossenen, ausstehenden oder zurückgestellten
+Unterhaltung geschieht, bestimmt `reopen`:
+
+| `reopen` | Wirkung |
+| --- | --- |
+| `true` | Die Unterhaltung wird wieder geöffnet, wie bei einer Nachricht per Chat oder E-Mail: Regeln, Zuweisung und SLA-Ziele folgen. |
+| `false` | Die Nachricht bleibt als Verlauf erhalten. Der Status bleibt, und der KI-Agent beantwortet sie nie. |
+| nicht gesendet | Der Status bleibt. Nur in einem Kanal, in dem der KI-Agent selbst antwortet (Modus `automatic`), wird sie wieder geöffnet. |
+
+Senden Sie `false`, wenn Sie alte Nachrichten nach Yuva kopieren.
+
 ## Ein Bot, der Antworten entwirft
 
 1. Legen Sie einen [Webhook](webhooks.md) für `message.created` an, der auf Ihren Bot zeigt.
@@ -711,6 +725,7 @@ Operator in [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server) listen.
 | Nie | Mitglieder, Einladungen, API-Schlüssel, Single Sign-on, Passkeys, Sitzungen, andere verbundene Apps und das Löschen des Kontos oder Workspace: `403 member_session_required`. |
 | Single Sign-on | Eine aus einer Single-Sign-on-Sitzung freigegebene App sieht in `GET /v1/me` nur diesen Workspace und kann nichts ändern, was der Person überall gehört (`403 sso_session_scope`). Sie bleibt wie eine solche Sitzung 30 Tage nach der Zustimmung angemeldet; danach ergibt eine Erneuerung `400 invalid_grant`, und die Person meldet sich erneut über den Anbieter an. |
 | Eine Freigabe je Gerät | Jede Anmeldung ist eine eigene Freigabe mit dem Namen aus `device_name`: Wird eine widerrufen, bleiben die anderen Geräte des Mitglieds angemeldet. Ein Mitglied hat höchstens 20 je Workspace; die nächste meldet das am längsten nicht benutzte Gerät ab. Über jede neue wird die Person per E-Mail informiert. |
+| Push | Die App erzeugt einen Schlüssel aus 32 zufälligen Bytes und registriert ihr Gerät mit `POST /v1/me/devices` (`platform`, `environment`, `token`, `app_id`, `key`; eine Sitzung bekommt `403 member_app_required`). Danach bekommt sie, was [Web Push](configuration.md#web-push) an Browser sendet, nach denselben Einstellungen. Der Inhalt ist Base64 aus 12 Byte Nonce, dem AES-256-GCM-Chiffrat und dem Tag, mit der `id` des Geräts als zusätzlichen Daten: eine `PushNotification` mit `badge`, der Zahl der ungelesenen Einträge des Mitglieds. `GET /v1/me/devices`, `DELETE /v1/me/devices/{deviceId}` und `POST /v1/me/devices/{deviceId}/test` nehmen auch eine Mitgliedssitzung an. Eine App ohne `conversations:read` bekommt keinen Push. Wird die App abgemeldet, verschwindet ihr Gerät. `404 push_disabled` bei [`YUVA_PUSH_RELAY=off`](configuration.md#server). |
 | Refresh-Tokens | 90 Tage gültig, mit jeder Erneuerung verlängert (30 Tage bei anderen Clients). Ging die Antwort verloren, darf dasselbe Refresh-Token innerhalb von 60 Sekunden noch einmal gesendet werden, solange sein Nachfolger unbenutzt ist: Die App bekommt ein neues Paar, das verlorene gilt nicht mehr. Jede spätere Wiederverwendung, auch die des verlorenen Refresh-Tokens, ergibt `400 invalid_grant` und meldet das Gerät ab; erneuern Sie daher nie parallel. |
 | `Idempotency-Key` | Gehört dem Mitglied, nicht der Freigabe: Ein erneuter Versuch nach einer neuen Anmeldung sendet nicht zweimal. |
 

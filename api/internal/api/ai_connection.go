@@ -51,6 +51,7 @@ var aiOperations = map[string]bool{
 }
 
 var (
+	errAIModeChanged  = problem(http.StatusConflict, "ai_mode_changed", "somebody changed what the AI does in this channel; look at it again")
 	errAINotConnected = problem(http.StatusConflict, "ai_not_connected", "connect Claude or OpenAI first")
 	errAINoCredit     = problem(http.StatusBadRequest, "ai_no_credit", "the key works but the account has no credit or reached its spend limit")
 	errAIProvider     = problem(http.StatusBadGateway, "ai_provider_error", "the provider did not answer; try again")
@@ -85,7 +86,10 @@ func (s *Server) aiBody(ctx context.Context, p principal) (oas.Ai, error) {
 			if err != nil {
 				return out, err
 			}
-			model := oas.AiModel{Choice: oas.AiModelChoice(choice), Id: m.ID}
+			model := oas.AiModel{
+				Choice: oas.AiModelChoice(choice), Id: m.ID,
+				PassedLanguages: append([]oas.LanguageTag{}, m.PassedLanguages...), FailedLanguages: append([]oas.LanguageTag{}, m.FailedLanguages...),
+			}
 			if managing {
 				model.Prices = aiPrices(m.Prices)
 			}

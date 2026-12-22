@@ -1,7 +1,8 @@
 # Mobil SDK'lar
 
 iOS (SwiftUI) ve Android (Jetpack Compose) için yerel SDK'lar uygulamanıza bir konuşma listesi, ek
-gönderilebilen bir konuşma akışı ve bir geri bildirim formu ekler.
+gönderilebilen bir konuşma akışı, bir geri bildirim formu, yardım merkeziniz, Yenilikler ve yol haritanız ile
+bir okunmamış sayacı ekler.
 
 ## 1. Uygulama kanalı oluşturun
 
@@ -90,6 +91,25 @@ ağ hatasında sessizce yeniden dener. `signOut()` cihazı siler; uygulama `setP
 çağırana kadar cihaza push gitmez. Aynı çağrılar istemcide de vardır (`yuva.setPushToken(...)`).
 `setPushToken` hiç çağırmayan uygulama kendi push'larını göndermeye devam eder. Push, host'un
 gönderdiği gibi `yuva_conversation_id` taşır; `Yuva.handleNotification(...)` konuşmayı açar.
+
+### Okunmamış rozeti
+
+`client.unread` kullanıcının okumadıklarını sayar: `messages` okunmamış yanıtı olan konuşma sayısı,
+`whatsNew` ise yeni [Yenilikler](whats-new.md) kayıtlarının sayısıdır.
+
+```swift
+Text("\(yuva.unread.messages)")          // gözlemlenebilir, kendiliğinden güncellenir
+await yuva.unread.refresh()              // bildiriminiz geldiğinde
+```
+
+```kotlin
+val messages by yuva.unread.messages.collectAsState()   // StateFlow<Int>
+yuva.unread.refresh()                                   // bir coroutine içinde, bildiriminiz geldiğinde
+```
+
+Uygulama ön plandayken ve kullanıcının oturumu varken sayaç canlı değişir. Sayacı okumak hiçbir zaman ziyaretçi
+oluşturmaz; `signOut()` ikisini de 0 yapar. Yenilikler işareti cihazda tutulur; kullanıcı henüz hiçbir şey
+açmadıysa son 30 günün kayıtları sayılır ve en çok 10 tanesi sayılır.
 
 ## 5. Bülten abonelikleri
 
@@ -180,6 +200,8 @@ Bilmeniz gerekenler:
 | `YuvaConversationsView` | Kullanıcının konuşmaları; akışları açar ve yenisini başlatır. |
 | `YuvaThreadView` (iOS) | Tek bir konuşma akışı. |
 | `YuvaHelpView` | Gelen kutusunun [yardım merkezi](help-center.md): arama, koleksiyonlar ve makaleler. `article` (makalenin id'si) ile tek bir makaleyi, `query` ile bir aramayı açar. Oturum açmış kullanıcı gerekmez. Android'de `onClose` bir kapatma düğmesi ekler. |
+| `YuvaWhatsNewView` | Gelen kutusunun [Yenilikler](whats-new.md) kayıtları, en yenisi önce; `entry` (kaydın id'si) ile tekini açar. Oturum açmış kullanıcı gerekmez. |
+| `YuvaRoadmapView` | Gelen kutusunun [yol haritası panosu](roadmap-board.md): aşamalara ve oylara göre fikirler, yanıtlar ve Öner; `idea` ile tek bir fikri açar. Oy vermek ve fikir önermek için kimliği doğrulanmış kullanıcı gerekir; diğerlerine giriş yapmaları söylenir ve `onSignInRequired` ile uygulamanız kendi girişini başlatabilir. |
 | `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ya da dosyalar ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
 
 Gelen kutusu değerlendirme istiyorsa kapalı konuşmalarda bir değerlendirme kartı görünür.
@@ -216,8 +238,10 @@ curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
 
 Anahtarın `inboxes:manage` kapsamı olmalıdır. Kapalıyken `setContactEmail` `403` hatası verir.
 
-Gelen kutusunun yayımlanmış bir [yardım merkezi](help-center.md) varsa ve `section` verilmemişse
-`YuvaConversationsView` konuşmaların üstünde bir Yardım merkezi satırı gösterir. Kullanıcılar makaleleri cihazın
+`section` verilmemişse `YuvaConversationsView` konuşmaların üstünde Yardım merkezi, Yenilikler (okunmamış
+sayısıyla) ve Yol haritası satırlarını gösterir; her biri gelen kutusunda yayımlanmış bir
+[yardım merkezi](help-center.md), [Yenilikler](whats-new.md) ya da herkese açık bir
+[yol haritası panosu](roadmap-board.md) varsa görünür. Kullanıcılar makaleleri cihazın
 dilinde, merkez o dili sunmuyorsa merkezin dilinde arar ve okur, makalenin yararlı olup olmadığını yanıtlar.
 Makalenin altındaki "Bize yazın", ekibinize hangi makalenin okunduğunu bildiren bir konuşma başlatır. Ekibinizin
 kart olarak gönderdiği makaleler uygulamanın içinde açılır. Makaledeki bağlantılar tarayıcıda açılır, içindeki
@@ -294,6 +318,10 @@ Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve ya
 | `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` | Evet ya da Hayır yanıtını (değişiyorsa önceki yanıt `previous` ile) ve kullanıcının açtığı sonucu gönderir. Makalenin kendi `locale` değerini verin. |
 | `YuvaMessage.cards` | Mesajla gönderilen makaleler: `title`, `excerpt`, `url` ve `articleId`. |
 | `events()` | Canlı güncellemeler (`AsyncStream` / `SharedFlow`). |
+| `unread` | [Okunmamış sayıları](#okunmamış-rozeti). |
+| `whatsNew(locale:, cursor:)`, `whatsNewEntry(id:)`, `markWhatsNewSeen(publishedAt)` | Yenilikler'i kendi ekranlarınız için oturumsuz okur ve okundu işaretler. |
+| `roadmap()`, `ideas(stage:, query:, sort:, cursor:)`, `idea(id:)` | Herkese açık yol haritası panosunu okur. |
+| `suggestIdea(title:, body:)`, `replyToIdea(id:, body:)`, `voteIdea(idea, voted:)` | Panoya yazar. Kimliği doğrulanmış kullanıcı gerekir (`canJoinRoadmap`), yoksa `403 sign_in_required`. |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Oturum açmış kullanıcının bülten abonelikleri. |
 
 SDK olmadan kendi backend'inizden geri bildirim: `feedback:write` yetkisi olan bir API anahtarıyla

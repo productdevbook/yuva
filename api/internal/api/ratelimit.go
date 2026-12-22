@@ -17,6 +17,7 @@ import (
 
 	"github.com/riverqueue/river"
 
+	"github.com/productdevbook/yuva/api/internal/clientip"
 	"github.com/productdevbook/yuva/api/internal/jobs"
 	"github.com/productdevbook/yuva/api/internal/secret"
 	"github.com/productdevbook/yuva/api/internal/store"
@@ -505,17 +506,8 @@ func (s *Server) SweepRateLimits(ctx context.Context) (int64, error) {
 	return n + m, err
 }
 
-// rateIP is the client address as a rate limit key: IPv6 clients usually hold a whole /64.
-func rateIP(ip string) string {
-	a, err := netip.ParseAddr(ip)
-	if err != nil {
-		return ip
-	}
-	if a = a.Unmap(); a.Is6() {
-		return netip.PrefixFrom(a, 64).Masked().String()
-	}
-	return a.String()
-}
+// rateIP is the client address as a rate limit key.
+func rateIP(ip string) string { return clientip.RateKey(ip) }
 
 // rateNet is the network a client address belongs to: a /24 for IPv4 and a /48 for IPv6, what one
 // site or customer usually holds, so the cheap addresses of one provider count together.

@@ -33,7 +33,7 @@ func (s *Server) GetVersion(context.Context, oas.GetVersionRequestObject) (oas.G
 		out.LocaleCookieDomain = &s.auth.LocaleCookieDomain
 	}
 	if !s.auth.MemberAppsOff && !s.noPanel {
-		out.MemberApps = &oas.MemberAppsSupport{Api: memberAppsAPI}
+		out.MemberApps = &oas.MemberAppsSupport{Api: memberAppsAPI, Push: s.relay != nil}
 	}
 	if s.analytics != nil && !s.noWidget {
 		out.AnalyticsScripts = &oas.AnalyticsScripts{

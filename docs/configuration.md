@@ -45,6 +45,7 @@ An empty variable means unset and takes the default, except for `YUVA_METRICS_AD
 | `YUVA_MCP` | `on` | `off` turns off the MCP endpoint `/mcp` (it answers `404`). OAuth stays on. |
 | `YUVA_PANEL` | `on` | `off` stops serving the panel and OAuth consent; API keys keep working. |
 | `YUVA_MEMBER_APPS` | `on` | Members can sign in with Yuva's own iOS and Android apps; they need no other setting. The consent page shows which device asks and warns to continue only for a sign-in you just started, because another app on the phone can pose as Yuva's. `off`: they cannot sign in, and those already signed in get `403 member_apps_disabled`. They also need the panel, which asks for consent. See [Member apps](headless.md#member-apps). |
+| `YUVA_PUSH_RELAY` | `https://push.useyuva.com` | The relay that hands notifications for Yuva's iOS and Android apps to Apple and Google. Their text is encrypted for the one device before it leaves this server; the relay sees the device's push token and app, never the text. Nothing is contacted until a member app has registered a device and there is something to push. An `https` URL uses another relay, on a private address only with `YUVA_WEBHOOK_ALLOW_PRIVATE=true`. `off`: the apps get no push. Works without the [Web Push](#web-push) keys. |
 | `YUVA_PANEL_ANALYTICS_KEY` | unset | The public key (`yuva_ak_…`) of a website in [Analytics](analytics.md) on this server whose domain is the panel's. The panel then counts its own screens there, with record IDs replaced by `:id` (`/conversations/:id`), so no conversation or contact ID is sent. |
 | `YUVA_OAUTH_FIRST_PARTY_CLIENTS` | unset | OAuth `client_id`s, comma- or space-separated (for apps that register by metadata document, their `https` URL), that are your own member apps, besides Yuva's iOS and Android apps, which are built in (`YUVA_MEMBER_APPS`). Only member apps may ask for the whole API and send as the member whatever [Bots may send](headless.md#bots-may-send) says; every other client is an assistant. Matched exactly. Unset, only the built-in apps are member apps. |
 | `YUVA_WIDGET` | `on` | `off` stops serving `/yuva.js`, `/yuva-chat.js`, `/yuva-docs.js` and `/yuva-analytics.js`; `/client/v1` stays. |
@@ -275,6 +276,20 @@ The commands, run as in [Operator commands](operations.md#operator-commands):
 | `YUVA_VAPID_PUBLIC_KEY` | unset | VAPID public key. Set both keys or neither; `yuva vapid-keys` prints a pair. |
 | `YUVA_VAPID_PRIVATE_KEY` | unset | VAPID private key. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + address of `YUVA_SMTP_FROM`, else `YUVA_PUBLIC_URL` if `https` | Contact for push services: `mailto:…` or `https://…`. |
+
+## Push relay
+
+Read only by `yuva push-relay`, which needs none of the variables above except `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` and `YUVA_TRUSTED_PROXIES`. See [Run a relay](member-apps.md#run-a-relay).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | required | At least 32 random characters (`openssl rand -base64 32`). Signs the keys the relay gives to servers; changing it makes them unknown. |
+| `YUVA_RELAY_BLOCKED` | unset | Server ids, comma-separated, whose pushes are refused with `403 server_blocked`. |
+| `YUVA_RELAY_APNS_KEY` | unset | The text of the APNs key file (`.p8`). Set all four APNs variables or none; the relay needs APNs, FCM or both. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | unset | The key's ID and your Apple team ID, 10 characters each. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | unset | The bundle ID of the iOS app. Pushes to another iOS app are refused. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | unset | The text of a service account's JSON key file from the Android app's Firebase project. |
 
 ## Tracing
 

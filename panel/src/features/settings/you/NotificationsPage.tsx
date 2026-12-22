@@ -10,12 +10,13 @@ import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
 import { FollowCard } from "@/features/settings/you/FollowCard"
 import { When } from "@/features/settings/you/NotificationEvents"
-import { useNotificationSettings } from "@/features/settings/you/notificationQueries"
+import { useMemberDevices, useNotificationSettings } from "@/features/settings/you/notificationQueries"
 import { ReportMailCard } from "@/features/settings/you/ReportMail"
 import { PauseCard, QuietHoursCard } from "@/features/settings/you/QuietHours"
+import { phonesGetPush } from "@/features/settings/you/phones"
 import { PushDevices } from "@/features/settings/you/PushDevices"
 import { notificationPermission, playAlertSound, setTabAlerts, useTabAlerts } from "@/lib/alerts"
-import { api, unwrap } from "@/lib/api"
+import { api, unwrap, useVersion } from "@/lib/api"
 import { pushKeys } from "@/lib/push"
 import { useSession } from "@/lib/session"
 
@@ -77,11 +78,14 @@ function TabAlerts() {
 
 function Summary() {
   const settings = useNotificationSettings().data
-  const devices = useQuery({
+  const browsers = useQuery({
     queryKey: pushKeys.subscriptions,
     queryFn: () => unwrap(api.GET("/v1/me/push-subscriptions")).then((r) => r.items),
     enabled: false,
   }).data?.length
+  const phones = useMemberDevices().data?.length
+  const phonesOn = phonesGetPush(useVersion().data)
+  const devices = (browsers ?? 0) + (phonesOn ? (phones ?? 0) : 0)
   if (!settings) return null
   const mailed = EVENTS.filter((e) => settings.events[e].email).length
   return (

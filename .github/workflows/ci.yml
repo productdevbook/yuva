@@ -24,6 +24,7 @@ jobs:
       site: ${{ steps.parts.outputs.site }}
       sdk_swift: ${{ steps.parts.outputs.sdk_swift }}
       sdk_kotlin: ${{ steps.parts.outputs.sdk_kotlin }}
+      apps_ios: ${{ steps.parts.outputs.apps_ios }}
       helm: ${{ steps.parts.outputs.helm }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -61,7 +62,14 @@ jobs:
           part site "^(site|docs|sdk/js|sdk/shadcn|templates/email|api/internal/mail/design/icons)/|^openapi/openapi\.yaml$|^CHANGELOG\.md\$$ts"
           part sdk_swift '^sdk/swift/|^Package\.(swift|resolved)$'
           part sdk_kotlin '^sdk/kotlin/|^jitpack\.yml$'
+          part apps_ios '^apps/ios/'
           part helm '^deploy/helm/'
+
+  versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: .github/scripts/version-check.sh
 
   openapi:
     needs: changes
@@ -314,6 +322,18 @@ jobs:
       - working-directory: sdk/kotlin
         run: ./gradlew --console=plain check :sample:assembleDebug
 
+  apps-ios:
+    needs: changes
+    if: needs.changes.outputs.apps_ios == 'true'
+    # macos-latest has no iOS 27 SDK yet.
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - working-directory: apps/ios
+        run: xcodebuild -project Yuva.xcodeproj -scheme Yuva -destination "platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2" test
+
   helm:
     needs: changes
     if: needs.changes.outputs.helm == 'true'
@@ -364,6 +384,8 @@ jobs:
       - name: install into kind
         run: |
           kind load docker-image yuva:ci --name yuva
+          kubectl create namespace yuva
+          kubectl config set-context --current --namespace=yuva
           kubectl apply -f "$CHART/ci/postgres.yaml"
           kubectl rollout status deployment/postgres --timeout=180s
           helm install yuva "$CHART" -f "$CHART/ci/kind-values.yaml" \
@@ -379,6 +401,8 @@ jobs:
           done
           echo "::error::/readyz answered $code"
           exit 1
+      - name: back up and restore as docs/operations.md says
+        run: $CHART/ci/backup-restore.sh
       - name: cluster state
         if: failure()
         run: |
