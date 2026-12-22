@@ -454,28 +454,6 @@ func (q *Queries) MoveSplitMessages(ctx context.Context, arg MoveSplitMessagesPa
 	return result.RowsAffected(), nil
 }
 
-const moveSplitSlackPosts = `-- name: MoveSplitSlackPosts :exec
-UPDATE slack_posts p SET conversation_id = $1::uuid
-WHERE p.workspace_id = $2 AND p.conversation_id = $3 AND p.message_id = ANY($4::uuid[])
-`
-
-type MoveSplitSlackPostsParams struct {
-	TargetID    uuid.UUID
-	WorkspaceID uuid.UUID
-	SourceID    uuid.UUID
-	MessageIds  []uuid.UUID
-}
-
-func (q *Queries) MoveSplitSlackPosts(ctx context.Context, arg MoveSplitSlackPostsParams) error {
-	_, err := q.db.Exec(ctx, moveSplitSlackPosts,
-		arg.TargetID,
-		arg.WorkspaceID,
-		arg.SourceID,
-		arg.MessageIds,
-	)
-	return err
-}
-
 const moveSplitWebhookDeliveries = `-- name: MoveSplitWebhookDeliveries :exec
 UPDATE webhook_deliveries d SET conversation_id = $1::uuid
 WHERE d.workspace_id = $2 AND d.conversation_id = $3::uuid AND (d.event_type LIKE 'message.%' OR d.event_type LIKE 'draft.%')
@@ -496,6 +474,31 @@ func (q *Queries) MoveSplitWebhookDeliveries(ctx context.Context, arg MoveSplitW
 		arg.SourceID,
 		arg.MessageIds,
 	)
+	return err
+}
+
+const nameSplitSlackPosts = `-- name: NameSplitSlackPosts :exec
+UPDATE slack_posts p SET message_id = m.id
+FROM messages m
+WHERE p.workspace_id = $1 AND p.conversation_id = $2 AND p.message_id IS NULL AND p.with_content
+  AND m.workspace_id = $1 AND m.id = ANY($3::uuid[]) AND m.id = (
+      SELECT lm.id FROM messages lm
+      WHERE lm.workspace_id = p.workspace_id AND lm.conversation_id = p.conversation_id AND lm.kind = 'message' AND NOT lm.draft
+        AND lm.created_at <= p.created_at
+      ORDER BY lm.created_at DESC, lm.id DESC
+      LIMIT 1)
+`
+
+type NameSplitSlackPostsParams struct {
+	WorkspaceID uuid.UUID
+	SourceID    uuid.UUID
+	MessageIds  []uuid.UUID
+}
+
+// Slack posts stay with the conversation they link to and are found through their message. An SLA
+// post recorded without one quoted the newest public message of its time.
+func (q *Queries) NameSplitSlackPosts(ctx context.Context, arg NameSplitSlackPostsParams) error {
+	_, err := q.db.Exec(ctx, nameSplitSlackPosts, arg.WorkspaceID, arg.SourceID, arg.MessageIds)
 	return err
 }
 

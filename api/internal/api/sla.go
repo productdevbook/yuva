@@ -344,6 +344,24 @@ func (e *slaRun) reclock(was businessClock) {
 	}
 }
 
+// postpone moves a running or paused target to a later message and gives back the business time
+// between the two, so time the target was paused stays uncounted.
+func (e *slaRun) postpone(t slaTarget, at time.Time) {
+	given := e.clock.between(**t.started, at)
+	*t.started, *t.breached, *t.warned = &at, nil, nil
+	if *t.targetS == nil {
+		return
+	}
+	full := time.Duration(**t.targetS) * time.Second
+	switch {
+	case *t.remain != nil:
+		left := int32(min(time.Duration(**t.remain)*time.Second+given, full).Round(time.Second) / time.Second)
+		*t.remain = &left
+	case *t.due != nil:
+		*t.due = dueTime(*earliest(new(e.clock.add(**t.due, given)), e.clock.add(e.now, full)))
+	}
+}
+
 // catchUp aligns a revived row with the messages written while it was dropped: a contact still
 // waiting starts a target now, a reply given meanwhile ends the one that waited, without an
 // outcome.

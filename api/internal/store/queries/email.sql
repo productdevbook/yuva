@@ -198,10 +198,13 @@ LIMIT @lim;
 -- name: ListAddressContacts :many
 SELECT email, contact_id FROM contact_emails WHERE workspace_id = @workspace_id AND email = ANY(@emails::text[]);
 
+-- Mail we sent in the contact's other conversations counts only when it names one of header_ids.
 -- name: ListLaterOutboundEmailIDs :many
-SELECT header_message_id, relay_message_id FROM message_emails
-WHERE workspace_id = @workspace_id AND conversation_id = @conversation_id AND direction = 'out'
-  AND message_id <> @message_id AND created_at >= @since::timestamptz;
+SELECT e.header_message_id, e.relay_message_id FROM message_emails e
+JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
+WHERE e.workspace_id = @workspace_id AND e.direction = 'out'
+  AND (c.id = @conversation_id OR (c.contact_id = @contact_id AND (e.in_reply_to = ANY(@header_ids::text[]) OR e.references_ids && @header_ids::text[])))
+  AND e.message_id <> @message_id AND e.created_at >= @since::timestamptz;
 
 -- name: FindOutboundEmailByHeader :one
 SELECT e.message_id, e.conversation_id, e.header_message_id, e.relay_message_id, e.to_addresses, e.cc_addresses, e.bcc_addresses, e.shared FROM message_emails e

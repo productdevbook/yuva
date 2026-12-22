@@ -33,9 +33,18 @@ WHERE e.workspace_id = @workspace_id AND e.conversation_id = @source_id AND e.me
 UPDATE member_feed f SET conversation_id = @target_id::uuid
 WHERE f.workspace_id = @workspace_id AND f.conversation_id = @source_id::uuid AND f.message_id = ANY(@message_ids::uuid[]);
 
--- name: MoveSplitSlackPosts :exec
-UPDATE slack_posts p SET conversation_id = @target_id::uuid
-WHERE p.workspace_id = @workspace_id AND p.conversation_id = @source_id AND p.message_id = ANY(@message_ids::uuid[]);
+-- Slack posts stay with the conversation they link to and are found through their message. An SLA
+-- post recorded without one quoted the newest public message of its time.
+-- name: NameSplitSlackPosts :exec
+UPDATE slack_posts p SET message_id = m.id
+FROM messages m
+WHERE p.workspace_id = @workspace_id AND p.conversation_id = @source_id AND p.message_id IS NULL AND p.with_content
+  AND m.workspace_id = @workspace_id AND m.id = ANY(@message_ids::uuid[]) AND m.id = (
+      SELECT lm.id FROM messages lm
+      WHERE lm.workspace_id = p.workspace_id AND lm.conversation_id = p.conversation_id AND lm.kind = 'message' AND NOT lm.draft
+        AND lm.created_at <= p.created_at
+      ORDER BY lm.created_at DESC, lm.id DESC
+      LIMIT 1);
 
 -- Events before their deliveries, as in a merge: the update waits for a fan-out that holds an event.
 -- name: MoveSplitEvents :exec

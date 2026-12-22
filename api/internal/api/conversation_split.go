@@ -215,6 +215,9 @@ func moveSplitMessages(ctx context.Context, q *store.Queries, ws, from, to uuid.
 	for i, id := range ids {
 		texts[i] = id.String()
 	}
+	if err := q.NameSplitSlackPosts(ctx, store.NameSplitSlackPostsParams{WorkspaceID: ws, SourceID: from, MessageIds: ids}); err != nil {
+		return err
+	}
 	if _, err := q.MoveSplitMessages(ctx, store.MoveSplitMessagesParams{WorkspaceID: ws, SourceID: from, TargetID: to, MessageIds: ids}); err != nil {
 		return err
 	}
@@ -225,9 +228,6 @@ func moveSplitMessages(ctx context.Context, q *store.Queries, ws, from, to uuid.
 		return err
 	}
 	if err := q.MoveSplitFeed(ctx, store.MoveSplitFeedParams{WorkspaceID: ws, SourceID: from, TargetID: to, MessageIds: ids}); err != nil {
-		return err
-	}
-	if err := q.MoveSplitSlackPosts(ctx, store.MoveSplitSlackPostsParams{WorkspaceID: ws, SourceID: from, TargetID: to, MessageIds: ids}); err != nil {
 		return err
 	}
 	if err := q.MoveSplitEvents(ctx, store.MoveSplitEventsParams{WorkspaceID: ws, SourceID: from, TargetID: to, MessageIds: texts}); err != nil {
@@ -290,7 +290,8 @@ func slaWaitingSince(hist []store.ListSLAMessagesRow) *time.Time {
 
 // splitSLA moves the running reply target of a split conversation to the oldest unanswered message
 // that stayed, or ends it without an outcome when none did. Met and breached targets of answered
-// messages, the resolution target and pauses stay as they are.
+// messages, the resolution target and pauses stay as they are; so does a target that already
+// started later than that message.
 func (s *Server) splitSLA(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, newID uuid.UUID) error {
 	in, err := q.ShareInbox(ctx, store.ShareInboxParams{WorkspaceID: c.WorkspaceID, ID: c.InboxID})
 	if err != nil {
@@ -318,18 +319,16 @@ func (s *Server) splitSLA(ctx context.Context, q *store.Queries, ev *eventBatch,
 		return nil
 	}
 	before := row
-	run := &slaRun{row: &row, clock: inboxClock(in), now: s.now(), historical: true}
+	run := &slaRun{row: &row, clock: inboxClock(in), now: s.now()}
 	t := run.current()
-	if since == nil {
+	switch {
+	case since == nil:
 		*t.started, *t.targetS, *t.due, *t.remain, *t.met, *t.breached, *t.warned = nil, nil, nil, nil, nil, nil, nil
 		row.AwaitingReply = false
-	} else {
-		if run.policy, err = q.GetSLAPolicy(ctx, store.GetSLAPolicyParams{WorkspaceID: c.WorkspaceID, ID: *row.PolicyID}); store.IsNotFound(err) {
-			return nil
-		} else if err != nil {
-			return err
-		}
-		run.start(t, *since)
+	case *t.started == nil || !since.After(**t.started):
+		return nil
+	default:
+		run.postpone(t, *since)
 	}
 	if row.DroppedAt != nil {
 		return q.SaveConversationSLA(ctx, saveSLAParams(row, run.now))

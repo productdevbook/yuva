@@ -203,7 +203,8 @@ so identity tokens and mail for its keys find the target.
   conversation (`400`), one the contact did not write or a redacted one (`422 split_not_from_contact`),
   leaving no public message behind (`409 split_nothing_left`), and feedback, spam, trash and a private draft
   (`409 not_splittable`). One transaction moves the messages with attachments, e-mail records, feed items,
-  Slack posts, and their stored events and webhook deliveries. The new conversation is open, keeps contact,
+  and their stored events and webhook deliveries; Slack posts stay with the original and are rewritten through
+  the message they quote. The new conversation is open, keeps contact,
   inbox, channel, labels, priority, fields, participants, and team and assignee that still have access;
   followers, stars, pins and links to incidents and issues stay. Every read cursor, members' and the
   contact's, is carried over and the original's goes back to a message that stayed. `split_from_id` names the
@@ -211,7 +212,8 @@ so identity tokens and mail for its keys find the target.
   timelines get `split_to` and `split_from`. `conversation.created` carries `split_from_id`: webhooks receive
   it; rules, automatic assignment, notifications, auto-reply and greeting do not run. The SLA of the new one
   starts at the split. The original's reply target moves to the oldest unanswered message that stayed, or
-  ends without an outcome when none did; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
+  ends without an outcome when none did: the business time between the two messages is given back, so time spent
+  pending or snoozed is not counted; the rest of its SLA stays. Audit `conversation.split` with `source_id`,
   `inbox_id` and `message_count`. Undone only by a merge; no MCP tool.
 - Home gains `closed_by_me` (closes whose event author is the caller) and, for the inboxes the member
   sees, `sla_met` and `sla_breached` over the period, as columns of the existing grouped reads. The
@@ -2845,8 +2847,9 @@ its own).
   transaction of the change, the post rows are taken out of `slack_posts` and one `slack_scrub` job
   per post is queued on the `outbound` queue (5 attempts; a rate limit snoozes it; the job carries
   the post's address and a reason, never text). Redacting a message rewrites the posts that carried
-  text for it, and SLA posts of that conversation that carried text, to "Message removed." with
-  the link to the conversation; trashing a conversation rewrites all its posts to "This
+  text for it, SLA posts included (they record the message they quote; one recorded without it counts
+  as quoting any message of its conversation), to "Message removed." with the link to the
+  conversation. Trash and deletion also reach the posts about a message a split moved in; trashing a conversation rewrites all its posts to "This
   conversation is in the trash." with the link (restoring does not bring the text back); deleting
   a conversation for good (trash purge, retention, migration cut-over) or deleting its contact
   rewrites them to "This conversation was deleted." without a link. None of the placeholders holds a
@@ -5782,7 +5785,8 @@ they belong to no channel. (#136, migration 00095)
   later inbound e-mails of the conversation lose their quoted history and raw source only when the
   redacted message is an e-mail, sent or received, the later e-mail names it or any mail we sent after
   it (our Message-ID or the relay's, in In-Reply-To or References), since our replies quote earlier
-  mail, and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
+  mail (in the contact's other conversations, where a split may have moved it, only mail of ours that names
+  the redacted one counts), and it quotes all of its text (compared case-, whitespace- and `>`-insensitively in
   the full text or HTML); partial quotes keep their history. A queued e-mail is not sent (its
   delivery becomes `failed`, "removed before it was sent"); sending reads its messages under row
   locks, so it waits for a redaction in progress and leaves redacted ones out of a batch while the

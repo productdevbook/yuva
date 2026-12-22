@@ -1,12 +1,15 @@
 package api_test
 
 import (
+	"context"
 	"fmt"
 	"net/http"
+	"net/url"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+	"uuid"
 )
 
 func splitBody(message string, later bool) map[string]any {
@@ -391,5 +394,141 @@ func TestSplitSLA(t *testing.T) {
 	reply(ct.owner, id, nil)
 	if out := h.slaOutcomes(id); !slices.Equal(out, []string{"first_reply:met"}) {
 		t.Errorf("outcomes of the new conversation: %v", out)
+	}
+}
+
+func TestSplitSLAKeepsPauses(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ct.policy(map[string]any{"name": "Chat", "first_reply_minutes": 60, "warn_minutes": 0})
+	cs := ct.session(h, map[string]any{})
+	split := func(paused bool) string {
+		t.Helper()
+		conv := cs.start("moved question")
+		h.clock.Advance(5 * time.Minute)
+		cs.say(conv, "kept question")
+		h.clock.Advance(5 * time.Minute)
+		ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"status": "snoozed", "snooze_until": h.clock.Now().Add(24 * time.Hour).Format(time.RFC3339Nano)})
+		h.clock.Advance(24*time.Hour + time.Second)
+		if !paused {
+			if err := h.srv.WakeSnoozedIn(context.Background(), uuid.MustParse(ct.ws)); err != nil {
+				t.Fatal(err)
+			}
+			h.clock.Advance(5 * time.Minute)
+		}
+		ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(messageWith(t, ct.owner, conv, "moved question"), false))
+		return conv
+	}
+
+	conv := split(false)
+	near(t, "first reply after a pause", slaTarget(t, slaOf(t, ct.owner, conv), "first_reply")["due_at"], h.clock.Now().Add(50*time.Minute))
+	h.runSLAChecks(ct.ws)
+	if out := h.slaOutcomes(conv); len(out) != 0 {
+		t.Errorf("outcomes right after the split: %v", out)
+	}
+
+	conv = split(true)
+	target := slaTarget(t, slaOf(t, ct.owner, conv), "first_reply")
+	if left, _ := target["remaining_seconds"].(float64); target["state"] != "paused" || left != 55*60 {
+		t.Errorf("a paused target after the split: %v", target)
+	}
+	ct.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"status": "open"})
+	near(t, "first reply once reopened", slaTarget(t, slaOf(t, ct.owner, conv), "first_reply")["due_at"], h.clock.Now().Add(55*time.Minute))
+}
+
+func TestSplitThenRedactReachesQuotes(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	et := newEmailTeam(t, h, false)
+	for _, moveQuoted := range []bool{false, true} {
+		secret := "zq" + unique("split")[5:]
+		first := newMessageID()
+		conv := h.mailIn(et, "Access", first, "My password is "+secret, nil)
+		re := map[string]string{"In-Reply-To": "<" + first + ">", "References": "<" + first + ">"}
+		quoting := "It still fails.\n\nOn Monday Mail wrote:\n> My password is " + secret + "\n"
+		if got := h.mailIn(et, "Re: Access", newMessageID(), quoting, re); got != conv {
+			t.Fatalf("the quoting mail landed in %s", got)
+		}
+		secretID, quotingID := messageWith(t, et.owner, conv, secret), messageWith(t, et.owner, conv, "It still fails.")
+		full := func() response {
+			return et.owner.expect(http.StatusOK, "GET", "/v1/messages/"+quotingID+"/email", nil)
+		}
+		if !strings.Contains(full().str("full_text"), secret) {
+			t.Fatal("the second mail does not quote the first")
+		}
+		moved := quotingID
+		if moveQuoted {
+			moved = secretID
+		}
+		et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(moved, false))
+		et.owner.expect(http.StatusOK, "POST", "/v1/messages/"+secretID+"/redact", nil)
+		if f := full(); strings.Contains(string(f.raw), secret) || !strings.Contains(f.str("full_text"), "It still fails.") {
+			t.Errorf("quote after the redaction, quoted mail moved %v: %s", moveQuoted, f.raw)
+		}
+		et.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/messages/"+quotingID+"/raw", nil)
+		h.runStorageDeletes(et.ws)
+		if l := h.leaks(et.ws, secret); len(l) != 0 {
+			t.Errorf("text left in %v, quoted mail moved %v", l, moveQuoted)
+		}
+	}
+}
+
+func TestSplitThenScrubReachesSlackSLAPosts(t *testing.T) {
+	t.Parallel()
+	fake := newFakeSlack(t)
+	h := slackHarness(t, fake)
+	ct := newChatTeam(t, h, "live", true)
+	ct.policy(map[string]any{"name": "Chat", "first_reply_minutes": 30, "warn_minutes": 5})
+	if got := connectSlack(t, h, ct.owner, ct.owner, "good"); got != "connected" {
+		t.Fatalf("install: %s", got)
+	}
+	ct.owner.expect(http.StatusOK, "PUT", "/v1/inboxes/"+ct.chatInbox+"/slack", map[string]any{"sla_channel_id": "G0MENTIONS", "include_content": true})
+	for _, c := range []struct {
+		name, text        string
+		unnamed, original bool
+		change            func(conv, split, message string)
+	}{
+		{name: "redacted", text: "Message removed", change: func(_, _, message string) {
+			ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+message+"/redact", nil)
+		}},
+		{name: "redacted, recorded without its message", unnamed: true, text: "Message removed", change: func(_, _, message string) {
+			ct.owner.expect(http.StatusOK, "POST", "/v1/messages/"+message+"/redact", nil)
+		}},
+		{name: "new one trashed", text: "in the trash", change: func(_, split, _ string) {
+			ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+split, nil)
+		}},
+		{name: "original trashed", original: true, text: "in the trash", change: func(conv, _, _ string) {
+			ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+conv, nil)
+		}},
+	} {
+		cs := ct.session(h, map[string]any{})
+		conv := cs.start("plain question")
+		h.clock.Advance(time.Minute)
+		cs.say(conv, "secret order 4711")
+		h.clock.Advance(32 * time.Minute)
+		h.runSLAChecks(ct.ws)
+		h.runSlackSLAPosts(ct.ws)
+		posts := slices.DeleteFunc(fake.take("chat.postMessage"), func(p url.Values) bool { return !strings.Contains(p.Get("text"), "/conversations/"+conv) })
+		if len(posts) != 1 || !strings.Contains(posts[0].Get("text"), "4711") {
+			t.Fatalf("%s: posts %v", c.name, posts)
+		}
+		if c.unnamed {
+			if n := h.count("WITH u AS (UPDATE slack_posts SET message_id = NULL WHERE workspace_id = $1 AND conversation_id = $2 RETURNING 1) SELECT count(*) FROM u", ct.ws, conv); n != 1 {
+				t.Fatalf("%s: %d posts recorded", c.name, n)
+			}
+		}
+		h.clock.Advance(time.Minute)
+		message := messageWith(t, ct.owner, conv, "4711")
+		split := ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(message, false)).str("id")
+		c.change(conv, split, message)
+		h.runSlackScrubs(ct.ws)
+		linked := conv
+		if c.text == "in the trash" && !c.original {
+			linked = split
+		}
+		if got := fake.take("chat.update"); len(got) != 1 || !strings.Contains(got[0].Get("text"), c.text) || !strings.Contains(got[0].Get("text"), "/conversations/"+linked) {
+			t.Errorf("%s: updates %v", c.name, got)
+		}
 	}
 }
