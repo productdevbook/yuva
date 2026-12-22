@@ -23,6 +23,7 @@ import { StatusNotice } from "@/features/broadcasts/StatusNotice"
 import { TestForm } from "@/features/broadcasts/TestForm"
 import { sentenceCase, useTriggerSentence } from "@/features/broadcasts/trigger"
 import { useDeletion } from "@/features/broadcasts/useDeletion"
+import { useDuplication } from "@/features/broadcasts/useDuplication"
 import { Waiting } from "@/features/broadcasts/Waiting"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
@@ -65,6 +66,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
   const at = useScoped()
   const { canManage } = useSession()
   const { params, set } = useAddress()
+  const duplicate = useDuplication(b)
   const action = useBroadcastAction(b.id)
   const [confirm, confirmation] = useConfirm()
   const [askDelete, deletion] = useDeletion(b)
@@ -132,6 +134,7 @@ function Running({ b, onEdit }: { b: Broadcast; onEdit: () => void }) {
                 },
               ]
             : []),
+          ...duplicate,
         ],
         live
           ? [{ id: "triggered-stop", label: t`Stop`, keys: "X", run: stop, destructive: true }]

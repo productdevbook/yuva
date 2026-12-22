@@ -7766,6 +7766,7 @@ msgstr "Pobierz {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Pobierz i rozpakuj, a potem wgraj plik .mbox z folderu Takeout › Mail. Plik .mbox wewnątrz .zip jest skompresowany i nie można go stamtąd odczytać."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Pobierz CSV"
@@ -7899,6 +7900,10 @@ msgstr "Wkrótce termin, najbliższy za {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Powiel"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Zmiana sekretu natychmiast unieważnia tokeny podpisane obecnym sekretem
 msgid "Round robin"
 msgstr "Po kolei"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Akcje wiersza"

@@ -237,8 +237,11 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: a `marketing` copy can end up without lists (`audience_nonempty` blocks), so `PATCH` answers
     `400 basis_lists` only when it sends `audience` or `trigger`; before, any change of such a draft was refused.
 - [Exists] MCP `duplicate_broadcast`. No audit (creating is not audited) and no new event.
-- [New] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
+- [Exists] Panel: "Duplicate" in the list row menu and the detail page actions (broadcast and triggered), opens the
   new draft; error toast.
+  - As built: also on a draft's page and while a triggered e-mail is edited, where pending changes are saved before the
+    copy is made. Shift+D copies the open one, or the row under the cursor in a list. Hidden from agents and where
+    broadcasts are off, as "New broadcast" is.
 
 ## 8. Recipients as CSV
 
@@ -252,7 +255,9 @@ Tags: [New], [Change] (with the reason), [Exists].
     triggered e-mail may turn tracking off after clicks came in. `list` is empty when the list was deleted.
 - [Exists] Audit `broadcast.recipients_exported`, target `broadcast`, details `count`, `filters` (names), written when
   the last row is out.
-- [New] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters.
+- [Exists] Panel: "Download CSV" above Recipients on the broadcast and triggered pages, with the current filters;
+  disabled while the request runs, toast on error.
+  - As built: on a triggered e-mail it is in the "Sent" tab, which holds its recipients.
 
 ## 9. Busiest hours
 

@@ -7766,6 +7766,7 @@ msgstr "{0} letöltése"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Töltsd le és csomagold ki, majd töltsd fel a .mbox fájlt a Takeout › Mail mappából. A .zip-ben lévő .mbox fájl tömörített, és onnan nem olvasható."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV letöltése"
@@ -7899,6 +7900,10 @@ msgstr "Hamarosan lejár, a legközelebbi: {left} múlva"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Megkettőzés"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "A csere azonnal érvényteleníti a jelenlegi titkos kulccsal aláírt t
 msgid "Round robin"
 msgstr "Sorban"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Sorműveletek"

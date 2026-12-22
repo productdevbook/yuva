@@ -7766,6 +7766,7 @@ msgstr "{0} डाउनलोड करा"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "ते डाउनलोड करून अनझिप करा, मग Takeout › Mail फोल्डरमधून .mbox फाइल अपलोड करा. .zip मधील .mbox फाइल कॉम्प्रेस्ड आहे आणि तिथून वाचता येत नाही."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV डाउनलोड करा"
@@ -7899,6 +7900,10 @@ msgstr "लवकरच देय, सर्वात जवळचे {left} म
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "डुप्लिकेट करा"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "बदलल्यावर सध्याच्या सीक्र�
 msgid "Round robin"
 msgstr "आलटून पालटून"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "ओळीच्या क्रिया"

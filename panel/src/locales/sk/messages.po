@@ -7766,6 +7766,7 @@ msgstr "Stiahnuť {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Stiahnite a rozbaľte, potom nahrajte súbor .mbox z priečinka Takeout › Mail. Súbor .mbox vnútri .zip je komprimovaný a nedá sa odtiaľ čítať."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Stiahnuť CSV"
@@ -7899,6 +7900,10 @@ msgstr "Čoskoro končí, najbližší o {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplikovať"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Obnovením prestanú okamžite platiť tokeny podpísané existujúcim t
 msgid "Round robin"
 msgstr "Striedavo"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Akcie riadku"

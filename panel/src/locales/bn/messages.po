@@ -7766,6 +7766,7 @@ msgstr "{0} ডাউনলোড করুন"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "এটি ডাউনলোড করে আনজিপ করুন, তারপর Takeout › Mail ফোল্ডার থেকে .mbox ফাইল আপলোড করুন। .zip-এর ভেতরের .mbox ফাইল সংকুচিত এবং সেখান থেকে পড়া যায় না।"
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV ডাউনলোড করুন"
@@ -7899,6 +7900,10 @@ msgstr "শিগগিরই শেষ হবে, সবচেয়ে কা�
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "ডুপ্লিকেট করুন"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "এটি বদলালে বর্তমান সিক্রেট
 msgid "Round robin"
 msgstr "পালাক্রমে"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "সারির অ্যাকশন"

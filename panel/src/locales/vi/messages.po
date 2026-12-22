@@ -7766,6 +7766,7 @@ msgstr "Tải xuống {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Hãy tải xuống và giải nén, rồi tải lên tệp .mbox từ thư mục Takeout › Mail. Tệp .mbox bên trong .zip bị nén và không thể đọc từ đó."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Tải xuống CSV"
@@ -7899,6 +7900,10 @@ msgstr "Sắp đến hạn, sớm nhất trong {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Nhân đôi"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Đổi khóa sẽ làm các token ký bằng khóa bí mật hiện tạ
 msgid "Round robin"
 msgstr "Luân phiên"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Hành động của dòng"

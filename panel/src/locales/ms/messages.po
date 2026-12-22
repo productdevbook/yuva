@@ -7766,6 +7766,7 @@ msgstr "Muat turun {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Muat turun dan nyahzip, kemudian muat naik fail .mbox daripada folder Takeout › Mail. Fail .mbox dalam .zip dimampatkan dan tidak boleh dibaca dari situ."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Muat turun CSV"
@@ -7899,6 +7900,10 @@ msgstr "Hampir tamat, yang terdekat dalam {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Gandakan"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Memutarnya menghentikan token yang ditandatangani dengan rahsia semasa s
 msgid "Round robin"
 msgstr "Bergilir-gilir"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Tindakan baris"

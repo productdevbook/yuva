@@ -7766,6 +7766,7 @@ msgstr "Завантажити {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Завантажте й розпакуйте архів, потім завантажте файл .mbox з теки Takeout › Пошта. Файл .mbox усередині .zip стиснутий, і прочитати його звідти не можна."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Завантажити CSV"
@@ -7899,6 +7900,10 @@ msgstr "Скоро термін, найближчий через {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Дублювати"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Зміна одразу зупиняє токени, підписані 
 msgid "Round robin"
 msgstr "По черзі"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Дії рядка"

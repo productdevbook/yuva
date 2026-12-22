@@ -7766,6 +7766,7 @@ msgstr "Descarcă {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Descarcă și despachetează, apoi încarcă fișierul .mbox din dosarul Takeout › Mail. Fișierul .mbox din .zip este comprimat și nu poate fi citit de acolo."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Descarcă CSV"
@@ -7899,6 +7900,10 @@ msgstr "Scadent curând, cel mai apropiat în {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplică"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Rotirea lui oprește imediat tokenurile semnate cu secretul curent."
 msgid "Round robin"
 msgstr "Pe rând"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Acțiunile rândului"

@@ -7766,6 +7766,7 @@ msgstr "Preuzmi {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Preuzmite i raspakirajte, zatim učitajte .mbox datoteku iz mape Takeout › Mail. Datoteka .mbox unutar .zip je komprimirana i ne može se odande pročitati."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Preuzmi CSV"
@@ -7899,6 +7900,10 @@ msgstr "Uskoro istječe, najbliže za {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Dupliciraj"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Rotacijom se odmah zaustavljaju tokeni potpisani trenutnim tajnim ključ
 msgid "Round robin"
 msgstr "Redom"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Radnje retka"

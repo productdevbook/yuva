@@ -7766,6 +7766,7 @@ msgstr "{0} herunterladen"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Laden Sie sie herunter, entpacken Sie sie und laden Sie dann die .mbox-Datei aus dem Ordner Takeout › Mail hoch. Die .mbox-Datei innerhalb der .zip ist komprimiert und kann von dort nicht gelesen werden."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV herunterladen"
@@ -7899,6 +7900,10 @@ msgstr "Bald fällig, die nächste in {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Fällig, aber zu lange nicht versendbar"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplizieren"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Das Erneuern beendet sofort alle mit dem aktuellen Secret signierten Tok
 msgid "Round robin"
 msgstr "Reihum"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Zeilenaktionen"

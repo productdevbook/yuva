@@ -7766,6 +7766,7 @@ msgstr "{0} ഡൗൺലോഡ് ചെയ്യുക"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "ഡൗൺലോഡ് ചെയ്ത് അൺസിപ്പ് ചെയ്യുക, തുടർന്ന് Takeout › Mail ഫോൾഡറിൽ നിന്ന് .mbox ഫയൽ അപ്‌ലോഡ് ചെയ്യുക. .zip-നുള്ളിലെ .mbox ഫയൽ കംപ്രസ് ചെയ്തതാണ്, അവിടെ നിന്ന് വായിക്കാൻ കഴിയില്ല."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV ഡൗൺലോഡ് ചെയ്യുക"
@@ -7899,6 +7900,10 @@ msgstr "ഉടൻ തീരും, ഏറ്റവും അടുത്തത�
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "ഇത് മാറ്റുന്നത് നിലവിലെ സീ
 msgid "Round robin"
 msgstr "ഊഴമനുസരിച്ച്"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "വരിയിലെ പ്രവർത്തനങ്ങൾ"

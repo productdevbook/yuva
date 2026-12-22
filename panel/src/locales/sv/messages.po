@@ -7766,6 +7766,7 @@ msgstr "Ladda ner {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Ladda ner och packa upp den och ladda sedan upp .mbox-filen från mappen Takeout › Mail. .mbox-filen i .zip-filen är komprimerad och kan inte läsas därifrån."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Ladda ner CSV"
@@ -7899,6 +7900,10 @@ msgstr "Förfaller snart, närmaste om {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Duplicera"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Att rotera den stoppar token signerade med den nuvarande hemligheten dir
 msgid "Round robin"
 msgstr "I tur och ordning"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Radåtgärder"

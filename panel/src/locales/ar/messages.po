@@ -7766,6 +7766,7 @@ msgstr "تنزيل {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "نزّله وفك ضغطه، ثم ارفع ملف .mbox من مجلد Takeout › Mail. ملف .mbox داخل .zip مضغوط ولا يمكن قراءته من هناك."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "تنزيل CSV"
@@ -7899,6 +7900,10 @@ msgstr "يستحق قريبًا، الأقرب خلال {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "تكرار"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "يوقف تدويره فورًا الرموز الموقّعة بالس�
 msgid "Round robin"
 msgstr "بالتناوب"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "إجراءات الصف"

@@ -7766,6 +7766,7 @@ msgstr "{0} dosyasını indir"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "İndirip zip'ten çıkarın, sonra Takeout › Mail klasöründeki .mbox dosyasını yükleyin. .zip içindeki .mbox dosyası sıkıştırılmıştır ve oradan okunamaz."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV indir"
@@ -7899,6 +7900,10 @@ msgstr "Süresi dolmak üzere, en yakını {left} içinde"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Zamanı gelmişti ama gönderilemeden çok uzun süre geçti"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Çoğalt"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Yenilemek, mevcut gizli anahtarla imzalanmış belirteçleri hemen geçe
 msgid "Round robin"
 msgstr "Sırayla"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Satır eylemleri"

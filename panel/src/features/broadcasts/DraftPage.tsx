@@ -32,6 +32,7 @@ import { TestForm } from "@/features/broadcasts/TestForm"
 import { BasisChoice, DelayField, TriggerEvent } from "@/features/broadcasts/TriggerFields"
 import { useDeletion } from "@/features/broadcasts/useDeletion"
 import { useDraftEditing } from "@/features/broadcasts/useDraftEditing"
+import { useDuplication } from "@/features/broadcasts/useDuplication"
 import { useScoped } from "@/features/broadcasts/useScoped"
 import { ActionMenu } from "@/features/conversation/header/ActionMenu"
 import { designLink, useDesign } from "@/features/designs/designQueries"
@@ -75,6 +76,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
   const pending = !!signoff && signoff.state !== "none"
   const answering = !!signoff?.can_answer && signoff.state === "requested"
   const [askDelete, deletion] = useDeletion(b)
+  const duplicate = useDuplication(b, auto.flush)
   const start = (what: "test" | "review") => {
     auto.flush()
     setOpen(what)
@@ -112,6 +114,7 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
       ...mine,
       ...signoffActions,
       ...design,
+      ...duplicate,
       ...remove,
     ],
   })
@@ -147,7 +150,9 @@ export function DraftPage({ b, readOnly, onDone }: { b: Broadcast; readOnly: boo
               <Trans>Done</Trans>
             </Button>
           )}
-          {(mine.length > 0 || design.length > 0) && <ActionMenu keys groups={[[...mine, ...design], remove]} />}
+          {(mine.length > 0 || design.length > 0 || duplicate.length > 0) && (
+            <ActionMenu keys groups={[[...mine, ...design, ...duplicate], remove]} />
+          )}
         </>
       }
     >

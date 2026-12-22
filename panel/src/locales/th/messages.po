@@ -7766,6 +7766,7 @@ msgstr "ดาวน์โหลด {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "ดาวน์โหลดและแตกไฟล์ แล้วอัปโหลดไฟล์ .mbox จากโฟลเดอร์ Takeout › Mail ไฟล์ .mbox ภายใน .zip ถูกบีบอัดและอ่านจากที่นั่นไม่ได้"
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "ดาวน์โหลด CSV"
@@ -7899,6 +7900,10 @@ msgstr "ใกล้ครบกำหนด ใกล้สุดใน {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "ทำสำเนา"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "การเปลี่ยนจะทำให้โทเค็นท
 msgid "Round robin"
 msgstr "สลับกัน"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "การดำเนินการของแถว"

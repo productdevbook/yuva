@@ -7766,6 +7766,7 @@ msgstr "{0} 다운로드"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "다운로드해 압축을 풀고 Takeout › Mail 폴더의 .mbox 파일을 업로드하세요. .zip 안의 .mbox 파일은 압축되어 있어 그곳에서 읽을 수 없습니다."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV 다운로드"
@@ -7899,6 +7900,10 @@ msgstr "곧 마감, 가장 가까운 것은 {left} 후"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "복제"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "교체하면 현재 시크릿으로 서명된 토큰이 즉시 작동을
 msgid "Round robin"
 msgstr "순서대로"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "행 동작"

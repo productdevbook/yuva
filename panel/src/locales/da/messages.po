@@ -7766,6 +7766,7 @@ msgstr "Download {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Download og udpak den, og upload derefter .mbox-filen fra mappen Takeout › Mail. .mbox-filen i .zip-filen er komprimeret og kan ikke læses derfra."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Download CSV"
@@ -7899,6 +7900,10 @@ msgstr "Forfalder snart, den nærmeste om {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Dublér"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Rotation stopper med det samme tokens, der er signeret med den nuværend
 msgid "Round robin"
 msgstr "På skift"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Rækkehandlinger"

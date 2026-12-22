@@ -3332,12 +3332,14 @@ Decisions:
   triggered e-mail gives its design as saved, since resuming freezes it again. A channel that cannot send,
   gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
-  when it changes the audience or the trigger. No event and no audit entry, as for creating.
+  when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
+  whoever may create one and first saves the draft's pending changes, so the copy has them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
   on or a click was recorded (a paused triggered e-mail may turn it off). A failed page cuts the connection; the last
   row writes the audit entry `broadcast.recipients_exported` (`count` and `filters`, the parameter names without values).
+  The panel's download sends the filters set above the recipients.
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the

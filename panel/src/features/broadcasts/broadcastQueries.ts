@@ -15,6 +15,7 @@ import {
   type BroadcastState,
   type BroadcastUpdate,
 } from "@/lib/api"
+import { saveDownload } from "@/lib/download"
 import { keys } from "@/lib/keys"
 import { setBroadcast } from "@/lib/live"
 import { meKey, useSession } from "@/lib/session"
@@ -74,11 +75,26 @@ export function useCreateBroadcast() {
   })
 }
 
+function oneAtATime(id: string) {
+  return { id: `broadcast-${id}` }
+}
+
 export function useUpdateBroadcast(id: string) {
   const set = useSet()
   return useMutation({
+    scope: oneAtATime(id),
     mutationFn: (body: BroadcastUpdate) =>
       unwrap(api.PATCH("/v1/broadcasts/{broadcastId}", { params: { path: { broadcastId: id } }, body })),
+    onSuccess: set,
+  })
+}
+
+export function useDuplicateBroadcast(id: string) {
+  const set = useSet()
+  return useMutation({
+    scope: oneAtATime(id),
+    mutationFn: () =>
+      unwrap(api.POST("/v1/broadcasts/{broadcastId}/duplicate", { params: { path: { broadcastId: id } }, body: {} })),
     onSuccess: set,
   })
 }
@@ -204,13 +220,29 @@ export function useReport(id: string, enabled = true, locale = "") {
   })
 }
 
-export function useDeliveries(
-  id: string,
-  state: BroadcastDeliveryState | "",
-  q: string,
-  replied: boolean,
-  locale = ""
-) {
+type Deliveries = [id: string, state: BroadcastDeliveryState | "", q: string, replied: boolean, locale?: string]
+
+function deliveryFilters(...[, state, q, replied, locale]: Deliveries) {
+  return {
+    state: state || undefined,
+    q: q || undefined,
+    replied: replied || undefined,
+    locale: locale || undefined,
+  }
+}
+
+export function downloadRecipients(...of: Deliveries) {
+  return saveDownload(
+    api.GET("/v1/broadcasts/{broadcastId}/deliveries/export", {
+      params: { path: { broadcastId: of[0] }, query: deliveryFilters(...of) },
+      parseAs: "blob",
+    }),
+    "broadcast-recipients.csv"
+  )
+}
+
+export function useDeliveries(...of: Deliveries) {
+  const [id, state, q, replied, locale = ""] = of
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
     queryKey: keys.broadcastDeliveries(ws, id, state, q, replied, locale),
@@ -219,14 +251,7 @@ export function useDeliveries(
         api.GET("/v1/broadcasts/{broadcastId}/deliveries", {
           params: {
             path: { broadcastId: id },
-            query: {
-              state: state || undefined,
-              q: q || undefined,
-              replied: replied || undefined,
-              locale: locale || undefined,
-              cursor: pageParam,
-              limit: 50,
-            },
+            query: { ...deliveryFilters(...of), cursor: pageParam, limit: 50 },
           },
         })
       ),

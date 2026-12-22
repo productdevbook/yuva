@@ -7766,6 +7766,7 @@ msgstr "{0}-ஐப் பதிவிறக்கு"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "பதிவிறக்கி அன்சிப் செய்து, Takeout › Mail கோப்புறையிலிருந்து .mbox கோப்பைப் பதிவேற்றுங்கள். .zip-இல் உள்ள .mbox கோப்பு சுருக்கப்பட்டது; அங்கிருந்து படிக்க முடியாது."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV-ஐப் பதிவிறக்கு"
@@ -7899,6 +7900,10 @@ msgstr "விரைவில் காலக்கெடு, அருகில
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "நகலாக்கு"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "சுழற்றினால் தற்போதைய ரகசி�
 msgid "Round robin"
 msgstr "சுழற்சி முறை"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "வரிசைச் செயல்கள்"

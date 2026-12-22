@@ -7766,6 +7766,7 @@ msgstr "Lataa {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Lataa ja pura se, lataa sitten .mbox-tiedosto kansiosta Takeout › Mail. .zip-tiedoston sisällä oleva .mbox-tiedosto on pakattu, eikä sitä voi lukea sieltä."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Lataa CSV"
@@ -7899,6 +7900,10 @@ msgstr "Erääntyy pian, lähin {left} kuluttua"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Monista"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Vaihto pysäyttää nykyisellä salaisuudella allekirjoitetut tunnukset 
 msgid "Round robin"
 msgstr "Vuorotellen"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Rivin toiminnot"

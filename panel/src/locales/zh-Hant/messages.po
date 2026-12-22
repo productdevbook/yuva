@@ -7766,6 +7766,7 @@ msgstr "下載 {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "下載並解壓,然後上傳 Takeout › Mail 資料夾中的 .mbox 檔案。.zip 內的 .mbox 檔案是壓縮的,無法直接從中讀取。"
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "下載 CSV"
@@ -7899,6 +7900,10 @@ msgstr "即將到期，最近的還有{left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "複製"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "輪換後，使用當前金鑰簽名的權杖會立即失效。"
 msgid "Round robin"
 msgstr "輪流"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "行操作"

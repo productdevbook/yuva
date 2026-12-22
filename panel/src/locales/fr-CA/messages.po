@@ -7766,6 +7766,7 @@ msgstr "Télécharger {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Téléchargez-la et décompressez-la, puis importez le fichier .mbox du dossier Takeout › Mail. Le fichier .mbox à l’intérieur du .zip est compressé et ne peut pas être lu à partir de là."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Télécharger le CSV"
@@ -7899,6 +7900,10 @@ msgstr "Bientôt dû, le plus proche dans {left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Dupliquer"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "Le renouveler invalide aussitôt les jetons signés avec le secret actue
 msgid "Round robin"
 msgstr "Tour à tour"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Actions de la ligne"

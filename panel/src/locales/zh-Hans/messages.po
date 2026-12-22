@@ -7766,6 +7766,7 @@ msgstr "下载 {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "下载并解压,然后上传 Takeout › Mail 文件夹中的 .mbox 文件。.zip 内的 .mbox 文件是压缩的,无法直接从中读取。"
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "下载 CSV"
@@ -7899,6 +7900,10 @@ msgstr "即将到期，最近的还有{left}"
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "复制"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "轮换后，使用当前密钥签名的令牌会立即失效。"
 msgid "Round robin"
 msgstr "轮流"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "行操作"

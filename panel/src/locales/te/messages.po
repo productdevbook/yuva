@@ -7766,6 +7766,7 @@ msgstr "{0} ను డౌన్‌లోడ్ చేయండి"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "డౌన్‌లోడ్ చేసి అన్‌జిప్ చేసి, Takeout › Mail ఫోల్డర్ నుండి .mbox ఫైల్‌ను అప్‌లోడ్ చేయండి. .zip లోని .mbox ఫైల్ కంప్రెస్ చేయబడింది, అక్కడి నుండి చదవలేము."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV ను డౌన్‌లోడ్ చేయండి"
@@ -7899,6 +7900,10 @@ msgstr "త్వరలో గడువు, అతి దగ్గరిది {
 #: src/lib/enums.ts
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
+
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "నకలు చేయండి"
 
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
@@ -18187,6 +18192,7 @@ msgstr "దీన్ని మార్చితే ప్రస్తుత స
 msgid "Round robin"
 msgstr "వంతుల వారీగా"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "అడ్డు వరుస చర్యలు"
