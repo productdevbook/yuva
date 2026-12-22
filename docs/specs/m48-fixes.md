@@ -148,7 +148,7 @@ As built:
 [Exists] The CI `helm` job runs `deploy/helm/yuva/ci/backup-restore.sh` after install: create a marker row and
 a marker file, back up, delete both, restore, check both and `/readyz`. The script holds the guide's
 commands; a change to one changes the other. As built: the job installs into namespace `yuva`, as the guide
-is written; the script refuses a context that is not a kind cluster.
+is written; the script uses its own kubeconfig of the kind cluster `yuva` for every command.
 
 ## 8. Panel first load (#255)
 

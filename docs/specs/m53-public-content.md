@@ -230,7 +230,8 @@ As built (#358), `help_articles.go`, `help_cards.go`, `help_search.go`:
 Zendesk articles with a user segment and Help Scout articles of private collections are created
 `internal` (before #360 they became ordinary drafts that a bulk publish would expose). A rerun keeps the value a
 member chose, also when the source's restriction changes. `HelpImportCounts.internal` counts the articles the
-run created as internal.
+run created as internal. A Help Scout article takes the visibility of the collection it is in when fetched; an
+unlisted collection counts as private.
 
 ### Panel and MCP
 

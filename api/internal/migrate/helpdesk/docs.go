@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -180,9 +181,11 @@ func (h *HelpScoutDocs) HelpArticles(ctx context.Context, _ string, c ArticleCur
 		if len(a.Categories) > 0 {
 			parent = a.Categories[0]
 		}
+		// The article may have moved since it was listed; a collection the listing does not know counts as private.
+		at := slices.IndexFunc(cols, func(c docsCollection) bool { return c.ID == a.CollectionID })
 		out.Articles = append(out.Articles, HelpArticle{
 			ID: a.ID, LinkKey: strconv.Itoa(a.Number), CollectionID: parent, Title: a.Name, HTML: a.Text, Keywords: a.Keywords, URL: a.PublicURL,
-			Position: (n-1)*docsPageSize + i, Draft: a.Status != "published", Restricted: col.Visibility == "private", UpdatedAt: a.UpdatedAt.UTC(),
+			Position: (n-1)*docsPageSize + i, Draft: a.Status != "published", Restricted: at < 0 || cols[at].Visibility != "public", UpdatedAt: a.UpdatedAt.UTC(),
 		})
 	}
 	out.Next = ArticleCursor{Collection: c.Collection, Page: n + 1}

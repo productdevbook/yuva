@@ -28,8 +28,18 @@ field sdk/js/package.json '^  "version": "([^"]*)".*$'
 field sdk/kotlin/gradle.properties '^yuva\.version=(.*)$'
 field sdk/swift/Sources/YuvaKit/Yuva.swift '^.*static let version = "([^"]*)".*$'
 field deploy/mcpb/manifest.json '^  "version": "([^"]*)".*$'
-field server.json '^ *"version": "([^"]*)".*$'
-field server.json '^.*/releases/download/v([^/]*)/.*$'
+server="$(jq -r '
+  def named: if type == "string" and . != "" then . else "missing" end;
+  ["version", (.version | named)],
+  (if (.packages | length) == 0 then ["version", "missing"], ["identifier", "missing"]
+   else .packages[] | ["version", (.version | named)],
+     ["identifier", ((.identifier // "") | capture("/releases/download/v(?<v>[^/]+)/").v // "missing")]
+   end)
+  | @tsv' server.json)"
+while IFS=$'\t' read -r key found; do
+  line="$(grep -nE "\"$key\"[[:space:]]*:[[:space:]]*\"[^\"]*${found//./[.]}" server.json | head -1 | cut -d: -f1 || true)"
+  compare server.json "${line:-1}" "$found"
+done <<< "$server"
 field deploy/helm/yuva/Chart.yaml '^version: "?([^"]*)"?$'
 field deploy/helm/yuva/Chart.yaml '^appVersion: "?([^"]*)"?$'
 

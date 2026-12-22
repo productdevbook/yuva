@@ -2,9 +2,6 @@
 # The commands of "Kubernetes (Helm)" in docs/operations.md; a change to one changes the other.
 set -euo pipefail
 
-# The restore deletes the database and the attachments of the release.
-[[ "$(kubectl config current-context)" == kind-* ]] || { echo "this script runs against a kind cluster only" >&2; exit 1; }
-
 work="$(mktemp -d)"
 forward=
 cleanup() {
@@ -13,6 +10,11 @@ cleanup() {
 }
 trap cleanup EXIT
 cd "$work"
+
+# The restore deletes the database and the attachments of the release: its own kubeconfig of the
+# kind cluster keeps a switched context from redirecting it.
+kind get kubeconfig --name yuva > kubeconfig
+export KUBECONFIG="$work/kubeconfig"
 
 pgtools_pod() {
   kubectl -n yuva apply -f - <<'EOF'
