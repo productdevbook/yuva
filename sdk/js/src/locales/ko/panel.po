@@ -54,6 +54,7 @@ msgstr "파일 첨부"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "첨부 파일"
 
@@ -118,6 +119,10 @@ msgstr "대화가 종료되었습니다"
 msgid "Could not load this. Try again."
 msgstr "불러오지 못했습니다. 다시 시도하세요."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "정보를 저장하지 못했습니다. 다시 시도해 주세요."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "이메일 주소를 저장하지 못했습니다. 다시 시도해 주세요."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "성능 저하"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "닫기"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "파일을 놓아 첨부하세요"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "이메일 주소"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "이메일 주소 (선택 사항)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "올바른 이메일 주소를 입력해 주세요."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "이름을 입력해 주세요."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "팀의 더 많은 소식"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "답장 알림음 끄기"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "새 대화"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "새 답장"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "로드맵"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "저장"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "채팅하려면 로그인해 주세요."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "건너뛰기"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "로 전송"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "시도 횟수가 너무 많습니다. 잠시 기다린 후 다시 시도해 주세요."
 
@@ -460,6 +487,14 @@ msgstr "나:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "이름"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "이름 (선택 사항)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

@@ -5,12 +5,14 @@ import {
   CircleDotIcon,
   FlagIcon,
   MergeIcon,
+  SplitIcon,
   MailMinusIcon,
   ShieldAlertIcon,
   SparklesIcon,
   StarIcon,
   TagIcon,
   UserRoundIcon,
+  UsersRoundIcon,
   WandSparklesIcon,
 } from "lucide-react"
 import { Fragment, useState } from "react"
@@ -34,7 +36,7 @@ import { RatingMark } from "@/features/conversation/rating"
 import type { Message } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useSession } from "@/lib/session"
-import { memberName } from "@/lib/workspace"
+import { memberName, useTeams } from "@/lib/workspace"
 
 type Props = { m: Message; ctx: ThreadContext }
 
@@ -44,6 +46,7 @@ function EventText({ m, ctx }: Props) {
   const { t } = useLingui()
   const text = useEnumText()
   const me = useSession().membership.member_id
+  const teams = useTeams().data
   const e = m.event
   if (!e) return null
   switch (e.type) {
@@ -55,6 +58,11 @@ function EventText({ m, ctx }: Props) {
     }
     case "unassigned":
       return e.auto ? <Trans>Unassigned automatically</Trans> : <Trans>Unassigned</Trans>
+    case "team_assigned": {
+      if (e.team_id && !teams) return t`Team`
+      const team = teams?.find((x) => x.id === e.team_id)?.name ?? t`Another team`
+      return `${t`Team`}: ${e.team_id ? team : t`None`}`
+    }
     case "status_changed": {
       const status = text.statusOf(e.status ?? "open", ctx.feedback ? "feedback" : undefined)
       return <Trans>Status: {status}</Trans>
@@ -126,6 +134,10 @@ function EventText({ m, ctx }: Props) {
       const n = e.source_count ?? 1
       return <Plural value={n} one="Merged # conversation into this one" other="Merged # conversations into this one" />
     }
+    case "split_from":
+      return <Trans>Split from another conversation</Trans>
+    case "split_to":
+      return <Trans>Split messages into a new conversation</Trans>
     case "spam_flagged":
       switch (e.spam_reason) {
         case "dmarc":
@@ -162,6 +174,7 @@ function Actor({ m, ctx }: Props) {
 const ICONS: Record<string, React.ReactNode> = {
   assigned: <UserRoundIcon />,
   unassigned: <UserRoundIcon />,
+  team_assigned: <UsersRoundIcon />,
   status_changed: <CircleDotIcon />,
   labels_changed: <TagIcon />,
   rated: <StarIcon />,
@@ -169,6 +182,8 @@ const ICONS: Record<string, React.ReactNode> = {
   macro_applied: <WandSparklesIcon />,
   moved: <ArrowRightLeftIcon />,
   merged: <MergeIcon />,
+  split_from: <SplitIcon />,
+  split_to: <SplitIcon />,
   spam_flagged: <ShieldAlertIcon />,
   unsubscribed: <MailMinusIcon />,
 }

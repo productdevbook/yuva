@@ -32,11 +32,11 @@ const c = {
   last_activity_at: at,
 }
 
-test("a row shows the conversation's number in the wide and in the phone layout", async () => {
+async function rowHtml(changes: object = {}) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   const pick = { checked: false, selecting: false, onToggle: () => {} }
-  const row = { c, to: "/inbox/cv_1", waiting: false, current: false, cursor: false, pick }
+  const row = { c: { ...c, ...changes }, to: "/inbox/cv_1", waiting: false, current: false, cursor: false, pick }
   const view = () =>
     h(
       I18nProvider,
@@ -54,5 +54,14 @@ test("a row shows the conversation's number in the wide and in the phone layout"
   const { error, html } = await renderComponent(view, { route: "/inbox" })
   qc.clear()
   assert.equal(error, undefined)
-  assert.equal(html.replace(/<!-- -->/g, "").match(/#1234/g)?.length, 2)
+  return html.replace(/<!-- -->/g, "")
+}
+
+test("a row shows the conversation's number in the wide and in the phone layout", async () => {
+  assert.equal((await rowHtml()).match(/#1234/g)?.length, 2)
+})
+
+test("a row says it is back from snooze in both layouts, only while the conversation carries the mark", async () => {
+  assert.equal((await rowHtml({ snooze_returned_at: at })).match(/Back from snooze/g)?.length, 2)
+  assert.doesNotMatch(await rowHtml(), /Back from snooze/)
 })

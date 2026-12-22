@@ -28,6 +28,7 @@ export {
   type ClientAttachmentLimits,
   type ClientChatSettings,
   type ClientContact,
+  type ClientContactUpdate,
   type ClientConversation,
   type ClientConversationCreated,
   type ClientConversationPage,

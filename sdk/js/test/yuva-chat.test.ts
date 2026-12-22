@@ -266,7 +266,7 @@ describe("<yuva-chat> realtime", () => {
     textarea()!.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
     await until(() => requests.includes("POST /client/v1/conversations") && sockets.length > 0)
     expect(sockets).toHaveLength(1)
-    expect(String(sockets[0]?.url)).toBe("ws://yuva.test/client/v1/realtime")
+    expect(String(sockets[0]?.url)).toBe("ws://yuva.test/client/v1/realtime?locale=en")
 
     sockets[0]!.receive({ type: "ready", last_event_id: 0 })
     sockets[0]!.receive({
@@ -350,6 +350,140 @@ describe("<yuva-chat> realtime", () => {
       window.happyDOM.setURL(previousURL)
       document.title = previousTitle
     }
+  })
+
+  test("client-info changed on a running chat decides whether the next message names the page", async () => {
+    const window = globalThis as unknown as { happyDOM: { setURL(url: string): void } }
+    const previousURL = location.href
+    window.happyDOM.setURL("https://shop.example.com/pricing")
+    const sent: Record<string, unknown>[] = []
+    globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+      const reply = (status: number, body: unknown) =>
+        new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+      if (route === "GET /client/v1/channels/pk_test") return reply(200, inbox)
+      if (route === "POST /client/v1/session") return reply(201, session)
+      if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+      if (!/^POST .*\/(conversations|messages)$/.test(route)) return reply(204, {})
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>
+      sent.push(body)
+      const stored = message(`m${sent.length}`, String(body.body), "contact", String(body.client_id))
+      if (route.endsWith("/messages")) return reply(201, stored)
+      const conversation: ClientConversation = {
+        id: "c1",
+        kind: "conversation",
+        subject: "Hello",
+        status: "open",
+        unread: false,
+        can_rate: false,
+        created_at: at,
+      }
+      return reply(201, { conversation, message: stored })
+    }) as typeof fetch
+    globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+
+    try {
+      const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await compose(element)
+      const send = async (text: string) => {
+        const textarea = panel(element).querySelector<HTMLTextAreaElement>("textarea")!
+        const count = sent.length
+        textarea.value = text
+        textarea.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+        await until(() => sent.length > count && !panel(element).textContent?.includes("Sending"))
+        return sent.at(-1)!
+      }
+      await send("Hello")
+      expect((await send("With the page")).page_url).toBe("https://shop.example.com/pricing")
+      element.setAttribute("client-info", "off")
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      const bare = await send("Without")
+      expect(bare.body).toBe("Without")
+      expect(bare).not.toHaveProperty("page_url")
+      expect(bare).not.toHaveProperty("page_title")
+      element.removeAttribute("client-info")
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      expect((await send("Again")).page_url).toBe("https://shop.example.com/pricing")
+    } finally {
+      window.happyDOM.setURL(previousURL)
+    }
+  })
+
+  describe("language", () => {
+    const greetings: Record<string, string> = { tr: "Merhaba", de: "Hallo" }
+    let asked: string[] = []
+
+    function serve(signedIn: boolean): void {
+      asked = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const language = new Headers(init?.headers).get("accept-language") ?? "none"
+        asked.push(`${route} ${language}`)
+        const greeted = { ...inbox, chat: { ...inbox.chat, greeting: greetings[language] ?? "Hi" } }
+        await new Promise((resolve) => setTimeout(resolve, 5))
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, greeted)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: greeted })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: [] })
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      const stored = { visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } }
+      localStorage.setItem("yuva:pk_test", JSON.stringify(signedIn ? stored : {}))
+    }
+
+    const chat = (locale: string) =>
+      mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale })
+    const greeting = (element: YuvaChatElement) => panel(element).querySelector(".bubble.greeting")?.textContent
+
+    test("changing the locale attribute shows the matching greeting", async () => {
+      serve(false)
+      const element = chat("tr-TR")
+      await compose(element)
+      expect(greeting(element)).toBe("Merhaba")
+      element.setAttribute("locale", "de")
+      await until(() => greeting(element) === "Hallo")
+      expect(greeting(element)).toBe("Hallo")
+      element.setAttribute("locale", "en")
+      await until(() => greeting(element) === "Hi")
+      expect(greeting(element)).toBe("Hi")
+      expect(sockets).toHaveLength(0)
+    })
+
+    test("a session follows the locale over HTTP and the WebSocket", async () => {
+      serve(true)
+      const element = chat("tr")
+      await compose(element)
+      await until(() => sockets.length > 0)
+      expect(asked).toContain("GET /client/v1/session tr")
+      expect(greeting(element)).toBe("Merhaba")
+      element.setAttribute("locale", "de")
+      await until(() => greeting(element) === "Hallo")
+      expect(greeting(element)).toBe("Hallo")
+      expect(sockets.map(({ url }) => new URL(url).searchParams.get("locale"))).toEqual(["tr", "de"])
+    })
+
+    test("a locale set while the chat loads wins", async () => {
+      for (const signedIn of [false, true]) {
+        serve(signedIn)
+        const element = chat("tr")
+        await until(() => asked.length > 0)
+        element.setAttribute("locale", "de")
+        await compose(element)
+        await until(() => greeting(element) === "Hallo")
+        expect(greeting(element)).toBe("Hallo")
+        element.remove()
+        sessionStorage.clear()
+      }
+    })
+
+    test("the closed launcher asks for the channel in its language", async () => {
+      serve(false)
+      mount({ channel: "pk_test", server: "http://yuva.test", locale: "tr" })
+      for (let i = 0; i < 100 && asked.length === 0; i++) await new Promise((resolve) => setTimeout(resolve, 20))
+      expect(asked).toEqual(["GET /client/v1/channels/pk_test tr"])
+    })
   })
 
   describe("status line", () => {
@@ -1695,6 +1829,705 @@ describe("<yuva-chat> realtime", () => {
         expect(requests.filter((route) => route === "GET /client/v1/channels/pk_test")).toHaveLength(1)
         element.remove()
       }
+    })
+  })
+
+  describe("pre-chat", () => {
+    type PreChat = NonNullable<ClientInbox["chat"]["pre_chat"]>
+    const both: PreChat = { name: "required", email: "optional", timing: "before_first_message" }
+    const after: PreChat = { ...both, timing: "after_first_message" }
+    const nameless = { id: "k1", name: "", identified: false }
+    const thread: ClientConversation = {
+      id: "c1",
+      kind: "conversation",
+      subject: "Hello",
+      status: "open",
+      unread: false,
+      can_rate: false,
+      created_at: at,
+    }
+    const withForm = (pre_chat?: PreChat, chat: Partial<ClientInbox["chat"]> = {}): ClientInbox => ({
+      ...inbox,
+      chat: { ...inbox.chat, pre_chat, ...chat },
+    })
+    let puts: unknown[] = []
+
+    function serve(
+      current: ClientInbox,
+      {
+        contact = nameless,
+        started = false,
+        put = () => [200, { ...nameless, ...(puts.at(-1) as object) }],
+      }: {
+        contact?: ClientSession["contact"]
+        started?: boolean
+        put?: () => [number, unknown] | Promise<[number, unknown]>
+      } = {}
+    ): string[] {
+      const requests: string[] = []
+      puts = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        requests.push(route)
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        const own = { ...session, contact, inbox: current }
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === "POST /client/v1/session") return reply(201, own)
+        if (route === "GET /client/v1/session") return reply(200, { ...own, token: undefined })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: started ? [thread] : [] })
+        if (route === "GET /client/v1/conversations/c1/messages")
+          return reply(200, { items: [message("m1", "Hello", "contact")] })
+        if (route === "PUT /client/v1/contact") {
+          puts.push(JSON.parse(String(init?.body)))
+          return reply(...(await put()))
+        }
+        if (init?.method === "POST" && /\/(conversations|messages)$/.test(route)) {
+          const { body, client_id } = JSON.parse(String(init.body)) as { body: string; client_id: string }
+          const sent = message(client_id, body, "contact", client_id)
+          return reply(201, route.endsWith("messages") ? sent : { conversation: thread, message: sent })
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      if (started || contact !== nameless)
+        localStorage.setItem(
+          "yuva:pk_test",
+          JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+        )
+      return requests
+    }
+
+    async function chat(): Promise<YuvaChatElement> {
+      const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+      await compose(element)
+      return element
+    }
+    const find = <T extends HTMLElement>(element: YuvaChatElement, selector: string) =>
+      panel(element).querySelector<T>(selector)
+    const card = (element: YuvaChatElement) => find(element, ".details:not([hidden])")
+    const inputs = (element: YuvaChatElement) => [
+      ...panel(element).querySelectorAll<HTMLInputElement>(".details:not([hidden]) label:not([hidden]) input"),
+    ]
+    const labels = (element: YuvaChatElement) =>
+      [...(card(element)?.querySelectorAll("label:not([hidden]) span") ?? [])].map((label) => label.textContent)
+    const errors = (element: YuvaChatElement) =>
+      [...(card(element)?.querySelectorAll(".error:not([hidden])") ?? [])].map((error) => error.textContent)
+    const field = (element: YuvaChatElement) => find<HTMLTextAreaElement>(element, "textarea")!
+    const button = (element: YuvaChatElement) => find<HTMLButtonElement>(element, ".send")!
+    const type = (input: HTMLInputElement | HTMLTextAreaElement, text: string) => {
+      input.value = text
+      input.dispatchEvent(new Event("input", { bubbles: true }))
+    }
+    const enter = (element: YuvaChatElement) =>
+      field(element).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+    const press = (element: YuvaChatElement, label: string) =>
+      [...card(element)!.querySelectorAll("button")].find((b) => !b.hidden && b.textContent === label)!.click()
+    const posts = (requests: string[]) => requests.filter((route) => /^(POST|PUT)/.test(route))
+    const settled = () => new Promise((resolve) => setTimeout(resolve, 40))
+
+    test("asks above the composer and sends the details just before the first message", async () => {
+      const requests = serve(withForm({ ...both, email: "required" }))
+      const element = await chat()
+      expect(find(element, ".composer")!.contains(card(element))).toBe(true)
+      expect(labels(element)).toEqual(["Your name", "E-mail address"])
+      type(field(element), "Hello")
+      expect(button(element).disabled).toBe(true)
+      type(inputs(element)[0]!, " Ada ")
+      type(inputs(element)[1]!, "ada")
+      expect(button(element).disabled).toBe(true)
+      inputs(element)[1]!.dispatchEvent(new Event("change", { bubbles: true }))
+      expect(errors(element)).toEqual(["Enter a valid e-mail address."])
+      type(inputs(element)[1]!, "ada@example.com")
+      expect(errors(element)).toEqual([])
+      expect(button(element).disabled).toBe(false)
+      await settled()
+      expect(posts(requests)).toEqual([])
+
+      button(element).click()
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(posts(requests)).toEqual([
+        "POST /client/v1/session",
+        "PUT /client/v1/contact",
+        "POST /client/v1/conversations",
+      ])
+      expect(puts).toEqual([{ name: "Ada", email: "ada@example.com" }])
+      expect(card(element)).toBeNull()
+      expect(field(element).value).toBe("")
+      expect(find(element, ".mine .bubble")?.textContent).toBe("Hello")
+    })
+
+    test("Enter names what is missing and sends nothing; empty optional fields are left out", async () => {
+      const requests = serve(withForm(both))
+      const element = await chat()
+      expect(labels(element)).toEqual(["Your name", "E-mail address (optional)"])
+      type(field(element), "Hello")
+      enter(element)
+      await settled()
+      expect(errors(element)).toEqual(["Enter your name."])
+      expect(inputs(element)[0]!.getAttribute("aria-invalid")).toBe("true")
+      expect(shadow(element).activeElement).toBe(inputs(element)[0]!)
+      expect(posts(requests)).toEqual([])
+
+      type(inputs(element)[0]!, "Ada")
+      type(inputs(element)[1]!, "ada@")
+      enter(element)
+      await settled()
+      expect(errors(element)).toEqual(["Enter a valid e-mail address."])
+      expect(posts(requests)).toEqual([])
+      type(inputs(element)[1]!, "")
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      expect(puts).toEqual([{ name: "Ada" }])
+    })
+
+    test("optional fields left empty send the message alone", async () => {
+      const requests = serve(withForm({ ...both, name: "optional" }))
+      const element = await chat()
+      type(field(element), "Hello")
+      expect(button(element).disabled).toBe(false)
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(puts).toEqual([])
+      expect(card(element)).toBeNull()
+    })
+
+    test("holds the message while saving, and keeps it with the reason when saving fails", async () => {
+      let answer = (_: [number, unknown]) => {}
+      const requests = serve(withForm(both), { put: () => new Promise((resolve) => (answer = resolve)) })
+      const element = await chat()
+      type(field(element), "Hello")
+      type(inputs(element)[0]!, "Ada")
+      const replies: [number, string, string][] = [
+        [503, "unavailable", "Could not save your details. Try again."],
+        [429, "rate_limited", "Too many attempts. Wait a moment and try again."],
+      ]
+      for (const [status, code, text] of replies) {
+        const before = puts.length
+        enter(element)
+        await until(() => puts.length > before)
+        enter(element)
+        expect(card(element)!.getAttribute("aria-busy")).toBe("true")
+        expect(button(element).disabled).toBe(true)
+        expect(field(element).readOnly).toBe(true)
+        answer([status, { code }])
+        await until(() => errors(element).length > 0)
+        expect(errors(element)).toEqual([text])
+        expect(puts).toHaveLength(before + 1)
+        expect(field(element).value).toBe("Hello")
+        expect(field(element).readOnly).toBe(false)
+        expect(inputs(element)[0]!.value).toBe("Ada")
+      }
+      expect(requests).not.toContain("POST /client/v1/conversations")
+    })
+
+    test("a visitor who goes Home while saving still sends the message, once", async () => {
+      let answer = (_: [number, unknown]) => {}
+      const requests = serve(withForm(both), { put: () => new Promise((resolve) => (answer = resolve)) })
+      const element = await chat()
+      type(field(element), "Hello")
+      type(inputs(element)[0]!, "Ada")
+      enter(element)
+      await until(() => puts.length > 0)
+      find(element, 'button[aria-label="Back"]')!.click()
+      answer([200, { ...nameless, name: "Ada" }])
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(requests.filter((route) => route === "POST /client/v1/conversations")).toHaveLength(1)
+      expect(JSON.parse(sessionStorage.getItem("yuva:pk_test:tab")!).drafts).toEqual({})
+    })
+
+    test("403 forbidden drops the card and sends the message", async () => {
+      const requests = serve(withForm(both), { put: () => [403, { code: "forbidden" }] })
+      const element = await chat()
+      type(field(element), "Hello")
+      type(inputs(element)[0]!, "Ada")
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(card(element)).toBeNull()
+      expect(find(element, ".mine .bubble")?.textContent).toBe("Hello")
+    })
+
+    test("after the first message a required field holds further messages until it is saved", async () => {
+      const requests = serve(withForm(after))
+      const element = await chat()
+      expect(card(element)).toBeNull()
+      type(field(element), "Hello")
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(find(element, ".scroll")!.contains(card(element))).toBe(true)
+      const labelled = [...card(element)!.querySelectorAll("button")].filter((b) => !b.hidden)
+      expect(labelled.map((b) => b.textContent)).toEqual(["Save"])
+      type(field(element), "Anyone?")
+      expect(button(element).disabled).toBe(true)
+      enter(element)
+      await settled()
+      expect(errors(element)).toEqual(["Enter your name."])
+      expect(requests).not.toContain("POST /client/v1/conversations/c1/messages")
+
+      type(inputs(element)[0]!, "Ada")
+      press(element, "Save")
+      await until(() => card(element) === null)
+      await settled()
+      expect(puts).toEqual([{ name: "Ada" }])
+      expect(card(element)).toBeNull()
+      expect(field(element).value).toBe("Anyone?")
+      expect(button(element).disabled).toBe(false)
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations/c1/messages"))
+      expect(requests).toContain("POST /client/v1/conversations/c1/messages")
+    })
+
+    test("Skip hides optional fields for the tab, and only once there is a first message", async () => {
+      serve(withForm({ ...after, name: "optional" }), { started: true })
+      const open = async () => {
+        const element = mount({ layout: "embedded", channel: "pk_test", server: "http://yuva.test", locale: "en" })
+        await until(() => find(element, ".home, .scroll") !== null)
+        if (find(element, ".home")) find(element, '[data-key="c1"], .item, .home button')!.click()
+        await until(() => find(element, ".mine .bubble") !== null)
+        return element
+      }
+      let element = await open()
+      expect(labels(element)).toEqual(["Your name (optional)", "E-mail address (optional)"])
+      type(field(element), "More")
+      expect(button(element).disabled).toBe(false)
+      press(element, "Skip")
+      expect(card(element)).toBeNull()
+      element.remove()
+      element = await open()
+      await settled()
+      expect(card(element)).toBeNull()
+    })
+
+    test("never asks a signed-in contact or for what is known", async () => {
+      const asked = withForm({ ...both, email: "required" })
+      const cases: [ClientSession["contact"], string[]][] = [
+        [{ id: "k1", name: "", identified: true }, []],
+        [{ id: "k1", name: "Ada", typed_email: "ada@example.com", identified: false }, []],
+        [{ id: "k1", name: "Ada", identified: false }, ["E-mail address"]],
+        [{ id: "k1", name: "", email: "ada@example.com", identified: false }, ["Your name"]],
+      ]
+      for (const [contact, expected] of cases) {
+        serve(asked, { contact })
+        const element = await chat()
+        expect(labels(element)).toEqual(expected)
+        element.remove()
+        sessionStorage.clear()
+      }
+    })
+
+    test("ask_email_offline does not ask for a known address, and never beside the pre-chat card", async () => {
+      const offline = { ask_email_offline: true }
+      const ask = "Nobody is available right now."
+      const away = (pre_chat?: PreChat) => ({ ...withForm(pre_chat, offline), open_now: false })
+      const cases: [ClientInbox, ClientSession["contact"], boolean][] = [
+        [away(), nameless, true],
+        [away(), { ...nameless, typed_email: "ada@example.com" }, false],
+        [away(after), nameless, false],
+      ]
+      for (const [current, contact, asks] of cases) {
+        const requests = serve(current, { contact })
+        const element = await chat()
+        type(field(element), "Hello")
+        enter(element)
+        await until(() => requests.includes("POST /client/v1/conversations"))
+        await settled()
+        expect(panel(element).textContent!.includes(ask)).toBe(asks)
+        element.remove()
+        sessionStorage.clear()
+        localStorage.clear()
+      }
+    })
+
+    test("shows no form when the setting is off", async () => {
+      const requests = serve(withForm())
+      const element = await chat()
+      expect(card(element)).toBeNull()
+      type(field(element), "Hello")
+      expect(button(element).disabled).toBe(false)
+      enter(element)
+      await until(() => requests.includes("POST /client/v1/conversations"))
+      await settled()
+      expect(card(element)).toBeNull()
+      expect(puts).toEqual([])
+    })
+  })
+
+  describe("replies while away", () => {
+    const key = "yuva:pk_test:replies"
+    const conversation = (id: string, unread = false, last = "m1"): ClientConversation => ({
+      id,
+      kind: "conversation",
+      subject: id,
+      status: "open",
+      unread,
+      can_rate: false,
+      created_at: at,
+      last_message: { id: last, author_type: "member", text: "Earlier", created_at: at },
+      last_message_at: at,
+    })
+    const minute = (n: number) => `2026-10-13T10:${String(n).padStart(2, "0")}:00Z`
+    const reply = (id: string, body: string, n: number, more: Partial<ClientMessage> = {}): ClientMessage => ({
+      ...message(id, body, "member"),
+      created_at: minute(n),
+      ...more,
+    })
+    const withChat = (chat: Partial<ClientInbox["chat"]>): ClientInbox => ({
+      ...inbox,
+      chat: { ...inbox.chat, reply_preview: true, ...chat },
+    })
+    const latest: Record<string, ClientMessage> = {}
+    let read: string[] = []
+
+    function serve(conversations: ClientConversation[], current = withChat({})): void {
+      read = []
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const route = `${init?.method ?? "GET"} ${new URL(String(input)).pathname}`
+        const reply = (status: number, body: unknown) =>
+          new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })
+        if (route === "GET /client/v1/channels/pk_test") return reply(200, current)
+        if (route === "GET /client/v1/session") return reply(200, { ...session, token: undefined, inbox: current })
+        if (route === "GET /client/v1/conversations") return reply(200, { items: conversations })
+        const id = route.split("/")[4]!
+        if (route.endsWith("/messages")) return reply(200, { items: latest[id] ? [latest[id]] : [] })
+        if (route.endsWith("/read")) {
+          read.push(id)
+          return reply(200, {})
+        }
+        return reply(204, {})
+      }) as typeof fetch
+      globalThis.WebSocket = FakeSocket as unknown as typeof WebSocket
+      localStorage.setItem(
+        "yuva:pk_test",
+        JSON.stringify({ visitor_id: "v1", session: { token: "t1", expires_at: session.expires_at, sub: null } })
+      )
+    }
+
+    const settled = (ms = 40) => new Promise((resolve) => setTimeout(resolve, ms))
+    async function tab(attributes: Record<string, string> = {}): Promise<[YuvaChatElement, FakeSocket]> {
+      const before = sockets.length
+      const element = mount({ channel: "pk_test", server: "http://yuva.test", locale: "en", ...attributes })
+      for (let i = 0; i < 200 && sockets.length === before; i++) await settled(10)
+      await settled()
+      return [element, sockets.at(-1)!]
+    }
+    const receive = (socket: FakeSocket, data: ClientMessage, type: "message.created" | "message.redacted") =>
+      socket.receive({ id: 1, type, conversation_id: data.conversation_id, created_at: data.created_at, data })
+    const arrive = (socket: FakeSocket, data: ClientMessage) => receive(socket, data, "message.created")
+    const bubble = (element: YuvaChatElement) => shadow(element).querySelector<HTMLElement>(".reply:not([hidden])")
+    const text = (element: YuvaChatElement) =>
+      [".reply-name", ".reply-text"].map((part) => bubble(element)?.querySelector(part)?.textContent)
+    const dismiss = (element: YuvaChatElement) =>
+      bubble(element)!.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!
+    const elsewhere = (state: "dismissed" | "read", when: string) => {
+      const value = JSON.stringify({ marks: { c1: { at: when, state } } })
+      localStorage.setItem(key, value)
+      window.dispatchEvent(new StorageEvent("storage", { key, newValue: value }))
+    }
+    const show = (state: "visible" | "hidden") => {
+      Object.defineProperty(document, "visibilityState", { value: state, configurable: true })
+      document.dispatchEvent(new Event("visibilitychange"))
+    }
+
+    afterEach(() => {
+      document.body.replaceChildren()
+      Reflect.deleteProperty(document, "visibilityState")
+      for (const id of Object.keys(latest)) delete latest[id]
+    })
+
+    test("previews the newest reply before the launcher without taking focus, and says it politely", async () => {
+      serve([conversation("c1"), conversation("c2")])
+      const outside = document.createElement("input")
+      document.body.append(outside)
+      outside.focus()
+      const [element, socket] = await tab()
+      expect(bubble(element)).toBeNull()
+
+      arrive(socket, reply("m2", "Your **refund** is\n\non its way", 1))
+      await until(() => bubble(element) !== null)
+      expect(text(element)).toEqual(["Ada", "Your refund is on its way"])
+      const live = shadow(element).querySelector('.sr[aria-live="polite"]')!
+      expect(live.closest(".panel")).toBeNull()
+      expect(live.textContent).toBe("Ada: Your refund is on its way")
+      expect(document.activeElement).toBe(outside)
+      const before = bubble(element)!.compareDocumentPosition(launcher(element)!)
+      expect(before & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+      arrive(
+        socket,
+        reply("m3", "", 2, {
+          conversation_id: "c2",
+          author: { type: "bot" },
+          attachments: [{ id: "f1", filename: "a.pdf", content_type: "application/pdf", size: 1, inline: false }],
+        })
+      )
+      await until(() => text(element)[1] === "Attachment")
+      expect(text(element)).toEqual(["Support", "Attachment"])
+      expect(shadow(element).querySelectorAll(".reply")).toHaveLength(1)
+    })
+
+    test("opens the conversation of the reply", async () => {
+      serve([conversation("c1"), conversation("c2")])
+      const [element, socket] = await tab()
+      latest.c2 = reply("m2", "About your order", 1, { conversation_id: "c2" })
+      arrive(socket, latest.c2)
+      await until(() => bubble(element) !== null)
+      bubble(element)!.querySelector<HTMLButtonElement>(".reply-open")!.click()
+      await until(() => panel(element).querySelector(".bubble:not(.greeting)") !== null)
+      expect(element.isOpen).toBe(true)
+      expect(panel(element).querySelector(".bubble:not(.greeting)")?.textContent).toBe("About your order")
+      expect(shadow(element).activeElement).toBe(panel(element).querySelector("textarea"))
+      expect(bubble(element)).toBeNull()
+      await until(() => read.length > 0)
+      expect(read).toEqual(["c2"])
+      element.close()
+      await settled()
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("a dismissal hands focus to the launcher and holds until the next reply", async () => {
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "First", 1))
+      await until(() => bubble(element) !== null)
+      dismiss(element).focus()
+      dismiss(element).click()
+      expect(bubble(element)).toBeNull()
+      expect(shadow(element).activeElement).toBe(launcher(element))
+      expect(element.unread).toBe(1)
+      arrive(socket, reply("m3", "Second", 2))
+      await until(() => bubble(element) !== null)
+      expect(text(element)[1]).toBe("Second")
+    })
+
+    test("a reply that is removed, or read or dismissed in another tab, hides", async () => {
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "One", 1))
+      await until(() => bubble(element) !== null)
+      receive(socket, reply("m2", "", 1, { redacted: true }), "message.redacted")
+      expect(bubble(element)).toBeNull()
+
+      arrive(socket, reply("m3", "Two", 2))
+      await until(() => bubble(element) !== null)
+      elsewhere("dismissed", minute(2))
+      expect(bubble(element)).toBeNull()
+      expect(element.unread).toBe(1)
+
+      arrive(socket, reply("m4", "Three", 3))
+      await until(() => bubble(element) !== null)
+      elsewhere("read", minute(2))
+      expect(bubble(element)).not.toBeNull()
+      elsewhere("read", minute(3))
+      expect(bubble(element)).toBeNull()
+      expect(element.unread).toBe(0)
+
+      arrive(socket, reply("m5", "Four", 4))
+      await until(() => bubble(element) !== null)
+      socket.receive({
+        id: 9,
+        type: "conversation.removed",
+        conversation_id: "c1",
+        created_at: minute(5),
+        data: { id: "c1" },
+      })
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("a page load previews an unread conversation once", async () => {
+      serve([conversation("c1", true)])
+      latest.c1 = reply("m1", "While you were gone", 0)
+      let [element] = await tab()
+      await until(() => bubble(element) !== null)
+      expect(text(element)).toEqual(["Ada", "While you were gone"])
+      element.remove()
+      ;[element] = await tab()
+      await settled()
+      expect(element.unread).toBe(1)
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("shows no preview when it is off, the launcher is hidden or the chat is open", async () => {
+      serve([conversation("c1")], withChat({ reply_preview: false }))
+      let [element, socket] = await tab()
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(element.unread).toBe(1)
+      expect(bubble(element)).toBeNull()
+      element.remove()
+
+      serve([conversation("c1")])
+      ;[element, socket] = await tab({ launcher: "hidden" })
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(bubble(element)).toBeNull()
+      element.remove()
+      ;[element, socket] = await tab()
+      await element.open()
+      arrive(socket, reply("m2", "Hello", 1))
+      await settled()
+      expect(bubble(element)).toBeNull()
+    })
+
+    test("counts unread conversations in the title of a hidden page and keeps the page's own title", async () => {
+      document.title = "Pricing"
+      serve([conversation("c1"), conversation("c2")])
+      const [element, socket] = await tab()
+      arrive(socket, reply("m2", "One", 1))
+      expect(document.title).toBe("Pricing")
+      show("hidden")
+      expect(document.title).toBe("(1) Pricing")
+      arrive(socket, reply("m3", "Two", 2, { conversation_id: "c2" }))
+      expect(document.title).toBe("(2) Pricing")
+      elsewhere("read", minute(1))
+      expect(document.title).toBe("(1) Pricing")
+      show("visible")
+      expect(document.title).toBe("Pricing")
+
+      show("hidden")
+      document.title = "Checkout"
+      show("visible")
+      expect(document.title).toBe("Checkout")
+      show("hidden")
+      expect(document.title).toBe("(1) Checkout")
+      element.remove()
+      await settled()
+      expect(document.title).toBe("Checkout")
+    })
+
+    test("a reply already read in another tab does not count when it arrives late", async () => {
+      document.title = "Pricing"
+      serve([conversation("c1")])
+      const [element, socket] = await tab()
+      show("hidden")
+      elsewhere("read", minute(2))
+      arrive(socket, reply("m2", "One", 1))
+      arrive(socket, reply("m3", "Two", 2))
+      await settled()
+      expect(element.unread).toBe(0)
+      expect(document.title).toBe("Pricing")
+      expect(bubble(element)).toBeNull()
+      arrive(socket, reply("m4", "Three", 3))
+      expect(element.unread).toBe(1)
+      expect(document.title).toBe("(1) Pricing")
+    })
+
+    describe("sound", () => {
+      let played = 0
+      const real = globalThis.AudioContext
+      class FakeAudio {
+        state = "suspended"
+        currentTime = 0
+        destination = {}
+        resume = async () => void (this.state = "running")
+        suspend = async () => void (this.state = "suspended")
+        close = async () => void (this.state = "closed")
+        #node() {
+          const param = { setValueAtTime() {}, exponentialRampToValueAtTime() {} }
+          const node = {
+            frequency: param,
+            gain: param,
+            onended: null as (() => void) | null,
+            connect: (next: unknown) => next,
+            start: () => played++,
+            stop: () => queueMicrotask(() => node.onended?.()),
+          }
+          return node
+        }
+        createOscillator = () => this.#node()
+        createGain = () => this.#node()
+      }
+      const rung = () => settled(600)
+      const press = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "a" }))
+
+      beforeEach(() => {
+        played = 0
+        globalThis.AudioContext = FakeAudio as unknown as typeof AudioContext
+      })
+      afterEach(() => {
+        globalThis.AudioContext = real
+      })
+
+      test("plays once per message across tabs, and only after a key or pointer event", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [, first] = await tab()
+        const [, second] = await tab()
+        const both = (data: ClientMessage) => [first, second].forEach((socket) => arrive(socket, data))
+        both(reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        press()
+        both(reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+        both(reply("m4", "Three", 3))
+        await rung()
+        expect(played).toBe(2)
+      })
+
+      test("stays silent while a tab shows the open chat, and plays when that page is hidden", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [open, first] = await tab()
+        await open.open()
+        ;(shadow(open).activeElement as HTMLElement).blur()
+        const [, second] = await tab()
+        press()
+        for (const socket of [first, second]) arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        show("hidden")
+        arrive(first, reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+      })
+
+      test("stays silent for a reply already read in another tab", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const [, socket] = await tab()
+        press()
+        elsewhere("read", minute(1))
+        arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        arrive(socket, reply("m3", "Two", 2))
+        await rung()
+        expect(played).toBe(1)
+      })
+
+      test("the Home header mutes it, and that is remembered", async () => {
+        serve([conversation("c1")], withChat({ reply_sound: true }))
+        const mute = (element: YuvaChatElement) =>
+          panel(element).querySelector<HTMLButtonElement>('.header button[aria-label="Mute reply sound"]')
+        let [element, socket] = await tab()
+        await element.open()
+        await until(() => mute(element) !== null)
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("false")
+        mute(element)!.click()
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("true")
+        element.remove()
+        sessionStorage.clear()
+        ;[element, socket] = await tab()
+        press()
+        arrive(socket, reply("m2", "One", 1))
+        await rung()
+        expect(played).toBe(0)
+        await element.open()
+        await until(() => mute(element) !== null)
+        expect(mute(element)!.getAttribute("aria-pressed")).toBe("true")
+        await element.signOut()
+        expect(JSON.parse(localStorage.getItem(key)!)).toEqual({ muted: true })
+        element.remove()
+
+        serve([conversation("c1")])
+        ;[element] = await tab()
+        await element.open()
+        await until(() => panel(element).querySelector(".home") !== null)
+        expect(mute(element)).toBeNull()
+      })
     })
   })
 
