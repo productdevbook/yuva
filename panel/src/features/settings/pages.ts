@@ -30,8 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
-import { useAi } from "@/features/settings/ai/useAi"
-import { ApiError } from "@/lib/api"
+import { useAiOff } from "@/features/settings/ai/useAi"
 import { useSession } from "@/lib/session"
 
 type Part = { key: string; label: string; to: string; icon: LucideIcon; hidden?: boolean }
@@ -41,8 +40,7 @@ export type SettingsArea = { key: string; label: string; parts: Part[] }
 export function useSettingsAreas(): SettingsArea[] {
   const { t } = useLingui()
   const { canManage, isOwner } = useSession()
-  const { error } = useAi()
-  const noAi = error instanceof ApiError && error.status === 404
+  const noAi = useAiOff()
   const areas: SettingsArea[] = [
     {
       key: "products",
