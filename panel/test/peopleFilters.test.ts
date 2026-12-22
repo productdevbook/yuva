@@ -3,17 +3,17 @@ import { test } from "node:test"
 
 import { renderComponent } from "hamur/test"
 
-import "./browser.ts"
+import { answerWith } from "./browser.ts"
 
 import type { Directory } from "@/features/contact/directory"
 import type { CustomField, SavedView } from "@/lib/api"
 
 const ws = "ws_1"
 const requests: URL[] = []
-globalThis.fetch = (async (request: Request) => {
+answerWith(async (request) => {
   requests.push(new URL(request.url))
   return new Response("", { status: 403 })
-}) as unknown as typeof fetch
+})
 
 const { createElement: h } = await import("react")
 const { setupI18n } = await import("@lingui/core")
@@ -24,6 +24,7 @@ const { keys } = await import("@/lib/keys")
 const { exportPeople } = await import("@/features/contact/peopleQueries")
 const { PeopleFilterFields } = await import("@/features/contact/PeopleFilterFields")
 const { ActiveFilters } = await import("@/features/contact/PeopleFilter")
+const { useYesNoChoice } = await import("@/features/fields/value")
 const { useDirectory } = await import("@/features/contact/directory")
 const { filtersOf, queryOf, viewLink } = await import("@/features/contact/views")
 
@@ -41,14 +42,17 @@ const fields = [
 ]
 
 async function open(route: string, change: Partial<Directory> = {}) {
+  return render(route, () => {
+    const directory = { ...useDirectory(), ...change }
+    return h("div", null, h(ActiveFilters, { directory }), h(PeopleFilterFields, { directory }))
+  })
+}
+
+async function render(route: string, Page: () => React.ReactNode) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
   qc.setQueryData(keys.customFields(ws), fields)
-  const Page = () => {
-    const directory = { ...useDirectory(), ...change }
-    return h("div", null, h(ActiveFilters, { directory }), h(PeopleFilterFields, { directory }))
-  }
   const view = () =>
     h(
       I18nProvider,
@@ -124,4 +128,20 @@ test("a refused value shows the API's message under its input", async () => {
   const html = await open("/contacts?attribute.seats=abc", { refused })
   assert.match(html, /aria-describedby="people-field-seats-error"/)
   assert.match(html, new RegExp(`id="people-field-seats-error"[^>]*>${detail}<`))
+})
+
+test("a checkbox without a value can be set to No, and an answer can be cleared", async () => {
+  const saved: unknown[] = []
+  const choices: ReturnType<typeof useYesNoChoice>[] = []
+  await render("/contacts", () => {
+    for (const value of [undefined, false, true]) choices.push(useYesNoChoice(fields[2], value, (v) => saved.push(v)))
+    return null
+  })
+  assert.deepEqual(
+    choices.slice(0, 3).map((c) => c.value),
+    [null, "No", "Yes"]
+  )
+  assert.deepEqual(choices[0].field.options, ["Yes", "No"])
+  for (const picked of ["No", "Yes", null]) choices[0].onValue(picked)
+  assert.deepEqual(saved, [false, true, null])
 })

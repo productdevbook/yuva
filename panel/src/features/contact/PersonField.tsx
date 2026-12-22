@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { FieldError } from "@/components/ui/field"
 import { useUpdateContact } from "@/features/contact/queries"
 import { FieldInput } from "@/features/fields/FieldInput"
-import { isSet, useFieldFormat, type FieldValue } from "@/features/fields/value"
+import { isSet, useFieldFormat, useYesNoChoice, type FieldValue } from "@/features/fields/value"
 import type { Contact, CustomField } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { cn } from "@/lib/utils"
@@ -35,6 +35,7 @@ export function PersonField({ contact, field, end }: { contact: Contact; field: 
     setMode("save")
     update.mutate({ set_attributes: { [field.key]: next } }, { onSettled: show })
   }
+  const choice = useYesNoChoice(field, value, save)
   const leave = () => setMode((m) => (m === "edit" ? "show" : m))
 
   return (
@@ -73,17 +74,8 @@ export function PersonField({ contact, field, end }: { contact: Contact; field: 
         </Button>
       ) : (
         <div className="flex w-full min-w-0 items-center justify-end gap-1">
-          <div className={cn("flex min-w-0 flex-1", end && field.type === "checkbox" && "justify-end")}>
-            <FieldInput
-              field={field}
-              id={id}
-              label={name}
-              autoFocus
-              onLeave
-              disabled={mode === "save"}
-              value={value}
-              onValue={save}
-            />
+          <div className="flex min-w-0 flex-1">
+            <FieldInput {...choice} id={id} label={name} autoFocus onLeave disabled={mode === "save"} />
           </div>
           {isSet(value) && (
             <Button
