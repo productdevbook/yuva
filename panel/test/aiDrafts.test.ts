@@ -17,7 +17,7 @@ const { ConversationView } = await import("@/features/conversation/ConversationV
 const { expectsRun, isOlder, RUN_MS, runOf, runWithoutDraft, waitingMessage } =
   await import("@/features/conversation/ai/runs")
 const { EMPTY, patched, withDraft } = await import("@/features/conversation/composer/fields")
-const { writeDraft } = await import("@/features/conversation/drafts")
+const { draftKey, writeDraft } = await import("@/features/conversation/drafts")
 const { goneDrafts, takenAt, withoutDrafts } = await import("@/features/conversation/ai/taken")
 const { channelModes, drafts } = await import("@/features/settings/ai/changes")
 
@@ -196,12 +196,12 @@ test("text taken from a draft keeps its marks, and warns once the draft is gone"
     articles: [],
     taken: [takenAt("ms_2", "Five days.", 0)],
   }
-  writeDraft("cv_1", { ...kept, mode: "message", savedFiles: [] })
+  writeDraft(draftKey("mb_1", "cv_1"), { ...kept, mode: "message", savedFiles: [] })
   const linked = await render([question, draft], [run])
   assert.match(linked, /Uses team-only content/)
   assert.ok(!linked.includes("The draft this text came from is gone"))
   const gone = await render([question], [{ ...run, reply_message_id: undefined }])
-  writeDraft("cv_1", { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
+  writeDraft(draftKey("mb_1", "cv_1"), { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
   for (const text of ["The draft this text came from is gone", "Remove its text", "Keep the text"])
     assert.ok(gone.includes(text), text)
 })
