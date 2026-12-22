@@ -53,6 +53,14 @@ ones and the collections, opens articles inside the panel with "Was this helpful
 "Message us" button. A conversation started after reading an article records it, and an article your
 team sends in a reply opens in the same app. **Roadmap** appears when the inbox has a public [roadmap board](roadmap-board.md): ideas by stage and votes, an idea with its replies, and Suggest an idea. Voting and suggesting need a sign-in, which opens the reader window unless the visitor has an identity token. **What's new** appears when the inbox has a published [What's new](whats-new.md) changelog with an entry: a tile with the unread count, then the entries newest first with labels, date, picture and text.
 
+While a visitor types the first message of a new conversation, the widget suggests up to three help center
+articles above the message field. It searches once at least 12 characters are typed and typing pauses for 0.6
+seconds. An article opens in the panel, Back returns to the unsent text, and the conversation then records the
+article. The visitor can dismiss the suggestions until that conversation is started. For this the typed text
+(its first 200 characters) goes to your Yuva server's help search before the visitor sends the message. The
+search creates no session or contact and is not counted in the help center's report. Without a published help
+center nothing is searched.
+
 A message a member removed shows as "This message was removed", in the conversation and in its preview on
 the conversations list, and changes live while the panel is open.
 
@@ -70,14 +78,33 @@ one network, 10 a day per address on the server, 6 a day per visitor, 30 a day p
 in an identity token that your backend has not marked `email_verified` gets one confirmation link in the same
 way, while `email_verified: true` makes it the visitor's address at once.
 
+The chat stays with the visitor from page to page in the same browser tab: when the next page loads, an open
+panel is open again on the same screen, and text typed but not sent is back in its conversation. Attached files
+are not kept. A conversation or app that is no longer there opens Home instead. For signed-in users this waits
+until the page has given the identity token. The `embedded` layout restores the screen and the text.
+
+## Keyboard and screen readers
+
+- Opening the panel with the launcher, `open()` or `openApp()` moves focus into it: to the message field in a
+  conversation, else to the screen's heading or its first control. Every new screen does the same, and a new
+  message or a changed setting leaves focus where it is.
+- `Escape` closes the panel from the panel or the launcher and focus returns to the launcher. In a search
+  field with text, the first `Escape` clears the field.
+- On screens up to 480 px wide the open panel covers the page: it is a modal dialog and `Tab` stays inside it.
+- Nothing takes focus while your page loads: not the `embedded` layout, not the `open` attribute and
+  not a panel restored from the previous page. Setting `open` later does not move focus either; call `open()`
+  for that.
+
 ## What the widget stores
 
 The widget keeps its session in your page's `localStorage`, so a visitor's conversation survives a
-reload. Everything is scoped to your page's origin.
+reload, and the state of the open chat in `sessionStorage`, which ends with the tab. Everything is scoped
+to your page's origin.
 
 | Key | Holds |
 |---|---|
 | `yuva:<channel>` | The session token and its expiry, the anonymous visitor id and the launcher state. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Whether the panel is open, its screen, the unsent text of each conversation (up to 65,536 characters each), whether article suggestions were dismissed and the identity token's `sub`. Without `sessionStorage` nothing is restored. |
 | `yuva:reader:<server> <channel>` | The reader token, after a reader signs in on a documentation page. |
 
 The tokens are random strings that Yuva stores only hashed and can end at any time. Because the
@@ -85,7 +112,8 @@ storage belongs to your origin, a script injected into your page (XSS) can read 
 visitor until the token expires or is ended. What you can do:
 
 - **Sign out.** `signOut()` ends the session on the server and removes it from storage; the visitor id
-  and launcher state stay. `readerSignOut()` ends the reader token and clears its key. Call them when
+  and launcher state stay. It also clears the open screen, unsent text and attached files, as another
+  user's identity token does. `readerSignOut()` ends the reader token and clears its key. Call them when
   your user signs out of your app.
 - **Use identity tokens** for signed-in users. A [short-lived token](identity.md) signed by your
   backend proves who the user is, so the stored session is not the only thing that vouches for them.
@@ -129,7 +157,7 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. |
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
-| `open` | Present: the panel is open. |
+| `open` | Present: the panel is open. It opens without taking focus. |
 | `app-version`, `build` | Your site's or app's version, sent with the [app and device details](headless.md). |
 | `client-info` | `off`: send no app and device details. |
 

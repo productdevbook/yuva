@@ -59,6 +59,14 @@ Artikel im Panel mit „War das hilfreich?“ und endet mit einer Schaltfläche 
 Unterhaltung, die nach dem Lesen eines Artikels beginnt, hält ihn fest, und ein Artikel, den Ihr Team
 in einer Antwort sendet, öffnet sich in derselben App. **Roadmap** erscheint, wenn der Posteingang ein öffentliches [Roadmap-Board](roadmap-board.md) hat: Ideen nach Phase und Stimmen, eine Idee mit ihren Antworten und Idee vorschlagen. Abstimmen und Vorschlagen erfordern eine Anmeldung, die das Leserfenster öffnet, sofern der Besucher kein Identitäts-Token hat. **Neuigkeiten** erscheint, wenn der Posteingang einen veröffentlichten [Neuigkeiten](whats-new.md)-Changelog mit einem Eintrag hat: eine Kachel mit der Zahl ungelesener Einträge, dann die Einträge, neueste zuerst, mit Labels, Datum, Bild und Text.
 
+Während ein Besucher die erste Nachricht einer neuen Unterhaltung schreibt, schlägt das Widget über dem
+Nachrichtenfeld bis zu drei Artikel aus dem Hilfecenter vor. Es sucht, sobald mindestens 12 Zeichen geschrieben
+sind und das Tippen 0,6 Sekunden pausiert. Ein Artikel öffnet sich im Panel, Zurück führt zum nicht gesendeten Text,
+und die Unterhaltung hält den Artikel fest. Der Besucher kann die Vorschläge schließen, bis diese Unterhaltung
+beginnt. Dafür gehen die ersten 200 Zeichen des geschriebenen Texts an die Hilfesuche Ihres Yuva-Servers, bevor der
+Besucher die Nachricht sendet. Die Suche legt weder Sitzung noch Kontakt an und wird im Bericht des Hilfecenters
+nicht gezählt. Ohne veröffentlichtes Hilfecenter wird nichts gesucht.
+
 Eine Nachricht, die ein Mitglied entfernt hat, erscheint als „Diese Nachricht wurde entfernt“, in der Unterhaltung
 und in ihrer Vorschau in der Unterhaltungsliste, und ändert sich live, solange das Panel offen ist.
 
@@ -78,14 +86,35 @@ raus, und `email_confirmation` des Besuchers hat den Zustand `limited`
 nicht als `email_verified` markiert hat, bekommt auf dieselbe Weise einen Bestätigungslink, während
 `email_verified: true` es sofort zur Adresse des Besuchers macht.
 
+Der Chat bleibt im selben Browser-Tab von Seite zu Seite beim Besucher: Lädt die nächste Seite, ist ein offenes
+Fenster wieder in derselben Ansicht offen, und nicht gesendeter Text steht wieder in seiner Unterhaltung.
+Angehängte Dateien bleiben nicht erhalten. Gibt es eine Unterhaltung oder App nicht mehr, öffnet sich die
+Startansicht. Bei angemeldeten Nutzern wartet das, bis die Seite das Identitäts-Token geliefert hat. Das Layout
+`embedded` stellt Ansicht und Text wieder her.
+
+## Tastatur und Screenreader
+
+- Wird das Fenster über den Launcher, `open()` oder `openApp()` geöffnet, wandert der Fokus hinein: in einer
+  Unterhaltung in das Nachrichtenfeld, sonst auf die Überschrift der Ansicht oder ihr erstes Bedienelement. Jede
+  neue Ansicht macht es ebenso; eine neue Nachricht oder eine geänderte Einstellung lässt den Fokus, wo er ist.
+- `Escape` schließt das Fenster vom Fenster und vom Launcher aus, und der Fokus kehrt zum Launcher zurück. In
+  einem Suchfeld mit Text leert das erste `Escape` das Feld.
+- Auf Bildschirmen bis 480 px Breite verdeckt das offene Fenster die Seite: Es ist ein modaler Dialog, und
+  `Tab` bleibt darin.
+- Beim Laden Ihrer Seite nimmt nichts den Fokus: weder das Layout `embedded` noch das Attribut `open` noch ein von
+  der vorigen Seite wiederhergestelltes Fenster. Auch wenn Sie `open` später setzen, wandert der
+  Fokus nicht; rufen Sie dafür `open()` auf.
+
 ## Was das Widget speichert
 
 Das Widget hält seine Sitzung im `localStorage` Ihrer Seite, damit die Unterhaltung eines Besuchers
-ein Neuladen übersteht. Alles gehört zum Origin Ihrer Seite.
+ein Neuladen übersteht, und den Zustand des offenen Chats im `sessionStorage`, der mit dem Tab endet.
+Alles gehört zum Origin Ihrer Seite.
 
 | Schlüssel | Inhalt |
 |---|---|
 | `yuva:<channel>` | Das Sitzungs-Token mit Ablauf, die anonyme Besucher-ID und der Zustand des Launchers. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Ob das Fenster offen ist, seine Ansicht, der nicht gesendete Text jeder Unterhaltung (je bis zu 65.536 Zeichen), ob Artikelvorschläge geschlossen wurden, und das `sub` des Identitäts-Tokens. Ohne `sessionStorage` wird nichts wiederhergestellt. |
 | `yuva:reader:<server> <channel>` | Das Leser-Token, nachdem sich ein Leser auf einer Dokumentationsseite angemeldet hat. |
 
 Die Token sind zufällige Zeichenfolgen, die Yuva nur als Hash speichert und jederzeit beenden kann. Da
@@ -93,8 +122,9 @@ der Speicher zu Ihrem Origin gehört, kann ein in Ihre Seite eingeschleustes Skr
 als dieser Besucher handeln, bis das Token abläuft oder beendet wird. Was Sie tun können:
 
 - **Abmelden.** `signOut()` beendet die Sitzung auf dem Server und entfernt sie aus dem Speicher;
-  Besucher-ID und Launcher-Zustand bleiben. `readerSignOut()` beendet das Leser-Token und leert dessen
-  Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
+  Besucher-ID und Launcher-Zustand bleiben. Auch die offene Ansicht, nicht gesendeter Text und angehängte
+  Dateien werden gelöscht, ebenso durch das Identitäts-Token eines anderen Nutzers. `readerSignOut()` beendet das Leser-Token und
+  leert dessen Schlüssel. Rufen Sie beide auf, wenn sich Ihr Nutzer aus Ihrer App abmeldet.
 - **Identitäts-Token nutzen** für angemeldete Nutzer. Ein von Ihrem Backend signiertes
   [kurzlebiges Token](identity.md) belegt, wer der Nutzer ist; die gespeicherte Sitzung ist dann nicht
   das Einzige, was für ihn bürgt.
@@ -142,7 +172,7 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
-| `open` | Vorhanden: Das Fenster ist offen. |
+| `open` | Vorhanden: Das Fenster ist offen. Es öffnet sich, ohne den Fokus zu nehmen. |
 | `app-version`, `build` | Version Ihrer Website oder App, gesendet mit den [App- und Geräteangaben](headless.md). |
 | `client-info` | `off`: Es werden keine App- und Geräteangaben gesendet. |
 

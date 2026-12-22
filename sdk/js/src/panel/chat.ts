@@ -2,15 +2,20 @@ import { setupI18n, type I18n, type MessageDescriptor, type Messages } from "@li
 import { msg } from "@lingui/core/macro"
 import { messages as en } from "../locales/en/panel"
 import {
+  clearTab,
   launcherOf,
   readStored,
+  readTab,
   writeStored,
+  writeTab,
   type AppHandle,
   type AppKind,
   type AppParams,
   type AppsModule,
   type PanelController,
   type PanelHost,
+  type TabState,
+  type View,
 } from "../types"
 import {
   ApiError,
@@ -18,13 +23,16 @@ import {
   type MessageCard,
   type ClientContact,
   type ClientConversation,
+  type ClientHelpSearchResult,
   type ClientInbox,
   type ClientMessage,
   type ClientRealtimeMessage,
   type Rating,
 } from "../client/api"
 import { createYuvaClient, randomId, type YuvaClient } from "../client/client"
+import { jwtSubject } from "../client/subject"
 import { addStyles } from "../styles"
+import { focusKeeper, type FocusKeeper } from "./focus"
 import {
   authorKey,
   byActivity,
@@ -72,8 +80,9 @@ const maxFiles = 10
 const groupGap = 5 * 60_000
 const inboxRefreshGap = 60_000
 const maxTimer = 2 ** 31 - 1
-
-type View = { kind: "home" } | { kind: "list" } | { kind: "thread"; id: string | null } | { kind: "app"; app: AppKind }
+const minSuggest = 12
+const maxQuery = 200
+const suggestDelay = 600
 
 interface Pending {
   client_id: string
@@ -99,6 +108,8 @@ interface Thread {
 
 type Entry = { kind: "message"; message: ClientMessage } | { kind: "pending"; pending: Pending }
 
+const draftKey = (id: string | null): string => id ?? "new"
+
 type EmailMode = "sent" | "bad" | "limited" | "ask" | "confirmed" | "saved"
 
 export class Chat implements PanelController {
@@ -120,6 +131,13 @@ export class Chat implements PanelController {
   #pending: Pending[] = []
   #typing = new Map<string, { name: string; timer: ReturnType<typeof setTimeout> }>()
   #view: View | null = null
+  #run = 0
+  #sub: string | null | undefined
+  #tab: TabState | null = null
+  #foreignTab = false
+  #acted = false
+  #drafts: Record<string, string> = {}
+  #resuming = false
   #reconnecting = false
   #files: File[] = []
   #typingSentAt = 0
@@ -141,11 +159,18 @@ export class Chat implements PanelController {
   #rateKey = ""
   #rateFor: string | null = null
   #lists = false
-  #listsLoaded = false
+  #listsLoading: Promise<void> | null = null
   #app: { kind: AppKind; handle: AppHandle } | null = null
   #appLoad = 0
   #appError = false
   #helpArticle: string | null = null
+  #toComposer = false
+  #suggestions: ClientHelpSearchResult[] = []
+  #suggestedFor = ""
+  #suggestSearch = 0
+  #suggestTimer: ReturnType<typeof setTimeout> | undefined
+  #suggestOff = false
+  #suggest = el("div", "suggest")
   #missed = 0
   #loaded = ""
   ready: Promise<void>
@@ -171,9 +196,15 @@ export class Chat implements PanelController {
   #live = el("div", "sr")
   #scrollThread: string | null | undefined
   #atEnd = true
+  #focus: FocusKeeper
 
   constructor(host: PanelHost) {
     this.#host = host
+    this.#focus = focusKeeper(host.panel, () => {
+      if (this.#phase === "loading") return null
+      if (this.#phase === "ready" && this.#view?.kind === "thread") return this.#textarea
+      return this.#header.querySelector<HTMLElement>(".title")
+    })
     const { server, channel, locale, clientInfo } = host.config()
     this.#client = createYuvaClient({
       server,
@@ -220,6 +251,8 @@ export class Chat implements PanelController {
       this.#autosize()
       this.#syncSend()
       this.#typingInput()
+      this.#keepDraft()
+      this.#suggestSoon()
     })
     this.#textarea.addEventListener("paste", (event) => {
       const files = Array.from(event.clipboardData?.files ?? [])
@@ -254,8 +287,9 @@ export class Chat implements PanelController {
     })
     this.#fileNote.hidden = true
     this.#fileNote.setAttribute("role", "alert")
+    this.#suggest.setAttribute("role", "group")
     box.append(this.#chips, this.#textarea, tools)
-    this.#composer.append(this.#jump, this.#fileNote, box)
+    this.#composer.append(this.#jump, this.#suggest, this.#fileNote, box)
 
     this.#emailInput.type = "email"
     this.#emailInput.required = true
@@ -266,6 +300,7 @@ export class Chat implements PanelController {
 
     document.addEventListener("visibilitychange", this.#onVisible)
     window.addEventListener("online", this.#onVisible)
+    window.addEventListener("pageshow", this.#onPageShow)
     void this.ready.then(() => {
       this.#renderAll()
       void this.#start()
@@ -280,7 +315,9 @@ export class Chat implements PanelController {
     })
   }
 
-  opened(): void {
+  opened(focus: boolean): void {
+    if (focus) this.#focus.arrive()
+    this.#save(focus)
     if (this.#phase === "error") {
       this.#starting = null
       void this.#start()
@@ -292,13 +329,13 @@ export class Chat implements PanelController {
         void this.#preview()
           .then(() => this.#render())
           .catch(() => undefined)
-      this.#loadLists()
+      void this.#loadLists()
     }
     this.#render()
+    this.#autosize()
     this.#scrollToEnd()
     this.#markRead()
-    if (this.#host.config().layout === "launcher" && this.#view?.kind === "thread")
-      this.#textarea.focus({ preventScroll: true })
+    this.#resume()
   }
 
   async openApp(kind: AppKind, params: AppParams = {}): Promise<void> {
@@ -309,6 +346,7 @@ export class Chat implements PanelController {
 
   closed(): void {
     this.#stopTyping()
+    this.#save()
   }
 
   identityChanged(): void {
@@ -319,23 +357,32 @@ export class Chat implements PanelController {
   async signOut(): Promise<void> {
     const signingOut = this.#client.signOut()
     this.#reset()
+    this.#forget()
     await signingOut
     if (this.#host.isOpen()) void this.#start()
     else this.#render()
   }
 
   destroy(): void {
+    this.#run++
+    this.#sub = undefined
     this.#client.reset()
     this.#stopTyping()
+    this.#dropSuggestions()
     this.#closeApp()
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
     document.removeEventListener("visibilitychange", this.#onVisible)
     window.removeEventListener("online", this.#onVisible)
+    window.removeEventListener("pageshow", this.#onPageShow)
     for (const url of this.#blobs.values()) URL.revokeObjectURL(url)
   }
 
   #reset(): void {
+    this.#run++
+    this.#sub = undefined
+    this.#resuming = false
     this.#client.reset()
+    this.#dropSuggestions()
     this.#closeApp()
     this.#starting = null
     this.#beginning = null
@@ -344,12 +391,13 @@ export class Chat implements PanelController {
     this.#phase = "loading"
     this.#conversations.clear()
     this.#threads.clear()
+    this.#drafts = this.#unsent()
     this.#pending = []
     this.#ratings.clear()
     this.#rateKey = ""
     this.#view = null
     this.#lists = false
-    this.#listsLoaded = false
+    this.#listsLoading = null
     this.#emailSaved = false
     this.#emailEditing = false
     this.#emailKey = ""
@@ -362,11 +410,134 @@ export class Chat implements PanelController {
     this.#host.setUpdates(0)
   }
 
+  #claim(sub: string | null): void {
+    const own = this.#tab
+    const tab = own ?? readTab(this.#client.channel)
+    this.#sub = sub
+    // Pages often set the identity token after the widget starts, so a signed-in visitor's tab waits for it.
+    this.#foreignTab = !own && !!tab && tab.sub !== null && sub === null
+    if (!tab || this.#foreignTab) return
+    if (tab.sub !== sub && own?.sub !== null) return this.#forget()
+    this.#tab = { ...tab, sub }
+    if (own) return this.#save(false)
+    this.#drafts = tab.drafts
+    this.#suggestOff = tab.suggest_off ?? false
+    if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
+  }
+
+  #forget(): void {
+    this.#clearUnsent()
+    clearTab(this.#client.channel)
+  }
+
+  #clearUnsent(): void {
+    this.#tab = null
+    this.#drafts = {}
+    this.#helpArticle = null
+    this.#suggestOff = false
+    this.#textarea.value = ""
+    this.#files = []
+    this.#fileNote.hidden = true
+    this.#renderChips()
+    this.#autosize()
+    this.#syncSend()
+  }
+
+  #unsent(): Record<string, string> {
+    const drafts = { ...this.#drafts }
+    for (const { conversation, body } of [...this.#pending].reverse()) {
+      const key = draftKey(conversation)
+      if (body) drafts[key] = drafts[key] ? `${body}\n\n${drafts[key]}` : body
+    }
+    return drafts
+  }
+
+  #save(acted = true): void {
+    this.#acted ||= acted
+    if (!this.#client.channel || this.#sub === undefined || this.#foreignTab) return
+    this.#tab = {
+      sub: this.#sub,
+      open: this.#host.config().layout === "embedded" ? (this.#tab?.open ?? false) : this.#host.isOpen(),
+      view: this.#view ?? this.#tab?.view ?? { kind: "home" },
+      drafts: this.#unsent(),
+      suggest_off: this.#suggestOff || undefined,
+    }
+    writeTab(this.#client.channel, this.#tab)
+  }
+
+  #keepDraft(): void {
+    if (this.#view?.kind !== "thread") return
+    const key = draftKey(this.#view.id)
+    if (this.#textarea.value) {
+      this.#drafts[key] = this.#textarea.value
+      this.#foreignTab = false
+    } else delete this.#drafts[key]
+    this.#save()
+  }
+
+  #showDraft(id: string | null): void {
+    const text = this.#drafts[draftKey(id)] ?? ""
+    if (this.#textarea.value === text) return
+    this.#textarea.value = text
+    this.#autosize()
+    this.#syncSend()
+  }
+
+  async #savedView(): Promise<View> {
+    const view = this.#tab?.view
+    if (view?.kind === "app" && (await this.#offers(view.app))) return view
+    if (view?.kind === "list" && this.#conversations.size > 0) return view
+    if (view?.kind === "thread" && (view.id === null || (await this.#finds(view.id)))) return view
+    return { kind: "home" }
+  }
+
+  async #offers(app: AppKind): Promise<boolean> {
+    const inbox = this.#inbox
+    if (app === "subscribe") await this.#loadLists()
+    const offered: Record<AppKind, boolean> = {
+      feedback: !!inbox?.feedback_category_items.length,
+      help: !!inbox?.help,
+      roadmap: !!inbox?.roadmap,
+      status: !!inbox?.status,
+      subscribe: this.#lists,
+      "whats-new": !!inbox?.whats_new,
+    }
+    return offered[app] ?? false
+  }
+
+  async #finds(id: string): Promise<boolean> {
+    if (this.#conversations.has(id)) return true
+    if (!this.#client.token) return false
+    try {
+      this.#conversations.set(id, await this.#client.getConversation(id))
+      this.#syncUnread()
+      return true
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) delete this.#drafts[id]
+      return false
+    }
+  }
+
+  #resume(): void {
+    if (!this.#resuming || this.#phase !== "ready" || !this.#host.isOpen()) return
+    this.#resuming = false
+    if (this.#view?.kind === "app") void this.#mountApp(this.#view.app)
+    else if (this.#view?.kind === "thread" && this.#view.id) void this.#showThread(this.#view.id)
+  }
+
   #onVisible = () => {
     if (document.visibilityState !== "visible") return
     this.#client.reconnect()
     this.#markRead()
     if (this.#client.connected || this.#inboxIsStale()) void this.#refreshInbox()
+  }
+
+  #onPageShow = (event: PageTransitionEvent) => {
+    if (!event.persisted) return
+    this.#reset()
+    this.#clearUnsent()
+    this.#acted = false
+    void this.ready.then(() => this.#start())
   }
 
   #inboxIsStale(): boolean {
@@ -388,23 +559,34 @@ export class Chat implements PanelController {
   }
 
   #start(): Promise<void> {
-    this.#starting ??= (async () => {
+    const run = this.#run
+    this.#starting ??= (async (): Promise<void> => {
       this.#phase = "loading"
       this.#render()
       const { channel } = this.#host.config()
       if (!channel) throw new ApiError(0, "not_configured")
-      if ((await this.#host.identityToken()) || readStored(channel).session) await this.#begin()
+      const token = await this.#host.identityToken()
+      if (run !== this.#run) return this.#starting ?? undefined
+      this.#claim(token ? jwtSubject(token) : null)
+      if (token || readStored(channel).session) await this.#begin()
       else {
         await this.#preview()
         if (!this.#inbox?.chat.allow_anonymous) throw new ApiError(403, "anonymous_not_allowed")
       }
+      if (run !== this.#run) return this.#starting ?? undefined
+      const view = await this.#savedView()
+      if (run !== this.#run) return this.#starting ?? undefined
       this.#phase = "ready"
-      this.#view ??= { kind: "home" }
-      this.#loadLists()
+      this.#resuming = !this.#view
+      this.#view ??= view
+      void this.#loadLists()
+      this.#save(false)
       this.#render()
       this.#scrollToEnd()
       this.#markRead()
+      this.#resume()
     })().catch((error: unknown) => {
+      if (run !== this.#run) return this.#starting ?? undefined
       this.#starting = null
       if (this.#refusal(error)) return
       this.#phase = "error"
@@ -414,16 +596,15 @@ export class Chat implements PanelController {
     return this.#starting
   }
 
-  #loadLists(): void {
-    if (this.#listsLoaded || !this.#host.config().channel) return
-    this.#listsLoaded = true
-    void this.#client
+  #loadLists(): Promise<void> {
+    this.#listsLoading ??= this.#client
       .lists()
       .then((result) => {
         this.#lists = (result?.lists.length ?? 0) > 0
         this.#render()
       })
       .catch(() => undefined)
+    return this.#listsLoading
   }
 
   async #preview(): Promise<void> {
@@ -637,6 +818,7 @@ export class Chat implements PanelController {
         if (!this.#conversations.has(message.data.id)) this.#conversations.set(message.data.id, message.data)
         if (this.#view?.kind === "thread" && this.#view.id === null && this.#conversations.size > 1) {
           this.#view = this.#pending.some((p) => p.conversation === null) ? this.#view : { kind: "home" }
+          this.#save(false)
         }
         this.#syncUnread()
         break
@@ -687,9 +869,14 @@ export class Chat implements PanelController {
     this.#typing.delete(id)
     this.#pending = this.#pending.filter((p) => p.conversation !== id || p.state === "sending")
     this.#syncUnread()
+    if (open) {
+      this.#stopTyping()
+      this.#view = { kind: "home" }
+      if (this.#drafts[id]) this.#drafts.new ??= this.#drafts[id]
+    }
+    delete this.#drafts[id]
+    this.#save(false)
     if (!open) return
-    this.#stopTyping()
-    this.#view = { kind: "home" }
     this.#flash = this.#t(msg`This conversation is no longer available.`)
     this.#renderBanner()
   }
@@ -702,7 +889,10 @@ export class Chat implements PanelController {
       if (index >= 0) thread.messages[index] = message
       else thread.messages = [...thread.messages, message].sort(byCreated)
     }
-    if (message.client_id) this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+    if (message.client_id && this.#pending.some((p) => p.client_id === message.client_id)) {
+      this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+      this.#save(false)
+    }
     const conversation = this.#conversations.get(id)
     if (!conversation) {
       void this.#client
@@ -836,6 +1026,86 @@ export class Chat implements PanelController {
     if (id) void this.#client.setTyping(id, false).catch(() => undefined)
   }
 
+  #suggestQuery(): string {
+    const view = this.#view
+    if (view?.kind !== "thread" || view.id !== null || !this.#inbox?.help || this.#suggestOff) return ""
+    if (this.#pending.some((p) => p.conversation === null)) return ""
+    const typed = Array.from(this.#textarea.value.trim().slice(0, 2 * maxQuery)).slice(0, maxQuery)
+    return typed.length < minSuggest ? "" : typed.join("").trim()
+  }
+
+  #suggestSoon(): void {
+    clearTimeout(this.#suggestTimer)
+    const search = ++this.#suggestSearch
+    const q = this.#suggestQuery()
+    if (q === this.#suggestedFor) return
+    if (q) this.#suggestTimer = setTimeout(() => void this.#searchHelp(q, search), suggestDelay)
+    else {
+      this.#dropSuggestions()
+      this.#render()
+    }
+  }
+
+  async #searchHelp(q: string, search: number): Promise<void> {
+    if (q !== this.#suggestQuery()) return
+    const { locale } = this.#host.config()
+    let found: ClientHelpSearchResult[] | null = null
+    try {
+      found = (await this.#client.help.search(q, { locale, limit: 3 })).items
+    } catch {}
+    if (search !== this.#suggestSearch) return
+    this.#suggestions = found ?? []
+    this.#suggestedFor = found ? q : ""
+    this.#render()
+  }
+
+  #dropSuggestions(): void {
+    clearTimeout(this.#suggestTimer)
+    this.#suggestSearch++
+    this.#suggestions = []
+    this.#suggestedFor = ""
+  }
+
+  #renderSuggestions(): void {
+    const shown = this.#suggestQuery() ? this.#suggestions : []
+    this.#suggest.hidden = shown.length === 0
+    if (shown.length === 0) return this.#suggest.replaceChildren()
+    const label = this.#t(msg`These might help`)
+    this.#suggest.setAttribute("aria-label", label)
+    const head = el("div", "suggest-head")
+    head.append(
+      el("span", "label", label),
+      iconButton(
+        icons.closeSmall,
+        this.#t(msg`Dismiss`),
+        () => {
+          this.#dropSuggestions()
+          this.#suggestOff = true
+          this.#save()
+          this.#render()
+        },
+        "icon sm"
+      )
+    )
+    this.#suggest.replaceChildren(
+      head,
+      ...shown.map((article) => {
+        const row = el("button", "suggest-row")
+        row.type = "button"
+        row.dataset.key = article.id
+        const title = el("span", "", article.title)
+        title.dir = "auto"
+        row.insertAdjacentHTML("beforeend", icons.book)
+        row.append(title)
+        row.addEventListener("click", () => {
+          this.#helpArticle = article.id
+          void this.#openApp("help", { article: article.id }, true)
+        })
+        return row
+      })
+    )
+  }
+
   async #send(): Promise<void> {
     if (this.#phase !== "ready" || this.#view?.kind !== "thread") return
     const body = this.#textarea.value.trim()
@@ -843,6 +1113,7 @@ export class Chat implements PanelController {
     if (!body && files.length === 0) return
     if (this.#view.id === null && this.#pending.some((p) => p.conversation === null)) return
     this.#stopTyping()
+    this.#dropSuggestions()
     this.#fileNote.hidden = true
     this.#textarea.value = ""
     this.#files = []
@@ -855,12 +1126,14 @@ export class Chat implements PanelController {
       this.#helpArticle = null
     }
     this.#pending.push(pending)
+    this.#keepDraft()
     this.#render()
     this.#scrollToEnd()
     await this.#deliver(pending)
   }
 
   async #deliver(pending: Pending): Promise<void> {
+    const run = this.#run
     pending.state = "sending"
     this.#render()
     const input = { body: pending.body, files: pending.files, client_id: pending.client_id }
@@ -871,12 +1144,19 @@ export class Chat implements PanelController {
         if (!this.#conversations.has(id)) this.#conversations.set(id, created.conversation)
         if (!this.#threads.has(id)) this.#threads.set(id, { messages: [], complete: true, loading: false })
         if (this.#view?.kind === "thread" && this.#view.id === null) this.#view = { kind: "thread", id }
+        if (run === this.#run) {
+          if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
+          delete this.#drafts.new
+          this.#suggestOff = false
+        }
         this.#upsertMessage(created.message, false)
       } else {
         const message = await this.#client.sendMessage(pending.conversation, input)
         this.#upsertMessage(message, true)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
+      if (run !== this.#run) this.#dropDelivered(pending)
+      this.#save(false)
     } catch (error) {
       const status = error instanceof ApiError ? error.status : 0
       pending.state = status === 413 || status === 415 ? "refused" : "failed"
@@ -884,6 +1164,16 @@ export class Chat implements PanelController {
     }
     this.#render()
     this.#scrollToEnd()
+  }
+
+  #dropDelivered({ conversation, body }: Pending): void {
+    const key = draftKey(conversation)
+    const text = this.#drafts[key]
+    if (!body || !text || !`${text}\n\n`.startsWith(`${body}\n\n`)) return
+    const rest = text.slice(body.length + 2)
+    if (rest) this.#drafts[key] = rest
+    else delete this.#drafts[key]
+    if (this.#view?.kind === "thread" && this.#scrollThread === this.#view.id) this.#showDraft(this.#view.id)
   }
 
   async rate(id: string, rating: Rating, comment?: string): Promise<ClientConversation> {
@@ -932,7 +1222,7 @@ export class Chat implements PanelController {
     const email = (address ?? this.#emailInput.value).trim()
     if (!email || (address === undefined && !this.#emailInput.checkValidity())) {
       this.#emailError = this.#t(msg`Enter a valid e-mail address.`)
-      this.#renderEmail()
+      this.#render()
       return
     }
     if (this.#emailBusy) return
@@ -954,7 +1244,6 @@ export class Chat implements PanelController {
     } finally {
       this.#emailBusy = false
     }
-    this.#renderEmail()
     this.#render()
   }
 
@@ -1047,11 +1336,10 @@ export class Chat implements PanelController {
     if (view.kind !== "thread" || view.id !== null) this.#helpArticle = null
     if (view.kind !== "app") this.#closeApp()
     this.#view = view
+    this.#save()
+    this.#focus.arrive()
     this.#render()
-    if (view.kind === "thread") {
-      this.#scrollToEnd()
-      this.#textarea.focus({ preventScroll: true })
-    }
+    if (view.kind === "thread") this.#scrollToEnd()
   }
 
   #closeApp(): void {
@@ -1061,10 +1349,21 @@ export class Chat implements PanelController {
     this.#app = null
   }
 
-  async #openApp(kind: AppKind, params: AppParams = {}): Promise<void> {
+  #leaveApp(): void {
+    this.#go(this.#toComposer ? { kind: "thread", id: null } : { kind: "home" })
+  }
+
+  #openApp(kind: AppKind, params?: AppParams, toComposer = false): Promise<void> {
+    this.#toComposer = toComposer
+    this.#view = { kind: "app", app: kind }
+    this.#save()
+    this.#focus.arrive()
+    return this.#mountApp(kind, params)
+  }
+
+  async #mountApp(kind: AppKind, params: AppParams = {}): Promise<void> {
     this.#closeApp()
     const load = this.#appLoad
-    this.#view = { kind: "app", app: kind }
     this.#render()
     try {
       const apps = await loadApps()
@@ -1078,7 +1377,7 @@ export class Chat implements PanelController {
         locale,
         mailingLists: this.#lists,
         params,
-        back: () => this.#go({ kind: "home" }),
+        back: () => this.#leaveApp(),
         open: (next, nextParams) => void this.#openApp(next, nextParams),
         ask: (articleId) => {
           this.#go({ kind: "thread", id: null })
@@ -1102,6 +1401,10 @@ export class Chat implements PanelController {
   }
 
   #render(): void {
+    this.#focus.draw(() => this.#draw())
+  }
+
+  #draw(): void {
     const panel = this.#host.panel
     if (panel.childElementCount === 0) {
       const fallback = addStyles(panel.getRootNode(), styles)
@@ -1180,7 +1483,8 @@ export class Chat implements PanelController {
       children.push(brand)
     } else {
       this.#header.className = "header"
-      children.push(iconButton(icons.back, this.#t(msg`Back`), () => this.#go({ kind: "home" })))
+      const back = () => (view.kind === "app" ? this.#leaveApp() : this.#go({ kind: "home" }))
+      children.push(iconButton(icons.back, this.#t(msg`Back`), back))
       if (view.kind === "thread" && inbox) {
         const who = el("div", "who")
         const live = inbox.mode === "live" && inbox.open_now && inbox.presence?.available
@@ -1206,6 +1510,7 @@ export class Chat implements PanelController {
     }
     if (close) children.push(close)
     this.#header.replaceChildren(...children)
+    this.#header.querySelector<HTMLElement>(".title")!.dataset.key = "title"
   }
 
   #replyTime(minutes: number | undefined): string {
@@ -1244,7 +1549,14 @@ export class Chat implements PanelController {
       newConversation: () => this.#go({ kind: "thread", id: null }),
       openApp: (kind, params) => void this.#openApp(kind, params),
     })
-    this.#body.replaceChildren(home)
+    this.#showPage(home)
+  }
+
+  #showPage(page: HTMLElement): void {
+    const previous = this.#body.firstElementChild
+    const top = previous?.className === page.className ? previous.scrollTop : 0
+    this.#body.replaceChildren(page)
+    page.scrollTop = top
   }
 
   #renderApp(): void {
@@ -1261,7 +1573,7 @@ export class Chat implements PanelController {
         el("p", "empty", this.#t(msg`Could not load this. Try again.`)),
         textButton(this.#t(msg`Try again`), "primary", () => {
           const view = this.#view
-          if (view?.kind === "app") void this.#openApp(view.app)
+          if (view?.kind === "app") void this.#openApp(view.app, undefined, this.#toComposer)
         })
       )
     } else center.append(el("p", "hint", this.#t(msg`Loading…`)))
@@ -1300,6 +1612,7 @@ export class Chat implements PanelController {
       main.append(top, previewLine)
       button.append(main)
       if (conversation.unread) button.append(el("span", "unread-dot"))
+      button.dataset.key = conversation.id
       button.addEventListener("click", () => void this.#openThread(conversation.id))
       const item = el("li")
       item.append(button)
@@ -1319,7 +1632,7 @@ export class Chat implements PanelController {
     const start = textButton(this.#t(msg`New conversation`), "primary", () => this.#go({ kind: "thread", id: null }))
     start.style.margin = "16px 32px"
     page.append(el("div", "fill"), start)
-    this.#body.replaceChildren(page)
+    this.#showPage(page)
   }
 
   #clearFlash(): void {
@@ -1332,6 +1645,12 @@ export class Chat implements PanelController {
     this.#clearFlash()
     this.#closeApp()
     this.#view = { kind: "thread", id }
+    this.#save()
+    this.#focus.arrive()
+    await this.#showThread(id)
+  }
+
+  async #showThread(id: string): Promise<void> {
     this.#render()
     if (!this.#threads.get(id)?.complete && !this.#threads.get(id)?.messages.length)
       await this.#loadMessages(id).catch(() => undefined)
@@ -1508,17 +1827,11 @@ export class Chat implements PanelController {
       nodes.push(line)
     }
 
-    const root = this.#scroll.getRootNode() as Document | ShadowRoot
-    const focused = root.activeElement === this.#rateComment || root.activeElement === this.#emailInput
-    const active = root.activeElement
-    const { selectionStart, selectionEnd } = this.#rateComment
     this.#scroll.replaceChildren(...nodes)
-    if (focused && active instanceof HTMLElement && active.isConnected) {
-      active.focus({ preventScroll: true })
-      if (active === this.#rateComment) this.#rateComment.setSelectionRange(selectionStart, selectionEnd)
-    }
     if (this.#body.firstChild !== this.#scroll) this.#body.replaceChildren(this.#scroll, this.#notice, this.#composer)
     this.#scrollThread = id
+    if (!sameThread) this.#showDraft(id)
+    this.#renderSuggestions()
     if (!sameThread || atEnd) this.#scrollToEnd()
   }
 
@@ -1685,6 +1998,7 @@ export class Chat implements PanelController {
           )
         )
         card.append(thumb, info)
+        card.dataset.key = attachment.id
         card.addEventListener("click", () => void this.#download(attachment))
         files.append(card)
       }
