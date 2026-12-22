@@ -413,6 +413,35 @@ func (q *Queries) MoveSplitFeed(ctx context.Context, arg MoveSplitFeedParams) er
 	return err
 }
 
+const moveSplitLatestPage = `-- name: MoveSplitLatestPage :exec
+UPDATE conversations c SET
+    latest_page_url = CASE WHEN c.id = s.id THEN s.page_url ELSE s.latest_page_url END,
+    latest_page_title = CASE WHEN c.id = s.id THEN s.page_title ELSE s.latest_page_title END,
+    latest_page_at = CASE WHEN c.id <> s.id THEN s.latest_page_at WHEN s.page_url IS NOT NULL THEN s.created_at END
+FROM conversations s
+WHERE c.workspace_id = $1 AND c.id IN ($2::uuid, $3::uuid)
+  AND s.workspace_id = $1 AND s.id = $2::uuid AND s.latest_page_at IS NOT NULL
+  AND $3::uuid = (
+      SELECT m.conversation_id FROM messages m
+      WHERE m.workspace_id = $1 AND m.conversation_id IN ($2::uuid, $3::uuid)
+        AND m.kind = 'message' AND m.direction = 'in' AND m.created_at >= s.latest_page_at
+      ORDER BY m.created_at, m.id
+      LIMIT 1)
+`
+
+type MoveSplitLatestPageParams struct {
+	WorkspaceID uuid.UUID
+	SourceID    uuid.UUID
+	TargetID    uuid.UUID
+}
+
+// The latest page goes with the message that brought it, the first one from the contact since it was
+// set; the original then goes back to the page it started on.
+func (q *Queries) MoveSplitLatestPage(ctx context.Context, arg MoveSplitLatestPageParams) error {
+	_, err := q.db.Exec(ctx, moveSplitLatestPage, arg.WorkspaceID, arg.SourceID, arg.TargetID)
+	return err
+}
+
 const moveSplitMessageEmails = `-- name: MoveSplitMessageEmails :exec
 UPDATE message_emails e SET conversation_id = $1::uuid
 WHERE e.workspace_id = $2 AND e.conversation_id = $3 AND e.message_id = ANY($4::uuid[])

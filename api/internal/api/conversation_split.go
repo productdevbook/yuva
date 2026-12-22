@@ -174,6 +174,9 @@ func (s *Server) splitConversation(ctx context.Context, q *store.Queries, events
 	if err := moveSplitMessages(ctx, q, ws, src.ID, c.ID, moved, now); err != nil {
 		return out, err
 	}
+	if err := q.MoveSplitLatestPage(ctx, store.MoveSplitLatestPageParams{WorkspaceID: ws, SourceID: src.ID, TargetID: c.ID}); err != nil {
+		return out, err
+	}
 	updated, err := q.MarkConversationSplit(ctx, store.MarkConversationSplitParams{WorkspaceID: ws, ID: src.ID, Now: now})
 	if err != nil {
 		return out, err

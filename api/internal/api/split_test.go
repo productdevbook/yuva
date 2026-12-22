@@ -218,6 +218,40 @@ func TestSplitIncludesLaterAndRetries(t *testing.T) {
 	}
 }
 
+func TestSplitTakesTheLatestPageWithItsMessage(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	cs := ct.session(h, map[string]any{})
+	conv := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{"body": "first question", "client_id": unique("c"), "page_url": ct.origin + "/pricing"}).
+		body["conversation"].(map[string]any)["id"].(string)
+	say := func(text, page string) {
+		h.clock.Advance(time.Second)
+		cs.expect(http.StatusCreated, "POST", "/client/v1/conversations/"+conv+"/messages", map[string]any{"body": text, "client_id": unique("c"), "page_url": page})
+	}
+	pageOf := func(id string) any {
+		page, _ := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+id, nil).body["latest_page"].(map[string]any)
+		return page["url"]
+	}
+	split := func(text string) string {
+		return ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(messageWith(t, ct.owner, conv, text), false)).str("id")
+	}
+	say("second question", ct.origin+"/docs")
+	say("third question", ct.origin+"/billing")
+	if id := split("second question"); pageOf(id) != nil || pageOf(conv) != ct.origin+"/billing" {
+		t.Errorf("an earlier message moved: new %v, original %v", pageOf(id), pageOf(conv))
+	}
+	id := split("third question")
+	if pageOf(id) != ct.origin+"/billing" || pageOf(conv) != ct.origin+"/pricing" {
+		t.Errorf("the last message moved: new %v, original %v", pageOf(id), pageOf(conv))
+	}
+	contact := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).str("contact_id")
+	export, _ := finishedExport(h, ct.owner, ct.ws, contact, nil)
+	if c := openExport(t, ct.owner, contact, export).json("conversations/" + id + ".json"); c["split_from_id"] != conv || c["split_at"] == nil {
+		t.Errorf("exported split %v %v", c["split_from_id"], c["split_at"])
+	}
+}
+
 func TestSplitMovesAttachments(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

@@ -97,7 +97,8 @@ that carried one, set at the start too (page feedback included) and shown to mem
 `{url, title?, seen_at}`; `page` stays where the conversation started, and pages, sites and reports still count that
 one. Only the last page is kept, no history: the conversation answers "where is the visitor now" without becoming a
 record of their browsing, and it goes with the row. `conversation.updated` (realtime and webhook) is sent when the URL
-changes, not for a new title or time. A conversation merge keeps the newer of the two; the conversation that replaces
+changes, not for a new title or time. A conversation merge keeps the newer of the two; a split moves
+it with the message that brought it, and the original goes back to the page it started on; the conversation that replaces
 a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail

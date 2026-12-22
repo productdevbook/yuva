@@ -18542,7 +18542,7 @@ export interface components {
             /**
              * @description Read-only. The page the visitor was on when they sent their latest message that carried
              *     a kept `page_url`, the first message included. Only the last one is kept, no history; a
-             *     merge keeps the newest. Absent when none did, and on older conversations until the
+             *     merge keeps the newest, a split moves it with its message. Absent when none did, and on older conversations until the
              *     visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
              *     returns it.
              */

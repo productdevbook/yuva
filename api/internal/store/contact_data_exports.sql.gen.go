@@ -424,7 +424,7 @@ func (q *Queries) ListContactDataExports(ctx context.Context, arg ListContactDat
 const listExportedConversations = `-- name: ListExportedConversations :many
 SELECT c.id, c.number, c.subject, i.name AS inbox_name, c.kind, c.channel_kind, c.status, c.spam, c.trashed_at, c.created_at,
        c.last_message_at, c.closed_at, c.rating, c.rating_comment, c.rated_at, c.feedback, c.fields, c.page_url, c.page_title,
-       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.client_info, c.client_info_at
+       c.latest_page_url, c.latest_page_title, c.latest_page_at, c.split_from_id, c.split_at, c.client_info, c.client_info_at
 FROM conversations c
 JOIN inboxes i ON i.workspace_id = c.workspace_id AND i.id = c.inbox_id
 WHERE c.workspace_id = $1 AND c.contact_id = $2 AND NOT i.personal AND c.draft_of IS NULL
@@ -464,6 +464,8 @@ type ListExportedConversationsRow struct {
 	LatestPageUrl   *string
 	LatestPageTitle *string
 	LatestPageAt    *time.Time
+	SplitFromID     *uuid.UUID
+	SplitAt         *time.Time
 	ClientInfo      []byte
 	ClientInfoAt    *time.Time
 }
@@ -506,6 +508,8 @@ func (q *Queries) ListExportedConversations(ctx context.Context, arg ListExporte
 			&i.LatestPageUrl,
 			&i.LatestPageTitle,
 			&i.LatestPageAt,
+			&i.SplitFromID,
+			&i.SplitAt,
 			&i.ClientInfo,
 			&i.ClientInfoAt,
 		); err != nil {

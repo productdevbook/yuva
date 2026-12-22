@@ -122,6 +122,23 @@ FROM p WHERE r.workspace_id = @workspace_id AND r.conversation_id = @source_id;
 DELETE FROM contact_reads r
 WHERE r.workspace_id = @workspace_id AND r.conversation_id = @source_id AND r.last_read_message_id = ANY(@message_ids::uuid[]);
 
+-- The latest page goes with the message that brought it, the first one from the contact since it was
+-- set; the original then goes back to the page it started on.
+-- name: MoveSplitLatestPage :exec
+UPDATE conversations c SET
+    latest_page_url = CASE WHEN c.id = s.id THEN s.page_url ELSE s.latest_page_url END,
+    latest_page_title = CASE WHEN c.id = s.id THEN s.page_title ELSE s.latest_page_title END,
+    latest_page_at = CASE WHEN c.id <> s.id THEN s.latest_page_at WHEN s.page_url IS NOT NULL THEN s.created_at END
+FROM conversations s
+WHERE c.workspace_id = @workspace_id AND c.id IN (@source_id::uuid, @target_id::uuid)
+  AND s.workspace_id = @workspace_id AND s.id = @source_id::uuid AND s.latest_page_at IS NOT NULL
+  AND @target_id::uuid = (
+      SELECT m.conversation_id FROM messages m
+      WHERE m.workspace_id = @workspace_id AND m.conversation_id IN (@source_id::uuid, @target_id::uuid)
+        AND m.kind = 'message' AND m.direction = 'in' AND m.created_at >= s.latest_page_at
+      ORDER BY m.created_at, m.id
+      LIMIT 1);
+
 -- name: MarkConversationSplit :one
 UPDATE conversations c SET split_at = @now::timestamptz, updated_at = @now::timestamptz,
     last_message_at = (SELECT max(m.created_at) FROM messages m
