@@ -289,6 +289,12 @@ INSERT INTO inbox_mail_optouts (workspace_id, inbox_id, contact_id, source, crea
 VALUES (@workspace_id, @inbox_id, @contact_id, @source, @now)
 ON CONFLICT (workspace_id, inbox_id, contact_id) DO NOTHING;
 
+-- name: CopyInboxMailOptOuts :exec
+INSERT INTO inbox_mail_optouts (workspace_id, inbox_id, contact_id, source, created_at)
+SELECT o.workspace_id, o.inbox_id, @to_contact, o.source, o.created_at FROM inbox_mail_optouts o
+WHERE o.workspace_id = @workspace_id AND o.contact_id = @from_contact
+ON CONFLICT (workspace_id, inbox_id, contact_id) DO NOTHING;
+
 -- name: IsInboxMailOptedOut :one
 SELECT EXISTS (
     SELECT 1 FROM inbox_mail_optouts WHERE workspace_id = @workspace_id AND inbox_id = @inbox_id AND contact_id = @contact_id
