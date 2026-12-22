@@ -220,7 +220,7 @@ func TestContactExportColumnsAndCells(t *testing.T) {
 
 	e := exportContacts(t, tm.owner, "")
 	want := []string{"id", "name", "emails", "external_ids", "inboxes", "locale", "blocked", "created_at", "last_seen_at", "conversations", "open_conversations",
-		"lists", "field_vip", "field_tier", "attr_Zone", "attr_none", "attr_note", "attr_seats", "attr_tags", "other_attributes"}
+		"lists", "tags", "field_vip", "field_tier", "attr_Zone", "attr_none", "attr_note", "attr_seats", "attr_tags", "other_attributes"}
 	if !slices.Equal(e.header, want) {
 		t.Fatalf("header %v, want %v", e.header, want)
 	}

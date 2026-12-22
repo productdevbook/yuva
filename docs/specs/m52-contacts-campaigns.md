@@ -55,7 +55,7 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 - [Exists] `GET /v1/contacts/export` (`exportContacts`), `text/csv`, streamed, newest first. Parameters: those of
   `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`, `attribute.<key>`, `blocked`,
-  `undeliverable`, `tag_id` once tags land) and `id` (repeatable, at most 100: the selected people).
+  `undeliverable`, `tag_id`) and `id` (repeatable, at most 100: the selected people).
   No `sort`, `cursor` or `limit`. File `contacts-YYYY-MM-DD.csv`.
   - As built: the day is UTC. An `id` of another workspace or of no contact is left out, not an error. More than
     100 is `400 validation_failed`, "at most 100 id".
@@ -64,7 +64,7 @@ Tags: [New], [Change] (with the reason), [Exists].
   "of all matching" would be wrong.
 - [Exists] Columns: `id`, `name`, `emails` (space separated), `external_ids` (`<inbox name>:<id>`, `; ` separated),
   `inboxes`, `locale`, `blocked`, `created_at`, `last_seen_at`, `conversations`, `open_conversations`, `lists`
-  (names; column absent without `lists:read`), `tags` (names, `; `, once tags land), `field_<key>` per contact
+  (names; column absent without `lists:read`), `tags` (names, `; `), `field_<key>` per contact
   custom field in field order, `attr_<key>` per other attribute key in the set (sorted, at most 200), and
   `other_attributes` (JSON of the keys past 200). Times RFC 3339 UTC. Headers are stable English.
   `inboxes`, counts and `external_ids` cover only what the caller sees.
@@ -128,35 +128,43 @@ Tags: [New], [Change] (with the reason), [Exists].
     lose the storage key and leave the file. The retention job deletes rows without a contact.
   - Redaction and deleting a conversation for good also delete the exports of everyone else who wrote in it, since
     `participations.json` holds their messages. Moving to the trash deletes nothing.
-  - `contact.json` has no tags until section 5 is built (#344 adds them).
   - Forwards to other people and drafts are left out too; the manifest counts the forwards. Message text is copied as
     written, so an address quoted inside it stays.
   - The job runs on the import queue, not the default one, so a long export does not hold up mail.
 
 ## 5. Tags on people
 
-- [New] Workspace-wide contact tags, separate from conversation labels (labels describe one conversation and
+- [Exists] Workspace-wide contact tags, separate from conversation labels (labels describe one conversation and
   drive SLA and routing; merging the two would change both).
-- [New] `ContactTag` `{id, name (1-64, unique ignoring case), color (#rrggbb, default #6b7280), created_at}`.
+- [Exists] `ContactTag` `{id, name (1-64, unique ignoring case), color (#rrggbb, default #6b7280), created_at}`.
   `GET /v1/contact-tags` (`contacts:read`, all members), `POST`, `PATCH /v1/contact-tags/{id}`, `DELETE`
   (owners, admins and keys with `contacts:write`; agents `403 forbidden`). At most 200 per workspace.
-- [New] Errors: `409 tag_taken` "another tag has this name"; `409 limit_reached` "a workspace has at most 200
+- [Exists] Errors: `409 tag_taken` "another tag has this name"; `409 limit_reached` "a workspace has at most 200
   tags"; `404 not_found` "no such tag".
-- [New] `Contact.tag_ids` (always present, webhooks and events included). `ContactCreate`/`ContactUpdate.tag_ids`
+- [Exists] `Contact.tag_ids` (always present, webhooks and events included). `ContactCreate`/`ContactUpdate.tag_ids`
   replaces them; an unknown id is `400 validation_failed` "tag_ids names a tag that does not exist"; over 20 is
   `400 validation_failed` "a contact has at most 20 tags".
-- [New] `POST /v1/contacts/tags` `{contact_ids (1-100), add?: [], remove?: []}` → `{changed, failed: [{contact_id,
+- [Exists] `POST /v1/contacts/tags` `{contact_ids (1-100), add?: [], remove?: []}` → `{changed, failed: [{contact_id,
   code, detail}]}`; per contact its own transaction; a hidden or foreign contact is `not_found`, one that would
   pass 20 is `limit_reached`. Both lists empty or sharing an id: `400 validation_failed`. Scope `contacts:write`;
   agents for visible contacts. Idempotency-Key as usual.
-- [New] `tag_id` (repeatable, at most 10, all must match) on the contacts list, counts, export, contact views and
+  - As built: `add` takes at most 20 tags and `remove` 200. The details are "add or remove must name a tag", "add and
+    remove name the same tag" and "add names a tag that does not exist" (or "remove names …"). A contact over 20 after
+    a merge can still lose tags. A tag deleted while the request runs puts the contacts left in `failed` with
+    `validation_failed`.
+- [Exists] `tag_id` (repeatable, at most 10, all must match) on the contacts list, counts, export, contact views and
   MCP `search_contacts`. MCP: `list_contact_tags`, `tag_contacts`; `create_contact`/`update_contact` take `tag_ids`.
-- [New] Events: `contact.updated` for each contact whose tags changed (realtime and webhook). Deleting a tag
+  - As built: more than 10 is `400 validation_failed`, "at most 10 tag_id"; a tag that does not exist matches nobody. A
+    view keeps several separated by commas and refuses an unknown one with "no such tag". The MCP argument is `tag_ids`.
+- [Exists] Events: `contact.updated` for each contact whose tags changed (realtime and webhook). Deleting a tag
   removes assignments without events, drops it from saved views (as labels) and leaves audience rules and
   automation actions naming it to report it (below). Creating and deleting a tag is audited
   (`contact_tag.created`, `contact_tag.deleted`, detail `name`; target type `contact_tag`).
-- [New] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
-- [New] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
+  - As built: a view of several tags loses only the deleted one. Webhooks have their own contact schema
+    (`WebhookContact`), which got `tag_ids` too. The audience and automation parts come with Y-345 and Y-348.
+- [Exists] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
+  - As built: a visitor's tags also move when an identity token merges them into a known contact.
+- [Exists] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
   both FK cascade.
 - [New] Automation actions `add_contact_tags`, `remove_contact_tags` (`tag_ids`, 1-20) on the conversation's
   contact, for workspace and inbox rules and shared mail filters, not personal mailbox filters

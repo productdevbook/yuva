@@ -3,7 +3,7 @@
 A contact is a person who wrote to you, chatted, or was added by your app or a file. The panel's Contacts
 section lists them, and everything it does is open to the API under `/v1/contacts`. This guide covers finding
 contacts, duplicates and merging, a contact's timeline, saved contact views, importing contacts from and
-exporting them to a CSV file, and exporting everything held about one person. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
+exporting them to a CSV file, exporting everything held about one person, and tags. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
 [Mailing lists](lists.md).
 
 ## 1. Find contacts
@@ -13,7 +13,8 @@ searches names, e-mail addresses and external ids; `kind` is `known` (an e-mail 
 `visitor` (neither); `has_open` keeps contacts with or without an open conversation you can see; `inbox_id`
 and `product_inbox_id` keep the contacts of one inbox or of a product; `blocked` keeps blocked contacts (`true`)
 or the others (`false`); `undeliverable` keeps contacts with or without an address that must not be mailed,
-because it bounced, complained or was suppressed by hand. It needs `contacts:read`. With
+because it bounced, complained or was suppressed by hand; `tag_id` keeps the contacts that carry a
+[tag](#9-tags), and repeated up to 10 times those that carry all of them. It needs `contacts:read`. With
 `lists:read` each contact also carries `list_ids`, the lists it is on. Every contact has `online`, true when a
 connection of the contact to the live chat was seen in the last 75 seconds, the same rule as
 `GET /v1/contacts/{contactId}/presence`.
@@ -43,7 +44,7 @@ with `incomplete: true`.
 
 `POST /v1/contacts/{contactId}/merge` merges another contact into this one (`contacts:write`). The contact in the
 path keeps its id and gains the other's e-mail addresses, external ids, attributes (its own value wins on a
-key both have), name and locale when it has none, and every conversation. By default the contact you keep wins;
+key both have), tags, name and locale when it has none, and every conversation. By default the contact you keep wins;
 `prefer` lists what takes the other contact's value instead: `name`, `locale` or `attributes.<key>`, each only
 when the other has a value. The other contact is deleted, and identity tokens and inbound mail for its
 addresses find the kept one. A list subscription belongs to one address, so a person on the same list under two
@@ -76,7 +77,7 @@ access. `kinds` (comma-separated) keeps only the ones you name.
 
 [Saved views](headless.md#saved-views) hold either conversation or contact filters. Give `object: "contact"` when
 you create one: its `filters` are those of `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`,
-`product_inbox_id`, `blocked`, `undeliverable`, `sort` and `attribute.<key>`), checked the same way. `object` is set when you create a view
+`product_inbox_id`, `blocked`, `undeliverable`, `tag_id` (several separated by commas), `sort` and `attribute.<key>`), checked the same way. `object` is set when you create a view
 and never changes, and `GET /v1/views` lists views of one `object` at a time. A member keeps up to 50 personal
 views of each object, the workspace 50 and each team 50. Writing a contact view needs `contacts:read`.
 
@@ -121,7 +122,7 @@ newly matches a [triggered e-mail](broadcasts.md#8-triggered-e-mails) starts it 
 
 `GET /v1/contacts/export` downloads every contact that matches as one CSV file, `contacts-YYYY-MM-DD.csv`, newest
 first. It takes the filters of `GET /v1/contacts` (`q`, `kind`, `has_open`, `inbox_id`, `product_inbox_id`,
-`blocked`, `undeliverable` and `attribute.<key>`), and `id`, repeated up to 100 times, for only the contacts you
+`blocked`, `undeliverable`, `tag_id` and `attribute.<key>`), and `id`, repeated up to 100 times, for only the contacts you
 name. There is no `sort`, `cursor` or `limit`.
 
 ```bash
@@ -138,6 +139,7 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 | `created_at`, `last_seen_at` | RFC 3339 in UTC; `last_seen_at` is empty when never active. |
 | `conversations`, `open_conversations` | Counts, spam left out. |
 | `lists` | The names of the lists the contact is on. Only with `lists:read`. |
+| `tags` | The names of the contact's tags, separated by `; `. |
 | `field_<key>` | One column for each [contact custom field](custom-fields.md#3-contacts), in field order. |
 | `attr_<key>` | One column for each other attribute the exported contacts have, sorted, up to 200. |
 | `other_attributes` | Attributes without a column of their own, as a JSON object. |
@@ -168,7 +170,7 @@ The answer is `202` with the export's `id` and `status`: `queued`, `running`, `d
 | File | Holds |
 |---|---|
 | `manifest.json` | When it was made, the options, how many of each thing, and what was left out and why. |
-| `contact.json` | Name, addresses, external ids, attributes, language, device, whether blocked. |
+| `contact.json` | Name, addresses, external ids, attributes, tags, language, device, whether blocked. |
 | `conversations/<id>.json` | One file for each conversation, spam and trash included: subject, inbox, status, times, rating, feedback, custom fields and messages. |
 | `attachments/<message id>/<name>` | The files of those messages, unless `include_attachments` is `false`. |
 | `participations.json` | Messages this person wrote in other people's conversations. |
@@ -190,3 +192,36 @@ is `409 export_not_ready`. An archive over 2 GiB fails with `error` `too_large`;
 Owners, admins and keys not limited to inboxes may do this, with `contacts:read` and `conversations:read`; agents get
 `403 forbidden`. The [audit log](operations.md#audit-log) records `contact.data_export_created` and, for each download,
 `contact.data_downloaded`. Assistants cannot do it through [MCP](mcp.md).
+
+## 9. Tags
+
+Tags describe people, for example `vip` or `partner`. They belong to the whole workspace and are separate from
+conversation labels, which describe one conversation. Contacts never see them.
+
+| Call | Does |
+|---|---|
+| `GET /v1/contact-tags` | Every tag by name: `id`, `name`, `color`, `created_at` (`contacts:read`). |
+| `POST /v1/contact-tags` | Create one from `name` (up to 64 characters) and an optional `color` (`#rrggbb`). |
+| `PATCH /v1/contact-tags/{tagId}` | Rename or recolour it. Contacts and views keep it. |
+| `DELETE /v1/contact-tags/{tagId}` | Delete it, take it off every contact and out of every saved view. |
+
+Creating, changing and deleting tags is for owners, admins and keys with `contacts:write`; agents get `403 forbidden`.
+Names are unique whatever their case (`409 tag_taken`), and a workspace has at most 200 (`409 limit_reached`). The
+[audit log](operations.md#audit-log) records `contact_tag.created` and `contact_tag.deleted` with the name.
+
+Every contact carries `tag_ids`, in [webhooks](webhooks.md) too. Everyone who may change a contact may tag it, agents
+included. `tag_ids` on `POST /v1/contacts` and `PATCH /v1/contacts/{contactId}` replaces the contact's tags, at most 20.
+To add or remove tags on 1 to 100 contacts and keep the others they have:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"contact_ids": ["'$CONTACT_ID'"], "add": ["'$TAG_ID'"], "remove": []}' \
+  "https://yuva.example.com/v1/contacts/tags"
+```
+
+The answer has `changed`, how many contacts changed, and `failed`, a list of `contact_id`, `code` and `detail`: `not_found`
+for a contact you do not see, `limit_reached` for one that would pass 20 tags. The others are written. Naming a tag
+that does not exist, or the same tag in `add` and `remove`, is `400 validation_failed` and changes nothing.
+
+Each contact whose tags change sends `contact.updated`; deleting a tag does not. Merging two contacts keeps the tags
+of both, even over 20. Assistants use `list_contact_tags` and `tag_contacts` through [MCP](mcp.md).

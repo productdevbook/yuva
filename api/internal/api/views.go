@@ -153,7 +153,9 @@ func cleanViewFilters(in map[string]string, object string) (map[string]string, e
 		case !names[k]:
 			return nil, errViewFilter(k, k+" is not a parameter of the "+list+" list")
 		}
-		if strings.HasSuffix(k, "_id") {
+		if k == contactTagParam {
+			v = canonicalTagFilter(v)
+		} else if strings.HasSuffix(k, "_id") {
 			if id, err := uuid.Parse(strings.TrimSpace(v)); err == nil {
 				v = id.String()
 			}
@@ -201,6 +203,10 @@ func (s *Server) contactViewFilter(ctx context.Context, q *store.Queries, p prin
 			attrs[key] = []string{v}
 			continue
 		}
+		if k == contactTagParam {
+			vals[k] = strings.Split(v, contactTagsSeparator)
+			continue
+		}
 		vals.Set(k, v)
 	}
 	prm, err := bindContactParams(vals)
@@ -220,7 +226,7 @@ func (s *Server) contactViewFilter(ctx context.Context, q *store.Queries, p prin
 	return arg, err
 }
 
-// checkViewFilters cleans and parses filters for the writer, holding the labels, teams and fields
+// checkViewFilters cleans and parses filters for the writer, holding the labels, teams, tags and fields
 // they name until the transaction ends, so that a deletion strips them either before or after.
 func (s *Server) checkViewFilters(ctx context.Context, q *store.Queries, p principal, in map[string]string, object string) ([]byte, error) {
 	filters, err := cleanViewFilters(in, object)
@@ -228,8 +234,18 @@ func (s *Server) checkViewFilters(ctx context.Context, q *store.Queries, p princ
 		return nil, err
 	}
 	if object == viewContact {
-		if _, err := s.contactViewFilter(ctx, q, p, filters); err != nil {
+		arg, err := s.contactViewFilter(ctx, q, p, filters)
+		if err != nil {
 			return nil, err
+		}
+		if len(arg.TagIds) > 0 {
+			found, err := q.LockContactTags(ctx, store.LockContactTagsParams{WorkspaceID: p.workspaceID, Ids: arg.TagIds})
+			if err != nil {
+				return nil, err
+			}
+			if len(found) != len(arg.TagIds) {
+				return nil, errViewFilter(contactTagParam, "no such tag")
+			}
 		}
 		return mustJSON(filters), nil
 	}

@@ -804,7 +804,7 @@ scoped API keys, and every key-authored message names its bot.
 | `drafts:send` | send a draft (`POST /v1/messages/{id}/send`), together with `messages:write` |
 | `notes:write` | notes |
 | `contacts:read` | list, look up and get contacts, presence |
-| `contacts:write` | create, update, delete and merge contacts |
+| `contacts:write` | create, update, tag, delete and merge contacts |
 | `inboxes:read` | workspace, members, inboxes, inbox members, channels |
 | `inboxes:manage` | create, update and delete inboxes and channels, inbox access, secret and key rotation |
 | `labels:write` | create, update and delete labels |
@@ -1256,7 +1256,8 @@ writes that only owners and admins may make through `/v1` are listed only to the
   the owner's address.
 - **Team, contacts, conversations.** `list_members` (`ListMembers`: id, name, role; addresses only to
   owners and admins), so `assign` has ids. `search_contacts` (`ListContacts`), `create_contact`,
-  `update_contact` (names and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_notes`,
+  `update_contact` (names, tags and attributes, by key with `set_attributes`; `contacts:write`), `list_contact_tags`
+  and `tag_contacts` (tag definitions have no tool), `list_contact_notes`,
   `add_contact_note`, `list_contact_subscriptions`. `start_conversation` (`CreateConversation`): the
   first outgoing message is a draft unless the caller may deliver and `send: true` is given.
   `list_drafts` (`ListDrafts`) lists drafts waiting for review. `create_label`, `create_canned_reply`,
@@ -3450,6 +3451,16 @@ have an open conversation, with search over names, addresses and external ids.
   under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
   the contact; `attributes` still replaces the whole object, and the two are never sent together.
   Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
+- Contact tags (`contact_tags`, `contact_tag_assignments`) are the workspace's own and separate from
+  conversation labels, which drive SLA policies and routing. `/v1/contact-tags` lists them for every member with
+  `contacts:read`; owners, admins and keys with `contacts:write` define them (at most 200, names unique ignoring
+  case), and whoever may change a contact may tag it, agents included. `Contact.tag_ids` is on every contact in the
+  API, events and webhooks, never on `/client/v1`. `tag_ids` on create and update replaces the set (at most 20);
+  `POST /v1/contacts/tags` adds and removes on 1 to 100 contacts, one transaction each under the contact's row lock,
+  and lists the refused ones. Each contact whose set changes sends `contact.updated`. A merge, also of a visitor
+  into an identified contact, keeps the union, even over 20; removing still works there. Deleting a tag cascades
+  to the assignments without events and takes the tag out of contact views: writers hold the tag's row, so the
+  deletion comes before or after them, never between.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only
@@ -3463,7 +3474,8 @@ have an open conversation, with search over names, addresses and external ids.
   `search_contacts` by `attributes @>`; plan and country are host attributes, Yuva stores no country of its
   own, and there is still no company object: the panel groups by `attributes.company`.
   `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
-  `Contact.undeliverable`) filter the same four.
+  `Contact.undeliverable`) filter the same four, and so does `tag_id` (repeatable, at most 10, all must match;
+  comma-separated in a view).
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
@@ -5721,7 +5733,7 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
+  `started: true`), `contact_tag.created` and `contact_tag.deleted` (`name`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
   `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
@@ -5791,7 +5803,7 @@ they belong to no channel. (#136, migration 00095)
   only, with `contacts:read` and `conversations:read`; not in MCP. Left out: other people's and members'
   address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
   `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
-  copied as written. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
+  copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
   file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
   transaction; workspace deletion deletes all. The row is the export's right to exist: a job that

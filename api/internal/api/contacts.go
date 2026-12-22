@@ -95,6 +95,14 @@ func (s *Server) contactBodies(ctx context.Context, q *store.Queries, workspaceI
 	for _, x := range inboxes {
 		byInbox[x.ContactID] = append(byInbox[x.ContactID], oas.ContactInbox{Id: x.InboxID, Name: x.Name})
 	}
+	tags, err := q.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: workspaceID, ContactIds: ids})
+	if err != nil {
+		return nil, err
+	}
+	byTag := map[uuid.UUID][]uuid.UUID{}
+	for _, x := range tags {
+		byTag[x.ContactID] = append(byTag[x.ContactID], x.TagID)
+	}
 	infos, err := q.ListContactClientInfo(ctx, store.ListContactClientInfoParams{WorkspaceID: workspaceID, ContactIds: ids})
 	if err != nil {
 		return nil, err
@@ -112,7 +120,10 @@ func (s *Server) contactBodies(ctx context.Context, q *store.Queries, workspaceI
 		c := oas.Contact{
 			Id: r.ID, Name: r.Name, Blocked: r.Blocked, CreatedAt: r.CreatedAt, UpdatedAt: r.UpdatedAt,
 			Emails: byEmail[r.ID], ExternalIds: byExternal[r.ID], Attributes: oas.Attributes{},
-			Undeliverable: byUndeliverable[r.ID], Locale: r.Locale,
+			Undeliverable: byUndeliverable[r.ID], Locale: r.Locale, TagIds: byTag[r.ID],
+		}
+		if c.TagIds == nil {
+			c.TagIds = []uuid.UUID{}
 		}
 		if c.Undeliverable == nil {
 			c.Undeliverable = []oas.UndeliverableEmail{}
@@ -535,6 +546,10 @@ func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principa
 	if err != nil {
 		return none, err
 	}
+	tags, err := contactTagFilter(prm.TagId)
+	if err != nil {
+		return none, err
+	}
 	var viewer *uuid.UUID
 	if !p.seesAllInboxes() {
 		id := p.viewerID()
@@ -543,7 +558,7 @@ func (s *Server) contactFilter(ctx context.Context, q *store.Queries, p principa
 	return store.ListContactsParams{
 		WorkspaceID: p.workspaceID, ViewerID: viewer, Q: text, Prefix: prefixQuery(text), Kind: (*string)(prm.Kind), HasOpen: prm.HasOpen,
 		InboxID: prm.InboxId, InboxIds: productInboxes, PersonalViewerID: p.viewerID(), CreatorID: p.sightCreator(), Attributes: attributes,
-		Blocked: prm.Blocked, Undeliverable: prm.Undeliverable,
+		Blocked: prm.Blocked, Undeliverable: prm.Undeliverable, TagIds: tags,
 	}, nil
 }
 
@@ -642,7 +657,7 @@ func listItemOf(c oas.Contact, online bool) oas.ContactListItem {
 	return oas.ContactListItem{
 		Activity: c.Activity, Attributes: c.Attributes, Blocked: c.Blocked, ClientInfo: c.ClientInfo, ClientInfoAt: c.ClientInfoAt,
 		CreatedAt: c.CreatedAt, Emails: c.Emails, ExternalIds: c.ExternalIds, Id: c.Id, Inboxes: c.Inboxes, ListIds: c.ListIds,
-		Locale: c.Locale, Name: c.Name, Online: online, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
+		Locale: c.Locale, Name: c.Name, Online: online, TagIds: c.TagIds, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
 	}
 }
 
@@ -650,14 +665,14 @@ func contactOfListItem(c oas.ContactListItem) oas.Contact {
 	return oas.Contact{
 		Activity: c.Activity, Attributes: c.Attributes, Blocked: c.Blocked, ClientInfo: c.ClientInfo, ClientInfoAt: c.ClientInfoAt,
 		CreatedAt: c.CreatedAt, Emails: c.Emails, ExternalIds: c.ExternalIds, Id: c.Id, Inboxes: c.Inboxes, ListIds: c.ListIds,
-		Locale: c.Locale, Name: c.Name, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
+		Locale: c.Locale, Name: c.Name, TagIds: c.TagIds, Undeliverable: c.Undeliverable, UpdatedAt: c.UpdatedAt,
 	}
 }
 
 func (s *Server) GetContactCounts(ctx context.Context, req oas.GetContactCountsRequestObject) (oas.GetContactCountsResponseObject, error) {
 	p := principalFrom(ctx)
 	prm := oas.ListContactsParams{Q: req.Params.Q, InboxId: req.Params.InboxId, ProductInboxId: req.Params.ProductInboxId,
-		Blocked: req.Params.Blocked, Undeliverable: req.Params.Undeliverable}
+		Blocked: req.Params.Blocked, Undeliverable: req.Params.Undeliverable, TagId: req.Params.TagId}
 	arg, err := s.contactFilter(ctx, s.st.Queries, p, prm, attributeFilterPairs(ctx))
 	if err != nil {
 		return nil, plainParamError(err)
@@ -819,6 +834,10 @@ func (s *Server) CreateContact(ctx context.Context, req oas.CreateContactRequest
 		}
 	}
 	in.blocked = b.Blocked != nil && *b.Blocked
+	tags, err := contactTagIDs(b.TagIds)
+	if err != nil {
+		return nil, err
+	}
 	var out oas.Contact
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		if err := limitAgentKeys(ctx, q, p, nil, &in, true, true); err != nil {
@@ -829,6 +848,11 @@ func (s *Server) CreateContact(ctx context.Context, req oas.CreateContactRequest
 		})
 		if err != nil {
 			return err
+		}
+		if len(tags) > 0 {
+			if err := setContactTags(ctx, q, p.workspaceID, r.ID, tags); err != nil {
+				return err
+			}
 		}
 		if err := s.writeContactKeys(ctx, q, events, p.workspaceID, r.ID, in, true, true, !boolOr(b.SkipTriggers, false)); err != nil {
 			return err
@@ -953,6 +977,15 @@ func (s *Server) UpdateContact(ctx context.Context, req oas.UpdateContactRequest
 		}
 		if err := limitAgentKeys(ctx, q, p, &cur.ID, &in, b.Emails != nil, b.ExternalIds != nil); err != nil {
 			return err
+		}
+		if b.TagIds != nil {
+			tags, err := contactTagIDs(b.TagIds)
+			if err != nil {
+				return err
+			}
+			if err := setContactTags(ctx, q, p.workspaceID, cur.ID, tags); err != nil {
+				return err
+			}
 		}
 		if b.ClearUndeliverable != nil {
 			addrs, err := contactEmails(*b.ClearUndeliverable)
@@ -1181,6 +1214,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 			events.conversation(realtime.ConversationUpdated, c, body)
 		}
 		if err := moveDiscussions(ctx, q, p.workspaceID, from, to); err != nil {
+			return err
+		}
+		if _, err := q.CopyContactTags(ctx, store.CopyContactTagsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
 			return err
 		}
 		if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {

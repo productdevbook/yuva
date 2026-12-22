@@ -1219,6 +1219,8 @@ const (
 	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
+	AuditContactTagCreated                       AuditAction = "contact_tag.created"
+	AuditContactTagDeleted                       AuditAction = "contact_tag.deleted"
 	AuditContactsExported                        AuditAction = "contacts.exported"
 	AuditConversationDeleted                     AuditAction = "conversation.deleted"
 	AuditConversationMerged                      AuditAction = "conversation.merged"
@@ -1350,6 +1352,10 @@ func (e AuditAction) Valid() bool {
 	case AuditContactDeleted:
 		return true
 	case AuditContactMerged:
+		return true
+	case AuditContactTagCreated:
+		return true
+	case AuditContactTagDeleted:
 		return true
 	case AuditContactsExported:
 		return true
@@ -1538,6 +1544,7 @@ const (
 	AuditTargetBroadcast        AuditTargetType = "broadcast"
 	AuditTargetChannel          AuditTargetType = "channel"
 	AuditTargetContact          AuditTargetType = "contact"
+	AuditTargetContactTag       AuditTargetType = "contact_tag"
 	AuditTargetContacts         AuditTargetType = "contacts"
 	AuditTargetConversation     AuditTargetType = "conversation"
 	AuditTargetConversations    AuditTargetType = "conversations"
@@ -1574,6 +1581,8 @@ func (e AuditTargetType) Valid() bool {
 	case AuditTargetChannel:
 		return true
 	case AuditTargetContact:
+		return true
+	case AuditTargetContactTag:
 		return true
 	case AuditTargetContacts:
 		return true
@@ -11367,7 +11376,7 @@ type ApiKeyList struct {
 //	    members their own. Never implied: a key made without naming its scopes does not hold it.
 //	  - `notes:write`: notes.
 //	  - `contacts:read`: list, look up and get contacts, presence.
-//	  - `contacts:write`: create, update, delete and merge contacts.
+//	  - `contacts:write`: create, update, tag, delete and merge contacts.
 //	  - `inboxes:read`: workspace, members, inboxes, inbox members, channels, teams.
 //	  - `inboxes:manage`: create, update and delete inboxes and channels, inbox access, teams,
 //	    their members and inboxes, secret and key rotation.
@@ -11826,6 +11835,7 @@ type Attributes map[string]interface{}
 //   - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 //     contacts the file holds, and `filters`, the names of the parameters used, never their
 //     values. The target is the workspace.
+//   - `contact_tag.created`, `contact_tag.deleted`: `name`.
 //   - `list.consent_exported`: `name`, `format`, `started`.
 //   - `analytics_export.created`: `property_id`, `kind`, `format`.
 //   - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -11992,6 +12002,7 @@ type AuditEntry struct {
 	// - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 	//   contacts the file holds, and `filters`, the names of the parameters used, never their
 	//   values. The target is the workspace.
+	// - `contact_tag.created`, `contact_tag.deleted`: `name`.
 	// - `list.consent_exported`: `name`, `format`, `started`.
 	// - `analytics_export.created`: `property_id`, `kind`, `format`.
 	// - `workspace.retention_changed`: `from`, `to` (days; `null` keeps everything).
@@ -16164,6 +16175,9 @@ type Contact struct {
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Name   string       `json:"name"`
 
+	// TagIds The contact's tags (`GET /v1/contact-tags`), sorted by name.
+	TagIds []uuid.UUID `json:"tag_ids"`
+
 	// Undeliverable The contact's addresses that must not be mailed.
 	Undeliverable []UndeliverableEmail `json:"undeliverable"`
 	UpdatedAt     time.Time            `json:"updated_at"`
@@ -16218,6 +16232,10 @@ type ContactCreate struct {
 	// condition (`attribute_changed`). For a host backend that copies in users the product
 	// already had.
 	SkipTriggers *bool `json:"skip_triggers,omitempty"`
+
+	// TagIds The contact's tags. An id that is not a tag, or more than 20, answers
+	// `400 validation_failed`.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
 }
 
 // ContactDataExport defines model for ContactDataExport.
@@ -16401,6 +16419,9 @@ type ContactListItem struct {
 
 	// Online A `/client/v1/realtime` connection of the contact was seen in the last 75 seconds, as in `ContactPresence`.
 	Online bool `json:"online"`
+
+	// TagIds The contact's tags (`GET /v1/contact-tags`), sorted by name.
+	TagIds []uuid.UUID `json:"tag_ids"`
 
 	// Undeliverable The contact's addresses that must not be mailed.
 	Undeliverable []UndeliverableEmail `json:"undeliverable"`
@@ -16586,6 +16607,57 @@ type ContactSummary struct {
 	} `json:"ratings"`
 }
 
+// ContactTag defines model for ContactTag.
+type ContactTag struct {
+	Color     string    `json:"color"`
+	CreatedAt time.Time `json:"created_at"`
+	Id        uuid.UUID `json:"id"`
+	Name      string    `json:"name"`
+}
+
+// ContactTagCreate defines model for ContactTagCreate.
+type ContactTagCreate struct {
+	// Color Defaults to `#6b7280`.
+	Color *string `json:"color,omitempty"`
+	Name  string  `json:"name"`
+}
+
+// ContactTagList defines model for ContactTagList.
+type ContactTagList struct {
+	Items []ContactTag `json:"items"`
+}
+
+// ContactTagUpdate defines model for ContactTagUpdate.
+type ContactTagUpdate struct {
+	Color *string `json:"color,omitempty"`
+	Name  *string `json:"name,omitempty"`
+}
+
+// ContactTagging defines model for ContactTagging.
+type ContactTagging struct {
+	// Add Tags to add.
+	Add        *[]uuid.UUID `json:"add,omitempty"`
+	ContactIds []uuid.UUID  `json:"contact_ids"`
+
+	// Remove Tags to take off.
+	Remove *[]uuid.UUID `json:"remove,omitempty"`
+}
+
+// ContactTaggingFailure defines model for ContactTaggingFailure.
+type ContactTaggingFailure struct {
+	// Code `not_found` or `limit_reached`; `validation_failed` when a tag to add was deleted meanwhile.
+	Code      string    `json:"code"`
+	ContactId uuid.UUID `json:"contact_id"`
+	Detail    string    `json:"detail"`
+}
+
+// ContactTaggingResult defines model for ContactTaggingResult.
+type ContactTaggingResult struct {
+	// Changed How many contacts had their tags changed.
+	Changed int32                   `json:"changed"`
+	Failed  []ContactTaggingFailure `json:"failed"`
+}
+
 // ContactTimelineItem defines model for ContactTimelineItem.
 type ContactTimelineItem struct {
 	At time.Time `json:"at"`
@@ -16660,6 +16732,10 @@ type ContactUpdate struct {
 	// contact's first in their inbox (`contact_identified`) nor attributes that newly match a
 	// condition (`attribute_changed`).
 	SkipTriggers *bool `json:"skip_triggers,omitempty"`
+
+	// TagIds Replaces the contact's tags. An id that is not a tag, or more than 20, answers
+	// `400 validation_failed`. `POST /v1/contacts/tags` adds and removes single ones.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
 }
 
 // ContactUpdatedEvent A contact changed.
@@ -26524,7 +26600,7 @@ type SavedView struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
 	Name    string           `json:"name"`
@@ -26552,7 +26628,7 @@ type SavedViewCreate struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
 
@@ -26573,7 +26649,7 @@ type SavedViewCreate struct {
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 // or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 // are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-// deleted label, team or conversation field drops out of every view's filters.
+// deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
 // SavedViewList defines model for SavedViewList.
@@ -26596,7 +26672,7 @@ type SavedViewUpdate struct {
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
 	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
 	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
-	// deleted label, team or conversation field drops out of every view's filters.
+	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
 	Position *int32            `json:"position,omitempty"`
@@ -29312,6 +29388,9 @@ type WebhookContact struct {
 	// When false, the app is closed or in the background: a push notification is the way to
 	// reach them.
 	Online bool `json:"online"`
+
+	// TagIds The contact's tags (`GET /v1/contact-tags`).
+	TagIds []uuid.UUID `json:"tag_ids"`
 }
 
 // WebhookContactData defines model for WebhookContactData.
@@ -30057,6 +30136,12 @@ type ContactDataExportId = uuid.UUID
 
 // ContactId defines model for ContactId.
 type ContactId = uuid.UUID
+
+// ContactTagFilter defines model for ContactTagFilter.
+type ContactTagFilter = []uuid.UUID
+
+// ContactTagId defines model for ContactTagId.
+type ContactTagId = uuid.UUID
 
 // ContactUndeliverable defines model for ContactUndeliverable.
 type ContactUndeliverable = bool
@@ -31595,6 +31680,33 @@ type StartContactImportParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListContactTagsParams defines parameters for ListContactTags.
+type ListContactTagsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateContactTagParams defines parameters for CreateContactTag.
+type CreateContactTagParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteContactTagParams defines parameters for DeleteContactTag.
+type DeleteContactTagParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateContactTagParams defines parameters for UpdateContactTag.
+type UpdateContactTagParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListContactsParams defines parameters for ListContacts.
 type ListContactsParams struct {
 	// Q Full-text search (Postgres `simple` configuration, `websearch` syntax).
@@ -31622,8 +31734,13 @@ type ListContactsParams struct {
 
 	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
 	// must not be mailed.
-	Undeliverable *ContactUndeliverable   `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
-	Sort          *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter       `form:"tag_id,omitempty" json:"tag_id,omitempty"`
+	Sort  *ListContactsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
 
 	// Cursor The `next_cursor` of the previous page.
 	Cursor *Cursor `form:"cursor,omitempty" json:"cursor,omitempty"`
@@ -31679,6 +31796,11 @@ type GetContactCountsParams struct {
 	// Undeliverable Only contacts with (`true`) or without (`false`) an address in `undeliverable`, one that
 	// must not be mailed.
 	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
+
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter `form:"tag_id,omitempty" json:"tag_id,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -31747,6 +31869,11 @@ type ExportContactsParams struct {
 	// must not be mailed.
 	Undeliverable *ContactUndeliverable `form:"undeliverable,omitempty" json:"undeliverable,omitempty"`
 
+	// TagId Only contacts that carry this tag. Repeat the parameter (`tag_id=…&tag_id=…`) for contacts that
+	// carry all of them, at most 10; a tag that does not exist matches nobody. A saved view holds
+	// several separated by commas.
+	TagId *ContactTagFilter `form:"tag_id,omitempty" json:"tag_id,omitempty"`
+
 	// Id Only these contacts, among those the other filters keep. Repeat the parameter
 	// (`id=…&id=…`), at most 100 times.
 	Id *[]uuid.UUID `form:"id,omitempty" json:"id,omitempty"`
@@ -31762,6 +31889,15 @@ type ExportContactsParamsKind string
 type LookupContactParams struct {
 	InboxId    uuid.UUID `form:"inbox_id" json:"inbox_id"`
 	ExternalId string    `form:"external_id" json:"external_id"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TagContactsParams defines parameters for TagContacts.
+type TagContactsParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
 
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
@@ -35961,6 +36097,12 @@ type CreateContactImportMultipartRequestBody = ContactImportUpload
 // UpdateContactImportJSONRequestBody defines body for UpdateContactImport for application/json ContentType.
 type UpdateContactImportJSONRequestBody = ListImportMappingUpdate
 
+// CreateContactTagJSONRequestBody defines body for CreateContactTag for application/json ContentType.
+type CreateContactTagJSONRequestBody = ContactTagCreate
+
+// UpdateContactTagJSONRequestBody defines body for UpdateContactTag for application/json ContentType.
+type UpdateContactTagJSONRequestBody = ContactTagUpdate
+
 // CreateContactJSONRequestBody defines body for CreateContact for application/json ContentType.
 type CreateContactJSONRequestBody = ContactCreate
 
@@ -35969,6 +36111,9 @@ type DeleteContactsJSONRequestBody = ContactDelete
 
 // DismissContactDuplicateJSONRequestBody defines body for DismissContactDuplicate for application/json ContentType.
 type DismissContactDuplicateJSONRequestBody = ContactDuplicateDismissal
+
+// TagContactsJSONRequestBody defines body for TagContacts for application/json ContentType.
+type TagContactsJSONRequestBody = ContactTagging
 
 // UpdateContactJSONRequestBody defines body for UpdateContact for application/json ContentType.
 type UpdateContactJSONRequestBody = ContactUpdate
@@ -41399,6 +41544,18 @@ type ServerInterface interface {
 	// StartContactImport Start a validated contact import
 	// (POST /v1/contact-imports/{importId}/start)
 	StartContactImport(w http.ResponseWriter, r *http.Request, importId ImportId, params StartContactImportParams)
+	// ListContactTags List contact tags
+	// (GET /v1/contact-tags)
+	ListContactTags(w http.ResponseWriter, r *http.Request, params ListContactTagsParams)
+	// CreateContactTag Create a contact tag
+	// (POST /v1/contact-tags)
+	CreateContactTag(w http.ResponseWriter, r *http.Request, params CreateContactTagParams)
+	// DeleteContactTag Delete a contact tag
+	// (DELETE /v1/contact-tags/{tagId})
+	DeleteContactTag(w http.ResponseWriter, r *http.Request, tagId ContactTagId, params DeleteContactTagParams)
+	// UpdateContactTag Update a contact tag
+	// (PATCH /v1/contact-tags/{tagId})
+	UpdateContactTag(w http.ResponseWriter, r *http.Request, tagId ContactTagId, params UpdateContactTagParams)
 	// ListContacts List contacts
 	// (GET /v1/contacts)
 	ListContacts(w http.ResponseWriter, r *http.Request, params ListContactsParams)
@@ -41429,6 +41586,9 @@ type ServerInterface interface {
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(w http.ResponseWriter, r *http.Request, params LookupContactParams)
+	// TagContacts Add and remove tags on several contacts
+	// (POST /v1/contacts/tags)
+	TagContacts(w http.ResponseWriter, r *http.Request, params TagContactsParams)
 	// DeleteContact Delete a contact
 	// (DELETE /v1/contacts/{contactId})
 	DeleteContact(w http.ResponseWriter, r *http.Request, contactId ContactId, params DeleteContactParams)
@@ -53048,6 +53208,207 @@ func (siw *ServerInterfaceWrapper) StartContactImport(w http.ResponseWriter, r *
 	handler.ServeHTTP(w, r)
 }
 
+// ListContactTags operation middleware
+func (siw *ServerInterfaceWrapper) ListContactTags(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListContactTagsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListContactTags(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateContactTag operation middleware
+func (siw *ServerInterfaceWrapper) CreateContactTag(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateContactTagParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateContactTag(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteContactTag operation middleware
+func (siw *ServerInterfaceWrapper) DeleteContactTag(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "tagId" -------------
+	var tagId ContactTagId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "tagId", r.PathValue("tagId"), &tagId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tagId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteContactTagParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteContactTag(w, r, tagId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateContactTag operation middleware
+func (siw *ServerInterfaceWrapper) UpdateContactTag(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "tagId" -------------
+	var tagId ContactTagId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "tagId", r.PathValue("tagId"), &tagId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tagId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateContactTagParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateContactTag(w, r, tagId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListContacts operation middleware
 func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.Request) {
 
@@ -53144,6 +53505,19 @@ func (siw *ServerInterfaceWrapper) ListContacts(w http.ResponseWriter, r *http.R
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "undeliverable"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "undeliverable", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "tag_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "tag_id", r.URL.Query(), &params.TagId, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "tag_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tag_id", Err: err})
 		}
 		return
 	}
@@ -53416,6 +53790,19 @@ func (siw *ServerInterfaceWrapper) GetContactCounts(w http.ResponseWriter, r *ht
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "undeliverable"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "undeliverable", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "tag_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "tag_id", r.URL.Query(), &params.TagId, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "tag_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tag_id", Err: err})
 		}
 		return
 	}
@@ -53787,6 +54174,19 @@ func (siw *ServerInterfaceWrapper) ExportContacts(w http.ResponseWriter, r *http
 		return
 	}
 
+	// ------------- Optional query parameter "tag_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "tag_id", r.URL.Query(), &params.TagId, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "tag_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "tag_id", Err: err})
+		}
+		return
+	}
+
 	// ------------- Optional query parameter "id" -------------
 
 	err = runtime.BindQueryParameterWithOptions("form", true, false, "id", r.URL.Query(), &params.Id, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
@@ -53890,6 +54290,66 @@ func (siw *ServerInterfaceWrapper) LookupContact(w http.ResponseWriter, r *http.
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.LookupContact(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TagContacts operation middleware
+func (siw *ServerInterfaceWrapper) TagContacts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TagContactsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TagContacts(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -78344,6 +78804,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/lookup", wrapper.LookupContact)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/by-external-id", wrapper.DeleteContactByExternalId)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/delete", wrapper.DeleteContacts)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/tags", wrapper.TagContacts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contact-tags", wrapper.ListContactTags)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contact-tags", wrapper.CreateContactTag)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contact-tags/{tagId}", wrapper.DeleteContactTag)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/contact-tags/{tagId}", wrapper.UpdateContactTag)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/counts", wrapper.GetContactCounts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/export", wrapper.ExportContacts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/duplicates", wrapper.ListContactDuplicates)
@@ -98737,6 +99202,296 @@ func (response StartContactImport422ApplicationProblemPlusJSONResponse) VisitSta
 	return err
 }
 
+type ListContactTagsRequestObject struct {
+	Params ListContactTagsParams
+}
+
+type ListContactTagsResponseObject interface {
+	VisitListContactTagsResponse(w http.ResponseWriter) error
+}
+
+type ListContactTags200JSONResponse ContactTagList
+
+func (response ListContactTags200JSONResponse) VisitListContactTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactTags401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListContactTags401ApplicationProblemPlusJSONResponse) VisitListContactTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactTags403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactTags403ApplicationProblemPlusJSONResponse) VisitListContactTagsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactTagRequestObject struct {
+	Params CreateContactTagParams
+	Body   *CreateContactTagJSONRequestBody
+}
+
+type CreateContactTagResponseObject interface {
+	VisitCreateContactTagResponse(w http.ResponseWriter) error
+}
+
+type CreateContactTag201JSONResponse ContactTag
+
+func (response CreateContactTag201JSONResponse) VisitCreateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactTag400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateContactTag400ApplicationProblemPlusJSONResponse) VisitCreateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactTag401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactTag401ApplicationProblemPlusJSONResponse) VisitCreateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactTag403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactTag403ApplicationProblemPlusJSONResponse) VisitCreateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactTag409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactTag409ApplicationProblemPlusJSONResponse) VisitCreateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactTagRequestObject struct {
+	TagId  ContactTagId `json:"tagId"`
+	Params DeleteContactTagParams
+}
+
+type DeleteContactTagResponseObject interface {
+	VisitDeleteContactTagResponse(w http.ResponseWriter) error
+}
+
+type DeleteContactTag204Response struct {
+}
+
+func (response DeleteContactTag204Response) VisitDeleteContactTagResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteContactTag401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteContactTag401ApplicationProblemPlusJSONResponse) VisitDeleteContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactTag403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteContactTag403ApplicationProblemPlusJSONResponse) VisitDeleteContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactTag404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteContactTag404ApplicationProblemPlusJSONResponse) VisitDeleteContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTagRequestObject struct {
+	TagId  ContactTagId `json:"tagId"`
+	Params UpdateContactTagParams
+	Body   *UpdateContactTagJSONRequestBody
+}
+
+type UpdateContactTagResponseObject interface {
+	VisitUpdateContactTagResponse(w http.ResponseWriter) error
+}
+
+type UpdateContactTag200JSONResponse ContactTag
+
+func (response UpdateContactTag200JSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTag400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateContactTag400ApplicationProblemPlusJSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTag401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactTag401ApplicationProblemPlusJSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTag403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactTag403ApplicationProblemPlusJSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTag404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactTag404ApplicationProblemPlusJSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateContactTag409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateContactTag409ApplicationProblemPlusJSONResponse) VisitUpdateContactTagResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListContactsRequestObject struct {
 	Params ListContactsParams
 }
@@ -99504,6 +100259,87 @@ func (response LookupContact404ApplicationProblemPlusJSONResponse) VisitLookupCo
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TagContactsRequestObject struct {
+	Params TagContactsParams
+	Body   *TagContactsJSONRequestBody
+}
+
+type TagContactsResponseObject interface {
+	VisitTagContactsResponse(w http.ResponseWriter) error
+}
+
+type TagContacts200JSONResponse ContactTaggingResult
+
+func (response TagContacts200JSONResponse) VisitTagContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TagContacts400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TagContacts400ApplicationProblemPlusJSONResponse) VisitTagContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TagContacts401ApplicationProblemPlusJSONResponse Problem
+
+func (response TagContacts401ApplicationProblemPlusJSONResponse) VisitTagContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TagContacts403ApplicationProblemPlusJSONResponse Problem
+
+func (response TagContacts403ApplicationProblemPlusJSONResponse) VisitTagContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TagContacts409ApplicationProblemPlusJSONResponse Problem
+
+func (response TagContacts409ApplicationProblemPlusJSONResponse) VisitTagContactsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -132216,6 +133052,18 @@ type StrictServerInterface interface {
 	// StartContactImport Start a validated contact import
 	// (POST /v1/contact-imports/{importId}/start)
 	StartContactImport(ctx context.Context, request StartContactImportRequestObject) (StartContactImportResponseObject, error)
+	// ListContactTags List contact tags
+	// (GET /v1/contact-tags)
+	ListContactTags(ctx context.Context, request ListContactTagsRequestObject) (ListContactTagsResponseObject, error)
+	// CreateContactTag Create a contact tag
+	// (POST /v1/contact-tags)
+	CreateContactTag(ctx context.Context, request CreateContactTagRequestObject) (CreateContactTagResponseObject, error)
+	// DeleteContactTag Delete a contact tag
+	// (DELETE /v1/contact-tags/{tagId})
+	DeleteContactTag(ctx context.Context, request DeleteContactTagRequestObject) (DeleteContactTagResponseObject, error)
+	// UpdateContactTag Update a contact tag
+	// (PATCH /v1/contact-tags/{tagId})
+	UpdateContactTag(ctx context.Context, request UpdateContactTagRequestObject) (UpdateContactTagResponseObject, error)
 	// ListContacts List contacts
 	// (GET /v1/contacts)
 	ListContacts(ctx context.Context, request ListContactsRequestObject) (ListContactsResponseObject, error)
@@ -132246,6 +133094,9 @@ type StrictServerInterface interface {
 	// LookupContact Find a contact by external id
 	// (GET /v1/contacts/lookup)
 	LookupContact(ctx context.Context, request LookupContactRequestObject) (LookupContactResponseObject, error)
+	// TagContacts Add and remove tags on several contacts
+	// (POST /v1/contacts/tags)
+	TagContacts(ctx context.Context, request TagContactsRequestObject) (TagContactsResponseObject, error)
 	// DeleteContact Delete a contact
 	// (DELETE /v1/contacts/{contactId})
 	DeleteContact(ctx context.Context, request DeleteContactRequestObject) (DeleteContactResponseObject, error)
@@ -139373,6 +140224,126 @@ func (sh *strictHandler) StartContactImport(w http.ResponseWriter, r *http.Reque
 	}
 }
 
+// ListContactTags operation middleware
+func (sh *strictHandler) ListContactTags(w http.ResponseWriter, r *http.Request, params ListContactTagsParams) {
+	var request ListContactTagsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListContactTags(ctx, request.(ListContactTagsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListContactTags")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListContactTagsResponseObject); ok {
+		if err := validResponse.VisitListContactTagsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateContactTag operation middleware
+func (sh *strictHandler) CreateContactTag(w http.ResponseWriter, r *http.Request, params CreateContactTagParams) {
+	var request CreateContactTagRequestObject
+
+	request.Params = params
+
+	var body CreateContactTagJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateContactTag(ctx, request.(CreateContactTagRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateContactTag")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateContactTagResponseObject); ok {
+		if err := validResponse.VisitCreateContactTagResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteContactTag operation middleware
+func (sh *strictHandler) DeleteContactTag(w http.ResponseWriter, r *http.Request, tagId ContactTagId, params DeleteContactTagParams) {
+	var request DeleteContactTagRequestObject
+
+	request.TagId = tagId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteContactTag(ctx, request.(DeleteContactTagRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteContactTag")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteContactTagResponseObject); ok {
+		if err := validResponse.VisitDeleteContactTagResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateContactTag operation middleware
+func (sh *strictHandler) UpdateContactTag(w http.ResponseWriter, r *http.Request, tagId ContactTagId, params UpdateContactTagParams) {
+	var request UpdateContactTagRequestObject
+
+	request.TagId = tagId
+	request.Params = params
+
+	var body UpdateContactTagJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateContactTag(ctx, request.(UpdateContactTagRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateContactTag")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateContactTagResponseObject); ok {
+		if err := validResponse.VisitUpdateContactTagResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // ListContacts operation middleware
 func (sh *strictHandler) ListContacts(w http.ResponseWriter, r *http.Request, params ListContactsParams) {
 	var request ListContactsRequestObject
@@ -139647,6 +140618,39 @@ func (sh *strictHandler) LookupContact(w http.ResponseWriter, r *http.Request, p
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(LookupContactResponseObject); ok {
 		if err := validResponse.VisitLookupContactResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TagContacts operation middleware
+func (sh *strictHandler) TagContacts(w http.ResponseWriter, r *http.Request, params TagContactsParams) {
+	var request TagContactsRequestObject
+
+	request.Params = params
+
+	var body TagContactsJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TagContacts(ctx, request.(TagContactsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TagContacts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TagContactsResponseObject); ok {
+		if err := validResponse.VisitTagContactsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

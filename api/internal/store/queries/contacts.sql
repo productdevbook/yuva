@@ -74,6 +74,9 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(undeliverable)::bool IS NULL OR sqlc.narg(undeliverable)::bool = EXISTS (
       SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
       WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND (sqlc.narg(tag_ids)::uuid[] IS NULL OR cardinality(sqlc.narg(tag_ids)::uuid[]) = (
+      SELECT count(*) FROM contact_tag_assignments ta
+      WHERE ta.workspace_id = c.workspace_id AND ta.contact_id = c.id AND ta.tag_id = ANY(sqlc.narg(tag_ids)::uuid[])))
   AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (c.created_at, c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))
@@ -126,6 +129,9 @@ WHERE c.workspace_id = @workspace_id
   AND (sqlc.narg(undeliverable)::bool IS NULL OR sqlc.narg(undeliverable)::bool = EXISTS (
       SELECT 1 FROM contact_emails e JOIN email_suppressions s ON s.workspace_id = e.workspace_id AND s.email = e.email
       WHERE e.workspace_id = c.workspace_id AND e.contact_id = c.id AND s.scope <> 'confirmations'))
+  AND (sqlc.narg(tag_ids)::uuid[] IS NULL OR cardinality(sqlc.narg(tag_ids)::uuid[]) = (
+      SELECT count(*) FROM contact_tag_assignments ta
+      WHERE ta.workspace_id = c.workspace_id AND ta.contact_id = c.id AND ta.tag_id = ANY(sqlc.narg(tag_ids)::uuid[])))
   AND (sqlc.narg(ids)::uuid[] IS NULL OR c.id = ANY(sqlc.narg(ids)::uuid[]))
   AND (sqlc.narg(cursor_at)::timestamptz IS NULL
        OR (coalesce(c.last_active_at, c.created_at), c.id) < (sqlc.narg(cursor_at)::timestamptz, sqlc.narg(cursor_id)::uuid))

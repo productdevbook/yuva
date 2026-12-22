@@ -560,9 +560,17 @@ func (a *contactArchive) contact(ctx context.Context) error {
 	for _, x := range externals {
 		ids = append(ids, map[string]any{"inbox": x.InboxName, "external_id": x.ExternalID, "verified": x.Source == externalIDToken, "created_at": x.CreatedAt})
 	}
+	rows, err := a.s.st.ListTagsOfContacts(ctx, store.ListTagsOfContactsParams{WorkspaceID: a.ws, ContactIds: []uuid.UUID{a.contactID}})
+	if err != nil {
+		return err
+	}
+	tags := []string{}
+	for _, t := range rows {
+		tags = append(tags, t.Name)
+	}
 	return a.object("contact.json", map[string]any{
 		"id": c.ID, "name": c.Name, "emails": a.emails, "typed_email": c.TypedEmail, "external_ids": ids, "attributes": json.RawMessage(c.Attributes),
-		"language": c.Locale, "blocked": c.Blocked, "created_at": c.CreatedAt, "updated_at": c.UpdatedAt, "last_active_at": c.LastActiveAt,
+		"tags": tags, "language": c.Locale, "blocked": c.Blocked, "created_at": c.CreatedAt, "updated_at": c.UpdatedAt, "last_active_at": c.LastActiveAt,
 		"device_info": rawOrNil(c.ClientInfo), "device_info_at": c.ClientInfoAt,
 	})
 }

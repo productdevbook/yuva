@@ -955,6 +955,20 @@ type ContactSession struct {
 	ClientInfo   []byte
 }
 
+type ContactTag struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	Name        string
+	Color       string
+	CreatedAt   time.Time
+}
+
+type ContactTagAssignment struct {
+	WorkspaceID uuid.UUID
+	ContactID   uuid.UUID
+	TagID       uuid.UUID
+}
+
 type Conversation struct {
 	ID                    uuid.UUID
 	WorkspaceID           uuid.UUID

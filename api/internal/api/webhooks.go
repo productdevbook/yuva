@@ -652,7 +652,10 @@ func (s *Server) contactPresence(ctx context.Context, q *store.Queries, workspac
 
 func (s *Server) webhookContactOf(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, c oas.Contact) (oas.WebhookContact, error) {
 	out := oas.WebhookContact{
-		Id: c.Id, Name: c.Name, Emails: c.Emails, ExternalIds: c.ExternalIds, Attributes: c.Attributes, Locale: c.Locale,
+		Id: c.Id, Name: c.Name, Emails: c.Emails, ExternalIds: c.ExternalIds, Attributes: c.Attributes, Locale: c.Locale, TagIds: c.TagIds,
+	}
+	if out.TagIds == nil {
+		out.TagIds = []uuid.UUID{}
 	}
 	var err error
 	out.Online, out.LastSeenAt, err = s.contactPresence(ctx, q, workspaceID, c.Id)
