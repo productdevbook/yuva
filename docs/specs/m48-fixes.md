@@ -144,9 +144,10 @@ As built:
 - The dump is read with `kubectl exec` from a pod that sleeps; `kubectl run --rm` prints into the same output.
 - The attachment pods run as 65532, the server's user, and skip `lost+found`.
 
-[New] The CI `helm` job runs `deploy/helm/yuva/ci/backup-restore.sh` after install: create a marker row and
+[Exists] The CI `helm` job runs `deploy/helm/yuva/ci/backup-restore.sh` after install: create a marker row and
 a marker file, back up, delete both, restore, check both and `/readyz`. The script holds the guide's
-commands; a change to one changes the other.
+commands; a change to one changes the other. As built: the job installs into namespace `yuva`, as the guide
+is written; the script refuses a context that is not a kind cluster.
 
 ## 8. Panel first load (#255)
 
