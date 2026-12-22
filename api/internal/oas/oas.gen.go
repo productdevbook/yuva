@@ -155,6 +155,7 @@ func (e AiConnectionState) Valid() bool {
 // Defines values for AiDocumentError.
 const (
 	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
 	AiDocumentErrorNoText       AiDocumentError = "no_text"
 	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
 	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
@@ -167,6 +168,8 @@ const (
 func (e AiDocumentError) Valid() bool {
 	switch e {
 	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
 		return true
 	case AiDocumentErrorNoText:
 		return true
@@ -10524,7 +10527,11 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostUsd What reading the present PDF cost so far. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
 	CostUsd   *float64  `json:"cost_usd,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
@@ -10596,6 +10603,7 @@ type AiDocumentCreate struct {
 
 // AiDocumentError Why a PDF could not be read:
 // - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
 // - `not_connected`: there is no key any more.
 // - `provider`: the provider refuses the key, or did not answer twice.
 // - `page_too_long`: one page holds more text than a model writes in one answer.
@@ -10608,7 +10616,7 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10623,6 +10631,12 @@ type AiDocumentPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
 // AiDocumentState - `reading`: a model is writing out the text of a PDF.
@@ -10659,7 +10673,7 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 
@@ -10897,7 +10911,7 @@ type AiQuestionCreate struct {
 	// ArticleIds Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
-	// ConversationId Takes the customer's last message.
+	// ConversationId Takes the customer's last message, or the one `message_id` names.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// DocumentIds Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`.
@@ -10910,8 +10924,11 @@ type AiQuestionCreate struct {
 	// Locale The language of the question; the inbox's default when absent.
 	//
 	// Examples: en, tr
-	Locale   *LanguageTag `json:"locale,omitempty"`
-	Question *string      `json:"question,omitempty"`
+	Locale *LanguageTag `json:"locale,omitempty"`
+
+	// MessageId The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Question  *string    `json:"question,omitempty"`
 
 	// RunId A run with the verdict `wrong`; takes the message it answered.
 	RunId *uuid.UUID `json:"run_id,omitempty"`
@@ -12524,7 +12541,7 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -12553,7 +12570,7 @@ type AnalyticsRangeProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
@@ -15089,7 +15106,7 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -15121,7 +15138,7 @@ type BroadcastProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
@@ -16016,7 +16033,7 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -16045,7 +16062,7 @@ type ChangelogConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21276,7 +21293,7 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21305,7 +21322,7 @@ type EmailDesignProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21713,7 +21730,7 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21742,7 +21759,7 @@ type EmailImageProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23237,7 +23254,7 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -23266,7 +23283,7 @@ type HelpConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23366,8 +23383,11 @@ type HelpImportCounts struct {
 	Failed int32 `json:"failed"`
 
 	// ImagesFailed Images that stayed links to their original.
-	ImagesFailed        int32 `json:"images_failed"`
-	ImagesStored        int32 `json:"images_stored"`
+	ImagesFailed int32 `json:"images_failed"`
+	ImagesStored int32 `json:"images_stored"`
+
+	// Internal Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+	Internal            int32 `json:"internal"`
 	LinksRewritten      int32 `json:"links_rewritten"`
 	TranslationsCreated int32 `json:"translations_created"`
 
@@ -25733,6 +25753,53 @@ type MemberAppsSupport struct {
 	Push bool `json:"push"`
 }
 
+// MemberDevice defines model for MemberDevice.
+type MemberDevice struct {
+	AppId     string    `json:"app_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Current The device of the app making this request; always false for a member session.
+	Current bool      `json:"current"`
+	Id      uuid.UUID `json:"id"`
+
+	// LastError Why the last failed push failed.
+	LastError     *string    `json:"last_error,omitempty"`
+	LastFailureAt *time.Time `json:"last_failure_at,omitempty"`
+
+	// LastSuccessAt When APNs or FCM last accepted a push to it.
+	LastSuccessAt *time.Time  `json:"last_success_at,omitempty"`
+	Name          string      `json:"name"`
+	Platform      AppPlatform `json:"platform"`
+
+	// UpdatedAt When the app last registered it.
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// MemberDeviceCreate defines model for MemberDeviceCreate.
+type MemberDeviceCreate struct {
+	// AppId The app's bundle id or package name.
+	AppId string `json:"app_id"`
+
+	// Environment The APNs environment the token is for. Android apps send `production`.
+	Environment AppPushEnvironment `json:"environment"`
+
+	// Key 32 random bytes, base64, made on the device for this registration: notifications are encrypted
+	// with it. Never returned.
+	Key string `json:"key"`
+
+	// Name Default the device name the app signed in with.
+	Name     *string     `json:"name,omitempty"`
+	Platform AppPlatform `json:"platform"`
+
+	// Token The APNs device token (hex) or the FCM registration token. Never returned.
+	Token string `json:"token"`
+}
+
+// MemberDeviceList defines model for MemberDeviceList.
+type MemberDeviceList struct {
+	Items []MemberDevice `json:"items"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -27104,7 +27171,7 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -27136,7 +27203,7 @@ type MigrationFileProblem struct {
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
@@ -27897,7 +27964,8 @@ type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
 	Email bool `json:"email"`
 
-	// Push Web Push to every subscribed browser of the person.
+	// Push Web Push to every subscribed browser of the person, and a push to every device a member app
+	// registered in the workspace.
 	Push bool `json:"push"`
 }
 
@@ -28504,7 +28572,7 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -28533,7 +28601,7 @@ type Problem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -28683,7 +28751,7 @@ type PublicStatusUpdate struct {
 }
 
 // PushNotification The JSON a push delivers to the service worker (`event.data.json()`), encrypted per
-// RFC 8291 (`aes128gcm`). Show it with `registration.showNotification(title, {body, tag,
+// RFC 8291 (`aes128gcm`), and, with `badge`, to a member app (`POST /v1/me/devices`). Show it with `registration.showNotification(title, {body, tag,
 // data})` and open `url` on click. Pushes of one conversation share `tag` (and the push
 // `Topic`), so a newer one replaces the older.
 type PushNotification struct {
@@ -33092,6 +33160,9 @@ type DesignId = uuid.UUID
 // DesignVersion defines model for DesignVersion.
 type DesignVersion = int32
 
+// DeviceId defines model for DeviceId.
+type DeviceId = uuid.UUID
+
 // DiscussionId defines model for DiscussionId.
 type DiscussionId = uuid.UUID
 
@@ -37160,6 +37231,30 @@ type VerifyMyAddressParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListMyDevicesParams defines parameters for ListMyDevices.
+type ListMyDevicesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateMyDeviceParams defines parameters for CreateMyDevice.
+type CreateMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMyDeviceParams defines parameters for DeleteMyDevice.
+type DeleteMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestMyDeviceParams defines parameters for TestMyDevice.
+type TestMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListFeedParams defines parameters for ListFeed.
 type ListFeedParams struct {
 	// Unread Only unread items.
@@ -39385,6 +39480,9 @@ type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
 // ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
 type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
 
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -39876,6 +39974,9 @@ type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 
 // SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
 type SetMyAvatarMultipartRequestBody = AvatarUpload
+
+// CreateMyDeviceJSONRequestBody defines body for CreateMyDevice for application/json ContentType.
+type CreateMyDeviceJSONRequestBody = MemberDeviceCreate
 
 // MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
 type MarkFeedDoneJSONRequestBody = FeedDoneRequest
@@ -45903,6 +46004,18 @@ type ServerInterface interface {
 	// SetMyAvatar Upload the signed-in person's avatar
 	// (PUT /v1/me/avatar)
 	SetMyAvatar(w http.ResponseWriter, r *http.Request)
+	// ListMyDevices List member app devices
+	// (GET /v1/me/devices)
+	ListMyDevices(w http.ResponseWriter, r *http.Request, params ListMyDevicesParams)
+	// CreateMyDevice Register a member app device
+	// (POST /v1/me/devices)
+	CreateMyDevice(w http.ResponseWriter, r *http.Request, params CreateMyDeviceParams)
+	// DeleteMyDevice Remove a member app device
+	// (DELETE /v1/me/devices/{deviceId})
+	DeleteMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params DeleteMyDeviceParams)
+	// TestMyDevice Send a test notification to a device
+	// (POST /v1/me/devices/{deviceId}/test)
+	TestMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params TestMyDeviceParams)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
@@ -74683,6 +74796,188 @@ func (siw *ServerInterfaceWrapper) SetMyAvatar(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyDevices operation middleware
+func (siw *ServerInterfaceWrapper) ListMyDevices(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListMyDevicesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyDevices(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) CreateMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateMyDevice(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "deviceId" -------------
+	var deviceId DeviceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "deviceId", r.PathValue("deviceId"), &deviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "deviceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMyDevice(w, r, deviceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) TestMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "deviceId" -------------
+	var deviceId DeviceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "deviceId", r.PathValue("deviceId"), &deviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "deviceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestMyDevice(w, r, deviceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListFeed operation middleware
 func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Request) {
 
@@ -85874,6 +86169,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.CreatePushSubscription)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/push-subscriptions/{pushSubscriptionId}", wrapper.DeletePushSubscription)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions/{pushSubscriptionId}/test", wrapper.TestPushSubscription)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/devices", wrapper.ListMyDevices)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/devices", wrapper.CreateMyDevice)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/devices/{deviceId}", wrapper.DeleteMyDevice)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/devices/{deviceId}/test", wrapper.TestMyDevice)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/notifications", wrapper.GetNotificationSettings)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/me/notifications", wrapper.UpdateNotificationSettings)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/notifications/inboxes/{inboxId}", wrapper.DeleteInboxNotifications)
@@ -96652,6 +96951,7 @@ func (response ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse) Visit
 type RetryAiDocumentRequestObject struct {
 	DocumentId AiDocumentId `json:"documentId"`
 	Params     RetryAiDocumentParams
+	Body       *RetryAiDocumentJSONRequestBody
 }
 
 type RetryAiDocumentResponseObject interface {
@@ -96740,6 +97040,20 @@ func (response RetryAiDocument409ApplicationProblemPlusJSONResponse) VisitRetryA
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument422ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument422ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -130077,6 +130391,267 @@ func (response SetMyAvatar429ApplicationProblemPlusJSONResponse) VisitSetMyAvata
 	return err
 }
 
+type ListMyDevicesRequestObject struct {
+	Params ListMyDevicesParams
+}
+
+type ListMyDevicesResponseObject interface {
+	VisitListMyDevicesResponse(w http.ResponseWriter) error
+}
+
+type ListMyDevices200JSONResponse MemberDeviceList
+
+func (response ListMyDevices200JSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyDevices401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyDevices401ApplicationProblemPlusJSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyDevices403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyDevices403ApplicationProblemPlusJSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDeviceRequestObject struct {
+	Params CreateMyDeviceParams
+	Body   *CreateMyDeviceJSONRequestBody
+}
+
+type CreateMyDeviceResponseObject interface {
+	VisitCreateMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type CreateMyDevice201JSONResponse MemberDevice
+
+func (response CreateMyDevice201JSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateMyDevice400ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice401ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice403ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice404ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDeviceRequestObject struct {
+	DeviceId DeviceId `json:"deviceId"`
+	Params   DeleteMyDeviceParams
+}
+
+type DeleteMyDeviceResponseObject interface {
+	VisitDeleteMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type DeleteMyDevice204Response struct {
+}
+
+func (response DeleteMyDevice204Response) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteMyDevice401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteMyDevice401ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyDevice403ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyDevice404ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDeviceRequestObject struct {
+	DeviceId DeviceId `json:"deviceId"`
+	Params   TestMyDeviceParams
+}
+
+type TestMyDeviceResponseObject interface {
+	VisitTestMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type TestMyDevice202JSONResponse PushNotification
+
+func (response TestMyDevice202JSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TestMyDevice401ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response TestMyDevice403ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response TestMyDevice404ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type ListFeedRequestObject struct {
 	Params ListFeedParams
 }
@@ -146382,6 +146957,18 @@ type StrictServerInterface interface {
 	// SetMyAvatar Upload the signed-in person's avatar
 	// (PUT /v1/me/avatar)
 	SetMyAvatar(ctx context.Context, request SetMyAvatarRequestObject) (SetMyAvatarResponseObject, error)
+	// ListMyDevices List member app devices
+	// (GET /v1/me/devices)
+	ListMyDevices(ctx context.Context, request ListMyDevicesRequestObject) (ListMyDevicesResponseObject, error)
+	// CreateMyDevice Register a member app device
+	// (POST /v1/me/devices)
+	CreateMyDevice(ctx context.Context, request CreateMyDeviceRequestObject) (CreateMyDeviceResponseObject, error)
+	// DeleteMyDevice Remove a member app device
+	// (DELETE /v1/me/devices/{deviceId})
+	DeleteMyDevice(ctx context.Context, request DeleteMyDeviceRequestObject) (DeleteMyDeviceResponseObject, error)
+	// TestMyDevice Send a test notification to a device
+	// (POST /v1/me/devices/{deviceId}/test)
+	TestMyDevice(ctx context.Context, request TestMyDeviceRequestObject) (TestMyDeviceResponseObject, error)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
@@ -149246,6 +149833,16 @@ func (sh *strictHandler) RetryAiDocument(w http.ResponseWriter, r *http.Request,
 
 	request.DocumentId = documentId
 	request.Params = params
+
+	var body RetryAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
 		return sh.ssi.RetryAiDocument(ctx, request.(RetryAiDocumentRequestObject))
@@ -161351,6 +161948,119 @@ func (sh *strictHandler) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SetMyAvatarResponseObject); ok {
 		if err := validResponse.VisitSetMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMyDevices operation middleware
+func (sh *strictHandler) ListMyDevices(w http.ResponseWriter, r *http.Request, params ListMyDevicesParams) {
+	var request ListMyDevicesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyDevices(ctx, request.(ListMyDevicesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyDevices")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyDevicesResponseObject); ok {
+		if err := validResponse.VisitListMyDevicesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateMyDevice operation middleware
+func (sh *strictHandler) CreateMyDevice(w http.ResponseWriter, r *http.Request, params CreateMyDeviceParams) {
+	var request CreateMyDeviceRequestObject
+
+	request.Params = params
+
+	var body CreateMyDeviceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateMyDevice(ctx, request.(CreateMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateMyDeviceResponseObject); ok {
+		if err := validResponse.VisitCreateMyDeviceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteMyDevice operation middleware
+func (sh *strictHandler) DeleteMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params DeleteMyDeviceParams) {
+	var request DeleteMyDeviceRequestObject
+
+	request.DeviceId = deviceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteMyDevice(ctx, request.(DeleteMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteMyDeviceResponseObject); ok {
+		if err := validResponse.VisitDeleteMyDeviceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestMyDevice operation middleware
+func (sh *strictHandler) TestMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params TestMyDeviceParams) {
+	var request TestMyDeviceRequestObject
+
+	request.DeviceId = deviceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestMyDevice(ctx, request.(TestMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestMyDeviceResponseObject); ok {
+		if err := validResponse.VisitTestMyDeviceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

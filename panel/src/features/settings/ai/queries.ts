@@ -11,6 +11,9 @@ import {
   type AiDocumentCreate,
   type AiDocumentUpdate,
   type AiInboxUpdate,
+  type AiQuestion,
+  type AiQuestionCreate,
+  type AiQuestionUpdate,
   type AiTryRequest,
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
@@ -207,4 +210,73 @@ export function useTryAi(inboxId: string) {
     mutationFn: (body: AiTryRequest) =>
       unwrap(api.POST("/v1/inboxes/{inboxId}/ai/try", { params: { path: { inboxId } }, body })),
   })
+}
+
+export function useAiQuestions(inboxId: string, poll = false) {
+  const { workspaceId: ws } = useSession()
+  return useQuery({
+    queryKey: keys.aiQuestions(ws, inboxId),
+    queryFn: async () => {
+      const items: AiQuestion[] = []
+      let cursor: string | undefined
+      do {
+        const page = await unwrap(
+          api.GET("/v1/inboxes/{inboxId}/ai/questions", {
+            params: { path: { inboxId }, query: { cursor, limit: 100 } },
+          })
+        )
+        items.push(...page.items)
+        cursor = page.next_cursor
+      } while (cursor)
+      return items
+    },
+    refetchInterval: poll && 3_000,
+  })
+}
+
+export function useAiQuestionMutations(inboxId: string) {
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const queryKey = keys.aiQuestions(ws, inboxId)
+  const refresh = () => void qc.invalidateQueries({ queryKey })
+  return {
+    create: useMutation({
+      mutationFn: (body: AiQuestionCreate) =>
+        unwrap(api.POST("/v1/inboxes/{inboxId}/ai/questions", { params: { path: { inboxId } }, body })),
+      onSuccess: refresh,
+    }),
+    update: useMutation({
+      mutationFn: ({ id, body }: { id: string; body: AiQuestionUpdate }) =>
+        unwrap(api.PATCH("/v1/ai/questions/{questionId}", { params: { path: { questionId: id } }, body })),
+      onSuccess: (saved) =>
+        qc.setQueryData<AiQuestion[]>(queryKey, (all) => all?.map((q) => (q.id === saved.id ? saved : q))),
+      onSettled: refresh,
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) =>
+        unwrap(api.DELETE("/v1/ai/questions/{questionId}", { params: { path: { questionId: id } } })),
+      onSettled: refresh,
+    }),
+  }
+}
+
+export function useQuestionRun(inboxId: string) {
+  const qc = useQueryClient()
+  const { workspaceId: ws } = useSession()
+  const path = { inboxId }
+  return {
+    estimate: useQuery({
+      queryKey: keys.aiQuestionRun(ws, inboxId),
+      queryFn: () => unwrap(api.GET("/v1/inboxes/{inboxId}/ai/questions/run", { params: { path } })),
+      staleTime: 0,
+      gcTime: 0,
+      refetchOnWindowFocus: false,
+      refetchOnReconnect: false,
+    }),
+    start: useMutation({
+      mutationFn: (confirm_cost_usd: number) =>
+        unwrap(api.POST("/v1/inboxes/{inboxId}/ai/questions/run", { params: { path }, body: { confirm_cost_usd } })),
+      onSuccess: () => qc.invalidateQueries({ queryKey: keys.aiQuestions(ws, inboxId) }),
+    }),
+  }
 }

@@ -3,6 +3,7 @@ package api
 import (
 	"archive/zip"
 	"bytes"
+	"cmp"
 	"context"
 	"encoding/json"
 	"encoding/xml"
@@ -15,6 +16,7 @@ import (
 	"net/http"
 	"path"
 	"regexp"
+	"runtime/metrics"
 	"slices"
 	"strconv"
 	"strings"
@@ -47,22 +49,33 @@ const (
 	aiPDFPagesMax  = 100
 	aiPDFPart      = 3
 	aiPDFOutput    = 12_000
-	aiPDFPageCost  = 2_000
-	aiPDFDecodeMax = 64 << 20
+	aiPDFDecodeMax = 16 << 20
+	aiConfirmMax   = 1_000_000
+	aiPDFMemory    = 768 << 20
 	aiPartAttempts = 2
 	aiPartWait     = time.Minute
 	aiPartWaitMax  = 10 * time.Minute
 
-	aiHTMLDepth = 200
-	aiHTMLNodes = 300_000
-	aiHTMLWork  = 40_000_000
-	aiCellsMax  = 200_000
+	aiHTMLDepth  = 60
+	aiHTMLMarks  = 8
+	aiHTMLTokens = 600_000
+	aiHTMLTagMax = 4 << 20
+	aiHTMLHref   = 2_000
+	aiHTMLPiece  = 64 << 10
+	aiHTMLSize   = 16 << 20
+	aiHTMLWork   = 20_000_000
+	aiCellsMax   = 200_000
 
-	docxEntries    = 5_000
-	docxEntryMax   = 50 << 20
-	docxRatio      = 100
-	docxRatioFloor = 1 << 20
-	docxTables     = 20
+	docxEntries     = 5_000
+	docxEntryMax    = 50 << 20
+	docxSideMax     = 8 << 20
+	docxTokenMax    = 2 << 20
+	docxTokens      = 5_000_000
+	docxDepth       = 500
+	docxDefinitions = 10_000
+	docxRatio       = 100
+	docxRatioFloor  = 1 << 20
+	docxTables      = 20
 )
 
 var (
@@ -71,6 +84,8 @@ var (
 	errAIDocumentNotRead  = problem(http.StatusConflict, "document_not_read", "the document has no text yet")
 	errAIDocumentNoRetry  = problem(http.StatusConflict, "document_not_failed", "only a document that could not be read is read again")
 	errAIDocumentNoReview = problem(http.StatusConflict, "document_not_to_review", "the document has no text that waits to be confirmed")
+
+	errAIConfirmedCost = errValidation("confirm_cost_usd must be the estimated cost in dollars")
 
 	errAIFileEncrypted = unreadableAIFile("the file is encrypted")
 	errAIFileEmpty     = unreadableAIFile("the file has no text")
@@ -97,6 +112,8 @@ type aiUpload struct {
 	filename string
 	key      string
 	fields   map[string]string
+	// The most reading a PDF may cost, as the member confirmed it.
+	costLimit int64
 }
 
 func (u *aiUpload) isPDF() bool { return u.kind == oas.AiDocumentPdf }
@@ -149,10 +166,16 @@ func (s *Server) takeAIFile(ctx context.Context, ws uuid.UUID, up *aiUpload) err
 		return err
 	}
 	if up.isPDF() {
-		if err := s.aiMayRead(ctx, s.st.Queries, ws); err != nil {
+		conn, err := s.aiMayRead(ctx, s.st.Queries, ws)
+		if err != nil {
 			return err
 		}
-		if err := up.confirmed(); err != nil {
+		confirmed, err := up.confirmed()
+		if err != nil {
+			return err
+		}
+		_, parts := pdfParts(up.pages)
+		if up.costLimit, err = aiReadLimit(conn.Provider, parts, confirmed); err != nil {
 			return err
 		}
 	}
@@ -160,39 +183,69 @@ func (s *Server) takeAIFile(ctx context.Context, ws uuid.UUID, up *aiUpload) err
 	return s.objects.Put(ctx, up.key, bytes.NewReader(up.data), int64(len(up.data)), aiFileType(up.kind))
 }
 
-func (u *aiUpload) confirmed() error {
-	cost := int64(u.pages) * aiPDFPageCost
-	if v, ok := u.fields["confirm_cost_usd"]; ok {
-		usd, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
-		if err != nil || math.IsNaN(usd) || usd < 0 {
-			return errValidation("confirm_cost_usd must be the estimated cost in dollars")
+// confirmed is what the member agreed to pay for a PDF; nil when nothing was said.
+func (u *aiUpload) confirmed() (*float64, error) {
+	v, ok := u.fields["confirm_cost_usd"]
+	if !ok {
+		return nil, nil
+	}
+	usd, err := strconv.ParseFloat(strings.TrimSpace(v), 64)
+	if err != nil {
+		return nil, errAIConfirmedCost
+	}
+	return &usd, nil
+}
+
+// aiReadLimit is what may be spent on reading parts of these many pages: the confirmed cost, which has to cover the
+// longest answer to each of them once.
+func aiReadLimit(provider string, parts []int32, confirmed *float64) (int64, error) {
+	if confirmed != nil && (math.IsNaN(*confirmed) || *confirmed < 0) {
+		return 0, errAIConfirmedCost
+	}
+	var cost, pages int64
+	for _, n := range parts {
+		most, err := aiReadCost(provider, n)
+		if err != nil {
+			return 0, err
 		}
-		if math.Round(usd*aiMicros) >= float64(cost) {
-			return nil
+		cost, pages = cost+most, pages+int64(n)
+	}
+	if confirmed != nil {
+		if micros := int64(math.Round(min(*confirmed, aiConfirmMax) * aiMicros)); micros >= cost {
+			return micros, nil
 		}
 	}
 	e := problem(http.StatusConflict, "confirm_cost_mismatch", "reading the PDF may cost more than confirm_cost_usd")
-	e.Extra = map[string]any{"pages": u.pages, "estimated_cost_usd": float64(cost) / aiMicros}
-	return e
+	e.Extra = map[string]any{"pages": pages, "estimated_cost_usd": float64(cost) / aiMicros}
+	return 0, e
+}
+
+func aiReadRequest(pdf []byte, pages int32) ai.Request {
+	return ai.Request{Model: ai.Economy, Input: aiReadPrompt, PDF: pdf, PDFPages: int64(pages), Schema: aiReadSchema, MaxOutput: aiPDFOutput}
+}
+
+// aiReadCost is the most one call for so many pages can cost, whatever the pages hold.
+func aiReadCost(provider string, pages int32) (int64, error) {
+	return ai.MaxCost(provider, aiReadRequest([]byte{0}, pages), 0)
 }
 
 // aiMayRead says whether a model can be asked to read a PDF now.
-func (s *Server) aiMayRead(ctx context.Context, q *store.Queries, ws uuid.UUID) error {
+func (s *Server) aiMayRead(ctx context.Context, q *store.Queries, ws uuid.UUID) (store.AiConnection, error) {
 	conn, err := q.GetAiConnection(ctx, ws)
 	if store.IsNotFound(err) {
-		return errAINotConnected
+		return conn, errAINotConnected
 	}
 	if err != nil {
-		return err
+		return conn, err
 	}
 	if conn.State == string(oas.AiConnectionFailing) {
-		return errAIRefused
+		return conn, errAIRefused
 	}
 	spent, err := s.aiSpent(ctx, q, conn, false)
 	if err == nil && spent {
 		err = errAIPaused
 	}
-	return err
+	return conn, err
 }
 
 func aiFileType(kind oas.AiDocumentKind) string {
@@ -220,7 +273,12 @@ func inAIFileGate(ctx context.Context, work func(context.Context) error) (err er
 	timed, cancel := context.WithTimeout(ctx, aiFileTime)
 	defer cancel()
 	defer func() {
-		if recover() != nil || err != nil && timed.Err() != nil && ctx.Err() == nil {
+		switch {
+		case recover() != nil:
+			err = errAIFileBroken
+		case err != nil && ctx.Err() != nil:
+			err = ctx.Err()
+		case err != nil && timed.Err() != nil:
 			err = errAIFileBroken
 		}
 	}()
@@ -234,12 +292,14 @@ func parseAIFile(ctx context.Context, data []byte, name string) (f aiFile, err e
 		}
 		switch f.kind {
 		case oas.AiDocumentPdf:
-			f.pages, err = checkPDF(ctx, data)
-			return err
+			return inPDFMemory(ctx, func(ctx context.Context) (err error) {
+				f.pages, err = checkPDF(ctx, data)
+				return err
+			})
 		case oas.AiDocumentDocx:
 			f.text, err = readDocx(ctx, data)
 		case oas.AiDocumentHtml:
-			f.text, err = readHTMLFile(data)
+			f.text, err = readHTMLFile(ctx, data)
 		default:
 			f.text, err = textFile(data)
 		}
@@ -315,98 +375,492 @@ func aiFileText(v string) (string, error) {
 	return v, nil
 }
 
-func readHTMLFile(data []byte) (string, error) {
+// aiFileMeter is what a parser reads through: it ends with the request and holds no more of one tag, text or
+// definition than most.
+type aiFileMeter struct {
+	ctx        context.Context
+	r          io.Reader
+	most, held int
+	err        error
+}
+
+func (m *aiFileMeter) Read(p []byte) (int, error) {
+	if m.err == nil {
+		m.err = m.ctx.Err()
+	}
+	if m.err == nil && m.held > m.most {
+		m.err = errAIFileBroken
+	}
+	if m.err != nil {
+		return 0, m.err
+	}
+	n, err := m.r.Read(p)
+	m.held += n
+	return n, err
+}
+
+func readHTMLFile(ctx context.Context, data []byte) (string, error) {
+	var r io.Reader = bytes.NewReader(data)
 	if !utf8.Valid(data) {
-		r, err := charset.NewReader(bytes.NewReader(data), "text/html")
-		if err != nil {
-			return "", errAIFileBroken
-		}
-		if data, err = io.ReadAll(io.LimitReader(r, 4*aiFileMax)); err != nil {
+		var err error
+		if r, err = charset.NewReader(r, "text/html"); err != nil {
 			return "", errAIFileBroken
 		}
 	}
-	doc, err := html.Parse(bytes.NewReader(data))
-	if err != nil {
-		return "", errAIFileBroken
-	}
-	var body *html.Node
-	for n := range doc.Descendants() {
-		if n.Type == html.ElementNode && n.DataAtom == atom.Body {
-			body = n
-			break
-		}
-	}
-	if body == nil {
-		return "", errAIFileEmpty
-	}
-	if err := new(htmlTrim).walk(body, 0, false); err != nil {
+	h := &htmlReader{ctx: ctx, z: html.NewTokenizer(&aiFileMeter{ctx: ctx, r: r, most: math.MaxInt})}
+	h.z.SetMaxBuf(aiHTMLTagMax)
+	if err := h.read(); err != nil {
 		return "", err
 	}
-	var b strings.Builder
-	if err := html.Render(&b, body); err != nil {
-		return "", errAIFileBroken
-	}
-	return helpdesk.HTMLToMarkdown(b.String(), helpdesk.Rewrite{}), nil
+	return h.out.String(), nil
 }
 
-// htmlTrim takes out what is no text and refuses pages that would take long or grow when they are written as Markdown:
-// each level writes what is in it again, a list or quote with its indentation on each line, and every row of a table is
-// as wide as the widest.
-type htmlTrim struct {
-	nodes, text, work int
+// htmlReader turns a page into the few well-formed elements HTMLToMarkdown needs and has it write them out a piece at
+// a time. It counts while it reads and builds no tree of the page: a tree can be far larger than the file.
+type htmlReader struct {
+	ctx  context.Context
+	z    *html.Tokenizer
+	page strings.Builder
+	out  strings.Builder
+
+	open []htmlOpen
+	// Marks that apply to the text here, and how many of them are written.
+	marks   []htmlMark
+	written int
+	para    bool
+	ticks   int
+
+	tokens, text, work, size int
 }
 
-func (t *htmlTrim) walk(n *html.Node, depth int, pre bool) error {
-	t.nodes++
-	t.work += 8 * depth
-	if t.nodes > aiHTMLNodes || depth > aiHTMLDepth || t.work > aiHTMLWork {
-		return errAIFileBroken
+type htmlOpen struct {
+	tag atom.Atom
+	// Of a table.
+	rows, cells, widest int
+}
+
+type htmlMark struct {
+	tag  atom.Atom
+	href string
+}
+
+var htmlSkipped = map[atom.Atom]bool{
+	atom.Script: true, atom.Style: true, atom.Noscript: true, atom.Template: true, atom.Svg: true, atom.Math: true, atom.Title: true,
+	atom.Iframe: true, atom.Noembed: true, atom.Noframes: true, atom.Textarea: true, atom.Select: true, atom.Button: true, atom.Canvas: true,
+	atom.Object: true, atom.Video: true, atom.Audio: true,
+}
+
+var htmlMarks = map[atom.Atom]atom.Atom{
+	atom.B: atom.B, atom.Strong: atom.B, atom.I: atom.I, atom.Em: atom.I, atom.Cite: atom.I, atom.Dfn: atom.I, atom.S: atom.S, atom.Del: atom.S,
+	atom.Strike: atom.S, atom.Code: atom.Code, atom.Kbd: atom.Code, atom.Samp: atom.Code, atom.Tt: atom.Code, atom.A: atom.A,
+}
+
+var htmlBreaks = map[atom.Atom]bool{
+	atom.P: true, atom.Div: true, atom.Section: true, atom.Article: true, atom.Main: true, atom.Header: true, atom.Footer: true, atom.Nav: true,
+	atom.Aside: true, atom.Body: true, atom.Form: true, atom.Fieldset: true, atom.Legend: true, atom.Address: true, atom.Center: true,
+	atom.Figure: true, atom.Figcaption: true, atom.Details: true, atom.Summary: true, atom.Dl: true, atom.Dt: true, atom.Dd: true,
+}
+
+func isHeading(tag atom.Atom) bool {
+	switch tag {
+	case atom.H1, atom.H2, atom.H3, atom.H4, atom.H5, atom.H6:
+		return true
 	}
-	if n.DataAtom == atom.Table && !narrowTable(n) {
-		return errAIFileBroken
-	}
-	pre = pre || n.DataAtom == atom.Pre
-	for c := n.FirstChild; c != nil; {
-		next := c.NextSibling
-		switch {
-		case c.Type == html.TextNode:
-			if !pre {
-				c.Data = foldSpace(c.Data)
-			}
-			t.work += (len(c.Data) + 8) * depth
-			if t.text += len(c.Data); t.text > 4*aiFileTextMax {
-				return errAIFileLong
-			}
-			if t.work > aiHTMLWork {
+	return false
+}
+
+func (h *htmlReader) read() error {
+	var skip atom.Atom
+	skipped := 0
+	for {
+		kind := h.z.Next()
+		if kind == html.ErrorToken {
+			if err := h.z.Err(); err != io.EOF {
+				if h.ctx.Err() != nil {
+					return h.ctx.Err()
+				}
 				return errAIFileBroken
 			}
-		case c.Type != html.ElementNode, c.DataAtom == atom.Img, c.DataAtom == atom.Script, c.DataAtom == atom.Style, c.DataAtom == atom.Svg,
-			c.DataAtom == atom.Noscript, c.DataAtom == atom.Template:
-			n.RemoveChild(c)
+			h.popTo(0)
+			h.breakPara()
+			return h.flush()
+		}
+		if h.tokens++; h.tokens > aiHTMLTokens || h.work > aiHTMLWork || h.size > aiHTMLSize {
+			return errAIFileBroken
+		}
+		if h.tokens%1000 == 0 && h.ctx.Err() != nil {
+			return h.ctx.Err()
+		}
+		if kind == html.TextToken {
+			if skipped > 0 {
+				continue
+			}
+			if err := h.write(string(h.z.Text())); err != nil {
+				return err
+			}
+			continue
+		}
+		if kind != html.StartTagToken && kind != html.EndTagToken && kind != html.SelfClosingTagToken {
+			continue
+		}
+		name, attrs := h.z.TagName()
+		tag := atom.Lookup(name)
+		foreign := tag == atom.Svg || tag == atom.Math
+		switch {
+		case skipped > 0:
+			if tag == skip && kind == html.EndTagToken {
+				skipped--
+			} else if tag == skip && (kind == html.StartTagToken || !foreign) {
+				skipped++
+			}
+		case kind == html.EndTagToken:
+			h.end(tag)
+		case htmlSkipped[tag]:
+			if kind == html.StartTagToken || !foreign {
+				skip, skipped = tag, 1
+			}
 		default:
-			if err := t.walk(c, depth+1, pre); err != nil {
+			if err := h.start(tag, attrs); err != nil {
 				return err
 			}
 		}
-		c = next
+		if len(h.open) == 0 && !h.para && h.page.Len() > aiHTMLPiece {
+			if err := h.flush(); err != nil {
+				return err
+			}
+		}
+	}
+}
+
+// flush writes out what is complete.
+func (h *htmlReader) flush() error {
+	if h.ctx.Err() != nil {
+		return h.ctx.Err()
+	}
+	text := strings.TrimSpace(helpdesk.HTMLToMarkdown(h.page.String(), helpdesk.Rewrite{}))
+	h.page.Reset()
+	if text == "" {
+		return nil
+	}
+	if h.out.Len() > 0 {
+		h.out.WriteString("\n\n")
+	}
+	h.out.WriteString(text)
+	return nil
+}
+
+func (h *htmlReader) put(v string) {
+	h.page.WriteString(v)
+	h.size += len(v)
+	h.work += (len(v) + 8) * (len(h.open) + 1)
+}
+
+func (h *htmlReader) top() atom.Atom {
+	if n := len(h.open); n > 0 {
+		return h.open[n-1].tag
+	}
+	return 0
+}
+
+// find is the place of the innermost open element of these, not looking out of the cell of a table; -1 for none.
+func (h *htmlReader) find(tags ...atom.Atom) int {
+	for i := len(h.open) - 1; i >= 0; i-- {
+		if slices.Contains(tags, h.open[i].tag) {
+			return i
+		}
+		if h.open[i].tag == atom.Td || h.open[i].tag == atom.Table {
+			break
+		}
+	}
+	return -1
+}
+
+func (h *htmlReader) push(tag atom.Atom) error {
+	if len(h.open) >= aiHTMLDepth {
+		return errAIFileBroken
+	}
+	h.breakPara()
+	h.open = append(h.open, htmlOpen{tag: tag})
+	h.put("<" + tag.String() + ">")
+	return nil
+}
+
+func (h *htmlReader) popTo(n int) {
+	if n < 0 {
+		return
+	}
+	for len(h.open) > n {
+		h.breakPara()
+		h.put("</" + h.top().String() + ">")
+		h.open = h.open[:len(h.open)-1]
+	}
+}
+
+func (h *htmlReader) unmark(n int) {
+	for ; h.written > n; h.written-- {
+		h.put("</" + h.marks[h.written-1].tag.String() + ">")
+	}
+}
+
+func (h *htmlReader) breakPara() {
+	h.unmark(0)
+	if h.para {
+		h.put("</p>")
+		h.para = false
+	}
+	h.ticks = 0
+}
+
+// cell opens a cell in the innermost table.
+func (h *htmlReader) cell() error {
+	if h.top() == atom.Table {
+		if err := h.row(); err != nil {
+			return err
+		}
+	}
+	t := &h.open[len(h.open)-2]
+	t.cells++
+	t.widest = max(t.widest, t.cells)
+	if t.rows*t.widest > aiCellsMax {
+		return errAIFileBroken
+	}
+	h.unmark(0)
+	h.marks = nil
+	return h.push(atom.Td)
+}
+
+func (h *htmlReader) row() error {
+	t := &h.open[len(h.open)-1]
+	t.rows++
+	t.cells = 0
+	if t.rows*t.widest > aiCellsMax {
+		return errAIFileBroken
+	}
+	return h.push(atom.Tr)
+}
+
+// settle opens what a text needs around it: a cell in a table, an item in a list, a paragraph.
+func (h *htmlReader) settle() error {
+	var err error
+	switch h.top() {
+	case atom.Table, atom.Tr:
+		err = h.cell()
+	case atom.Ul, atom.Ol:
+		err = h.push(atom.Li)
+	}
+	if err != nil {
+		return err
+	}
+	if !h.para && !isHeading(h.top()) && h.top() != atom.Pre {
+		h.put("<p>")
+		h.para = true
 	}
 	return nil
 }
 
-func narrowTable(table *html.Node) bool {
-	rows, widest := 0, 0
-	for n := range table.Descendants() {
-		if n.DataAtom != atom.Tr {
-			continue
-		}
-		rows++
-		cells := 0
-		for range n.ChildNodes() {
-			cells++
-		}
-		widest = max(widest, cells)
+func (h *htmlReader) write(text string) error {
+	if h.text += len(text); h.text > 4*aiFileTextMax && strings.TrimSpace(text) != "" {
+		return errAIFileLong
 	}
-	return rows*widest <= aiCellsMax
+	if h.top() != atom.Pre {
+		text = foldSpace(text)
+		if text == "" || text == " " && !h.para && !isHeading(h.top()) {
+			return nil
+		}
+	}
+	if err := h.settle(); err != nil {
+		return err
+	}
+	if h.top() == atom.Pre || slices.ContainsFunc(h.marks, func(m htmlMark) bool { return m.tag == atom.Code }) {
+		for _, r := range text {
+			if h.ticks++; r != '`' {
+				h.ticks = 0
+			}
+			// The fence around code is longer than any in it and is looked for one by one.
+			if h.ticks > 64 {
+				return errAIFileBroken
+			}
+		}
+	}
+	if h.top() != atom.Pre {
+		for ; h.written < len(h.marks); h.written++ {
+			m := h.marks[h.written]
+			if m.tag == atom.A {
+				h.put("<a href=\"" + html.EscapeString(m.href) + "\">")
+			} else {
+				h.put("<" + m.tag.String() + ">")
+			}
+		}
+	}
+	h.put(html.EscapeString(text))
+	return nil
+}
+
+func (h *htmlReader) start(tag atom.Atom, attrs bool) error {
+	if h.top() == atom.Pre {
+		if tag == atom.Br || htmlBreaks[tag] {
+			h.put("\n")
+		}
+		return nil
+	}
+	switch {
+	case tag == atom.Br:
+		if h.para || isHeading(h.top()) {
+			h.put("<br>")
+		}
+	case tag == atom.Hr:
+		if t := h.top(); t == 0 || t == atom.Li || t == atom.Blockquote || t == atom.Td {
+			h.breakPara()
+			h.put("<hr>")
+		}
+	case htmlMarks[tag] != 0:
+		h.mark(htmlMarks[tag], attrs)
+	case isHeading(tag):
+		h.closeHeading()
+		if err := h.settleBlock(); err != nil {
+			return err
+		}
+		return h.push(tag)
+	case htmlBreaks[tag]:
+		h.gap()
+	case tag == atom.Ul, tag == atom.Ol, tag == atom.Blockquote, tag == atom.Pre, tag == atom.Table:
+		h.closeHeading()
+		if tag != atom.Ul && tag != atom.Ol || h.top() == atom.Table || h.top() == atom.Tr {
+			if err := h.settleBlock(); err != nil {
+				return err
+			}
+		}
+		return h.push(tag)
+	case tag == atom.Li:
+		h.closeHeading()
+		if li, list := h.find(atom.Li), h.find(atom.Ul, atom.Ol); li > list {
+			h.popTo(li)
+		} else if list >= 0 {
+			h.popTo(list + 1)
+		} else {
+			if err := h.settleBlock(); err != nil {
+				return err
+			}
+			if err := h.push(atom.Ul); err != nil {
+				return err
+			}
+		}
+		return h.push(atom.Li)
+	case tag == atom.Tr, tag == atom.Td, tag == atom.Th, tag == atom.Caption, tag == atom.Thead, tag == atom.Tbody, tag == atom.Tfoot:
+		at := h.table()
+		if at < 0 {
+			h.gap()
+			return nil
+		}
+		if tag == atom.Td || tag == atom.Th {
+			if len(h.open) > at+1 {
+				at++
+			}
+			h.popTo(at + 1)
+			return h.cell()
+		}
+		h.popTo(at + 1)
+		switch tag {
+		case atom.Tr:
+			return h.row()
+		case atom.Caption:
+			return h.cell()
+		}
+	}
+	return nil
+}
+
+// table is the place of the innermost open table; -1 for none.
+func (h *htmlReader) table() int {
+	for i := len(h.open) - 1; i >= 0; i-- {
+		if h.open[i].tag == atom.Table {
+			return i
+		}
+	}
+	return -1
+}
+
+// settleBlock opens a cell or an item for a block that stands directly in a table or list.
+func (h *htmlReader) settleBlock() error {
+	switch h.top() {
+	case atom.Table, atom.Tr:
+		return h.cell()
+	case atom.Ul, atom.Ol:
+		return h.push(atom.Li)
+	}
+	return nil
+}
+
+func (h *htmlReader) closeHeading() {
+	if isHeading(h.top()) {
+		h.popTo(len(h.open) - 1)
+	}
+}
+
+func (h *htmlReader) gap() {
+	if isHeading(h.top()) {
+		h.unmark(0)
+		h.put(" ")
+		return
+	}
+	h.breakPara()
+}
+
+func (h *htmlReader) mark(tag atom.Atom, attrs bool) {
+	m := htmlMark{tag: tag}
+	for attrs && tag == atom.A {
+		var key, v []byte
+		key, v, attrs = h.z.TagAttr()
+		if m.href == "" && string(key) == "href" && len(v) <= aiHTMLHref {
+			m.href = string(v)
+		}
+	}
+	h.endMark(tag)
+	if len(h.marks) < aiHTMLMarks {
+		h.marks = append(h.marks, m)
+	}
+}
+
+func (h *htmlReader) endMark(tag atom.Atom) {
+	for i := len(h.marks) - 1; i >= 0; i-- {
+		if h.marks[i].tag == tag {
+			h.unmark(i)
+			h.marks = slices.Delete(h.marks, i, i+1)
+			return
+		}
+	}
+}
+
+func (h *htmlReader) end(tag atom.Atom) {
+	if h.top() == atom.Pre && tag != atom.Pre {
+		if htmlBreaks[tag] {
+			h.put("\n")
+		}
+		return
+	}
+	switch {
+	case htmlMarks[tag] != 0:
+		h.endMark(htmlMarks[tag])
+	case isHeading(tag):
+		h.closeHeading()
+	case htmlBreaks[tag]:
+		h.gap()
+	case tag == atom.Ul, tag == atom.Ol, tag == atom.Blockquote, tag == atom.Pre, tag == atom.Li:
+		h.popTo(h.find(tag))
+	case tag == atom.Td, tag == atom.Th, tag == atom.Tr, tag == atom.Caption, tag == atom.Table:
+		at := h.table()
+		switch {
+		case at < 0:
+			return
+		case tag == atom.Tr, tag == atom.Caption:
+			at++
+		case tag != atom.Table:
+			at += 2
+		}
+		h.popTo(at)
+		h.unmark(0)
+		h.marks = nil
+	}
 }
 
 func foldSpace(v string) string {
@@ -452,35 +906,107 @@ func openDocx(data []byte) (map[string]*zip.File, error) {
 	return files, nil
 }
 
-// openEntry reads no more than the size the entry was checked with.
-func openEntry(f *zip.File) (io.ReadCloser, error) {
+// docxPart reads one part of a Word document, no more of it than the size it was checked with.
+type docxPart struct {
+	x      *xml.Decoder
+	in     *aiFileMeter
+	r      io.Closer
+	depth  int
+	tokens int
+}
+
+func openPart(ctx context.Context, f *zip.File, most uint64) (*docxPart, error) {
+	if f.UncompressedSize64 > most {
+		return nil, errAIFileBroken
+	}
 	r, err := f.Open()
 	if err != nil {
 		return nil, errAIFileBroken
 	}
-	return struct {
-		io.Reader
-		io.Closer
-	}{io.LimitReader(r, int64(f.UncompressedSize64)), r}, nil
+	in := &aiFileMeter{ctx: ctx, r: io.LimitReader(r, int64(f.UncompressedSize64)), most: docxTokenMax}
+	return &docxPart{x: xml.NewDecoder(in), in: in, r: r}, nil
 }
 
-func decodeEntry(f *zip.File, out any) error {
-	if f == nil {
-		return nil
+// next is the next token; nil at the end.
+func (p *docxPart) next() (xml.Token, error) {
+	p.in.held = 0
+	if p.tokens++; p.tokens > docxTokens {
+		return nil, errAIFileBroken
 	}
-	r, err := openEntry(f)
+	tok, err := p.x.Token()
+	if errors.Is(err, io.EOF) {
+		return nil, nil
+	}
 	if err != nil {
-		return err
+		return nil, p.failed()
 	}
-	defer r.Close()
-	if err := xml.NewDecoder(r).Decode(out); err != nil {
-		return errAIFileBroken
+	switch tok.(type) {
+	case xml.StartElement:
+		if p.depth++; p.depth > docxDepth {
+			return nil, errAIFileBroken
+		}
+	case xml.EndElement:
+		p.depth--
+	}
+	return tok, nil
+}
+
+func (p *docxPart) failed() error {
+	if p.in.err != nil {
+		return p.in.err
+	}
+	return errAIFileBroken
+}
+
+// skip reads to the end of the element that began last.
+func (p *docxPart) skip() error {
+	for outer := p.depth - 1; p.depth > outer; {
+		if tok, err := p.next(); err != nil || tok == nil {
+			return cmp.Or(err, error(errAIFileBroken))
+		}
 	}
 	return nil
 }
 
+// decode reads the element that began with t into out.
+func (p *docxPart) decode(t xml.StartElement, out any) error {
+	p.in.held = 0
+	if err := p.x.DecodeElement(out, &t); err != nil {
+		return p.failed()
+	}
+	p.depth--
+	return nil
+}
+
+// definitions calls each for the elements of a part, which reads or leaves them.
+func definitions(ctx context.Context, f *zip.File, each func(*docxPart, xml.StartElement) error) error {
+	if f == nil {
+		return nil
+	}
+	p, err := openPart(ctx, f, docxSideMax)
+	if err != nil {
+		return err
+	}
+	defer p.r.Close()
+	for {
+		tok, err := p.next()
+		if err != nil || tok == nil {
+			return err
+		}
+		if t, ok := tok.(xml.StartElement); ok {
+			if err := each(p, t); err != nil {
+				return err
+			}
+		}
+	}
+}
+
 type docxValue struct {
 	Value string `xml:"val,attr"`
+}
+
+func (v *docxValue) on() bool {
+	return v != nil && !slices.Contains([]string{"0", "false", "off"}, strings.ToLower(v.Value))
 }
 
 type docxNumber struct {
@@ -488,33 +1014,57 @@ type docxNumber struct {
 	Level docxValue `xml:"ilvl"`
 }
 
+type docxRun struct {
+	Style  docxValue  `xml:"rStyle"`
+	Vanish *docxValue `xml:"vanish"`
+}
+
 type docxStyle struct {
 	ID      string      `xml:"styleId,attr"`
+	Type    string      `xml:"type,attr"`
+	Default string      `xml:"default,attr"`
 	Name    docxValue   `xml:"name"`
 	Based   docxValue   `xml:"basedOn"`
 	Outline *docxValue  `xml:"pPr>outlineLvl"`
 	Number  *docxNumber `xml:"pPr>numPr"`
+	Vanish  *docxValue  `xml:"rPr>vanish"`
 }
 
-// docxReader writes the main part of a Word document as Markdown: headings, paragraphs, lists and tables.
-type docxReader struct {
-	styles  map[string]docxStyle
-	ordered map[string]bool
-	counts  map[string]*[9]int
-	tables  []*docxTable
-	out     strings.Builder
-	inList  bool
-	size    int
-
-	para    strings.Builder
+// docxLook is what a style and those it is based on say together.
+type docxLook struct {
 	heading int
 	number  *docxNumber
 	hidden  bool
-	text    bool
 }
 
+// docxReader writes the main part of a Word document as Markdown: headings, paragraphs, lists and tables. Hidden text
+// is left out: Word shows a text hidden by two styles at once again, which is left out here too.
+type docxReader struct {
+	*docxPart
+	styles   map[string]docxStyle
+	looks    map[string]docxLook
+	defaults map[string]string
+	hidden   bool
+	ordered  map[string]*[9]bool
+	counts   map[string]*[9]int
+	tables   []*docxTable
+	cells    int
+	out      strings.Builder
+	inList   bool
+	size     int
+
+	para strings.Builder
+	look docxLook
+	runs []docxRunState
+	text bool
+}
+
+// docxRunState says whether a run is hidden, and whether what it stands in is.
+type docxRunState struct{ outer, hidden bool }
+
 type docxTable struct {
-	rows [][]string
+	rows   [][]*strings.Builder
+	hidden bool
 }
 
 func readDocx(ctx context.Context, data []byte) (string, error) {
@@ -522,108 +1072,163 @@ func readDocx(ctx context.Context, data []byte) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	var rels struct {
-		List []struct {
-			Type   string `xml:"Type,attr"`
-			Target string `xml:"Target,attr"`
-		} `xml:"Relationship"`
-	}
-	if err := decodeEntry(files["_rels/.rels"], &rels); err != nil {
+	main := ""
+	if err := definitions(ctx, files["_rels/.rels"], func(_ *docxPart, t xml.StartElement) error {
+		var kind, target string
+		for _, a := range t.Attr {
+			switch a.Name.Local {
+			case "Type":
+				kind = a.Value
+			case "Target":
+				target = a.Value
+			}
+		}
+		if main == "" && t.Name.Local == "Relationship" && strings.HasSuffix(kind, "/officeDocument") {
+			main = strings.TrimPrefix(target, "/")
+		}
+		return nil
+	}); err != nil {
 		return "", err
 	}
-	main := "word/document.xml"
-	for _, r := range rels.List {
-		if strings.HasSuffix(r.Type, "/officeDocument") {
-			main = strings.TrimPrefix(r.Target, "/")
-			break
-		}
-	}
+	main = cmp.Or(main, "word/document.xml")
 	if files[main] == nil || !strings.HasPrefix(main, "word/") {
 		return "", errAIFileKind
 	}
-	d := &docxReader{styles: map[string]docxStyle{}, ordered: map[string]bool{}, counts: map[string]*[9]int{}}
-	var styles struct {
-		List []docxStyle `xml:"style"`
+	d := &docxReader{
+		styles: map[string]docxStyle{}, looks: map[string]docxLook{}, defaults: map[string]string{},
+		ordered: map[string]*[9]bool{}, counts: map[string]*[9]int{},
 	}
-	if err := decodeEntry(files["word/styles.xml"], &styles); err != nil {
+	if err := definitions(ctx, files["word/styles.xml"], d.define); err != nil {
 		return "", err
 	}
-	for _, s := range styles.List {
-		d.styles[s.ID] = s
-	}
-	if err := d.numbering(files["word/numbering.xml"]); err != nil {
+	if err := d.numbering(ctx, files["word/numbering.xml"]); err != nil {
 		return "", err
 	}
-	r, err := openEntry(files[main])
-	if err != nil {
+	if d.docxPart, err = openPart(ctx, files[main], docxEntryMax); err != nil {
 		return "", err
 	}
-	defer r.Close()
-	if err := d.read(ctx, xml.NewDecoder(r)); err != nil {
-		if _, known := errors.AsType[*apiError](err); known {
-			return "", err
-		}
-		return "", errAIFileBroken
+	defer d.r.Close()
+	if err := d.read(); err != nil {
+		return "", err
 	}
 	return d.out.String(), nil
 }
 
-func (d *docxReader) numbering(f *zip.File) error {
-	var in struct {
-		Abstract []struct {
-			ID     string `xml:"abstractNumId,attr"`
-			Levels []struct {
-				Level  string    `xml:"ilvl,attr"`
-				Format docxValue `xml:"numFmt"`
-			} `xml:"lvl"`
-		} `xml:"abstractNum"`
-		Numbers []struct {
-			ID       string    `xml:"numId,attr"`
-			Abstract docxValue `xml:"abstractNumId"`
-		} `xml:"num"`
-	}
-	if err := decodeEntry(f, &in); err != nil {
-		return err
-	}
-	levels := map[string][]string{}
-	for _, a := range in.Abstract {
-		for _, l := range a.Levels[:min(len(a.Levels), 9)] {
-			if l.Format.Value != "bullet" && l.Format.Value != "none" {
-				levels[a.ID] = append(levels[a.ID], l.Level)
-			}
+func (d *docxReader) define(p *docxPart, t xml.StartElement) error {
+	switch t.Name.Local {
+	case "rPrDefault":
+		var all struct {
+			Vanish *docxValue `xml:"rPr>vanish"`
 		}
-	}
-	for _, n := range in.Numbers {
-		for _, l := range levels[n.Abstract.Value] {
-			d.ordered[n.ID+" "+l] = true
+		if err := p.decode(t, &all); err != nil {
+			return err
+		}
+		d.hidden = d.hidden || all.Vanish.on()
+	case "style":
+		var s docxStyle
+		if err := p.decode(t, &s); err != nil {
+			return err
+		}
+		if len(d.styles) >= docxDefinitions {
+			return errAIFileBroken
+		}
+		if same, twice := d.styles[s.ID]; twice && same.Vanish.on() {
+			s.Vanish = same.Vanish
+		}
+		d.styles[s.ID] = s
+		if s.Default == "1" || s.Default == "true" || s.Default == "on" {
+			d.defaults[s.Type] = s.ID
 		}
 	}
 	return nil
 }
 
-// style is the heading level and the list a style gives its paragraphs, from the styles it is based on too.
-func (d *docxReader) style(id string) (heading int, number *docxNumber) {
-	for range 10 {
+// numbering finds the levels that count. Lists share those of their definition, so no list costs more than its name.
+func (d *docxReader) numbering(ctx context.Context, f *zip.File) error {
+	abstract := map[string]*[9]bool{}
+	return definitions(ctx, f, func(p *docxPart, t xml.StartElement) error {
+		switch t.Name.Local {
+		case "abstractNum":
+			var a struct {
+				ID     string `xml:"abstractNumId,attr"`
+				Levels []struct {
+					Level  string    `xml:"ilvl,attr"`
+					Format docxValue `xml:"numFmt"`
+				} `xml:"lvl"`
+			}
+			if err := p.decode(t, &a); err != nil {
+				return err
+			}
+			if abstract[a.ID] != nil || len(abstract) >= docxDefinitions || len(a.Levels) > 9 {
+				return errAIFileBroken
+			}
+			abstract[a.ID] = new([9]bool)
+			for _, l := range a.Levels {
+				if n, err := strconv.Atoi(l.Level); err == nil && n >= 0 && n < 9 {
+					abstract[a.ID][n] = l.Format.Value != "bullet" && l.Format.Value != "none"
+				}
+			}
+		case "num":
+			var n struct {
+				ID       string    `xml:"numId,attr"`
+				Abstract docxValue `xml:"abstractNumId"`
+			}
+			if err := p.decode(t, &n); err != nil {
+				return err
+			}
+			if _, twice := d.ordered[n.ID]; twice || len(d.ordered) >= docxDefinitions {
+				return errAIFileBroken
+			}
+			d.ordered[n.ID] = abstract[n.Abstract.Value]
+		}
+		return nil
+	})
+}
+
+// styled is what the style id gives its text, or the default style of its type when there is no such style.
+func (d *docxReader) styled(kind, id string) docxLook {
+	if _, ok := d.styles[id]; !ok {
+		id = d.defaults[kind]
+	}
+	var chain []string
+	var look docxLook
+	for {
+		if known, ok := d.looks[id]; ok {
+			look = known
+			break
+		}
 		s, ok := d.styles[id]
 		if !ok {
 			break
 		}
-		name := strings.ToLower(s.Name.Value)
-		if heading == 0 {
-			if level, ok := strings.CutPrefix(name, "heading "); ok {
-				heading, _ = strconv.Atoi(level)
-			} else if name == "title" {
-				heading = 1
-			} else if s.Outline != nil {
-				heading = docxOutline(s.Outline.Value)
-			}
-		}
-		if number == nil {
-			number = s.Number
-		}
+		// Ends the search when styles are based on each other.
+		d.looks[id] = docxLook{}
+		chain = append(chain, id)
 		id = s.Based.Value
 	}
-	return min(max(heading, 0), 6), number
+	for _, id := range slices.Backward(chain) {
+		s := d.styles[id]
+		name := strings.ToLower(s.Name.Value)
+		heading := 0
+		if level, ok := strings.CutPrefix(name, "heading "); ok {
+			heading, _ = strconv.Atoi(level)
+		} else if name == "title" {
+			heading = 1
+		} else if s.Outline != nil {
+			heading = docxOutline(s.Outline.Value)
+		}
+		if heading > 0 {
+			look.heading = min(heading, 6)
+		}
+		if s.Number != nil {
+			look.number = s.Number
+		}
+		if s.Vanish != nil {
+			look.hidden = s.Vanish.on()
+		}
+		d.looks[id] = look
+	}
+	return look
 }
 
 func docxOutline(v string) int {
@@ -633,92 +1238,125 @@ func docxOutline(v string) int {
 	return 0
 }
 
-func (d *docxReader) read(ctx context.Context, x *xml.Decoder) error {
-	for n := 0; ; n++ {
-		if n%1000 == 0 && ctx.Err() != nil {
-			return ctx.Err()
-		}
-		tok, err := x.Token()
-		if errors.Is(err, io.EOF) {
-			return nil
-		}
-		if err != nil {
+func (d *docxReader) read() error {
+	for {
+		tok, err := d.next()
+		if err != nil || tok == nil {
 			return err
 		}
 		switch t := tok.(type) {
 		case xml.StartElement:
-			if err := d.start(x, t); err != nil {
-				return err
-			}
+			err = d.start(t)
 		case xml.EndElement:
 			d.end(t.Name.Local)
 		case xml.CharData:
-			if d.text && !d.hidden {
-				if d.size += len(t); d.size > 4*aiFileTextMax {
-					return errAIFileLong
-				}
-				d.para.Write(t)
+			if d.text {
+				err = d.add(string(t))
 			}
+		}
+		if err != nil {
+			return err
 		}
 	}
 }
 
-func (d *docxReader) start(x *xml.Decoder, t xml.StartElement) error {
+func (d *docxReader) add(text string) error {
+	if n := len(d.runs); n > 0 && d.runs[n-1].hidden || n == 0 && d.base() {
+		return nil
+	}
+	if d.size += len(text); d.size > 4*aiFileTextMax {
+		return errAIFileLong
+	}
+	d.para.WriteString(text)
+	return nil
+}
+
+// base says whether text is hidden here before its run says anything.
+func (d *docxReader) base() bool {
+	n := len(d.tables)
+	return d.hidden || d.look.hidden || n > 0 && d.tables[n-1].hidden
+}
+
+func (d *docxReader) start(t xml.StartElement) error {
 	switch t.Name.Local {
 	// Pictures, and what a tracked change took out.
 	case "drawing", "pict", "object", "del", "moveFrom", "Fallback":
-		return x.Skip()
+		return d.skip()
 	case "p":
 		d.para.Reset()
-		d.heading, d.number = 0, nil
+		d.look = d.styled("paragraph", "")
 	case "pPr":
 		var props struct {
 			Style   docxValue   `xml:"pStyle"`
 			Outline *docxValue  `xml:"outlineLvl"`
 			Number  *docxNumber `xml:"numPr"`
 		}
-		if err := x.DecodeElement(&props, &t); err != nil {
+		if err := d.decode(t, &props); err != nil {
 			return err
 		}
-		d.heading, d.number = d.style(props.Style.Value)
+		d.look = d.styled("paragraph", props.Style.Value)
 		if props.Outline != nil {
-			d.heading = docxOutline(props.Outline.Value)
+			d.look.heading = docxOutline(props.Outline.Value)
 		}
 		if props.Number != nil {
-			d.number = props.Number
+			d.look.number = props.Number
 		}
 	case "r":
-		d.hidden = false
-	case "rPr":
-		var props struct {
-			Vanish *docxValue `xml:"vanish"`
+		outer := false
+		if n := len(d.runs); n > 0 {
+			outer = d.runs[n-1].hidden
 		}
-		if err := x.DecodeElement(&props, &t); err != nil {
+		d.runs = append(d.runs, docxRunState{outer: outer, hidden: outer || d.base() || d.styled("character", "").hidden})
+	case "rPr":
+		var props docxRun
+		if err := d.decode(t, &props); err != nil {
 			return err
 		}
-		d.hidden = props.Vanish != nil && !slices.Contains([]string{"0", "false", "off"}, props.Vanish.Value)
+		if n := len(d.runs); n > 0 {
+			hidden := d.base() || d.styled("character", props.Style.Value).hidden
+			if props.Vanish != nil {
+				hidden = props.Vanish.on()
+			}
+			d.runs[n-1].hidden = d.runs[n-1].outer || hidden
+		}
 	case "t":
 		d.text = true
 	case "tab":
-		d.para.WriteByte(' ')
+		return d.add(" ")
 	case "br", "cr":
-		d.para.WriteByte('\n')
+		return d.add("\n")
 	case "noBreakHyphen":
-		d.para.WriteByte('-')
+		return d.add("-")
 	case "tbl":
 		if len(d.tables) == docxTables {
 			return errAIFileBroken
 		}
-		d.tables = append(d.tables, &docxTable{})
-	case "tr":
-		if n := len(d.tables); n > 0 {
-			d.tables[n-1].rows = append(d.tables[n-1].rows, nil)
+		outer := len(d.tables) > 0 && d.tables[len(d.tables)-1].hidden
+		d.tables = append(d.tables, &docxTable{hidden: outer || d.styled("table", "").hidden})
+	case "tblPr":
+		var props struct {
+			Style docxValue `xml:"tblStyle"`
 		}
-	case "tc":
+		if err := d.decode(t, &props); err != nil {
+			return err
+		}
 		if n := len(d.tables); n > 0 {
-			if rows := d.tables[n-1].rows; len(rows) > 0 {
-				rows[len(rows)-1] = append(rows[len(rows)-1], "")
-			}
+			outer := n > 1 && d.tables[n-2].hidden
+			d.tables[n-1].hidden = outer || d.styled("table", props.Style.Value).hidden
+		}
+	case "tr", "tc":
+		n := len(d.tables)
+		if n == 0 {
+			return nil
+		}
+		if d.cells++; d.cells > aiCellsMax {
+			return errAIFileBroken
+		}
+		rows := &d.tables[n-1].rows
+		if t.Name.Local == "tr" {
+			*rows = append(*rows, nil)
+		} else if last := len(*rows) - 1; last >= 0 {
+			(*rows)[last] = append((*rows)[last], new(strings.Builder))
 		}
 	}
 	return nil
@@ -728,6 +1366,10 @@ func (d *docxReader) end(name string) {
 	switch name {
 	case "t":
 		d.text = false
+	case "r":
+		if n := len(d.runs); n > 0 {
+			d.runs = d.runs[:n-1]
+		}
 	case "p":
 		text := strings.TrimSpace(d.para.String())
 		d.para.Reset()
@@ -746,7 +1388,9 @@ func (d *docxReader) end(name string) {
 			return
 		}
 		for _, row := range t.rows {
-			d.cell(strings.Join(row, " "))
+			for _, c := range row {
+				d.cell(c.String())
+			}
 		}
 	}
 }
@@ -762,7 +1406,13 @@ func (d *docxReader) cell(text string) bool {
 		return true
 	}
 	row := rows[len(rows)-1]
-	row[len(row)-1] = strings.TrimSpace(row[len(row)-1] + " " + strings.Join(strings.Fields(text), " "))
+	b := row[len(row)-1]
+	for word := range strings.FieldsSeq(text) {
+		if b.Len() > 0 {
+			b.WriteByte(' ')
+		}
+		b.WriteString(word)
+	}
 	return true
 }
 
@@ -774,12 +1424,12 @@ func (t *docxTable) markdown() string {
 	}
 	first := true
 	for _, row := range t.rows {
-		if !slices.ContainsFunc(row, func(c string) bool { return c != "" }) {
+		if !slices.ContainsFunc(row, func(c *strings.Builder) bool { return c.Len() > 0 }) {
 			continue
 		}
 		b.WriteString("|")
 		for _, c := range row {
-			b.WriteString(" " + strings.ReplaceAll(c, "|", "\\|") + " |")
+			b.WriteString(" " + strings.ReplaceAll(c.String(), "|", "\\|") + " |")
 		}
 		b.WriteString("\n")
 		if first {
@@ -793,8 +1443,8 @@ func (t *docxTable) markdown() string {
 var docxMarkup = regexp.MustCompile("^\\s{0,3}(#{1,6}(\\s|$)|>|`{3}|~{3}|=+\\s*$|-+\\s*$|\\|)")
 
 func (d *docxReader) paragraph(text string) {
-	if d.heading > 0 {
-		d.block(strings.Repeat("#", d.heading)+" "+strings.Join(strings.Fields(text), " "), false)
+	if d.look.heading > 0 {
+		d.block(strings.Repeat("#", d.look.heading)+" "+strings.Join(strings.Fields(text), " "), false)
 		return
 	}
 	lines := strings.Split(text, "\n")
@@ -803,15 +1453,15 @@ func (d *docxReader) paragraph(text string) {
 			lines[i] = "\\" + strings.TrimSpace(l)
 		}
 	}
-	if d.number == nil || d.number.ID.Value == "" || d.number.ID.Value == "0" {
+	if d.look.number == nil || d.look.number.ID.Value == "" || d.look.number.ID.Value == "0" {
 		d.block(strings.Join(lines, "\n"), false)
 		return
 	}
-	level, _ := strconv.Atoi(d.number.Level.Value)
+	level, _ := strconv.Atoi(d.look.number.Level.Value)
 	level = min(max(level, 0), 8)
 	mark := "- "
-	id := d.number.ID.Value
-	if d.ordered[id+" "+strconv.Itoa(level)] {
+	id := d.look.number.ID.Value
+	if levels := d.ordered[id]; levels != nil && levels[level] {
 		if d.counts[id] == nil {
 			d.counts[id] = new([9]int)
 		}
@@ -836,6 +1486,35 @@ func (d *docxReader) block(text string, list bool) {
 	}
 	d.out.WriteString(text)
 	d.inList = list
+}
+
+// inPDFMemory stops work when the process has come to hold much more memory since it began. The objects of a PDF can
+// take a thousand times the room of the file, and pdfcpu only limits what one stream unpacks to.
+func inPDFMemory(ctx context.Context, work func(context.Context) error) error {
+	used := func() uint64 {
+		sample := []metrics.Sample{{Name: "/memory/classes/heap/objects:bytes"}}
+		metrics.Read(sample)
+		return sample[0].Value.Uint64()
+	}
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	most := used() + aiPDFMemory
+	go func() {
+		tick := time.NewTicker(20 * time.Millisecond)
+		defer tick.Stop()
+		for {
+			select {
+			case <-ctx.Done():
+				return
+			case <-tick.C:
+				if used() > most {
+					cancel()
+					return
+				}
+			}
+		}
+	}()
+	return work(ctx)
 }
 
 func openPDF(ctx context.Context, data []byte) (*model.Context, error) {
@@ -978,11 +1657,13 @@ func (s *Server) ReadAIDocument(ctx context.Context, a AIReadDocumentArgs) error
 		}
 		var pages []byte
 		err = inAIFileGate(ctx, func(ctx context.Context) error {
-			doc, err := openPDF(ctx, data)
-			if err == nil {
-				pages, err = cutPDF(ctx, doc, int(part.FirstPage), int(part.Pages))
-			}
-			return err
+			return inPDFMemory(ctx, func(ctx context.Context) error {
+				doc, err := openPDF(ctx, data)
+				if err == nil {
+					pages, err = cutPDF(ctx, doc, int(part.FirstPage), int(part.Pages))
+				}
+				return err
+			})
 		})
 		if ctx.Err() != nil {
 			return ctx.Err()
@@ -990,15 +1671,35 @@ func (s *Server) ReadAIDocument(ctx context.Context, a AIReadDocumentArgs) error
 		if err != nil {
 			return s.failAIReading(ctx, a, oas.AiDocumentErrorUnreadable)
 		}
-		res, micros, err := s.completeAI(ctx, aiCall{workspaceID: d.WorkspaceID, inboxID: &d.InboxID, purpose: aiForFile}, conn, ai.Request{
-			Model: ai.Economy, Input: aiReadPrompt, PDF: pages, PDFPages: int64(part.Pages), Schema: aiReadSchema, MaxOutput: aiPDFOutput,
-		})
-		return s.settleAIPart(job, a, conn, part, res, micros, err)
+		most, err := aiReadCost(conn.Provider, part.Pages)
+		if err != nil {
+			return err
+		}
+		// Counted in full before the call, so that a crash cannot spend more than was confirmed.
+		held, err := s.st.HoldAiDocumentCost(ctx, store.HoldAiDocumentCostParams{WorkspaceID: d.WorkspaceID, ID: d.ID, ReadID: a.ReadID, Micros: most})
+		if err != nil {
+			return err
+		}
+		if held == 0 {
+			return s.failAIReading(ctx, a, oas.AiDocumentErrorCostLimit)
+		}
+		res, micros, callErr := s.completeAI(ctx, aiCall{workspaceID: d.WorkspaceID, inboxID: &d.InboxID, purpose: aiForFile}, conn, aiReadRequest(pages, part.Pages))
+		if err := s.settleAIReadCost(ctx, a, micros-most); err != nil {
+			return err
+		}
+		return s.settleAIPart(job, a, conn, part, res, callErr)
 	})
 }
 
+// settleAIReadCost puts the real cost of a call in the place of what was held for it.
+func (s *Server) settleAIReadCost(ctx context.Context, a AIReadDocumentArgs, delta int64) error {
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), aiSettleTimeout)
+	defer cancel()
+	return s.st.SettleAiDocumentCost(ctx, store.SettleAiDocumentCostParams{WorkspaceID: a.WorkspaceID, ID: a.DocumentID, ReadID: a.ReadID, Delta: delta})
+}
+
 // settleAIPart keeps what a call made of a part and decides how the reading goes on.
-func (s *Server) settleAIPart(job context.Context, a AIReadDocumentArgs, conn store.AiConnection, part store.AiDocumentPart, res ai.Result, micros int64, callErr error) error {
+func (s *Server) settleAIPart(job context.Context, a AIReadDocumentArgs, conn store.AiConnection, part store.AiDocumentPart, res ai.Result, callErr error) error {
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(job), aiSettleTimeout)
 	defer cancel()
 	fault, isAI := errors.AsType[*ai.Error](callErr)
@@ -1031,9 +1732,6 @@ func (s *Server) settleAIPart(job context.Context, a AIReadDocumentArgs, conn st
 	err := s.inTx(ctx, a.WorkspaceID, func(q *store.Queries, ev *eventBatch) error {
 		d, ok, err := lockAIReading(ctx, q, a)
 		if err != nil || !ok {
-			return err
-		}
-		if err := q.AddAiDocumentCost(ctx, store.AddAiDocumentCostParams{WorkspaceID: d.WorkspaceID, ID: d.ID, Micros: micros}); err != nil {
 			return err
 		}
 		switch {

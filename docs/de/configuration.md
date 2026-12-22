@@ -46,6 +46,7 @@ und `t`/`f`.
 | `YUVA_MCP` | `on` | `off` schaltet den MCP-Endpunkt `/mcp` ab (er antwortet mit `404`). OAuth bleibt an. |
 | `YUVA_PANEL` | `on` | `off` liefert das Panel und die OAuth-Zustimmung nicht mehr aus; API-Schlüssel funktionieren weiter. |
 | `YUVA_MEMBER_APPS` | `on` | Mitglieder können sich mit Yuvas eigenen iOS- und Android-Apps anmelden; eine andere Einstellung brauchen sie nicht. Weil sich eine andere App auf dem Telefon als Yuvas App ausgeben kann, zeigt die Zustimmungsseite, welches Gerät fragt, und warnt davor, eine nicht selbst gestartete Anmeldung fortzusetzen. Bei `off` können sie sich nicht anmelden, und bereits angemeldete bekommen `403 member_apps_disabled`. Nötig ist auch das Panel, denn es fragt nach der Zustimmung. Siehe [Mitglieds-Apps](headless.md#mitglieds-apps). |
+| `YUVA_PUSH_RELAY` | `https://push.useyuva.com` | Das Relay, das Benachrichtigungen für Yuvas iOS- und Android-Apps an Apple und Google übergibt. Ihr Text wird für genau dieses Gerät verschlüsselt, bevor er den Server verlässt; das Relay sieht das Push-Token des Geräts und die App, nie den Text. Kontaktiert wird nichts, solange keine Mitglieds-App ein Gerät registriert hat und nichts zu senden ist. Eine `https`-URL nutzt ein anderes Relay, auf einer privaten Adresse nur mit `YUVA_WEBHOOK_ALLOW_PRIVATE=true`. Bei `off` bekommen die Apps keinen Push. Funktioniert auch ohne die [Web-Push](#web-push)-Schlüssel. |
 | `YUVA_PANEL_ANALYTICS_KEY` | nicht gesetzt | Der öffentliche Schlüssel (`yuva_ak_…`) einer Website in [Analytics](analytics.md) auf diesem Server, deren Domain die des Panels ist. Das Panel zählt dann dort seine eigenen Ansichten, mit `:id` statt Datensatz-IDs (`/conversations/:id`); keine Konversations- oder Kontakt-ID wird gesendet. |
 | `YUVA_OAUTH_FIRST_PARTY_CLIENTS` | nicht gesetzt | OAuth-`client_id`s, durch Komma oder Leerzeichen getrennt (bei Apps, die sich per Metadaten-Dokument registrieren, ihre `https`-URL), die Ihre eigenen Mitglieds-Apps sind, neben Yuvas eingebauten iOS- und Android-Apps. Nur Mitglieds-Apps dürfen die ganze API anfordern und als das Mitglied senden, was auch immer [Bots dürfen senden](headless.md#bots-may-send) sagt; jeder andere Client ist ein Assistent. Wird exakt verglichen. Nicht gesetzt, sind nur die eingebauten Apps Mitglieds-Apps. |
 | `YUVA_WIDGET` | `on` | `off` liefert `/yuva.js`, `/yuva-chat.js`, `/yuva-docs.js` und `/yuva-analytics.js` nicht mehr aus; `/client/v1` bleibt. |
@@ -279,6 +280,21 @@ Die Befehle laufen wie unter [Operator-Befehle](operations.md#operator-befehle):
 | `YUVA_VAPID_PUBLIC_KEY` | nicht gesetzt | Öffentlicher VAPID-Schlüssel. Setzen Sie beide Schlüssel oder keinen; `yuva vapid-keys` gibt ein Paar aus. |
 | `YUVA_VAPID_PRIVATE_KEY` | nicht gesetzt | Privater VAPID-Schlüssel. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + Adresse aus `YUVA_SMTP_FROM`, sonst `YUVA_PUBLIC_URL`, wenn `https` | Kontakt für Push-Dienste: `mailto:…` oder `https://…`. |
+
+## Push-Relay
+
+Liest nur `yuva push-relay`; von den Variablen oben gelten dort nur `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` und `YUVA_TRUSTED_PROXIES`. Siehe
+[Ein Relay betreiben](member-apps.md#ein-relay-betreiben).
+
+| Variable | Standard | Bedeutung |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | erforderlich | Mindestens 32 zufällige Zeichen (`openssl rand -base64 32`). Signiert die Schlüssel, die das Relay an Server ausgibt; eine Änderung macht sie unbekannt. |
+| `YUVA_RELAY_BLOCKED` | nicht gesetzt | Server-IDs, durch Komma getrennt, deren Pushes mit `403 server_blocked` abgelehnt werden. |
+| `YUVA_RELAY_APNS_KEY` | nicht gesetzt | Der Text der APNs-Schlüsseldatei (`.p8`). Setzen Sie alle vier APNs-Variablen oder keine; das Relay braucht APNs, FCM oder beides. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | nicht gesetzt | Die ID des Schlüssels und Ihre Apple-Team-ID, je 10 Zeichen. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | nicht gesetzt | Die Bundle-ID der iOS-App. Pushes an eine andere iOS-App werden abgelehnt. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | nicht gesetzt | Der Text der JSON-Schlüsseldatei eines Dienstkontos aus dem Firebase-Projekt der Android-App. |
 
 ## Tracing
 

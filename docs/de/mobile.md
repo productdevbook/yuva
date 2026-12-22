@@ -1,7 +1,8 @@
 # Mobile-SDKs
 
 Native SDKs für iOS (SwiftUI) und Android (Jetpack Compose) geben Ihrer App eine Unterhaltungsliste,
-einen Verlauf mit Anhängen und ein Feedback-Formular.
+einen Verlauf mit Anhängen, ein Feedback-Formular, Ihr Hilfecenter, Neuigkeiten und Roadmap sowie einen
+Ungelesen-Zähler.
 
 ## 1. Einen App-Kanal anlegen
 
@@ -93,6 +94,26 @@ Client (`yuva.setPushToken(...)`). Eine App, die `setPushToken` nie aufruft, sen
 weiter selbst. Der Push trägt `yuva_conversation_id` wie ein selbst gesendeter;
 `Yuva.handleNotification(...)` öffnet die Unterhaltung.
 
+### Ungelesen-Zähler
+
+`client.unread` zählt, was der Nutzer noch nicht gelesen hat: `messages` ist die Zahl der Unterhaltungen mit
+einer ungelesenen Antwort, `whatsNew` die Zahl neuer [Neuigkeiten](whats-new.md)-Einträge.
+
+```swift
+Text("\(yuva.unread.messages)")          // beobachtbar, aktualisiert sich selbst
+await yuva.unread.refresh()              // wenn Ihr Push ankommt
+```
+
+```kotlin
+val messages by yuva.unread.messages.collectAsState()   // StateFlow<Int>
+yuva.unread.refresh()                                   // in einer Coroutine, wenn Ihr Push ankommt
+```
+
+Solange die App im Vordergrund ist und der Nutzer eine Sitzung hat, ändert sich der Zähler live. Das Lesen
+eines Zählers legt nie einen Besucher an, und `signOut()` setzt beide auf 0. Die Markierung für Neuigkeiten
+bleibt auf dem Gerät; bevor der Nutzer etwas geöffnet hat, zählen die Einträge der letzten 30 Tage, und
+höchstens 10 werden gezählt.
+
 ## 5. Newsletter-Abonnements
 
 Angemeldete Nutzer können in Ihrer App Abonnements von [Mailinglisten](lists.md) verwalten. Die
@@ -183,6 +204,8 @@ Gut zu wissen:
 | `YuvaConversationsView` | Die Unterhaltungen des Nutzers; öffnet und beginnt Verläufe. |
 | `YuvaThreadView` (iOS) | Einen Verlauf. |
 | `YuvaHelpView` | Das [Hilfecenter](help-center.md) des Posteingangs: Suche, Sammlungen und Artikel. Öffnet mit `article` (der ID) einen Artikel oder mit `query` eine Suche. Braucht keinen angemeldeten Nutzer. Unter Android fügt `onClose` eine Schaltfläche zum Schließen hinzu. |
+| `YuvaWhatsNewView` | Die [Neuigkeiten](whats-new.md) des Posteingangs, neueste zuerst; öffnet mit `entry` (der ID) einen Eintrag. Braucht keinen angemeldeten Nutzer. |
+| `YuvaRoadmapView` | Das [Roadmap-Board](roadmap-board.md) des Posteingangs: Ideen nach Phase und Stimmen, Antworten und Vorschlagen; öffnet mit `idea` eine Idee. Abstimmen und Vorschlagen braucht einen identifizierten Nutzer; anderen wird gesagt, sie sollen sich anmelden, und mit `onSignInRequired` kann Ihre App ihre Anmeldung starten. |
 | `YuvaFeedbackView` | Feedback mit Kategorie, optionalen Screenshots oder Dateien und Gerätedaten. Nimmt `screen` und `onDone`. |
 
 Geschlossene Unterhaltungen zeigen eine Bewertungskarte, wenn der Posteingang um Bewertungen bittet.
@@ -219,8 +242,10 @@ curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
 
 Der Schlüssel braucht den Scope `inboxes:manage`. Solange es aus ist, schlägt `setContactEmail` mit `403` fehl.
 
-`YuvaConversationsView` zeigt über den Unterhaltungen eine Zeile „Hilfecenter“, wenn der Posteingang ein
-veröffentlichtes [Hilfecenter](help-center.md) hat und kein `section` gesetzt ist. Nutzer suchen und lesen Artikel
+Solange kein `section` gesetzt ist, zeigt `YuvaConversationsView` über den Unterhaltungen die Zeilen
+Hilfecenter, Neuigkeiten (mit Ungelesen-Zahl) und Roadmap, jeweils wenn der Posteingang ein veröffentlichtes
+[Hilfecenter](help-center.md), [Neuigkeiten](whats-new.md) oder ein öffentliches
+[Roadmap-Board](roadmap-board.md) hat. Nutzer suchen und lesen Artikel
 in der Sprache ihres Geräts, oder in der des Centers, wenn es diese nicht anbietet, und geben an, ob ein Artikel
 hilfreich war. Die Schaltfläche zum Schreiben unter einem Artikel beginnt eine Unterhaltung, die Ihrem Team zeigt,
 welcher Artikel gelesen wurde. Artikel, die Ihr Team als Karte sendet, öffnen sich in der App. Links in einem Artikel
@@ -300,6 +325,10 @@ Enthält Ihr Identitäts-Token `name`, ergänzen Sie **Name** im Manifest und in
 | `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` | Senden Ja oder Nein, bei einer Änderung mit der früheren Antwort als `previous`, und den Treffer, den ein Nutzer geöffnet hat. Übergeben Sie das `locale` des Artikels. |
 | `YuvaMessage.cards` | Die mit einer Nachricht gesendeten Artikel: `title`, `excerpt`, `url` und `articleId`. |
 | `events()` | Live-Updates (`AsyncStream` / `SharedFlow`). |
+| `unread` | Die [Ungelesen-Zähler](#ungelesen-zähler). |
+| `whatsNew(locale:, cursor:)`, `whatsNewEntry(id:)`, `markWhatsNewSeen(publishedAt)` | Neuigkeiten für eigene Ansichten ohne Sitzung lesen und als gelesen markieren. |
+| `roadmap()`, `ideas(stage:, query:, sort:, cursor:)`, `idea(id:)` | Das öffentliche Roadmap-Board lesen. |
+| `suggestIdea(title:, body:)`, `replyToIdea(id:, body:)`, `voteIdea(idea, voted:)` | Darauf schreiben. Braucht einen identifizierten Nutzer (`canJoinRoadmap`), sonst `403 sign_in_required`. |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter-Abonnements des angemeldeten Nutzers. |
 
 Feedback aus Ihrem eigenen Backend, ohne SDK: `POST /v1/feedback` mit einem API-Schlüssel, der

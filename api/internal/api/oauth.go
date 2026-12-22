@@ -669,6 +669,9 @@ func revokeGrant(ctx context.Context, q *store.Queries, workspaceID, grantID uui
 	if err := q.DeleteOAuthGrantTokens(ctx, store.DeleteOAuthGrantTokensParams{WorkspaceID: workspaceID, GrantID: grantID}); err != nil {
 		return false, err
 	}
+	if err := q.DeleteGrantDevices(ctx, store.DeleteGrantDevicesParams{WorkspaceID: workspaceID, GrantID: grantID}); err != nil {
+		return false, err
+	}
 	return true, q.DeleteOAuthGrantCodes(ctx, store.DeleteOAuthGrantCodesParams{WorkspaceID: workspaceID, GrantID: grantID})
 }
 

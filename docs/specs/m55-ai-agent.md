@@ -235,8 +235,8 @@ As built (Y-416), files:
 - Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`.
   Replacing takes the passages of the old file out at once and discards drafts made from it, unlike a corrected text: the
   old text is gone, so nobody could look up what the agent still says.
-- The dialog cannot count the pages of a PDF, so the server does: without a `confirm_cost_usd` of at least $0.002 a page
-  the upload answers `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd`, and stores nothing.
+- The dialog cannot count the pages of a PDF, so the server does: without a `confirm_cost_usd` that covers the longest
+  answer to every part (3.3) the upload answers `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd`, and stores nothing.
 - The text of a file can be corrected up to its 400,000 characters, a typed one up to 100,000.
 
 ### 3.3 Reading files **[Exists]**
@@ -251,8 +251,13 @@ As built (Y-416), files:
   page that is cut, or a part that fails twice for another reason, fails the document. Finished parts are kept for
   a retry. The file goes to the provider, which the dialog says.
 - **Cost**: a page is 1,500 to 3,000 tokens of text plus up to 1,568 for its picture (Claude's figures), and about
-  as much text comes back: $0.0012 to $0.0020 a page. The dialog says "up to $0.002 a page, up to $0.20 for these
-  100 pages" and asks before it starts.
+  as much text comes back. A dense page can take several times that, so the estimate is not this average but what
+  Yuva's budget holds for the calls: each part once with 12,000 output tokens, $0.0031 a page in parts of three and
+  $0.0075 for a single page (Economy, regional price). The dialog says it and asks before it starts.
+- **What was confirmed is the ceiling** (`cost_limit_micros`). The most a call can cost is counted before it is made,
+  in the same statement that compares it with the ceiling, and replaced by the real cost afterwards, so also repeated
+  and halved parts and a crash stay within it. A call that could pass it is not made: the reading stops as `failed`
+  with `cost_limit`, and `retry` asks for the cost of the pages that are left.
 - **A person checks it first.** A model can misread a price, a date or a phone number, and step C compares answers
   with that same text, so it can never notice. A PDF meant for customers gets the state `to_review`: its passages
   count as `team`, so they serve drafts only, until an owner or admin has opened the text beside the original and
@@ -261,23 +266,29 @@ As built (Y-416), files:
 - Not built: comparing the numbers with the PDF's own text layer. `pdfcpu` gives page content, not decoded text, so
   it would need the parser D11 avoids.
 
-As built (Y-416): `ai_read.go`, migration 00231.
+As built (Y-416): `ai_read.go`, migrations 00231 and 00232.
 
 - Everything but the model's work is done while the file is uploaded, so the answer tells what is wrong with it. A PDF is
   also cut into its parts once then: a page that is missing is found before anything is paid for.
 - `ai_document_parts` holds a row for each call: first page, pages, attempts and, once it is there, the text. A cut part is
   replaced by its halves. The rows go when the text is complete; a `failed` document keeps them for `retry`, which gives
-  the others their attempts again.
+  the others their attempts again. After `no_text` it reads all pages anew; after `too_long` it is refused.
 - The job reads one part and comes back at once for the next, as saved questions do, so every part takes the shared slot
   anew. A busy or silent provider is asked again after a minute, or after the time it names up to ten; the second failure
   ends the reading like any other.
-- `error` says why: `budget`, `not_connected`, `provider`, `page_too_long`, `unreadable`, `no_text`, `too_long`.
+- `error` says why: `budget`, `cost_limit`, `not_connected`, `provider`, `page_too_long`, `unreadable`, `no_text`, `too_long`.
 - `confirm` takes the `version` that was checked, so nobody confirms a text somebody changed meanwhile. A correction does
   not confirm the text by itself, and a team PDF opened to customers becomes `to_review` too. Until then its passages
   are stored with the audience `team`; confirming re-marks them.
 - Encrypted means any encryption, also a PDF that opens without a password but forbids copying.
 - DOCX: heading levels come from the styles, those they are based on and their outline level, since Word translates
-  the names; hidden text and what a tracked change deleted are left out. HTML: pictures are left out, links stay.
+  the names. What a tracked change deleted and hidden text are left out: hidden directly, by its character, paragraph
+  or table style, by a style these are based on or by the document's defaults.
+- Every parser counts while it reads and ends with the request. DOCX: tokens, depth, cells, definitions and the size
+  of one tag. HTML: no tree is built; the page is read tag by tag into the few elements `HTMLToMarkdown` needs, with
+  limits on tags, depth, output and work, and converted 64 KB at a time. PDF: pdfcpu's own limits, and the parsing
+  stops when the process has come to hold 768 MiB more, since the objects of a small PDF can take gigabytes.
+  Pictures in HTML are left out, links stay.
 
 ### 3.4 Team-only content **[Exists]**
 
@@ -954,6 +965,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 409 `document_not_to_review` **[Exists]** | `the document has no text that waits to be confirmed` |
 | 413 `file_too_large` **[Exists]** | `a file can have at most 10 MiB` |
 | 409 `ai_question_answered_again` **[Exists]** | `a newer run answered the question; look at its text first` |
+| 409 `ai_question_source_gone` **[Exists]** | `the message was redacted or is no longer in the conversation` |
 | 409 `limit_reached` **[Exists]** | `an inbox has at most 200 saved questions` |
 | 409 `ai_paused` | `the monthly budget is spent`; `the provider refuses the key` |
 | 409 `purpose_mismatch` **[Exists]** | `the AI agent works in support inboxes only` |
@@ -976,7 +988,10 @@ the reason `budget`; a provider that fails is the reason `provider`, not `502`.
 As built (Y-408), `ai_questions.go`:
 
 - `POST .../questions` takes `question`, `conversation_id` (the customer's last message) or `run_id` (a run with the
-  verdict `wrong`; the message it answered). With one of the two, `question` is the text as the member edited it. Texts
+  verdict `wrong`; the message it answered). With one of the two, `question` is the text as the member edited it.
+  `message_id` beside `conversation_id` names the message the member saw instead of the last one; a source that was
+  redacted since, or is no longer in the conversation, is `409 ai_question_source_gone`, so its text is never stored
+  against another message. Texts
   from a conversation are masked before they are stored; the conversation passes the gate of 9.1, when the question is
   saved and before each call of a run.
 - A question goes with its message. One whose text a member wrote also goes when an earlier message of that conversation is
@@ -1082,16 +1097,29 @@ kept from the agent.
 
 ### 11.4 Try it and saved questions
 
-- **Try it** **[Exists]**, "Save question" (API **[Exists]**, panel **[New]**): a question or a real conversation,
+- **Try it** and "Save question" **[Exists]**: a question or a real conversation,
   model choice; shows the answer as the customer would get it, or the handover and its reason, the passages used, each
   step with tokens and cost. "Save question".
-- **Saved questions** (API **[Exists]**, panel **[New]**): what is expected (an answer, with sources if wanted, or a
+- **Saved questions** **[Exists]**: what is expected (an answer, with sources if wanted, or a
   handover), added by hand, from a conversation (personal data masked, editable before saving) or from an answer marked
   wrong. At most 200 per inbox.
   "Run again" shows its estimated cost first, then for each question what came out now and the time before. Handed
   over as expected and expected source used are decided by rules, without a model; whether a text is right is the
   member's click. Reason: a verdict by the Stronger model costs about $0.011, seven times the Economy answer it
   judges.
+
+As built (Y-409): "Saved questions" is a fourth tab of the agent's page. Agents read it; owners and admins add, edit,
+judge, delete and run. A row shows what is expected, what came out now and the time before, the sources and the
+verdict; opened, it shows both texts and whether an expected source was used. "Save question" stands under the result
+of a try and, for owners and admins, in "Why this answer" once an answer is marked wrong (shortcut `4`). The dialog
+shows the customer's text and stays with the message it opened with, whose id it sends; only an edited text is sent, so
+an untouched one is taken from the message by the API. When that message is removed or moved meanwhile, the dialog drops
+the text and says so. Nothing in it can be changed while it saves. A removed message, or a conversation that is moved or
+deleted, takes its questions out of the open list at once, and the list is read again. The
+sources offered are published articles and texts for customers. A source that is no longer available is left out when
+the sources are changed. "Run again" asks with the estimate and sends that amount; when the estimate went up, the
+dialog shows the new one and asks again. No realtime event tells of a run, so the open list asks every 3 seconds while
+a question waits, and stops when nothing moved for five minutes.
 
 ### 11.5 Report, Reports › AI agent
 

@@ -153,6 +153,7 @@ func (e AiConnectionState) Valid() bool {
 // Defines values for AiDocumentError.
 const (
 	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
 	AiDocumentErrorNoText       AiDocumentError = "no_text"
 	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
 	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
@@ -165,6 +166,8 @@ const (
 func (e AiDocumentError) Valid() bool {
 	switch e {
 	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
 		return true
 	case AiDocumentErrorNoText:
 		return true
@@ -10570,7 +10573,11 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostUsd What reading the present PDF cost so far. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
 	CostUsd   *float64  `json:"cost_usd,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
@@ -10642,6 +10649,7 @@ type AiDocumentCreate struct {
 
 // AiDocumentError Why a PDF could not be read:
 // - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
 // - `not_connected`: there is no key any more.
 // - `provider`: the provider refuses the key, or did not answer twice.
 // - `page_too_long`: one page holds more text than a model writes in one answer.
@@ -10654,7 +10662,7 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10669,6 +10677,12 @@ type AiDocumentPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
 // AiDocumentState - `reading`: a model is writing out the text of a PDF.
@@ -10705,7 +10719,7 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 
@@ -10943,7 +10957,7 @@ type AiQuestionCreate struct {
 	// ArticleIds Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
-	// ConversationId Takes the customer's last message.
+	// ConversationId Takes the customer's last message, or the one `message_id` names.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// DocumentIds Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`.
@@ -10956,8 +10970,11 @@ type AiQuestionCreate struct {
 	// Locale The language of the question; the inbox's default when absent.
 	//
 	// Examples: en, tr
-	Locale   *LanguageTag `json:"locale,omitempty"`
-	Question *string      `json:"question,omitempty"`
+	Locale *LanguageTag `json:"locale,omitempty"`
+
+	// MessageId The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Question  *string    `json:"question,omitempty"`
 
 	// RunId A run with the verdict `wrong`; takes the message it answered.
 	RunId *uuid.UUID `json:"run_id,omitempty"`
@@ -12570,7 +12587,7 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -12599,7 +12616,7 @@ type AnalyticsRangeProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
@@ -15135,7 +15152,7 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -15167,7 +15184,7 @@ type BroadcastProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
@@ -16062,7 +16079,7 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -16091,7 +16108,7 @@ type ChangelogConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21322,7 +21339,7 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21351,7 +21368,7 @@ type EmailDesignProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21759,7 +21776,7 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21788,7 +21805,7 @@ type EmailImageProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23283,7 +23300,7 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -23312,7 +23329,7 @@ type HelpConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23412,8 +23429,11 @@ type HelpImportCounts struct {
 	Failed int32 `json:"failed"`
 
 	// ImagesFailed Images that stayed links to their original.
-	ImagesFailed        int32 `json:"images_failed"`
-	ImagesStored        int32 `json:"images_stored"`
+	ImagesFailed int32 `json:"images_failed"`
+	ImagesStored int32 `json:"images_stored"`
+
+	// Internal Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+	Internal            int32 `json:"internal"`
 	LinksRewritten      int32 `json:"links_rewritten"`
 	TranslationsCreated int32 `json:"translations_created"`
 
@@ -25779,6 +25799,53 @@ type MemberAppsSupport struct {
 	Push bool `json:"push"`
 }
 
+// MemberDevice defines model for MemberDevice.
+type MemberDevice struct {
+	AppId     string    `json:"app_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Current The device of the app making this request; always false for a member session.
+	Current bool      `json:"current"`
+	Id      uuid.UUID `json:"id"`
+
+	// LastError Why the last failed push failed.
+	LastError     *string    `json:"last_error,omitempty"`
+	LastFailureAt *time.Time `json:"last_failure_at,omitempty"`
+
+	// LastSuccessAt When APNs or FCM last accepted a push to it.
+	LastSuccessAt *time.Time  `json:"last_success_at,omitempty"`
+	Name          string      `json:"name"`
+	Platform      AppPlatform `json:"platform"`
+
+	// UpdatedAt When the app last registered it.
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// MemberDeviceCreate defines model for MemberDeviceCreate.
+type MemberDeviceCreate struct {
+	// AppId The app's bundle id or package name.
+	AppId string `json:"app_id"`
+
+	// Environment The APNs environment the token is for. Android apps send `production`.
+	Environment AppPushEnvironment `json:"environment"`
+
+	// Key 32 random bytes, base64, made on the device for this registration: notifications are encrypted
+	// with it. Never returned.
+	Key string `json:"key"`
+
+	// Name Default the device name the app signed in with.
+	Name     *string     `json:"name,omitempty"`
+	Platform AppPlatform `json:"platform"`
+
+	// Token The APNs device token (hex) or the FCM registration token. Never returned.
+	Token string `json:"token"`
+}
+
+// MemberDeviceList defines model for MemberDeviceList.
+type MemberDeviceList struct {
+	Items []MemberDevice `json:"items"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -27150,7 +27217,7 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -27182,7 +27249,7 @@ type MigrationFileProblem struct {
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
@@ -27943,7 +28010,8 @@ type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
 	Email bool `json:"email"`
 
-	// Push Web Push to every subscribed browser of the person.
+	// Push Web Push to every subscribed browser of the person, and a push to every device a member app
+	// registered in the workspace.
 	Push bool `json:"push"`
 }
 
@@ -28550,7 +28618,7 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -28579,7 +28647,7 @@ type Problem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -28729,7 +28797,7 @@ type PublicStatusUpdate struct {
 }
 
 // PushNotification The JSON a push delivers to the service worker (`event.data.json()`), encrypted per
-// RFC 8291 (`aes128gcm`). Show it with `registration.showNotification(title, {body, tag,
+// RFC 8291 (`aes128gcm`), and, with `badge`, to a member app (`POST /v1/me/devices`). Show it with `registration.showNotification(title, {body, tag,
 // data})` and open `url` on click. Pushes of one conversation share `tag` (and the push
 // `Topic`), so a newer one replaces the older.
 type PushNotification struct {
@@ -33138,6 +33206,9 @@ type DesignId = uuid.UUID
 // DesignVersion defines model for DesignVersion.
 type DesignVersion = int32
 
+// DeviceId defines model for DeviceId.
+type DeviceId = uuid.UUID
+
 // DiscussionId defines model for DiscussionId.
 type DiscussionId = uuid.UUID
 
@@ -37260,6 +37331,30 @@ type VerifyMyAddressParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListMyDevicesParams defines parameters for ListMyDevices.
+type ListMyDevicesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateMyDeviceParams defines parameters for CreateMyDevice.
+type CreateMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMyDeviceParams defines parameters for DeleteMyDevice.
+type DeleteMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestMyDeviceParams defines parameters for TestMyDevice.
+type TestMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListFeedParams defines parameters for ListFeed.
 type ListFeedParams struct {
 	// Unread Only unread items.
@@ -39500,6 +39595,9 @@ type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
 // ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
 type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
 
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -39991,6 +40089,9 @@ type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 
 // SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
 type SetMyAvatarMultipartRequestBody = AvatarUpload
+
+// CreateMyDeviceJSONRequestBody defines body for CreateMyDevice for application/json ContentType.
+type CreateMyDeviceJSONRequestBody = MemberDeviceCreate
 
 // MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
 type MarkFeedDoneJSONRequestBody = FeedDoneRequest
@@ -46689,17 +46790,45 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
 	ReplaceAiDocumentFileWithBody(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RetryAiDocument Read a failed PDF again
+	// RetryAiDocumentWithBody Read a failed PDF again
 	//
-	// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
+	// Takes any type of body and a specified content type.
+	//
 	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-	RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryAiDocument Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAiQuestion Delete a saved question
 	//
@@ -54556,9 +54685,10 @@ type ClientInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -54585,9 +54715,10 @@ type ClientInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -54614,6 +54745,9 @@ type ClientInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -54634,6 +54768,9 @@ type ClientInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -56089,6 +56226,70 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
 	SetMyAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListMyDevices List member app devices
+	//
+	// The calling member's phones and tablets that get push notifications in this workspace, newest
+	// first. With a member session or a member app's token; `current` marks the device of the app
+	// making this request. API keys and other connected apps get `403 member_session_required`.
+	//
+	// Corresponds with GET /v1/me/devices (the `ListMyDevices` operationId).
+	ListMyDevices(ctx context.Context, params *ListMyDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMyDeviceWithBody Register a member app device
+	//
+	// Registers the device a member app runs on, for push notifications in the token's workspace.
+	// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+	// of the app has one device: calling this again replaces its token and key and keeps its id, so
+	// call it on every start. A device token registered elsewhere in the workspace moves to the
+	// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+	// push to member apps (`YUVA_PUSH_RELAY=off`).
+	//
+	// Every notification is encrypted for the device before it leaves the server. The app gets
+	// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+	// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+	// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+	CreateMyDeviceWithBody(ctx context.Context, params *CreateMyDeviceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMyDevice Register a member app device
+	//
+	// Registers the device a member app runs on, for push notifications in the token's workspace.
+	// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+	// of the app has one device: calling this again replaces its token and key and keeps its id, so
+	// call it on every start. A device token registered elsewhere in the workspace moves to the
+	// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+	// push to member apps (`YUVA_PUSH_RELAY=off`).
+	//
+	// Every notification is encrypted for the device before it leaves the server. The app gets
+	// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+	// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+	// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+	CreateMyDevice(ctx context.Context, params *CreateMyDeviceParams, body CreateMyDeviceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMyDevice Remove a member app device
+	//
+	// Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+	// member session or a member app's token.
+	//
+	// Corresponds with DELETE /v1/me/devices/{deviceId} (the `DeleteMyDevice` operationId).
+	DeleteMyDevice(ctx context.Context, deviceId DeviceId, params *DeleteMyDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// TestMyDevice Send a test notification to a device
+	//
+	// Queues a test notification to one of the calling member's devices and returns it. The outcome
+	// shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+	// app's token. `404 push_disabled` when the server sends no push to the device's app.
+	//
+	// Corresponds with POST /v1/me/devices/{deviceId}/test (the `TestMyDevice` operationId).
+	TestMyDevice(ctx context.Context, deviceId DeviceId, params *TestMyDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListFeed Your notifications
 	//
@@ -63213,18 +63414,56 @@ func (c *Client) ReplaceAiDocumentFileWithBody(ctx context.Context, documentId A
 	return c.Client.Do(req)
 }
 
-// RetryAiDocument Read a failed PDF again
+// RetryAiDocumentWithBody Read a failed PDF again
 //
-// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.
 //
+// Takes any type of body and a specified content type.
+//
 // Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-func (c *Client) RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRetryAiDocumentRequest(c.Server, documentId, params)
+func (c *Client) RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetryAiDocument Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *Client) RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequest(c.Server, documentId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -75630,9 +75869,10 @@ func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *L
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -75669,9 +75909,10 @@ func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, 
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -75718,6 +75959,9 @@ func (c *Client) ListAiQuestions(ctx context.Context, inboxId InboxId, params *L
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -75748,6 +75992,9 @@ func (c *Client) CreateAiQuestionWithBody(ctx context.Context, inboxId InboxId, 
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -78194,6 +78441,120 @@ func (c *Client) DeleteMyAvatar(ctx context.Context, reqEditors ...RequestEditor
 // Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
 func (c *Client) SetMyAvatarWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSetMyAvatarRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListMyDevices List member app devices
+//
+// The calling member's phones and tablets that get push notifications in this workspace, newest
+// first. With a member session or a member app's token; `current` marks the device of the app
+// making this request. API keys and other connected apps get `403 member_session_required`.
+//
+// Corresponds with GET /v1/me/devices (the `ListMyDevices` operationId).
+func (c *Client) ListMyDevices(ctx context.Context, params *ListMyDevicesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListMyDevicesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMyDeviceWithBody Register a member app device
+//
+// Registers the device a member app runs on, for push notifications in the token's workspace.
+// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+// of the app has one device: calling this again replaces its token and key and keeps its id, so
+// call it on every start. A device token registered elsewhere in the workspace moves to the
+// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+// push to member apps (`YUVA_PUSH_RELAY=off`).
+//
+// Every notification is encrypted for the device before it leaves the server. The app gets
+// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+func (c *Client) CreateMyDeviceWithBody(ctx context.Context, params *CreateMyDeviceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMyDeviceRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMyDevice Register a member app device
+//
+// Registers the device a member app runs on, for push notifications in the token's workspace.
+// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+// of the app has one device: calling this again replaces its token and key and keeps its id, so
+// call it on every start. A device token registered elsewhere in the workspace moves to the
+// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+// push to member apps (`YUVA_PUSH_RELAY=off`).
+//
+// Every notification is encrypted for the device before it leaves the server. The app gets
+// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+func (c *Client) CreateMyDevice(ctx context.Context, params *CreateMyDeviceParams, body CreateMyDeviceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMyDeviceRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMyDevice Remove a member app device
+//
+// Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+// member session or a member app's token.
+//
+// Corresponds with DELETE /v1/me/devices/{deviceId} (the `DeleteMyDevice` operationId).
+func (c *Client) DeleteMyDevice(ctx context.Context, deviceId DeviceId, params *DeleteMyDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMyDeviceRequest(c.Server, deviceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// TestMyDevice Send a test notification to a device
+//
+// Queues a test notification to one of the calling member's devices and returns it. The outcome
+// shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+// app's token. `404 push_disabled` when the server sends no push to the device's app.
+//
+// Corresponds with POST /v1/me/devices/{deviceId}/test (the `TestMyDevice` operationId).
+func (c *Client) TestMyDevice(ctx context.Context, deviceId DeviceId, params *TestMyDeviceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestMyDeviceRequest(c.Server, deviceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -89121,8 +89482,19 @@ func NewReplaceAiDocumentFileRequestWithBody(server string, documentId AiDocumen
 	return req, nil
 }
 
-// NewRetryAiDocumentRequest constructs an http.Request for the RetryAiDocument method
-func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *RetryAiDocumentParams) (*http.Request, error) {
+// NewRetryAiDocumentRequest calls the generic RetryAiDocument builder with application/json body
+func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRetryAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewRetryAiDocumentRequestWithBody constructs an http.Request for the RetryAiDocument method, with any body, and a specified content type
+func NewRetryAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -89147,10 +89519,12 @@ func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *R
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -116328,6 +116702,201 @@ func NewSetMyAvatarRequestWithBody(server string, contentType string, body io.Re
 	return req, nil
 }
 
+// NewListMyDevicesRequest constructs an http.Request for the ListMyDevices method
+func NewListMyDevicesRequest(server string, params *ListMyDevicesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/devices")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateMyDeviceRequest calls the generic CreateMyDevice builder with application/json body
+func NewCreateMyDeviceRequest(server string, params *CreateMyDeviceParams, body CreateMyDeviceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateMyDeviceRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateMyDeviceRequestWithBody constructs an http.Request for the CreateMyDevice method, with any body, and a specified content type
+func NewCreateMyDeviceRequestWithBody(server string, params *CreateMyDeviceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/devices")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteMyDeviceRequest constructs an http.Request for the DeleteMyDevice method
+func NewDeleteMyDeviceRequest(server string, deviceId DeviceId, params *DeleteMyDeviceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "deviceId", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/devices/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewTestMyDeviceRequest constructs an http.Request for the TestMyDevice method
+func NewTestMyDeviceRequest(server string, deviceId DeviceId, params *TestMyDeviceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "deviceId", deviceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/me/devices/%s/test", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListFeedRequest constructs an http.Request for the ListFeed method
 func NewListFeedRequest(server string, params *ListFeedParams) (*http.Request, error) {
 	var err error
@@ -130390,19 +130959,45 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
 	ReplaceAiDocumentFileWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceAiDocumentFileResponse, error)
 
-	// RetryAiDocumentWithResponse Read a failed PDF again
+	// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
 	//
-	// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-	RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
+	RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
+
+	// RetryAiDocumentWithResponse Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
 
 	// DeleteAiQuestionWithResponse Delete a saved question
 	//
@@ -138657,9 +139252,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -138686,9 +139282,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -138717,6 +139314,9 @@ type ClientWithResponsesInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -138737,6 +139337,9 @@ type ClientWithResponsesInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -140280,6 +140883,76 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /v1/me/avatar (the `SetMyAvatar` operationId).
 	SetMyAvatarWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetMyAvatarResponse, error)
+
+	// ListMyDevicesWithResponse List member app devices
+	//
+	// The calling member's phones and tablets that get push notifications in this workspace, newest
+	// first. With a member session or a member app's token; `current` marks the device of the app
+	// making this request. API keys and other connected apps get `403 member_session_required`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/me/devices (the `ListMyDevices` operationId).
+	ListMyDevicesWithResponse(ctx context.Context, params *ListMyDevicesParams, reqEditors ...RequestEditorFn) (*ListMyDevicesResponse, error)
+
+	// CreateMyDeviceWithBodyWithResponse Register a member app device
+	//
+	// Registers the device a member app runs on, for push notifications in the token's workspace.
+	// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+	// of the app has one device: calling this again replaces its token and key and keeps its id, so
+	// call it on every start. A device token registered elsewhere in the workspace moves to the
+	// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+	// push to member apps (`YUVA_PUSH_RELAY=off`).
+	//
+	// Every notification is encrypted for the device before it leaves the server. The app gets
+	// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+	// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+	// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+	CreateMyDeviceWithBodyWithResponse(ctx context.Context, params *CreateMyDeviceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMyDeviceResponse, error)
+
+	// CreateMyDeviceWithResponse Register a member app device
+	//
+	// Registers the device a member app runs on, for push notifications in the token's workspace.
+	// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+	// of the app has one device: calling this again replaces its token and key and keeps its id, so
+	// call it on every start. A device token registered elsewhere in the workspace moves to the
+	// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+	// push to member apps (`YUVA_PUSH_RELAY=off`).
+	//
+	// Every notification is encrypted for the device before it leaves the server. The app gets
+	// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+	// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+	// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+	CreateMyDeviceWithResponse(ctx context.Context, params *CreateMyDeviceParams, body CreateMyDeviceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMyDeviceResponse, error)
+
+	// DeleteMyDeviceWithResponse Remove a member app device
+	//
+	// Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+	// member session or a member app's token.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/me/devices/{deviceId} (the `DeleteMyDevice` operationId).
+	DeleteMyDeviceWithResponse(ctx context.Context, deviceId DeviceId, params *DeleteMyDeviceParams, reqEditors ...RequestEditorFn) (*DeleteMyDeviceResponse, error)
+
+	// TestMyDeviceWithResponse Send a test notification to a device
+	//
+	// Queues a test notification to one of the calling member's devices and returns it. The outcome
+	// shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+	// app's token. `404 push_disabled` when the server sends no push to the device's app.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/me/devices/{deviceId}/test (the `TestMyDevice` operationId).
+	TestMyDeviceWithResponse(ctx context.Context, deviceId DeviceId, params *TestMyDeviceParams, reqEditors ...RequestEditorFn) (*TestMyDeviceResponse, error)
 
 	// ListFeedWithResponse Your notifications
 	//
@@ -150114,6 +150787,8 @@ type RetryAiDocumentResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -150144,6 +150819,11 @@ func (r RetryAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r RetryAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
 }
 
 // GetBody returns the raw response body bytes
@@ -177866,6 +178546,247 @@ func (r SetMyAvatarResponse) ContentType() string {
 	return ""
 }
 
+type ListMyDevicesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MemberDeviceList
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListMyDevicesResponse) GetJSON200() *MemberDeviceList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListMyDevicesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListMyDevicesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetBody returns the raw response body bytes
+func (r ListMyDevicesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListMyDevicesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListMyDevicesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListMyDevicesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateMyDeviceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *MemberDevice
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateMyDeviceResponse) GetJSON201() *MemberDevice {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateMyDeviceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateMyDeviceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateMyDeviceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateMyDeviceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateMyDeviceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateMyDeviceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateMyDeviceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateMyDeviceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMyDeviceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteMyDeviceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteMyDeviceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteMyDeviceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMyDeviceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMyDeviceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMyDeviceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMyDeviceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type TestMyDeviceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *PushNotification
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r TestMyDeviceResponse) GetJSON202() *PushNotification {
+	return r.JSON202
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r TestMyDeviceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r TestMyDeviceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r TestMyDeviceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r TestMyDeviceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r TestMyDeviceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r TestMyDeviceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r TestMyDeviceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListFeedResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -193499,20 +194420,52 @@ func (c *ClientWithResponses) ReplaceAiDocumentFileWithBodyWithResponse(ctx cont
 	return ParseReplaceAiDocumentFileResponse(rsp)
 }
 
-// RetryAiDocumentWithResponse Read a failed PDF again
+// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
 //
-// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-func (c *ClientWithResponses) RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
-	rsp, err := c.RetryAiDocument(ctx, documentId, params, reqEditors...)
+func (c *ClientWithResponses) RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryAiDocumentResponse(rsp)
+}
+
+// RetryAiDocumentWithResponse Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *ClientWithResponses) RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocument(ctx, documentId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -204496,9 +205449,10 @@ func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, i
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -204531,9 +205485,10 @@ func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.C
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -204574,6 +205529,9 @@ func (c *ClientWithResponses) ListAiQuestionsWithResponse(ctx context.Context, i
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -204600,6 +205558,9 @@ func (c *ClientWithResponses) CreateAiQuestionWithBodyWithResponse(ctx context.C
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -206742,6 +207703,106 @@ func (c *ClientWithResponses) SetMyAvatarWithBodyWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseSetMyAvatarResponse(rsp)
+}
+
+// ListMyDevicesWithResponse List member app devices
+//
+// The calling member's phones and tablets that get push notifications in this workspace, newest
+// first. With a member session or a member app's token; `current` marks the device of the app
+// making this request. API keys and other connected apps get `403 member_session_required`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/me/devices (the `ListMyDevices` operationId).
+func (c *ClientWithResponses) ListMyDevicesWithResponse(ctx context.Context, params *ListMyDevicesParams, reqEditors ...RequestEditorFn) (*ListMyDevicesResponse, error) {
+	rsp, err := c.ListMyDevices(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListMyDevicesResponse(rsp)
+}
+
+// CreateMyDeviceWithBodyWithResponse Register a member app device
+//
+// Registers the device a member app runs on, for push notifications in the token's workspace.
+// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+// of the app has one device: calling this again replaces its token and key and keeps its id, so
+// call it on every start. A device token registered elsewhere in the workspace moves to the
+// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+// push to member apps (`YUVA_PUSH_RELAY=off`).
+//
+// Every notification is encrypted for the device before it leaves the server. The app gets
+// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+func (c *ClientWithResponses) CreateMyDeviceWithBodyWithResponse(ctx context.Context, params *CreateMyDeviceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMyDeviceResponse, error) {
+	rsp, err := c.CreateMyDeviceWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMyDeviceResponse(rsp)
+}
+
+// CreateMyDeviceWithResponse Register a member app device
+//
+// Registers the device a member app runs on, for push notifications in the token's workspace.
+// Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+// of the app has one device: calling this again replaces its token and key and keeps its id, so
+// call it on every start. A device token registered elsewhere in the workspace moves to the
+// caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+// push to member apps (`YUVA_PUSH_RELAY=off`).
+//
+// Every notification is encrypted for the device before it leaves the server. The app gets
+// `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+// AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+// `PushNotification` with `badge`, the member's unread feed items in the workspace.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/devices (the `CreateMyDevice` operationId).
+func (c *ClientWithResponses) CreateMyDeviceWithResponse(ctx context.Context, params *CreateMyDeviceParams, body CreateMyDeviceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMyDeviceResponse, error) {
+	rsp, err := c.CreateMyDevice(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMyDeviceResponse(rsp)
+}
+
+// DeleteMyDeviceWithResponse Remove a member app device
+//
+// Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+// member session or a member app's token.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/me/devices/{deviceId} (the `DeleteMyDevice` operationId).
+func (c *ClientWithResponses) DeleteMyDeviceWithResponse(ctx context.Context, deviceId DeviceId, params *DeleteMyDeviceParams, reqEditors ...RequestEditorFn) (*DeleteMyDeviceResponse, error) {
+	rsp, err := c.DeleteMyDevice(ctx, deviceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMyDeviceResponse(rsp)
+}
+
+// TestMyDeviceWithResponse Send a test notification to a device
+//
+// Queues a test notification to one of the calling member's devices and returns it. The outcome
+// shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+// app's token. `404 push_disabled` when the server sends no push to the device's app.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/me/devices/{deviceId}/test (the `TestMyDevice` operationId).
+func (c *ClientWithResponses) TestMyDeviceWithResponse(ctx context.Context, deviceId DeviceId, params *TestMyDeviceParams, reqEditors ...RequestEditorFn) (*TestMyDeviceResponse, error) {
+	rsp, err := c.TestMyDevice(ctx, deviceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseTestMyDeviceResponse(rsp)
 }
 
 // ListFeedWithResponse Your notifications
@@ -217033,6 +218094,13 @@ func ParseRetryAiDocumentResponse(rsp *http.Response) (*RetryAiDocumentResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
 
 	}
 
@@ -239027,6 +240095,190 @@ func ParseSetMyAvatarResponse(rsp *http.Response) (*SetMyAvatarResponse, error) 
 			return nil, err
 		}
 		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListMyDevicesResponse parses an HTTP response from a ListMyDevicesWithResponse call
+func ParseListMyDevicesResponse(rsp *http.Response) (*ListMyDevicesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListMyDevicesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MemberDeviceList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateMyDeviceResponse parses an HTTP response from a CreateMyDeviceWithResponse call
+func ParseCreateMyDeviceResponse(rsp *http.Response) (*CreateMyDeviceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateMyDeviceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest MemberDevice
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMyDeviceResponse parses an HTTP response from a DeleteMyDeviceWithResponse call
+func ParseDeleteMyDeviceResponse(rsp *http.Response) (*DeleteMyDeviceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMyDeviceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseTestMyDeviceResponse parses an HTTP response from a TestMyDeviceWithResponse call
+func ParseTestMyDeviceResponse(rsp *http.Response) (*TestMyDeviceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &TestMyDeviceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest PushNotification
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
 
 	}
 
