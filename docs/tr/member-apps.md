@@ -61,6 +61,18 @@ bilgilerini taşıdığı uygulamalara gönderir. Sunucu imajının bir komutudu
 
 Tek süreç çalıştırın: sınırlar sürecin belleğinde sayılır. Yeniden başlatınca sıfırdan başlar.
 
+### Sunucuyu aktarıcıya yönlendirme
+
+Üyeleri uygulamanızı kullanan her Yuva sunucusunda aktarıcının adresini ayarlayın ve sunucuyu yeniden başlatın:
+
+```sh
+YUVA_PUSH_RELAY=https://push.example.com
+```
+
+Sunucu, anahtarını aktarıcıdan ilk bildirimle birlikte ister. Özel bir adresteki aktarıcı için
+`YUVA_WEBHOOK_ALLOW_PRIVATE=true` da gerekir. Bir sunucu tüm üye uygulamaları için tek aktarıcı kullanır; sizinkini
+kullandığı sürece mağazalardaki Yuva uygulamalarına o sunucudan bildirim gitmez.
+
 ### Çağrılar
 
 | Çağrı | Ne yapar |

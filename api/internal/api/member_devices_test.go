@@ -378,7 +378,8 @@ func TestMemberDeviceTestPush(t *testing.T) {
 	h, f := relayHarness(t)
 	nt := newNotifyTeam(t, h)
 	p := f.register(nt.owner, nt.ws, "Phone")
-	nt.open(h, nt.live, "unread")
+	conv := nt.open(h, nt.live, "unread")
+	nt.agent.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": nt.ownerID})
 	h.runNotifyOnly(nt.ws)
 	h.runDevicePushes(nt.ws)
 	f.take()
@@ -387,7 +388,7 @@ func TestMemberDeviceTestPush(t *testing.T) {
 	h.runDevicePushes(nt.ws)
 	d := f.told(p, f.take(), "test")[0]
 	unread := p.app.expect(http.StatusOK, "GET", "/v1/me/feed/counts", nil).body["unread"]
-	if d.payload["badge"] != unread || unread == float64(0) || d.payload["title"] != sent.str("title") || d.payload["url"] != "/" {
+	if d.payload["badge"] != unread || unread != float64(1) || d.payload["title"] != sent.str("title") || d.payload["url"] != "/" {
 		t.Fatalf("payload %v, %v unread", d.payload, unread)
 	}
 	want := map[string]any{"platform": "ios", "environment": "production", "app_id": "app.example.support", "device_id": p.id, "urgency": "normal", "collapse_id": "test"}
