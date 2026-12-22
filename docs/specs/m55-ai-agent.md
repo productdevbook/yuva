@@ -1138,10 +1138,13 @@ answer, `3` Wrong answer. A run that ends without a draft sends no event, so the
 every 2 seconds after a request and every 5 seconds after a customer's message in a channel with drafts, for 3 minutes at
 most. The line above the reply box also tells that the budget is spent or the key fails; before a request, a spent budget
 is known only to owners and admins. "Use this reply" puts the draft under what the member already wrote; only the
-untouched text of an earlier draft is replaced. The marks stay while the text is in the reply box, and a warning appears
-when its draft was discarded or sent meanwhile. A draft from before the customer's last message says so, and the reason
-the newer run made none stands beside it. Replies by rules do not count as answers. Sources are linked where they are now;
-one the member may not see has neither title nor link.
+untouched text of an earlier draft is replaced. In e-mail the reply box then saves its text as the member's own draft, as
+it saves anything typed: the agent's draft stays as it was, and only this member sees the edits. Sending puts the text on
+the screen into the agent's draft and sends that, or, with the signature switched off, sends the member's own draft; the
+other one is deleted. The marks stay while the text is in the reply box, and a warning appears when its draft was
+discarded or sent meanwhile; until the member decides, the saved draft is kept without that text. A draft from before the
+customer's last message says so, and the reason the newer run made none stands beside it. Replies by rules do not count
+as answers. Sources are linked where they are now; one the member may not see has neither title nor link.
 
 ## 12. Tests
 

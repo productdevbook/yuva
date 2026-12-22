@@ -128,8 +128,9 @@ export function NameCard() {
 export function ZoneCard() {
   const { i18n } = useLingui()
   const { me } = useSession()
-  const now = me.person.time_zone ?? ""
-  const [zone, setZone] = useState(now || browserZone())
+  const now = me.person.time_zone
+  const start = now || browserZone()
+  const [zone, setZone] = useState(start)
   const save = useUpdateMe()
   const [at] = useState(() => new Date())
   const label = zone ? zoneLabel(zone, at, i18n.locale) : ""
@@ -144,12 +145,13 @@ export function ZoneCard() {
           <Trans>Not set yet; this browser's zone is suggested ({label}).</Trans>
         )
       }
-      changed={zone !== now}
+      changed={zone !== start}
+      suggested={!now}
       ready={!!zone}
       saving={save.isPending}
       error={save.error}
       onSave={() => save.mutate({ time_zone: zone })}
-      onCancel={() => setZone(now || browserZone())}
+      onCancel={() => setZone(start)}
     >
       <FieldRow id="profile-zone" label={<span className="sr-only">{<Trans>Time zone</Trans>}</span>}>
         <div className="max-w-sm">

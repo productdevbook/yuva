@@ -1,7 +1,8 @@
-import { useQuery, useQueryClient } from "@tanstack/react-query"
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query"
 import { createContext, useContext, useMemo, useState } from "react"
 
 import { api, ApiError, setWorkspace, unwrap, type Me, type Membership } from "@/lib/api"
+import { clearMemberData, settleMemberData } from "@/lib/memberData"
 
 const STORAGE_KEY = "workspace"
 
@@ -100,13 +101,19 @@ export function SessionProvider({
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
 
+export function forgetMember(qc: QueryClient) {
+  clearMemberData()
+  sessionStorage.clear()
+  setWorkspace(null)
+  qc.clear()
+  qc.setQueryData(meKey, null)
+}
+
 export function useSignOut() {
   const qc = useQueryClient()
   return async () => {
+    await settleMemberData()
     await api.POST("/v1/auth/sign-out")
-    sessionStorage.clear()
-    setWorkspace(null)
-    qc.clear()
-    qc.setQueryData(meKey, null)
+    forgetMember(qc)
   }
 }
