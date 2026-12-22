@@ -1175,23 +1175,11 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		if err != nil {
 			return err
 		}
-		now := s.now()
-		moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to, Now: now})
+		moved, err := s.moveContactRows(ctx, q, events, p.workspaceID, from, to, true)
 		if err != nil {
 			return err
 		}
-		if err := q.MoveContactMessages(ctx, store.MoveContactMessagesParams{WorkspaceID: p.workspaceID, FromContact: &from, ToContact: &to}); err != nil {
-			return err
-		}
-		if err := q.MoveContactEmails(ctx, store.MoveContactEmailsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
-		if err := q.MoveContactPushDevices(ctx, store.MoveContactPushDevicesParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
-		if err := q.MoveContactExternalIDs(ctx, store.MoveContactExternalIDsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
+		now := s.now()
 		name, locale := target.Name, target.Locale
 		if name == "" || (prefer.name && source.Name != "") {
 			name = source.Name
@@ -1213,42 +1201,10 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 		if err := q.RefreshContactSearch(ctx, store.RefreshContactSearchParams{WorkspaceID: p.workspaceID, ID: to}); err != nil {
 			return err
 		}
-		for _, row := range moved {
-			c := store.Conversation(row)
-			body, err := oneConversation(ctx, q, c)
-			if err != nil {
-				return err
-			}
-			events.conversation(realtime.ConversationUpdated, c, body)
-		}
-		if err := moveDiscussions(ctx, q, p.workspaceID, from, to); err != nil {
-			return err
-		}
-		if _, err := q.CopyContactTags(ctx, store.CopyContactTagsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
-		if err := q.MoveContactSubscriptions(ctx, store.MoveContactSubscriptionsParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
-		if err := moveContactAnalytics(ctx, q, p.workspaceID, from, to); err != nil {
-			return err
-		}
-		if err := mergeContactCopies(ctx, q, p.workspaceID, from, to); err != nil {
-			return err
-		}
-		if err := dropContactDataExports(ctx, q, events, p.workspaceID, from); err != nil {
-			return err
-		}
-		if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
-		if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {
-			return err
-		}
 		if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: p.workspaceID, ID: from}); err != nil {
 			return err
 		}
-		if err := s.audit(ctx, q, p, oas.AuditContactMerged, oas.AuditTargetContact, to, auditDetails{"conversations": len(moved)}); err != nil {
+		if err := s.audit(ctx, q, p, oas.AuditContactMerged, oas.AuditTargetContact, to, auditDetails{"conversations": moved}); err != nil {
 			return err
 		}
 		if out, err = s.contactBodyAndEvent(ctx, q, p, events, contactRow(r)); err != nil {
