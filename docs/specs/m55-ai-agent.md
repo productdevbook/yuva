@@ -615,7 +615,7 @@ answers); longer cache lifetimes (dearer writes, no measured traffic yet); batch
 
 ## 6. What the customer sees
 
-### 6.1 It is an AI, first sentence, author and fixed texts **[Exists]**, label and e-mail footer **[New]** (D4)
+### 6.1 It is an AI, first sentence, author, fixed texts and the mobile label **[Exists]**, widget label and e-mail footer **[New]** (D4)
 
 - The first AI text of a conversation, a greeting included, starts with a sentence the server adds, in the answer's
   language: "I'm the AI agent of {inbox}. You can ask for a person at any time." It cannot be edited or turned off.
@@ -636,7 +636,7 @@ Up to 3 public articles named by the answer go as cards **[Exists]**, in the con
 with the text fallback for older clients. Documents and team-only articles are never named to the customer.
 The run keeps every source for the team.
 
-### 6.3 Asking for a person: API **[Exists]**, buttons **[New]**
+### 6.3 Asking for a person: API and mobile buttons **[Exists]**, the widget's button **[New]**
 
 - "Talk to a person" stands under the composer while the AI is handling, in the widget and mobile SDKs. It sends
   an ordinary customer message ("I'd like to talk to a person.", in their language) with `ask_person: true`.
@@ -1171,9 +1171,13 @@ As built (Y-406): `api/cmd/ai-release-test`, its work in `api/internal/ai/eval`,
   consent card, typing by the AI. Strings in all 47 catalogs. `yuva.js` grows by at most 1 KB gzip and the panel
   chunk by 2 KB. Headless client: `askPerson()`, `aiConsent` on send. shadcn blocks: label, button, consent
   card.
-- **Swift and Kotlin** **[New]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
+- **Swift and Kotlin** **[Exists]**: `ai` on the author, `aiHandling`, the same label, line, button and consent
   card, `askPerson()`. Older app versions keep working: they treat `bot` as the team and show its typing
   **[Exists]**, and the first sentence says it is an AI.
+  As built (Y-415): the outbox keeps `askPerson` and `aiConsent` with a message, so a retry asks for the same. The
+  consent choice lives in memory until the first message is delivered or the user signs out; a message without a choice
+  carries neither field. The line and the card stand in the conversation above the composer, so the largest text sizes
+  can scroll them.
 - No text streaming: step C needs the whole answer, and answers are short.
 
 ## 14. Docs

@@ -10,6 +10,7 @@ struct ThreadItem: Identifiable {
     var state: State
     var createdAt: Date
     var failure: String?
+    var askPerson = false
 
     var mine: Bool { message.map { $0.author.type == .contact } ?? true }
 }
@@ -24,7 +25,9 @@ final class ThreadModel {
     var conversation: YuvaConversation?
     var inbox: YuvaInbox?
     var memberReadAt: Date?
-    var typingName: String?
+    var typingAuthor: YuvaMessageAuthor?
+    var aiChoice: AiChoice?
+    private var askingPerson = false
     var connected = true
     var loading = false
     var failed = false
@@ -62,6 +65,7 @@ final class ThreadModel {
         defer { loading = false }
         await syncOutbox()
         loading = items.isEmpty && conversationId != nil
+        aiChoice = conversationId == nil ? await client.aiChoice : nil
         do {
             let refreshed = refresh ? (try? await client.refreshSession()) : nil
             let session = if let refreshed { refreshed } else { try await client.start() }
@@ -115,7 +119,7 @@ final class ThreadModel {
                 guard message.conversationId == conversationId else { continue }
                 upsert(message)
                 if message.author.type.isTeam {
-                    typingName = nil
+                    typingAuthor = nil
                     await markRead()
                 }
             case .conversationRemoved(let id):
@@ -125,11 +129,11 @@ final class ThreadModel {
                 conversation = nil
                 olderCursor = nil
                 memberReadAt = nil
-                typingName = nil
+                typingAuthor = nil
                 ratingChoice = nil
                 items = []
                 removed = true
-            case .conversationUpdated(let id, _, _, _, let progress):
+            case .conversationUpdated(let id, _, _, _, let progress, _):
                 if id == conversationId, let updated = try? await client.conversation(id: id) {
                     conversation = updated.settingFeedbackProgress(progress)
                 }
@@ -138,11 +142,11 @@ final class ThreadModel {
             case .typing(let id, let typing, let author):
                 guard id == conversationId else { continue }
                 typingClear?.cancel()
-                typingName = typing ? (author.name ?? "") : nil
+                typingAuthor = typing ? author : nil
                 if typing {
                     typingClear = Task { [weak self] in
                         try? await Task.sleep(for: .seconds(8))
-                        if !Task.isCancelled { self?.typingName = nil }
+                        if !Task.isCancelled { self?.typingAuthor = nil }
                     }
                 }
             case .presence:
@@ -178,6 +182,27 @@ final class ThreadModel {
     var showsRating: Bool {
         guard let conversation, !conversation.isFeedback, conversation.status == .closed else { return false }
         return conversation.canRate || conversation.rating != nil
+    }
+
+    var aiIntro: YuvaInboxAi? {
+        guard conversationId == nil, items.isEmpty, let ai = inbox?.ai, ai.now else { return nil }
+        return ai
+    }
+
+    var canAskPerson: Bool {
+        conversation?.aiHandling == true && !askingPerson && !items.contains(where: \.askPerson)
+    }
+
+    func choose(_ choice: AiChoice) async {
+        aiChoice = choice
+        await client.chooseAi(choice)
+    }
+
+    func askPerson() async -> String? {
+        guard canAskPerson else { return nil }
+        askingPerson = true
+        defer { askingPerson = false }
+        return await enqueue(L.t("ai.personMessage"), uploads: [], askPerson: true)
     }
 
     var emailState: EmailCardState? {
@@ -216,11 +241,18 @@ final class ThreadModel {
         let body = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !body.isEmpty || !uploads.isEmpty else { return nil }
         stopTyping()
+        let choice = conversationId == nil ? await client.aiChoice : nil
+        return await enqueue(body, uploads: uploads, askPerson: choice == .person, aiConsent: choice == .agent)
+    }
+
+    private func enqueue(
+        _ body: String, uploads: [YuvaUpload], askPerson: Bool, aiConsent: Bool = false
+    ) async -> String? {
         do {
             let queued = try await client.enqueue(
                 conversationId: conversationId, body: body, attachments: uploads,
                 helpArticleId: conversationId == nil ? helpArticleId : nil,
-                follows: conversationId == nil ? items.last?.id : nil)
+                follows: conversationId == nil ? items.last?.id : nil, askPerson: askPerson, aiConsent: aiConsent)
             removed = false
             await syncOutbox(queued)
             return nil
@@ -283,6 +315,7 @@ final class ThreadModel {
         let id = delivery.message.conversationId
         guard id != conversationId else { return }
         conversationId = id
+        aiChoice = nil
         helpArticleId = nil
         items.removeAll { $0.message != nil && $0.message?.conversationId != id }
         olderCursor = nil
@@ -328,6 +361,7 @@ final class ThreadModel {
     private func upsert(_ message: YuvaMessage) {
         let item = Self.item(message)
         if let index = items.firstIndex(where: { $0.id == message.id || (message.clientId != nil && $0.id == message.clientId) }) {
+            if items[index].askPerson { conversation?.aiHandling = false }
             items[index] = item
         } else {
             items.append(item)
@@ -348,7 +382,7 @@ final class ThreadModel {
             }
         return ThreadItem(
             id: message.clientId, body: message.body, uploads: message.attachments, state: state,
-            createdAt: message.createdAt, failure: message.error.map(L.message(for:)))
+            createdAt: message.createdAt, failure: message.error.map(L.message(for:)), askPerson: message.askPerson)
     }
 
     func markRead() async {
@@ -395,6 +429,7 @@ public struct YuvaThreadView: View {
     @State private var viewport: CGFloat = 0
     @State private var unseen = false
     @State private var sent = 0
+    @FocusState private var writing: Bool
 
     public init(client: YuvaClient, conversationId: String?) {
         self.init(client: client, conversationId: conversationId, helpArticleId: nil)
@@ -473,6 +508,12 @@ public struct YuvaThreadView: View {
                     if model.items.isEmpty && !model.loading && !model.failed {
                         greeting
                     }
+                    if let ai = model.aiIntro {
+                        AiIntro(ai: ai, choice: model.aiChoice) { choice in
+                            writing = true
+                            Task { await model.choose(choice) }
+                        }
+                    }
                     ForEach(ThreadLayout.rows(model.items)) { row in
                         if row.startsDay {
                             Text(ShortTime.daySeparator(row.item.createdAt))
@@ -506,12 +547,14 @@ public struct YuvaThreadView: View {
                     if let state = model.emailState {
                         EmailCard(email: model.email, state: state).id("email")
                     }
-                    if let name = model.typingName {
+                    if let author = model.typingAuthor {
+                        let name = author.spokenName
                         HStack(alignment: .bottom, spacing: 8) {
-                            AvatarView(initials: String(name.prefix(1)).uppercased(), size: 28)
+                            AvatarView(initials: String((author.name ?? "").prefix(1)).uppercased(), size: 28)
                             TypingDots()
                                 .padding(.horizontal, 14).padding(.vertical, 13)
                                 .background(Color.secondary.opacity(0.18), in: Capsule())
+                            if author.ai { AiLabel().padding(.bottom, 10) }
                             Spacer()
                         }
                         .padding(.horizontal, 12).padding(.top, 10)
@@ -526,7 +569,7 @@ public struct YuvaThreadView: View {
                         .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .scrollView).minY }) { bottomY = $0 }
                 }
                 .padding(.vertical, 8)
-                .animation(.snappy, value: model.typingName)
+                .animation(.snappy, value: model.typingAuthor)
             }
             .scrollDismissesKeyboard(.interactively)
             .defaultScrollAnchor(.bottom)
@@ -577,8 +620,8 @@ public struct YuvaThreadView: View {
             .onChange(of: model.emailState) { _, state in
                 if state != nil, atBottom { withAnimation { proxy.scrollTo("email", anchor: .bottom) } }
             }
-            .onChange(of: model.typingName) { _, name in
-                if name != nil, atBottom { withAnimation { proxy.scrollTo("typing", anchor: .bottom) } }
+            .onChange(of: model.typingAuthor) { _, author in
+                if author != nil, atBottom { withAnimation { proxy.scrollTo("typing", anchor: .bottom) } }
             }
         }
     }
@@ -686,6 +729,8 @@ public struct YuvaThreadView: View {
                             model.typing(value)
                             model.keepDraft(value)
                         }
+                        .focused($writing)
+                        .accessibilityHint(model.aiIntro == nil ? "" : L.t("ai.line"))
                         .accessibilityIdentifier("yuva.thread.input")
                     Button {
                         send()
@@ -704,7 +749,20 @@ public struct YuvaThreadView: View {
                 .glassCapsule()
             }
             .padding(.horizontal, 12)
+            if model.canAskPerson {
+                Button {
+                    Task { attachNotice = await model.askPerson() }
+                } label: {
+                    Text(L.t("ai.person")).font(.footnote.weight(.semibold)).multilineTextAlignment(.center)
+                        .padding(.horizontal, 16).frame(minHeight: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .padding(.vertical, -4)
+                .transition(.opacity)
+                .accessibilityIdentifier("yuva.thread.askPerson")
+            }
         }
+        .animation(.snappy, value: model.canAskPerson)
         .padding(.vertical, 8)
         .background { composerBackground }
         .onChange(of: model.inbox?.attachments) { _, limits in
@@ -837,7 +895,7 @@ enum ThreadLayout {
     private static func key(_ item: ThreadItem) -> String {
         if item.mine { return "me" }
         guard let author = item.message?.author else { return "" }
-        return author.type.rawValue + ":" + (author.name ?? "")
+        return author.type.rawValue + (author.ai ? ":ai:" : ":") + (author.name ?? "")
     }
 }
 
@@ -872,8 +930,17 @@ struct MessageRow: View {
                 }
             }
             VStack(alignment: item.mine ? .trailing : .leading, spacing: 4) {
-                if first, !item.mine, let name = item.message?.author.name, !name.isEmpty {
-                    Text(name).font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
+                if first, !item.mine, let author = item.message?.author, !author.spokenName.isEmpty {
+                    HStack(spacing: 6) {
+                        if let name = author.name, !name.isEmpty {
+                            Text(name).font(.caption).foregroundStyle(.secondary)
+                        }
+                        if author.ai { AiLabel() }
+                    }
+                    .padding(.horizontal, 4)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(author.spokenName)
+                    .accessibilityIdentifier("yuva.thread.author")
                 }
                 if item.message?.redacted == true {
                     Text(L.t("thread.removed"))

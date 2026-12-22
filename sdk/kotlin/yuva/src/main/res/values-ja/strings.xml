@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">AI エージェントに質問する</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">最初に AI エージェントが回答します。</string>
+    <string name="yuva_ai_person">担当者と話す</string>
+    <string name="yuva_ai_person_message">担当者と話したいです。</string>
+    <string name="yuva_ai_privacy">プライバシーポリシー</string>
     <string name="yuva_connection_connecting">接続中…</string>
     <string name="yuva_conversations_empty">まだ会話はありません</string>
     <string name="yuva_conversations_empty_hint">メッセージをお送りください。折り返しご連絡します。</string>

@@ -251,6 +251,8 @@ class YuvaClient internal constructor(
         attachments: List<YuvaUpload> = emptyList(),
         clientId: String = UUID.randomUUID().toString(),
         helpArticleId: String? = null,
+        askPerson: Boolean = false,
+        aiConsent: Boolean = false,
     ): YuvaConversationStarted = request(
         "POST",
         "client/v1/conversations",
@@ -258,6 +260,7 @@ class YuvaClient internal constructor(
             mapOf("body" to body, "client_id" to clientId, "subject" to subject, "help_article_id" to helpArticleId),
             attachments,
             clientInfo = clientInfo(),
+            flags = aiFlags(askPerson, aiConsent),
         ),
     )
 
@@ -266,11 +269,27 @@ class YuvaClient internal constructor(
         body: String,
         attachments: List<YuvaUpload> = emptyList(),
         clientId: String = UUID.randomUUID().toString(),
+        askPerson: Boolean = false,
+        aiConsent: Boolean = false,
     ): YuvaMessage = request(
         "POST",
         "client/v1/conversations/$conversationId/messages",
-        body = Body(mapOf("body" to body, "client_id" to clientId), attachments, clientInfo = clientInfo()),
+        body = Body(
+            mapOf("body" to body, "client_id" to clientId),
+            attachments,
+            clientInfo = clientInfo(),
+            flags = aiFlags(askPerson, aiConsent),
+        ),
     )
+
+    suspend fun askPerson(
+        conversationId: String,
+        body: String = appContext.getString(R.string.yuva_ai_person_message),
+        clientId: String = UUID.randomUUID().toString(),
+    ): YuvaMessage = sendMessage(conversationId, body, clientId = clientId, askPerson = true)
+
+    private fun aiFlags(askPerson: Boolean, aiConsent: Boolean): List<String> =
+        listOfNotNull("ask_person".takeIf { askPerson }, "ai_consent".takeIf { aiConsent })
 
     suspend fun markRead(conversationId: String, messageId: String? = null): YuvaReadState =
         request<YuvaReadState>("POST", "client/v1/conversations/$conversationId/read", body = Body(mapOf("message_id" to messageId)))
@@ -493,7 +512,8 @@ class YuvaClient internal constructor(
             "client_id" to entry.clientId,
             "help_article_id" to entry.helpArticleId.takeIf { id == null },
         )
-        val body = Body(fields, clientInfo = clientInfo(), stored = files)
+        val flags = aiFlags(entry.askPerson, entry.aiConsent)
+        val body = Body(fields, clientInfo = clientInfo(), stored = files, flags = flags)
         val current = outboxToken(entry)
         val answer = try {
             send("POST", path, emptyList(), body, current)
@@ -605,6 +625,7 @@ class YuvaClient internal constructor(
         if (stored.isAnotherUser(subject)) {
             files.clear()
             helpRatings.clear()
+            outboxQueue.aiChoice = null
             unread.clear()
         }
         outboxQueue.adopt(subject)
@@ -699,17 +720,20 @@ class YuvaClient internal constructor(
         val clientInfo: JsonElement? = null,
         val stored: List<StoredUpload> = emptyList(),
         val idempotencyKey: String? = null,
+        val flags: List<String> = emptyList(),
     ) {
         fun toRequestBody(): RequestBody {
             if (files.isEmpty() && stored.isEmpty()) {
                 val element = json ?: JsonObject(
                     fields.filterValues { it != null }.mapValues<String, String?, JsonElement> { JsonPrimitive(it.value) } +
+                        flags.associateWith { JsonPrimitive(true) } +
                         (clientInfo?.let { mapOf("client_info" to it) } ?: emptyMap()),
                 )
                 return element.toString().toRequestBody(JSON_TYPE)
             }
             val builder = MultipartBody.Builder().setType(MultipartBody.FORM)
             fields.forEach { (name, value) -> if (value != null) builder.addFormDataPart(name, value) }
+            flags.forEach { builder.addFormDataPart(it, "true") }
             clientInfo?.let { builder.addFormDataPart("client_info", it.toString()) }
             files.forEach { file ->
                 builder.addFormDataPart("files", file.filename, file.data.toRequestBody(file.contentType.toMediaType()))
@@ -1003,7 +1027,14 @@ class YuvaClient internal constructor(
             }
             "conversation.updated" -> payload {
                 val status = json.decodeFromJsonElement<StatusData>(it)
-                YuvaEvent.ConversationUpdated(status.id, status.status, status.canRate, status.rating, status.feedbackProgress)
+                YuvaEvent.ConversationUpdated(
+                    status.id,
+                    status.status,
+                    status.canRate,
+                    status.rating,
+                    status.feedbackProgress,
+                    status.aiHandling,
+                )
             }
             "message.created" -> payload { YuvaEvent.MessageCreated(json.decodeFromJsonElement(it)) }
             "message.updated" -> payload { YuvaEvent.MessageUpdated(json.decodeFromJsonElement(it)) }
@@ -1052,6 +1083,7 @@ class YuvaClient internal constructor(
         val canRate: Boolean = false,
         val rating: YuvaRating? = null,
         val feedbackProgress: YuvaFeedbackProgress? = null,
+        val aiHandling: Boolean? = null,
     )
 
     @kotlinx.serialization.Serializable

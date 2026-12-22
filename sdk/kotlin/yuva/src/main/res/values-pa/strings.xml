@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">AI ਏਜੰਟ ਨੂੰ ਪੁੱਛੋ</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">ਪਹਿਲਾਂ ਇੱਕ AI ਏਜੰਟ ਜਵਾਬ ਦਿੰਦਾ ਹੈ।</string>
+    <string name="yuva_ai_person">ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰੋ</string>
+    <string name="yuva_ai_person_message">ਮੈਨੂੰ ਕਿਸੇ ਵਿਅਕਤੀ ਨਾਲ ਗੱਲ ਕਰਨੀ ਹੈ।</string>
+    <string name="yuva_ai_privacy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
     <string name="yuva_connection_connecting">ਕਨੈਕਟ ਹੋ ਰਿਹਾ ਹੈ…</string>
     <string name="yuva_conversations_empty">ਅਜੇ ਕੋਈ ਗੱਲਬਾਤ ਨਹੀਂ</string>
     <string name="yuva_conversations_empty_hint">ਸਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ, ਅਸੀਂ ਤੁਹਾਨੂੰ ਜਵਾਬ ਦੇਵਾਂਗੇ।</string>

@@ -42,6 +42,7 @@ data class YuvaOutboxMessage(
     val state: YuvaOutboxState,
     val error: YuvaException?,
     val createdAt: Instant,
+    val askPerson: Boolean = false,
 )
 
 class YuvaOutbox internal constructor(private val queue: OutboxQueue) {
@@ -50,7 +51,11 @@ class YuvaOutbox internal constructor(private val queue: OutboxQueue) {
         body: String,
         attachments: List<YuvaUpload> = emptyList(),
         helpArticleId: String? = null,
-    ): YuvaOutboxMessage = withContext(queue.serial) { queue.enqueue(conversationId, body, attachments, helpArticleId) }
+        askPerson: Boolean = false,
+        aiConsent: Boolean = false,
+    ): YuvaOutboxMessage = withContext(queue.serial) {
+        queue.enqueue(conversationId, body, attachments, helpArticleId, askPerson = askPerson, aiConsent = aiConsent)
+    }
 
     suspend fun pending(conversationId: String? = null): List<YuvaOutboxMessage> =
         withContext(Dispatchers.IO) { queue.waiting(conversationId) }
@@ -74,6 +79,8 @@ internal data class OutboxEntry(
     val files: List<StoredFile> = emptyList(),
     @Serializable(InstantSerializer::class) val createdAt: Instant,
     val failure: Failure? = null,
+    val askPerson: Boolean = false,
+    val aiConsent: Boolean = false,
 ) {
     @Serializable
     data class StoredFile(val filename: String, val contentType: String, val size: Long)
@@ -190,6 +197,8 @@ internal data class OutboxPreview(val conversationId: String?, val text: String,
 
 internal class OutboxAttachmentMissing : Exception()
 
+internal enum class AiChoice { AGENT, PERSON }
+
 internal class OutboxQueue(
     private val store: OutboxStore,
     private val scope: CoroutineScope,
@@ -220,6 +229,8 @@ internal class OutboxQueue(
     @Volatile var generation = 0
         private set
 
+    @Volatile var aiChoice: AiChoice? = null
+
     private val subject: String? get() = user.let { if (it == null) storedSubject() else it.subject }
 
     private fun lane(conversationId: String?): String = conversationId.orEmpty()
@@ -231,6 +242,8 @@ internal class OutboxQueue(
         attachments: List<YuvaUpload>,
         helpArticleId: String? = null,
         follows: String? = null,
+        askPerson: Boolean = false,
+        aiConsent: Boolean = false,
     ): YuvaOutboxMessage {
         val allowed = limits()
         attachments.firstNotNullOfOrNull(allowed::refusal)?.let { throw it.error }
@@ -241,6 +254,8 @@ internal class OutboxQueue(
             helpArticleId = helpArticleId,
             files = attachments.map { OutboxEntry.StoredFile(it.filename, it.contentType, it.data.size.toLong()) },
             createdAt = Instant.now(),
+            askPerson = askPerson,
+            aiConsent = aiConsent,
         )
         store.add(entry, attachments, subject)
         changed(entry.conversationId)
@@ -279,6 +294,7 @@ internal class OutboxQueue(
         },
         error = entry.failure?.let { YuvaException(it.status, it.code, it.detail) },
         createdAt = entry.createdAt,
+        askPerson = entry.askPerson,
     )
 
     private fun entry(clientId: String): OutboxEntry? = store.read().messages.firstOrNull { it.clientId == clientId }
@@ -342,6 +358,7 @@ internal class OutboxQueue(
         generation++
         sending.clear()
         delivered.clear()
+        aiChoice = null
         store.clear()
         conversations.forEach(changed)
     }
@@ -458,6 +475,7 @@ internal class OutboxQueue(
         val from = entry.conversationId
         val target = delivery.message.conversationId
         delivered[entry.clientId] = delivery
+        if (from == null) aiChoice = null
         store.update(subject) { index ->
             val left = index.copy(messages = index.messages.filter { it.clientId != entry.clientId })
             if (target == from) left else left.move(from, target)
