@@ -122,6 +122,7 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import android.util.LruCache
 
 @Composable
 internal fun Avatar(initials: String, size: Dp = 28.dp, imageUrl: String? = null) {
@@ -197,6 +198,21 @@ internal object LogoCache {
         } ?: return null
         images[url] = bitmap
         return bitmap
+    }
+}
+
+internal object PictureCache {
+    private val images = object : LruCache<String, Bitmap>(24 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.byteCount
+    }
+
+    fun cached(url: String): Bitmap? = images[url]
+
+    suspend fun image(url: String): Bitmap? {
+        cached(url)?.let { return it }
+        return withContext(Dispatchers.IO) {
+            runCatching { URL(url).openStream().use { it.readBytes() } }.getOrNull()?.let { decodeScaled(it, 1080) }
+        }?.also { images.put(url, it) }
     }
 }
 

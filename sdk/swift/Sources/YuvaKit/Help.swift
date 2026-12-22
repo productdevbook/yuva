@@ -220,7 +220,7 @@ extension YuvaClient {
             "POST", "/help/searches/click", fields: ["q": query, "locale": locale, "article_id": articleId])
     }
 
-    private static func locale(_ locale: String?) -> [URLQueryItem] {
+    static func locale(_ locale: String?) -> [URLQueryItem] {
         (locale ?? Locale.preferredLanguages.first).map { [URLQueryItem(name: "locale", value: $0)] } ?? []
     }
 
@@ -234,6 +234,5 @@ extension YuvaClient {
 }
 
 extension YuvaError {
-    var isHelpOff: Bool { code == "help_off" }
     var isNotFound: Bool { status == 404 && code == "not_found" }
 }

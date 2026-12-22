@@ -1,5 +1,19 @@
 # YuvaKit
 
+## Unread badge
+
+`client.unread` is observable on the main actor and counts the conversations with a reply the user has not read:
+
+```swift
+SupportView()
+    .tabItem { Label("Support", systemImage: "bubble.left") }
+    .badge(client.unread.messages)
+    .task { _ = try? await client.start() }
+```
+
+It stays current while the app is in the foreground, without any Yuva screen open. When your push arrives, call
+`await client.unread.refresh()`. That never creates a visitor, and `signOut()` sets the number to 0.
+
 ## Help center
 
 When the inbox has a published help center, `YuvaConversationsView` shows a Help center row above the
@@ -15,6 +29,23 @@ Articles show in the device's language, or in the center's when it does not offe
 JavaScript and links open in the browser. For your own screens use `publicInbox()`, `help()`, `searchHelp`,
 `helpCollection`, `helpArticle`, `rateHelpArticle` and `helpSearchClicked` on the client, and pass
 `helpArticleId` to `startConversation` when the user writes from an article.
+
+## What's new and roadmap
+
+When the inbox has them published, `YuvaConversationsView` shows a What's new row with the number of unseen entries and a
+Roadmap row next to the help center's. Both also open on their own, with or without a signed-in user:
+
+```swift
+YuvaWhatsNewView(client: client)
+YuvaWhatsNewView(client: client, entry: entryId)
+YuvaRoadmapView(client: client, onSignInRequired: { showsSignIn = true })
+YuvaRoadmapView(client: client, idea: ideaId)
+```
+
+`client.unread.whatsNew` is the number for your own badge. Everyone can read the roadmap; voting, suggesting and
+replying need a user from your `identityToken`. Someone else is told to sign in, and `onSignInRequired` runs so you
+can show your sign-in; call `identify()` after it. For your own screens use `whatsNew()`, `whatsNewEntry`,
+`markWhatsNewSeen`, `roadmap()`, `ideas`, `idea`, `voteIdea`, `suggestIdea` and `replyToIdea` on the client.
 
 ## App updates
 

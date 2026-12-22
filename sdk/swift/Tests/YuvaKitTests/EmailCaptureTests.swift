@@ -92,8 +92,7 @@ import Testing
         let soon = Date().addingTimeInterval(1.5).formatted(Date.ISO8601FormatStyle(includingFractionalSeconds: true))
         email.update(try contact(typed("sent", expires: soon)))
         #expect(email.state(started: true, inbox: inbox) == .sent)
-        try await Task.sleep(for: .seconds(2.5))
-        #expect(email.state(started: true, inbox: inbox) == .ask)
+        #expect(await until { email.state(started: true, inbox: inbox) == .ask })
         #expect(email.draft == "a@example.com")
     }
 
@@ -178,13 +177,12 @@ import Testing
         #expect(model.emailState == .ask)
 
         let listening = Task { await model.listen() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
         let frame = #"{"type":"contact.updated","id":7,"data":\#(contactJSON(typed("undeliverable")))}"#
         _ = await client.handle(Data(frame.utf8))
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await until { model.emailState == .undeliverable })
         listening.cancel()
 
-        #expect(model.emailState == .undeliverable)
         #expect(await client.session?.contact.emailConfirmation?.state == .undeliverable)
     }
 
@@ -201,12 +199,11 @@ import Testing
 
         server.contactExtra = #","email":"a@example.com","email_confirmation":{"email":"a@example.com","state":"confirmed"}"#
         let listening = Task { await model.listen() }
-        try await Task.sleep(for: .milliseconds(100))
+        #expect(await subscribed(client))
         _ = await client.handle(Data(#"{"type":"resync_required"}"#.utf8))
-        try await Task.sleep(for: .milliseconds(200))
+        #expect(await until { model.emailState == .confirmed })
         listening.cancel()
 
-        #expect(model.emailState == .confirmed)
         #expect(await client.session?.contact.emailConfirmation?.state == .confirmed)
     }
 

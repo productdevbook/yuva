@@ -33,6 +33,14 @@ struct RouteView: View {
             HelpCollectionView(client: client, id: id, name: name, actions: HelpActions(path: $path))
         case .help(.article(let id, let search)):
             HelpArticleView(client: client, id: id, search: search, actions: HelpActions(path: $path))
+        case .whatsNew(let model):
+            WhatsNewHomeView(model: model) { path.append(.entry($0)) }
+        case .entry(let entry):
+            WhatsNewEntryView(client: client, entry: entry)
+        case .roadmap(let model):
+            RoadmapHomeView(model: model) { path.append(.idea($0, model)) }
+        case .idea(let id, let model):
+            RoadmapIdeaView(model: model, id: id)
         }
     }
 }
@@ -330,6 +338,7 @@ struct HelpVerdictView: View {
 
 struct HelpNoticeView: View {
     let notice: HelpNotice
+    var gone = "help.gone"
     let retry: () async -> Void
 
     var body: some View {
@@ -345,8 +354,11 @@ struct HelpNoticeView: View {
                     .accessibilityIdentifier("yuva.help.retry")
             }
         case .gone:
-            ContentUnavailableView(L.t("help.gone"), systemImage: "doc.questionmark")
+            ContentUnavailableView(L.t(gone), systemImage: "doc.questionmark")
                 .accessibilityIdentifier("yuva.help.gone")
+        case .off:
+            ContentUnavailableView(L.t("whatsNew.empty"), systemImage: "tray")
+                .accessibilityIdentifier("yuva.page.empty")
         }
     }
 }
@@ -372,15 +384,42 @@ struct HelpRow<Content: View>: View {
     }
 }
 
-struct HelpCenterRow: View {
+struct InboxPageRow: View {
+    let page: InboxPage
+    var unread = 0
     let action: () -> Void
 
     var body: some View {
         HelpRow(action: action) {
-            HelpIcon(symbol: "questionmark", size: ConversationRowMetrics.avatar)
-            Text(L.t("help.title")).font(.headline)
+            HelpIcon(symbol: page.symbol, size: ConversationRowMetrics.avatar)
+            Text(L.t(page.title)).font(.headline)
+            Spacer(minLength: 0)
+            if unread > 0 {
+                Text(unread, format: .number)
+                    .font(.footnote.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(Capsule().fill(Color.accentColor))
+                    .accessibilityLabel(L.t("conversations.unread") + ", " + unread.formatted())
+            }
         }
-        .accessibilityIdentifier("yuva.conversations.help")
+        .accessibilityIdentifier("yuva.conversations." + page.rawValue)
+    }
+}
+
+enum InboxPage: String, Identifiable {
+    case help, whatsNew, roadmap
+
+    var id: String { rawValue }
+
+    var title: String { rawValue + ".title" }
+
+    var symbol: String {
+        switch self {
+        case .help: "questionmark"
+        case .whatsNew: "sparkles"
+        case .roadmap: "map.fill"
+        }
     }
 }
 
@@ -502,7 +541,7 @@ struct MessageCardView: View {
     }
 }
 
-private extension View {
+extension View {
     @ViewBuilder
     func helpList() -> some View {
         #if os(iOS)

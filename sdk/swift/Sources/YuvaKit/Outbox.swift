@@ -239,9 +239,14 @@ enum OutboxStep {
 }
 
 final class ForegroundObserver: @unchecked Sendable {
-    private var token: (any NSObjectProtocol)?
+    let center: NotificationCenter
+    private var tokens: [any NSObjectProtocol] = []
 
-    static var notification: Notification.Name {
+    init(center: NotificationCenter = .default) {
+        self.center = center
+    }
+
+    static var entered: Notification.Name {
         #if canImport(UIKit)
         UIApplication.willEnterForegroundNotification
         #else
@@ -249,12 +254,30 @@ final class ForegroundObserver: @unchecked Sendable {
         #endif
     }
 
-    func observe(_ action: @escaping @Sendable () -> Void) {
-        token = NotificationCenter.default.addObserver(forName: Self.notification, object: nil, queue: nil) { _ in action() }
+    static var left: Notification.Name {
+        #if canImport(UIKit)
+        UIApplication.didEnterBackgroundNotification
+        #else
+        NSApplication.didHideNotification
+        #endif
+    }
+
+    @MainActor static var isForeground: Bool {
+        #if canImport(UIKit)
+        UIApplication.shared.applicationState != .background
+        #else
+        true
+        #endif
+    }
+
+    func observe(_ action: @escaping @Sendable (_ foreground: Bool) -> Void) {
+        tokens = [(Self.entered, true), (Self.left, false)].map { name, foreground in
+            center.addObserver(forName: name, object: nil, queue: nil) { _ in action(foreground) }
+        }
     }
 
     deinit {
-        if let token { NotificationCenter.default.removeObserver(token) }
+        tokens.forEach(center.removeObserver)
     }
 }
 
