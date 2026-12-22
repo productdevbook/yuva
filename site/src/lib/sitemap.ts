@@ -11,6 +11,7 @@ import {
   home,
   locales,
   post,
+  pricing,
   releases,
   status,
   template,
@@ -22,6 +23,7 @@ export function sitemapEntries(): SitemapEntry[] {
   const docs = ["", ...ordered().map((d) => docRel(d.id)), "api/"].map(docsPath)
   const pages = [
     home,
+    pricing,
     ai,
     cloudflareEmail,
     status,

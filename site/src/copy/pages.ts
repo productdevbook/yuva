@@ -29,6 +29,19 @@ export function blogCopy(i18n: I18n) {
     tryTitle: i18n._(msg`Try Yuva`),
     tryBody: i18n._(msg`Create an account on our service, or run it on your own server.`),
     readTime: (count: number) => i18n._(msg`${count} min read`),
+    letters: i18n._(msg`Letters from the team.`),
+    intro: i18n._(msg`Yuva's release notes and writing about support work; a new release lands here when it ships.`),
+    topics: i18n._(msg`Topics`),
+    all: i18n._(msg`All`),
+    readShort: i18n._(msg`Read`),
+    topic: {
+      release: i18n._(msg`Release notes`),
+      intro: i18n._(msg`Introduction`),
+      analytics: i18n._(msg`Analytics`),
+      mobile: i18n._(msg`Mobile`),
+    },
+    endTitle: i18n._(msg`Open your inbox today.`),
+    endLead: i18n._(msg`Connect a product; when the first message arrives, your team answers.`),
   }
 }
 
