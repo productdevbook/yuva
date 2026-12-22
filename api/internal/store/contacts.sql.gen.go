@@ -1442,7 +1442,8 @@ func (q *Queries) RestoreContactDuplicate(ctx context.Context, arg RestoreContac
 }
 
 const updateContact = `-- name: UpdateContact :one
-UPDATE contacts SET name = $1, attributes = $2, blocked = $3, updated_at = $4
+UPDATE contacts SET name = $1, typed_name = CASE WHEN name = $1 THEN typed_name END,
+    attributes = $2, blocked = $3, updated_at = $4
 WHERE workspace_id = $5 AND id = $6
 RETURNING id, workspace_id, name, attributes, blocked, created_at, updated_at, locale, typed_email
 `

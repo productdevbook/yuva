@@ -810,18 +810,24 @@ type ChannelOrigin struct {
 }
 
 type ChatChannel struct {
-	WorkspaceID      uuid.UUID
-	ChannelID        uuid.UUID
-	PublicKey        string
-	AllowedOrigins   []string
-	AllowAnonymous   bool
-	AskEmailOffline  bool
-	Greeting         string
-	LauncherPosition *string
-	LauncherColor    *string
-	Platforms        []string
-	Discussions      string
-	AnnounceUpdates  bool
+	WorkspaceID          uuid.UUID
+	ChannelID            uuid.UUID
+	PublicKey            string
+	AllowedOrigins       []string
+	AllowAnonymous       bool
+	AskEmailOffline      bool
+	Greeting             string
+	LauncherPosition     *string
+	LauncherColor        *string
+	Platforms            []string
+	Discussions          string
+	AnnounceUpdates      bool
+	ReplyPreview         bool
+	ReplySound           bool
+	PreChatName          string
+	PreChatEmail         string
+	PreChatTiming        string
+	GreetingTranslations []byte
 }
 
 type ChatVisitor struct {
@@ -880,6 +886,7 @@ type Contact struct {
 	CreatedBy            *uuid.UUID
 	ClientInfo           []byte
 	ClientInfoAt         *time.Time
+	TypedName            *string
 }
 
 type ContactDataExport struct {
@@ -1025,6 +1032,9 @@ type Conversation struct {
 	Number                int64
 	SnoozedByMemberID     *uuid.UUID
 	SnoozeReturnedAt      *time.Time
+	LatestPageUrl         *string
+	LatestPageTitle       *string
+	LatestPageAt          *time.Time
 }
 
 type ConversationCounter struct {

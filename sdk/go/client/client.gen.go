@@ -2736,6 +2736,45 @@ func (e ChatLauncherPosition) Valid() bool {
 	}
 }
 
+// Defines values for ChatPreChatField.
+const (
+	PreChatOff      ChatPreChatField = "off"
+	PreChatOptional ChatPreChatField = "optional"
+	PreChatRequired ChatPreChatField = "required"
+)
+
+// Valid indicates whether the value is a known member of the ChatPreChatField enum.
+func (e ChatPreChatField) Valid() bool {
+	switch e {
+	case PreChatOff:
+		return true
+	case PreChatOptional:
+		return true
+	case PreChatRequired:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChatPreChatTiming.
+const (
+	PreChatAfterFirstMessage  ChatPreChatTiming = "after_first_message"
+	PreChatBeforeFirstMessage ChatPreChatTiming = "before_first_message"
+)
+
+// Valid indicates whether the value is a known member of the ChatPreChatTiming enum.
+func (e ChatPreChatTiming) Valid() bool {
+	switch e {
+	case PreChatAfterFirstMessage:
+		return true
+	case PreChatBeforeFirstMessage:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClientContactUpdatedEventType.
 const (
 	ClientContactUpdatedEventTypeContactUpdated ClientContactUpdatedEventType = "contact.updated"
@@ -14761,12 +14800,31 @@ type ChatChannel struct {
 	// Greeting Shown before the first message; the inbox branding greeting when empty.
 	Greeting string `json:"greeting"`
 
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations GreetingTranslations `json:"greeting_translations"`
+
 	// Launcher The floating launcher. Absent values fall back to the inbox branding.
 	Launcher ChatLauncher `json:"launcher"`
+
+	// PreChat What the widget asks a visitor without an identity token for, and when. `required` is
+	// enforced by the widget only: the server never refuses a message without these details.
+	PreChat ChatPreChat `json:"pre_chat"`
 
 	// PublicKey Identifies the channel to the widget (`channel_key`). Not a secret: it is embedded in
 	// web pages. Rotate it with `POST /v1/channels/{id}/public-key`.
 	PublicKey string `json:"public_key"`
+
+	// ReplyPreview The widget may preview a new reply above the launcher while the chat is closed.
+	ReplyPreview bool `json:"reply_preview"`
+
+	// ReplySound The widget may play a short sound for a new reply; the visitor can mute it.
+	ReplySound bool `json:"reply_sound"`
 }
 
 // ChatChannelInput defines model for ChatChannelInput.
@@ -14785,8 +14843,27 @@ type ChatChannelInput struct {
 	Discussions *DiscussionMode `json:"discussions,omitempty"`
 	Greeting    *string         `json:"greeting,omitempty"`
 
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations *GreetingTranslations `json:"greeting_translations,omitempty"`
+
 	// Launcher The floating launcher. Absent values fall back to the inbox branding.
 	Launcher *ChatLauncher `json:"launcher,omitempty"`
+
+	// PreChat Defaults to both fields `off` and `before_first_message`; on an update, absent keeps the
+	// current setting.
+	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
+
+	// ReplyPreview Defaults to true; on an update, absent keeps the current setting.
+	ReplyPreview *bool `json:"reply_preview,omitempty"`
+
+	// ReplySound Defaults to false; on an update, absent keeps the current setting.
+	ReplySound *bool `json:"reply_sound,omitempty"`
 }
 
 // ChatLauncher The floating launcher. Absent values fall back to the inbox branding.
@@ -14797,6 +14874,20 @@ type ChatLauncher struct {
 
 // ChatLauncherPosition defines model for ChatLauncherPosition.
 type ChatLauncherPosition string
+
+// ChatPreChat What the widget asks a visitor without an identity token for, and when. `required` is
+// enforced by the widget only: the server never refuses a message without these details.
+type ChatPreChat struct {
+	Email  ChatPreChatField  `json:"email"`
+	Name   ChatPreChatField  `json:"name"`
+	Timing ChatPreChatTiming `json:"timing"`
+}
+
+// ChatPreChatField defines model for ChatPreChatField.
+type ChatPreChatField string
+
+// ChatPreChatTiming defines model for ChatPreChatTiming.
+type ChatPreChatTiming string
 
 // ClientAppUpdate Which versions of the app are current, for the update prompt. Compare the installed version
 // number by number: below `minimum_version` the app must be updated; below `latest_version`
@@ -14901,12 +14992,26 @@ type ClientChatSettings struct {
 	// Discussions `off` on `app` channels.
 	Discussions DiscussionMode `json:"discussions"`
 
-	// Greeting The channel greeting, else the inbox branding greeting, else empty.
+	// Greeting The channel greeting, else the inbox branding greeting, else empty; in the request's
+	// language (`Accept-Language`: each tag, then its parents) when that greeting has a text for
+	// it, else its default text.
 	Greeting string `json:"greeting"`
 
 	// LauncherColor The channel's launcher color, else the inbox branding color; absent when neither is set.
 	LauncherColor    *string              `json:"launcher_color,omitempty"`
 	LauncherPosition ChatLauncherPosition `json:"launcher_position"`
+
+	// PreChat Ask an anonymous visitor for these details and send them with `PUT /client/v1/contact`.
+	// Absent when both fields are `off` and always on `app` channels.
+	PreChat *ChatPreChat `json:"pre_chat,omitempty"`
+
+	// ReplyPreview Preview a new reply above the launcher while the chat is closed. Always `false` on `app`
+	// channels; absent (an older server) means `false`.
+	ReplyPreview *bool `json:"reply_preview,omitempty"`
+
+	// ReplySound Play a short sound for a new reply, unless the visitor muted it. Always `false` on `app`
+	// channels; absent (an older server) means `false`.
+	ReplySound *bool `json:"reply_sound,omitempty"`
 }
 
 // ClientContact defines model for ClientContact.
@@ -14930,6 +15035,12 @@ type ClientContact struct {
 	//
 	// Examples: owner@example.com
 	TypedEmail *Email `json:"typed_email,omitempty"`
+}
+
+// ClientContactUpdate At least one field.
+type ClientContactUpdate struct {
+	Email *string `json:"email,omitempty"`
+	Name  *string `json:"name,omitempty"`
 }
 
 // ClientContactUpdatedEvent The session's contact changed in what `ClientContact` shows.
@@ -15424,7 +15535,7 @@ type ClientInbox struct {
 	// `attachment_too_large` or 415 `attachment_type_not_allowed` anyway. An empty `types`
 	// accepts no file: hide the attach button.
 	Attachments ClientAttachmentLimits `json:"attachments"`
-	Branding    InboxBranding          `json:"branding"`
+	Branding    ClientInboxBranding    `json:"branding"`
 
 	// BusinessHours When `enabled` is false the inbox counts as always open.
 	BusinessHours BusinessHours      `json:"business_hours"`
@@ -15478,6 +15589,17 @@ type ClientInbox struct {
 	// server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
 	// `inbox.updated` frame brings every change.
 	WhatsNew *ClientInboxWhatsNew `json:"whats_new,omitempty"`
+}
+
+// ClientInboxBranding defines model for ClientInboxBranding.
+type ClientInboxBranding struct {
+	// Color Examples: #2563eb
+	Color *string `json:"color,omitempty"`
+
+	// Greeting In the request's language (`Accept-Language`: each tag, then its parents) when the inbox has
+	// a text for it, else the inbox's default greeting.
+	Greeting *string `json:"greeting,omitempty"`
+	LogoUrl  *string `json:"logo_url,omitempty"`
 }
 
 // ClientInboxHelp The inbox's published help center.
@@ -15654,6 +15776,12 @@ type ClientMessageCreate struct {
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
 	ClientInfo *ClientInfo `json:"client_info,omitempty"`
+
+	// PageTitle The page's title; ignored without a kept `page_url`.
+	PageTitle *string `json:"page_title,omitempty"`
+
+	// PageUrl The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+	PageUrl *string `json:"page_url,omitempty"`
 }
 
 // ClientMessageCreateMultipart defines model for ClientMessageCreateMultipart.
@@ -15665,6 +15793,12 @@ type ClientMessageCreateMultipart struct {
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
 	ClientInfo *ClientInfo           `json:"client_info,omitempty"`
 	Files      *[]openapi_types.File `json:"files,omitempty"`
+
+	// PageTitle The page's title; ignored without a kept `page_url`.
+	PageTitle *string `json:"page_title,omitempty"`
+
+	// PageUrl The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+	PageUrl *string `json:"page_url,omitempty"`
 }
 
 // ClientMessageEvent A message was added or changed. `message.redacted`: a member removed its content; `data`
@@ -16893,6 +17027,13 @@ type Conversation struct {
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
 
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
+
 	// Number Read-only. The conversation's number in its workspace, counted from 1 in the order of
 	// creation, never changed and never reused; people quote it as `#1234`. It is not on
 	// `/client/v1`, where it would show the team's volume.
@@ -17256,6 +17397,18 @@ type ConversationIncidentList struct {
 // ConversationKind `feedback` conversations carry `feedback` metadata; everything else is `conversation`.
 type ConversationKind string
 
+// ConversationLatestPage The page a visitor's latest message was sent from.
+type ConversationLatestPage struct {
+	// SeenAt When that message was sent.
+	SeenAt time.Time `json:"seen_at"`
+
+	// Title The page's title; absent when the message carried none.
+	Title *string `json:"title,omitempty"`
+
+	// Url Without query and fragment.
+	Url string `json:"url"`
+}
+
 // ConversationListItem A conversation with what a list row shows.
 type ConversationListItem struct {
 	// AssignWaitingSince Automatic assignment found nobody eligible at this time and the conversation waits for
@@ -17363,6 +17516,13 @@ type ConversationListItem struct {
 	// anything, and in conversations the contact only reaches by e-mail. A `contact.read`
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
+
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
 
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
@@ -20291,6 +20451,14 @@ type GrafanaWebhookBody struct {
 // GrafanaWebhookBodyState defines model for GrafanaWebhookBody.State.
 type GrafanaWebhookBodyState string
 
+// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+// `InboxBranding` when there are none.
+//
+// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+type GreetingTranslations map[string]string
+
 // Health defines model for Health.
 type Health struct {
 	Status HealthStatus `json:"status"`
@@ -21722,7 +21890,16 @@ type InboxBranding struct {
 	// Color Examples: #2563eb
 	Color    *string `json:"color,omitempty"`
 	Greeting *string `json:"greeting,omitempty"`
-	LogoUrl  *string `json:"logo_url,omitempty"`
+
+	// GreetingTranslations The greeting by language tag; a visitor with no text for their language or a parent of it gets
+	// `greeting`, which is required with it. Tags compare without case, are unique and are returned in
+	// lower case. On an update, absent keeps the stored texts and `{}` clears them. Absent on
+	// `InboxBranding` when there are none.
+	//
+	//
+	// Examples: {"pt-br":"Olá","tr":"Merhaba"}
+	GreetingTranslations *GreetingTranslations `json:"greeting_translations,omitempty"`
+	LogoUrl              *string               `json:"logo_url,omitempty"`
 }
 
 // InboxChannelCounts How many channels of each kind the inbox has; on `GET /v1/inboxes` and `GET /v1/inboxes/{id}`.
@@ -27796,7 +27973,14 @@ type StatusIncidentConversation struct {
 	// anything, and in conversations the contact only reaches by e-mail. A `contact.read`
 	// event tells when it moves.
 	LastReadByContactAt *time.Time `json:"last_read_by_contact_at,omitempty"`
-	LinkedAt            time.Time  `json:"linked_at"`
+
+	// LatestPage Read-only. The page the visitor was on when they sent their latest message that carried
+	// a kept `page_url`, the first message included. Only the last one is kept, no history; a
+	// merge keeps the newest. Absent when none did, and on older conversations until the
+	// visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+	// returns it.
+	LatestPage *ConversationLatestPage `json:"latest_page,omitempty"`
+	LinkedAt   time.Time               `json:"linked_at"`
 
 	// MessageCount Messages to or from the contact: sent messages, not drafts, notes, events or
 	// forwards. A redacted message still counts; its line stays in the timeline.
@@ -36096,6 +36280,9 @@ type CreatePageRatingJSONRequestBody = PageRatingCreate
 // CreateClientSubscriptionJSONRequestBody defines body for CreateClientSubscription for application/json ContentType.
 type CreateClientSubscriptionJSONRequestBody = ClientSubscriptionCreate
 
+// UpdateClientContactJSONRequestBody defines body for UpdateClientContact for application/json ContentType.
+type UpdateClientContactJSONRequestBody = ClientContactUpdate
+
 // SetClientContactEmailJSONRequestBody defines body for SetClientContactEmail for application/json ContentType.
 type SetClientContactEmailJSONRequestBody = ClientEmailUpdate
 
@@ -41932,6 +42119,48 @@ type ClientInterface interface {
 	// Corresponds with GET /client/v1/channels/{channel_key}/whats-new/{entryId} (the `GetClientWhatsNewEntry` operationId).
 	GetClientWhatsNewEntry(ctx context.Context, channelKey ClientWhatsNewChannelKey, entryId ChangelogEntryId, params *GetClientWhatsNewEntryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UpdateClientContactWithBody Leave a name and an e-mail address
+	//
+	// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+	// least one.
+	//
+	// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+	// identity token: the token names that contact. Line breaks and control characters become
+	// spaces. It becomes the contact's name only while the contact has none or still has the one the
+	// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+	//
+	// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+	// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+	//
+	// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+	// by the client only: a message without these details is never refused.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+	UpdateClientContactWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateClientContact Leave a name and an e-mail address
+	//
+	// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+	// least one.
+	//
+	// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+	// identity token: the token names that contact. Line breaks and control characters become
+	// spaces. It becomes the contact's name only while the contact has none or still has the one the
+	// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+	//
+	// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+	// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+	//
+	// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+	// by the client only: a message without these details is never refused.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+	UpdateClientContact(ctx context.Context, body UpdateClientContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SetClientContactEmailWithBody Leave an e-mail address for replies
 	//
 	// Stores the address the contact typed (e.g. when nobody is available), so replies they have
@@ -41948,7 +42177,8 @@ type ClientInterface interface {
 	// `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 	// address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 	// another one.
-	// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+	// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+	// is not `off`), else `403 forbidden`.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -41971,7 +42201,8 @@ type ClientInterface interface {
 	// `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 	// address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 	// another one.
-	// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+	// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+	// is not `off`), else `403 forbidden`.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -42001,7 +42232,8 @@ type ClientInterface interface {
 	// when the channel is a chat channel and the page's origin is one of its allowed origins;
 	// otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
-	// counted per page, and never joined to a visitor of Analytics.
+	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+	// first `latest_page`, which later messages move.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -42020,7 +42252,8 @@ type ClientInterface interface {
 	// when the channel is a chat channel and the page's origin is one of its allowed origins;
 	// otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
-	// counted per page, and never joined to a visitor of Analytics.
+	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+	// first `latest_page`, which later messages move.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -42047,13 +42280,21 @@ type ClientInterface interface {
 	// Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 	// repeated `client_id` in the same conversation returns the stored message with `200`.
 	// Into a conversation a member moved to the trash, the message starts a new conversation
-	// with the same kind, subject and page: the answer's `conversation_id` names it, and
+	// with the same kind, subject and page (and this message's page, when kept, as its
+	// `latest_page`): the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
 	// conversation answers that message with `200` and starts nothing. A message to a
 	// conversation merged into another lands in that one; the answer's `conversation_id` names
 	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
+	//
+	// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+	// conversation: without query and fragment, only on a chat channel that allows its origin,
+	// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+	// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+	// changes, not when the visitor writes again from the same page. A repeated `client_id`
+	// changes nothing.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -42065,13 +42306,21 @@ type ClientInterface interface {
 	// Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 	// repeated `client_id` in the same conversation returns the stored message with `200`.
 	// Into a conversation a member moved to the trash, the message starts a new conversation
-	// with the same kind, subject and page: the answer's `conversation_id` names it, and
+	// with the same kind, subject and page (and this message's page, when kept, as its
+	// `latest_page`): the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
 	// conversation answers that message with `200` and starts nothing. A message to a
 	// conversation merged into another lands in that one; the answer's `conversation_id` names
 	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
+	//
+	// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+	// conversation: without query and fragment, only on a chat channel that allows its origin,
+	// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+	// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+	// changes, not when the visitor writes again from the same page. A repeated `client_id`
+	// changes nothing.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -56166,6 +56415,68 @@ func (c *Client) GetClientWhatsNewEntry(ctx context.Context, channelKey ClientWh
 	return c.Client.Do(req)
 }
 
+// UpdateClientContactWithBody Leave a name and an e-mail address
+//
+// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+// least one.
+//
+// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+// identity token: the token names that contact. Line breaks and control characters become
+// spaces. It becomes the contact's name only while the contact has none or still has the one the
+// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+//
+// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+//
+// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+// by the client only: a message without these details is never refused.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+func (c *Client) UpdateClientContactWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientContactRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateClientContact Leave a name and an e-mail address
+//
+// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+// least one.
+//
+// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+// identity token: the token names that contact. Line breaks and control characters become
+// spaces. It becomes the contact's name only while the contact has none or still has the one the
+// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+//
+// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+//
+// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+// by the client only: a message without these details is never refused.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+func (c *Client) UpdateClientContact(ctx context.Context, body UpdateClientContactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateClientContactRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SetClientContactEmailWithBody Leave an e-mail address for replies
 //
 // Stores the address the contact typed (e.g. when nobody is available), so replies they have
@@ -56182,7 +56493,8 @@ func (c *Client) GetClientWhatsNewEntry(ctx context.Context, channelKey ClientWh
 // `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 // address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 // another one.
-// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+// is not `off`), else `403 forbidden`.
 //
 // Takes any type of body and a specified content type.
 //
@@ -56215,7 +56527,8 @@ func (c *Client) SetClientContactEmailWithBody(ctx context.Context, contentType 
 // `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 // address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 // another one.
-// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+// is not `off`), else `403 forbidden`.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -56265,7 +56578,8 @@ func (c *Client) ListClientConversations(ctx context.Context, params *ListClient
 // when the channel is a chat channel and the page's origin is one of its allowed origins;
 // otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
-// counted per page, and never joined to a visitor of Analytics.
+// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+// first `latest_page`, which later messages move.
 //
 // Takes any type of body and a specified content type.
 //
@@ -56294,7 +56608,8 @@ func (c *Client) CreateClientConversationWithBody(ctx context.Context, params *C
 // when the channel is a chat channel and the page's origin is one of its allowed origins;
 // otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
-// counted per page, and never joined to a visitor of Analytics.
+// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+// first `latest_page`, which later messages move.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -56351,13 +56666,21 @@ func (c *Client) ListClientMessages(ctx context.Context, conversationId Conversa
 // Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 // repeated `client_id` in the same conversation returns the stored message with `200`.
 // Into a conversation a member moved to the trash, the message starts a new conversation
-// with the same kind, subject and page: the answer's `conversation_id` names it, and
+// with the same kind, subject and page (and this message's page, when kept, as its
+// `latest_page`): the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
 // conversation answers that message with `200` and starts nothing. A message to a
 // conversation merged into another lands in that one; the answer's `conversation_id` names
 // it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
+//
+// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+// conversation: without query and fragment, only on a chat channel that allows its origin,
+// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+// changes, not when the visitor writes again from the same page. A repeated `client_id`
+// changes nothing.
 //
 // Takes any type of body and a specified content type.
 //
@@ -56379,13 +56702,21 @@ func (c *Client) CreateClientMessageWithBody(ctx context.Context, conversationId
 // Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 // repeated `client_id` in the same conversation returns the stored message with `200`.
 // Into a conversation a member moved to the trash, the message starts a new conversation
-// with the same kind, subject and page: the answer's `conversation_id` names it, and
+// with the same kind, subject and page (and this message's page, when kept, as its
+// `latest_page`): the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
 // conversation answers that message with `200` and starts nothing. A message to a
 // conversation merged into another lands in that one; the answer's `conversation_id` names
 // it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
+//
+// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+// conversation: without query and fragment, only on a chat channel that allows its origin,
+// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+// changes, not when the visitor writes again from the same page. A repeated `client_id`
+// changes nothing.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -79023,6 +79354,46 @@ func NewGetClientWhatsNewEntryRequest(server string, channelKey ClientWhatsNewCh
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewUpdateClientContactRequest calls the generic UpdateClientContact builder with application/json body
+func NewUpdateClientContactRequest(server string, body UpdateClientContactJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateClientContactRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewUpdateClientContactRequestWithBody constructs an http.Request for the UpdateClientContact method, with any body, and a specified content type
+func NewUpdateClientContactRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/client/v1/contact")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -118532,6 +118903,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /client/v1/channels/{channel_key}/whats-new/{entryId} (the `GetClientWhatsNewEntry` operationId).
 	GetClientWhatsNewEntryWithResponse(ctx context.Context, channelKey ClientWhatsNewChannelKey, entryId ChangelogEntryId, params *GetClientWhatsNewEntryParams, reqEditors ...RequestEditorFn) (*GetClientWhatsNewEntryResponse, error)
 
+	// UpdateClientContactWithBodyWithResponse Leave a name and an e-mail address
+	//
+	// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+	// least one.
+	//
+	// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+	// identity token: the token names that contact. Line breaks and control characters become
+	// spaces. It becomes the contact's name only while the contact has none or still has the one the
+	// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+	//
+	// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+	// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+	//
+	// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+	// by the client only: a message without these details is never refused.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+	UpdateClientContactWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientContactResponse, error)
+
+	// UpdateClientContactWithResponse Leave a name and an e-mail address
+	//
+	// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+	// least one.
+	//
+	// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+	// identity token: the token names that contact. Line breaks and control characters become
+	// spaces. It becomes the contact's name only while the contact has none or still has the one the
+	// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+	//
+	// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+	// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+	//
+	// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+	// by the client only: a message without these details is never refused.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+	UpdateClientContactWithResponse(ctx context.Context, body UpdateClientContactJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientContactResponse, error)
+
 	// SetClientContactEmailWithBodyWithResponse Leave an e-mail address for replies
 	//
 	// Stores the address the contact typed (e.g. when nobody is available), so replies they have
@@ -118548,7 +118961,8 @@ type ClientWithResponsesInterface interface {
 	// `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 	// address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 	// another one.
-	// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+	// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+	// is not `off`), else `403 forbidden`.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118571,7 +118985,8 @@ type ClientWithResponsesInterface interface {
 	// `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 	// address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 	// another one.
-	// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+	// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+	// is not `off`), else `403 forbidden`.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118603,7 +119018,8 @@ type ClientWithResponsesInterface interface {
 	// when the channel is a chat channel and the page's origin is one of its allowed origins;
 	// otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
-	// counted per page, and never joined to a visitor of Analytics.
+	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+	// first `latest_page`, which later messages move.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118622,7 +119038,8 @@ type ClientWithResponsesInterface interface {
 	// when the channel is a chat channel and the page's origin is one of its allowed origins;
 	// otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 	// page. The page never refuses a conversation. It is shown as `page` on the conversation and
-	// counted per page, and never joined to a visitor of Analytics.
+	// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+	// first `latest_page`, which later messages move.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118653,13 +119070,21 @@ type ClientWithResponsesInterface interface {
 	// Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 	// repeated `client_id` in the same conversation returns the stored message with `200`.
 	// Into a conversation a member moved to the trash, the message starts a new conversation
-	// with the same kind, subject and page: the answer's `conversation_id` names it, and
+	// with the same kind, subject and page (and this message's page, when kept, as its
+	// `latest_page`): the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
 	// conversation answers that message with `200` and starts nothing. A message to a
 	// conversation merged into another lands in that one; the answer's `conversation_id` names
 	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
+	//
+	// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+	// conversation: without query and fragment, only on a chat channel that allows its origin,
+	// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+	// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+	// changes, not when the visitor writes again from the same page. A repeated `client_id`
+	// changes nothing.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -118671,13 +119096,21 @@ type ClientWithResponsesInterface interface {
 	// Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 	// repeated `client_id` in the same conversation returns the stored message with `200`.
 	// Into a conversation a member moved to the trash, the message starts a new conversation
-	// with the same kind, subject and page: the answer's `conversation_id` names it, and
+	// with the same kind, subject and page (and this message's page, when kept, as its
+	// `latest_page`): the answer's `conversation_id` names it, and
 	// `conversation.created` announces it. A `client_id` already used in the trashed
 	// conversation answers that message with `200` and starts nothing. A message to a
 	// conversation merged into another lands in that one; the answer's `conversation_id` names
 	// it.
 	// Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 	// per IP address and per channel.
+	//
+	// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+	// conversation: without query and fragment, only on a chat channel that allows its origin,
+	// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+	// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+	// changes, not when the visitor writes again from the same page. A repeated `client_id`
+	// changes nothing.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -134083,6 +134516,75 @@ func (r GetClientWhatsNewEntryResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetClientWhatsNewEntryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateClientContactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ClientContact
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON429 the response for an HTTP 429 `application/problem+json` response
+	ApplicationproblemJSON429 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateClientContactResponse) GetJSON200() *ClientContact {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateClientContactResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateClientContactResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateClientContactResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON429 returns the response for an HTTP 429 `application/problem+json` response
+func (r UpdateClientContactResponse) GetApplicationproblemJSON429() *Problem {
+	return r.ApplicationproblemJSON429
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateClientContactResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateClientContactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateClientContactResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateClientContactResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -175570,6 +176072,60 @@ func (c *ClientWithResponses) GetClientWhatsNewEntryWithResponse(ctx context.Con
 	return ParseGetClientWhatsNewEntryResponse(rsp)
 }
 
+// UpdateClientContactWithBodyWithResponse Leave a name and an e-mail address
+//
+// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+// least one.
+//
+// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+// identity token: the token names that contact. Line breaks and control characters become
+// spaces. It becomes the contact's name only while the contact has none or still has the one the
+// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+//
+// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+//
+// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+// by the client only: a message without these details is never refused.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+func (c *ClientWithResponses) UpdateClientContactWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateClientContactResponse, error) {
+	rsp, err := c.UpdateClientContactWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientContactResponse(rsp)
+}
+
+// UpdateClientContactWithResponse Leave a name and an e-mail address
+//
+// Stores what the visitor typed in the channel's pre-chat form, both fields or neither. Send at
+// least one.
+//
+// `name` is allowed when `pre_chat.name` is not `off`, and never for a session started with an
+// identity token: the token names that contact. Line breaks and control characters become
+// spaces. It becomes the contact's name only while the contact has none or still has the one the
+// visitor typed before; a name the team gave stays, and the answer carries the name that holds.
+//
+// `email` is allowed when `pre_chat.email` is not `off` or `ask_email_offline` is on, and is
+// kept, confirmed and limited exactly like `PUT /client/v1/contact/email`.
+//
+// A field that is not allowed answers `403 forbidden` and nothing is stored. The form is asked
+// by the client only: a message without these details is never refused.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /client/v1/contact (the `UpdateClientContact` operationId).
+func (c *ClientWithResponses) UpdateClientContactWithResponse(ctx context.Context, body UpdateClientContactJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateClientContactResponse, error) {
+	rsp, err := c.UpdateClientContact(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateClientContactResponse(rsp)
+}
+
 // SetClientContactEmailWithBodyWithResponse Leave an e-mail address for replies
 //
 // Stores the address the contact typed (e.g. when nobody is available), so replies they have
@@ -175586,7 +176142,8 @@ func (c *ClientWithResponses) GetClientWhatsNewEntryWithResponse(ctx context.Con
 // `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 // address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 // another one.
-// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+// is not `off`), else `403 forbidden`.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -175615,7 +176172,8 @@ func (c *ClientWithResponses) SetClientContactEmailWithBodyWithResponse(ctx cont
 // `contact.updated` frame on `/client/v1/realtime` brings its bounce or confirmation. An
 // address that bounced before is stored but not mailed and shows `undeliverable`: ask for
 // another one.
-// Allowed when the channel asks for an address (`ask_email_offline`), else `403 forbidden`.
+// Allowed when the channel asks for an address (`ask_email_offline`, or `pre_chat.email` that
+// is not `off`), else `403 forbidden`.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -175659,7 +176217,8 @@ func (c *ClientWithResponses) ListClientConversationsWithResponse(ctx context.Co
 // when the channel is a chat channel and the page's origin is one of its allowed origins;
 // otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
-// counted per page, and never joined to a visitor of Analytics.
+// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+// first `latest_page`, which later messages move.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -175684,7 +176243,8 @@ func (c *ClientWithResponses) CreateClientConversationWithBodyWithResponse(ctx c
 // when the channel is a chat channel and the page's origin is one of its allowed origins;
 // otherwise `page_url` and `page_title` are dropped and the conversation starts without a
 // page. The page never refuses a conversation. It is shown as `page` on the conversation and
-// counted per page, and never joined to a visitor of Analytics.
+// counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+// first `latest_page`, which later messages move.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -175733,13 +176293,21 @@ func (c *ClientWithResponses) ListClientMessagesWithResponse(ctx context.Context
 // Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 // repeated `client_id` in the same conversation returns the stored message with `200`.
 // Into a conversation a member moved to the trash, the message starts a new conversation
-// with the same kind, subject and page: the answer's `conversation_id` names it, and
+// with the same kind, subject and page (and this message's page, when kept, as its
+// `latest_page`): the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
 // conversation answers that message with `200` and starts nothing. A message to a
 // conversation merged into another lands in that one; the answer's `conversation_id` names
 // it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
+//
+// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+// conversation: without query and fragment, only on a chat channel that allows its origin,
+// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+// changes, not when the visitor writes again from the same page. A repeated `client_id`
+// changes nothing.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -175757,13 +176325,21 @@ func (c *ClientWithResponses) CreateClientMessageWithBodyWithResponse(ctx contex
 // Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
 // repeated `client_id` in the same conversation returns the stored message with `200`.
 // Into a conversation a member moved to the trash, the message starts a new conversation
-// with the same kind, subject and page: the answer's `conversation_id` names it, and
+// with the same kind, subject and page (and this message's page, when kept, as its
+// `latest_page`): the answer's `conversation_id` names it, and
 // `conversation.created` announces it. A `client_id` already used in the trashed
 // conversation answers that message with `200` and starts nothing. A message to a
 // conversation merged into another lands in that one; the answer's `conversation_id` names
 // it.
 // Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
 // per IP address and per channel.
+//
+// `page_url` is the page the visitor is on, kept by the same rule as for starting a
+// conversation: without query and fragment, only on a chat channel that allows its origin,
+// otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+// kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+// changes, not when the visitor writes again from the same page. A repeated `client_id`
+// changes nothing.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -195844,6 +196420,60 @@ func ParseGetClientWhatsNewEntryResponse(rsp *http.Response) (*GetClientWhatsNew
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON429 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateClientContactResponse parses an HTTP response from a UpdateClientContactWithResponse call
+func ParseUpdateClientContactResponse(rsp *http.Response) (*UpdateClientContactResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateClientContactResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ClientContact
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
 		var dest Problem
