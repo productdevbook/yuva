@@ -7448,6 +7448,7 @@ msgstr "Gelöschte Richtlinie"
 msgid "Deleted reader"
 msgstr "Gelöschter Leser"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Gelöschtes Team"
@@ -21314,6 +21315,7 @@ msgstr "TCP-Prüfung"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva schaltet einen Endpunkt ab, bei dem 24 Stunden lang jeder Versuch f
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Die eigenen Notizen von Yuva können nicht geändert werden."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Die Unterhaltung von {contact} wurde Ihrem Team zugewiesen"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} hat Ihrem Team die Unterhaltung von {contact} zugewiesen"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Meinem Team wird eine Unterhaltung zugewiesen"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Ihrem Team zugewiesen"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Wenn sie an ein Team geht, in dem ich bin, und niemand zugewiesen ist."

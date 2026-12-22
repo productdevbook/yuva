@@ -246,9 +246,9 @@ while it is on; a reopened conversation gets no new resolution target.
   queries, later migrations and Go strings). Every access change takes a per-workspace advisory lock
   first, then diffs; a direct revoke that a team still covers sends no `inbox_access.changed`.
   Deleting a team or revoking its grant on an inbox clears `team_id` on the affected conversations in
-  the same transaction, one `conversation.updated` each, no timeline entry; wherever a team is set or
-  kept the team row is locked `FOR SHARE` before the conversation, so a team deleted or revoked
-  mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
+  the same transaction, one `conversation.updated` and, since #276, one `team_assigned` timeline event
+  each; wherever a team is set or kept the team row is locked `FOR SHARE` before the conversation, so a
+  team deleted or revoked mid-change answers `422 team_access`. Team payloads list only the `inbox_ids` the receiver sees;
   `team.updated` carries `removed_member_ids` and reaches removed members. Conversation create takes no
   `team_id`; bulk update does (#268); MCP `assign` and `bulk_update` take `team_id` or `remove_team`. The
   assignment columns on `teams` exist and #139 exposes them. `team.updated` is not audited.
@@ -2652,7 +2652,8 @@ remote images, http(s)):
 
 Six events notify members: the first message of a conversation, from the contact, in a `live`
 or an `async` inbox (every member with access is a candidate); a later contact message in a
-conversation assigned to the member, or in an unassigned one (every member with access);
+conversation assigned to the member, or in an unassigned one (the members of its team, or every member
+with access when it has no team);
 someone else assigning a conversation to the member; and someone else mentioning the member in a
 note. A note names its mentions as member ids (`mentions` on `POST .../messages`, each a member
 who can see the inbox), stored on the message; the server does not parse `@` in the text. A River
@@ -2681,6 +2682,22 @@ read. A follow ends with the access: revoking an inbox, a team or a delegate, lo
 conversation delete the rows in the same transaction, removing the member cascades, and getting the access
 back does not restore them. A merge gives the target the followers of its sources and leaves each member one
 unread followed item.
+
+A conversation given to a team while nobody is assigned notifies that team (`assigned_to_my_team`, #276;
+push on, e-mail off by default), because a team assignment is a request to those people and used to tell
+nobody. Every change of a conversation's team writes a `team_assigned` timeline event with `team_id` and
+`previous_team_id` (either absent), on every path: a member, a key, bulk, a rule, a move to an inbox the
+team cannot see, and a team that was deleted or lost the inbox. The notify job reads the conversation again:
+it sends only while there is no assignee and the team is still that one, to the team's members with access
+except the member who did it; an `away` member and one with the conversation open get the feed item only. A
+rule's assignment is notified 10 seconds later, since automatic assignment is queued after the trigger's
+last rule and must be able to pick a member first; the picked member then gets `assigned_to_me` and the team
+nothing. Later contact messages in an unassigned conversation with a team
+(`message_in_unassigned_conversation`) go to that team only, not to everyone with access: the team is
+responsible, and the others would only learn to ignore the notification. A team without a member who sees
+the inbox falls back to everyone, so no message goes unheard; a team whose members are all `away` does not.
+The first message of a conversation still reaches everyone, and a follower gets `followed_activity` whatever
+their team.
 
 A snooze that ends by itself notifies one member (`snooze_returned`, #264): the assignee, else the
 member who snoozed the conversation, because a snooze is somebody's promise to come back and nothing
@@ -2725,7 +2742,7 @@ serves it. A client keeps it current from `message.created` (a note whose `menti
 member), `conversation.read`, `conversation.moved` and `inbox_access.changed`.
 
 The notification feed (`GET /v1/me/feed`, table `member_feed`) keeps what happened to a member:
-assigned to them, mentioned, an answer to their forward, an SLA target missed in a conversation
+assigned to them or to their team, mentioned, an answer to their forward, an SLA target missed in a conversation
 assigned to them, their scheduled message not sent, mail a filter forwarded to them, a conversation
 back from its snooze, activity in a conversation they follow, and a reply that was not delivered. An item is
 written when the event happens, for each member it concerns except the one who caused it, whatever

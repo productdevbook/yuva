@@ -7448,6 +7448,7 @@ msgstr "Dasar dipadam"
 msgid "Deleted reader"
 msgstr "Pembaca dipadam"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Pasukan dipadam"
@@ -21314,6 +21315,7 @@ msgstr "Semakan TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva mematikan titik akhir yang gagal pada setiap percubaan selama 24 ja
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Nota Yuva sendiri tidak boleh diubah."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Perbualan {contact} telah ditugaskan kepada pasukan anda"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} menugaskan perbualan {contact} kepada pasukan anda"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Perbualan ditugaskan kepada pasukan saya"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Ditugaskan kepada pasukan anda"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Apabila ia diberikan kepada pasukan saya dan tiada sesiapa ditugaskan."

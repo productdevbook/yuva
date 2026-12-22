@@ -7448,6 +7448,7 @@ msgstr "हटवलेले धोरण"
 msgid "Deleted reader"
 msgstr "हटवलेला वाचक"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "हटवलेली टीम"
@@ -21314,6 +21315,7 @@ msgstr "TCP तपासणी"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 तास प्रत्येक प्रयत्न अयशस
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva च्या स्वतःच्या नोट्स बदलता येत नाहीत."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} चे संभाषण तुमच्या टीमला नियुक्त केले"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} ने {contact} चे संभाषण तुमच्या टीमला नियुक्त केले"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "एक संभाषण माझ्या टीमला नियुक्त केले आहे"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "तुमच्या टीमला नियुक्त केले"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "जेव्हा ते मी असलेल्या टीमला दिले जाते आणि कोणालाही नेमलेले नसते."

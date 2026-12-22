@@ -7448,6 +7448,7 @@ msgstr "Verwijderd beleid"
 msgid "Deleted reader"
 msgstr "Verwijderde lezer"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Verwijderd team"
@@ -21314,6 +21315,7 @@ msgstr "TCP-controle"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva schakelt een eindpunt uit dat 24 uur lang bij elke poging faalde of
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "De eigen notities van Yuva kunnen niet worden gewijzigd."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Het gesprek van {contact} is aan jouw team toegewezen"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} heeft het gesprek van {contact} aan jouw team toegewezen"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Een gesprek is aan mijn team toegewezen"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Aan jouw team toegewezen"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Wanneer het naar een team gaat waar ik in zit en niemand is toegewezen."

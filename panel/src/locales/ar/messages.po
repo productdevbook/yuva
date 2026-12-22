@@ -7448,6 +7448,7 @@ msgstr "سياسة محذوفة"
 msgid "Deleted reader"
 msgstr "قارئ محذوف"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "فريق محذوف"
@@ -21314,6 +21315,7 @@ msgstr "فحص TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "توقف Yuva نقطة النهاية التي فشلت كل محاول�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "لا يمكن تغيير ملاحظات Yuva نفسها."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "أُسندت محادثة {contact} إلى فريقك"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "أسند {who} محادثة {contact} إلى فريقك"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "محادثة مسندة إلى فريقي"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "أُسندت إلى فريقك"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "عندما تُسند إلى فريق أنا عضو فيه ولا يكون أحد مسندًا إليها."

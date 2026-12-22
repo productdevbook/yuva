@@ -7448,6 +7448,7 @@ msgstr "已刪除的策略"
 msgid "Deleted reader"
 msgstr "已刪除的讀者"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "已刪除的團隊"
@@ -21314,6 +21315,7 @@ msgstr "TCP 檢查"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "對連續 24 小時每次嘗試都失敗或返回 410 Gone 的端點，Y
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自帶的備註無法更改。"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} 的對話已指派給你的團隊"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} 將 {contact} 的對話指派給了你的團隊"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "指派給我的團隊的對話"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "已指派給你的團隊"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "對話交給我所在的團隊且無人指派時。"

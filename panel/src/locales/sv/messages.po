@@ -7448,6 +7448,7 @@ msgstr "Raderad policy"
 msgid "Deleted reader"
 msgstr "Raderad läsare"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Raderat team"
@@ -21314,6 +21315,7 @@ msgstr "TCP-kontroll"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva stänger av en slutpunkt där varje försök misslyckades i 24 timm
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvas egna anteckningar kan inte ändras."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}s konversation tilldelades ditt team"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} tilldelade ditt team {contact}s konversation"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "En konversation tilldelas mitt team"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Tilldelad ditt team"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "När den ges till ett team jag är med i och ingen är tilldelad."

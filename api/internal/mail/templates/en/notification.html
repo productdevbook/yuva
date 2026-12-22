@@ -1,4 +1,4 @@
-{{template "heading" (or (and (or .Messages .Assigned) (print (or .Contact "A visitor") " is waiting for an answer")) (and .Failed "A reply was not delivered") (and .Mentions "You were mentioned in a note") (and .Returned "A snoozed conversation is back") (and .Activity "News in a conversation you follow") "A forward was answered")}}
+{{template "heading" (or (and (or .Messages .Assigned .Team) (print (or .Contact "A visitor") " is waiting for an answer")) (and .Failed "A reply was not delivered") (and .Mentions "You were mentioned in a note") (and .Returned "A snoozed conversation is back") (and .Activity "News in a conversation you follow") "A forward was answered")}}
 {{- range .Failed}}
 <p style="margin:0;">{{if .Own}}Your reply{{else}}A reply{{end}} in <strong>{{$.Inbox}}</strong> was not delivered{{if $.Subject}}: {{$.Subject}}{{end}}.</p>
 {{template "quote" .Reason}}
@@ -9,8 +9,11 @@
 {{- if .Assigned}}
 <p style="margin:0 0 16px 0;">{{if .AssignedBy}}<strong>{{.AssignedBy}}</strong> assigned you{{else}}You were assigned{{end}} a conversation in <strong>{{.Inbox}}</strong>{{if .Subject}}: {{.Subject}}{{end}}.</p>
 {{- end}}
+{{- if .Team}}
+<p style="margin:0 0 16px 0;">{{if .TeamBy}}<strong>{{.TeamBy}}</strong> assigned a conversation in <strong>{{.Inbox}}</strong> to <strong>{{.Team}}</strong>{{else}}A conversation in <strong>{{.Inbox}}</strong> was assigned to <strong>{{.Team}}</strong>{{end}}{{if .Subject}}: {{.Subject}}{{end}}.</p>
+{{- end}}
 {{- if .Messages}}
-<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}A visitor{{end}} wrote{{if and .Subject (not .Assigned)}} about “{{.Subject}}”{{end}}:</p>
+<p style="margin:0;">{{if .Contact}}<strong>{{.Contact}}</strong>{{else}}A visitor{{end}} wrote{{if and .Subject (not (or .Assigned .Team))}} about “{{.Subject}}”{{end}}:</p>
 {{range .Messages}}{{template "quote" .}}{{end}}
 {{- if .More}}
 <p class="y-muted" style="margin:0 0 16px 0;font-size:13px;color:#71717a;">…and {{.More}} more.</p>

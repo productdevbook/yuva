@@ -127,8 +127,9 @@ func shareLockTeam(ctx context.Context, q *store.Queries, workspaceID, teamID uu
 }
 
 // clearTeam takes the team off its conversations (of one inbox when inboxID is set), with one
-// conversation.updated each and no timeline entry.
-func clearTeam(ctx context.Context, q *store.Queries, events *eventBatch, workspaceID, teamID uuid.UUID, inboxID *uuid.UUID, now time.Time) error {
+// conversation.updated and one timeline event each.
+func (s *Server) clearTeam(ctx context.Context, q *store.Queries, events *eventBatch, p principal, teamID uuid.UUID, inboxID *uuid.UUID, now time.Time) error {
+	workspaceID := p.workspaceID
 	rows, err := q.ClearConversationsTeam(ctx, store.ClearConversationsTeamParams{WorkspaceID: workspaceID, TeamID: &teamID, InboxID: inboxID, Now: now})
 	if err != nil || len(rows) == 0 {
 		return err
@@ -161,6 +162,9 @@ func clearTeam(ctx context.Context, q *store.Queries, events *eventBatch, worksp
 	}
 	for i, r := range rows {
 		events.conversation(realtime.ConversationUpdated, r, bodies[i])
+		if err := s.writeEvent(ctx, q, events, p, r, oas.MessageEvent{Type: oas.TeamAssigned, PreviousTeamId: &teamID}, now); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -423,7 +427,7 @@ func (s *Server) DeleteTeam(ctx context.Context, req oas.DeleteTeamRequestObject
 		if err != nil {
 			return err
 		}
-		if err := clearTeam(ctx, q, events, p.workspaceID, t.ID, nil, s.now()); err != nil {
+		if err := s.clearTeam(ctx, q, events, p, t.ID, nil, s.now()); err != nil {
 			return err
 		}
 		if _, err := changeAccess(ctx, q, events, p.workspaceID, body.MemberIds, func() (bool, error) {
@@ -568,7 +572,7 @@ func (s *Server) teamInboxChange(ctx context.Context, p principal, teamID, inbox
 				if err != nil || n == 0 {
 					return false, err
 				}
-				return true, clearTeam(ctx, q, events, p.workspaceID, t.ID, &in.ID, s.now())
+				return true, s.clearTeam(ctx, q, events, p, t.ID, &in.ID, s.now())
 			}
 			n, err := q.AddTeamInbox(ctx, store.AddTeamInboxParams{WorkspaceID: p.workspaceID, TeamID: t.ID, InboxID: in.ID, Now: s.now()})
 			if err != nil || n == 0 {

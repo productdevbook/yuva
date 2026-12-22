@@ -382,6 +382,11 @@ func (s *Server) recordChanges(ctx context.Context, q *store.Queries, events *ev
 			return err
 		}
 	}
+	if !sameID(before.TeamID, after.TeamID) {
+		if err := s.writeEvent(ctx, q, events, p, after, oas.MessageEvent{Type: oas.TeamAssigned, TeamId: after.TeamID, PreviousTeamId: before.TeamID}, at); err != nil {
+			return err
+		}
+	}
 	if before.Status != after.Status {
 		st, prev := oas.ConversationStatus(after.Status), oas.ConversationStatus(before.Status)
 		if err := s.writeEvent(ctx, q, events, p, after, oas.MessageEvent{Type: oas.StatusChanged, Status: &st, PreviousStatus: &prev}, at); err != nil {

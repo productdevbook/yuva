@@ -9,6 +9,7 @@ import {
   MailWarningIcon,
   MessagesSquareIcon,
   UserRoundPlusIcon,
+  UsersRoundIcon,
   type LucideIcon,
 } from "lucide-react"
 
@@ -22,6 +23,7 @@ import { zonedDateTime } from "@/lib/zones"
 
 export const REASONS = [
   "assigned",
+  "team",
   "mentions",
   "forwards",
   "followed",
@@ -35,6 +37,7 @@ export type Reason = (typeof REASONS)[number]
 
 export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
   assigned: ["assigned_to_me"],
+  team: ["assigned_to_my_team"],
   mentions: ["mentioned"],
   forwards: ["forward_answer", "mail_forwarded"],
   followed: ["followed_activity"],
@@ -46,6 +49,7 @@ export const REASON_EVENTS: Record<Reason, FeedEvent[]> = {
 
 export const REASON_ICONS: Record<Reason, LucideIcon> = {
   assigned: UserRoundPlusIcon,
+  team: UsersRoundIcon,
   mentions: AtSignIcon,
   forwards: ForwardIcon,
   followed: BellRingIcon,
@@ -57,6 +61,7 @@ export const REASON_ICONS: Record<Reason, LucideIcon> = {
 
 export const EVENT_ICONS: Record<FeedEvent, LucideIcon> = {
   assigned_to_me: UserRoundPlusIcon,
+  assigned_to_my_team: UsersRoundIcon,
   mentioned: AtSignIcon,
   forward_answer: ForwardIcon,
   mail_forwarded: ForwardIcon,
@@ -83,6 +88,7 @@ export function useReasonNames(): Record<Reason, string> {
   const { t } = useLingui()
   return {
     assigned: t`Assigned to you`,
+    team: t`Assigned to your team`,
     mentions: t`Mentions`,
     forwards: t`Forwards`,
     followed: t`Followed conversations`,
@@ -165,6 +171,10 @@ export function useFeedTitle() {
         return who
           ? t`${who} assigned ${contact}’s conversation to you`
           : t`${contact}’s conversation was assigned to you`
+      case "assigned_to_my_team":
+        return who
+          ? t`${who} assigned ${contact}’s conversation to your team`
+          : t`${contact}’s conversation was assigned to your team`
       case "mentioned":
         return who ? t`${who} mentioned you` : t`You were mentioned`
       case "forward_answer":

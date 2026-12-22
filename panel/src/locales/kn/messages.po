@@ -7448,6 +7448,7 @@ msgstr "ಅಳಿಸಿದ ನೀತಿ"
 msgid "Deleted reader"
 msgstr "ಅಳಿಸಿದ ಓದುಗ"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ಅಳಿಸಿದ ತಂಡ"
@@ -21314,6 +21315,7 @@ msgstr "TCP ಪರಿಶೀಲನೆ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 ಗಂಟೆ ಪ್ರತಿ ಪ್ರಯತ್ನ ವಿಫಲವಾ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ದ ಸ್ವಂತ ಟಿಪ್ಪಣಿಗಳನ್ನು ಬದಲಾಯಿಸಲಾಗದು."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} ಅವರು {contact} ಅವರ ಸಂಭಾಷಣೆಯನ್ನು ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ್ದಾರೆ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ಒಂದು ಸಂಭಾಷಣೆಯನ್ನು ನನ್ನ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "ನಿಮ್ಮ ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಲಾಗಿದೆ"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ನಾನಿರುವ ತಂಡಕ್ಕೆ ಅದನ್ನು ನೀಡಿದಾಗ ಮತ್ತು ಯಾರಿಗೂ ನಿಯೋಜಿಸದಿದ್ದಾಗ."

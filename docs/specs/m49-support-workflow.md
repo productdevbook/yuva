@@ -20,10 +20,8 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
 6. [Exists] A failed reply (SMTP or bounce) notifies its author, else the assignee, else the team, else
    the inbox's members. As built (#266): automatic mail (system messages, replies of rules) notifies
    nobody, only the webhook reports it; its bounces are mostly forged senders.
-7. [Change] A conversation given to a team with no member assigned notifies the team, and its later
-   messages reach the team instead of everyone with access. Reason: today team assignment notifies
-   nobody (`classify` in `api/internal/api/notifications.go` reads only `assignee_id`, and
-   `recordChanges` writes no timeline event for a team).
+7. [Exists] A conversation given to a team with no member assigned notifies the team, and its later
+   messages reach the team instead of everyone with access. Reason: team assignment notified nobody.
 8. [New] A `bad` rating notifies the assignee, else the last member who replied.
 9. [Change] An SLA warning or breach with no assignee and no team goes to members chosen on the
    policy, else everyone with a grant on the inbox. Reason: `slaRecipients` returns nobody.
@@ -106,7 +104,7 @@ mentioning oneself follows nothing. A follow or its end sends `conversation.upda
 
 ### 2.5 Notification kinds and webhooks
 
-[New] `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
+[Exists] all but `rated_bad` [New]: `NotificationEvents`, `NotificationEventsUpdate`, `PushNotification.event`:
 
 | Key | Default push / e-mail | Feed event | Body (en) |
 |---|---|---|---|
@@ -125,6 +123,10 @@ database already accepts all five feed events; the API names each with its own i
 assignee are told while `away`; an `away` member of the team or inbox gets the feed item only. The feed
 item's `text` is the error, its `actor` the author unless the reader is.
 
+[Exists] `assigned_to_my_team`. As built (#276): the feed item's `actor` is the member who assigned it, absent
+for a key or a rule. Later messages keep the kind `message_in_unassigned_conversation` and its defaults, so
+an agent of the team has push for them only after turning it on.
+
 For a reply that is not the reader's own, `reply_failed` reads "A reply was not delivered: <error>".
 Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for other kinds [Exists].
 
@@ -133,7 +135,9 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
   included. `sdk/go/webhook` gets the type. As built (#266): derived from the stored `message.updated` event;
   a forward's goes only to endpoints with `include_notes`, like its `message.created`, because a forward
   is internal; a second report about the same failure sends nothing.
-- [New] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent).
+- [Exists] `MessageEvent.type` `team_assigned` with `team_id` and `previous_team_id` (either absent). As built
+  (#276): also when a team is deleted or loses the inbox, which wrote no timeline event before; MCP's
+  message events carry both ids.
 
 ### 2.6 Rule conditions and SLA recipients
 
@@ -345,9 +349,11 @@ Every new table has `workspace_id` and every query filters by it.
   (`retry`, [Exists]) deletes the item. Scheduled messages that never queued keep
   `scheduled_send_failed` [Exists]. As built (#266): when a message sent again fails again, its item comes
   back unread and the e-mail may follow, without a second push.
-- Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
+- [Exists] Team: `team_assigned` is notifiable while the conversation has no assignee; recipients are team
   members with access, minus the actor. An unassigned conversation's later messages go to them; a team
-  with none falls back to everyone.
+  with none falls back to everyone. As built (#276): the fallback is for messages only, the assignment itself
+  tells nobody then; the notify job for a rule's assignment runs 10 seconds later, so automatic
+  assignment picks first; `away` members get the feed item only.
 - Rating: queued from `rate`; a repeated rating of the same close replaces the unread item.
 - SLA: `NotifySLA` uses the order of decision 9; away members are skipped, paused ones not pushed
   [Exists]; each target still notifies once.

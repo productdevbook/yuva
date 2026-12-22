@@ -7448,6 +7448,7 @@ msgstr "ഇല്ലാതാക്കിയ നയം"
 msgid "Deleted reader"
 msgstr "ഇല്ലാതാക്കിയ വായനക്കാരൻ"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ഇല്ലാതാക്കിയ ടീം"
@@ -21314,6 +21315,7 @@ msgstr "TCP പരിശോധന"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 മണിക്കൂർ എല്ലാ ശ്രമവും പര
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-യുടെ സ്വന്തം കുറിപ്പുകൾ മാറ്റാൻ കഴിയില്ല."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact}-ന്റെ സംഭാഷണം നിങ്ങളുടെ ടീമിന് നൽകി"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ഒരു സംഭാഷണം എന്റെ ടീമിന് നിയോഗിച്ചിരിക്കുന്നു"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "നിങ്ങളുടെ ടീമിന് നൽകി"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ഞാൻ അംഗമായ ടീമിന് അത് നൽകുകയും ആർക്കും നിയോഗിക്കാതിരിക്കുകയും ചെയ്യുമ്പോൾ."

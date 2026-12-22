@@ -7448,6 +7448,7 @@ msgstr "Silinmiş politika"
 msgid "Deleted reader"
 msgstr "Silinmiş okuyucu"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Silinmiş ekip"
@@ -21314,6 +21315,7 @@ msgstr "TCP kontrolü"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva, 24 saat boyunca her denemede başarısız olan ya da 410 Gone yan�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva'nın kendi notları değiştirilemez."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} ile konuşma ekibinize atandı"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who}, {contact} ile konuşmayı ekibinize atadı"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Bir konuşma ekibime atandığında"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Ekibinize atandı"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Konuşma içinde olduğum bir ekibe verildiğinde ve kimse atanmamışken."

@@ -7448,6 +7448,7 @@ msgstr "นโยบายที่ลบแล้ว"
 msgid "Deleted reader"
 msgstr "ผู้อ่านที่ถูกลบ"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ทีมที่ลบแล้ว"
@@ -21314,6 +21315,7 @@ msgstr "การตรวจสอบ TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva ปิดเอนด์พอยต์ที่ล้มเหล�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "เปลี่ยนบันทึกของ Yuva เองไม่ได้"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "การสนทนาของ {contact} ถูกมอบหมายให้ทีมของคุณ"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} มอบหมายการสนทนาของ {contact} ให้ทีมของคุณ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "การสนทนาที่มอบหมายให้ทีมของฉัน"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "มอบหมายให้ทีมของคุณ"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "เมื่อมอบให้ทีมที่ฉันอยู่และยังไม่มีใครได้รับมอบหมาย"

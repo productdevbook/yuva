@@ -7448,6 +7448,7 @@ msgstr "削除したポリシー"
 msgid "Deleted reader"
 msgstr "削除された閲覧者"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "削除したチーム"
@@ -21314,6 +21315,7 @@ msgstr "TCP チェック"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva は、24 時間すべての試行が失敗した、または 410 Go
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自身のメモは変更できません。"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} さんの会話があなたのチームに割り当てられました"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} が {contact} さんの会話をあなたのチームに割り当てました"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "自分のチームに割り当てられた会話"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "あなたのチームに割り当てました"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "自分が所属するチームに割り当てられ、担当者がいないとき。"

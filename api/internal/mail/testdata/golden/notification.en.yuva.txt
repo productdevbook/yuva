@@ -10,6 +10,8 @@ The snooze of a conversation in Acme Support ended: Invoice question.
 
 Mehmet assigned you a conversation in Acme Support: Invoice question.
 
+Mehmet assigned a conversation in Acme Support to Billing: Invoice question.
+
 Jane Doe wrote:
 
 > Hello, my invoice is wrong.

@@ -7448,6 +7448,7 @@ msgstr "حذف شدہ پالیسی"
 msgid "Deleted reader"
 msgstr "حذف شدہ قاری"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "حذف شدہ ٹیم"
@@ -21314,6 +21315,7 @@ msgstr "TCP جانچ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva وہ اینڈ پوائنٹ بند کر دیتا ہے جس کی ہر
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva کے اپنے نوٹس بدلے نہیں جا سکتے۔"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} کی گفتگو آپ کی ٹیم کو تفویض کی گئی"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} نے {contact} کی گفتگو آپ کی ٹیم کو تفویض کی"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "گفتگو میری ٹیم کو تفویض ہے"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "آپ کی ٹیم کو تفویض کی گئی"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "جب یہ میری کسی ٹیم کو دی جائے اور کسی کو تفویض نہ ہو۔"

@@ -7448,6 +7448,7 @@ msgstr "Política eliminada"
 msgid "Deleted reader"
 msgstr "Leitor eliminado"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Equipa eliminada"
@@ -21314,6 +21315,7 @@ msgstr "Verificação TCP"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "O Yuva desativa um endpoint que falhou todas as tentativas durante 24 ho
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "As notas do próprio Yuva não podem ser alteradas."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "A conversa de {contact} foi atribuída à sua equipa"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} atribuiu a conversa de {contact} à sua equipa"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Uma conversa é atribuída à minha equipa"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Atribuída à sua equipa"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Quando é entregue a uma equipa de que faço parte e ninguém está atribuído."

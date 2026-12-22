@@ -7448,6 +7448,7 @@ msgstr "Izbrisano pravilo"
 msgid "Deleted reader"
 msgstr "Izbrisani čitatelj"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Izbrisani tim"
@@ -21314,6 +21315,7 @@ msgstr "TCP provjera"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva isključuje krajnju točku na kojoj su svi pokušaji neuspješni 24
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvine vlastite bilješke ne mogu se mijenjati."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Razgovor kontakta {contact} dodijeljen je vašem timu"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} je dodijelio/la razgovor kontakta {contact} vašem timu"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Razgovor je dodijeljen mojem timu"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Dodijeljeno vašem timu"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Kad ga dobije tim u kojem sam i nitko nije dodijeljen."

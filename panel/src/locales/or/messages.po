@@ -7448,6 +7448,7 @@ msgstr "ଲିଭାଯାଇଥିବା ନୀତି"
 msgid "Deleted reader"
 msgstr "ଡିଲିଟ୍ ହୋଇଥିବା ପାଠକ"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "ଲିଭାଯାଇଥିବା ଦଳ"
@@ -21314,6 +21315,7 @@ msgstr "TCP ଯାଞ୍ଚ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 ଘଣ୍ଟା ପ୍ରତ୍ୟେକ ଚେଷ୍ଟା ବିଫ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ର ନିଜ ନୋଟ୍ ବଦଳାଯାଇପାରିବ ନାହିଁ।"
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ ହେଲା"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact}ଙ୍କ ବାର୍ତ୍ତାଳାପ ଆପଣଙ୍କ ଦଳକୁ ଆସାଇନ୍ କଲେ"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ଏକ କଥାବାର୍ତ୍ତା ମୋ ଦଳକୁ ଦିଆଯାଇଛି"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "ଆପଣଙ୍କ ଦଳକୁ ଦିଆଗଲା"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "ଯେତେବେଳେ ଏହା ମୁଁ ଥିବା ଦଳକୁ ଦିଆଯାଏ ଏବଂ କାହାକୁ ଦିଆଯାଇ ନଥାଏ।"

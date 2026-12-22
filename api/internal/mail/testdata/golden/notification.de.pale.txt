@@ -10,6 +10,8 @@ Die Zurückstellung einer Unterhaltung in Acme Support ist beendet: Invoice ques
 
 Mehmet hat Ihnen eine Unterhaltung in Acme Support zugewiesen: Invoice question.
 
+Mehmet hat eine Unterhaltung in Acme Support an Billing zugewiesen: Invoice question.
+
 Jane Doe schrieb:
 
 > Hello, my invoice is wrong.

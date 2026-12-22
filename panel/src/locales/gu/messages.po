@@ -7448,6 +7448,7 @@ msgstr "કાઢી નાખેલી પૉલિસી"
 msgid "Deleted reader"
 msgstr "કાઢી નાખેલા વાચક"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "કાઢી નાખેલી ટીમ"
@@ -21314,6 +21315,7 @@ msgstr "TCP તપાસ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 કલાક સુધી દરેક પ્રયાસ નિષ�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ની પોતાની નોંધો બદલી શકાતી નથી."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} ની વાતચીત તમારી ટીમને સોંપવામાં આવી"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} એ {contact} ની વાતચીત તમારી ટીમને સોંપી"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "વાતચીત મારી ટીમને સોંપાઈ છે"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "તમારી ટીમને સોંપાયું"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "જ્યારે તે હું જેમાં છું એવી ટીમને અપાય અને કોઈને સોંપાઈ ન હોય."

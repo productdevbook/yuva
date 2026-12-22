@@ -7448,6 +7448,7 @@ msgstr "Видалена політика"
 msgid "Deleted reader"
 msgstr "Видалений читач"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Видалена команда"
@@ -21314,6 +21315,7 @@ msgstr "TCP-перевірка"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva вимикає кінцеву точку, на якій усі сп
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Власні нотатки Yuva змінити не можна."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "Розмову {contact} призначено вашій команді"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} призначив(ла) вашій команді розмову {contact}"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Розмову призначено моїй команді"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "Призначено вашій команді"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Коли її передають команді, у якій я є, і ніхто не призначений."

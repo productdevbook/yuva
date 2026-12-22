@@ -10,6 +10,8 @@ Acme Support gelen kutusundaki bir konuşmanın ertelemesi bitti: Invoice questi
 
 Mehmet size Acme Support gelen kutusunda bir konuşma atadı: Invoice question.
 
+Mehmet Acme Support gelen kutusundaki bir konuşmayı Billing ekibine atadı: Invoice question.
+
 Jane Doe yazdı:
 
 > Hello, my invoice is wrong.

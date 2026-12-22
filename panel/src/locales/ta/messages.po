@@ -7448,6 +7448,7 @@ msgstr "நீக்கப்பட்ட கொள்கை"
 msgid "Deleted reader"
 msgstr "நீக்கப்பட்ட வாசகர்"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "நீக்கப்பட்ட குழு"
@@ -21314,6 +21315,7 @@ msgstr "TCP சோதனை"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 மணி நேரம் ஒவ்வொரு முயற்சி
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-வின் சொந்தக் குறிப்புகளை மாற்ற முடியாது."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} இன் உரையாடல் உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact} இன் உரையாடலை உங்கள் குழுவுக்கு ஒதுக்கினார்"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "ஓர் உரையாடல் என் குழுவுக்கு ஒதுக்கப்பட்டுள்ளது"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "உங்கள் குழுவுக்கு ஒதுக்கப்பட்டது"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "நான் உள்ள குழுவுக்கு அது வழங்கப்பட்டு, யாருக்கும் ஒதுக்கப்படாதபோது."

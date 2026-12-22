@@ -101,7 +101,7 @@ ON CONFLICT (workspace_id, member_id, conversation_id) DO UPDATE SET sent_at = e
 
 -- name: ListNotifiableMessages :many
 SELECT m.id, m.kind, m.body, m.author_type, m.author_member_id, m.author_contact_id, m.sent_by_member_id, m.created_at, coalesce(m.event->>'reason', '')::text AS reason,
-       (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
+       coalesce(m.event->>'type', '')::text AS event_type, (@member_id::uuid = ANY(coalesce(m.mentions, '{}')))::bool AS mentioned, coalesce(ak.bot_name, ak.name, '')::text AS bot_name,
        m.imported_author
 FROM messages m
 LEFT JOIN api_keys ak ON ak.workspace_id = m.workspace_id AND ak.id = m.author_api_key_id
@@ -113,6 +113,12 @@ WHERE m.workspace_id = @workspace_id AND m.conversation_id = @conversation_id AN
        OR (m.kind = 'event' AND m.event->>'reason' = 'snooze_ended' AND EXISTS (
            SELECT 1 FROM member_feed f
            WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'snooze_returned'))
+       OR (m.kind = 'event' AND m.event->>'type' = 'team_assigned' AND EXISTS (
+           SELECT 1 FROM member_feed f
+           WHERE f.workspace_id = @workspace_id AND f.member_id = @member_id::uuid AND f.message_id = m.id AND f.event = 'assigned_to_my_team')
+           AND EXISTS (
+           SELECT 1 FROM conversations c
+           WHERE c.workspace_id = @workspace_id AND c.id = @conversation_id AND c.assignee_id IS NULL AND c.team_id = (m.event->>'team_id')::uuid))
        OR (m.kind = 'note' AND @member_id::uuid = ANY(m.mentions) AND m.author_member_id IS DISTINCT FROM @member_id::uuid)
        OR (m.kind IN ('message', 'note') AND m.author_type IN ('member', 'bot') AND NOT m.draft
            AND m.author_member_id IS DISTINCT FROM @member_id::uuid AND m.sent_by_member_id IS DISTINCT FROM @member_id::uuid

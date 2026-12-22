@@ -423,8 +423,13 @@ func TestTeamDeleteAndRevokeClearConversations(t *testing.T) {
 	for _, c := range []string{support, other} {
 		tm.owner.expect(http.StatusOK, "PATCH", "/v1/conversations/"+c, map[string]any{"team_id": team})
 	}
-	timeline := func(c string) int { return len(messages(tm.owner, c)) }
-	before := timeline(support)
+	cleared := func(c string) {
+		t.Helper()
+		got := teamEvents(tm.owner, c)
+		if len(got) != 2 || got[1]["team_id"] != nil || got[1]["previous_team_id"] != team {
+			t.Fatalf("timeline of a cleared team: %v", got)
+		}
+	}
 
 	updated := func(after int64) []string {
 		var out []string
@@ -443,6 +448,10 @@ func TestTeamDeleteAndRevokeClearConversations(t *testing.T) {
 	if got := updated(after); !slices.Equal(got, []string{support}) {
 		t.Fatalf("revoke updated %v", got)
 	}
+	cleared(support)
+	if n := len(teamEvents(tm.owner, other)); n != 1 {
+		t.Fatalf("%d team events in an inbox the team keeps", n)
+	}
 	if c := tm.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+support, nil); c.body["team_id"] != nil {
 		t.Fatalf("revoke kept the team: %s", c.raw)
 	}
@@ -455,9 +464,8 @@ func TestTeamDeleteAndRevokeClearConversations(t *testing.T) {
 	if got := updated(after); !slices.Equal(got, []string{other}) {
 		t.Fatalf("delete updated %v", got)
 	}
-	if timeline(support) != before {
-		t.Fatal("clearing the team wrote to the timeline")
-	}
+	cleared(support)
+	cleared(other)
 	tm.owner.expectProblem(http.StatusUnprocessableEntity, "team_access", "PATCH", "/v1/conversations/"+other, map[string]any{"team_id": team})
 }
 

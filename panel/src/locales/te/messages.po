@@ -7448,6 +7448,7 @@ msgstr "తొలగించిన పాలసీ"
 msgid "Deleted reader"
 msgstr "తొలగించిన పాఠకుడు"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "తొలగించిన బృందం"
@@ -21314,6 +21315,7 @@ msgstr "TCP తనిఖీ"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "24 గంటల పాటు ప్రతి ప్రయత్నం �
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva స్వంత గమనికలను మార్చలేరు."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} సంభాషణ మీ బృందానికి కేటాయించబడింది"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} {contact} సంభాషణను మీ బృందానికి కేటాయించారు"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "సంభాషణ నా బృందానికి కేటాయించబడింది"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "మీ బృందానికి కేటాయించబడింది"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "నేను ఉన్న బృందానికి దాన్ని ఇచ్చి, ఎవరికీ కేటాయించనప్పుడు."

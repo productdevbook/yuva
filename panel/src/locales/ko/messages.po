@@ -7448,6 +7448,7 @@ msgstr "삭제된 정책"
 msgid "Deleted reader"
 msgstr "삭제된 독자"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "삭제된 팀"
@@ -21314,6 +21315,7 @@ msgstr "TCP 확인"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "Yuva는 24시간 동안 모든 시도가 실패했거나 410 Gone으로 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 자체의 메모는 변경할 수 없습니다."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact}님의 대화가 내 팀에 배정되었습니다"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who}님이 {contact}님의 대화를 내 팀에 배정했습니다"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "내 팀에 배정된 대화"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "내 팀에 배정됨"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "내가 속한 팀에 배정되고 담당자가 없을 때 알립니다."

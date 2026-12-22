@@ -7448,6 +7448,7 @@ msgstr "Törölt szabályzat"
 msgid "Deleted reader"
 msgstr "Törölt olvasó"
 
+#: src/features/conversation/messages/Events.tsx
 #: src/features/reports/team/TeamTable.tsx
 msgid "Deleted team"
 msgstr "Törölt csapat"
@@ -21314,6 +21315,7 @@ msgstr "TCP-ellenőrzés"
 
 #: src/app/CommandPreview.tsx
 #: src/app/places.ts
+#: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/Said.tsx
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
@@ -27084,3 +27086,23 @@ msgstr "A Yuva kikapcsolja azt a végpontot, amely 24 órán át minden próbál
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "A Yuva saját jegyzetei nem módosíthatók."
+
+#: src/features/notifications/feedText.ts
+msgid "{contact}’s conversation was assigned to your team"
+msgstr "{contact} beszélgetését a csapatodhoz rendelték"
+
+#: src/features/notifications/feedText.ts
+msgid "{who} assigned {contact}’s conversation to your team"
+msgstr "{who} a csapatodhoz rendelte {contact} beszélgetését"
+
+#: src/features/settings/you/events.ts
+msgid "A conversation is assigned to my team"
+msgstr "Egy beszélgetést a csapatomhoz rendeltek"
+
+#: src/features/notifications/feedText.ts
+msgid "Assigned to your team"
+msgstr "A csapatához rendelve"
+
+#: src/features/settings/you/events.ts
+msgid "When it is given to a team I am in and nobody is assigned."
+msgstr "Amikor egy olyan csapat kapja meg, amelynek tagja vagyok, és senki sincs hozzárendelve."
