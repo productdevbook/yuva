@@ -221,10 +221,11 @@ tags:
 
       Confirmation and welcome mails go out through the list's e-mail channel (`channel_id`),
       under the inbox's brand, in English, Turkish or German by the contact's locale else the
-      inbox's. Their links lead to two server pages that need no sign-in: `/s/{token}` confirms a
-      subscription and `/m/{token}` unsubscribes from the list, from any of the inbox's public
-      lists, or from everything. Opening either page changes nothing; only its button does.
-      `/m/{token}` also takes the RFC 8058 one-click `POST` (`List-Unsubscribe=One-Click`).
+      inbox's; any other language gets English. Their links lead to two server pages that need no
+      sign-in: `/s/{token}` confirms a subscription and `/m/{token}` unsubscribes from the list, from
+      any of the inbox's public lists, or from everything. The pages have words in the 47 languages
+      of `StatusPage.locale` and use the contact's locale, else `?lang=`, else the inbox's. Opening
+      either page changes nothing; only its button does. `/m/{token}` also takes the RFC 8058 one-click `POST` (`List-Unsubscribe=One-Click`).
       Pending subscriptions are deleted after 30 days, unsubscribed ones and their consent events
       after 3 years.
 
@@ -411,7 +412,8 @@ tags:
       conversation does (push and e-mail, per their settings for new conversations).
 
       A page may have e-mail subscribers (`email_subscribers`): visitors subscribe on
-      `/status/{slug}/subscribe` with double opt-in, for every component or chosen ones, into the
+      `/status/{slug}/subscribe` (in the page's language or the one in `?lang=`, which the subscriber
+      keeps as locale) with double opt-in, for every component or chosen ones, into the
       page's list (`kind: status`, see the lists tag). Publishing an incident or maintenance and
       updates with `notify` queue a notice (`StatusNotice`) through the inbox's e-mail channel. A
       notice is due 60 seconds after the update that asked for it, and can be cancelled until then;
@@ -41753,8 +41755,9 @@ components:
       description: |
         A sign-up page the server hosts for the list at `url`, on the mail link domain, under an
         opaque token: the list's name and description, an address, an optional name and an unticked
-        consent box with the text of the subscribe form in the inbox's language (English, Turkish or
-        German, else English), which is stored as the consent text. Everyone who signs up there
+        consent box with the text of the subscribe form, which is stored as the consent text. It is in
+        the inbox's language, or the one in `?lang=`, which a new contact gets as locale; both are one
+        of the 47 languages of `StatusPage.locale`, else English. Everyone who signs up there
         confirms by mail before they are subscribed, also on a list without `double_opt_in`; the
         page answers every address alike and has the form's limits. It answers 404 while the list is
         archived, not public or cannot send. `url` is present only while `enabled`.

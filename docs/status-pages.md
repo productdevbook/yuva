@@ -269,11 +269,14 @@ sender's own domain; see [Deliverability](deliverability.md).
   ticked; untick to hear only about some) and the sentence the visitor agrees to. It always uses double
   opt-in: the answer is the same for every address, and a confirmation mail follows. A subscriber who
   chose no components gets everything, also for components you add later. Subscribers change their
-  choice or leave through the link in every mail.
+  choice or leave through the link in every mail. The form is in the language the visitor reads the
+  page in, one of the [47](widget.md#languages) (a link to it takes `?lang=fr`), and the subscriber
+  keeps that language.
 - **What a notice contains.** The state in words (Investigating, Identified, Monitoring, Resolved,
   Scheduled, In progress, Completed), the impact, the affected components with their states, the updates
   since the last notice with times in the page's zone, a link to the incident, and a link to choose
-  components or unsubscribe. It is in the subscriber's language. Subjects read `[Page] Title` and
+  components or unsubscribe. It is in the subscriber's language when
+  that is English, Turkish or German, else in English, like the confirmation mail. Subjects read `[Page] Title` and
   `[Page] Maintenance: Title`, and notices of one incident share a subject and thread. It has no
   images, tracking or promotion. Notices go out through the inbox's e-mail channel, from its address.
 - **When it is sent.** A new published incident notifies by default; an update notifies when it changes

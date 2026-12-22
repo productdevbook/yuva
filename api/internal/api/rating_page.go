@@ -179,41 +179,8 @@ func (s *Server) RequestRating(ctx context.Context, workspaceID, conversationID 
 	})
 }
 
-type ratingWords struct {
-	Lang, Title, Question, Good, Bad, Comment, Send, Thanks, ThanksText, Already, Gone, Error string
-}
-
-var ratingLanguages = map[string]ratingWords{
-	"en": {
-		Lang: "en", Title: "How did we do?", Question: "How was your conversation with %s?", Good: "Good", Bad: "Not good",
-		Comment: "Anything you would like to add? (optional)", Send: "Send", Thanks: "Thank you!",
-		ThanksText: "Your rating was sent to %s. You can close this page.", Already: "This conversation has already been rated. Thank you!",
-		Gone: "This link is no longer valid.", Error: "Something went wrong. Try the link again later.",
-	},
-	"tr": {
-		Lang: "tr", Title: "Nasıldık?", Question: "%s ile konuşmanız nasıldı?", Good: "İyi", Bad: "İyi değil",
-		Comment: "Eklemek istediğiniz bir şey var mı? (isteğe bağlı)", Send: "Gönder", Thanks: "Teşekkürler!",
-		ThanksText: "Değerlendirmeniz %s ekibine iletildi. Bu sayfayı kapatabilirsiniz.", Already: "Bu konuşma zaten değerlendirildi. Teşekkürler!",
-		Gone: "Bu bağlantı artık geçerli değil.", Error: "Bir sorun oluştu. Bağlantıyı daha sonra yeniden deneyin.",
-	},
-	"de": {
-		Lang: "de", Title: "Wie waren wir?", Question: "Wie war Ihre Unterhaltung mit %s?", Good: "Gut", Bad: "Nicht gut",
-		Comment: "Möchten Sie noch etwas hinzufügen? (optional)", Send: "Senden", Thanks: "Vielen Dank!",
-		ThanksText: "Ihre Bewertung wurde an %s gesendet. Sie können diese Seite schließen.", Already: "Diese Unterhaltung wurde bereits bewertet. Vielen Dank!",
-		Gone: "Dieser Link ist nicht mehr gültig.", Error: "Etwas ist schiefgelaufen. Versuchen Sie den Link später erneut.",
-	},
-}
-
-func ratingWordsFor(locale string) ratingWords {
-	base, _, _ := strings.Cut(strings.ToLower(strings.ReplaceAll(locale, "_", "-")), "-")
-	if w, ok := ratingLanguages[base]; ok {
-		return w
-	}
-	return ratingLanguages["en"]
-}
-
 var ratingPage = template.Must(template.New("rating").Parse(`<!doctype html>
-<html lang="{{.W.Lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{{.W.Lang}}" dir="{{.W.Dir}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{.Heading}}</title>
 <style>
 :root{--brand:{{.Color}};color-scheme:light dark}
@@ -248,6 +215,7 @@ button{font:inherit;font-weight:600;padding:.7rem 1.4rem;border:0;border-radius:
 
 type ratingView struct {
 	W                                      ratingWords
+	Lang                                   string
 	Inbox, Heading, Text, Question, Chosen string
 	Action                                 string
 	Color                                  template.CSS
@@ -307,13 +275,23 @@ func inboxMailBrand(in store.Inbox) mail.Brand {
 	return b
 }
 
-func ratingViewFor(in store.Inbox) ratingView {
-	v := ratingView{W: ratingWordsFor(in.DefaultLocale), Inbox: in.Name}
-	var b oas.InboxBranding
-	if json.Unmarshal(in.Branding, &b) == nil && b.Color != nil && colorPattern.MatchString(*b.Color) {
-		v.Color = template.CSS(*b.Color)
+func inboxColor(in store.Inbox) template.CSS { return template.CSS(inboxMailBrand(in).Color) }
+
+// contactLocale is the language a contact reads in, nil when unknown.
+func (s *Server) contactLocale(ctx context.Context, ws, id uuid.UUID) *string {
+	c, err := s.st.GetContact(ctx, store.GetContactParams{WorkspaceID: ws, ID: id})
+	if err != nil {
+		if !store.IsNotFound(err) {
+			s.log.WarnContext(ctx, "contact locale", slog.Any("error", err))
+		}
+		return nil
 	}
-	return v
+	return c.Locale
+}
+
+func (s *Server) ratingViewFor(r *http.Request, in store.Inbox, c store.Conversation) ratingView {
+	code, keep := readerLanguage(r, s.contactLocale(r.Context(), c.WorkspaceID, c.ContactID), in.DefaultLocale)
+	return ratingView{W: ratingWordsFor(code), Lang: keep, Inbox: in.Name, Color: inboxColor(in)}
 }
 
 // serveRatingPage shows the rating form for a link from a rating e-mail. Opening the link stores
@@ -351,7 +329,7 @@ func (s *Server) serveRatingPost(w http.ResponseWriter, r *http.Request) {
 		return rateErr
 	})
 	if err == nil && rateErr == nil {
-		v := ratingViewFor(in)
+		v := s.ratingViewFor(r, in, c)
 		v.Heading, v.Text = v.W.Thanks, strings.Replace(v.W.ThanksText, "%s", in.Name, 1)
 		writeRatingPage(w, http.StatusOK, v)
 		return
@@ -360,18 +338,19 @@ func (s *Server) serveRatingPost(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) answerRatingPage(w http.ResponseWriter, r *http.Request, token string, c store.Conversation, in store.Inbox, ok bool, err, rateErr error) {
-	v := ratingView{W: ratingWordsFor("en")}
+	code, _ := readerLanguage(r, nil, "en")
+	v := ratingView{W: ratingWordsFor(code)}
 	if in.ID != uuid.Nil() {
-		v = ratingViewFor(in)
+		v = s.ratingViewFor(r, in, c)
 	}
 	switch {
 	case err != nil:
 		s.log.ErrorContext(r.Context(), "rating page", slog.Any("error", err))
-		v.Heading = v.W.Error
+		v.Heading = listWordsFor(v.W.Lang).Error
 		writeRatingPage(w, http.StatusInternalServerError, v)
 		return
 	case !ok:
-		v.Heading = v.W.Gone
+		v.Heading = listWordsFor(v.W.Lang).Gone
 		writeRatingPage(w, http.StatusNotFound, v)
 		return
 	}
@@ -381,10 +360,10 @@ func (s *Server) answerRatingPage(w http.ResponseWriter, r *http.Request, token 
 		v.Heading = v.W.Already
 		writeRatingPage(w, http.StatusOK, v)
 	case !can || c.Spam || errors.Is(rateErr, errRatingUnavailable):
-		v.Heading = v.W.Gone
+		v.Heading = listWordsFor(v.W.Lang).Gone
 		writeRatingPage(w, http.StatusNotFound, v)
 	default:
-		v.Heading, v.Question, v.Form, v.Action = v.W.Title, strings.Replace(v.W.Question, "%s", in.Name, 1), true, ratingPathPrefix+token
+		v.Heading, v.Question, v.Form, v.Action = v.W.Title, strings.Replace(v.W.Question, "%s", in.Name, 1), true, withLanguage(ratingPathPrefix+token, v.Lang)
 		if ch := r.FormValue("rating"); ch == string(oas.Good) || ch == string(oas.Bad) {
 			v.Chosen = ch
 		}

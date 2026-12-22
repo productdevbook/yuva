@@ -2993,11 +2993,17 @@ turning it on never offers old conversations. Ratings are not stored for spam.
   so nothing is stored for it and a later close makes it invalid; the request is a message in the
   thread, so members can see the links.
 - `/r/{token}` is a page the server renders itself: no scripts or external assets, the inbox's
-  name and branding colour, English, Turkish or German by the inbox's language. Opening it stores
+  name and branding colour, words in the reader's language (see Languages of reader pages). Opening it stores
   nothing, since mail scanners open links: it shows the chosen rating preselected and a comment
   field, and only its POST rates. A POST for a close that is already rated stores nothing and
   answers the same page with "already rated" (`200`, since it is a browser form); the client API
   answers `409 already_rated`.
+- **Languages of reader pages.** The pages one person opens from a link (`/r/`, `/s/`, `/m/`, `/l/`, `/u/`,
+  `/email/confirm` and `/status/{slug}/subscribe`) have words in all 47 languages of the widget and speak the
+  first that exists: the locale of the contact the link names, `?lang=`, the inbox's default (subscribe
+  page: the status page's). A contact's locale without words gives way to a valid `?lang=`. `<html lang dir>`
+  follow the words shown. `?lang=` other than the fallback's language stays on the form action, redirects
+  and links back, and a subscriber made by a form gets it as locale. E-mails stay en, tr and de.
 
 ### Documentation pages
 
@@ -4263,17 +4269,17 @@ incident before a customer writes, and the conversations an outage brings are an
     regional or product components mailing everyone about everything is what produces spam
     complaints, and the complaint rate is the one number that can suspend a workspace.
   - **Subscribing.** The page links to `GET /status/{slug}/subscribe` (own page, `no-store`,
-    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`). The cached page itself carries
+    `frame-ancestors 'none'`; on a verified custom domain `/subscribe`) with its current `?lang=`. The cached page itself carries
     no form because a sealed form token in a body cached per page and per language would outlive its
     two hours. The form is plain HTML without JavaScript: address, component checkboxes, a honeypot,
-    the language of the page, a sealed token (`yuva status subscribe v1`: page id and issue time, at
-    least 2 seconds and at most 2 hours old) and a visible sentence in the page's language ("Send me
+    a sealed token (`yuva status subscribe v1`: page id and issue time, at
+    least 2 seconds and at most 2 hours old) and a visible sentence in the language shown, `?lang=` else the page's ("Send me
     notices about incidents and maintenance of {page}. I confirm by e-mail and can unsubscribe in every
     mail."), which is stored as the consent text. It posts to the same URL; the answer is a redirect to
     `/status/{slug}/subscribe/sent` ("If the address can receive mail, a confirmation is on its way"),
     identical for every address, taken or not, suppressed or not. Behind it the M13 form path runs
     (`subscribeFromForm` with the page's list): contact by address or a new unconfirmed one with the
-    page's language as locale, `pending` subscription, `requested` consent event with IP, user agent,
+    language shown as locale, `pending` subscription, `requested` consent event with IP, user agent,
     the page URL and the text, confirmation job. Always double opt-in. The confirmation mail
     (`status_confirm`) and the `/s/` page name the page and the chosen components; a confirmed
     subscriber gets no welcome mail. Hosts add subscribers only through `/v1/lists/{id}/subscriptions`,
@@ -4317,7 +4323,7 @@ incident before a customer writes, and the conversations an outage brings are an
   - **Content.** Server-rendered, no designer, no merge fields, no images, no tracked links and no
     open pixel: `status_notice` and `status_confirm` in `mail/templates/{en,tr,de}` through the shared
     layout (brand: the inbox's name, the page's accent colour; dark mode as the other mails) with a text
-    part. The language is the subscriber's locale (set from the page's language when they subscribed),
+    part. The language is the subscriber's locale (set from the form's language when they subscribed),
     else the page's. Subject `[{page}] {title}`, `[{page}] Maintenance: {title}` in the language; the
     subject does not change between notices of one incident, so mail clients keep them in one thread,
     and each notice also sets `In-Reply-To` to the recipient's previous notice of the incident and

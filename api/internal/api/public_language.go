@@ -2,6 +2,7 @@ package api
 
 import (
 	"maps"
+	"net/http"
 	"slices"
 	"strings"
 )
@@ -53,6 +54,34 @@ func publicDirection(tag string) string {
 		return "rtl"
 	}
 	return "ltr"
+}
+
+// readerLanguage picks the language of a page one person opens from a link: their contact's locale,
+// else ?lang=, else fallback. keep is what the page's own links carry in ?lang=: "" when none was
+// given, the page has no words in it or it is the fallback's language.
+func readerLanguage(r *http.Request, contact *string, fallback string) (code, keep string) {
+	own, _ := publicLanguage(fallback)
+	asked, ok := publicLanguage(r.URL.Query().Get("lang"))
+	if ok && asked != own {
+		keep = asked
+	}
+	if contact != nil && *contact != "" {
+		if c, known := publicLanguage(*contact); known || !ok {
+			return c, keep
+		}
+	}
+	if ok {
+		return asked, keep
+	}
+	return own, keep
+}
+
+// withLanguage adds ?lang= to an address without a query.
+func withLanguage(address, lang string) string {
+	if lang == "" {
+		return address
+	}
+	return address + "?lang=" + lang
 }
 
 func languageViews(current string) []langView {

@@ -271,11 +271,13 @@ uyarır; bkz. [Teslim edilebilirlik](deliverability.md).
   yalnızca bazılarını duymak için işareti kaldırın) ve ziyaretçinin kabul ettiği cümle. Her zaman çift
   onay kullanılır: yanıt her adres için aynıdır ve ardından bir onay e-postası gelir. Bileşen seçmeyen
   abone, sonradan eklediğiniz bileşenler dahil her şeyi alır. Aboneler seçimlerini değiştirir ya da
-  ayrılır; bunun için her e-postadaki bağlantıyı kullanır.
+  ayrılır; bunun için her e-postadaki bağlantıyı kullanır. Form, ziyaretçinin sayfayı okuduğu dildedir;
+  bu, [47 dilden](widget.md#diller) biridir (forma verilen bağlantı `?lang=fr` alır) ve abone bu dille kaydedilir.
 - **Bildirimde ne var.** Sözcüklerle durum (Investigating, Identified, Monitoring, Resolved, Scheduled,
   In progress, Completed), etki, durumlarıyla etkilenen bileşenler, son bildirimden beri gelen
   güncellemeler (sayfanın saat diliminde saatlerle), olaya bir bağlantı ve bileşenleri seçmek ya da
-  abonelikten çıkmak için bir bağlantı. Abonenin dilindedir. Konu `[Sayfa] Başlık` ve
+  abonelikten çıkmak için bir bağlantı. Abonenin dili İngilizce, Türkçe ya da
+  Almanca ise o dilde, değilse onay e-postası gibi İngilizcedir. Konu `[Sayfa] Başlık` ve
   `[Sayfa] Maintenance: Başlık` biçimindedir; bir olayın bildirimleri aynı konuyu ve aynı iş parçacığını
   paylaşır. Görsel, izleme ya da tanıtım içermez. Bildirimler gelen kutusunun e-posta kanalından, onun
   adresiyle gider.

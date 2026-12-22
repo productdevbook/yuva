@@ -457,7 +457,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}", s.serveHostedPage)
 	mux.HandleFunc("GET "+hostedPagePathPrefix+"{token}/sent", s.serveHostedPage)
 	mux.HandleFunc("POST "+hostedPagePathPrefix+"{token}", s.serveHostedPost)
-	mux.HandleFunc(hostedPagePathPrefix, func(w http.ResponseWriter, _ *http.Request) { goneHostedPage(w) })
+	mux.HandleFunc(hostedPagePathPrefix, goneHostedPage)
 	mux.HandleFunc("GET "+managePathPrefix+"{token}", s.serveManagePage)
 	mux.HandleFunc("POST "+managePathPrefix+"{token}", s.serveManagePost)
 	mux.HandleFunc("GET "+clickPathPrefix+"{token}", s.serveClick)

@@ -230,7 +230,7 @@ var statusTemplate = template.Must(template.New("status").Parse(`<!doctype html>
 <div class="past">{{range .Recent}}<span class="mono soft">{{.Day}}</span><span><a href="{{.URL}}">{{.Title}}</a>{{if .Maintenance}} <span class="soft">· {{$.W.Maintenance}}</span>{{end}}</span>{{else}}<span></span><span class="soft">{{.W.NoRecent}}</span>{{end}}</div>
 <a class="accent sm" href="{{.HistoryURL}}">{{.W.FullHistory}} <span class="fl">→</span></a></div>
 {{if .SubscribeURL}}<div class="pad" id="subscribe"><span class="label">{{.Num.subscribe}} — {{.W.SubscribeHead}}</span>
-<form class="sub-form" method="get" action="{{.SubscribeURL}}" target="_top">{{if .Picks}}<div class="picks">{{range .Picks}}<label class="chip"><input type="checkbox" name="components" value="{{.ID}}"><span>{{.Name}}</span></label>{{end}}</div>{{end}}<button class="btn" type="submit">{{.W.SubscribeGo}}</button></form>
+<form class="sub-form" method="get" action="{{.SubscribeURL}}" target="_top">{{if .SubscribeLang}}<input type="hidden" name="lang" value="{{.SubscribeLang}}">{{end}}{{if .Picks}}<div class="picks">{{range .Picks}}<label class="chip"><input type="checkbox" name="components" value="{{.ID}}"><span>{{.Name}}</span></label>{{end}}</div>{{end}}<button class="btn" type="submit">{{.W.SubscribeGo}}</button></form>
 <p class="sm soft">{{if .Picks}}{{.W.SubscribeText}}{{else}}{{.W.Subscribe}}{{end}}</p></div>{{end}}
 </div></section>
 {{if .ShowFollow}}<section class="band" id="follow"><div class="col">{{template "x"}}<div class="head"><span class="label">{{.Num.follow}} — {{.W.FollowEmbed}}</span></div>

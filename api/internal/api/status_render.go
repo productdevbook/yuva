@@ -172,6 +172,7 @@ type statusPageView struct {
 	FontSans, FontMono                        string
 	Home, Self, HistoryURL, FeedURL, BadgeURL string
 	JSONURL, SubscribeURL, FeedPath, JSONPath string
+	SubscribeLang                             string
 	EmbedCode                                 string
 	State, StateClass, Headline, OldestDay    string
 	Open, Maint, Recent                       []incidentView
@@ -543,7 +544,7 @@ func (s *Server) statusView(snap *statusSnap, view string) statusPageView {
 		v.Accent = template.CSS(*pg.AccentColor)
 	}
 	if s.statusEmailOpen(pg) {
-		v.SubscribeURL = snap.url("/subscribe")
+		v.SubscribeURL, v.SubscribeLang = snap.link("/subscribe"), snap.lang
 		if len(snap.comps) > 1 {
 			for _, c := range snap.comps {
 				v.Picks = append(v.Picks, pickView{ID: c.ID.String(), Name: c.Name})

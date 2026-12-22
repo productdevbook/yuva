@@ -280,12 +280,15 @@ Mail nicht mit der eigenen Domain des Absenders per DKIM signiert ist; siehe
   angehakt; abwählen, um nur von einigen zu hören) und der Satz, dem der Besucher zustimmt. Es gilt immer
   Double-Opt-in: Die Antwort ist für jede Adresse gleich, danach folgt eine Bestätigungsmail. Wer keine
   Komponenten gewählt hat, erhält alles, auch Komponenten, die Sie später hinzufügen. Abonnenten ändern ihre
-  Auswahl oder melden sich über den Link in jeder Mail ab.
+  Auswahl oder melden sich über den Link in jeder Mail ab. Das Formular erscheint in der Sprache, in der
+  der Besucher die Seite liest, einer der [47](widget.md#sprachen) (ein Link darauf nimmt `?lang=fr`), und
+  der Abonnent behält diese Sprache.
 - **Was eine Benachrichtigung enthält.** Den Zustand in Worten (Investigating, Identified, Monitoring,
   Resolved, Scheduled, In progress, Completed), die Auswirkung, die betroffenen Komponenten mit ihren
   Zuständen, die Updates seit der letzten Benachrichtigung mit Zeiten in der Zone der Seite, einen Link zum
   Vorfall und einen Link, um Komponenten zu wählen oder sich abzumelden. Sie ist in der Sprache des
-  Abonnenten. Betreffzeilen lauten `[Seite] Titel` und `[Seite] Maintenance: Titel`; Benachrichtigungen
+  Abonnenten, wenn das Englisch, Türkisch oder Deutsch ist, sonst wie die Bestätigungsmail auf Englisch.
+  Betreffzeilen lauten `[Seite] Titel` und `[Seite] Maintenance: Titel`; Benachrichtigungen
   eines Vorfalls teilen sich Betreff und Thread. Sie enthält keine Bilder, kein Tracking und keine Werbung.
   Sie geht über den E-Mail-Kanal des Posteingangs, von dessen Adresse.
 - **Wann sie gesendet wird.** Ein neuer veröffentlichter Vorfall benachrichtigt standardmäßig; ein Update

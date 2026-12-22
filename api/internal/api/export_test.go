@@ -66,6 +66,26 @@ func SetStatusReplyBatchSize(n int) (restore func()) {
 	return func() { statusReplyBatchSize = old }
 }
 
+func (s *Server) RatingURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.auth.PublicURL + ratingPathPrefix + s.ratingToken(c), nil
+}
+
+func (s *Server) OutreachURL(ctx context.Context, ws, conversation uuid.UUID) (string, error) {
+	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: conversation})
+	if err != nil {
+		return "", err
+	}
+	return s.outreachURL(c), nil
+}
+
+func (s *Server) UnsubscribeURL(a DiscussionDigestArgs) string {
+	return s.auth.PublicURL + unsubscribePathPrefix + s.unsubscribeToken(a)
+}
+
 func (s *Server) ManageURL(ws, list, contact uuid.UUID) string {
 	return s.manageURL(ws, list, contact, uuid.Nil())
 }
@@ -249,6 +269,10 @@ func PublicLanguageCodes() []string {
 
 func PublicWordTables() map[string]map[string]any {
 	return map[string]map[string]any{"help": anyWords(helpLanguages), "changelog": anyWords(changelogLanguages), "roadmap": anyWords(roadmapLanguages), "status": anyWords(statusLanguages)}
+}
+
+func ReaderWordTables() map[string]map[string]any {
+	return map[string]map[string]any{"list": anyWords(listLanguages), "rating": anyWords(ratingLanguages), "unsubscribe": anyWords(unsubscribeLanguages), "confirm": anyWords(confirmLanguages)}
 }
 
 func anyWords[W any](in map[string]W) map[string]any {

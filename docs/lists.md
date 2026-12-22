@@ -72,8 +72,8 @@ For in-app subscribe toggles, see [Mobile SDKs](mobile.md#5-newsletter-subscript
 No site to put a form on? Turn on **Hosted page** for a public list (`hosted_page: true` on `POST /v1/lists` or
 `PATCH /v1/lists/{listId}`) and the list gets an address of its own on your mail link domain, `hosted_page.url`, like
 `https://links.example.com/l/Xk3…`, which you can put in an e-mail signature or a QR code. It shows the list's name and
-description, an address, an optional name and an unticked consent box with the form's text in the inbox's language
-(English, Turkish or German). It needs a list of kind `list` that is public, not archived, with an inbox whose sender is
+description, an address, an optional name and an unticked consent box with the form's text in the inbox's language;
+`?lang=fr` on the address shows it in another of the [47 languages](widget.md#languages), which the new subscriber keeps. It needs a list of kind `list` that is public, not archived, with an inbox whose sender is
 ready (`409 list_kind` or `409 hosted_page_unavailable`, with the reason in `detail`); if one of these stops being true
 later, the page answers `404`.
 
@@ -95,7 +95,9 @@ engines. The list's page URL is stored as the consent source `form`. An assistan
    everything, or picks lists. Opening it changes nothing either. Mail programs that support
    one-click unsubscribe (RFC 8058) unsubscribe the list with a single request.
 
-The pages and mails come in English, Turkish and German. Only the person can subscribe again after
+The pages speak the [47 languages of the widget](widget.md#languages): the contact's language, else
+`?lang=` on the link, else the inbox's language. The mails come in English, Turkish and German, and in
+English for every other language. Only the person can subscribe again after
 unsubscribing: your team and your keys cannot, and an address that unsubscribed from everything,
 reported a mail as spam or was erased after objecting is refused (`409 opted_out`). Pending
 subscriptions are deleted after 30 days; unsubscribed ones after three years.

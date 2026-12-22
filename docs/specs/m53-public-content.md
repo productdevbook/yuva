@@ -22,13 +22,13 @@ Issues: Y-353, Y-355, Y-358, Y-361. Baseline: `v0.8.0`.
 
 - [Exists] `helpLanguages`, `changelogLanguages`, `roadmapLanguages` held en, tr, de and fell back to English
   field by field (`help_words.go`, `changelog_words.go`, `roadmap_words.go`) until #353. `listLanguages`,
-  `ratingLanguages`, `unsubscribeLanguages` hold en, tr, de; `confirmPage` is English only
-  (`email_confirm.go`). `statusLanguages` has 47; `homeLocales` lists them with their direction.
+  `ratingLanguages`, `unsubscribeLanguages` held en, tr, de and `confirmPage` was English only
+  (`email_confirm.go`) until #354. `statusLanguages` has 47; `homeLocales` lists them with their direction.
 - [Exists] Until #353 `statusLanguage` matched exact tag then base, so `pt`, `zh`, `zh-TW`, `no` showed English,
   and `fa` content was left to right; the roadmap chooser offered en, tr, de and its idea and stage links
   dropped `?lang=`; the chat embedded on public pages got no `locale`.
-- [Exists] `/status/{slug}/subscribe` uses the page's locale and ignores `?lang=`. The rating and thread
-  unsubscribe pages use the inbox's locale although their e-mail used the contact's.
+- [Exists] Until #354 `/status/{slug}/subscribe` used the page's locale and ignored `?lang=`, and the rating and
+  thread unsubscribe pages used the inbox's locale although their e-mail used the contact's.
 - [Exists] Help reactions are counters only. `conversations.help_article_id` exists. `listConversations` has no
   filter for it. Help Scout import asks for collections of every visibility and drops it.
 
@@ -66,7 +66,7 @@ As built (#353), `public_language.go`:
   structured data of a board stay without `?lang=`. "Powered by Yuva" was English in `ja` and `ko` on every public
   page and is translated.
 
-### Other reader pages [Change]
+### Other reader pages [Exists]
 
 List pages (confirm, preferences, unsubscribe, hosted sign-up, status subscribe, outreach stop), rating
 page, thread unsubscribe page, e-mail confirm page. Language, first that exists: the contact's locale when
@@ -74,6 +74,17 @@ the link names a contact; `?lang=`; the inbox's default (status subscribe: the p
 set; layout uses logical CSS. `?lang=` is carried by the form action, redirects and back links. Status
 page links to Subscribe with its current `?lang=`; a subscriber made by a form stores that language.
 Recorded consent text is the text shown.
+
+As built (#354), `readerLanguage` in `public_language.go`, words in `list_words.go` and `reader_words.go`:
+
+- `<html lang dir>` follow the words shown, not the contact's tag: these pages are all words, so a `fa` contact
+  reads English left to right. A contact locale without words gives way to a valid `?lang=`.
+- `?lang=` naming the fallback's own language, or none of the 47, is not kept on links. It is kept when the
+  contact's language is the one shown.
+- Expired and used e-mail confirm links still speak the contact's language. A link that names nobody uses
+  `?lang=`, else English.
+- The status page's Subscribe button is a GET form, so it carries `lang` as a hidden field as well.
+- The consent record's page URL stays without `?lang=`. Mails to a subscriber in another language are English.
 
 ## Comments after No
 
