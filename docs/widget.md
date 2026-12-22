@@ -34,13 +34,83 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 
 Return `null` for anonymous visitors. Call it again after sign-in, and `signOut()` after sign-out.
 
+In React and Nuxt, pass the function as `identityToken`. A new function in a later render does not restart the
+chat; changing it to `null` signs the visitor out. When another user can sign in without that step, give
+`<YuvaChat>` the user's id as its `key`.
+
+## 4. Your own button
+
+`launcher="hidden"` removes the floating launcher. Open the chat from anything on your page:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Ask about this order</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()` opens a new conversation with the text in the message field. The visitor can change it, and nothing is
+sent until they send it. Text they had already typed stays, with yours below it. When the panel closes, focus
+returns to your button.
+
+In React, `<YuvaChat>` from `useyuva/react` takes the attributes as props:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Its events are `onOpen`, `onClose`, `onUnread`, `onConversationStarted` and `onMessageSent`. In Nuxt,
+`<YuvaChat launcher="hidden" />` emits `@open`, `@close`, `@unread`, `@conversation-started` and
+`@message-sent`. In both, a ref has `open()`, `close()`, `compose()` and `element`, the `<yuva-chat>` itself.
+
+## 5. Theme and position
+
+The chat follows the visitor's light or dark setting. If your site has its own switch, set `theme` to `light`,
+`dark` or `auto` (the default). It covers the launcher, the panel and its apps, and changes while the page is open:
+
+```js
+document.querySelector("yuva-chat").setAttribute("theme", "dark");
+```
+
+In React and Nuxt it is the `theme` prop.
+
+Two CSS custom properties move the launcher and the panel away from the corner, for example above a cookie bar:
+
+```css
+yuva-chat {
+  --yuva-offset-x: 24px;
+  --yuva-offset-y: 88px;
+}
+```
+
+`--yuva-offset-x` is the distance from the side the launcher is on, `--yuva-offset-y` from the bottom. Both are
+`20px` by default and need a unit, also for zero (`0px`). The panel gets smaller to stay on the screen. On phones
+the safe areas around a notch and the home indicator are added when your page's viewport meta tag has
+`viewport-fit=cover`. The `embedded` layout and the full-screen panel on screens up to 480 px wide do not use the
+offsets.
+
 ## What visitors see
 
 The panel opens on a home screen: who is available, the latest conversation to continue and a button
 to write a message. A conversation shows day separators, "joined" and "closed" lines, attachment
 cards (uploading, failed and sent), a typing indicator, "Seen" under the last message the team has
 read, and a jump-to-latest button with the unread count when a visitor has scrolled up. The composer
-takes files, pasted images and, where the browser allows it, a screenshot of the page.
+takes files, pasted images and, where the browser allows it, a screenshot of the page. Files can also be dragged onto
+an open conversation, which then shows "Drop files to attach". A message holds up to 10 files.
 
 Home also opens apps inside the same panel, each only when the channel has what it needs, and loads
 them on first use. **Feedback** sends a category, text and files as a feedback conversation that
@@ -67,8 +137,9 @@ the conversations list, and changes live while the panel is open.
 When nobody is available and the channel asks for an e-mail address, the thread asks for one. After
 the visitor saves it, the thread says a confirmation link went out (with Change address and Send
 again), asks again when the address bounced or the link ran out after 24 hours, and shows a quiet
-line once it is confirmed. The panel follows `prefers-color-scheme`, uses the channel's launcher
-colour as its accent and the page's Geist font when it has one, else the system font.
+line once it is confirmed. The panel follows `prefers-color-scheme` unless you set
+[`theme`](#5-theme-and-position), uses the channel's launcher colour as its accent and the page's Geist font
+when it has one, else the system font.
 
 Replies are e-mailed to a typed address only after the visitor confirms it: anyone can type any address, so
 nothing but the confirmation link goes to it before. Confirmation links are limited: 3 a day per address from
@@ -154,6 +225,8 @@ shows it as "Chat loaded on your site" in setup and offers to allow a refused or
 | `channel` | The chat channel's public key. Required. |
 | `server` | Yuva server URL. Defaults to where `yuva.js` came from. |
 | `layout` | `launcher` (default) or `embedded`, for a thread inside your page; give it a height. |
+| `launcher` | `hidden`: no floating launcher; open the chat with the methods below. |
+| `theme` | `light`, `dark` or `auto` (default, the visitor's setting). Changes live. |
 | `locale` | One of the 47 [languages](#languages), such as `en`, `tr`, `de`, `pt-BR` or `ar`. Defaults to the browser's language; a language Yuva does not have falls back to English. |
 | `dir` | `ltr` or `rtl`. Defaults to the locale's direction. |
 | `identity-token` | A token string; `setIdentityToken` is usually better. |
@@ -170,10 +243,17 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Member | Meaning |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | The launcher's panel. |
+| `compose({ text? })` | Opens a new conversation with `text` in the message field, never sent by itself. |
+| `yuva-open`, `yuva-close` events | The launcher's panel opened or closed. Not sent by the `embedded` layout. |
+| `yuva-conversation-started` event | The visitor started a conversation, also from the Feedback app; `detail.conversationId`. |
+| `yuva-message-sent` event | The server has a message the visitor sent in this tab, also the first one of a conversation; `detail.conversationId`. |
 | `unread`, `yuva-unread` event | Replies not yet seen; the event has `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Signed-in users, as above. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Rates a closed conversation; `409 already_rated` or `rating_unavailable` when it cannot. |
 | `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
+
+Events never carry message text. All of them bubble, so you can listen on `document`, except `yuva-unread`: listen
+for that one on the element.
 
 ### Channel settings
 
@@ -196,4 +276,4 @@ owner or admin.
 A chat channel can also narrow the server's [attachment limits](configuration.md#attachments-and-storage) with
 `attachments`. The widget reads them: it refuses a file that is too large or of another type with a note before uploading it,
 restricts the file picker to the allowed types, and hides the attach button and the screenshot picker when no
-type is allowed. Channel owners and admins set them in the panel under the channel's settings, Attachments.
+type is allowed. Dropped files follow the same rules; when no type is allowed, nothing is added. Channel owners and admins set them in the panel under the channel's settings, Attachments.

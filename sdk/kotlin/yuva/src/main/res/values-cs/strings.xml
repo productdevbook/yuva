@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Tento typ souboru nelze odeslat.</string>
     <string name="yuva_error_generic">Něco se pokazilo.</string>
     <string name="yuva_error_network">Bez připojení. Zkontrolujte internet a zkuste to znovu.</string>
+    <string name="yuva_error_outbox_full">Na odeslání čeká příliš mnoho zpráv.</string>
     <string name="yuva_error_retry">Zkusit znovu</string>
     <string name="yuva_feedback_allow_email">Odpovězte mi i e-mailem</string>
     <string name="yuva_feedback_cancel">Zrušit</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Otevře stránku stavu</string>
     <string name="yuva_status_closed">Uzavřeno</string>
     <string name="yuva_thread_attach">Připojit obrázek</string>
-    <string name="yuva_thread_failed">Neodesláno. Klepnutím to zkusíte znovu.</string>
+    <string name="yuva_thread_not_sent">Neodesláno</string>
+    <string name="yuva_thread_waiting">Čeká na odeslání</string>
+    <string name="yuva_thread_delete">Smazat</string>
     <string name="yuva_thread_placeholder">Napište zprávu…</string>
     <string name="yuva_thread_seen">Přečteno</string>
     <string name="yuva_thread_send">Odeslat</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">Odebrat %1$s</string>
     <string name="yuva_attachment_too_many">Přiložit můžete nejvýše %1$d souborů.</string>
     <string name="yuva_feedback_attachment">Příloha</string>
+    <string name="yuva_help_title">Centrum nápovědy</string>
+    <string name="yuva_help_search">Hledat v nápovědě</string>
+    <string name="yuva_help_popular">Oblíbené články</string>
+    <string name="yuva_help_message_us">Napište nám</string>
+    <string name="yuva_help_still_stuck">Stále si nevíte rady?</string>
+    <string name="yuva_help_no_results">Nenalezeny žádné články.</string>
+    <string name="yuva_help_helpful">Pomohlo vám to?</string>
+    <string name="yuva_help_yes">Ano</string>
+    <string name="yuva_help_no">Ne</string>
+    <string name="yuva_help_thanks">Děkujeme za zpětnou vazbu</string>
+    <string name="yuva_help_related">Související články</string>
+    <string name="yuva_help_loading">Načítání…</string>
+    <string name="yuva_help_failed">Nepodařilo se načíst. Zkuste to znovu.</string>
+    <string name="yuva_help_gone">Tento článek již není k dispozici.</string>
 </resources>

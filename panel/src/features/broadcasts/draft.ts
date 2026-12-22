@@ -50,14 +50,19 @@ export function useDraftSave(id: string) {
   const pending = useRef<BroadcastUpdate>({})
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [waiting, setWaiting] = useState(false)
-  const { mutate } = update
+  const sent = useRef<Promise<unknown>>(Promise.resolve())
+  const { mutateAsync } = update
   const flush = useCallback(() => {
     clearTimeout(timer.current)
     const body = pending.current
     pending.current = {}
     setWaiting(false)
-    if (Object.keys(body).length > 0) mutate(body)
-  }, [mutate])
+    if (Object.keys(body).length > 0) {
+      sent.current = mutateAsync(body)
+      sent.current.catch(() => {})
+    }
+    return sent.current
+  }, [mutateAsync])
   const save = useCallback(
     (patch: BroadcastUpdate, delay = 700) => {
       if (Object.keys(patch).length === 0) return
@@ -68,11 +73,11 @@ export function useDraftSave(id: string) {
       }
       setWaiting(true)
       clearTimeout(timer.current)
-      timer.current = setTimeout(flush, delay)
+      timer.current = setTimeout(() => void flush(), delay)
     },
     [flush]
   )
-  useEffect(() => flush, [flush])
+  useEffect(() => () => void flush(), [flush])
   return { save, flush, saving: waiting || update.isPending, error: update.error }
 }
 

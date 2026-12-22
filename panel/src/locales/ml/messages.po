@@ -4029,6 +4029,10 @@ msgstr "മറ്റൊരു പേജ് ഈ വിലാസം ഇപ്പ�
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "മറ്റൊരു പേജ് ഈ ഡൊമെയ്ൻ ആദ്യം പരിശോധിച്ചു, പരിശോധിച്ച അവകാശവാദം മാത്രമേ പേര് കൈവശം വയ്ക്കൂ. ഡൊമെയ്ൻ നീക്കം ചെയ്യുക, അല്ലെങ്കിൽ ആ പേജ് ഒഴിയുമ്പോൾ വീണ്ടും തുടങ്ങുക."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "ഈ ഇമെയിൽ വിലാസം ഇതിനകം മറ്റൊരു വ്യക്തിയുടേതാണ്."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "മറ്റൊരു സേവ് ചെയ്ത മറുപടി ഇതിനകം ഈ കുറുക്കുവഴി ഉപയോഗിക്കുന്നു."
@@ -4136,7 +4140,7 @@ msgstr "അവയുടെ ഇൻബോക്സുകളിലെ സംഭാ�
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "ഉടമ സ്ഥലത്തില്ലാത്തപ്പോൾ {name}-ലേക്ക് വരുന്ന മെയിലിന് മറുപടി നൽകുന്നു."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "ഏതും"
 
@@ -5867,6 +5871,7 @@ msgstr "മാപ്പ് ചെയ്യുമ്പോൾ തിരഞ്ഞ�
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6471,7 +6476,6 @@ msgstr "പരീക്ഷിക്കാനുള്ള സംഭാഷണം"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7852,6 +7856,7 @@ msgstr "{0} ഡൗൺലോഡ് ചെയ്യുക"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "ഡൗൺലോഡ് ചെയ്ത് അൺസിപ്പ് ചെയ്യുക, തുടർന്ന് Takeout › Mail ഫോൾഡറിൽ നിന്ന് .mbox ഫയൽ അപ്‌ലോഡ് ചെയ്യുക. .zip-നുള്ളിലെ .mbox ഫയൽ കംപ്രസ് ചെയ്തതാണ്, അവിടെ നിന്ന് വായിക്കാൻ കഴിയില്ല."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "CSV ഡൗൺലോഡ് ചെയ്യുക"
@@ -7990,14 +7995,18 @@ msgstr "ഉടൻ തീരും, ഏറ്റവും അടുത്തത�
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്യുക"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "ഡ്യൂപ്ലിക്കേറ്റുകൾ"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8206,6 +8215,7 @@ msgstr "എഡിറ്റ് ചെയ്യുക"
 msgid "Edit {0}"
 msgstr "{0} എഡിറ്റ് ചെയ്യുക"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "{name} എഡിറ്റ് ചെയ്യുക"
@@ -8684,6 +8694,10 @@ msgstr "കയറ്റുമതി"
 msgid "Export all matches (CSV)"
 msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റുമതി ചെയ്യുക (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "എല്ലാ പൊരുത്തങ്ങളും കയറ്റുമതി ചെയ്യുക"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -9032,7 +9046,6 @@ msgstr "ആദ്യ മറുപടി, മീഡിയൻ"
 msgid "First rows of the file"
 msgstr "ഫയലിന്റെ ആദ്യ വരികൾ"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "ആദ്യം കണ്ടത്"
@@ -9843,6 +9856,10 @@ msgstr "ഉയർന്നത്"
 
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
+msgstr "ഏറ്റവും ഉയർന്ന മുൻഗണന ആദ്യം"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
 msgstr "ഏറ്റവും ഉയർന്ന മുൻഗണന ആദ്യം"
 
 #: src/features/status/Incidents.tsx
@@ -11291,7 +11308,6 @@ msgstr "അവസാന റൺ {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "അവസാന റൺ {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "അവസാനം കണ്ടത്"
@@ -12811,7 +12827,6 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13341,6 +13356,7 @@ msgstr "അടുത്തതായി, അവർ എവിടേക്ക് �
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13451,6 +13467,11 @@ msgstr "വ്യവസ്ഥകളില്ല: ട്രിഗർ യോജി
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "സ്ഥിരീകരണമില്ല"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "#{number} എന്ന നമ്പറിൽ സംഭാഷണമില്ല"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13869,6 +13890,7 @@ msgstr "ഈ കാലയളവിൽ ഒരു ലക്ഷ്യവും അ�
 msgid "no team"
 msgstr "ടീമില്ല"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ടീമില്ല"
@@ -13958,10 +13980,6 @@ msgstr "മറ്റാരും ഇത് കാണുന്നില്ല."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "ആരെയും കണ്ടെത്തിയില്ല"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "ഇതുവരെ ആരെയും കണ്ടെത്തിയില്ല"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15170,7 +15188,6 @@ msgstr "തുറന്നത്"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15233,6 +15250,7 @@ msgstr "ChatGPT plugins തുറക്കുക"
 msgid "Open Claude connectors"
 msgstr "Claude connectors തുറക്കുക"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16375,7 +16393,6 @@ msgstr "പ്ലെയിൻ ടെക്സ്റ്റ്. ലിങ്കു
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "പ്ലാൻ"
@@ -16559,6 +16576,8 @@ msgstr "പ്രിന്റ് ചെയ്യുക…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16571,6 +16590,7 @@ msgid "Priority customers"
 msgstr "മുൻഗണനാ ഉപഭോക്താക്കൾ"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "മുൻഗണന {level} ആയി സജ്ജമാക്കി"
 
@@ -16645,7 +16665,6 @@ msgstr "പ്രൊഡക്ഷൻ ബാക്കെൻഡ്"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17371,6 +17390,7 @@ msgid "remove {drop}"
 msgstr "{drop} നീക്കം ചെയ്യുക"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "{email} നീക്കം ചെയ്യുക"
@@ -17532,10 +17552,6 @@ msgstr "ദാതാവിനെ നീക്കം ചെയ്യുക…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "നക്ഷത്രം നീക്കുക"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "ടീമിനെ നീക്കുക"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18278,6 +18294,7 @@ msgstr "ഇത് മാറ്റുന്നത് നിലവിലെ സീ
 msgid "Round robin"
 msgstr "ഊഴമനുസരിച്ച്"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "വരിയിലെ പ്രവർത്തനങ്ങൾ"
@@ -18501,8 +18518,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "പട്ടിക ഇപ്പോഴുള്ളതുപോലെ സേവ് ചെയ്യുന്നു: ടാബ്, ഫിൽട്ടറുകൾ, തിരയൽ, ക്രമം."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "ആളുകളുടെ ലിസ്റ്റ് ഇപ്പോഴത്തെ രീതിയിൽ സേവ് ചെയ്യുന്നു: അതിന്റെ ടാബ്, തിരയൽ, ക്രമം, ആട്രിബ്യൂട്ട് ഫിൽട്ടറുകൾ. തടഞ്ഞവയും ഡെലിവർ ചെയ്യാനാകാത്തവയും സേവ് ചെയ്യില്ല."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "ആളുകളുടെ ലിസ്റ്റ് ഇപ്പോഴത്തെ രീതിയിൽ സേവ് ചെയ്യുന്നു: അതിന്റെ ടാബ്, തിരയൽ, ക്രമം, ഫിൽട്ടറുകൾ."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18847,6 +18864,7 @@ msgstr "തിരഞ്ഞു, ലേഖനമില്ല"
 msgid "searches"
 msgstr "തിരയലുകൾ"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "തിരയുന്നു…"
@@ -18961,6 +18979,10 @@ msgstr "എല്ലാ {total}-ഉം തിരഞ്ഞെടുക്കു�
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "കാണിച്ചിരിക്കുന്നതെല്ലാം തിരഞ്ഞെടുക്കുക"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "കയറ്റുമതി ചെയ്യാൻ പരമാവധി {max} പേരെ തിരഞ്ഞെടുക്കുക"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21356,7 +21378,7 @@ msgstr "TCP പരിശോധന"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23745,6 +23767,10 @@ msgstr "ഈ പേജ് ഇതുവരെ പൊതുവായിട്ടി
 msgid "This period"
 msgstr "ഈ കാലയളവ്"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "നിങ്ങൾക്ക് ആക്സസ് ഇല്ലാത്ത ഒരു ഇൻബോക്സിലേക്കും ഈ വ്യക്തി എഴുതുന്നു. അവരുടെ ഇമെയിൽ വിലാസങ്ങൾ മാറ്റാൻ ഒരു അഡ്മിനോട് ആവശ്യപ്പെടുക."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "ഈ വ്യക്തി ഇത്തരം മെയിലുകൾ നിരസിച്ചിട്ടുണ്ട്, അതിനാൽ ഇത് ഡിസൈനിൽ അയയ്ക്കാനാകില്ല. ഡിസൈൻ ഇല്ലാതെ അയയ്ക്കുക."
@@ -23865,6 +23891,10 @@ msgstr "ഈ ടീം സംഭാഷണത്തിന്റെ ഇൻബോക
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "ഈ ടീം ഇപ്പോൾ നിലവിലില്ല."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "ഈ ടീമിന് ഇൻബോക്സിലേക്ക് പ്രവേശനമില്ല"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -25022,7 +25052,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "ഏൽപ്പിക്കലിലും ഫിൽട്ടറുകളിലും ഉപയോഗിക്കുന്നു; വിവരണം ടീം ലിസ്റ്റിൽ പേരിന് താഴെ കാണിക്കുന്നു."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26361,6 +26390,7 @@ msgstr "എഴുതി: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

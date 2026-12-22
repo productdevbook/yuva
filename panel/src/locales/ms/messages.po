@@ -4029,6 +4029,10 @@ msgstr "Halaman lain sudah menggunakan alamat ini, sekarang atau sebelum ini."
 msgid "Another page verified this domain first, and only a verified claim holds a name. Remove the domain, or start over once the other page lets it go."
 msgstr "Halaman lain mengesahkan domain ini dahulu, dan hanya tuntutan yang disahkan memegang sesuatu nama. Alih keluar domain, atau mula semula apabila halaman lain melepaskannya."
 
+#: src/lib/errors.ts
+msgid "Another person already has this e-mail address."
+msgstr "Orang lain sudah mempunyai alamat e-mel ini."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "Another saved reply already uses this shortcut."
 msgstr "Balasan tersimpan lain sudah menggunakan pintasan ini."
@@ -4136,7 +4140,7 @@ msgstr "Menjawab perbualan dalam peti masuk mereka."
 msgid "Answers mail that people send to {name} while its owner is away."
 msgstr "Membalas e-mel yang dihantar kepada {name} semasa pemiliknya tiada."
 
-#: src/features/contact/PeopleFilterFields.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 msgid "Any"
 msgstr "Mana-mana"
 
@@ -5867,6 +5871,7 @@ msgstr "Dipilih semasa pemetaan"
 
 #: src/components/SearchField.tsx
 #: src/features/contact/PeopleSearch.tsx
+#: src/features/contact/PersonField.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/inbox/Search.tsx
@@ -6471,7 +6476,6 @@ msgstr "Perbualan untuk dicuba"
 #: src/app/CommandMenu.tsx
 #: src/features/contact/ContactPage.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 #: src/features/contact/PersonActivity.tsx
 #: src/features/contact/PersonConversations.tsx
@@ -7852,6 +7856,7 @@ msgstr "Muat turun {0}"
 msgid "Download and unzip it, then upload the .mbox file from the Takeout › Mail folder. The .mbox file inside the .zip is compressed and cannot be read from there."
 msgstr "Muat turun dan nyahzip, kemudian muat naik fail .mbox daripada folder Takeout › Mail. Fail .mbox dalam .zip dimampatkan dan tidak boleh dibaca dari situ."
 
+#: src/features/broadcasts/Recipients.tsx
 #: src/features/reports/Download.tsx
 msgid "Download CSV"
 msgstr "Muat turun CSV"
@@ -7990,14 +7995,18 @@ msgstr "Hampir tamat, yang terdekat dalam {left}"
 msgid "Due too long before it could be sent"
 msgstr "Due too long before it could be sent"
 
+#: src/features/broadcasts/useDuplication.ts
+msgid "Duplicate"
+msgstr "Gandakan"
+
 #: src/features/contact/Duplicates.tsx
 #: src/features/contact/PeopleNav.tsx
 msgid "Duplicates"
 msgstr "Pendua"
 
 #: src/features/contact/AddContactDialog.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/migrations/MapTarget.tsx
 #: src/features/overview/SetupSteps.tsx
@@ -8206,6 +8215,7 @@ msgstr "Sunting"
 msgid "Edit {0}"
 msgstr "Sunting {0}"
 
+#: src/features/contact/PersonField.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Edit {name}"
 msgstr "Sunting {name}"
@@ -8684,6 +8694,10 @@ msgstr "Eksport"
 msgid "Export all matches (CSV)"
 msgstr "Eksport semua yang sepadan (CSV)"
 
+#: src/features/contact/ContactsPage.tsx
+msgid "Export all matching"
+msgstr "Eksport semua yang sepadan"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -9032,7 +9046,6 @@ msgstr "Balasan pertama, median"
 msgid "First rows of the file"
 msgstr "Baris pertama fail"
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "First seen"
 msgstr "Mula-mula dilihat"
@@ -9844,6 +9857,10 @@ msgstr "Tinggi"
 #: src/features/inbox/Search.tsx
 msgid "highest priority first"
 msgstr "keutamaan tertinggi dahulu"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Highest priority first"
+msgstr "Keutamaan tertinggi dahulu"
 
 #: src/features/status/Incidents.tsx
 #: src/features/status/StatusPage.tsx
@@ -11291,7 +11308,6 @@ msgstr "Larian terakhir {when}: <0>{outcome}</0>."
 msgid "Last run {when}."
 msgstr "Larian terakhir {when}."
 
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Last seen"
 msgstr "Terakhir dilihat"
@@ -12811,7 +12827,6 @@ msgstr "E-mel tiket saya tidak sampai; bilakah ia sampai?"
 #: src/features/contact/AddContactDialog.tsx
 #: src/features/contact/EditPersonDialog.tsx
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/SaveViewDialog.tsx
 #: src/features/inbox/views/ViewDialog.tsx
 #: src/features/public/CreatePage.tsx
@@ -13341,6 +13356,7 @@ msgstr "Seterusnya, pilih ke mana mereka pergi."
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts
@@ -13451,6 +13467,11 @@ msgstr "Tiada syarat: peraturan dijalankan untuk setiap perbualan yang sesuai de
 #: src/features/broadcasts/lists/ListPage.tsx
 msgid "No confirmation"
 msgstr "Tiada pengesahan"
+
+#: src/app/CommandMenu.tsx
+#: src/features/inbox/EmptyList.tsx
+msgid "No conversation #{number}"
+msgstr "Tiada perbualan #{number}"
 
 #: src/features/reports/sla/SlaConversations.tsx
 msgid "No conversation went over a target in this period."
@@ -13869,6 +13890,7 @@ msgstr "Tiada sasaran diukur dalam tempoh ini."
 msgid "no team"
 msgstr "tiada pasukan"
 
+#: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Tiada pasukan"
@@ -13958,10 +13980,6 @@ msgstr "Tiada orang lain melihatnya."
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody found"
 msgstr "Tiada sesiapa ditemui"
-
-#: src/features/contact/ContactsPage.tsx
-msgid "Nobody found so far"
-msgstr "Setakat ini tiada sesiapa ditemui"
 
 #: src/features/inbox/MentionList.tsx
 msgid "Nobody has mentioned you yet"
@@ -15170,7 +15188,6 @@ msgstr "buka"
 
 #: src/features/account/AccountLists.tsx
 #: src/features/account/Workspaces.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonConversations.tsx
 #: src/features/conversation/header/TopBar.tsx
 #: src/features/docs/DocsBottom.tsx
@@ -15233,6 +15250,7 @@ msgstr "Buka pemalam ChatGPT"
 msgid "Open Claude connectors"
 msgstr "Buka penyambung Claude"
 
+#: src/features/inbox/EmptyList.tsx
 #: src/features/overview/WaitingNow.tsx
 #: src/features/settings/rules/RunsCard.tsx
 msgid "Open conversation"
@@ -16375,7 +16393,6 @@ msgstr "Teks biasa. Pautan berfungsi."
 
 #: src/features/contact/Companies.tsx
 #: src/features/contact/filterNames.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PeopleTable.tsx
 msgid "Plan"
 msgstr "Pelan"
@@ -16559,6 +16576,8 @@ msgstr "Cetak…"
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/PickDialog.tsx
 #: src/features/conversation/useActions.ts
+#: src/features/inbox/bulk/BulkBar.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/inbox/MacroActions.tsx
 #: src/features/settings/inbox/policyForm.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -16571,6 +16590,7 @@ msgid "Priority customers"
 msgstr "Pelanggan keutamaan"
 
 #: src/features/conversation/useChanges.tsx
+#: src/features/inbox/bulk/useBulk.tsx
 msgid "Priority set to {level}"
 msgstr "Keutamaan ditetapkan kepada {level}"
 
@@ -16645,7 +16665,6 @@ msgstr "Bahagian belakang pengeluaran"
 #: src/app/NavSheet.tsx
 #: src/features/contact/Companies.tsx
 #: src/features/contact/merge/MergeResult.tsx
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/conversation/details/Person.tsx
 #: src/features/inbox/InboxNav.tsx
 #: src/features/migrations/parts.tsx
@@ -17371,6 +17390,7 @@ msgid "remove {drop}"
 msgstr "buang {drop}"
 
 #: src/components/AddressInput.tsx
+#: src/features/contact/EditPersonDialog.tsx
 #: src/features/conversation/details/Participants.tsx
 msgid "Remove {email}"
 msgstr "Buang {email}"
@@ -17532,10 +17552,6 @@ msgstr "Buang penyedia…"
 #: src/features/inbox/bulk/BulkItems.tsx
 msgid "Remove the star"
 msgstr "Buang bintang"
-
-#: src/features/inbox/bulk/BulkItems.tsx
-msgid "Remove the team"
-msgstr "Alih keluar pasukan"
 
 #: src/features/settings/products/ChannelBasics.tsx
 msgid "Remove this channel?"
@@ -18278,6 +18294,7 @@ msgstr "Memutarnya menghentikan token yang ditandatangani dengan rahsia semasa s
 msgid "Round robin"
 msgstr "Bergilir-gilir"
 
+#: src/features/broadcasts/BroadcastTable.tsx
 #: src/features/inbox/SwipeRow.tsx
 msgid "Row actions"
 msgstr "Tindakan baris"
@@ -18501,8 +18518,8 @@ msgid "Saves the list as it is now: its tab, filters, search and order."
 msgstr "Menyimpan senarai seperti sekarang: tab, penapis, carian dan susunan."
 
 #: src/features/contact/SaveViewDialog.tsx
-msgid "Saves the people list as it is now: its tab, search, order and attribute filters. Blocked and undeliverable are not saved."
-msgstr "Menyimpan senarai orang seperti sekarang: tab, carian, tertib dan penapis atributnya. Yang disekat dan tidak dapat dihantar tidak disimpan."
+msgid "Saves the people list as it is now: its tab, search, order and filters."
+msgstr "Menyimpan senarai orang seperti sekarang: tab, carian, tertib dan penapisnya."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Saving a SAML provider removes the OpenID Connect provider and its client secret."
@@ -18847,6 +18864,7 @@ msgstr "Dicari, tiada artikel"
 msgid "searches"
 msgstr "carian"
 
+#: src/app/CommandMenu.tsx
 #: src/features/compose/NewConversation.tsx
 msgid "Searching…"
 msgstr "Mencari…"
@@ -18961,6 +18979,10 @@ msgstr "Pilih semua {total}"
 #: src/features/notifications/FeedToolbar.tsx
 msgid "Select all shown"
 msgstr "Pilih semua yang dipaparkan"
+
+#: src/features/contact/PeopleBulk.tsx
+msgid "Select at most {max} people to export them"
+msgstr "Pilih paling banyak {max} orang untuk mengeksport mereka"
 
 #: src/features/inbox/ViewMenuItems.tsx
 msgid "Select conversations"
@@ -21356,7 +21378,7 @@ msgstr "Semakan TCP"
 #: src/features/discussions/Post.tsx
 #: src/features/discussions/text.ts
 #: src/features/docs/DiscussionPage.tsx
-#: src/features/inbox/bulk/BulkItems.tsx
+#: src/features/inbox/bulk/BulkBar.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
@@ -23745,6 +23767,10 @@ msgstr "Halaman ini belum awam, jadi pelawat tidak nampak apa-apa sehingga anda 
 msgid "This period"
 msgstr "Tempoh ini"
 
+#: src/features/contact/EditPersonDialog.tsx
+msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
+msgstr "Orang ini juga menulis ke peti masuk yang tidak dapat anda akses. Minta pentadbir menukar alamat e-melnya."
+
 #: src/lib/errors.ts
 msgid "This person opted out of mail like this, so it cannot go out in a design. Send it without a design."
 msgstr "Orang ini menolak e-mel seperti ini, jadi tidak boleh dihantar dalam reka bentuk. Hantar tanpa reka bentuk."
@@ -23865,6 +23891,10 @@ msgstr "Pasukan ini tidak meliputi peti masuk perbualan."
 #: src/features/settings/team/TeamPage.tsx
 msgid "This team does not exist any more."
 msgstr "Pasukan ini sudah tiada."
+
+#: src/features/inbox/bulk/BulkFailures.tsx
+msgid "This team has no access to the inbox"
+msgstr "Pasukan ini tiada akses kepada peti masuk"
 
 #: src/lib/errors.ts
 msgid "This thread has no published text to copy yet. Publish a post first, or write the article yourself."
@@ -25022,7 +25052,6 @@ msgid "Used in assignment and filters; the description shows under the name in t
 msgstr "Digunakan dalam tugasan dan penapis; penerangan dipaparkan di bawah nama dalam senarai pasukan."
 
 #: src/features/contact/merge/rows.ts
-#: src/features/contact/PeopleBulk.tsx
 #: src/features/contact/PersonFacts.tsx
 #: src/features/conversation/details/Person.tsx
 msgid "User id"
@@ -26361,6 +26390,7 @@ msgstr "Menulis: {title}"
 
 #: src/features/broadcasts/lists/ListAside.tsx
 #: src/features/broadcasts/lists/ListSettings.tsx
+#: src/features/contact/PeopleFieldFilter.tsx
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/rules/text.ts

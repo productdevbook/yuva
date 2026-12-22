@@ -147,6 +147,7 @@ public struct YuvaInbox: Codable, Sendable {
     public let status: YuvaInboxStatus?
     public let attachments: YuvaAttachmentLimits?
     public let appUpdate: YuvaAppUpdate?
+    public let help: YuvaInboxHelp?
     private let feedbackCategoryNames: [String]?
     private let feedbackCategoryItemList: [YuvaFeedbackCategoryItem]?
     private let askForRatingValue: Bool?
@@ -168,7 +169,7 @@ public struct YuvaInbox: Codable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, branding, defaultLocale, timezone, mode, openNow, expectedReplyMinutes, presence, status, attachments
-        case appUpdate, chat
+        case appUpdate, help, chat
         case feedbackCategoryNames = "feedbackCategories"
         case feedbackCategoryItemList = "feedbackCategoryItems"
         case askForRatingValue = "askForRating"
@@ -304,13 +305,16 @@ public struct YuvaMessage: Codable, Sendable, Identifiable, Hashable {
     public let html: String?
     public let clientId: String?
     public let attachments: [YuvaAttachment]
+    private let cardList: MessageCards?
     private let redactedValue: Bool?
     public let createdAt: Date
 
+    public var cards: [YuvaMessageCard] { cardList?.items ?? [] }
     public var redacted: Bool { redactedValue ?? false }
 
     enum CodingKeys: String, CodingKey {
         case id, conversationId, direction, author, body, html, clientId, attachments, createdAt
+        case cardList = "cards"
         case redactedValue = "redacted"
     }
 }
@@ -379,6 +383,7 @@ public enum YuvaEvent: Sendable {
     case presence(YuvaPresence)
     case inboxUpdated(YuvaInbox)
     case contactUpdated(YuvaContact)
+    case outboxChanged(conversationId: String?)
     case resyncRequired
     case connectionChanged(connected: Bool)
 }

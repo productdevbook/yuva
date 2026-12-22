@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ਇਸ ਕਿਸਮ ਦੀ ਫ਼ਾਈਲ ਨਹੀਂ ਭੇਜੀ ਜਾ ਸਕਦੀ।</string>
     <string name="yuva_error_generic">ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ।</string>
     <string name="yuva_error_network">ਕਨੈਕਸ਼ਨ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="yuva_error_outbox_full">ਬਹੁਤ ਸਾਰੇ ਸੁਨੇਹੇ ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ ਹਨ।</string>
     <string name="yuva_error_retry">ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ</string>
     <string name="yuva_feedback_allow_email">ਮੈਨੂੰ ਈਮੇਲ ਰਾਹੀਂ ਵੀ ਜਵਾਬ ਦਿਓ</string>
     <string name="yuva_feedback_cancel">ਰੱਦ ਕਰੋ</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">ਸਟੇਟਸ ਪੰਨਾ ਖੋਲ੍ਹਦਾ ਹੈ</string>
     <string name="yuva_status_closed">ਬੰਦ</string>
     <string name="yuva_thread_attach">ਤਸਵੀਰ ਜੋੜੋ</string>
-    <string name="yuva_thread_failed">ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਲਈ ਟੈਪ ਕਰੋ।</string>
+    <string name="yuva_thread_not_sent">ਭੇਜਿਆ ਨਹੀਂ ਗਿਆ</string>
+    <string name="yuva_thread_waiting">ਭੇਜਣ ਦੀ ਉਡੀਕ ਵਿੱਚ</string>
+    <string name="yuva_thread_delete">ਮਿਟਾਓ</string>
     <string name="yuva_thread_placeholder">ਸੁਨੇਹਾ ਲਿਖੋ…</string>
     <string name="yuva_thread_seen">ਦੇਖਿਆ</string>
     <string name="yuva_thread_send">ਭੇਜੋ</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ਹਟਾਓ</string>
     <string name="yuva_attachment_too_many">ਤੁਸੀਂ ਵੱਧ ਤੋਂ ਵੱਧ %1$d ਫ਼ਾਈਲਾਂ ਜੋੜ ਸਕਦੇ ਹੋ।</string>
     <string name="yuva_feedback_attachment">ਅਟੈਚਮੈਂਟ</string>
+    <string name="yuva_help_title">ਮਦਦ ਕੇਂਦਰ</string>
+    <string name="yuva_help_search">ਮਦਦ ਖੋਜੋ</string>
+    <string name="yuva_help_popular">ਪ੍ਰਸਿੱਧ ਲੇਖ</string>
+    <string name="yuva_help_message_us">ਸਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ</string>
+    <string name="yuva_help_still_stuck">ਅਜੇ ਵੀ ਅਟਕੇ ਹੋ?</string>
+    <string name="yuva_help_no_results">ਕੋਈ ਲੇਖ ਨਹੀਂ ਮਿਲਿਆ।</string>
+    <string name="yuva_help_helpful">ਕੀ ਇਹ ਮਦਦਗਾਰ ਸੀ?</string>
+    <string name="yuva_help_yes">ਹਾਂ</string>
+    <string name="yuva_help_no">ਨਹੀਂ</string>
+    <string name="yuva_help_thanks">ਤੁਹਾਡੀ ਫੀਡਬੈਕ ਲਈ ਧੰਨਵਾਦ</string>
+    <string name="yuva_help_related">ਸੰਬੰਧਿਤ ਲੇਖ</string>
+    <string name="yuva_help_loading">ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…</string>
+    <string name="yuva_help_failed">ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
+    <string name="yuva_help_gone">ਇਹ ਲੇਖ ਹੁਣ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
 </resources>

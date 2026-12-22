@@ -37,6 +37,76 @@ document.querySelector("yuva-chat").setIdentityToken(async () => {
 Geben Sie für anonyme Besucher `null` zurück. Rufen Sie die Methode nach der Anmeldung erneut auf und
 nach der Abmeldung `signOut()`.
 
+In React und Nuxt übergeben Sie die Funktion als `identityToken`. Eine neue Funktion in einem späteren Rendering
+startet den Chat nicht neu; der Wechsel zu `null` meldet den Besucher ab. Kann sich ohne diesen Schritt ein anderer
+Nutzer anmelden, geben Sie `<YuvaChat>` die ID des Nutzers als `key`.
+
+## 4. Ihre eigene Schaltfläche
+
+`launcher="hidden"` entfernt den schwebenden Launcher. Öffnen Sie den Chat von einer beliebigen Stelle Ihrer Seite:
+
+```html
+<yuva-chat channel="yuva_pk_xxxxxxxxxxxxxxxx" launcher="hidden"></yuva-chat>
+<button id="ask">Frage zu dieser Bestellung</button>
+<script>
+  const chat = document.querySelector("yuva-chat");
+  document.getElementById("ask").addEventListener("click", () => chat.compose({ text: "I have a question about order 42." }));
+  chat.addEventListener("yuva-conversation-started", (event) => console.log(event.detail.conversationId));
+</script>
+```
+
+`compose()` öffnet eine neue Unterhaltung mit dem Text im Nachrichtenfeld. Der Besucher kann ihn ändern, und nichts
+wird gesendet, bevor er es selbst sendet. Bereits getippter Text bleibt stehen, Ihrer kommt darunter. Schließt sich
+das Panel, kehrt der Fokus zu Ihrer Schaltfläche zurück.
+
+In React nimmt `<YuvaChat>` aus `useyuva/react` die Attribute als Props:
+
+```tsx
+import { useRef } from "react";
+import { YuvaChat, type YuvaChatHandle } from "useyuva/react";
+
+function Support() {
+  const chat = useRef<YuvaChatHandle>(null);
+  return (
+    <>
+      <button onClick={() => chat.current?.compose({ text: "Hello" })}>Contact us</button>
+      <YuvaChat ref={chat} server="https://support.example.com" channel="yuva_pk_…" launcher="hidden" />
+    </>
+  );
+}
+```
+
+Die Ereignisse sind `onOpen`, `onClose`, `onUnread`, `onConversationStarted` und `onMessageSent`. In Nuxt sendet
+`<YuvaChat launcher="hidden" />` `@open`, `@close`, `@unread`, `@conversation-started` und `@message-sent`. In
+beiden hat ein Ref `open()`, `close()`, `compose()` und `element`, das `<yuva-chat>` selbst.
+
+## 5. Design und Position
+
+Der Chat folgt der hellen oder dunklen Einstellung des Besuchers. Hat Ihre Website einen eigenen Umschalter, setzen
+Sie `theme` auf `light`, `dark` oder `auto` (Standard). Das gilt für den Launcher, das Panel und seine Apps und
+ändert sich auch bei geöffneter Seite:
+
+```js
+document.querySelector("yuva-chat").setAttribute("theme", "dark");
+```
+
+In React und Nuxt ist es die Prop `theme`.
+
+Zwei CSS Custom Properties rücken Launcher und Panel von der Ecke weg, etwa über einen Cookie-Hinweis:
+
+```css
+yuva-chat {
+  --yuva-offset-x: 24px;
+  --yuva-offset-y: 88px;
+}
+```
+
+`--yuva-offset-x` ist der Abstand von der Seite, an der der Launcher sitzt, `--yuva-offset-y` der von unten. Beide
+sind standardmäßig `20px` und brauchen eine Einheit, auch bei null (`0px`). Das Panel wird kleiner, damit es auf dem
+Bildschirm bleibt. Auf Telefonen kommen die sicheren Bereiche um Notch und Home-Indikator hinzu, wenn das
+Viewport-Meta-Tag Ihrer Seite `viewport-fit=cover` enthält. Das Layout `embedded` und das bildschirmfüllende Panel
+auf Bildschirmen bis 480 px Breite nutzen die Abstände nicht.
+
 ## Was Besucher sehen
 
 Das Panel öffnet mit einem Startbildschirm: wer erreichbar ist, die letzte Unterhaltung zum
@@ -45,7 +115,8 @@ Zeilen wie "ist beigetreten" und "geschlossen", Anhangskarten (wird hochgeladen,
 gesendet), eine Tippanzeige, "Gelesen" unter der letzten vom Team gelesenen Nachricht und eine
 Schaltfläche "Zur neuesten Nachricht" mit der Zahl ungelesener Nachrichten, wenn ein Besucher nach
 oben gescrollt hat. Das Eingabefeld nimmt Dateien, eingefügte Bilder und, wo der Browser es erlaubt,
-einen Screenshot der Seite entgegen.
+einen Screenshot der Seite entgegen. Dateien lassen sich auch auf eine offene Unterhaltung ziehen, die dann "Dateien
+zum Anhängen ablegen" anzeigt. Eine Nachricht fasst bis zu 10 Dateien.
 
 Der Startbildschirm öffnet außerdem Apps im selben Panel, jede nur, wenn der Kanal hat, was sie
 braucht, und lädt sie erst bei der ersten Nutzung. **Feedback** sendet eine Kategorie, Text und
@@ -74,8 +145,8 @@ Ist niemand erreichbar und fragt der Kanal nach einer E-Mail-Adresse, bittet die
 Nach dem Speichern sagt sie, dass ein Bestätigungslink verschickt wurde (mit Adresse ändern und
 Erneut senden), fragt erneut, wenn die Adresse unzustellbar war oder der Link nach 24 Stunden
 ablief, und zeigt nach der Bestätigung eine unauffällige Zeile. Das Panel folgt
-`prefers-color-scheme`, nutzt die Launcher-Farbe des Kanals als Akzent und die Geist-Schrift der
-Seite, falls vorhanden, sonst die Systemschrift.
+`prefers-color-scheme`, sofern Sie kein [`theme`](#5-design-und-position) setzen, nutzt die Launcher-Farbe des
+Kanals als Akzent und die Geist-Schrift der Seite, falls vorhanden, sonst die Systemschrift.
 
 Antworten gehen an eine eingegebene Adresse erst per E-Mail, nachdem der Besucher sie bestätigt hat: Jeder kann
 jede Adresse eingeben, also geht vorher nichts außer dem Bestätigungslink an sie. Bestätigungslinks sind
@@ -169,6 +240,8 @@ Panel zeigt es im Setup als „Chat auf Ihrer Website geladen“ und bietet an, 
 | `channel` | Der öffentliche Schlüssel des Chat-Kanals. Pflicht. |
 | `server` | URL des Yuva-Servers. Standard ist die Herkunft von `yuva.js`. |
 | `layout` | `launcher` (Standard) oder `embedded` für einen Verlauf in Ihrer Seite; geben Sie ihm eine Höhe. |
+| `launcher` | `hidden`: kein schwebender Launcher; öffnen Sie den Chat mit den Methoden unten. |
+| `theme` | `light`, `dark` oder `auto` (Standard, die Einstellung des Besuchers). Ändert sich live. |
 | `locale` | Eine der [47 Sprachen](#sprachen), etwa `en`, `tr`, `de`, `pt-BR` oder `ar`. Standard ist die Sprache des Browsers; eine Sprache, die Yuva nicht hat, fällt auf Englisch zurück. |
 | `dir` | `ltr` oder `rtl`. Standard ist die Schreibrichtung der Sprache. |
 | `identity-token` | Ein Token als String; `setIdentityToken` ist meist besser. |
@@ -185,10 +258,17 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | Member | Bedeutung |
 |---|---|
 | `open()`, `close()`, `toggle()`, `isOpen` | Das Fenster des Launchers. |
+| `compose({ text? })` | Öffnet eine neue Unterhaltung mit `text` im Nachrichtenfeld; er wird nie von selbst gesendet. |
+| Ereignisse `yuva-open`, `yuva-close` | Das Fenster des Launchers wurde geöffnet oder geschlossen. Das Layout `embedded` sendet sie nicht. |
+| Ereignis `yuva-conversation-started` | Der Besucher hat eine Unterhaltung begonnen, auch über die Feedback-App; `detail.conversationId`. |
+| Ereignis `yuva-message-sent` | Der Server hat eine in diesem Tab gesendete Nachricht des Besuchers, auch die erste einer Unterhaltung; `detail.conversationId`. |
 | `unread`, Ereignis `yuva-unread` | Noch nicht gesehene Antworten; das Ereignis hat `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Angemeldete Nutzer, wie oben. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Bewertet eine geschlossene Unterhaltung; `409 already_rated` oder `rating_unavailable`, wenn das nicht geht. |
 | `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
+
+Ereignisse enthalten nie den Nachrichtentext. Alle außer `yuva-unread` steigen auf, Sie können also auf `document`
+lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 
 ### Kanaleinstellungen
 
@@ -211,4 +291,5 @@ Inhaber oder Admin.
 Ein Chat-Kanal kann mit `attachments` auch die [Datei-Grenzen](configuration.md#dateien-und-speicher) des Servers
 einengen. Das Widget liest sie: Es lehnt eine zu große oder falsche Datei vor dem Upload mit einem Hinweis ab, beschränkt
 die Dateiauswahl auf die erlaubten Typen und blendet die Anhang-Schaltfläche und die Screenshot-Auswahl aus,
-wenn kein Typ erlaubt ist. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.
+wenn kein Typ erlaubt ist. Für abgelegte Dateien gelten dieselben Regeln; ist kein Typ erlaubt, wird nichts
+hinzugefügt. Inhaber und Admins stellen sie im Panel in den Einstellungen des Kanals unter Anhänge ein.

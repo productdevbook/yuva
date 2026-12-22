@@ -153,7 +153,10 @@ internal fun TrackOpen() {
 
 internal class YuvaInitProvider : ContentProvider() {
     override fun onCreate(): Boolean {
-        (context?.applicationContext as? Application)?.let(ShakeFeedback::attach)
+        (context?.applicationContext as? Application)?.let {
+            ShakeFeedback.attach(it)
+            it.registerActivityLifecycleCallbacks(Foreground)
+        }
         return true
     }
 

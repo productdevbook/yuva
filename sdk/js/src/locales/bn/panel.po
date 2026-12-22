@@ -135,6 +135,10 @@ msgid "Dismiss"
 msgstr "বন্ধ করুন"
 
 #: src/panel/chat.ts
+msgid "Drop files to attach"
+msgstr "সংযুক্ত করতে ফাইল এখানে ছাড়ুন"
+
+#: src/panel/chat.ts
 msgid "E-mail address"
 msgstr "ইমেইল ঠিকানা"
 
@@ -439,6 +443,10 @@ msgstr "নতুন কী"
 #: src/panel/chat.ts
 msgid "Write a message…"
 msgstr "একটি বার্তা লিখুন…"
+
+#: src/panel/chat.ts
+msgid "You can attach up to {maxFiles} files."
+msgstr "আপনি সর্বোচ্চ {maxFiles}টি ফাইল সংযুক্ত করতে পারেন।"
 
 #: src/panel/chat.ts
 msgid "You seem to be offline."

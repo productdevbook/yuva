@@ -370,6 +370,11 @@ func (s *Server) ComposeMail(ctx context.Context, req oas.ComposeMailRequestObje
 	}
 	var out oas.ComposedMail
 	err = s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if !in.draft {
+			if err := keepAccessForFollows(ctx, q, p, nil); err != nil {
+				return err
+			}
+		}
 		inbox, err := writableInbox(ctx, q, p, inboxID)
 		if err != nil {
 			return err

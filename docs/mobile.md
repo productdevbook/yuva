@@ -178,6 +178,7 @@ Good to know:
 |---|---|
 | `YuvaConversationsView` | The user's conversations; opens and starts threads. Messages and Feedback as tabs, or one of them alone with `section` (`.messages` / `.feedback`, Kotlin `YuvaConversationsSection.MESSAGES` / `FEEDBACK`); the Feedback section's + opens the feedback form. |
 | `YuvaThreadView` (iOS) | One thread. |
+| `YuvaHelpView` | The inbox's [help center](help-center.md): search, collections and articles. Opens one article with `article` (its id) or a search with `query`. Needs no signed-in user. On Android `onClose` adds a close button. |
 | `YuvaFeedbackView` | Feedback with a category, optional screenshots or files and device details. Takes `screen` and `onDone`. |
 
 Closed conversations show a rating card when the inbox asks for ratings.
@@ -189,11 +190,23 @@ is loaded. Files your team sends open in Quick Look (iOS, with sharing) or in th
 Opened files and pictures stay in the app's temporary storage, outside device backups, until `signOut()` or
 until `identify()` starts a session for another user; both delete them.
 
+A message the user sends without a connection is kept on the device and sent when the app is open and online
+again, also after the thread was left or the app restarted. It shows "Waiting to send" in the thread and in the
+list; one the server refuses shows "Not sent" with the reason, Try again and Delete. Nothing is sent while the app
+is not running. Unsent messages and the text left in the composer are kept in the app's private storage, outside
+device backups; `signOut()` and another user's `identify()` delete them.
+
 When nobody is available, the thread asks an anonymous user for an e-mail address after their first message.
 Yuva mails a confirmation link to it, and once the address is confirmed, replies the user has not read reach
 them by e-mail too. The card then shows whether the link was sent, could not be delivered or was confirmed,
 and lets them change the address or send the link again. Users with an identity token are never asked: put
 their `email` in the [token](identity.md).
+
+`YuvaConversationsView` shows a Help center row above the conversations when the inbox has a published
+[help center](help-center.md) and no `section` is set. People search and read articles in their device's language,
+or in the center's when it does not offer that one, and answer "Was this helpful?". "Message us" under an article
+starts a conversation that tells your team which article was read. Articles your team sends as cards open inside
+the app. Links in an article open in the browser, and scripts in it never run.
 
 A message a member removed shows as "This message was removed" in the thread and in the list preview. Its
 `redacted` is true with an empty text, and `events()` sends `YuvaEvent.messageRedacted(message)` (Kotlin
@@ -254,11 +267,16 @@ If your identity token carries `name`, add **Name** to your app's own manifest a
 | `sendsClientInfo` | Default `true`: the app version and build, OS, device, locales and time zone go with the session and every message as [app and device details](headless.md), shown to your team on the conversation and contact. `false` sends none. |
 | `start()`, `identify()`, `signOut()` | Session. |
 | `conversations()`, `messages(...)` | Read, paged. |
-| `startConversation(...)`, `sendMessage(...)` | Write, with optional attachments. |
+| `startConversation(...)`, `sendMessage(...)` | Write, with optional attachments. `startConversation` also takes `helpArticleId`, the article the user came from. |
+| `outbox` | Messages that survive being offline, for your own screens; `startConversation` and `sendMessage` throw instead. `send(conversationId:body:attachments:)` stores and sends, `pending(conversationId:)` lists what is not sent yet with its `state` (`sending`, `queued`, `failed`) and `error`, `retry(clientId:)` and `discard(clientId:)` act on one, `draft(conversationId:)` and `setDraft(conversationId:text:)` keep unsent text for 30 days. Without a `conversationId` they mean the conversation the first message will start. `YuvaEvent.outboxChanged(conversationId)` (Kotlin `YuvaEvent.OutboxChanged`) tells you when to read again. `send` throws `outbox_full` over 50 messages or 100 MiB. |
 | `upload(contentsOf: url)` (Android `upload(uri)`) | Makes an attachment (`YuvaUpload`) from a file the user picked. Checks its type and size first and throws the server's `413 attachment_too_large` or `415 attachment_type_not_allowed` without loading it. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | When `canRate` is true. |
 | `setContactEmail(email)` | Leaves an address for replies and mails the confirmation link, for your own screens: ask when `YuvaInbox.askEmailOffline` is true. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) says where the link stands, and `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) when that changes. Errors: `400` for an invalid address, `403` when the channel does not ask, `429` for too many attempts. |
+| `publicInbox()` | The inbox's settings without a session; `help` is set when it has a published help center. |
+| `help()`, `searchHelp(query:)`, `helpCollection(id:)`, `helpArticle(id:)` | Read the help center for your own screens, without a session. `locale` defaults to the device's language. Pass `final: true` to `searchHelp` once the user has finished typing, so the search counts in the report. Without a published center they throw `help_off`. |
+| `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` | Send a Yes or No, with the earlier answer as `previous` when it changes, and the result a user opened. Pass the article's own `locale`. |
+| `YuvaMessage.cards` | The articles sent with a message: `title`, `excerpt`, `url` and `articleId`. |
 | `events()` | Live updates (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter subscriptions of the signed-in user. |
 

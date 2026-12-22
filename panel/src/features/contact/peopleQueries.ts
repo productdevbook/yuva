@@ -1,29 +1,40 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { contactQuery, type Attributes } from "@/features/contact/queries"
+import type { DirectoryQuery } from "@/features/contact/queries"
 import { api, joinArrays, unwrap, type SavedView } from "@/lib/api"
+import { saveDownload } from "@/lib/download"
 import { keys } from "@/lib/keys"
+import { useErrorText } from "@/lib/errors"
 import type { components } from "@/lib/schema.gen"
 import { useSession } from "@/lib/session"
+import { toast } from "@/lib/toast"
 
 type S = components["schemas"]
 export type ContactCounts = S["ContactCounts"]
 export type TimelineItem = S["ContactTimelineItem"]
 export type TimelineKind = S["ContactTimelineKind"]
-export type { Attributes }
-export function useContactCounts(q: string, productId: string, attributes: Attributes) {
+
+export function useContactCounts(directory: DirectoryQuery) {
   const { workspaceId: ws } = useSession()
+  const query = { ...directory, kind: undefined, has_open: undefined, sort: undefined }
   return useQuery({
-    queryKey: [...keys.contactSearch(ws), "counts", q, productId, attributes],
-    queryFn: () =>
-      unwrap(
-        api.GET("/v1/contacts/counts", {
-          params: { query: contactQuery({ q: q || undefined, product_inbox_id: productId || undefined }, attributes) },
-        })
-      ),
+    queryKey: [...keys.contactSearch(ws), "counts", query],
+    queryFn: () => unwrap(api.GET("/v1/contacts/counts", { params: { query } })),
     placeholderData: (prev) => prev,
     staleTime: 30_000,
   })
+}
+
+export const MAX_EXPORT_IDS = 100
+
+export function exportPeople(chosen: DirectoryQuery | { id: string[] }) {
+  const query = { ...chosen, sort: undefined }
+  return saveDownload(api.GET("/v1/contacts/export", { params: { query }, parseAs: "blob" }), "contacts.csv")
+}
+
+export function useExportPeople() {
+  const errorText = useErrorText()
+  return useMutation({ mutationFn: exportPeople, onError: (e) => toast(errorText(e)) })
 }
 
 export function useContactTimeline(id: string, kinds: TimelineKind[]) {

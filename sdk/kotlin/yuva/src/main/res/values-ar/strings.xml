@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">لا يمكن إرسال هذا النوع من الملفات.</string>
     <string name="yuva_error_generic">حدث خطأ ما.</string>
     <string name="yuva_error_network">لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="yuva_error_outbox_full">هناك عدد كبير جدًا من الرسائل في انتظار الإرسال.</string>
     <string name="yuva_error_retry">إعادة المحاولة</string>
     <string name="yuva_feedback_allow_email">ردّوا عليّ بالبريد الإلكتروني أيضًا</string>
     <string name="yuva_feedback_cancel">إلغاء</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">يفتح صفحة الحالة</string>
     <string name="yuva_status_closed">مغلقة</string>
     <string name="yuva_thread_attach">إرفاق صورة</string>
-    <string name="yuva_thread_failed">لم يتم الإرسال. اضغط لإعادة المحاولة.</string>
+    <string name="yuva_thread_not_sent">لم يتم الإرسال</string>
+    <string name="yuva_thread_waiting">في انتظار الإرسال</string>
+    <string name="yuva_thread_delete">حذف</string>
     <string name="yuva_thread_placeholder">اكتب رسالة…</string>
     <string name="yuva_thread_seen">تمت المشاهدة</string>
     <string name="yuva_thread_send">إرسال</string>
@@ -123,4 +126,18 @@
     <string name="yuva_attachment_remove">إزالة %1$s</string>
     <string name="yuva_attachment_too_many">يمكنك إرفاق ما يصل إلى %1$d ملفات.</string>
     <string name="yuva_feedback_attachment">مرفق</string>
+    <string name="yuva_help_title">مركز المساعدة</string>
+    <string name="yuva_help_search">ابحث في المساعدة</string>
+    <string name="yuva_help_popular">مقالات شائعة</string>
+    <string name="yuva_help_message_us">راسلنا</string>
+    <string name="yuva_help_still_stuck">لا تزال بحاجة إلى مساعدة؟</string>
+    <string name="yuva_help_no_results">لم يتم العثور على مقالات.</string>
+    <string name="yuva_help_helpful">هل كان هذا مفيدًا؟</string>
+    <string name="yuva_help_yes">نعم</string>
+    <string name="yuva_help_no">لا</string>
+    <string name="yuva_help_thanks">شكرًا على ملاحظاتك</string>
+    <string name="yuva_help_related">مقالات ذات صلة</string>
+    <string name="yuva_help_loading">جارٍ التحميل…</string>
+    <string name="yuva_help_failed">تعذّر التحميل. حاول مرة أخرى.</string>
+    <string name="yuva_help_gone">هذه المقالة لم تعد متاحة.</string>
 </resources>

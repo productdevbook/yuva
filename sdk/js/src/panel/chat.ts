@@ -91,6 +91,7 @@ interface Pending {
   files: File[]
   state: "sending" | "failed" | "refused"
   status?: number
+  reported?: boolean
   help_article_id?: string
 }
 
@@ -132,11 +133,13 @@ export class Chat implements PanelController {
   #typing = new Map<string, { name: string; timer: ReturnType<typeof setTimeout> }>()
   #view: View | null = null
   #run = 0
+  #destroyed = false
   #sub: string | null | undefined
   #tab: TabState | null = null
   #foreignTab = false
   #acted = false
   #drafts: Record<string, string> = {}
+  #prefill = ""
   #resuming = false
   #reconnecting = false
   #files: File[] = []
@@ -194,6 +197,7 @@ export class Chat implements PanelController {
   #jump = el("button", "jump")
   #hint = el("span", "hintkey")
   #live = el("div", "sr")
+  #drop = el("div", "drop")
   #scrollThread: string | null | undefined
   #atEnd = true
   #focus: FocusKeeper
@@ -298,6 +302,11 @@ export class Chat implements PanelController {
     this.#rateComment.maxLength = 2000
     this.#rateComment.dir = "auto"
 
+    this.#drop.hidden = true
+    host.panel.addEventListener("dragenter", this.#onDrag)
+    host.panel.addEventListener("dragover", this.#onDrag)
+    host.panel.addEventListener("dragleave", this.#onDragLeave)
+    host.panel.addEventListener("drop", this.#onDrop)
     document.addEventListener("visibilitychange", this.#onVisible)
     window.addEventListener("online", this.#onVisible)
     window.addEventListener("pageshow", this.#onPageShow)
@@ -344,8 +353,27 @@ export class Chat implements PanelController {
     if (this.#phase === "ready") await this.#openApp(kind, params)
   }
 
+  async compose(text = ""): Promise<void> {
+    await this.ready
+    await this.#start()
+    if (this.#phase !== "ready") return
+    if (text.trim()) this.#prefillNew(text)
+    this.#go({ kind: "thread", id: null })
+    this.#showDraft(null)
+  }
+
+  #prefillNew(text: string): void {
+    const own = this.#drafts.new
+    this.#foreignTab = false
+    if (own && `\n\n${own}\n\n`.includes(`\n\n${text}\n\n`)) return
+    if (own && own !== this.#prefill) this.#drafts.new = `${own}\n\n${text}`
+    else this.#drafts.new = this.#prefill = text
+    this.#dropSuggestions()
+  }
+
   closed(): void {
     this.#stopTyping()
+    this.#drop.hidden = true
     this.#save()
   }
 
@@ -364,6 +392,7 @@ export class Chat implements PanelController {
   }
 
   destroy(): void {
+    this.#destroyed = true
     this.#run++
     this.#sub = undefined
     this.#client.reset()
@@ -371,10 +400,15 @@ export class Chat implements PanelController {
     this.#dropSuggestions()
     this.#closeApp()
     if (this.#emailTimer) clearTimeout(this.#emailTimer)
+    this.#host.panel.removeEventListener("dragenter", this.#onDrag)
+    this.#host.panel.removeEventListener("dragover", this.#onDrag)
+    this.#host.panel.removeEventListener("dragleave", this.#onDragLeave)
+    this.#host.panel.removeEventListener("drop", this.#onDrop)
     document.removeEventListener("visibilitychange", this.#onVisible)
     window.removeEventListener("online", this.#onVisible)
     window.removeEventListener("pageshow", this.#onPageShow)
     for (const url of this.#blobs.values()) URL.revokeObjectURL(url)
+    if (this.#header.parentNode === this.#host.panel) this.#host.panel.replaceChildren()
   }
 
   #reset(): void {
@@ -421,6 +455,7 @@ export class Chat implements PanelController {
     this.#tab = { ...tab, sub }
     if (own) return this.#save(false)
     this.#drafts = tab.drafts
+    this.#prefill = tab.prefill ?? ""
     this.#suggestOff = tab.suggest_off ?? false
     if (tab.open && !this.#acted && !this.#host.isOpen()) this.#host.reopen()
   }
@@ -460,6 +495,7 @@ export class Chat implements PanelController {
       open: this.#host.config().layout === "embedded" ? (this.#tab?.open ?? false) : this.#host.isOpen(),
       view: this.#view ?? this.#tab?.view ?? { kind: "home" },
       drafts: this.#unsent(),
+      prefill: this.#prefill && this.#drafts.new === this.#prefill ? this.#prefill : undefined,
       suggest_off: this.#suggestOff || undefined,
     }
     writeTab(this.#client.channel, this.#tab)
@@ -559,6 +595,7 @@ export class Chat implements PanelController {
   }
 
   #start(): Promise<void> {
+    if (this.#destroyed) return Promise.resolve()
     const run = this.#run
     this.#starting ??= (async (): Promise<void> => {
       this.#phase = "loading"
@@ -889,9 +926,11 @@ export class Chat implements PanelController {
       if (index >= 0) thread.messages[index] = message
       else thread.messages = [...thread.messages, message].sort(byCreated)
     }
-    if (message.client_id && this.#pending.some((p) => p.client_id === message.client_id)) {
-      this.#pending = this.#pending.filter((p) => p.client_id !== message.client_id)
+    const sent = message.client_id && this.#pending.find((p) => p.client_id === message.client_id)
+    if (sent) {
+      this.#pending = this.#pending.filter((p) => p !== sent)
       this.#save(false)
+      this.#report(sent, id)
     }
     const conversation = this.#conversations.get(id)
     if (!conversation) {
@@ -937,6 +976,13 @@ export class Chat implements PanelController {
     this.#markRead()
   }
 
+  #report(pending: Pending, conversationId: string): void {
+    if (pending.reported) return
+    pending.reported = true
+    if (pending.conversation === null) this.#host.emit("yuva-conversation-started", { conversationId })
+    this.#host.emit("yuva-message-sent", { conversationId })
+  }
+
   #announce(message: ClientMessage): void {
     this.#live.textContent = `${message.author.name || this.#inbox?.name || ""}: ${message.body.slice(0, 200)}`
   }
@@ -979,12 +1025,37 @@ export class Chat implements PanelController {
           return !problem
         })
       : files
+    if (this.#files.length + accepted.length > maxFiles) note ||= this.#t(msg`You can attach up to ${maxFiles} files.`)
     this.#fileNote.textContent = note
     this.#fileNote.hidden = !note
     this.#files = [...this.#files, ...accepted].slice(0, maxFiles)
     this.#renderChips()
     this.#syncSend()
     this.#textarea.focus()
+  }
+
+  #takesFiles(): boolean {
+    return this.#phase === "ready" && this.#view?.kind === "thread" && !this.#attachButton.hidden
+  }
+
+  #onDrag = (event: DragEvent) => {
+    if (!event.dataTransfer?.types.includes("Files")) return
+    event.preventDefault()
+    const takes = this.#takesFiles()
+    event.dataTransfer.dropEffect = takes ? "copy" : "none"
+    this.#drop.hidden = !takes
+  }
+
+  #onDragLeave = (event: DragEvent) => {
+    if (!this.#host.panel.contains(event.relatedTarget as Node | null)) this.#drop.hidden = true
+  }
+
+  #onDrop = (event: DragEvent) => {
+    if (!event.dataTransfer?.types.includes("Files")) return
+    event.preventDefault()
+    this.#drop.hidden = true
+    const files = Array.from(event.dataTransfer.files)
+    if (files.length > 0 && this.#takesFiles()) this.#addFiles(files)
   }
 
   async #capture(): Promise<void> {
@@ -1150,9 +1221,11 @@ export class Chat implements PanelController {
           this.#suggestOff = false
         }
         this.#upsertMessage(created.message, false)
+        this.#report(pending, id)
       } else {
         const message = await this.#client.sendMessage(pending.conversation, input)
         this.#upsertMessage(message, true)
+        this.#report(pending, message.conversation_id)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
       if (run !== this.#run) this.#dropDelivered(pending)
@@ -1321,6 +1394,8 @@ export class Chat implements PanelController {
     this.#shotButton.title = this.#t(msg`Take a screenshot`)
     this.#sendButton.setAttribute("aria-label", this.#t(msg`Send`))
     this.#sendButton.title = this.#t(msg`Send`)
+    this.#drop.innerHTML = icons.attach
+    this.#drop.append(this.#t(msg`Drop files to attach`))
     this.#hint.replaceChildren(el("kbd", "", this.#t(msg`Enter`)), this.#t(msg`to send`))
     this.#emailInput.placeholder = this.#t(msg`you@example.com`)
     this.#emailInput.setAttribute("aria-label", this.#t(msg`E-mail address`))
@@ -1388,6 +1463,8 @@ export class Chat implements PanelController {
           if (!this.#conversations.has(id)) this.#conversations.set(id, result.conversation)
           if (!this.#threads.has(id)) this.#threads.set(id, { messages: [], complete: true, loading: false })
           this.#upsertMessage(result.message, false)
+          this.#host.emit("yuva-conversation-started", { conversationId: id })
+          this.#host.emit("yuva-message-sent", { conversationId: id })
         },
         viewConversation: (id) => void this.#openThread(id),
         seenUpdates: () => this.#setUpdates(0),
@@ -1405,10 +1482,11 @@ export class Chat implements PanelController {
   }
 
   #draw(): void {
+    if (this.#destroyed) return
     const panel = this.#host.panel
     if (panel.childElementCount === 0) {
       const fallback = addStyles(panel.getRootNode(), styles)
-      panel.append(...(fallback ? [fallback] : []), this.#header, this.#banner, this.#body, this.#live)
+      panel.append(...(fallback ? [fallback] : []), this.#header, this.#banner, this.#body, this.#live, this.#drop)
       this.#header.id = "yuva-title"
       panel.setAttribute("aria-labelledby", "yuva-title")
     }

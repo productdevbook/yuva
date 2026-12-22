@@ -498,6 +498,8 @@ not the product alias of #210.
   `search_conversations` find the conversation or, through `conversation_redirects.from_number`, the one it was
   merged into. An unknown number, one the caller cannot see and one of another workspace are the same empty
   list; the other filters still apply. Conversations merged before the migration have no number.
+- The panel (#282) shows `#1234` on list rows, in the conversation's header and in print. Enter on `#1234` in the
+  inbox search or the command menu opens the conversation, whatever view and filters the list has.
 
 **Priority in lists (M49, #263).** `priority` (repeated or comma separated) filters `GET /v1/conversations` and
 every number of `GET /v1/conversations/counts` but `trash`, which stays the number emptying the trash confirms.
@@ -514,6 +516,8 @@ views and their counts take both through the list's parser, and MCP `search_conv
 team), and each id goes through the single change, so events, SLA policies and rules follow as for `PATCH`. An
 unknown priority or a team of another workspace is `400 validation_failed` for the whole request; a team without
 the conversation's inbox lists that id in `failed` with `422 team_access`. Neither combines with `inbox_id` or `trashed`.
+The panel's bulk bar (#281) therefore offers every team, lists the refused conversations with the reason and keeps them
+selected for another try.
 
 **Closed days (M49, #271).** `inboxes.business_hours` holds `closures`: at most 100 of `{from, to, yearly, name}`, whole
 civil days in the inbox's timezone. They are dates the team types, not a public-holiday database, which would need
@@ -1267,8 +1271,10 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
   subscriptions. Prompts `triage_inbox`, `draft_reply`, `summarize_conversation`, `weekly_report`
   and `setup_live_chat` (site URL, framework, product name: find or create the inbox and the chat
   channel for the site's origin, get the snippet, add it to the code or show it; without
-  `inboxes:manage` it says which scope to reconnect with); they only arrange tool calls and text,
-  Yuva runs no model.
+  `inboxes:manage` it says which scope to reconnect with); they only arrange tool calls and text.
+  Yuva supplies no model and runs none for them. The one exception is the planned AI agent (M55,
+  `docs/specs/m55-ai-agent.md`): it calls Claude or OpenAI with the key a workspace connects itself, and
+  the workspace pays the provider.
 - `init` is the entry prompt for adding Yuva to a project: the assistant reads the project locally
   and sends none of it to Yuva, calls `get_setup_state` (what the workspace has, the parts it cannot
   read with the scope to grant, and a fixed catalog of integrations with the signals that suggest
@@ -2064,8 +2070,8 @@ inline thread inside a product's own panel.
 - The panel is the "lined" design: rules 20px in from each side with a "+" where section rules meet
   them, numbered mono section labels, Geist and Geist Mono when the host page loads them (else the
   system fonts; the widget never fetches fonts), the channel's colour as accent, `prefers-color-scheme`
-  for light and dark. It opens on Home (availability, the latest conversation, a button for a new
-  message); a thread follows shadcn's message and bubble patterns. The e-mail confirmation card reads
+  for light and dark unless the page sets `theme="light|dark"`. It opens on Home
+  (availability, the latest conversation, a button for a new message); a thread follows shadcn's message and bubble patterns. The e-mail confirmation card reads
   `email_confirmation` on the client contact and the `contact.updated` frame: `sent` (until
   `expires_at`, then it asks for the address again), `undeliverable` (an inline field to fix the
   address) and `confirmed` (a quiet line).
@@ -2077,6 +2083,13 @@ inline thread inside a product's own panel.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
+  conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
+  `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
+  `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
+- The page places the chat with the CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (`20px`), not a
+  channel setting: what else sits in that corner is known only to the page. Safe-area insets are added and the panel
+  shrinks to stay in the viewport.
 - Each panel language is its own content-hashed chunk (`/widget/yuva-panel-<locale>-<hash>.js`), so
   `/yuva-chat.js` carries no catalog and a visitor downloads one.
 - Home offers apps inside the same panel, loaded on first use from a chunk of their own
@@ -2164,6 +2177,17 @@ inline thread inside a product's own panel.
   attachments in one temporary directory per channel and delete it, with the images in memory, at `signOut()`
   and when `identify()` starts a session for another user.
 - `sdk/kotlin`: the same for Android, Compose UI.
+- Unsent messages (`client.outbox` in both): the screens store a message before sending it and keep it until it is
+  sent or the user deletes it. It always goes with the `client_id` it was stored with, so the server stores it
+  once, in order within a conversation. Network errors, timeouts, `429` and `5xx` are retried with backoff while
+  the app runs; there is no background task. Queue and composer drafts sit in one private directory per channel,
+  outside backups, that names its user: `signOut()` and another user's token delete it, and a message is never
+  sent with another user's session.
+- Help center (both): `YuvaHelpView` and the client's help calls use the public
+  `/client/v1/channels/{channel_key}/help` endpoints without a session, so reading creates no contact. Article HTML
+  is shown in a system web view with JavaScript off, and its links open in the browser. A thread started from an
+  article sends its `help_article_id`. A message's article cards open in the app, or their public page when the
+  inbox has no published center.
 - The apps talk to `/client/v1` with the public key of an `app` channel: like a chat key it starts
   contact sessions and can be rotated, anonymous use is off unless the channel allows it, and the
   channel lists the platforms it ships on. Native apps send no `Origin`, so app keys are not tied to
@@ -3520,12 +3544,14 @@ Decisions:
   triggered e-mail gives its design as saved, since resuming freezes it again. A channel that cannot send,
   gone or status lists and an unreadable goal are left out; a trigger keeps its gone list and the review
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
-  when it changes the audience or the trigger. No event and no audit entry, as for creating.
+  when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
+  whoever may create one and first saves the draft's pending changes, so the copy has them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is
   on or a click was recorded (a paused triggered e-mail may turn it off). A failed page cuts the connection; the last
   row writes the audit entry `broadcast.recipients_exported` (`count` and `filters`, the parameter names without values).
+  The panel's download sends the filters set above the recipients.
 - **Suppression list and rates (M46.3).** `GET /v1/suppressions` lists the addresses mail to which
   bounced or was reported (owners, admins, keys with `lists:read` and `contacts:read`; a list's own
   managers with `list_id`), with the broadcast that caused it from M46 on and a reason derived from the
@@ -3592,6 +3618,8 @@ have an open conversation, with search over names, addresses and external ids.
   under the contact's row lock, so a member's edit keeps what the host app wrote after the member read
   the contact; `attributes` still replaces the whole object, and the two are never sent together.
   Validation, `contact.updated` and `attribute_changed` triggers are those of `attributes`.
+  The panel edits contact custom fields in place on the person page and in the conversation's Person section,
+  one key per save; attributes without a definition stay read-only.
 - Contact tags (`contact_tags`, `contact_tag_assignments`) are the workspace's own and separate from
   conversation labels, which drive SLA policies and routing. `/v1/contact-tags` lists them for every member with
   `contacts:read`; owners, admins and keys with `contacts:write` define them (at most 200, names unique ignoring
@@ -3617,6 +3645,8 @@ have an open conversation, with search over names, addresses and external ids.
   `blocked` and `undeliverable` (an address on the suppression list, confirmation bounces left out, as in
   `Contact.undeliverable`) filter the same four, and so does `tag_id` (repeatable, at most 10, all must match;
   comma-separated in a view).
+  The panel's People filters are all parameters of the API, so
+  list, counts, saved views and export agree; every contact custom field has one.
 - **Counts and lists.** `GET /v1/contacts/counts` returns `total`, `known`, `visitor` and `has_open` under the
   list's filters and visibility rule, each stopped after one second (`count_unavailable`).
   `Contact.list_ids` (subscribed and pending lists) appears only with `lists:read` and only for lists of
@@ -3628,7 +3658,8 @@ have an open conversation, with search over names, addresses and external ids.
   most 200) come from one query over the same filtered set before the first row; `other_attributes` holds the
   keys past them and any key written while the file streams. `lists` needs `lists:read`. A failed page cuts the
   connection; the last row writes the audit entry `contacts.exported` (target type `contacts`, the workspace's
-  id; `count` and `filters`, the parameter names without values).
+  id; `count` and `filters`, the parameter names without values). The panel exports the current filters, or up to
+  100 selected people by `id`.
 - **Duplicates.** `GET /v1/contacts/duplicates` pages pairs of visible contacts with the same normalised
   name (lower case, unaccented, at least 3 characters; a one-word name also needs the same e-mail domain) or
   the same external id value, minus dismissed pairs; `PUT` and `DELETE .../dismissals` keep the dismissals.
@@ -3999,7 +4030,7 @@ in six steps (M15.1–M15.6 in the roadmap). Decisions:
   starts on); broadcasts add UTM parameters by default (a broadcast can turn them off) and show the
   visits of their campaign. Alerts (spike, drop,
   goal drop, support load, new referrer), insights and weekly or monthly e-mail reports are fixed rules;
-  Yuva runs no model.
+  no model runs for them.
 - **Panel, API, MCP.** An Analytics rail section per property (overview, realtime, pages, sources,
   locations, devices, events, goals, funnels, retention for consented traffic, support, settings),
   filters, comparisons, segments, annotations, read-only share links (password, expiry, embeddable on
@@ -5630,7 +5661,8 @@ Feedback did in M18. Planned after 0.1.0; issues in `backlog.md`. Decisions:
   handing over and creating a personal mailbox all take `LockInboxAccess` before any workspace row
   lock (an account deletion takes it for each of the person's workspaces in id order), so a removal
   either lists a mailbox handed to the member a moment earlier and answers `409`, or the hand-over
-  waits and finds the member gone. Owners, admins and full keys get `inbox.updated` of a personal
+  waits and finds the member gone. A sent message or note that may make members follow the conversation holds the
+  same lock shared (`ShareInboxAccess`), first in its transaction, so a revocation never misses the new follow. Owners, admins and full keys get `inbox.updated` of a personal
   mailbox they do not read, cut to what `GET /v1/inboxes/{id}` shows them (no signature, import, SES
   tenant or access), so a panel sees a mailbox become orphaned; every other event of it stays hidden.
   An `inbox.updated` whose inbox is already gone when the filter runs is cut the same way.
