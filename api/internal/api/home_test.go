@@ -341,7 +341,7 @@ func TestHomeSetupChecklistAgreesWithMCP(t *testing.T) {
 			ch := ch.(kv)
 			c := pick(ch, "id", "inbox_id", "kind", "name", "created_at")
 			if chat, ok := ch["chat"].(kv); ok {
-				for k, v := range pick(chat, "public_key", "allowed_origins", "allow_anonymous", "discussions", "greeting") {
+				for k, v := range pick(chat, "public_key", "allowed_origins", "allow_anonymous", "discussions", "greeting", "greeting_translations", "reply_preview", "reply_sound", "pre_chat") {
 					c[k] = v
 				}
 			}
@@ -358,6 +358,9 @@ func TestHomeSetupChecklistAgreesWithMCP(t *testing.T) {
 			}
 			if g, ok := c["greeting"]; ok && g == "" {
 				delete(c, "greeting")
+			}
+			if tr, ok := c["greeting_translations"].(kv); ok && len(tr) == 0 {
+				delete(c, "greeting_translations")
 			}
 			chs = append(chs, c)
 		}
