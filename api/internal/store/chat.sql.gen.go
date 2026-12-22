@@ -98,6 +98,22 @@ func (q *Queries) ContactLastSeen(ctx context.Context, arg ContactLastSeenParams
 	return last_seen, err
 }
 
+const contactNameTyped = `-- name: ContactNameTyped :one
+SELECT coalesce(name <> '' AND name = typed_name, false)::bool FROM contacts WHERE workspace_id = $1 AND id = $2
+`
+
+type ContactNameTypedParams struct {
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) ContactNameTyped(ctx context.Context, arg ContactNameTypedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, contactNameTyped, arg.WorkspaceID, arg.ID)
+	var column_1 bool
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const countContactEmails = `-- name: CountContactEmails :one
 SELECT count(*) FROM contact_emails WHERE workspace_id = $1 AND contact_id = $2
 `
@@ -975,6 +991,29 @@ func (q *Queries) InboxSendingEmailChannel(ctx context.Context, arg InboxSending
 		&i.FailingNotifiedAt,
 	)
 	return i, err
+}
+
+const keepContactTypedName = `-- name: KeepContactTypedName :exec
+UPDATE contacts SET typed_name = CASE WHEN name <> $1::text OR $2::bool THEN $1::text END
+WHERE workspace_id = $3 AND id = $4 AND typed_name IS DISTINCT FROM $1::text
+`
+
+type KeepContactTypedNameParams struct {
+	Name        string
+	Given       bool
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+// A name equal to one the visitor did not give stays protected from their next one.
+func (q *Queries) KeepContactTypedName(ctx context.Context, arg KeepContactTypedNameParams) error {
+	_, err := q.db.Exec(ctx, keepContactTypedName,
+		arg.Name,
+		arg.Given,
+		arg.WorkspaceID,
+		arg.ID,
+	)
+	return err
 }
 
 const latestEmailConfirmation = `-- name: LatestEmailConfirmation :one
@@ -2002,10 +2041,7 @@ seen AS (
     UPDATE contacts t SET last_active_at = greatest(t.last_active_at, f.last_active_at)
     FROM contacts f
     WHERE t.workspace_id = $3 AND t.id = $1 AND f.workspace_id = $3
-      AND f.id = $4 AND f.last_active_at IS NOT NULL),
-notes AS (
-    UPDATE contact_notes SET contact_id = $1
-    WHERE contact_notes.workspace_id = $3 AND contact_notes.contact_id = $4)
+      AND f.id = $4 AND f.last_active_at IS NOT NULL)
 SELECT id, workspace_id, inbox_id, contact_id, channel_id, subject, status, snooze_until, priority, assignee_id, last_message_at, last_activity_at, created_at, updated_at, spam, email_token, related_conversation_id, continuity_through, continuity_sent_at, kind, feedback, email_address, closed_at, rating, rating_comment, rated_at, rating_requested_at, last_read_by_contact_at, page_url, page_title, channel_kind, broadcast_id, migration_id, imported_at, feedback_progress, help_article_id, trashed_at, trashed_by_member_id, trashed_by_api_key_id, push_through, push_sent_at, team_id, fields, sla_due_at, snooze_rule_id, assign_waiting_since, assign_after_rules, draft_of, client_info, client_info_at, spam_sender, automatic, number, snoozed_by_member_id, snooze_returned_at, latest_page_url, latest_page_title, latest_page_at, split_from_id, split_at FROM moved
 `
 
@@ -2198,6 +2234,21 @@ func (q *Queries) MoveContactMessages(ctx context.Context, arg MoveContactMessag
 	return err
 }
 
+const moveContactNotes = `-- name: MoveContactNotes :exec
+UPDATE contact_notes SET contact_id = $1 WHERE workspace_id = $2 AND contact_id = $3
+`
+
+type MoveContactNotesParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+func (q *Queries) MoveContactNotes(ctx context.Context, arg MoveContactNotesParams) error {
+	_, err := q.db.Exec(ctx, moveContactNotes, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const openConnection = `-- name: OpenConnection :exec
 INSERT INTO realtime_connections (id, workspace_id, member_id, contact_id, seen_at)
 VALUES ($1, $2, $3, $4, $5)
@@ -2324,22 +2375,27 @@ func (q *Queries) SeeConnection(ctx context.Context, arg SeeConnectionParams) er
 }
 
 const seeContactSession = `-- name: SeeContactSession :exec
-WITH s AS (
-    UPDATE contact_sessions SET last_seen_at = greatest(contact_sessions.last_seen_at, $1::timestamptz)
-    WHERE contact_sessions.workspace_id = $2 AND contact_sessions.id = $3
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = $1 AND x.id = $2
+    FOR NO KEY UPDATE OF contacts),
+s AS (
+    UPDATE contact_sessions SET last_seen_at = greatest(contact_sessions.last_seen_at, $3::timestamptz)
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = $2 AND contact_sessions.contact_id = ct.id
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id
 `
 
 type SeeContactSessionParams struct {
-	Now         time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
+	Now         time.Time
 }
 
 func (q *Queries) SeeContactSession(ctx context.Context, arg SeeContactSessionParams) error {
-	_, err := q.db.Exec(ctx, seeContactSession, arg.Now, arg.WorkspaceID, arg.ID)
+	_, err := q.db.Exec(ctx, seeContactSession, arg.WorkspaceID, arg.ID, arg.Now)
 	return err
 }
 
@@ -2842,30 +2898,36 @@ func (q *Queries) TakeEmailConfirmation(ctx context.Context, arg TakeEmailConfir
 }
 
 const touchContactSession = `-- name: TouchContactSession :exec
-WITH s AS (
-    UPDATE contact_sessions SET last_seen_at = $1::timestamptz, expires_at = $2::timestamptz
-    WHERE contact_sessions.workspace_id = $3 AND contact_sessions.id = $4
-      AND contact_sessions.last_seen_at < $5::timestamptz
+WITH ct AS (
+    SELECT contacts.workspace_id, contacts.id FROM contacts
+    JOIN contact_sessions x ON x.workspace_id = contacts.workspace_id AND x.contact_id = contacts.id
+    WHERE x.workspace_id = $1 AND x.id = $2 AND x.last_seen_at < $3::timestamptz
+    FOR NO KEY UPDATE OF contacts),
+s AS (
+    UPDATE contact_sessions SET last_seen_at = $4::timestamptz, expires_at = $5::timestamptz
+    FROM ct WHERE contact_sessions.workspace_id = ct.workspace_id AND contact_sessions.id = $2
+      AND contact_sessions.contact_id = ct.id AND contact_sessions.last_seen_at < $3::timestamptz
     RETURNING contact_sessions.workspace_id, contact_sessions.contact_id, contact_sessions.last_seen_at)
 UPDATE contacts SET last_active_at = greatest(coalesce(contacts.last_active_at, s.last_seen_at), s.last_seen_at)
 FROM s WHERE contacts.workspace_id = s.workspace_id AND contacts.id = s.contact_id
 `
 
 type TouchContactSessionParams struct {
-	Now         time.Time
-	ExpiresAt   time.Time
 	WorkspaceID uuid.UUID
 	ID          uuid.UUID
 	StaleBefore time.Time
+	Now         time.Time
+	ExpiresAt   time.Time
 }
 
+// The contact is locked before its session, the order a merge deletes them in.
 func (q *Queries) TouchContactSession(ctx context.Context, arg TouchContactSessionParams) error {
 	_, err := q.db.Exec(ctx, touchContactSession,
-		arg.Now,
-		arg.ExpiresAt,
 		arg.WorkspaceID,
 		arg.ID,
 		arg.StaleBefore,
+		arg.Now,
+		arg.ExpiresAt,
 	)
 	return err
 }

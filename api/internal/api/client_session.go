@@ -322,7 +322,10 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 		return contactRow{}, err
 	}
 	merge := visitorContact != nil && *visitorContact != id
-	var visitorName string
+	var (
+		visitorName  string
+		visitorTyped bool
+	)
 	if merge {
 		if err := lockSpamSenders(ctx, q, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
@@ -358,6 +361,9 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 		}
 	}
 	if merge {
+		if visitorTyped, err = q.ContactNameTyped(ctx, store.ContactNameTypedParams{WorkspaceID: ws, ID: *visitorContact}); err != nil && !store.IsNotFound(err) {
+			return contactRow{}, err
+		}
 		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
@@ -394,6 +400,7 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	if c.name != nil && *c.name != "" && (!fillOnly || name == "") {
 		name = *c.name
 	}
+	typed := name == "" && visitorName != "" && visitorTyped
 	if name == "" {
 		name = visitorName
 	}
@@ -427,6 +434,11 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	r, err := q.SetContactIdentity(ctx, store.SetContactIdentityParams{WorkspaceID: ws, ID: id, Name: name, Locale: locale, Attributes: attrs, Now: now})
 	if err != nil {
 		return contactRow{}, err
+	}
+	if typed {
+		if err := q.KeepContactTypedName(ctx, store.KeepContactTypedNameParams{WorkspaceID: ws, ID: id, Name: name, Given: true}); err != nil {
+			return contactRow{}, err
+		}
 	}
 	if c.attrs != nil || created {
 		previous := cur.Attributes
@@ -465,9 +477,46 @@ func externalIDPlaces(ctx context.Context, q *store.Queries, ws, inboxID, contac
 // mergeContact moves an anonymous visitor's conversations, messages and verified addresses to the
 // identified contact and deletes the visitor's contact.
 func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID) error {
-	now := s.now()
-	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: now})
+	if _, err := s.moveContactRows(ctx, q, events, ws, from, to, false); err != nil {
+		return err
+	}
+	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
+		return err
+	}
+	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
+	return nil
+}
+
+// moveContactRows gives a contact's rows to the one it is merged into; the caller holds both. Rows
+// others were still adding to it are waited for by locking it and moved in a second pass. The
+// first pass comes before that lock, so nobody who holds a row it moves waits for the contact.
+func (s *Server) moveContactRows(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) (int, error) {
+	moved, err := q.MoveContactConversations(ctx, store.MoveContactConversationsParams{WorkspaceID: ws, FromContact: from, ToContact: to, Now: s.now()})
 	if err != nil {
+		return 0, err
+	}
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+		return 0, err
+	}
+	if _, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: from}); err != nil && !store.IsNotFound(err) {
+		return 0, err
+	}
+	if err := moveContactChildren(ctx, q, events, ws, from, to, externalIDs); err != nil {
+		return 0, err
+	}
+	for _, row := range moved {
+		c := store.Conversation(row)
+		body, err := oneConversation(ctx, q, c)
+		if err != nil {
+			return 0, err
+		}
+		events.conversation(realtime.ConversationUpdated, c, body)
+	}
+	return len(moved), nil
+}
+
+func moveContactChildren(ctx context.Context, q *store.Queries, events *eventBatch, ws, from, to uuid.UUID, externalIDs bool) error {
+	if err := q.MoveContactNotes(ctx, store.MoveContactNotesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
 	if err := q.MoveContactMessages(ctx, store.MoveContactMessagesParams{WorkspaceID: ws, FromContact: &from, ToContact: &to}); err != nil {
@@ -479,13 +528,10 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 	if err := q.MoveContactPushDevices(ctx, store.MoveContactPushDevicesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
-	for _, row := range moved {
-		c := store.Conversation(row)
-		body, err := oneConversation(ctx, q, c)
-		if err != nil {
+	if externalIDs {
+		if err := q.MoveContactExternalIDs(ctx, store.MoveContactExternalIDsParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 			return err
 		}
-		events.conversation(realtime.ConversationUpdated, c, body)
 	}
 	if err := moveDiscussions(ctx, q, ws, from, to); err != nil {
 		return err
@@ -508,14 +554,7 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}
-	if err := q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
-		return err
-	}
-	if _, err := q.DeleteContact(ctx, store.DeleteContactParams{WorkspaceID: ws, ID: from}); err != nil {
-		return err
-	}
-	events.add(realtime.ContactDeleted, nil, nil, oas.ContactRef{Id: from})
-	return nil
+	return q.MoveSpamSenders(ctx, store.MoveSpamSendersParams{WorkspaceID: ws, FromContact: from, ToContact: to})
 }
 
 func (s *Server) clientContactBody(ctx context.Context, q *store.Queries, c contactRow, identified bool) (oas.ClientContact, error) {
@@ -718,6 +757,8 @@ func (s *Server) saveTypedDetails(ctx context.Context, cp contactPrincipal, name
 					return err
 				}
 				c, changed = contactRow(r), true
+			} else if err := q.KeepContactTypedName(ctx, store.KeepContactTypedNameParams{WorkspaceID: cp.workspaceID, ID: cp.contactID, Name: *name}); err != nil {
+				return err
 			}
 		}
 		if addr != nil {

@@ -495,7 +495,14 @@ not the product alias of #210.
   that shares or locks the inbox itself, as feedback does for its category, locks the contact before it, and a
   contact is locked before an external id is added to it. The first server feedback makes the inbox's API channel
   under an advisory lock per inbox and only shares the inbox row, which its external id already shares. Signing in
-  and merging contacts hold them `FOR NO KEY UPDATE`: a message being sent locks its conversation, then its author by foreign key.
+  and merging contacts hold them `FOR NO KEY UPDATE`, so a foreign key to them still passes.
+- Merging contacts (by a member or at sign-in) against what is written meanwhile: whatever a contact writes into a
+  conversation (a message, mail, a rating) locks the conversation and then updates its author, so it first takes the
+  contact's advisory lock shared, which a merge takes exclusively before any row (`LockSpamSender`). The merge moves the
+  contact's rows, then locks the contact `FOR UPDATE`, which waits for every insert whose foreign key names it and
+  refuses new ones, moves what came meanwhile in a second pass, and deletes the contact. A new table with a foreign key
+  to `contacts` whose rows a merge keeps is added to `moveContactChildren`. Marking a session as seen locks its
+  contact before the session.
 - The migration plans the numbers of existing conversations in `(created_at, id)` order under a short lock on
   `conversations` that also creates the trigger, then writes them in batches of 1,000.
 - `GET /v1/conversations?number=1234`, a `q` that is exactly `#1234` and `number` of MCP
@@ -1405,8 +1412,8 @@ their addresses only when someone opens the confirmation link Yuva mails to it a
 A name an anonymous visitor types (`PUT /client/v1/contact`, only when the channel's `pre_chat.name` is not `off`) is
 kept in `contacts.typed_name` (migration 00185) and becomes the contact's `name` only while that is empty or still
 equals it; any other change of the name empties `typed_name`, so a name a member or an identity token gave is not
-overwritten. When the visitor signs in to an existing contact, the visitor's name fills that contact's name only if
-it is empty and the token has none. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
+overwritten (typing exactly that name empties `typed_name` too). When the visitor signs in to an existing contact, the
+visitor's name fills that contact's name only if it is empty and the token has none, and stays a typed one if it was. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
 The link (`/email/confirm?token=…`, valid 24 hours, not sent for an address a contact already has)
 is limited (#185) to 3 rows per contact and hour and, taken all or nothing after the transaction
 commits when a mail is due, 3 a day per normalized address and caller network (IPv4 /24, IPv6 /48),
@@ -2116,8 +2123,8 @@ inline thread inside a product's own panel.
   e-mail address when nobody is available, a greeting, launcher overrides, and whether the widget may
   preview a new reply (`reply_preview`, on by default) and play a sound for it (`reply_sound`, off by
   default; both `false` to `app` channels; absent on an update keeps them, migration 00184), and what to ask
-  anonymous visitors for (`pre_chat` `{name, email, timing}`, each field `off`, `optional` or `required`, off by
-  default, asked before or after the first message; absent on an update keeps it, absent to clients when both are
+  anonymous visitors for (`pre_chat` `{name, email, timing}`: `name` and `email` each `off`, `optional` or `required`,
+  off by default, `timing` `before_first_message` or `after_first_message`; absent on an update keeps it, absent to clients when both are
   off and on `app` channels, migration 00185). `PUT /client/v1/contact` takes the name and address in one transaction;
   `required` is enforced by the widget only, so the server never refuses a message without them and older clients keep
   working. The channel's greeting and the inbox's `branding.greeting` each take `greeting_translations`, up to 50
