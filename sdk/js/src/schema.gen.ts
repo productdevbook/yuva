@@ -27671,7 +27671,7 @@ export interface components {
         };
         /**
          * @description The conversation's status, a feedback's progress or `split_at` changed. When a split moved
-         *     messages out of it, a `resync_required` frame follows.
+         *     messages out of it, a `resync_required` frame comes just before.
          */
         ClientConversationUpdatedEvent: {
             /** Format: int64 */

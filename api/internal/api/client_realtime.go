@@ -553,11 +553,11 @@ func (f *clientFilter) transform(ctx context.Context, e realtime.Event) ([]any, 
 			ratedAt, rating = &c.Rating.RatedAt, (*string)(&c.Rating.Rating)
 		}
 		st.CanRate, st.Rating = ratingState(ratingSince(f.inbox), string(c.Kind), string(c.Status), c.ClosedAt, ratedAt, rating, f.s.now())
-		frames := frame(st)
 		if split {
-			frames = append(frames, realtimeResync{Type: "resync_required"})
+			// First, so a client cut off in between does not resume past the split without reloading.
+			return append([]any{realtimeResync{Type: "resync_required"}}, frame(st)...), nil
 		}
-		return frames, nil
+		return frame(st), nil
 	case realtime.MessageCreated, realtime.MessageUpdated, realtime.MessageRedacted:
 		if !ownConv {
 			return nil, nil
