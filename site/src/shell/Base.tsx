@@ -4,8 +4,8 @@ import { prerenderRoutes, type JsonLdThing } from "hamur/app"
 import type { ReactNode } from "react"
 import { absolute, home, locales, ogLocale, type Locale } from "#app/lib/routes"
 import Document from "#app/shell/Document"
-import Footer from "#app/shell/Footer"
-import Header from "#app/shell/Header"
+import SiteFooter from "#app/site/SiteFooter"
+import SiteHeader from "#app/site/SiteHeader"
 
 interface Props {
   locale: Locale
@@ -91,11 +91,15 @@ export default function Base({
   return (
     <Document locale={locale}>
       <div className="overflow-x-clip">
-        <Header locale={locale} paths={paths} wide={wide} />
+        <div className="s">
+          <SiteHeader locale={locale} paths={paths} tone="solid" />
+        </div>
         <main id="main" className={clsx(!wide && "mx-auto max-w-6xl border-x border-rule")}>
           {children}
         </main>
-        <Footer locale={locale} paths={paths} wide={wide} />
+        <div className="s">
+          <SiteFooter locale={locale} />
+        </div>
       </div>
     </Document>
   )

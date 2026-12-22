@@ -1,44 +1,29 @@
-import { headerCopy } from "#app/copy/header"
-import { homeCopy } from "#app/copy/home"
-import { i18nFor } from "#app/i18n"
 import Base from "#app/shell/Base"
-import Footer from "#app/shell/Footer"
-import PageShell from "#app/shell/PageShell"
-import { quickStart } from "#app/lib/docs"
-import { absolute, home, links, VERSION, type Locale } from "#app/lib/routes"
-import { shots } from "#app/lib/shots"
-import Features from "#app/sections/Features"
-import Hero from "#app/sections/Hero"
-import Tour from "#app/sections/Tour"
-import TopLinks from "#app/ui/TopLinks"
-import type { NavRowGroup } from "#app/ui/NavRows"
+import { absolute, home, links, pricing, VERSION, type Locale } from "#app/lib/routes"
+import * as art from "#app/site/art"
+import { copyFor } from "#app/site/ctx"
+import EndStrip from "#app/site/EndStrip"
+import Faq from "#app/site/Faq"
+import { fill } from "#app/site/ctx"
+import AnalyticsSection from "#app/site/home/AnalyticsSection"
+import ChannelsSection from "#app/site/home/ChannelsSection"
+import EmailSection from "#app/site/home/EmailSection"
+import Hero from "#app/site/home/Hero"
+import McpSection from "#app/site/home/McpSection"
+import MigrationSection from "#app/site/home/MigrationSection"
+import NewsSection from "#app/site/home/NewsSection"
+import PagesSection from "#app/site/home/PagesSection"
+import ServerSection from "#app/site/home/ServerSection"
+import TeamSection from "#app/site/home/TeamSection"
+import More from "#app/site/More"
+import Plans from "#app/site/Plans"
+import SiteFooter from "#app/site/SiteFooter"
+import { site } from "#app/site/config"
+import "#app/styles/site/home.css"
 
-interface Props {
-  locale: Locale
-}
-
-export default function HomeView({ locale }: Props) {
-  const i18n = i18nFor(locale)
-  const c = homeCopy(i18n, quickStart(locale))
-  const h = headerCopy(i18n, locale)
-  const inPage = (url: string) => url.startsWith(`${home[locale]}#`)
-  const groups: NavRowGroup[] = h.groups
-    .map((g) => ({
-      key: g.id,
-      title: g.label,
-      items: g.items.filter((i) => !inPage(i.href)).map((i) => ({ label: i.title, href: i.href })),
-    }))
-    .filter((g) => g.items.length > 0)
-  const developers = c.features.items.find((f) => f.id === "developers")!
-  const selfHosting = c.features.items.find((f) => f.id === "self-hosting")!
-  const toc = [
-    { href: "#overview", label: c.toc.overview },
-    { href: "#channels", label: c.channels.title },
-    { href: "#parts", label: c.parts.title },
-    { href: "#developers", label: developers.title },
-    { href: "#self-hosting", label: selfHosting.title },
-  ]
-
+export default function HomeView({ locale }: { locale: Locale }) {
+  const ctx = copyFor(locale)
+  const { c, m } = ctx
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -55,31 +40,42 @@ export default function HomeView({ locale }: Props) {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
   ]
+  const faq = m.faq.items.map(([q, a], i) => [q, i === 4 ? fill(a, String(site.languages)) : a] as [string, string])
   return (
     <Base locale={locale} title={c.meta.title} description={c.meta.description} jsonLd={jsonLd} shell>
-      <PageShell locale={locale} paths={home} label={h.sections} groups={groups} toc={toc} current>
-        <div className="mb-6 hidden md:-mt-6 md:block">
-          <TopLinks locale={locale} paths={home}>
-            <span className="mx-1.5 h-[18px] w-px bg-rule" aria-hidden="true"></span>
-            <a
-              className="inline-flex h-8 items-center rounded-md px-3 text-sm font-medium text-ink-2 hover:bg-rule-soft hover:text-ink"
-              href={c.hero.logInHref}
-            >
-              {c.hero.logIn}
-            </a>
-            <a
-              className="inline-flex h-8 items-center rounded-md bg-brand px-3.5 text-sm font-medium text-white"
-              href={c.hero.signUpHref}
-            >
-              {c.hero.startFree}
-            </a>
-          </TopLinks>
-        </div>
-        <Hero t={c.hero} locale={locale} />
-        <Tour t={c.tour} shots={shots(locale)} locale={locale} />
-        <Features t={c} />
-        <Footer locale={locale} paths={home} inline />
-      </PageShell>
+      <div className="s s-home">
+        <main id="main">
+          <Hero ctx={ctx} locale={locale} />
+          <EmailSection ctx={ctx} locale={locale} />
+          <ChannelsSection ctx={ctx} locale={locale} />
+          <McpSection ctx={ctx} locale={locale} />
+          <NewsSection ctx={ctx} locale={locale} />
+          <AnalyticsSection ctx={ctx} locale={locale} />
+          <MigrationSection ctx={ctx} locale={locale} />
+          <PagesSection ctx={ctx} locale={locale} />
+          <TeamSection ctx={ctx} />
+          <ServerSection ctx={ctx} locale={locale} />
+          <section className="sec wall green" id="plans">
+            <div className="wrap">
+              <h2 className="h2">{m.plans.title}</h2>
+              <p className="lead" style={{ marginTop: 18 }}>
+                {m.plans.lead}
+              </p>
+              <Plans ctx={ctx} band={art.stampsBand} />
+              <p style={{ marginTop: 40 }}>
+                <More href={pricing[locale]} style={{ fontSize: 18 }}>
+                  {m.plans.compare}
+                </More>
+              </p>
+            </div>
+          </section>
+          <section className="sec">
+            <Faq className="wrap" title={m.faq.title} items={faq} />
+          </section>
+          <EndStrip locale={locale} title={m.end.title} lead={m.end.lead} />
+        </main>
+        <SiteFooter locale={locale} />
+      </div>
     </Base>
   )
 }
