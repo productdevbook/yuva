@@ -207,9 +207,17 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UpdateCannedReply": {oas.CannedRepliesWrite},
 	"DeleteCannedReply": {oas.CannedRepliesWrite},
 
+	"CreateCannedReplyFile":   {oas.CannedRepliesWrite},
+	"DownloadCannedReplyFile": {oas.CannedRepliesWrite},
+	"DeleteCannedReplyFile":   {oas.CannedRepliesWrite},
+
 	"CreateMacro": nil,
 	"UpdateMacro": nil,
 	"DeleteMacro": nil,
+
+	"CreateMacroFile":   nil,
+	"DownloadMacroFile": nil,
+	"DeleteMacroFile":   nil,
 
 	"ListViews":    nil,
 	"GetView":      nil,

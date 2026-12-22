@@ -54,6 +54,13 @@ type upload struct {
 	size        int64
 	contentID   *string
 	file        *os.File
+	saved       *savedSource
+}
+
+// savedSource is the saved file an upload copies instead of a spooled one.
+type savedSource struct {
+	id  uuid.UUID
+	key string
 }
 
 type messageInput struct {
@@ -70,6 +77,7 @@ type messageInput struct {
 	articles  []uuid.UUID
 	extra     map[string]string
 	files     []*upload
+	saved     []uuid.UUID
 	macroID   *uuid.UUID
 	then      *oas.ConversationUpdate
 	to        copyList
@@ -82,10 +90,13 @@ type messageInput struct {
 	locale    *string
 }
 
-var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale"}
+var memberFormFields = []string{"kind", "direction", "body", "html", "client_id", "draft", "signature", "mentions", "article_ids", "macro_id", "then", "to", "cc", "bcc", "from_address", "format", "send_at", "design_id", "design_locale", "saved_file_ids"}
 
 func (in *messageInput) close() {
 	for _, f := range in.files {
+		if f == nil || f.file == nil {
+			continue
+		}
 		f.file.Close()
 		os.Remove(f.file.Name())
 	}
@@ -153,6 +164,14 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 			return errValidation("a message carries at most 3 articles")
 		}
 	}
+	if len(in.saved) > maxSavedFiles {
+		return errValidation("saved_file_ids holds at most 10 files")
+	}
+	dup := map[uuid.UUID]bool{}
+	in.saved = slices.DeleteFunc(slices.Clone(in.saved), func(id uuid.UUID) bool { d := dup[id]; dup[id] = true; return d })
+	if len(in.files)+len(in.saved) > maxAttachmentsPerMessage {
+		return errTooManyAttachments
+	}
 	if len([]rune(in.body)) > maxMessageBodyRunes {
 		return errValidation("body must be at most 65536 characters")
 	}
@@ -194,7 +213,7 @@ func (s *Server) validateMessage(p principal, in *messageInput) error {
 	if len(in.cc.addrs) > maxCopies || len(in.bcc.addrs) > maxCopies {
 		return errValidation("cc and bcc can name at most 50 addresses each")
 	}
-	if strings.TrimSpace(in.body) == "" && len(in.files) == 0 && len(in.articles) == 0 {
+	if strings.TrimSpace(in.body) == "" && len(in.files) == 0 && len(in.saved) == 0 && len(in.articles) == 0 {
 		return errValidation("body is required unless files or articles are attached")
 	}
 	if in.locale != nil && in.designID == nil {
@@ -386,6 +405,13 @@ func (s *Server) readMultipart(r *multipart.Reader, workspaceID uuid.UUID, field
 				return nil, errValidation("article_ids must be article ids")
 			}
 			in.articles = append(in.articles, id)
+		case "saved_file_ids":
+			id, err := uuid.Parse(strings.TrimSpace(v))
+			if err != nil {
+				in.close()
+				return nil, errValidation("saved_file_ids must be saved file ids")
+			}
+			in.saved = append(in.saved, id)
 		case "subject":
 			in.subject = &v
 		case "format":
@@ -626,6 +652,56 @@ func (s *Server) ListMessages(ctx context.Context, req oas.ListMessagesRequestOb
 	return out, nil
 }
 
+// addAttachments writes the rows of a message's stored files and returns their size together.
+func addAttachments(ctx context.Context, q *store.Queries, c store.Conversation, messageID uuid.UUID, files []*upload, now time.Time) ([]store.Attachment, int64, error) {
+	var (
+		atts  []store.Attachment
+		total int64
+	)
+	for _, f := range files {
+		a, err := q.CreateAttachment(ctx, store.CreateAttachmentParams{
+			ID: f.id, WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: messageID, StorageKey: f.key,
+			Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, ContentID: f.contentID, Inline: f.contentID != nil, CreatedAt: now,
+		})
+		if err != nil {
+			return nil, 0, err
+		}
+		atts = append(atts, a)
+		total += f.size
+	}
+	return atts, total, nil
+}
+
+type messageRepeat struct {
+	msg     messageRow
+	atts    []store.Attachment
+	summary *store.ListMessageEmailsRow
+}
+
+func (m messageRepeat) body() oas.Message {
+	return withBcc(withEmail(messageBody(m.msg, m.atts), m.summary), m.summary)
+}
+
+// repeatedMessage is the message stored earlier with this client_id, or nil.
+func repeatedMessage(ctx context.Context, q *store.Queries, p principal, conversationID uuid.UUID, clientID *string) (*messageRepeat, error) {
+	prev, err := q.GetMessageByClientID(ctx, store.GetMessageByClientIDParams{WorkspaceID: p.workspaceID, ConversationID: conversationID, ClientID: clientID, ViewerMemberID: p.memberRef()})
+	if store.IsNotFound(err) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	atts, err := messageAttachments(ctx, q, p.workspaceID, []uuid.UUID{prev.ID})
+	if err != nil {
+		return nil, err
+	}
+	emails, err := emailSummaries(ctx, q, p.workspaceID, []uuid.UUID{prev.ID})
+	if err != nil {
+		return nil, err
+	}
+	return &messageRepeat{msg: messageRow(prev), atts: atts[prev.ID], summary: emails[prev.ID]}, nil
+}
+
 func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequestObject) (oas.CreateMessageResponseObject, error) {
 	p := principalFrom(ctx)
 	conv, err := visibleConversation(ctx, s.st.Queries, p, req.ConversationId, false)
@@ -648,6 +724,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		if b.ArticleIds != nil {
 			in.articles = *b.ArticleIds
+		}
+		if b.SavedFileIds != nil {
+			in.saved = *b.SavedFileIds
 		}
 		in.macroID, in.then = b.MacroId, b.Then
 		in.to, in.cc, in.bcc = copiesOf(b.To), copiesOf(b.Cc), copiesOf(b.Bcc)
@@ -672,6 +751,19 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 	}
 	defer in.close()
 	if err := s.validateMessage(p, in); err != nil {
+		return nil, err
+	}
+	if len(in.saved) > 0 && in.clientID != nil {
+		// Before the files: a repeat answers the stored message also after one of them was removed.
+		prev, err := repeatedMessage(ctx, s.st.Queries, p, conv.ID, in.clientID)
+		if err != nil {
+			return nil, err
+		}
+		if prev != nil {
+			return oas.CreateMessage200JSONResponse(prev.body()), nil
+		}
+	}
+	if err := s.addSavedFiles(ctx, p, conv, in); err != nil {
 		return nil, err
 	}
 	if isMarkdown(in.format) || in.kind == string(oas.MessageKindMessage) && in.direction == string(oas.Out) && len(in.files) > 0 {
@@ -704,13 +796,9 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			return nil, err
 		}
 	}
-	var stored []string
-	for _, f := range in.files {
-		if err := s.objects.Put(ctx, f.key, f.file, f.size, f.contentType); err != nil {
-			s.deleteObjects(ctx, stored)
-			return nil, err
-		}
-		stored = append(stored, f.key)
+	stored, err := s.putUploads(ctx, in)
+	if err != nil {
+		return nil, err
 	}
 	var (
 		msg     messageRow
@@ -735,20 +823,13 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 		}
 		inbox = c.InboxID
 		if in.clientID != nil {
-			prev, err := q.GetMessageByClientID(ctx, store.GetMessageByClientIDParams{WorkspaceID: p.workspaceID, ConversationID: c.ID, ClientID: in.clientID, ViewerMemberID: p.memberRef()})
-			if err == nil {
-				msg, created = messageRow(prev), false
-				m, err := messageAttachments(ctx, q, p.workspaceID, []uuid.UUID{prev.ID})
-				atts = m[prev.ID]
-				if err != nil {
-					return err
-				}
-				em, err := emailSummaries(ctx, q, p.workspaceID, []uuid.UUID{prev.ID})
-				summary = em[prev.ID]
+			prev, err := repeatedMessage(ctx, q, p, c.ID, in.clientID)
+			if err != nil {
 				return err
 			}
-			if !store.IsNotFound(err) {
-				return err
+			if prev != nil {
+				msg, atts, summary, created = prev.msg, prev.atts, prev.summary, false
+				return nil
 			}
 			if in.clientID, err = freeClientID(ctx, q, p.workspaceID, c.ID, in.clientID); err != nil {
 				return err
@@ -863,16 +944,8 @@ func (s *Server) CreateMessage(ctx context.Context, req oas.CreateMessageRequest
 			}
 		}
 		var total int64
-		for _, f := range in.files {
-			a, err := q.CreateAttachment(ctx, store.CreateAttachmentParams{
-				ID: f.id, WorkspaceID: p.workspaceID, ConversationID: c.ID, MessageID: msg.ID, StorageKey: f.key,
-				Filename: f.filename, ContentType: f.contentType, SizeBytes: f.size, ContentID: f.contentID, Inline: f.contentID != nil, CreatedAt: now,
-			})
-			if err != nil {
-				return err
-			}
-			atts = append(atts, a)
-			total += f.size
+		if atts, total, err = addAttachments(ctx, q, c, msg.ID, in.files, now); err != nil {
+			return err
 		}
 		if in.draft {
 			if in.sendAt != nil {

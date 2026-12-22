@@ -11218,8 +11218,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -13647,8 +13647,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14389,7 +14389,10 @@ type BusinessHoursInterval struct {
 type CannedReply struct {
 	Body      string    `json:"body"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -14397,7 +14400,7 @@ type CannedReply struct {
 	// not see. Deleting an inbox takes its id out, and deletes an item offered only there.
 	InboxIds ScopedInboxIds `json:"inbox_ids"`
 
-	// SavedBy Who last set its text; absent for replies last saved before this was recorded, which
+	// SavedBy Who last set its text or changed its files; absent for replies last saved before this was recorded, which
 	// automation rules send only while `bots_may_send` is on.
 	SavedBy *AutomationRuleAuthor `json:"saved_by,omitempty"`
 
@@ -14550,8 +14553,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19644,8 +19647,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -20074,8 +20077,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21511,8 +21514,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -23429,7 +23432,10 @@ type Macro struct {
 	// Body The reply text that fills the composer; absent for a macro of actions only.
 	Body      *string   `json:"body,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
-	Id        uuid.UUID `json:"id"`
+
+	// Files The files it holds, in the order they were added.
+	Files SavedFiles `json:"files"`
+	Id    uuid.UUID  `json:"id"`
 
 	// InboxIds The inboxes it is offered in; `[]` means every inbox. Each must be an inbox the caller sees
 	// (`400 validation_failed` otherwise). A caller limited to some inboxes reads only the ids it
@@ -24282,6 +24288,10 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
+	// see `createMessage`.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+
 	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -24336,7 +24346,10 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
-	SendAt   *time.Time   `json:"send_at,omitempty"`
+
+	// SavedFileIds Repeat the field once per saved file id.
+	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
+	SendAt       *time.Time   `json:"send_at,omitempty"`
 
 	// Signature `false` sends an e-mailed reply without the author's signature; see `MessageCreate`.
 	Signature *bool `json:"signature,omitempty"`
@@ -25272,8 +25285,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26648,8 +26661,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-	// the key needs it.
+	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -27521,6 +27534,24 @@ type RoadmapSuggestions string
 
 // Role defines model for Role.
 type Role string
+
+// SavedFile A file a canned reply or macro holds.
+type SavedFile struct {
+	ContentType string `json:"content_type"`
+	Filename    string `json:"filename"`
+
+	// Id Send it with `saved_file_ids` on `createMessage`.
+	Id        uuid.UUID `json:"id"`
+	SizeBytes int64     `json:"size_bytes"`
+}
+
+// SavedFileUpload defines model for SavedFileUpload.
+type SavedFileUpload struct {
+	File openapi_types.File `json:"file"`
+}
+
+// SavedFiles The files it holds, in the order they were added.
+type SavedFiles = []SavedFile
 
 // SavedView defines model for SavedView.
 type SavedView struct {
@@ -31304,6 +31335,9 @@ type ReportTo = openapi_types.Date
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
 
+// SavedFileId defines model for SavedFileId.
+type SavedFileId = uuid.UUID
+
 // Search defines model for Search.
 type Search = string
 
@@ -32444,6 +32478,30 @@ type DeleteCannedReplyParams struct {
 
 // UpdateCannedReplyParams defines parameters for UpdateCannedReply.
 type UpdateCannedReplyParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateCannedReplyFileParams defines parameters for CreateCannedReplyFile.
+type CreateCannedReplyFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteCannedReplyFileParams defines parameters for DeleteCannedReplyFile.
+type DeleteCannedReplyFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadCannedReplyFileParams defines parameters for DownloadCannedReplyFile.
+type DownloadCannedReplyFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -34888,6 +34946,30 @@ type UpdateMacroParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// CreateMacroFileParams defines parameters for CreateMacroFile.
+type CreateMacroFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMacroFileParams defines parameters for DeleteMacroFile.
+type DeleteMacroFileParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadMacroFileParams defines parameters for DownloadMacroFile.
+type DownloadMacroFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // PreviewMacroParams defines parameters for PreviewMacro.
 type PreviewMacroParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -37269,6 +37351,9 @@ type CreateCannedReplyJSONRequestBody = CannedReplyCreate
 // UpdateCannedReplyJSONRequestBody defines body for UpdateCannedReply for application/json ContentType.
 type UpdateCannedReplyJSONRequestBody = CannedReplyUpdate
 
+// CreateCannedReplyFileMultipartRequestBody defines body for CreateCannedReplyFile for multipart/form-data ContentType.
+type CreateCannedReplyFileMultipartRequestBody = SavedFileUpload
+
 // CreateChangelogJSONRequestBody defines body for CreateChangelog for application/json ContentType.
 type CreateChangelogJSONRequestBody = ChangelogCreate
 
@@ -37577,6 +37662,9 @@ type CreateMacroJSONRequestBody = MacroCreate
 
 // UpdateMacroJSONRequestBody defines body for UpdateMacro for application/json ContentType.
 type UpdateMacroJSONRequestBody = MacroUpdate
+
+// CreateMacroFileMultipartRequestBody defines body for CreateMacroFile for multipart/form-data ContentType.
+type CreateMacroFileMultipartRequestBody = SavedFileUpload
 
 // PreviewMacroJSONRequestBody defines body for PreviewMacro for application/json ContentType.
 type PreviewMacroJSONRequestBody = MacroPreviewRequest
@@ -46267,6 +46355,50 @@ type ClientInterface interface {
 	// Corresponds with PATCH /v1/canned-replies/{cannedReplyId} (the `UpdateCannedReply` operationId).
 	UpdateCannedReply(ctx context.Context, cannedReplyId CannedReplyId, params *UpdateCannedReplyParams, body UpdateCannedReplyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateCannedReplyFileWithBody Add a file to a canned reply
+	//
+	// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+	// automation rule's reply copy it onto the message. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+	CreateCannedReplyFileWithBody(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteCannedReplyFile Remove a file from a canned reply
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Permissions as for adding one.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+	DeleteCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadCannedReplyFile Download a file of a canned reply
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Owners, admins and API keys.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+	DownloadCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListChangelogs List changelogs
 	//
 	// The changelogs of the inboxes the caller can see, oldest first.
@@ -48768,6 +48900,11 @@ type ClientInterface interface {
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
@@ -48948,6 +49085,11 @@ type ClientInterface interface {
 	// `application/octet-stream` gets the type detected from its content. In an e-mail
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -52418,6 +52560,44 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 	UpdateMacro(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateMacroFileWithBody Add a file to a macro
+	//
+	// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+	// onto the message; `macro_id` alone sends no file. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files updates `updated_at`.
+	//
+	// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+	CreateMacroFileWithBody(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteMacroFile Remove a file from a macro
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files updates `updated_at`.
+	//
+	// Permissions as for adding one.
+	//
+	// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+	DeleteMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DownloadMacroFile Download a file of a macro
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Same permissions as editing the macro.
+	//
+	// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+	DownloadMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PreviewMacroWithBody Preview a macro on a conversation
 	//
@@ -63024,6 +63204,80 @@ func (c *Client) UpdateCannedReply(ctx context.Context, cannedReplyId CannedRepl
 	return c.Client.Do(req)
 }
 
+// CreateCannedReplyFileWithBody Add a file to a canned reply
+//
+// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+// automation rule's reply copy it onto the message. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Scope: `canned_replies:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+func (c *Client) CreateCannedReplyFileWithBody(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCannedReplyFileRequestWithBody(c.Server, cannedReplyId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteCannedReplyFile Remove a file from a canned reply
+//
+// Messages already sent with the file keep their copies. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Permissions as for adding one.
+//
+// Scope: `canned_replies:write`.
+//
+// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+func (c *Client) DeleteCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCannedReplyFileRequest(c.Server, cannedReplyId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadCannedReplyFile Download a file of a canned reply
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Owners, admins and API keys.
+//
+// Scope: `canned_replies:write`.
+//
+// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+func (c *Client) DownloadCannedReplyFile(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadCannedReplyFileRequest(c.Server, cannedReplyId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListChangelogs List changelogs
 //
 // The changelogs of the inboxes the caller can see, oldest first.
@@ -66885,6 +67139,11 @@ func (c *Client) ListMessages(ctx context.Context, conversationId ConversationId
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+//
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
@@ -67075,6 +67334,11 @@ func (c *Client) CreateMessageWithBody(ctx context.Context, conversationId Conve
 // `application/octet-stream` gets the type detected from its content. In an e-mail
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+//
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -72726,6 +72990,74 @@ func (c *Client) UpdateMacroWithBody(ctx context.Context, macroId MacroId, param
 // Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 func (c *Client) UpdateMacro(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateMacroRequest(c.Server, macroId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateMacroFileWithBody Add a file to a macro
+//
+// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+// onto the message; `macro_id` alone sends no file. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files updates `updated_at`.
+//
+// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+func (c *Client) CreateMacroFileWithBody(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateMacroFileRequestWithBody(c.Server, macroId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteMacroFile Remove a file from a macro
+//
+// Messages already sent with the file keep their copies. A change of
+// the files updates `updated_at`.
+//
+// Permissions as for adding one.
+//
+// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+func (c *Client) DeleteMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteMacroFileRequest(c.Server, macroId, savedFileId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DownloadMacroFile Download a file of a macro
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Same permissions as editing the macro.
+//
+// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+func (c *Client) DownloadMacroFile(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDownloadMacroFileRequest(c.Server, macroId, savedFileId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -90012,6 +90344,207 @@ func NewUpdateCannedReplyRequestWithBody(server string, cannedReplyId CannedRepl
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateCannedReplyFileRequestWithBody constructs an http.Request for the CreateCannedReplyFile method, with any body, and a specified content type
+func NewCreateCannedReplyFileRequestWithBody(server string, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteCannedReplyFileRequest constructs an http.Request for the DeleteCannedReplyFile method
+func NewDeleteCannedReplyFileRequest(server string, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadCannedReplyFileRequest constructs an http.Request for the DownloadCannedReplyFile method
+func NewDownloadCannedReplyFileRequest(server string, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "cannedReplyId", cannedReplyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/canned-replies/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -107994,6 +108527,207 @@ func NewUpdateMacroRequestWithBody(server string, macroId MacroId, params *Updat
 	return req, nil
 }
 
+// NewCreateMacroFileRequestWithBody constructs an http.Request for the CreateMacroFile method, with any body, and a specified content type
+func NewCreateMacroFileRequestWithBody(server string, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteMacroFileRequest constructs an http.Request for the DeleteMacroFile method
+func NewDeleteMacroFileRequest(server string, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDownloadMacroFileRequest constructs an http.Request for the DownloadMacroFile method
+func NewDownloadMacroFileRequest(server string, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "macroId", macroId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "savedFileId", savedFileId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/macros/%s/files/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.WorkspaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspace_id", *params.WorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewPreviewMacroRequest calls the generic PreviewMacro builder with application/json body
 func NewPreviewMacroRequest(server string, macroId MacroId, params *PreviewMacroParams, body PreviewMacroJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -124625,6 +125359,54 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /v1/canned-replies/{cannedReplyId} (the `UpdateCannedReply` operationId).
 	UpdateCannedReplyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *UpdateCannedReplyParams, body UpdateCannedReplyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCannedReplyResponse, error)
 
+	// CreateCannedReplyFileWithBodyWithResponse Add a file to a canned reply
+	//
+	// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+	// automation rule's reply copy it onto the message. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+	CreateCannedReplyFileWithBodyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCannedReplyFileResponse, error)
+
+	// DeleteCannedReplyFileWithResponse Remove a file from a canned reply
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files counts as saving the reply (`saved_by`).
+	//
+	// Permissions as for adding one.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+	DeleteCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DeleteCannedReplyFileResponse, error)
+
+	// DownloadCannedReplyFileWithResponse Download a file of a canned reply
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Owners, admins and API keys.
+	//
+	// Scope: `canned_replies:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+	DownloadCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DownloadCannedReplyFileResponse, error)
+
 	// ListChangelogsWithResponse List changelogs
 	//
 	// The changelogs of the inboxes the caller can see, oldest first.
@@ -127246,6 +128028,11 @@ type ClientWithResponsesInterface interface {
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
 	//
@@ -127426,6 +128213,11 @@ type ClientWithResponsesInterface interface {
 	// `application/octet-stream` gets the type detected from its content. In an e-mail
 	// conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 	// together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+	//
+	// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+	// message, after the `files`, under the same limits and at most 10 together, so later changes
+	// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+	// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 	//
 	// A repeated `client_id` in the same conversation returns the stored message with `200`
 	// instead of writing it again.
@@ -131094,6 +131886,48 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/macros/{macroId} (the `UpdateMacro` operationId).
 	UpdateMacroWithResponse(ctx context.Context, macroId MacroId, params *UpdateMacroParams, body UpdateMacroJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMacroResponse, error)
+
+	// CreateMacroFileWithBodyWithResponse Add a file to a macro
+	//
+	// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+	// onto the message; `macro_id` alone sends no file. It holds at most 10
+	// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+	// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+	// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+	// the files updates `updated_at`.
+	//
+	// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+	// (`403 bot_sending_disabled`).
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+	CreateMacroFileWithBodyWithResponse(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMacroFileResponse, error)
+
+	// DeleteMacroFileWithResponse Remove a file from a macro
+	//
+	// Messages already sent with the file keep their copies. A change of
+	// the files updates `updated_at`.
+	//
+	// Permissions as for adding one.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+	DeleteMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*DeleteMacroFileResponse, error)
+
+	// DownloadMacroFileWithResponse Download a file of a macro
+	//
+	// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+	// so the workspace can also be named with the `workspace_id` query parameter instead of
+	// `Yuva-Workspace`.
+	//
+	// Same permissions as editing the macro.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+	DownloadMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*DownloadMacroFileResponse, error)
 
 	// PreviewMacroWithBodyWithResponse Preview a macro on a conversation
 	//
@@ -147124,6 +147958,221 @@ func (r UpdateCannedReplyResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateCannedReplyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedFile
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
+	ApplicationproblemJSON415 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateCannedReplyFileResponse) GetJSON201() *SavedFile {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
+func (r CreateCannedReplyFileResponse) GetApplicationproblemJSON415() *Problem {
+	return r.ApplicationproblemJSON415
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateCannedReplyFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteCannedReplyFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadCannedReplyFileResponse200Headers the declared response headers of an HTTP 200 response for DownloadCannedReplyFile
+type DownloadCannedReplyFileResponse200Headers struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadCannedReplyFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadCannedReplyFileResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadCannedReplyFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadCannedReplyFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadCannedReplyFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadCannedReplyFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadCannedReplyFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -165016,6 +166065,221 @@ func (r UpdateMacroResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateMacroResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedFile
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON415 the response for an HTTP 415 `application/problem+json` response
+	ApplicationproblemJSON415 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateMacroFileResponse) GetJSON201() *SavedFile {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON415 returns the response for an HTTP 415 `application/problem+json` response
+func (r CreateMacroFileResponse) GetApplicationproblemJSON415() *Problem {
+	return r.ApplicationproblemJSON415
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateMacroFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteMacroFileResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// DownloadMacroFileResponse200Headers the declared response headers of an HTTP 200 response for DownloadMacroFile
+type DownloadMacroFileResponse200Headers struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadMacroFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *DownloadMacroFileResponse200Headers
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DownloadMacroFileResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DownloadMacroFileResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DownloadMacroFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DownloadMacroFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DownloadMacroFileResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -184202,6 +185466,72 @@ func (c *ClientWithResponses) UpdateCannedReplyWithResponse(ctx context.Context,
 	return ParseUpdateCannedReplyResponse(rsp)
 }
 
+// CreateCannedReplyFileWithBodyWithResponse Add a file to a canned reply
+//
+// Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+// automation rule's reply copy it onto the message. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Owners, admins and API keys. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Scope: `canned_replies:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/canned-replies/{cannedReplyId}/files (the `CreateCannedReplyFile` operationId).
+func (c *ClientWithResponses) CreateCannedReplyFileWithBodyWithResponse(ctx context.Context, cannedReplyId CannedReplyId, params *CreateCannedReplyFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCannedReplyFileResponse, error) {
+	rsp, err := c.CreateCannedReplyFileWithBody(ctx, cannedReplyId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateCannedReplyFileResponse(rsp)
+}
+
+// DeleteCannedReplyFileWithResponse Remove a file from a canned reply
+//
+// Messages already sent with the file keep their copies. A change of
+// the files counts as saving the reply (`saved_by`).
+//
+// Permissions as for adding one.
+//
+// Scope: `canned_replies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DeleteCannedReplyFile` operationId).
+func (c *ClientWithResponses) DeleteCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DeleteCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DeleteCannedReplyFileResponse, error) {
+	rsp, err := c.DeleteCannedReplyFile(ctx, cannedReplyId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCannedReplyFileResponse(rsp)
+}
+
+// DownloadCannedReplyFileWithResponse Download a file of a canned reply
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Owners, admins and API keys.
+//
+// Scope: `canned_replies:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/canned-replies/{cannedReplyId}/files/{savedFileId} (the `DownloadCannedReplyFile` operationId).
+func (c *ClientWithResponses) DownloadCannedReplyFileWithResponse(ctx context.Context, cannedReplyId CannedReplyId, savedFileId SavedFileId, params *DownloadCannedReplyFileParams, reqEditors ...RequestEditorFn) (*DownloadCannedReplyFileResponse, error) {
+	rsp, err := c.DownloadCannedReplyFile(ctx, cannedReplyId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadCannedReplyFileResponse(rsp)
+}
+
 // ListChangelogsWithResponse List changelogs
 //
 // The changelogs of the inboxes the caller can see, oldest first.
@@ -187639,6 +188969,11 @@ func (c *ClientWithResponses) ListMessagesWithResponse(ctx context.Context, conv
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 //
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+//
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
 //
@@ -187825,6 +189160,11 @@ func (c *ClientWithResponses) CreateMessageWithBodyWithResponse(ctx context.Cont
 // `application/octet-stream` gets the type detected from its content. In an e-mail
 // conversation the files of an outgoing message, drafts included, may be at most 20 MiB
 // together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
+//
+// `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+// message, after the `files`, under the same limits and at most 10 together, so later changes
+// of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+// macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
 //
 // A repeated `client_id` in the same conversation returns the stored message with `200`
 // instead of writing it again.
@@ -192806,6 +194146,66 @@ func (c *ClientWithResponses) UpdateMacroWithResponse(ctx context.Context, macro
 		return nil, err
 	}
 	return ParseUpdateMacroResponse(rsp)
+}
+
+// CreateMacroFileWithBodyWithResponse Add a file to a macro
+//
+// Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+// onto the message; `macro_id` alone sends no file. It holds at most 10
+// (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+// `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+// does not match the declared type with 415 `attachment_type_mismatch`. A change of
+// the files updates `updated_at`.
+//
+// Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+// (`403 bot_sending_disabled`).
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/macros/{macroId}/files (the `CreateMacroFile` operationId).
+func (c *ClientWithResponses) CreateMacroFileWithBodyWithResponse(ctx context.Context, macroId MacroId, params *CreateMacroFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMacroFileResponse, error) {
+	rsp, err := c.CreateMacroFileWithBody(ctx, macroId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateMacroFileResponse(rsp)
+}
+
+// DeleteMacroFileWithResponse Remove a file from a macro
+//
+// Messages already sent with the file keep their copies. A change of
+// the files updates `updated_at`.
+//
+// Permissions as for adding one.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/macros/{macroId}/files/{savedFileId} (the `DeleteMacroFile` operationId).
+func (c *ClientWithResponses) DeleteMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DeleteMacroFileParams, reqEditors ...RequestEditorFn) (*DeleteMacroFileResponse, error) {
+	rsp, err := c.DeleteMacroFile(ctx, macroId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteMacroFileResponse(rsp)
+}
+
+// DownloadMacroFileWithResponse Download a file of a macro
+//
+// Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+// so the workspace can also be named with the `workspace_id` query parameter instead of
+// `Yuva-Workspace`.
+//
+// Same permissions as editing the macro.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/macros/{macroId}/files/{savedFileId} (the `DownloadMacroFile` operationId).
+func (c *ClientWithResponses) DownloadMacroFileWithResponse(ctx context.Context, macroId MacroId, savedFileId SavedFileId, params *DownloadMacroFileParams, reqEditors ...RequestEditorFn) (*DownloadMacroFileResponse, error) {
+	rsp, err := c.DownloadMacroFile(ctx, macroId, savedFileId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDownloadMacroFileResponse(rsp)
 }
 
 // PreviewMacroWithBodyWithResponse Preview a macro on a conversation
@@ -208116,6 +209516,191 @@ func ParseUpdateCannedReplyResponse(rsp *http.Response) (*UpdateCannedReplyRespo
 	return response, nil
 }
 
+// ParseCreateCannedReplyFileResponse parses an HTTP response from a CreateCannedReplyFileWithResponse call
+func ParseCreateCannedReplyFileResponse(rsp *http.Response) (*CreateCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedFile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON415 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteCannedReplyFileResponse parses an HTTP response from a DeleteCannedReplyFileWithResponse call
+func ParseDeleteCannedReplyFileResponse(rsp *http.Response) (*DeleteCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadCannedReplyFileResponse parses an HTTP response from a DownloadCannedReplyFileWithResponse call
+func ParseDownloadCannedReplyFileResponse(rsp *http.Response) (*DownloadCannedReplyFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadCannedReplyFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadCannedReplyFileResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseListChangelogsResponse parses an HTTP response from a ListChangelogsWithResponse call
 func ParseListChangelogsResponse(rsp *http.Response) (*ListChangelogsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -222292,6 +223877,191 @@ func ParseUpdateMacroResponse(rsp *http.Response) (*UpdateMacroResponse, error) 
 		}
 		response.ApplicationproblemJSON409 = &dest
 
+	}
+
+	return response, nil
+}
+
+// ParseCreateMacroFileResponse parses an HTTP response from a CreateMacroFileWithResponse call
+func ParseCreateMacroFileResponse(rsp *http.Response) (*CreateMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedFile
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 415:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON415 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteMacroFileResponse parses an HTTP response from a DeleteMacroFileWithResponse call
+func ParseDeleteMacroFileResponse(rsp *http.Response) (*DeleteMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDownloadMacroFileResponse parses an HTTP response from a DownloadMacroFileWithResponse call
+func ParseDownloadMacroFileResponse(rsp *http.Response) (*DownloadMacroFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DownloadMacroFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers DownloadMacroFileResponse200Headers
+		if values := rsp.Header.Values("Content-Disposition"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Content-Disposition", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.ContentDisposition = &value
+		}
+		if values := rsp.Header.Values("X-Content-Type-Options"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Content-Type-Options", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XContentTypeOptions = &value
+		}
+		response.Headers200 = &headers
 	}
 
 	return response, nil

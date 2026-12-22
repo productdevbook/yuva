@@ -4977,6 +4977,11 @@ export interface paths {
          *     conversation the files of an outgoing message, drafts included, may be at most 20 MiB
          *     together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
          *
+         *     `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+         *     message, after the `files`, under the same limits and at most 10 together, so later changes
+         *     of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+         *     macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+         *
          *     A repeated `client_id` in the same conversation returns the stored message with `200`
          *     instead of writing it again.
          *
@@ -6044,6 +6049,71 @@ export interface paths {
         patch: operations["updateCannedReply"];
         trace?: never;
     };
+    "/v1/canned-replies/{cannedReplyId}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a file to a canned reply
+         * @description Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+         *     automation rule's reply copy it onto the message. It holds at most 10
+         *     (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+         *     `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+         *     does not match the declared type with 415 `attachment_type_mismatch`. A change of
+         *     the files counts as saving the reply (`saved_by`).
+         *
+         *     Owners, admins and API keys. A connection approved to write drafts only cannot change files
+         *     (`403 bot_sending_disabled`).
+         *
+         *     Scope: `canned_replies:write`.
+         */
+        post: operations["createCannedReplyFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/canned-replies/{cannedReplyId}/files/{savedFileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a file of a canned reply
+         * @description Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+         *     so the workspace can also be named with the `workspace_id` query parameter instead of
+         *     `Yuva-Workspace`.
+         *
+         *     Owners, admins and API keys.
+         *
+         *     Scope: `canned_replies:write`.
+         */
+        get: operations["downloadCannedReplyFile"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove a file from a canned reply
+         * @description Messages already sent with the file keep their copies. A change of
+         *     the files counts as saving the reply (`saved_by`).
+         *
+         *     Permissions as for adding one.
+         *
+         *     Scope: `canned_replies:write`.
+         */
+        delete: operations["deleteCannedReplyFile"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/macros": {
         parameters: {
             query?: never;
@@ -6109,6 +6179,65 @@ export interface paths {
          *     macro instead.
          */
         patch: operations["updateMacro"];
+        trace?: never;
+    };
+    "/v1/macros/{macroId}/files": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add a file to a macro
+         * @description Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+         *     onto the message; `macro_id` alone sends no file. It holds at most 10
+         *     (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+         *     `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+         *     does not match the declared type with 415 `attachment_type_mismatch`. A change of
+         *     the files updates `updated_at`.
+         *
+         *     Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+         *     (`403 bot_sending_disabled`).
+         */
+        post: operations["createMacroFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/macros/{macroId}/files/{savedFileId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download a file of a macro
+         * @description Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+         *     so the workspace can also be named with the `workspace_id` query parameter instead of
+         *     `Yuva-Workspace`.
+         *
+         *     Same permissions as editing the macro.
+         */
+        get: operations["downloadMacroFile"];
+        put?: never;
+        post?: never;
+        /**
+         * Remove a file from a macro
+         * @description Messages already sent with the file keep their copies. A change of
+         *     the files updates `updated_at`.
+         *
+         *     Permissions as for adding one.
+         */
+        delete: operations["deleteMacroFile"];
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/macros/{macroId}/preview": {
@@ -20949,6 +21078,11 @@ export interface components {
             /** @description Stores an outgoing message as a draft instead of delivering it. */
             draft?: boolean;
             /**
+             * @description Files of canned replies and macros the caller sees (`files`), copied onto the message;
+             *     see `createMessage`.
+             */
+            saved_file_ids?: string[];
+            /**
              * @description E-mailed replies by members: add the author's signature for the inbox (their own, else
              *     the inbox's `signature`); absent means `true`. `false` sends without it. Chat, app and API channel replies,
              *     notes and forwards never carry one, nor do messages written by API keys or automation
@@ -21171,6 +21305,8 @@ export interface components {
             mentions?: string[];
             /** @description Outgoing messages only; repeat the field once per article id. */
             article_ids?: string[];
+            /** @description Repeat the field once per saved file id. */
+            saved_file_ids?: string[];
             /** Format: uuid */
             macro_id?: string;
             /** @description A `ConversationUpdate` as JSON. */
@@ -21290,6 +21426,24 @@ export interface components {
          *     member and empty text for a value the contact or member does not have.
          */
         CannedReplyBody: string;
+        /** @description A file a canned reply or macro holds. */
+        SavedFile: {
+            /**
+             * Format: uuid
+             * @description Send it with `saved_file_ids` on `createMessage`.
+             */
+            id: string;
+            filename: string;
+            content_type: string;
+            /** Format: int64 */
+            size_bytes: number;
+        };
+        SavedFileUpload: {
+            /** Format: binary */
+            file: string;
+        };
+        /** @description The files it holds, in the order they were added. */
+        SavedFiles: components["schemas"]["SavedFile"][];
         CannedReply: {
             /** Format: uuid */
             id: string;
@@ -21299,8 +21453,9 @@ export interface components {
             inbox_ids: components["schemas"]["ScopedInboxIds"];
             /** @description The variable keys `body` uses, each once, in order of first use. */
             variables: string[];
+            files: components["schemas"]["SavedFiles"];
             /**
-             * @description Who last set its text; absent for replies last saved before this was recorded, which
+             * @description Who last set its text or changed its files; absent for replies last saved before this was recorded, which
              *     automation rules send only while `bots_may_send` is on.
              */
             saved_by?: components["schemas"]["AutomationRuleAuthor"];
@@ -21445,6 +21600,7 @@ export interface components {
             body?: string;
             inbox_ids: components["schemas"]["ScopedInboxIds"];
             actions: components["schemas"]["MacroActions"];
+            files: components["schemas"]["SavedFiles"];
             /** Format: int32 */
             position: number;
             /** Format: date-time */
@@ -33653,8 +33809,8 @@ export interface components {
             scope?: string;
             /**
              * @description `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-             *     on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-             *     the key needs it.
+             *     on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+             *     `ai_key_refused`: `provider_workspace_id` when the key needs it.
              * @example order_id
              */
             field?: string;
@@ -34081,6 +34237,7 @@ export interface components {
         AutomationRuleId: string;
         LabelId: string;
         CannedReplyId: string;
+        SavedFileId: string;
         MacroId: string;
         ViewId: string;
         CustomFieldId: string;
@@ -42373,6 +42530,106 @@ export interface operations {
             409: components["responses"]["Problem"];
         };
     };
+    createCannedReplyFile: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                cannedReplyId: components["parameters"]["CannedReplyId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SavedFileUpload"];
+            };
+        };
+        responses: {
+            /** @description The stored file. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedFile"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            415: components["responses"]["Problem"];
+        };
+    };
+    downloadCannedReplyFile: {
+        parameters: {
+            query?: {
+                /** @description The workspace to act on, for links that cannot send `Yuva-Workspace`. */
+                workspace_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                cannedReplyId: components["parameters"]["CannedReplyId"];
+                savedFileId: components["parameters"]["SavedFileId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteCannedReplyFile: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                cannedReplyId: components["parameters"]["CannedReplyId"];
+                savedFileId: components["parameters"]["SavedFileId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
     listMacros: {
         parameters: {
             query?: {
@@ -42520,6 +42777,106 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+        };
+    };
+    createMacroFile: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                macroId: components["parameters"]["MacroId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["SavedFileUpload"];
+            };
+        };
+        responses: {
+            /** @description The stored file. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedFile"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            413: components["responses"]["Problem"];
+            415: components["responses"]["Problem"];
+        };
+    };
+    downloadMacroFile: {
+        parameters: {
+            query?: {
+                /** @description The workspace to act on, for links that cannot send `Yuva-Workspace`. */
+                workspace_id?: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                macroId: components["parameters"]["MacroId"];
+                savedFileId: components["parameters"]["SavedFileId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file. */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteMacroFile: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                macroId: components["parameters"]["MacroId"];
+                savedFileId: components["parameters"]["SavedFileId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
         };
     };
     previewMacro: {

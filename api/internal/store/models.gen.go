@@ -2648,6 +2648,18 @@ type SamlAssertion struct {
 	ExpiresAt   time.Time
 }
 
+type SavedFile struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	CannedReplyID *uuid.UUID
+	MacroID       *uuid.UUID
+	StorageKey    string
+	Filename      string
+	ContentType   string
+	SizeBytes     int64
+	CreatedAt     time.Time
+}
+
 type SavedView struct {
 	ID            uuid.UUID
 	WorkspaceID   uuid.UUID

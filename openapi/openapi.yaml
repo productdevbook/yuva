@@ -8560,6 +8560,11 @@ paths:
         conversation the files of an outgoing message, drafts included, may be at most 20 MiB
         together (413 `attachments_too_large`), checked again when a draft is sent or scheduled.
 
+        `saved_file_ids` adds files of canned replies and macros: the server copies each onto the
+        message, after the `files`, under the same limits and at most 10 together, so later changes
+        of the reply leave the message as it is. A file that was removed, or belongs to a reply or
+        macro the caller cannot see, answers `422 saved_file_gone` with its id in `field`.
+
         A repeated `client_id` in the same conversation returns the stored message with `200`
         instead of writing it again.
 
@@ -10133,6 +10138,125 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/canned-replies/{cannedReplyId}/files:
+    post:
+      operationId: createCannedReplyFile
+      summary: Add a file to a canned reply
+      description: |
+        Stores a file with the canned reply; `saved_file_ids` on `createMessage` and an
+        automation rule's reply copy it onto the message. It holds at most 10
+        (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+        `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+        does not match the declared type with 415 `attachment_type_mismatch`. A change of
+        the files counts as saving the reply (`saved_by`).
+
+        Owners, admins and API keys. A connection approved to write drafts only cannot change files
+        (`403 bot_sending_disabled`).
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SavedFileUpload"
+      responses:
+        "201":
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedFile"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "415":
+          $ref: "#/components/responses/Problem"
+  /v1/canned-replies/{cannedReplyId}/files/{savedFileId}:
+    get:
+      operationId: downloadCannedReplyFile
+      summary: Download a file of a canned reply
+      description: |
+        Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+        so the workspace can also be named with the `workspace_id` query parameter instead of
+        `Yuva-Workspace`.
+
+        Owners, admins and API keys.
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+        - $ref: "#/components/parameters/SavedFileId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The file.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteCannedReplyFile
+      summary: Remove a file from a canned reply
+      description: |
+        Messages already sent with the file keep their copies. A change of
+        the files counts as saving the reply (`saved_by`).
+
+        Permissions as for adding one.
+
+        Scope: `canned_replies:write`.
+      tags: [canned-replies]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/CannedReplyId"
+        - $ref: "#/components/parameters/SavedFileId"
+      responses:
+        "204":
+          description: Removed.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
   /v1/macros:
     get:
       operationId: listMacros
@@ -10270,6 +10394,119 @@ paths:
       responses:
         "204":
           description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/macros/{macroId}/files:
+    post:
+      operationId: createMacroFile
+      summary: Add a file to a macro
+      description: |
+        Stores a file with the macro; `saved_file_ids` on `createMessage` copies it
+        onto the message; `macro_id` alone sends no file. It holds at most 10
+        (`400 validation_failed`). The server's limits apply: a larger file is refused with 413
+        `attachment_too_large`, another type with 415 `attachment_type_not_allowed`, and content that
+        does not match the declared type with 415 `attachment_type_mismatch`. A change of
+        the files updates `updated_at`.
+
+        Same permissions as editing the macro. A connection approved to write drafts only cannot change files
+        (`403 bot_sending_disabled`).
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SavedFileUpload"
+      responses:
+        "201":
+          description: The stored file.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SavedFile"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "415":
+          $ref: "#/components/responses/Problem"
+  /v1/macros/{macroId}/files/{savedFileId}:
+    get:
+      operationId: downloadMacroFile
+      summary: Download a file of a macro
+      description: |
+        Always served as a download (`Content-Disposition: attachment`). Links cannot carry headers,
+        so the workspace can also be named with the `workspace_id` query parameter instead of
+        `Yuva-Workspace`.
+
+        Same permissions as editing the macro.
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+        - $ref: "#/components/parameters/SavedFileId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The file.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteMacroFile
+      summary: Remove a file from a macro
+      description: |
+        Messages already sent with the file keep their copies. A change of
+        the files updates `updated_at`.
+
+        Permissions as for adding one.
+      tags: [macros]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/MacroId"
+        - $ref: "#/components/parameters/SavedFileId"
+      responses:
+        "204":
+          description: Removed.
         "401":
           $ref: "#/components/responses/Problem"
         "403":
@@ -25733,6 +25970,13 @@ components:
       schema:
         type: string
         format: uuid
+    SavedFileId:
+      name: savedFileId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     MacroId:
       name: macroId
       in: path
@@ -33798,6 +34042,16 @@ components:
         draft:
           type: boolean
           description: Stores an outgoing message as a draft instead of delivering it.
+        saved_file_ids:
+          type: array
+          maxItems: 10
+          uniqueItems: true
+          description: |
+            Files of canned replies and macros the caller sees (`files`), copied onto the message;
+            see `createMessage`.
+          items:
+            type: string
+            format: uuid
         signature:
           type: boolean
           description: |
@@ -34179,6 +34433,13 @@ components:
           items:
             type: string
             format: uuid
+        saved_file_ids:
+          type: array
+          maxItems: 10
+          description: Repeat the field once per saved file id.
+          items:
+            type: string
+            format: uuid
         macro_id:
           type: string
           format: uuid
@@ -34395,9 +34656,38 @@ components:
         `{{key}}`; any other `{{...}}` answers `400 validation_failed`. The composer fills them in on
         insert; an automation rule's reply is filled in by the server, with the inbox's name for the
         member and empty text for a value the contact or member does not have.
+    SavedFile:
+      type: object
+      description: A file a canned reply or macro holds.
+      required: [id, filename, content_type, size_bytes]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send it with `saved_file_ids` on `createMessage`.
+        filename:
+          type: string
+        content_type:
+          type: string
+        size_bytes:
+          type: integer
+          format: int64
+    SavedFileUpload:
+      type: object
+      required: [file]
+      properties:
+        file:
+          type: string
+          format: binary
+    SavedFiles:
+      type: array
+      maxItems: 10
+      description: The files it holds, in the order they were added.
+      items:
+        $ref: "#/components/schemas/SavedFile"
     CannedReply:
       type: object
-      required: [id, shortcut, title, body, inbox_ids, variables, created_at, updated_at]
+      required: [id, shortcut, title, body, inbox_ids, variables, files, created_at, updated_at]
       properties:
         id:
           type: string
@@ -34415,10 +34705,12 @@ components:
           description: The variable keys `body` uses, each once, in order of first use.
           items:
             type: string
+        files:
+          $ref: "#/components/schemas/SavedFiles"
         saved_by:
           $ref: "#/components/schemas/AutomationRuleAuthor"
           description: |
-            Who last set its text; absent for replies last saved before this was recorded, which
+            Who last set its text or changed its files; absent for replies last saved before this was recorded, which
             automation rules send only while `bots_may_send` is on.
         created_at:
           type: string
@@ -34635,7 +34927,7 @@ components:
           $ref: "#/components/schemas/Priority"
     Macro:
       type: object
-      required: [id, visibility, name, shortcut, inbox_ids, actions, position, created_at, updated_at]
+      required: [id, visibility, name, shortcut, inbox_ids, actions, files, position, created_at, updated_at]
       properties:
         id:
           type: string
@@ -34657,6 +34949,8 @@ components:
           $ref: "#/components/schemas/ScopedInboxIds"
         actions:
           $ref: "#/components/schemas/MacroActions"
+        files:
+          $ref: "#/components/schemas/SavedFiles"
         position:
           type: integer
           format: int32
@@ -53066,8 +53360,8 @@ components:
           type: string
           description: |
             `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-            on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
-            the key needs it.
+            on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
+            `ai_key_refused`: `provider_workspace_id` when the key needs it.
           examples: [order_id]
         limit:
           $ref: "#/components/schemas/HostedLimit"

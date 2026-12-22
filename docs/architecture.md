@@ -377,7 +377,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **As built (#141, migration 00113).** While `bots_may_send` is off a rule reply needs both the rule
   and its canned reply last saved by a member who is owner or admin at run time; a rule's
   `saved_by` changes when its trigger, idle minutes, inbox, conditions, actions or `enabled` change,
-  not on rename or reorder, and canned replies record `saved_by` when their body changes (replies
+  not on rename or reorder, and canned replies record `saved_by` when their body or files change (replies
   saved before 00113 count as unknown and must be saved again). Rule replies are also capped at three
   per conversation in 24 hours. A rule whose conditions did not match commits a `not_matched` run, so a
   retry never evaluates it again on a later state; database errors are retried by River, business
@@ -438,7 +438,7 @@ while it is on; a reopened conversation gets no new resolution target.
 - **Endpoints and scopes.** `/v1/macros`. Read with `conversations:read` (shared ones, plus the caller's own). Personal macros need a member session or OAuth token. Shared macros are written by owners, admins and keys with `canned_replies:write`.
 - **Composer.** The `/` menu and the command palette list canned replies and macros together. Choosing a macro fills the composer and holds its actions.
 - **Applying on send.** `MessageCreate` gains `then: ConversationUpdate` plus `macro_id`. The server applies them in the same transaction as the message, so the existing undo hold (which only delays the POST) covers both. The timeline event names the macro.
-- **Unchanged.** Canned replies stay as they are. `then` is also how "send and close" can become atomic later.
+- **Unchanged.** Canned replies stay as they are (files came with #272, below). `then` is also how "send and close" can become atomic later.
 
 - **As built (#142, migration 00100).** Actions are `add_labels`, `remove_labels`, `assignee_id` (null
   unassigns), `status`, `snooze_minutes` (implies snoozed) and `priority`; members only, no team yet.
@@ -447,6 +447,26 @@ while it is on; a reopened conversation gets no new resolution target.
   `macro_applied` event says `skipped: ["assignee"]`; an assignee in `then` is still refused. Removing
   a member clears them from macros, deleting a label strips it, both in the same transaction; saves
   check labels and the assignee under `FOR SHARE` locks. A repeated `client_id` applies nothing.
+
+**Files of canned replies and macros (#272, migration 00200).** Price lists and guides go out with the same
+answer every time, so a canned reply or macro holds up to 10 files (`files`), added, downloaded and removed
+one by one under `/v1/canned-replies/{id}/files` and `/v1/macros/{id}/files` by whoever may edit it. The server's
+size and type limits hold there; a connection approved for drafts only changes none
+(`403 bot_sending_disabled`), since a rule may send them.
+- A message gets its own copy: `saved_file_ids` on `POST /v1/conversations/{id}/messages` copies the bytes to
+  new attachments after the uploaded `files`, at most 10 together, under the channel's limits and the e-mail
+  total. So changing or deleting the reply never changes what a customer received. A file that is gone, or
+  whose reply or macro the caller does not see, is `422 saved_file_gone` with its id in `field`; a repeated
+  `client_id` still answers the stored message. `macro_id` alone sends no files: the composer shows them and
+  the member may drop one. No MCP tool.
+- A rule's reply carries all files of its canned reply, or the run fails with the limit's code. They are copied
+  before the rule's transaction, which holds the conversation's lock, and compared under it: when the files
+  changed meanwhile the rule runs again. Adding or removing a file sets the canned reply's `saved_by`, so a
+  file from a bot needs a manager's save like a text does, and a save that leaves the text alone keeps the
+  stored `saved_by`.
+- `saved_files` has one owner, a canned reply or a macro. Its stored files are deleted by `storage_delete`
+  jobs queued in the transaction that deletes the rows: with the file, the reply or macro, an inbox that alone
+  offered it, the member who owned a personal macro, an account and the workspace.
 
 **Saved views (#143).**
 - **Table.** `saved_views (workspace_id, id, name, visibility: personal | workspace | team, owner_member_id, team_id, filters jsonb, position, …)`.
@@ -900,7 +920,7 @@ scoped API keys, and every key-authored message names its bot.
 | `inboxes:read` | workspace, members, inboxes, inbox members, channels |
 | `inboxes:manage` | create, update and delete inboxes and channels, inbox access, secret and key rotation |
 | `labels:write` | create, update and delete labels |
-| `canned_replies:write` | create, update and delete canned replies |
+| `canned_replies:write` | create, update and delete canned replies and shared macros, and their files |
 | `webhooks:manage` | webhooks, their deliveries and attempts |
 | `workspace:manage` | update the workspace, usage |
 | `migrations:manage` | migrations: detect, create, change, connect, test, scan, start, pause, resume, cancel, finish, remove imported history, errors, probe, uploads |

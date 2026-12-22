@@ -288,7 +288,11 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 		if err != nil {
 			return err
 		}
-		keys := append(append(uploads, parts...), exports...)
+		saved, err := q.ListWorkspaceSavedFileKeys(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		keys := slices.Concat(uploads, parts, exports, saved)
 		w, err := q.GetWorkspace(ctx, workspaceID)
 		if err != nil {
 			return err
@@ -564,6 +568,15 @@ func (s *Server) deletePerson(ctx context.Context, person store.Person, byOperat
 		}
 		if locked.AvatarKey != nil {
 			if err := s.deleteStoredTx(ctx, tx, uuid.UUID{}, []string{*locked.AvatarKey}); err != nil {
+				return err
+			}
+		}
+		for _, m := range memberships {
+			files, err := dropMemberMacroFiles(ctx, q, m.WorkspaceID, m.MemberID)
+			if err != nil {
+				return err
+			}
+			if err := s.deleteStoredTx(ctx, tx, m.WorkspaceID, files); err != nil {
 				return err
 			}
 		}

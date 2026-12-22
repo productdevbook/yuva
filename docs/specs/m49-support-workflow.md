@@ -29,7 +29,7 @@ Every point is tagged [New], [Change] (with the reason) or [Exists] (read in the
     They are dates the team types, not a public-holiday database.
 11. [Exists] Changing business hours, time zone or closures recomputes running SLA targets. Reason:
     before, only a policy change or a move to `mail` did, so due times kept the old calendar.
-12. [New] Saved replies and macros hold files; a sent message gets its own copy.
+12. [Exists] Saved replies and macros hold files; a sent message gets its own copy.
 13. [Exists] Split moves a customer message (and optionally what follows) to a new conversation. There is
     no undo other than merge [Exists].
 14. [New] A transcript is mail about a conversation, not a message in it. A visitor gets it only at a
@@ -178,17 +178,23 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
 
 ### 2.8 Saved files
 
-- [New] `CannedReply.files`, `Macro.files`: `{id, filename, content_type, size_bytes}`.
-- [New] `POST /v1/canned-replies/{id}/files` (multipart `file`, `201`),
+- [Exists] `CannedReply.files`, `Macro.files`: `{id, filename, content_type, size_bytes}`.
+- [Exists] `POST /v1/canned-replies/{id}/files` (multipart `file`, `201`),
   `GET` and `DELETE /v1/canned-replies/{id}/files/{fileId}`; the same under `/v1/macros/{id}`.
   Permission as editing that reply or macro (`canned_replies:write`; personal macros: owner). A
   drafts-only grant cannot change them.
 - Limits: 10 files each. `400 validation_failed` "a saved reply holds at most 10 files";
   `413 attachment_too_large`, `415 attachment_type_not_allowed` with the server's limits [Exists].
-- [New] `MessageCreate.saved_file_ids` (JSON and multipart, at most 10): the server copies each file
-  onto the message before channel limits are checked. `422 saved_file_gone` "a saved file no longer
+- [Exists] `MessageCreate.saved_file_ids` (JSON and multipart, at most 10, and 10 files together with uploaded
+  ones): the server copies each file onto the message, within the channel's limits. `422 saved_file_gone` "a saved file no longer
   exists; remove it and add it again". A file of a reply the caller cannot see is `saved_file_gone`.
-- A file change counts as saving the reply (`saved_by`), so the rule-reply approval holds.
+- [Exists] A file change counts as saving the reply (`saved_by`), so the rule-reply approval holds. Macros have
+  no `saved_by`; theirs changes `updated_at`.
+- As built (#272): the channel's limits are checked on the stored size and type before the bytes are copied, so
+  a refused message stores nothing. `saved_file_gone` carries the file's id in `field`, and a repeated
+  `client_id` answers the stored message also after a file went. A rule reply whose files break the channel's
+  limits fails its run with that code. Downloading needs the same permission as editing; a drafts-only grant
+  may download.
 
 ### 2.9 Split
 
@@ -331,7 +337,7 @@ Every new table has `workspace_id` and every query filters by it.
   PK all three)`, cascading; member columns `follow_on_reply`, `follow_on_mention`.
 - [Exists] **sla recipients** (migration 00191): `sla_policies.notify_member_ids uuid[] NOT NULL DEFAULT '{}'`.
 - [Exists] **closures**: no table or migration; they live in `inboxes.business_hours` jsonb.
-- **saved files**: `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
+- **saved files** [Exists] (migration 00200): `saved_files (id, workspace_id, canned_reply_id, macro_id, storage_key unique,
   filename, content_type, size_bytes, created_at)`, exactly one owner.
 - [Exists] **split**: `conversations.split_from_id` (`SET NULL`), `split_at` (set on both sides), migrations 00189
   and 00190.
@@ -396,8 +402,9 @@ Every new table has `workspace_id` and every query filters by it.
   7 days; workspace deletion deletes them. Deleting or redacting data (a contact, a conversation for
   good, a message) deletes the workspace's export files and rows, so no copy outlives it; an export
   still running restarts its read. They can be made again.
-- Retention and trash [Exists] cascade to followers. Deleting a saved reply or macro deletes its files
-  through `storage_delete`; messages already sent keep their copies.
+- Retention and trash [Exists] cascade to followers. [Exists] Deleting a saved reply or macro deletes its files
+  through `storage_delete`; messages already sent keep their copies. As built (#272): so do an inbox that alone
+  offered it, the member who owned a personal macro, their account, and the workspace.
 - Realtime: no new event types; `conversation.updated` carries followers, priority and the returned
   mark, `feed.changed` follows new items.
 
@@ -464,7 +471,7 @@ no change; they ignore unknown fields.
 |---|---|---|---|---|
 | Priority, team, bulk, split | yes | own inboxes, write | `conversations:write` | same scope; no split tool |
 | Follow [Exists] | yes | own inboxes | no | token yes, no tool |
-| Saved files | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
+| Saved files [Exists] | yes | no, but own personal macros | `canned_replies:write` | not drafts-only |
 | Transcript | yes | write access | `messages:write`, bots may send | same, no tool |
 | Export | yes | no | `conversations:export` | token with scope, no tool |
 
