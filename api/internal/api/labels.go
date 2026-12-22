@@ -297,42 +297,49 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err := s.refuseDraftsOnlyCanned(ctx, p, c.ID); err != nil {
 		return nil, err
 	}
-	if req.Body.Shortcut != nil {
-		c.Shortcut = *req.Body.Shortcut
-	}
-	if req.Body.Title != nil {
-		c.Title = *req.Body.Title
-	}
-	before := c.Body
-	if req.Body.Body != nil {
-		c.Body = *req.Body.Body
-	}
-	if err := validCanned(&c); err != nil {
-		return nil, err
-	}
-	if req.Body.Body != nil {
-		if err := checkVariables(c.Body, "body"); err != nil {
-			return nil, err
-		}
-	}
-	arg := store.UpdateCannedReplyParams{
-		WorkspaceID: p.workspaceID, ID: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, Now: s.now(),
-	}
-	if c.Body != before {
-		kind, member, key := savedBy(p)
-		arg.Resaved, arg.SavedByKind, arg.SavedByMemberID, arg.SavedByApiKeyID = true, &kind, member, key
-	}
 	var out store.CannedReply
 	var files map[uuid.UUID][]oas.SavedFile
 	err = s.st.InTx(ctx, func(q *store.Queries) error {
+		var inboxIDs []uuid.UUID
 		if req.Body.InboxIds != nil {
 			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, c.InboxIds)
 			if err != nil {
 				return err
 			}
-			arg.InboxIds = ids
+			inboxIDs = ids
 		}
-		var err error
+		if _, err := q.LockCannedReply(ctx, store.LockCannedReplyParams{WorkspaceID: p.workspaceID, ID: c.ID}); err != nil {
+			return err
+		}
+		c, err := q.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: p.workspaceID, ID: c.ID})
+		if err != nil {
+			return err
+		}
+		before := c.Body
+		if req.Body.Shortcut != nil {
+			c.Shortcut = *req.Body.Shortcut
+		}
+		if req.Body.Title != nil {
+			c.Title = *req.Body.Title
+		}
+		if req.Body.Body != nil {
+			c.Body = *req.Body.Body
+		}
+		if err := validCanned(&c); err != nil {
+			return err
+		}
+		if req.Body.Body != nil {
+			if err := checkVariables(c.Body, "body"); err != nil {
+				return err
+			}
+		}
+		arg := store.UpdateCannedReplyParams{
+			WorkspaceID: p.workspaceID, ID: c.ID, Shortcut: c.Shortcut, Title: c.Title, Body: c.Body, InboxIds: inboxIDs, Now: s.now(),
+		}
+		if c.Body != before {
+			kind, member, key := savedBy(p)
+			arg.Resaved, arg.SavedByKind, arg.SavedByMemberID, arg.SavedByApiKeyID = true, &kind, member, key
+		}
 		if out, err = q.UpdateCannedReply(ctx, arg); err != nil {
 			return err
 		}

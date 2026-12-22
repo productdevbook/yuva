@@ -13,6 +13,7 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+	"time"
 	"uuid"
 
 	"github.com/productdevbook/yuva/api/internal/api"
@@ -186,6 +187,50 @@ func TestSavedFilesOfCannedReply(t *testing.T) {
 	}
 	if r := tm.owner.saveFile(path, small); r.status != http.StatusBadRequest || r.str("code") != "validation_failed" || r.str("detail") != "a saved reply holds at most 10 files" {
 		t.Fatalf("an eleventh file: %d %s", r.status, r.raw)
+	}
+}
+
+func TestRenamingACannedReplyKeepsTheBodySavedMeanwhile(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	ctx := context.Background()
+	key := h.client()
+	key.bearer = apiKey(tm.owner, "writer", "conversations:read", "canned_replies:write")
+	path := cannedPath(key, map[string]any{"body": "The key's text"})
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, `UPDATE canned_replies SET body = 'The owner''s text', saved_by_kind = 'member', saved_by_api_key_id = NULL,
+		saved_by_member_id = (SELECT id FROM members WHERE workspace_id = $1 AND role = 'owner') WHERE workspace_id = $1 AND id = $2`, tm.ws, strings.TrimPrefix(path, "/v1/canned-replies/")); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan response, 1)
+	go func() { done <- key.do("PATCH", path, map[string]any{"title": "Renamed"}) }()
+	waiting := false
+	for range 200 {
+		if err := h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !waiting {
+		t.Fatal("the rename does not wait for the owner's edit")
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusOK {
+		t.Fatalf("rename: %d %s", r.status, r.raw)
+	}
+	got := cannedOf(tm.owner, path)
+	if got["body"] != "The owner's text" || got["title"] != "Renamed" || got["saved_by"].(map[string]any)["type"] != "member" {
+		t.Fatalf("after the rename: %v", got)
 	}
 }
 
