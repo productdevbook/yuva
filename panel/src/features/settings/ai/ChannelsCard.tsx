@@ -9,13 +9,14 @@ import {
   answersItself,
   changedFields,
   changedSince,
+  channelInput,
   channelModes,
   type ChannelModes,
 } from "@/features/settings/ai/changes"
 import { useAi, useSaveChannels } from "@/features/settings/ai/queries"
 import { useAiError } from "@/features/settings/ai/text"
 import { PickField } from "@/features/settings/inputs"
-import type { AiInbox, AiMode, ChannelKind, Inbox } from "@/lib/api"
+import type { AiChannelInput, AiInbox, AiMode, ChannelKind, Inbox } from "@/lib/api"
 import { useEnumText } from "@/lib/enums"
 import { useChannelMap } from "@/lib/workspace"
 
@@ -62,9 +63,9 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
   const [draft, setDraft] = useState<Record<string, Partial<ChannelModes>>>({})
   const [dialog, setDialog] = useState<TurnOn | "languages" | null>(null)
   const stored = (id: string) => channelModes(agent.channels, id)
-  const changes = channels.flatMap(({ id }): [string, ChannelModes][] => {
-    const next = { ...stored(id), ...draft[id] }
-    return Object.keys(changedFields(stored(id), next)).length > 0 ? [[id, next]] : []
+  const changes = channels.flatMap(({ id }): [string, AiChannelInput][] => {
+    const change = changedFields(stored(id), { ...stored(id), ...draft[id] })
+    return Object.keys(change).length > 0 ? [[id, channelInput(agent.channels, id, change)]] : []
   })
   const unconnected = !!ai && !ai.connection
   const { enabled, closures } = inbox.business_hours
@@ -132,8 +133,8 @@ export function ChannelsCard({ inbox, agent }: { inbox: Inbox; agent: AiInbox })
           const set = (slot: TurnOn["slot"], mode: AiMode) => {
             const field = `${FIELDS[slot]}-${ch.id}`
             if (mode === "automatic" && stored(ch.id)[slot] !== mode)
-              setDialog({ channelId: ch.id, name: ch.name, slot, field, modes: { ...stored(ch.id), [slot]: mode } })
-            else setDraft((all) => ({ ...all, [ch.id]: { ...all[ch.id], [slot]: mode } }))
+              setDialog({ channelId: ch.id, name: ch.name, slot, field })
+            else setDraft({ ...draft, [ch.id]: changedFields<ChannelModes>(stored(ch.id), { ...value, [slot]: mode }) })
           }
           return (
             <fieldset key={ch.id} className="flex min-w-0 flex-col gap-2 border-t pt-3 first:border-t-0 first:pt-0">

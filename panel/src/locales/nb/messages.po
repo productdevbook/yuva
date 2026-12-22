@@ -21901,6 +21901,10 @@ msgstr "Noen deler av filen kom ikke fram. Velg samme fil igjen for å sende dem
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Noen tekster er ikke oversatt, så teksten på {base} vises: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Noen andre har endret denne kanalen. Se over den og prøv igjen."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Noen har allerede meldt seg av denne e-postlisten herfra."

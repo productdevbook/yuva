@@ -74,6 +74,8 @@ export function useAiError() {
         return t`The key works, but the account has no credit or reached its spend limit.`
       case "ai_not_connected":
         return t`Connect Claude or OpenAI first.`
+      case "ai_mode_changed":
+        return t`Somebody else changed this channel. Check it and try again.`
       case "ai_no_knowledge":
         return t`There is nothing to answer from yet. Publish an article or add a text that customers may be told.`
       case "ai_consent_missing":

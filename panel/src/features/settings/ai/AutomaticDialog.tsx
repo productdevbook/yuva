@@ -8,7 +8,7 @@ import { PreviewBox } from "@/components/SettingsCard"
 import { Badge } from "@/components/ui/badge"
 import { Skeleton } from "@/components/ui/skeleton"
 import { LinkForm } from "@/features/linking/LinkForm"
-import { answerModel, questionResults, type ChannelModes } from "@/features/settings/ai/changes"
+import { answerModel, channelInput, questionResults, type ChannelModes } from "@/features/settings/ai/changes"
 import { useAi, useAiQuestions, useSaveChannels, useSaveInboxAi } from "@/features/settings/ai/queries"
 import { useAiError } from "@/features/settings/ai/text"
 import type { AiInbox, Inbox } from "@/lib/api"
@@ -174,7 +174,6 @@ export type TurnOn = {
   channelId: string
   name: string
   slot: keyof ChannelModes
-  modes: ChannelModes
   field: string
 }
 
@@ -201,8 +200,10 @@ export function AutomaticDialog({
   const saving = languages.isPending || channels.isPending
   const save = async () => {
     channels.reset()
-    if (changed) await languages.mutateAsync({ other_languages: others })
-    if (turnOn) await channels.mutateAsync([[turnOn.channelId, turnOn.modes]])
+    if (!turnOn) return languages.mutateAsync({ other_languages: others })
+    const { channelId, slot } = turnOn
+    const input = channelInput(agent.channels, channelId, { [slot]: "automatic" })
+    return channels.mutateAsync([[channelId, { ...input, other_languages: others }]])
   }
   return (
     <LinkForm

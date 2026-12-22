@@ -21901,6 +21901,10 @@ msgstr "Một số phần của tệp chưa đến. Hãy chọn lại cùng tệ
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Một số văn bản chưa được dịch nên văn bản bằng {base} sẽ hiển thị: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Người khác đã thay đổi kênh này. Hãy kiểm tra rồi thử lại."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Đã có người hủy đăng ký danh sách gửi thư này từ đây."

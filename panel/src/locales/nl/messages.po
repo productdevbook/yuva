@@ -21901,6 +21901,10 @@ msgstr "Sommige delen van het bestand zijn niet aangekomen. Kies hetzelfde besta
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Sommige teksten zijn niet vertaald, dus de tekst in het {base} verschijnt: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Iemand anders heeft dit kanaal gewijzigd. Controleer het en probeer het opnieuw."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Iemand heeft zich hier al van deze mailinglijst afgemeld."

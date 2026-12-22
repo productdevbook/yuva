@@ -1055,8 +1055,8 @@ Handover text per language with a preview; Privacy (link, ask first). Choosing A
 customers will see, the languages it answers in for this model and the "Answer in other languages too" tick, the
 result of the saved questions or "You have not tested this agent", and Turn on.
 
-As built (Y-414): Turn on saves that choice of that channel at once, together with the tick; other unsaved choices of the
-card stay unsaved. Automatic is not offered for e-mail channels until Y-422. While a channel is automatic, the card
+As built (Y-414): Turn on saves that choice of that channel at once, in one call with the tick; other unsaved choices of the
+card stay unsaved. Both the dialog and the card send `seen`; on `409 ai_mode_changed` the modes are read again. Automatic is not offered for e-mail channels until Y-422. While a channel is automatic, the card
 names the languages and opens the same dialog to change them. The measured average is shown as the range is, for 1,000
 conversations of three answers, with the number of answers it rests on; a model without one keeps its range.
 

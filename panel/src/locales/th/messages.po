@@ -21901,6 +21901,10 @@ msgstr "บางส่วนของไฟล์ไม่ถึง เลื�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "ข้อความบางส่วนยังไม่ได้แปล จึงแสดงข้อความภาษา{base}: {languages}"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "มีคนอื่นเปลี่ยนช่องทางนี้แล้ว ตรวจสอบแล้วลองอีกครั้ง"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "มีคนยกเลิกการสมัครรับรายชื่ออีเมลนี้จากที่นี่แล้ว"

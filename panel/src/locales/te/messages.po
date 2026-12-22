@@ -21901,6 +21901,10 @@ msgstr "ఫైల్‌లోని కొన్ని భాగాలు చే
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "కొన్ని పాఠాలు అనువదించబడలేదు, కాబట్టి {base} పాఠం కనిపిస్తుంది: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "మరొకరు ఈ ఛానెల్‌ను మార్చారు. దాన్ని చూసి మళ్లీ ప్రయత్నించండి."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "ఎవరో ఇప్పటికే ఇక్కడి నుండి ఈ మెయిలింగ్ లిస్ట్‌ను అన్‌సబ్‌స్క్రైబ్ చేశారు."

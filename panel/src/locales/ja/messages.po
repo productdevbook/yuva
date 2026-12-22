@@ -21901,6 +21901,10 @@ msgstr "ファイルの一部が届きませんでした。同じファイルを
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "一部のテキストが未翻訳のため、{base}のテキストが表示されます: {languages}。"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "ほかの人がこのチャネルを変更しました。確認してからもう一度お試しください。"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "このメーリングリストは、すでにここから配信停止されています。"

@@ -21901,6 +21901,10 @@ msgstr "Ορισμένα μέρη του αρχείου δεν έφτασαν. �
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Ορισμένα κείμενα δεν έχουν μεταφραστεί, οπότε εμφανίζεται το κείμενο στα {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Κάποιος άλλος άλλαξε αυτό το κανάλι. Ελέγξτε το και δοκιμάστε ξανά."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Κάποιος έχει ήδη διαγραφεί από αυτή τη λίστα αλληλογραφίας από εδώ."

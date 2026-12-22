@@ -21901,6 +21901,10 @@ msgstr "Unele părți ale fișierului nu au ajuns. Alege din nou același fișie
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Unele texte nu sunt traduse, așa că apare textul în {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Altcineva a modificat acest canal. Verifică-l și încearcă din nou."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Cineva s-a dezabonat deja de aici de la această listă de e-mail."

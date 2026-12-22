@@ -21901,6 +21901,10 @@ msgstr "Beberapa bagian file tidak tiba. Pilih file yang sama lagi untuk mengiri
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Beberapa teks belum diterjemahkan, jadi teks dalam {base} yang tampil: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Orang lain telah mengubah saluran ini. Periksa lalu coba lagi."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Seseorang sudah berhenti berlangganan milis ini dari sini."

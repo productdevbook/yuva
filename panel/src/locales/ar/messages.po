@@ -21901,6 +21901,10 @@ msgstr "لم تصل بعض أجزاء الملف. اختر الملف نفسه �
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "بعض النصوص غير مترجمة، لذا يظهر النص بلغة {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "غيّر شخص آخر هذه القناة. راجعها ثم حاول مرة أخرى."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "سبق أن ألغى أحدهم الاشتراك في هذه القائمة البريدية من هنا."

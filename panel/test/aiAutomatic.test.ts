@@ -23,10 +23,10 @@ const { CurrentContext } = await import("@/features/conversation/current")
 const { AiBar } = await import("@/features/conversation/ai/AiBar")
 const { handover } = await import("@/features/conversation/ai/runs")
 const { ConversationRow } = await import("@/features/inbox/ConversationRow")
-const { answerModel, answersItself, questionResults } = await import("@/features/settings/ai/changes")
+const { answerModel, answersItself, channelInput, questionResults } = await import("@/features/settings/ai/changes")
 const { Languages } = await import("@/features/settings/ai/AutomaticDialog")
 const { SubmitRow } = await import("@/components/SubmitRow")
-const { writeDraft } = await import("@/features/conversation/drafts")
+const { draftKey, writeDraft } = await import("@/features/conversation/drafts")
 const { measuredCost } = await import("@/features/settings/ai/cost")
 
 async function render(element: React.ReactElement, seed?: (qc: InstanceType<typeof QueryClient>) => void) {
@@ -127,12 +127,13 @@ test("a handed-over row tells its reason in both layouts while it waits for the 
 
 test("an unsent reply does not hide why the conversation was handed over", async () => {
   const empty = { body: "", mode: "message" as const, files: [], savedFiles: [], articles: [] }
-  writeDraft(c.id, { ...empty, body: "Hello Alex" })
+  const place = draftKey("mb_1", c.id)
+  writeDraft(place, { ...empty, body: "Hello Alex" })
   try {
     assert.equal((await row({ ai: handed })).match(/>The customer asked for a person\.</g)?.length, 2)
     assert.match(await row({}), /Hello Alex/)
   } finally {
-    writeDraft(c.id, empty)
+    writeDraft(place, empty)
   }
 })
 
@@ -210,6 +211,20 @@ test("a form that is saving something it cannot take back cannot be cancelled", 
 test("a channel that is automatic only when closed answers by itself", () => {
   assert.equal(answersItself([{ channel_id: "ch_1", mode: "off", closed_mode: "automatic" }], "ch_1"), true)
   assert.equal(answersItself([{ channel_id: "ch_1", mode: "drafts" }], "ch_1"), false)
+})
+
+test("changing one mode of a channel tells the server both modes that were seen", () => {
+  const night = [{ channel_id: "ch_1", mode: "drafts", closed_mode: "off" }] as const
+  assert.deepEqual(channelInput([...night], "ch_1", { closed_mode: "automatic" }), {
+    mode: "drafts",
+    closed_mode: "automatic",
+    seen: { mode: "drafts", closed_mode: "off" },
+  })
+  assert.deepEqual(channelInput([], "ch_1", { mode: "automatic" }), {
+    mode: "automatic",
+    closed_mode: "off",
+    seen: { mode: "off", closed_mode: "off" },
+  })
 })
 
 test("a saved question counts as expected only when rule, source and member agree", () => {

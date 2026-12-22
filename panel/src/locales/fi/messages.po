@@ -21901,6 +21901,10 @@ msgstr "Joitakin tiedoston osia ei saapunut. Valitse sama tiedosto uudelleen lä
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Osa teksteistä on kääntämättä, joten näkyy teksti kielellä {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Joku muu muutti tätä kanavaa. Tarkista se ja yritä uudelleen."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Joku on jo perunut tämän postituslistan tilauksen täältä."

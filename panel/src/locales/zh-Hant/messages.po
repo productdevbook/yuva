@@ -21901,6 +21901,10 @@ msgstr "檔案的某些部分沒有送達。請再次選擇同一個檔案來傳
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "部分文字未翻譯，因此顯示{base}文字：{languages}。"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "其他人變更了此管道。請查看後再試一次。"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "已有人在這裡退訂此郵寄清單。"

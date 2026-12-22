@@ -21901,6 +21901,10 @@ msgstr "ਫ਼ਾਈਲ ਦੇ ਕੁਝ ਹਿੱਸੇ ਨਹੀਂ ਪਹੁ�
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "ਕੁਝ ਲਿਖਤਾਂ ਦਾ ਅਨੁਵਾਦ ਨਹੀਂ ਹੋਇਆ, ਇਸ ਲਈ {base} ਲਿਖਤ ਦਿਸਦੀ ਹੈ: {languages}।"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "ਕਿਸੇ ਹੋਰ ਨੇ ਇਹ ਚੈਨਲ ਬਦਲ ਦਿੱਤਾ ਹੈ। ਇਸਨੂੰ ਵੇਖੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "ਕੋਈ ਇੱਥੋਂ ਇਸ ਮੇਲਿੰਗ ਲਿਸਟ ਨੂੰ ਪਹਿਲਾਂ ਹੀ ਅਨਸਬਸਕ੍ਰਾਈਬ ਕਰ ਚੁੱਕਾ ਹੈ।"

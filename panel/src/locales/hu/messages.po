@@ -21901,6 +21901,10 @@ msgstr "A fájl néhány része nem érkezett meg. Válaszd ki újra ugyanazt a 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Néhány szöveg nincs lefordítva, ezért a(z) {base} szöveg jelenik meg: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Valaki más módosította ezt a csatornát. Ellenőrizze, majd próbálja újra."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Innen valaki már leiratkozott erről a levelezőlistáról."

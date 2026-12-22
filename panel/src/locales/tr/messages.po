@@ -21901,6 +21901,10 @@ msgstr "Dosyanın bazı parçaları ulaşmadı. Onları göndermek için aynı d
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Bazı metinler çevrilmedi, bu yüzden {base} metin görünüyor: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Bu kanalı başka biri değiştirdi. Kontrol edip yeniden deneyin."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Biri bu posta listesinden buradan zaten ayrılmış."

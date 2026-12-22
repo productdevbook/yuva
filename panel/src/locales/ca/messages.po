@@ -21901,6 +21901,10 @@ msgstr "Algunes parts del fitxer no han arribat. Tria el mateix fitxer de nou pe
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Alguns textos no estan traduïts, per això es mostra el text en {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Algú altre ha canviat aquest canal. Comprova’l i torna-ho a provar."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Algú ja s'ha donat de baixa d'aquesta llista de correu des d'aquí."

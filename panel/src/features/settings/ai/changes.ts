@@ -5,6 +5,7 @@ import {
   type Ai,
   type AiAudience,
   type AiChannel,
+  type AiChannelInput,
   type AiDocument,
   type AiDocumentUpdate,
   type AiInbox,
@@ -46,6 +47,11 @@ export const channelModes = (channels: AiChannel[], channelId: string) => {
 }
 
 export type ChannelModes = ReturnType<typeof channelModes>
+
+export function channelInput(channels: AiChannel[], channelId: string, change: Partial<ChannelModes>): AiChannelInput {
+  const seen = channelModes(channels, channelId)
+  return { ...seen, ...change, seen }
+}
 
 export const answersItself = (channels: AiChannel[], channelId: string) =>
   Object.values(channelModes(channels, channelId)).includes("automatic")

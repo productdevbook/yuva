@@ -21901,6 +21901,10 @@ msgstr "கோப்பின் சில பகுதிகள் வரவி
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "சில உரைகள் மொழிபெயர்க்கப்படவில்லை, எனவே {base} உரை காட்டப்படும்: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "வேறொருவர் இந்தச் சேனலை மாற்றியுள்ளார். அதைச் சரிபார்த்து மீண்டும் முயலவும்."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "ஒருவர் ஏற்கனவே இங்கிருந்து இந்த அஞ்சல் பட்டியலின் சந்தாவை விலக்கிவிட்டார்."

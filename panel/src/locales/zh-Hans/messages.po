@@ -21901,6 +21901,10 @@ msgstr "文件的某些部分没有送达。请再次选择同一个文件来发
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "部分文本未翻译，因此显示{base}文本：{languages}。"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "其他人更改了此渠道。请查看后重试。"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "已有人在这里退订了此邮件列表。"

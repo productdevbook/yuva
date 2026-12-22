@@ -21901,6 +21901,10 @@ msgstr "Niektoré časti súboru nedorazili. Vyberte znova rovnaký súbor, aby 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Niektoré texty nie sú preložené, preto sa zobrazí text v jazyku {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Tento kanál medzitým zmenil niekto iný. Skontrolujte ho a skúste to znova."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Niekto sa odtiaľto z tohto mailing listu už odhlásil."
