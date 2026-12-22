@@ -10179,7 +10179,7 @@ type AiInbox struct {
 	// Name The agent's name; `AI agent` by default.
 	Name string `json:"name"`
 
-	// OtherLanguages Whether the agent answers in languages the inbox does not offer.
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
 	OtherLanguages bool `json:"other_languages"`
 
 	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
@@ -10205,7 +10205,9 @@ type AiInboxUpdate struct {
 	Instructions         *string            `json:"instructions,omitempty"`
 	Model                *AiModelChoice     `json:"model,omitempty"`
 	Name                 *string            `json:"name,omitempty"`
-	OtherLanguages       *bool              `json:"other_languages,omitempty"`
+
+	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
 
 	// PrivacyUrl An https URL; `null` removes it.
 	PrivacyUrl nullable.Nullable[string] `json:"privacy_url,omitempty"`
@@ -10397,8 +10399,9 @@ type AiTry struct {
 	// Reason Only for `hand_over`.
 	Reason *AiHandoverReason `json:"reason,omitempty"`
 
-	// RefusedText An answer the check refused, so the customer would not get it. Only for `hand_over` with the
-	// reason `unsure`.
+	// RefusedText An answer that did not pass the check, or that could not be checked, so the customer would not
+	// get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+	// out before the check.
 	RefusedText *string `json:"refused_text,omitempty"`
 
 	// Sources The passages the answer names, a refused one included.

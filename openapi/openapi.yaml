@@ -53681,7 +53681,7 @@ components:
           description: Whether a customer has to agree before the agent answers.
         other_languages:
           type: boolean
-          description: Whether the agent answers in languages the inbox does not offer.
+          description: Whether the agent also answers by itself in languages Yuva has not tested with this model.
         use_help_center:
           type: boolean
           description: Whether the agent uses the published articles of the inbox's help center.
@@ -53748,6 +53748,7 @@ components:
           type: boolean
         other_languages:
           type: boolean
+          description: Whether the agent also answers by itself in languages Yuva has not tested with this model.
         use_help_center:
           type: boolean
           description: "`false` makes the agent forget the articles at once; `true` reads them again."
@@ -53917,8 +53918,9 @@ components:
         refused_text:
           type: string
           description: |
-            An answer the check refused, so the customer would not get it. Only for `hand_over` with the
-            reason `unsure`.
+            An answer that did not pass the check, or that could not be checked, so the customer would not
+            get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+            out before the check.
         language:
           $ref: "#/components/schemas/LanguageTag"
           description: The language of the customer.

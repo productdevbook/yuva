@@ -34029,7 +34029,7 @@ export interface components {
             privacy_url?: string;
             /** @description Whether a customer has to agree before the agent answers. */
             ask_consent: boolean;
-            /** @description Whether the agent answers in languages the inbox does not offer. */
+            /** @description Whether the agent also answers by itself in languages Yuva has not tested with this model. */
             other_languages: boolean;
             /** @description Whether the agent uses the published articles of the inbox's help center. */
             use_help_center: boolean;
@@ -34076,6 +34076,7 @@ export interface components {
             /** @description An https URL; `null` removes it. */
             privacy_url?: string | null;
             ask_consent?: boolean;
+            /** @description Whether the agent also answers by itself in languages Yuva has not tested with this model. */
             other_languages?: boolean;
             /** @description `false` makes the agent forget the articles at once; `true` reads them again. */
             use_help_center?: boolean;
@@ -34179,8 +34180,9 @@ export interface components {
             /** @description What the customer would read, as plain text. Absent for `hand_over`. */
             text?: string;
             /**
-             * @description An answer the check refused, so the customer would not get it. Only for `hand_over` with the
-             *     reason `unsure`.
+             * @description An answer that did not pass the check, or that could not be checked, so the customer would not
+             *     get it. Only for `hand_over` with the reason `unsure` or `budget`; with `budget` the money ran
+             *     out before the check.
              */
             refused_text?: string;
             /** @description The language of the customer. */
