@@ -1028,6 +1028,7 @@ msgstr "Oblika"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Od"
 
@@ -2431,8 +2432,9 @@ msgstr "Kolikokrat je bila stran ocenjena kot nekoristna."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "Za"
+msgstr "Do"
 
 #: src/features/analytics/text.ts
 msgid "Today"

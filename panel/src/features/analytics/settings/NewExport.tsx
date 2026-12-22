@@ -45,7 +45,7 @@ function RawDays({
       <div className="grid grid-cols-2 gap-3">
         <Field>
           <FieldLabel htmlFor="export-from">
-            <Trans>From</Trans>
+            <Trans context="date range">From</Trans>
           </FieldLabel>
           <Input
             id="export-from"
@@ -58,7 +58,7 @@ function RawDays({
         </Field>
         <Field>
           <FieldLabel htmlFor="export-to">
-            <Trans>To</Trans>
+            <Trans context="date range">To</Trans>
           </FieldLabel>
           <Input
             id="export-to"

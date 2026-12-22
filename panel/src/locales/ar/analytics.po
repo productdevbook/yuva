@@ -1028,6 +1028,7 @@ msgstr "التنسيق"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "من"
 
@@ -2431,6 +2432,7 @@ msgstr "عدد مرات تقييم الصفحة بأنها غير مفيدة."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "إلى"
 

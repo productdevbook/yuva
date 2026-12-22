@@ -129,10 +129,10 @@ export function AuditLogPage() {
             onChange={(what) => set({ what: what === ALL ? "" : what })}
           />
         </Labelled>
-        <Labelled text={<Trans>From</Trans>}>
+        <Labelled text={<Trans context="date range">From</Trans>}>
           <Input type="date" value={from} max={to || undefined} onChange={(e) => set({ from: e.target.value })} />
         </Labelled>
-        <Labelled text={<Trans>To</Trans>}>
+        <Labelled text={<Trans context="date range">To</Trans>}>
           <Input type="date" value={to} min={from || undefined} onChange={(e) => set({ to: e.target.value })} />
         </Labelled>
       </div>

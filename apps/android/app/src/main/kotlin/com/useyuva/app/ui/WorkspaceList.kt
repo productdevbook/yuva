@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LargeFlexibleTopAppBar
@@ -205,7 +204,7 @@ private fun WorkspaceRow(
             onLongClickLabel = stringResource(R.string.more_options),
             contentPadding = ItemPadding,
         ) { Text(account.workspaceName, fontWeight = if (unread > 0) FontWeight.SemiBold else null) }
-        DropdownMenu(showsMenu, onDismissRequest = { showsMenu = false }, shape = MaterialTheme.shapes.large) {
+        Menu(showsMenu, { showsMenu = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.sign_out)) },
                 onClick = {

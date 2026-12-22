@@ -1028,8 +1028,9 @@ msgstr "ফরম্যাট"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "প্রেরক"
+msgstr "শুরু"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "পেজকে সহায়ক নয় রেট করা হয�
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "প্রতি"
+msgstr "শেষ"
 
 #: src/features/analytics/text.ts
 msgid "Today"
