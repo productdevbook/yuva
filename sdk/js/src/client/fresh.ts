@@ -36,8 +36,9 @@ export function freshConversation(
   const { id } = conversation
   for (const frame of frames) {
     if (frame.type === "conversation.updated" && frame.data.id === id) {
-      const { status, can_rate, rating, feedback_progress, split_at = conversation.split_at } = frame.data
-      conversation = { ...conversation, status, can_rate, rating, split_at }
+      const { status, can_rate, rating, feedback_progress } = frame.data
+      const { split_at = conversation.split_at, ai_handling = conversation.ai_handling } = frame.data
+      conversation = { ...conversation, status, can_rate, rating, split_at, ai_handling }
       if (conversation.feedback) conversation.feedback = { ...conversation.feedback, progress: feedback_progress }
     } else if (frame.type === "read" && frame.data.conversation_id === id) {
       if (time(frame.data.read_at) > time(conversation.last_read_by_member_at))

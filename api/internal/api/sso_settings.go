@@ -248,6 +248,9 @@ func (s *Server) endSSOProvider(ctx context.Context, q *store.Queries, p princip
 	if err != nil {
 		return err
 	}
+	if err := q.DeleteRevokedGrantDevices(ctx, p.workspaceID); err != nil {
+		return err
+	}
 	if err := q.ForgetSsoOnLinkedReplies(ctx, arg); err != nil {
 		return err
 	}

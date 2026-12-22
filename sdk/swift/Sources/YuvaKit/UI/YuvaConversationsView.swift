@@ -115,7 +115,7 @@ final class ConversationsModel {
                 messages.removeAll { $0.id == id }
                 feedback.removeAll { $0.id == id }
                 removal = Removal(id: id)
-            case .conversationUpdated(let id, _, _, _, let progress):
+            case .conversationUpdated(let id, _, _, _, let progress, _):
                 await refresh(id, progress: .some(progress))
             case .read(let id, _):
                 await refresh(id)

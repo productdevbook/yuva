@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"strings"
 	"time"
@@ -180,6 +181,15 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 				}
 			}
 			if err := q.SetDraftFrom(ctx, store.SetDraftFromParams{WorkspaceID: p.workspaceID, ID: cur.ID, DraftFrom: kept}); err != nil {
+				return err
+			}
+		}
+		if b.AiDraftId.IsSpecified() {
+			var source *uuid.UUID
+			if !b.AiDraftId.IsNull() {
+				source = new(b.AiDraftId.MustGet())
+			}
+			if err := s.setDraftSource(ctx, q, c, cur, source); err != nil {
 				return err
 			}
 		}
@@ -489,6 +499,11 @@ func (s *Server) DeleteMessage(ctx context.Context, req oas.DeleteMessageRequest
 		for _, a := range atts {
 			keys = append(keys, a.StorageKey)
 		}
+		if m.AuthorAi {
+			if err := q.MarkAiDraftDiscarded(ctx, store.MarkAiDraftDiscardedParams{WorkspaceID: p.workspaceID, MessageID: m.ID, Now: s.now()}); err != nil {
+				return err
+			}
+		}
 		if _, err := q.DeleteDraft(ctx, store.DeleteDraftParams{WorkspaceID: p.workspaceID, ID: m.ID}); err != nil {
 			return err
 		}
@@ -588,6 +603,19 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		if err := draftCardsGo(ctx, q, cur); err != nil {
 			return err
 		}
+		var source *store.GetMessageRow
+		if cur.AiDraftID != nil {
+			d, err := waitingAIDraft(ctx, q, c, *cur.AiDraftID, true)
+			_, scheduled := ctx.Value(scheduledSendKey).(time.Time)
+			switch {
+			case err == nil:
+				source = &d
+			case errors.Is(err, errAIDraftGone) && scheduled:
+				// Nobody is there to decide: what the member scheduled goes as their own reply.
+			default:
+				return err
+			}
+		}
 		named := to.one()
 		if named == nil && cur.DraftTo != nil {
 			if named = cur.DraftTo; *named == "" {
@@ -651,7 +679,7 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 			return err
 		}
 		now := s.now()
-		arg := store.SendDraftParams{WorkspaceID: p.workspaceID, ID: req.MessageId, Now: now, SentVia: p.viaClient()}
+		arg := store.SendDraftParams{WorkspaceID: p.workspaceID, ID: req.MessageId, Now: now, SentVia: p.viaClient(), FromAiDraft: source != nil}
 		if p.isKey() {
 			arg.SentByApiKeyID = &p.keyID
 		} else {
@@ -713,6 +741,12 @@ func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObje
 		}
 		out = withEmail(messageBody(msg, atts), summary)
 		events.conversation(realtime.MessageCreated, c, out)
+		if source != nil {
+			cards := helpCardsOf(cur.HelpCards)
+			if err := s.useAIDraft(ctx, q, events, c, *source, msg.ID, withoutHelpCards(cur.Body, cards), withoutHelpCards(msg.Body, cards)); err != nil {
+				return err
+			}
+		}
 		out = withBcc(out, summary)
 		if !p.isKey() {
 			if _, err := s.moveReadCursor(ctx, q, events, p.workspaceID, p.memberID, c, msg.ID, msg.CreatedAt); err != nil {

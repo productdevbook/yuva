@@ -53,6 +53,9 @@ conversation that already has a member is never touched, except when it is reope
 Conversations are considered when they are created and when a contact reopens them. A conversation
 unassigned by hand stays unassigned.
 
+In a channel where the AI agent answers by itself, a conversation created through the API without a message
+waits for the customer's first one: the agent takes it, or, when it does not, it is assigned then.
+
 ## 4. When nobody is available
 
 The conversation waits. It gets `assign_waiting_since` (a time; absent otherwise) and a

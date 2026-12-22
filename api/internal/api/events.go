@@ -51,8 +51,13 @@ type eventBatch struct {
 	aiClaims []aiClaim
 	// aiLeft are the conversations the AI agent left with a waiting customer and nobody assigned.
 	aiLeft []uuid.UUID
+	// aiAwaits are new conversations without a message: their assignment waits for the customer's first one, which the
+	// AI agent answers.
+	aiAwaits []uuid.UUID
 	// heldWith are messages whose notification also stands for one the AI agent held.
 	heldWith []uuid.UUID
+	// aiQuiet are the customers' messages nobody is told of as usual: the AI agent answers them, or its handover tells.
+	aiQuiet []uuid.UUID
 }
 
 func (b *eventBatch) job(args river.JobArgs, opts *river.InsertOpts) {

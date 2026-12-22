@@ -21,6 +21,8 @@ const (
 	aiSummaryOutput = 400
 	aiSummaryRunes  = 800
 	aiSummaryAfter  = 2
+
+	eventAIHandedOver = string(oas.ConversationHandedOverEvent)
 )
 
 // aiLeaving is how a conversation leaves the AI agent. Zero: somebody else took it over.
@@ -79,7 +81,7 @@ func (s *Server) leaveHandling(ctx context.Context, q *store.Queries, ev *eventB
 		ev.conversation(realtime.ConversationUpdated, left, body)
 	}
 	if how.handover != "" {
-		err = s.writeEvent(ctx, q, ev, p, left, oas.MessageEvent{Type: oas.AiHandedOver, AiReason: &how.handover}, now)
+		err = s.announceHandover(ctx, q, ev, p, left, how.handover, waits, now)
 	} else if left.Status != string(oas.ConversationStatusClosed) {
 		err = s.writeEvent(ctx, q, ev, p, left, oas.MessageEvent{Type: oas.AiStopped}, now)
 	}
@@ -88,6 +90,19 @@ func (s *Server) leaveHandling(ctx context.Context, q *store.Queries, ev *eventB
 	}
 	tellOfWaiting(ev, left, *waits, p.memberRef())
 	return left, waits, nil
+}
+
+// announceHandover writes the timeline event, which triggers the rules, and the event feeds and webhooks carry.
+func (s *Server) announceHandover(ctx context.Context, q *store.Queries, ev *eventBatch, p principal, c store.Conversation, reason oas.AiHandoverReason, waits *uuid.UUID, now time.Time) error {
+	if err := s.writeEvent(ctx, q, ev, p, c, oas.MessageEvent{Type: oas.AiHandedOver, AiReason: &reason}, now); err != nil {
+		return err
+	}
+	body, err := oneConversation(ctx, q, c)
+	if err != nil {
+		return err
+	}
+	ev.conversation(eventAIHandedOver, c, oas.ConversationAiHandedOverData{Conversation: body, Reason: reason, MessageId: waits})
+	return nil
 }
 
 func aiWaits(ctx context.Context, q *store.Queries, c store.Conversation) (*uuid.UUID, error) {
@@ -183,18 +198,19 @@ func (s *Server) mergeAI(ctx context.Context, q *store.Queries, ev *eventBatch, 
 }
 
 // handOver passes the locked conversation from the agent to the team: the customer reads that a person answers, in
-// language or, when that is empty, in the one of the last answer. The reason stays with the team.
-func (s *Server) handOver(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, reason oas.AiHandoverReason, language string) error {
+// language or, when that is empty, in the one of the last answer. The reason stays with the team. waits is the
+// customer's message the team was told of.
+func (s *Server) handOver(ctx context.Context, q *store.Queries, ev *eventBatch, c store.Conversation, reason oas.AiHandoverReason, language string) (waits *uuid.UUID, err error) {
 	agent := principal{workspaceID: c.WorkspaceID, ai: true}
 	left, waits, err := s.leaveHandling(ctx, q, ev, agent, c, aiLeaving{handover: reason})
 	if err != nil || waits == nil {
-		return err
+		return nil, err
 	}
 	if err := s.noticeOfHandover(ctx, q, ev, left, language); err != nil {
-		return err
+		return nil, err
 	}
 	ev.job(AISummaryArgs{WorkspaceID: c.WorkspaceID, ConversationID: c.ID, MessageID: *waits}, nil)
-	return nil
+	return waits, nil
 }
 
 // noticeOfHandover is written by the system, so the customer still waits for an answer. Nothing goes out by e-mail,
@@ -320,7 +336,8 @@ func (s *Server) letGoOfConversation(ctx context.Context, ws, id uuid.UUID) erro
 		if due[0].TurnedOff {
 			reason = oas.AiHandoverTurnedOff
 		}
-		return s.handOver(ctx, q, ev, c, reason, "")
+		_, err = s.handOver(ctx, q, ev, c, reason, "")
+		return err
 	})
 }
 
@@ -465,7 +482,7 @@ func (s *Server) storeAISummary(ctx context.Context, a AISummaryArgs, st aiStand
 		}
 		now := s.now()
 		arg := aiRunRow(aiDraft{workspaceID: a.WorkspaceID, run: newID()}, c, st, res)
-		arg.Purpose, arg.Mode, arg.MessageID, arg.CreatedAt = string(aiForSummary), aiAutomatic, a.MessageID, now
+		arg.Purpose, arg.Mode, arg.MessageID, arg.CreatedAt = string(aiForSummary), string(oas.AiModeAutomatic), a.MessageID, now
 		n, err := q.CreateAiRun(ctx, arg)
 		if err != nil || n == 0 || res.text == "" || res.outcome == oas.AiOutcomeHandOver {
 			return err

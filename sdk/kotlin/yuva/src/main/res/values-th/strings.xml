@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">ถามเอเจนต์ AI</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">เอเจนต์ AI จะตอบก่อน</string>
+    <string name="yuva_ai_person">คุยกับเจ้าหน้าที่</string>
+    <string name="yuva_ai_person_message">ต้องการคุยกับเจ้าหน้าที่</string>
+    <string name="yuva_ai_privacy">นโยบายความเป็นส่วนตัว</string>
     <string name="yuva_connection_connecting">กำลังเชื่อมต่อ…</string>
     <string name="yuva_conversations_empty">ยังไม่มีการสนทนา</string>
     <string name="yuva_conversations_empty_hint">ส่งข้อความถึงเรา แล้วเราจะตอบกลับ</string>

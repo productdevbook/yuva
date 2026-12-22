@@ -46,6 +46,7 @@ internal data class Posted(
     val body: String,
     val bearer: String?,
     val helpArticleId: String? = null,
+    val text: String = "",
 )
 
 internal data class HelpCall(
@@ -138,7 +139,7 @@ internal class FakeServer : Interceptor {
         val asked = path.split("/").getOrNull(4)
         val found = stored.firstOrNull { it.clientId == clientId }
         val id = found?.conversationId ?: asked ?: "new${stored.size + 1}"
-        val post = Posted(path, clientId, id, field(text, "body"), bearer, field(text, "help_article_id").ifEmpty { null })
+        val post = Posted(path, clientId, id, field(text, "body"), bearer, field(text, "help_article_id").ifEmpty { null }, text)
         posts += post
         refusals.removeFirstOrNull()?.let { (status, code, retryAfter) ->
             return Triple(status, """{"status":$status,"code":"$code","detail":"refused"}""", retryAfter)

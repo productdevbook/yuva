@@ -3,91 +3,67 @@ import { useState } from "react"
 import { Navigate, useRoute, useRouter } from "@hamur/adapter-react"
 
 import { LanguagePicker } from "@/components/LanguagePicker"
-import { PanelDialog } from "@/components/PanelDialog"
-import { ConfirmButton, KeyValues, RadioList } from "@/components/SettingsBlocks"
+import { LinkButton } from "@/components/LinkButton"
+import { ConfirmButton, KeyValues } from "@/components/SettingsBlocks"
 import { Card, CardStack, DangerCard, SaveCard } from "@/components/SettingsCard"
-import { Button } from "@/components/ui/button"
-import {
-  afterSave,
-  changedFields,
-  keepMine,
-  NO_EDIT,
-  openText,
-  textUpdate,
-  type TextFields,
-} from "@/features/settings/ai/changes"
-import { AudienceText, ReadState } from "@/features/settings/ai/Knowledge"
+import { buttonVariants } from "@/components/ui/button"
+import { AudienceField } from "@/features/settings/ai/AudienceField"
+import { canRetry, hasText, keepsPages, NO_EDIT, unchecked } from "@/features/settings/ai/changes"
+import { ReadState, useDocumentReason } from "@/features/settings/ai/DocumentState"
+import { FileButton } from "@/features/settings/ai/FileButton"
 import { useAiDocument, useAiDocumentMutations } from "@/features/settings/ai/queries"
-import { useAiError } from "@/features/settings/ai/text"
+import { RetryButton } from "@/features/settings/ai/RetryButton"
+import { checkLink, knowledgeLink, textLink, useAiError, useMoney } from "@/features/settings/ai/text"
+import { TheirVersion, useTextEdit, WholeText } from "@/features/settings/ai/textEdit"
 import { AreaField, FieldRow, TextField } from "@/features/settings/inputs"
 import { Loaded } from "@/features/settings/Loaded"
 import { SettingsPage } from "@/features/settings/SettingsPage"
-import type { AiAudience, AiDocument, Inbox } from "@/lib/api"
-import { useLanguageName } from "@/lib/format"
+import { useAddress } from "@/hooks/use-address"
+import type { AiDocument, Inbox } from "@/lib/api"
+import { formatBytes, formatDateTime } from "@/lib/format"
 import { useSession } from "@/lib/session"
-import { useInboxes } from "@/lib/workspace"
+import { memberName, useInboxes, useMemberMap } from "@/lib/workspace"
 
 const TITLE_LEAST = 3
-
-const knowledge = (inboxId: string) => `/settings/ai/${inboxId}?tab=knowledge`
 
 function Editor({ inboxId, inbox, saved }: { inboxId: string; inbox?: Inbox; saved?: AiDocument }) {
   const { t } = useLingui()
   const { replace } = useRouter()
+  const { params } = useAddress()
   const errorText = useAiError()
-  const { create, update } = useAiDocumentMutations(inboxId, saved?.id ?? "")
-  const [edit, setEdit] = useState(NO_EDIT)
-  const [looking, setLooking] = useState(false)
+  const { create } = useAiDocumentMutations(inboxId, "")
+  const edit = useTextEdit(inboxId, saved, {
+    title: params.get("title") ?? "",
+    locale: inbox?.default_locale ?? "",
+    audience: "",
+    body: "",
+  })
   const [left, setLeft] = useState(false)
-  const empty: TextFields = { title: "", locale: inbox?.default_locale ?? "", audience: "", body: "" }
-  const { from, base, values, theirs } = openText(saved, edit, empty)
-  const set = (change: Partial<TextFields>) => setEdit({ from, draft: changedFields(base, { ...values, ...change }) })
-  const title = values.title.trim()
+  const { values, theirs, update, set } = edit
   const { audience, body, locale } = values
+  const title = values.title.trim()
   const named = [...title].length >= TITLE_LEAST
-  const changes = changedFields(base, { ...values, title })
+  const written = !saved || hasText(saved)
   const run = saved ? update : create
-  const settle = (next: typeof edit) => {
-    update.reset()
-    setEdit(next)
-  }
   const onSave = () => {
     if (!audience || theirs) return
-    if (from)
-      update.mutate(textUpdate(from, { ...values, title }), {
-        onSuccess: (doc) => setEdit((now) => afterSave(base, edit, now, doc)),
-      })
+    if (saved) void edit.save().catch(() => {})
     else
       create.mutate(
         { title, body, audience, ...(locale && { locale }) },
-        { onSuccess: () => void replace(knowledge(inboxId), { block: false }) }
+        { onSuccess: () => void replace(knowledgeLink(inboxId), { block: false }) }
       )
   }
   return (
     <SaveCard
       submit={saved ? undefined : <Trans>Add text</Trans>}
-      changed={Object.keys(changes).length > 0}
-      ready={named && !!body.trim() && !!audience}
+      changed={edit.changed}
+      ready={named && (!written || !!body.trim()) && !!audience}
       saving={run.isPending}
       locked={create.isPending}
       error={theirs ? t`Someone saved this text while you were editing.` : errorText(run.error)}
-      extra={
-        theirs && (
-          <>
-            <Button type="button" variant="outline" size="sm" onClick={() => setLooking(true)}>
-              <Trans>Look at their version</Trans>
-            </Button>
-            {looking && <TheirText theirs={theirs} onClose={() => setLooking(false)} />}
-            <Button type="button" variant="outline" size="sm" onClick={() => settle(NO_EDIT)}>
-              <Trans>Use their version</Trans>
-            </Button>
-            <Button type="button" variant="outline" size="sm" onClick={() => settle(keepMine(edit, theirs))}>
-              <Trans>Keep mine</Trans>
-            </Button>
-          </>
-        )
-      }
-      onCancel={saved && (() => settle(NO_EDIT))}
+      extra={theirs && <TheirVersion edit={edit} />}
+      onCancel={saved && (() => edit.settle(NO_EDIT))}
       onSave={onSave}
     >
       <TextField
@@ -109,73 +85,20 @@ function Editor({ inboxId, inbox, saved }: { inboxId: string; inbox?: Inbox; sav
           onChange={(tag) => set({ locale: tag })}
         />
       </FieldRow>
-      <div className="flex flex-col gap-1.5">
-        <p className="text-sm font-medium">
-          <Trans>Who may be told</Trans>
-        </p>
-        <RadioList<AiAudience | "">
-          id="text-audience"
-          label={t`Who may be told`}
-          value={audience}
-          options={[
-            {
-              value: "customers",
-              title: <Trans>Customers may be told</Trans>,
-              hint: <Trans>The agent may repeat it to anyone who writes to you.</Trans>,
-            },
-            {
-              value: "team",
-              title: <Trans>Team only</Trans>,
-              hint: <Trans>Used only in drafts that a member reads first.</Trans>,
-            },
-          ]}
-          onChange={(v) => set({ audience: v })}
+      <AudienceField id="text-audience" value={audience} onChange={(v) => set({ audience: v })} />
+      {written && (
+        <AreaField
+          id="text-body"
+          label={<Trans>Text</Trans>}
+          rows={14}
+          className="max-h-[60vh]"
+          dir="auto"
+          maxLength={saved && saved.kind !== "text" ? 400_000 : 100_000}
+          value={body}
+          onChange={(v) => set({ body: v })}
         />
-      </div>
-      <AreaField
-        id="text-body"
-        label={<Trans>Text</Trans>}
-        rows={14}
-        className="max-h-[60vh]"
-        dir="auto"
-        maxLength={100_000}
-        value={body}
-        onChange={(v) => set({ body: v })}
-      />
+      )}
     </SaveCard>
-  )
-}
-
-function WholeText({ text }: { text: AiDocument }) {
-  const { t } = useLingui()
-  const language = useLanguageName()
-  return (
-    <>
-      <KeyValues
-        rows={[
-          [t`Language`, language(text.locale)],
-          [t`Who may be told`, <AudienceText key="audience" audience={text.audience} />],
-        ]}
-      />
-      <p className="text-sm break-words whitespace-pre-wrap" dir="auto">
-        {text.body}
-      </p>
-    </>
-  )
-}
-
-function TheirText({ theirs, onClose }: { theirs: AiDocument; onClose: () => void }) {
-  return (
-    <PanelDialog title={theirs.title} onClose={onClose} className="sm:max-w-3xl">
-      <div className="flex max-h-[60vh] flex-col gap-4 overflow-y-auto">
-        <WholeText text={theirs} />
-      </div>
-      <div className="flex justify-end">
-        <Button type="button" variant="outline" onClick={onClose}>
-          <Trans>Close</Trans>
-        </Button>
-      </div>
-    </PanelDialog>
   )
 }
 
@@ -193,6 +116,97 @@ function Reader({ saved }: { saved: AiDocument }) {
   )
 }
 
+function StateCard({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
+  const { canManage } = useSession()
+  const reason = useDocumentReason()
+  if (saved.state === "reading") return <Card text={<Trans>The file is being read.</Trans>} />
+  if (saved.state === "failed")
+    return (
+      <Card
+        tone="warn"
+        title={<Trans>The file could not be read</Trans>}
+        text={reason(saved.error)}
+        foot={
+          canManage &&
+          canRetry(saved) && (
+            <>
+              <p>{keepsPages(saved) && <Trans>Pages that were read are kept and not paid for again.</Trans>}</p>
+              <RetryButton inboxId={inboxId} document={saved} />
+            </>
+          )
+        }
+      />
+    )
+  if (!unchecked(saved)) return null
+  return (
+    <Card
+      tone="warn"
+      title={<Trans>Check the text</Trans>}
+      text={
+        <Trans>
+          A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in
+          drafts.
+        </Trans>
+      }
+    >
+      {canManage && (
+        <LinkButton size="sm" className="self-start max-sm:h-10" to={checkLink(inboxId, saved.id)}>
+          <Trans>Check the text</Trans>
+        </LinkButton>
+      )}
+    </Card>
+  )
+}
+
+function FileCard({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
+  const { t, i18n } = useLingui()
+  const { canManage, workspaceId: ws } = useSession()
+  const money = useMoney()
+  const members = useMemberMap()
+  const { filename = "", size_bytes, pages, cost_usd, cost_limit_usd, reviewed_at, reviewed_by_member_id } = saved
+  const checker = reviewed_by_member_id && members.get(reviewed_by_member_id)
+  const rows: [string, React.ReactNode][] = [
+    [
+      t`File`,
+      <span key="file" dir="auto">
+        {filename}
+      </span>,
+    ],
+    [t`Size`, formatBytes(size_bytes ?? 0, i18n.locale)],
+  ]
+  if (pages) rows.push([t`Pages`, new Intl.NumberFormat(i18n.locale).format(pages)])
+  const most = cost_limit_usd !== undefined && money.whole(cost_limit_usd)
+  if (cost_usd !== undefined)
+    rows.push([t`Cost`, [money.exact(cost_usd), most && t`up to ${most}`].filter(Boolean).join(" · ")])
+  if (reviewed_at)
+    rows.push([
+      t`Checked`,
+      [formatDateTime(reviewed_at, i18n.locale), checker && memberName(checker)].filter(Boolean).join(" · "),
+    ])
+  return (
+    <Card
+      foot={
+        <div className="ms-auto flex flex-wrap gap-2">
+          <a
+            className={buttonVariants({ variant: "outline", size: "sm", className: "max-sm:h-10" })}
+            download={filename}
+            href={`/v1/ai/documents/${encodeURIComponent(saved.id)}/file?workspace_id=${encodeURIComponent(ws)}`}
+          >
+            <Trans>Download</Trans>
+          </a>
+          {canManage && (
+            <FileButton inboxId={inboxId} replaces={saved}>
+              <Trans>Replace file</Trans>
+            </FileButton>
+          )}
+        </div>
+      }
+    >
+      <KeyValues rows={rows} />
+    </Card>
+  )
+}
+
 function DeleteText({ inboxId, saved }: { inboxId: string; saved: AiDocument }) {
   const { replace } = useRouter()
   const { remove } = useAiDocumentMutations(inboxId, saved.id)
@@ -206,7 +220,7 @@ function DeleteText({ inboxId, saved }: { inboxId: string; saved: AiDocument }) 
           title={<Trans>Delete “{title}”?</Trans>}
           description={<Trans>The agent stops using it at once.</Trans>}
           confirm={<Trans>Delete</Trans>}
-          run={() => remove.mutateAsync().then(() => void replace(knowledge(inboxId), { block: false }))}
+          run={() => remove.mutateAsync().then(() => void replace(knowledgeLink(inboxId), { block: false }))}
         >
           <Trans>Delete…</Trans>
         </ConfirmButton>
@@ -224,29 +238,28 @@ export function TextPage() {
   const inbox = inboxes.data?.find((i) => i.id === inboxId)
   const document = useAiDocument(documentId, !fresh)
   const saved = document.data
-  if (fresh && !canManage) return <Navigate to={knowledge(inboxId)} replace />
+  if (fresh && !canManage) return <Navigate to={knowledgeLink(inboxId)} replace />
+  if (saved && saved.inbox_id !== inboxId) return <Navigate to={textLink(saved.inbox_id, documentId)} replace />
   return (
     <SettingsPage
       part="ai"
-      back={{ label: inbox?.name ?? t`AI agent`, to: knowledge(inboxId) }}
+      back={{ label: inbox?.name ?? t`AI agent`, to: knowledgeLink(inboxId) }}
       title={fresh ? t`Add text` : (saved?.title ?? t`Text`)}
-      meta={saved && <ReadState waiting={saved.state === "waiting"} />}
+      meta={saved && <ReadState state={saved.state} />}
     >
       <CardStack>
         {fresh ? (
           <Loaded query={inboxes}>{() => <Editor inboxId={inboxId} inbox={inbox} />}</Loaded>
         ) : (
           <Loaded query={document}>
-            {(doc) =>
-              canManage ? (
-                <>
-                  <Editor key={doc.id} inboxId={inboxId} saved={doc} />
-                  <DeleteText inboxId={inboxId} saved={doc} />
-                </>
-              ) : (
-                <Reader saved={doc} />
-              )
-            }
+            {(doc) => (
+              <>
+                <StateCard inboxId={inboxId} saved={doc} />
+                {canManage ? <Editor key={doc.id} inboxId={inboxId} saved={doc} /> : <Reader saved={doc} />}
+                {doc.kind !== "text" && <FileCard inboxId={inboxId} saved={doc} />}
+                {canManage && <DeleteText inboxId={inboxId} saved={doc} />}
+              </>
+            )}
           </Loaded>
         )}
       </CardStack>

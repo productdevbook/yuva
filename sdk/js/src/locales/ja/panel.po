@@ -35,6 +35,10 @@ msgstr "{name} さんが会話に参加しました"
 msgid "A bug, an idea, a thank-you"
 msgstr "不具合、アイデア、ありがとうの声"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "すべての会話"
 msgid "All systems operational"
 msgstr "すべてのシステムが稼働中"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "最初に AI エージェントが回答します。"
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "ほかに伝えたいことはありますか?(任意)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI エージェントに質問する"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "いかがでしたか?"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "担当者と話したいです。"
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "原因を特定"
 
@@ -303,6 +319,10 @@ msgstr "部分的な障害"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "Powered by {brand}"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "プライバシーポリシー"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "ステータス"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "スクリーンショットを撮る"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "担当者と話す"
 
 #: src/panel/home.ts
 msgid "Talk to us"

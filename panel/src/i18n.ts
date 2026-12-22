@@ -3,7 +3,7 @@ import { i18n, type Messages } from "@lingui/core"
 import { localeCodes, rtlLocales } from "@/localeList"
 
 export type Locale = (typeof localeCodes)[number]
-type Catalog = "messages" | "analytics" | "designs" | "help" | "roadmap" | "changelog"
+type Catalog = "messages" | "analytics" | "designs" | "help" | "roadmap" | "changelog" | "reports"
 
 type Loader = () => Promise<{ messages: Messages }>
 

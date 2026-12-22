@@ -33,27 +33,7 @@ jobs:
           version="${TAG#v}"
           prerelease=false
           [[ "$version" == *-* ]] && prerelease=true
-          declare -A found=(
-            [openapi/openapi.yaml]="$(sed -n 's/^  version: //p' openapi/openapi.yaml | head -1)"
-            [sdk/js/package.json]="$(jq -r .version sdk/js/package.json)"
-            [sdk/kotlin/gradle.properties]="$(sed -n 's/^yuva.version=//p' sdk/kotlin/gradle.properties)"
-            [sdk/swift/Sources/YuvaKit/Yuva.swift]="$(sed -n 's/.*static let version = "\(.*\)".*/\1/p' sdk/swift/Sources/YuvaKit/Yuva.swift)"
-            [deploy/mcpb/manifest.json]="$(jq -r .version deploy/mcpb/manifest.json)"
-            [server.json]="$(jq -r .version server.json)"
-          )
-          for file in "${!found[@]}"; do
-            if [[ "${found[$file]}" != "$version" ]]; then
-              echo "::error file=$file::version is ${found[$file]}, the tag is $version"
-              exit 1
-            fi
-          done
-          for key in version appVersion; do
-            chart="$(sed -n "s/^$key: \"\{0,1\}\([^\"]*\)\"\{0,1\}$/\1/p" deploy/helm/yuva/Chart.yaml)"
-            if [[ "$chart" != "$version" ]]; then
-              echo "::error file=deploy/helm/yuva/Chart.yaml::$key is $chart, the tag is $version"
-              exit 1
-            fi
-          done
+          .github/scripts/version-check.sh "$version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "prerelease=$prerelease" >> "$GITHUB_OUTPUT"
 

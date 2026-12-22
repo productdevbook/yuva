@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# listă} few {# liste} other {# de liste}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-mail} few {# e-mailuri} other {# de e-mailuri}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# membru a depășit ținta pentru primul răspuns} few {# membri au depășit ținta pentru primul răspuns} other {# de membri au depășit ținta pentru primul răspuns}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# punct} few {# puncte} other {# de puncte}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# postare} few {# postări} other {# de postări}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# produs cere o evaluare când o conversație este închisă.} few {# produse cer o evaluare când o conversație este închisă.} other {# de produse cer o evaluare când o conversație este închisă.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produs} few {# produse} other {# de produse}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# evaluare} few {# evaluări} other {# de evaluări}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Cititorii au căutat # subiect fără articol} few {Cit
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {destinatar} few {destinatari} other {de destinatari}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Satisfacție sub țintă pentru # membru} few {Satisfacție sub țintă pentru # membri} other {Satisfacție sub țintă pentru # de membri}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -410,6 +390,11 @@ msgstr "{0, plural, one {Arată # produs} few {Arată toate cele # produse} othe
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Cineva așteaptă un răspuns de # zi} few {Cineva așteaptă un răspuns de # zile} other {Cineva așteaptă un răspuns de # de zile}}"
+
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {Agentul răspunde din nou la # întrebare. Clienților nu li se trimite nimic.} few {Agentul răspunde din nou la # întrebări. Clienților nu li se trimite nimic.} other {Agentul răspunde din nou la # de întrebări. Clienților nu li se trimite nimic.}}"
 
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
@@ -472,11 +457,6 @@ msgstr "{0} nu este o adresă de e-mail"
 msgid "{0} left in the last {days} days"
 msgstr "{0} s-au dezabonat în ultimele {days} zile"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} membri"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -497,18 +477,6 @@ msgstr "{0} nu este în echipă"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} nu este deschis pentru această echipă"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} din {1} comentarii; cele mai noi sunt primele."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} din {1}; cele mai noi și cele încă întârziate sunt primele."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -561,11 +529,6 @@ msgstr "{0} raportează o problemă"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "Setări {0}"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} echipe"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -636,6 +599,10 @@ msgstr "{author} în numele lui {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, trimis de {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} la 1.000 de conversații, măsurat pe răspunsurile de aici ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent nu este în nicio echipă și nu vede nicio căsuță.} few {# agenți nu sunt în nicio echipă și nu văd nicio căsuță.} other {# de agenți nu sunt în nicio echipă și nu văd nicio căsuță.}}"
@@ -652,17 +619,9 @@ msgstr "{blocks, plural, one {# de corectat} few {# de corectat} other {# de cor
 msgid "{breached} breached"
 msgstr "{breached} depășite"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} conversații deschise peste termen"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} te-a invitat ca {role}. Invitația este valabilă până la {until}; dacă te alături, {workspace} se adaugă la spațiile tale de lucru."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} peste"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -781,6 +740,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# produs} few {# produse} other {# de produse}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# întrebare așteaptă încă un răspuns.} few {# întrebări așteaptă încă un răspuns.} other {# de întrebări așteaptă încă un răspuns.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -1099,10 +1062,6 @@ msgstr "{mailed, plural, one {# eveniment vine și prin e-mail.} few {# evenimen
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} te-a invitat în {workspace} pe Yuva ca {roleName}. Conectează-te cu această adresă de e-mail pentru a accepta."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} respectate, {missedN} depășite"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "{mine} dintre ele de către tine."
@@ -1310,6 +1269,10 @@ msgstr "{n} așteaptă clientul"
 #: src/features/conversation/composer/SavedFileChips.tsx
 msgid "{name} · no longer exists"
 msgstr "{name} · nu mai există"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} a trimis deja un răspuns din această ciornă AI."
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
@@ -1698,18 +1661,6 @@ msgstr "{rate} mesaje pe secundă"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} mesaje pe secundă · unul la {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# evaluare} few {# evaluări} other {# de evaluări}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} din {closedN} finalizate"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} din cele {closedN} conversații finalizate au fost evaluate."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1803,10 +1754,6 @@ msgstr "{size, plural, one {# persoană} few {# persoane} other {# de persoane}}
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · alege alt fișier"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} aproape de termen"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2016,10 +1963,6 @@ msgstr "<0>{host}</0> nu se află printre site-urile permise; chatul nu poate î
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> importate · {already} deja în Yuva · <1>{skipped} omise</1> · <2>{failed} eșuate</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> ținte au fost respectate la timp și <1>{breachedText}</1> au fost depășite. Țintele pentru primul răspuns, răspunsul următor și rezolvare se numără împreună."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> a întrebat pe {date}, pe {page}"
@@ -2141,7 +2084,6 @@ msgid "90 days"
 msgstr "90 de zile"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "Percentila 90"
 
@@ -2266,10 +2208,6 @@ msgstr "O conversație nu poate fi închisă până când acest câmp are o valo
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "O conversație s-a schimbat"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "O conversație contează pentru echipa căreia i-a fost dată acum. Un membru poate face parte din mai multe echipe."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2542,6 +2480,10 @@ msgstr "Un mesaj a fost adăugat"
 msgid "A message was removed from a thread"
 msgstr "Un mesaj a fost eliminat dintr-o conversație"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Un model poate citi greșit un preț, o dată sau un număr de telefon. Până când cineva verifică textul, acesta este folosit doar în ciorne."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Un monitor observă o problemă înaintea clienților tăi și schimbă pagina în locul tău."
@@ -2582,6 +2524,10 @@ msgstr "Este disponibilă o versiune nouă a aplicației, cu cele mai recente î
 msgid "A new version of Yuva is ready."
 msgstr "O versiune nouă de Yuva este gata."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "O rulare mai nouă a răspuns la această întrebare. Uită-te mai întâi la noul răspuns."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "O pagină apare aici odată cu prima ei evaluare sau întrebare."
@@ -2609,6 +2555,10 @@ msgstr "O parte a produsului tău de care depind clienții."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "un passkey"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "Un PDF poate avea cel mult 100 de pagini."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -2660,14 +2610,6 @@ msgstr "O intrare publicată din Noutăți a fost ștearsă"
 msgid "A question"
 msgstr "O întrebare"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "O evaluare contează pentru produsul conversației și pentru membrul căruia i-a fost atribuită."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "O evaluare contează pentru produsul conversației și pentru membrul căruia i-a fost atribuită. Pot fi evaluate doar conversațiile închise după ce un produs a început să ceară evaluări."
-
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
 msgstr "Postările unui cititor așteaptă un membru până când una dintre ele este aprobată. Utilizatorii conectați ai aplicației tale publică imediat."
@@ -2691,6 +2633,10 @@ msgstr "Un răspuns scris de {client} așteaptă în conversație astfel"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Un răspuns nu a putut fi livrat"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Un răspuns din această ciornă AI a fost deja trimis."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -3218,6 +3164,12 @@ msgstr "Adaugă domeniu"
 msgid "Add endpoint"
 msgstr "Adaugă un endpoint"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Adaugă fișier"
+
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add group"
@@ -3299,6 +3251,11 @@ msgstr "Adaugă persoană"
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Add product"
 msgstr "Adaugă produs"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Adaugă o întrebare"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
@@ -3593,15 +3550,23 @@ msgstr "Data consimțământului"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "Agent AI"
 
@@ -3649,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3665,11 +3627,6 @@ msgstr "Toate"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Toate · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Toate cele {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3778,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Toate politicile SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Toate echipele"
 
@@ -3979,6 +3935,10 @@ msgstr "Răspunsurile, notele și conversațiile atribuite ale unui agent devin 
 msgid "An analytics property of the inbox raised an alert"
 msgstr "O proprietate de analiză a căsuței a declanșat o alertă"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Un răspuns"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "Un răspuns a fost acceptat în <0>{title}</0>"
@@ -4045,6 +4005,10 @@ msgstr "O intrare din zip se despachetează la mai mult de 100 de ori dimensiune
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Un semn de exclamare și de la 1 până la 20 de litere mici."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "A fost folosită o sursă așteptată."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "O adresă de imagine https."
@@ -4058,8 +4022,12 @@ msgid "An import is already running in this help center."
 msgstr "Un import rulează deja în acest centru de ajutor."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "O căsuță poate avea cel mult {most} texte."
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "O căsuță poate avea cel mult {most} întrebări salvate. Șterge mai întâi una."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts and files."
+msgstr "O căsuță poate avea cel mult {most} texte și fișiere."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -4285,7 +4253,7 @@ msgstr "Un alt spațiu de lucru a dovedit adresa {name}"
 msgid "Another workspace proved this address later"
 msgstr "Alt spațiu de lucru a dovedit această adresă mai târziu"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Răspuns"
 
@@ -4296,6 +4264,12 @@ msgstr "Răspuns (opțional)"
 #: src/features/discussions/Thread.tsx
 msgid "Answer cleared"
 msgstr "Răspuns șters"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Răspunde și în alte limbi"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
@@ -4317,23 +4291,6 @@ msgstr "Răspunde la adresa ta de suport"
 #: src/features/discussions/DiscussionState.tsx
 msgid "Answered"
 msgstr "Cu răspuns"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "a răspuns {by} cu întârziere"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "răspuns cu întârziere"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Răspuns cu întârziere"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Răspunsuri cu întârziere {0}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
@@ -4390,10 +4347,6 @@ msgstr "Oricine deschide pagina poate citi asta. Elimină numele, adresele de e-
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Tot ce folosește această cheie nu mai funcționează imediat. Acțiunea nu poate fi anulată."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Vrei să adaugi ceva? (opțional)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -4612,6 +4565,10 @@ msgstr "Ca un conector personalizat în claude.ai și Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Ca un server MCP personalizat în ChatGPT pe web"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Conform așteptărilor: {right} din {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5059,6 +5016,7 @@ msgid "Auto-reply"
 msgstr "Răspuns automat"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automat"
@@ -5145,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Înapoi la De făcut"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Slab"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Doar proaste"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Evaluări proaste"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Proastă, sub zero"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5192,10 +5135,6 @@ msgstr "Trimite semnal doar când sarcina a reușit."
 msgid "before {0}"
 msgstr "înainte {0}"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Înainte ca o țintă să expire, pleacă un avertisment, iar când este depășită, o notificare: către membrul atribuit sau către echipa lui când nu e atribuit nimeni."
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Înainte de primul mesaj"
@@ -5208,7 +5147,7 @@ msgstr "Înainte să te conectezi"
 msgid "Before you send"
 msgstr "Înainte de trimitere"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Se citește"
 
@@ -5381,9 +5320,6 @@ msgstr "Respinse: {bounced}"
 msgid "Brands"
 msgstr "Mărci"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Încălcat"
@@ -5393,18 +5329,6 @@ msgstr "Încălcat"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "depășit de {0} ori, înainte {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Ținte depășite pe zi"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Ținte depășite pe lună"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Ținte depășite pe săptămână"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5523,7 +5447,6 @@ msgid "by {0}"
 msgstr "prin {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "După canal"
 
@@ -5536,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "după cele mai puține conversații deschise"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "După etichetă"
 
@@ -5550,12 +5472,10 @@ msgid "By list"
 msgstr "După listă"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "După membru"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "După produs"
 
@@ -5564,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "prin regula {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "După politica SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "După echipă"
 
@@ -5582,9 +5500,12 @@ msgstr "De către echipă"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Primite"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Rezultatul de acum"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -5786,6 +5707,10 @@ msgstr "Schimbă"
 msgid "Change address"
 msgstr "Schimbă adresa"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Schimbă limbile"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Schimbă ritmul"
@@ -5909,7 +5834,6 @@ msgstr "Schimbarea domeniului de trimitere oprește semnarea DKIM până o react
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6034,6 +5958,11 @@ msgstr "Verifică instalarea"
 msgid "Check the records"
 msgstr "Verifică înregistrările"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Verifică textul"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Verifică ce scrie și ce schimbă în această conversație. Nu se trimite nimic până nu trimiți tu."
@@ -6055,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "Casetele de selectare se afișează mereu."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Verificat"
 
@@ -6276,7 +6206,7 @@ msgstr "Ceasurile se schimbă pe {date}; orele rămân {start}–{end} ora local
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6606,7 +6536,10 @@ msgstr "Conectează un asistent"
 msgid "Connect Claude or OpenAI"
 msgstr "Conectează Claude sau OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6793,10 +6726,6 @@ msgstr "Conversație"
 msgid "Conversation actions"
 msgstr "Acțiunile conversației"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Conversație închisă"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Câmpuri de conversație"
@@ -6875,10 +6804,6 @@ msgstr "Conversațiile din căsuțele poștale pe care nu le poți citi sunt șt
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Conversațiile în care nimeni nu a scris după import sunt șterse. Nimic nu se schimbă în {source}."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Conversații peste țintă"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Conversații începute: {started}"
@@ -6894,10 +6819,6 @@ msgstr "Conversațiile care au început pe el își păstrează mesajele."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Conversațiile așteaptă neatribuite; un membru al echipei preia una."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Conversații fără echipă"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -6993,6 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Copierea continuă de unde s-a oprit după ce se reconectează."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Cost"
@@ -7000,6 +6925,10 @@ msgstr "Cost"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Costurile sunt estimate pentru trei răspunsuri pe conversație, după cantitatea de cunoștințe a acestei căsuțe și limba ei."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Costurile sunt pentru trei răspunsuri pe conversație. Fără o medie măsurată, sunt estimate după cantitatea de cunoștințe a acestei căsuțe și limba ei."
 
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
@@ -7030,10 +6959,6 @@ msgstr "Nu s-a putut roti secretul. Încearcă din nou."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Nu s-a putut salva cheia. Verifică câmpurile și încearcă din nou."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Număr"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7299,9 +7224,14 @@ msgstr "Client"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Clienți"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Clienților li se cere mai întâi acordul."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -7311,7 +7241,7 @@ msgstr "Clienții nu pot vedea încă acest lucru."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Clienții primesc ce se scrie, fără ca cineva să verifice înainte."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Se poate spune clienților"
 
@@ -7347,6 +7277,10 @@ msgstr "Clienții a căror limbă nu este în listă citesc textul de mai sus."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Clienții scriu prin chat, aplicație sau e-mail; evaluările, alocarea și SLA funcționează aici."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Clienții, după verificare"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -7500,6 +7434,7 @@ msgstr "Delegați"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7460,7 @@ msgstr "Șterge"
 msgid "Delete “{name}”?"
 msgstr "Ștergi „{name}”?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Ștergi „{title}”?"
@@ -7819,6 +7755,7 @@ msgstr "Ștergi căsuțele tale personale din {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7887,7 +7824,6 @@ msgstr "Liste șterse"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Membru șters"
@@ -7903,10 +7839,6 @@ msgstr "Politică ștearsă"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Cititor șters"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Echipă ștearsă"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8277,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "Indisponibil din {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Descarcă"
@@ -8474,6 +8407,10 @@ msgstr "E-mail"
 msgid "E-mail address"
 msgstr "Adresă de e-mail"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "Adresele de e-mail, numerele de card și IBAN-urile sunt înlocuite la salvare."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8567,10 +8504,6 @@ msgstr "Fiecare conversație se închide după răspuns. Clienții îl primesc i
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Fiecare conversație păstrează starea pe care o raportează {provider} pentru ea: deschisă, în așteptare sau închisă."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Fiecare punct este un membru: mai la dreapta înseamnă mai multe răspunsuri, mai sus înseamnă un prim răspuns mai târziu."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Fiecare merge în canalul de e-mail al căsuței sale pentru adresa lui, altfel în cel mai vechi canal de e-mail al acelei căsuțe, ca răspunsurile să ajungă la client. O căsuță fără canal de e-mail le păstrează doar ca istoric."
@@ -8663,8 +8596,8 @@ msgstr "Economic"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -8862,6 +8795,7 @@ msgstr "Introdu un nume."
 msgid "Enter a size in MB, such as 10."
 msgstr "Introdu o dimensiune în MB, de exemplu 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Introdu un titlu de cel puțin 3 caractere."
@@ -9164,6 +9098,16 @@ msgstr "Exemplu S.R.L."
 msgid "Expected every"
 msgstr "Așteptat la fiecare"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Rezultat așteptat"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Surse așteptate"
+
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
 msgstr "Stare așteptată"
@@ -9254,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9318,10 @@ msgstr "Cifre pe listă"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Fișier"
 
@@ -9502,7 +9451,6 @@ msgstr "Finalizează fără verificare"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Finalizat"
 
@@ -9542,16 +9490,12 @@ msgstr "primul răspuns"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Primul răspuns"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "primul răspuns {first}"
@@ -9568,10 +9512,6 @@ msgstr "Primul răspuns cu {part} mai lent: acum {a}, înainte {b}."
 msgid "First reply after {reply}."
 msgstr "Primul răspuns după {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Primul răspuns contează pentru membrul care l-a trimis; rezolvarea, pentru membrul care a închis; satisfacția și SLA, pentru membrul atribuit. Totalul numără și ce nu a fost scris pentru un membru."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9580,7 +9520,6 @@ msgstr "Primul răspuns, percentila 90"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Primul răspuns, mediană"
 
@@ -10109,23 +10048,9 @@ msgstr "Ajunge la {people} persoane."
 msgid "Goes to the customer"
 msgstr "Ajunge la client"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Bun"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Evaluări bune și proaste"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Doar bune"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Bună, peste zero"
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Continuarea ar putea costa mai mult decât s-a confirmat."
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -10147,7 +10072,7 @@ msgstr "l-a primit și nu a dat clic pe nimic"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10172,8 +10097,6 @@ msgid "Group"
 msgstr "Grup"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Grupează după"
 
@@ -10222,6 +10145,10 @@ msgstr "Predă {name}"
 msgid "Hand over to {who}"
 msgstr "Predă lui {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Predarea către echipă"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10231,8 +10158,11 @@ msgstr "Predă atribuirii automate"
 msgid "Handed over"
 msgstr "Predată"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Predată echipei"
 
@@ -10251,6 +10181,10 @@ msgstr "identificator"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Identificator"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Motivul predării"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10525,10 +10459,6 @@ msgstr "Cum sunt găsite companiile"
 msgid "How did they agree?"
 msgstr "Cum au fost de acord?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Cum ne-a ieșit?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Cum au fost de acord abonații tăi?"
@@ -10548,15 +10478,6 @@ msgstr "Cât de repede răspunde și rezolvă echipa conversațiile pe care le c
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Cum se deschid e-mailurile HTML. Poți comuta în continuare fiecare mesaj."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Cum se numără"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Cum se întreabă"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -10669,6 +10590,10 @@ msgstr "Vreau să primesc e-mailuri despre {listName} de la {inboxName}. Mă pot
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Voi răspunde"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Sunt agentul AI pentru {name}. Puteți cere oricând să vorbiți cu o persoană."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -10999,10 +10924,6 @@ msgstr "În Intercom, deschide Settings › Integrations › Developer Hub, aleg
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "În Microsoft 365 aceasta este redirecționarea căsuței sau o regulă de flux de e-mail; un admin ar putea trebui să permită mai întâi redirecționarea externă."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "În produse"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11052,10 +10973,6 @@ msgstr "În textul unui e-mail"
 msgid "In this browser tab"
 msgstr "În această filă de browser"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "În această perioadă"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "În această perioadă, <0>{visitors}</0> vizitatori au venit pe site-urile tale, cu {part} mai puțini decât înainte."
@@ -11067,10 +10984,6 @@ msgstr "În această perioadă, <0>{visitors}</0> vizitatori au venit pe site-ur
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "În această perioadă, <0>{visitors}</0> vizitatori au venit pe site-urile tale."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "În această perioadă, echipa a dat <0>{replies}</0> răspunsuri și a închis <1>{closed}</1> conversații."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11337,6 +11250,10 @@ msgstr "este unul dintre"
 msgid "is set"
 msgstr "este setat"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Este corect acest răspuns?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11444,10 +11361,6 @@ msgstr "Este ascunsă împreună cu orice altă postare a autorului ei care așt
 msgid "It is in another member’s personal mailbox"
 msgstr "Se află în căsuța personală a altui membru"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Este oprită în {offNames}; de acolo nu vin evaluări."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Se elimină din toate conversațiile."
@@ -11472,7 +11385,7 @@ msgstr "Trebuie să se încheie în browserul membrului care a pornit-o. Porneș
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Are nevoie de o listă publică, nearhivată, și de un canal care poate trimite."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "E nevoie de un cont, o decizie sau o acțiune."
 
@@ -11499,6 +11412,14 @@ msgstr "Se oprește definitiv. Ce a fost importat rămâne, iar credențialele c
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Se oprește definitiv. Ce a fost importat rămâne, iar tokenul Yuva este șters. Nimic nu se schimbă în {provider}."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Nu va primi notificări până când aplicația nu este deschisă din nou. Pentru a le opri definitiv, deconectați aplicația din Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Se oprește când preiei conversația sau trimiți un răspuns."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11675,7 +11596,7 @@ msgid "Keep everything"
 msgstr "Păstrează tot"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Păstrează varianta mea"
 
@@ -11805,7 +11726,6 @@ msgstr "Cunoscut din {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Etichetă"
@@ -11864,7 +11784,9 @@ msgstr "Etichetele sortează conversațiile pe subiecte; regulile, timpii de ră
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -11893,8 +11815,14 @@ msgstr "Versiuni pe limbi"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Limbi"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Limbile răspunsurilor automate"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -12459,10 +12387,6 @@ msgstr "Live"
 msgid "Live chat"
 msgstr "Chat live"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Încărcare și primul răspuns"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Încarcă imaginile"
@@ -12543,7 +12467,7 @@ msgstr "Cea mai lungă:"
 msgid "Look"
 msgstr "Aspect"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Vezi versiunea lor"
 
@@ -12579,10 +12503,6 @@ msgstr "Litere mici, cifre, cratime și liniuțe de subliniere; de la 2 la 32 de
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Litere mici, cifre, cratime, liniuțe de subliniere și puncte. Fix după ce mesajul în masă este trimis."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Cea mai mică dintre membri"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -12989,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "Media, linkuri și documente"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "mediană"
 
@@ -13010,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "Mediană, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13022,8 +12938,6 @@ msgid "Member"
 msgstr "Membru"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13047,10 +12961,6 @@ msgstr "Membrii le văd în meniul din antet, persoanele invitate în e-mailul d
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Membrii văd orele în propriul fus orar; rapoartele numără în acesta pentru toți."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Membri sub țintă"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13224,8 +13134,6 @@ msgstr "Mesaje către clienți"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Mesajele, notele, fișierele și etichetele se mută în conversația pe care o păstrezi; celelalte se șterg, iar linkurile lor duc la ea. Acțiunea nu poate fi anulată."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Respectat"
@@ -13233,16 +13141,6 @@ msgstr "Respectat"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Respectat {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Respectate și depășite"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Pondere respectată"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13342,6 +13240,7 @@ msgstr "Aplicație mobilă"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Model"
@@ -13598,7 +13497,6 @@ msgstr "E-mailul cu biletul meu nu a ajuns; când ajunge?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14116,15 +14014,9 @@ msgid "next reply"
 msgstr "răspunsul următor"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Răspunsul următor"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "răspunsul următor {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14214,6 +14106,10 @@ msgstr "Niciun mesaj în masă al acestei căsuțe nu a fost trimis încă cu ur
 msgid "No broadcasts yet"
 msgstr "Încă nu există mesaje în masă"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Niciun browser sau telefon nu primește încă notificări push."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "Încă nu există răspunsuri gata făcute. Adaugă-le în setări."
@@ -14279,15 +14175,12 @@ msgstr "Fără confirmare"
 msgid "No conversation #{number}"
 msgstr "Nu există conversația #{number}"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Nicio conversație nu a depășit o țintă în această perioadă."
-
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Nicio conversație"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Nicio conversație aici."
@@ -14386,6 +14279,10 @@ msgstr "Nicio intrare nu corespunde acestor filtre."
 msgid "No events recorded."
 msgstr "Niciun eveniment înregistrat."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Nu a fost folosită nicio sursă așteptată."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Niciun export încă."
@@ -14471,6 +14368,10 @@ msgstr "Încă nu există etichete"
 msgid "No labels yet. Add them in settings."
 msgstr "Încă nu există etichete. Adaugă-le în setări."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Nicio limbă nu a trecut încă testul nostru cu {id}. Dacă nu permiți alte limbi, agentul scrie o ciornă și predă fiecare conversație echipei."
+
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
 msgstr "Nicio limbă nu se potrivește"
@@ -14500,6 +14401,7 @@ msgid "No locked discussions."
 msgstr "Nicio discuție blocată."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Nu mai este disponibil"
 
@@ -14612,10 +14514,6 @@ msgstr "Fără notificări push de la {start} la {end}; e-mailurile așteaptă p
 msgid "No ratings"
 msgstr "Fără evaluări"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Nicio evaluare în această perioadă"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Nicio evaluare în acest interval."
@@ -14632,10 +14530,6 @@ msgstr "Încă nu există răspunsuri."
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Nu pornește nicio cerere care l-ar putea depăși. O lună este o lună calendaristică în UTC."
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Fără ținte de timp de răspuns în această perioadă"
-
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Nicio rulare în ultimele 30 de zile."
@@ -14643,6 +14537,10 @@ msgstr "Nicio rulare în ultimele 30 de zile."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Încă nu există audiențe salvate"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Încă nu există întrebări salvate"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14693,7 +14591,6 @@ msgstr "Nu există încă nicio pagină de stare. Creează mai întâi una la St
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Fără subiect"
@@ -14726,22 +14623,10 @@ msgstr "Încă nu există etichete"
 msgid "No target has started yet."
 msgstr "Niciun obiectiv nu a început încă."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Nicio țintă nu a fost măsurată în această perioadă."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "fără echipă"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Fără echipă"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Nicio echipă nu a avut activitate în această perioadă."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14833,10 +14718,6 @@ msgstr "Nu s-a găsit nimeni"
 msgid "Nobody has mentioned you yet"
 msgstr "Nimeni nu te-a menționat încă"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Nimeni n-a răspuns și n-a închis nimic în această perioadă."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Încă nimeni aici"
@@ -14878,10 +14759,6 @@ msgstr "Nu așteaptă nimeni."
 msgid "Nobody joined or left in this window."
 msgstr "Nimeni nu s-a alăturat sau nu a plecat în acest interval."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Nimeni nu a lăsat un comentariu cu evaluare în această perioadă."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Nimeni nu pare un duplicat"
@@ -14901,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Nimeni nu a deschis încă un link."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Nimeni nu a evaluat o conversație în această perioadă."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -14981,6 +14854,22 @@ msgstr "Nu este admin"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Nu este un origin: {notOrigins}. Folosește doar schema și gazda, ca https://www.example.com."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Fără răspuns la ultima rulare: agentul sau conversația clientului nu a putut fi folosită."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Fără răspuns la ultima rulare: bugetul este cheltuit."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Fără răspuns la ultima rulare: furnizorul nu a răspuns."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Diferit de cel așteptat"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
@@ -15084,6 +14973,10 @@ msgstr "nerulat"
 msgid "Not run"
 msgstr "Nerulat"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Încă nerulată"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Not saved"
@@ -15151,6 +15044,10 @@ msgstr "Nu a ajuns după un minut? Uită-te în dosarul de spam sau cere un cod 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Not tracked"
 msgstr "Nemonitorizat"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Nefolosit"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
@@ -15366,7 +15263,7 @@ msgstr "Încă nimic trimis."
 msgid "Nothing snoozed"
 msgstr "Nimic amânat"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nimic din ce știe agentul nu răspunde la asta."
 
@@ -15398,13 +15295,8 @@ msgstr "Nimic necitit."
 msgid "Nothing waiting"
 msgstr "Nimic în așteptare"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Nimic nu a fost finalizat sau evaluat în această perioadă."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "În această perioadă nu s-a măsurat nimic."
@@ -15440,7 +15332,6 @@ msgstr "Notificări către abonați"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Setări de notificări"
 
@@ -15451,7 +15342,6 @@ msgstr "Setări de notificări"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15533,6 +15423,10 @@ msgstr "Poziția {place} în lista regulilor · modificată {when}"
 msgid "Numbered list"
 msgstr "Listă numerotată"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Numerele, datele și adresele sunt marcate. Compară-le cu originalul."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15546,10 +15440,6 @@ msgstr "Buletin informativ din octombrie"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Din cele {counted} persoane numărate, {out} au fost omise când le venise rândul la e-mail."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Din <0>{rated}</0> evaluări, <1>{goodPart}</1> au fost bune și <2>{badN}</2> proaste."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15557,7 +15447,6 @@ msgstr "oprit"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -15670,6 +15559,10 @@ msgstr "Pe Mac, folosește Command în loc de Ctrl"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "La egalitate, o primește membrul care a așteptat cel mai mult."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "Pe automat, răspunde singur și predă conversația echipei când nu e sigur sau clientul cere o persoană."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "Implicit pornit. Linkurile către site-urile tale primesc utm_source=newsletter, utm_medium=email și numele campaniei, deci Analiza arată vizitele aduse de acest mesaj în masă. Linkurile cu propriii parametri utm_ îi păstrează."
@@ -15774,6 +15667,10 @@ msgstr "Un e-mail la fiecare {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Una dintre ele este în Coșul de gunoi sau în spam, este un e-mail nou netrimis sau este de alt tip. Feedbackul se îmbină doar cu feedback."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "O pagină conține mai mult text decât se poate citi o dată."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -15887,10 +15784,6 @@ msgstr "Sunt listate doar canalele în care botul Yuva este membru. În Slack, i
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Doar contactele a căror limbă este una dintre acestea."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Aici contează doar conversațiile aflate sub o politică SLA."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16249,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "Deschide în Rapoarte"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Deschide în căsuță"
 
@@ -16505,6 +16396,7 @@ msgid "Origin"
 msgstr "Origine"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Original"
@@ -16695,6 +16587,14 @@ msgstr "Pachet pentru React, Next.js și Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Pagină"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Pagina {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Pagina {number} nu a putut fi afișată."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Pagina unde au fost de acord (opțional)"
@@ -16704,13 +16604,23 @@ msgstr "Pagina unde au fost de acord (opțional)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Pagini"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Pagini rămase de citit"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Paginile care încorporează cheia veche nu mai pot porni chaturi până nu actualizezi fragmentul. Vizitatorii care deja discută își păstrează sesiunea."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Paginile citite se păstrează și nu se plătesc din nou."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16745,6 +16655,10 @@ msgstr "Pasaje folosite"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Trecut"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Au trecut testul nostru cu {id}: {passed}. În alte limbi, agentul scrie o ciornă și predă conversația echipei."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -16899,6 +16813,10 @@ msgstr "Întrerupt până la {when}. Fluxul tău se umple în continuare; nu se 
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "În pauză. Nimic nu se citește de la {from} până nu reiei."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, text sau HTML, până la {max}."
+
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -16961,10 +16879,6 @@ msgstr "Oamenii se înscriu prin formularele tale, prin import sau prin API. Aco
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Persoanele aleg una dintre acestea când trimit feedback din aplicațiile și paginile {name}."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Contactele evaluează o conversație cu un deget în sus sau în jos când este închisă. Încearcă o perioadă mai lungă."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17297,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "Alege fișierul de importat."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Alege fișierul sau trage-l aici"
 
@@ -17435,10 +17350,6 @@ msgstr "PNG, JPEG sau WebP, cel mult 2 MB; se decupează în pătrat. Fără una
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Îndreaptă înregistrările MX către Yuva așa cum descrie ghidul de e-mail. Sincronizarea prinde e-mailul care între timp încă ajunge la vechiul server."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Politici"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17537,19 +17448,11 @@ msgstr "Conversația anterioară"
 msgid "Previous language"
 msgstr "Limba anterioară"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Perioada anterioară"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "perioada anterioară {0}"
@@ -17621,7 +17524,6 @@ msgstr "Mesaje proactive"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17883,11 +17785,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Pune aceste două elemente sub fiecare pagină. Cititorii evaluează pagina și pun întrebări acolo, iar tu răspunzi aici."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Întrebare"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Întrebare de clarificare"
 
@@ -17928,10 +17831,6 @@ msgstr "Citat"
 #: src/features/status/Responses.tsx
 msgid "Range"
 msgstr "Interval"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Evaluată"
 
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
@@ -17977,18 +17876,6 @@ msgstr "Evaluare"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Evaluări"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Evaluări pe zi"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Evaluări pe lună"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Evaluări pe săptămână"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18077,6 +17964,10 @@ msgstr "Citește conversațiile, mesajele, etichetele și răspunsurile gata fă
 msgid "Read help centers, collections and articles"
 msgstr "Citește centre de ajutor, colecții și articole"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Citește pentru cel mult {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Citește listele de corespondență, abonații și înregistrările de consimțământ"
@@ -18126,6 +18017,10 @@ msgstr "Citește ghidul"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Citește spațiul de lucru, membrii, căsuțele și canalele"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Citești acest PDF?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18077,7 @@ msgstr "Citiri, 30 de zile"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Gata"
 
@@ -18405,12 +18300,10 @@ msgid "Remove {0}?"
 msgstr "Elimini {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Elimină {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Elimini {dn}?"
 
@@ -18438,6 +18331,7 @@ msgstr "Elimină {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Elimină {name}"
 
@@ -18448,6 +18342,7 @@ msgstr "Elimini pe {name} din spațiul de lucru?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Elimini pe {name}?"
 
@@ -18741,6 +18636,11 @@ msgstr "Redeschisă"
 msgid "Replace"
 msgstr "Înlocuiește"
 
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Înlocuiește fișierul"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -18753,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "a răspuns"
 
@@ -18773,8 +18672,6 @@ msgstr "A răspuns"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Răspunsuri"
@@ -18920,7 +18817,7 @@ msgstr "Răspunde la un mesaj în masă"
 msgid "Reply to everyone"
 msgstr "Răspunde tuturor"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Răspuns la o mulțumire"
 
@@ -19043,15 +18940,9 @@ msgid "resolution"
 msgstr "rezolvare"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Rezolvare"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "rezolvare {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19073,7 +18964,6 @@ msgstr "Rezolvat"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Rezolvat în"
 
@@ -19275,13 +19165,14 @@ msgstr "Revocarea încheie accesul imediat; ca să-l folosești din nou, conecte
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Revocarea încheie accesul imediat; ca să-l folosești din nou, conectează-l din nou."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Corect"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Imediat după abonare, oamenii primesc un scurt e-mail care o confirmă, cu un link de dezabonare."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Chiar acum"
 
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
@@ -19403,10 +19294,18 @@ msgstr "Regulile rulează în această ordine, fiecare cel mult o dată pe decla
 msgid "Run a check"
 msgstr "Rulează o verificare"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Rulează din nou"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Ordinea de rulare"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Rulează-le din nou după o modificare ca să vezi ce iese diferit."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19454,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Satisfacția a scăzut la {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Mulțumiți"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Mulțumiți {a}; înainte {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Mulțumiți, în această perioadă"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19487,6 +19379,8 @@ msgstr "Sâmbătă"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19435,13 @@ msgstr "Salvează nota"
 msgid "Save now"
 msgstr "Salvează acum"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Salvează întrebarea"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Salvează țintele"
@@ -19553,6 +19454,10 @@ msgstr "Salvează răspunsurile pe care le scrii des, apoi inserează-le în edi
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Salvează răspunsurile pe care le scrii des; agenții le inserează în editor cu / și scurtătura."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Salvează întrebarea ca să o pui din nou după o modificare."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19469,10 @@ msgstr "Salvează această audiență"
 msgid "Save this filter"
 msgstr "Salvează acest filtru"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Salvează ce întreabă clienții, aici sau în „Încearcă”. Rulează din nou întrebările după o modificare ca să vezi ce iese diferit."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19482,12 @@ msgstr "Salvează acest filtru"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Salvat"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Întrebări salvate"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19504,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Salvat; rămâne în Ciorne până îl trimiți."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Salvat."
 
@@ -19738,6 +19654,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Caută"
@@ -19774,10 +19692,6 @@ msgstr "Caută după nume sau adresă de e-mail"
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Caută după nume, e-mail sau ID"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Caută comentarii și persoane"
 
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
@@ -19918,10 +19832,6 @@ msgstr "Caută expeditori"
 msgid "Search shortcuts"
 msgstr "Caută scurtături"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Caută subiect sau persoană"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Caută abonați"
@@ -19997,6 +19907,10 @@ msgstr "Vezi abonații"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Vezi jurnalul"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Vezi raportul"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -20811,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Amprenta SHA-256 a certificatului trimis de server"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Distribuie"
 
@@ -20877,10 +20790,6 @@ msgstr "Comandă rapidă"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -20899,11 +20808,6 @@ msgstr "Arată o previzualizare a răspunsurilor noi"
 msgid "Show activity"
 msgstr "Arată activitatea"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Arată tot"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Arată toate conversațiile"
@@ -20917,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "Arată toate produsele, nu doar {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Arată ca grafic"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Arată ca tabel"
 
@@ -20933,11 +20835,6 @@ msgstr "Arată ca trimis"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Arată fluxul, insigna și încorporarea"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Arată mai puține"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -20999,10 +20896,6 @@ msgstr "Arată timpii de răspuns"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Arată zilele"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Arată ultimele 30 de zile"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21478,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Site-uri care au încărcat fereastra de chat în ultimele 90 de zile, cele mai noi primele. Se actualizează live."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Dimensiune"
@@ -21523,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA respectat"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA respectate / încălcate"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Politică SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -21694,6 +21580,10 @@ msgstr "Unele linkuri folosesc http: în loc de https:."
 msgid "Some of the values are not valid."
 msgstr "Unele valori nu sunt valide."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Unele pagini nu au putut fi citite."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Unele părți ale fișierului nu au ajuns. Alege din nou același fișier ca să le trimiți."
@@ -21702,6 +21592,10 @@ msgstr "Unele părți ale fișierului nu au ajuns. Alege din nou același fișie
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Unele texte nu sunt traduse, așa că apare textul în {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Altcineva a modificat acest canal. Verifică-l și încearcă din nou."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Cineva s-a dezabonat deja de aici de la această listă de e-mail."
@@ -21709,6 +21603,11 @@ msgstr "Cineva s-a dezabonat deja de aici de la această listă de e-mail."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Cineva răspunde la o redirecționare"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Cineva a modificat acest text. Verifică-l din nou."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Cineva a salvat între timp acest text."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Cineva a salvat acest text cât timp îl editai."
@@ -21803,6 +21703,7 @@ msgstr "Sursă"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Surse"
 
@@ -22125,15 +22026,6 @@ msgstr "Pasul {n} din {0}"
 msgid "Steps"
 msgstr "Pași"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Încă întârziate"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Încă întârziate {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22157,6 +22049,7 @@ msgstr "oprit"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Oprit"
@@ -22465,6 +22358,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Scoate {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Preia"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22474,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Se aleg destinatarii: {prepared} până acum"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Țintă"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Țintă {goalText}"
 
@@ -22525,23 +22420,10 @@ msgid "Target list"
 msgstr "Lista țintelor"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Obiective"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Țintele vin din politicile SLA din setări. Încearcă o perioadă mai lungă sau alte filtre."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Țintele se numără în programul de lucru al căsuței. Ceasul se oprește cât o conversație este în așteptare sau amânată și continuă cu timpul rămas când se redeschide."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Ținte respectate la timp"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22567,8 +22449,6 @@ msgstr "Verificare TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22623,8 +22503,8 @@ msgstr "Membru al echipei pentru {sender}"
 msgid "Team note"
 msgstr "Notă de echipă"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Doar echipa"
 
@@ -22633,7 +22513,6 @@ msgid "Team panel"
 msgstr "Panoul echipei"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22648,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "Colegi · conversații deschise"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -22707,6 +22585,7 @@ msgstr "Testele merg doar la membrii spațiului de lucru, cel mult cinci odată,
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22814,7 +22693,7 @@ msgstr "Adresele pe care {first} le poate alege în câmpul De."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agentul le răspunde clienților doar din ce este trecut aici ca „{told}”."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agentul nu răspunde singur în această limbă."
 
@@ -22822,17 +22701,34 @@ msgstr "Agentul nu răspunde singur în această limbă."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agentul lucrează la asta. Poate dura un minut."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agentul poate repeta asta oricui îți scrie."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agentul poate folosi textul lui. Fișierul în sine nu este trimis niciodată clienților."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agentul încetează imediat să îl folosească."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agentul încetează imediat să folosească textul vechi."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Apoi agentul le răspunde singur clienților, fără ca un membru să citească textul înainte."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agentul a fost dezactivat."
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Agentul AI a predat o conversație echipei"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
@@ -22855,6 +22751,12 @@ msgstr "Agentul AI s-a oprit. Dă-i cheii acces la {name} și testeaz-o, sau în
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "Agentul AI s-a oprit. Înlocuiește cheia sau testeaz-o din nou dacă ai reparat-o la {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+msgid "The AI agent is answering"
+msgstr "Agentul AI răspunde"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "Agentul AI scrie o ciornă…"
@@ -22871,9 +22773,13 @@ msgstr "Agentul AI se oprește în toate căsuțele. Poți conecta din nou o che
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "Agentul AI lucrează cu propria ta cheie. Furnizorul îți facturează direct."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Răspunsul nu a trecut de verificare sau nu putea fi folosit."
+
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Răspunsul ar trebui să folosească cel puțin una dintre ele."
 
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
@@ -22967,7 +22873,7 @@ msgstr "Browserele și dispozitivele pe care ești conectat, valabile în toate 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Browserele și dispozitivele pe care sunteți conectat. Deconectați-le pe celelalte dacă nu recunoașteți unul."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Bugetul s-a terminat pe parcurs."
 
@@ -23151,7 +23057,7 @@ msgstr "Conversațiile rămân unde sunt. Se șterge doar vizualizarea salvată.
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Adresa actuală nu mai funcționează imediat. Actualizați tot ce o apelează."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Clientul a cerut o persoană."
 
@@ -23172,13 +23078,17 @@ msgstr "Clientul doar a mulțumit."
 msgid "The customer reads"
 msgstr "Clientul citește"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Clientul a trimis doar fișiere."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Clientul atinge degetul în sus sau în jos când o conversație este închisă."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Mesajul clientului a fost eliminat sau mutat, așa că această întrebare nu mai poate fi salvată."
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
@@ -23310,6 +23220,10 @@ msgstr "Evenimentele pe care le alegi sunt trimise la această adresă pe măsur
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Cuvintele exacte pe care le-au văzut lângă caseta de bifat sau semnătură."
 
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Costul estimat a crescut de când l-ai văzut. Verifică-l și confirmă din nou."
+
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
@@ -23331,6 +23245,20 @@ msgstr "Câmpul apare, și blochează închiderea, doar în conversațiile acest
 msgid "The file"
 msgstr "Fișierul"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Fișierul nu a putut fi citit"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Fișierul are peste 400.000 de caractere de text."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Fișierul nu conține text."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Fișierul nu conține mesaje."
@@ -23346,6 +23274,15 @@ msgstr "Fișierul are {size}; acest server acceptă fișiere de export de până
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Fișierul este un fișier mboxo mai vechi"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Fișierul este în curs de citire."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Fișierul este deteriorat sau nu poate fi citit."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23301,13 @@ msgstr "Fișierul este mai mare de 20 MB. Împarte-l în fișiere mai mici."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Fișierul este mai mare decât acceptă acest server pentru un fișier de export. Împarte exportul sau întreabă operatorul serverului."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Fișierul este protejat. Elimină protecția, apoi adaugă-l din nou."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Fișierul este prea mare."
@@ -23399,9 +23342,9 @@ msgstr "Fișierele sunt prea mari. Exportă fără atașamente."
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Fișierele mesajelor redirecționate depășesc împreună 20 MiB. Redirecționează fără atașamente."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Se aplică prima politică activată care se potrivește unei conversații; o țintă respectată sau depășită nu se mai schimbă după aceea."
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Primul răspuns începe cu această propoziție. Când agentul nu e sigur sau clientul cere o persoană, predă conversația și echipa este anunțată."
 
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
@@ -23733,16 +23676,11 @@ msgstr "Mentenanța s-a încheiat. Totul funcționează ca înainte."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Fișierul mbox este comprimat în interiorul zipului. Despachetează arhiva Takeout și încarcă fișierul .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Mediana primului răspuns a fost <0>{median}</0>, față de o țintă de {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Mediana primului răspuns a fost <0>{median}</0>; înainte era {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Mediana primului răspuns a fost <0>{median}</0>."
 
@@ -23790,14 +23728,6 @@ msgstr "Numele și culoarea vin de la pasul produsului. În modul live se văd m
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Numele nou apare imediat în toate conversațiile și regulile care folosesc eticheta."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Cele mai noi și cele încă întârziate sunt în vârf."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Cele mai noi sunt primele."
-
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
 msgstr "Numărul de conversații s-a schimbat de când te-ai uitat. Verifică-l și confirmă din nou."
@@ -23839,6 +23769,10 @@ msgstr "Cea mai veche așteaptă din {0}: „{1}”."
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "Originalul s-a schimbat după scrierea acestei traduceri."
+
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Originalul nu a putut fi afișat. Descarcă-l în schimb."
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -23883,6 +23817,11 @@ msgstr "Pagina sau incidentul nu este public"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Pagina nu mai răspunde pe acest domeniu. Adresa ei de pe acest server continuă să funcționeze."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Paginile unui PDF sunt trimise la {provider}, care le transcrie textul."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,7 +23938,8 @@ msgstr "Furnizorul a cerut să încetinești"
 msgid "The provider declined to answer"
 msgstr "Furnizorul a refuzat să răspundă"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Furnizorul nu a răspuns sau semnalează o problemă cu cheia ori contul."
 
@@ -24258,10 +24198,6 @@ msgstr "Configurarea este descrisă în documentația proprie a {name}."
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Pașii de configurare și bara laterală îl urmează. Îl poți schimba mai târziu din Setări › General."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Ponderea reprezintă evaluările bune din totalul evaluărilor."
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
 msgstr "Numele scurt apare în adrese și în fereastra de chat; cel mult 64 de caractere."
@@ -24376,9 +24312,13 @@ msgstr "Testul încă merge doar la membrii pe care i-ai ales, niciodată la con
 msgid "The test stopped at a step."
 msgstr "Testul s-a oprit la un pas."
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Textul este corect"
+
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Textul conversației ajunge la furnizorul conectat, iar fiecare ciornă costă bani în contul tău de acolo."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Textul conversației ajunge la furnizorul conectat, iar fiecare ciornă sau răspuns costă bani în contul tău de acolo."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24391,6 +24331,10 @@ msgstr "E-mailul cu biletul nu a ajuns; când ajunge?"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The ticket mail is late; I opened an issue."
 msgstr "E-mailul cu biletul întârzie; am deschis un issue."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Rezultatul anterior"
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
@@ -24595,7 +24539,7 @@ msgstr "Nu există un astfel de produs sau nu este deschis pentru tine"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Încă nu există nimic din care să răspundă. Publică un articol sau adaugă un text care se poate spune clienților."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Au fost prea multe mesaje sau răspunsuri."
 
@@ -24606,6 +24550,10 @@ msgstr "Acestea se aplică fiecărui produs care nu are țintă proprie pentru c
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Aceste conversații așteaptă răspunsul clientului."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Acestea nu au trecut și ajung mereu la echipă: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -24753,6 +24701,10 @@ msgstr "La această adresă nu se poate livra. Șterge-o în detaliile contactul
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Această adresă s-a dezabonat de la această listă. Doar persoana se poate întoarce: alege „Trimite-le o confirmare” ca să o întrebi."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Această ciornă AI a fost ștearsă sau înlocuită."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Asta te elimină și din fiecare spațiu de lucru din care faci parte. Postările tale rămân, afișate ca fiind de la un cititor șters."
@@ -24818,6 +24770,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Acțiunea nu poate fi anulată; tastezi „{name}” ca să confirmi."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -24846,6 +24799,10 @@ msgstr "Acest canal trimite prin Amazon SES într-un alt cont sau regiune, deci 
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Mesajele în masă ale acestui canal merg prin Amazon SES, care îți semnează e-mailul cu domeniul tău prin Easy DKIM. Yuva DKIM este pentru alte relee; configurează în schimb Easy DKIM pentru domeniul tău în SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Această alegere este valabilă pentru toate canalele automate ale acestei căsuțe."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -24973,6 +24930,7 @@ msgstr "Această adresă de e-mail a fost respinsă sau s-a plâns, deci răspun
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Această intrare este programată. O publică un membru care are voie."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Acest tip de fișier nu este permis."
@@ -25071,6 +25029,10 @@ msgstr "Este peste versiunea din magazin. Toată lumea ar fi blocată, fără o 
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Aceasta este o cheie de administrare. Creează o cheie API normală."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Costul estimat este de aproximativ {cost} și se scade din buget."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -25232,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "Bugetul acestei luni este cheltuit"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Bugetul acestei luni este cheltuit. Mărește-l pentru a continua."
@@ -25251,10 +25214,6 @@ msgstr "Această pagină nu a putut fi încărcată"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Această pagină nu este încă publică, deci vizitatorii nu văd nimic până o publici."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Această perioadă"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -25324,6 +25283,15 @@ msgstr "Acest server nu oferă importuri dintr-un astfel de tip de căsuță."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Acest server nu oferă domenii proprii. Roagă operatorul să le activeze."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Acest server nu trimite notificări push către browsere."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Acest server nu trimite notificări push către telefoane."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -25562,6 +25530,7 @@ msgstr "Timp de așteptare"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25565,10 @@ msgstr "unui membru cu <0>mai puțin de {cap}</0> conversații deschise."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Pentru a aduce o listă de clienți fără a abona pe nimeni."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "De verificat"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25728,7 @@ msgstr "Ai încredere în acest certificat pentru acest server. Fă asta doar da
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Încearcă din nou"
@@ -25768,6 +25742,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Încearcă din nou; dacă se întâmplă în continuare, spune-i operatorului acestui server Yuva."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25833,6 +25808,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Dezactivează când sigla conține deja numele."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Pornește"
@@ -25840,6 +25816,10 @@ msgstr "Pornește"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Activează verificarea în doi pași pentru contul Google, dacă nu este încă activată."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Activezi răspunsurile automate în {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -26270,6 +26250,7 @@ msgstr "Până mâine dimineață"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Fără titlu"
 
@@ -26290,6 +26271,11 @@ msgstr "Activ"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Până la {max} și 100.000 de rânduri, cu un rând de antet. Fișierele Excel în codări turcești sau occidentale și coloanele separate prin virgule, punct și virgulă sau tabulatori sunt citite așa cum sunt."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "până la {most}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
@@ -26382,6 +26368,7 @@ msgid "Upload logo"
 msgstr "Încarcă logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Încărcarea {name}"
@@ -26578,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "Folosește alegerea obișnuită"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Folosește versiunea lor"
 
@@ -26598,7 +26585,7 @@ msgstr "Folosit pentru conversațiile date acestei echipe fără un membru. Cont
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Se folosește la atribuire și în filtre; descrierea apare sub nume în lista de echipe."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Folosit doar în ciorne pe care le citește mai întâi un membru."
 
@@ -26745,7 +26732,6 @@ msgstr "A vizitat {product} · {pages} pagini"
 msgid "Visited your site · {pages} pages"
 msgstr "A vizitat site-ul tău · {pages} pagini"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Vizitator"
@@ -26880,6 +26866,7 @@ msgstr "în așteptare"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Așteaptă"
@@ -27046,6 +27033,10 @@ msgstr "era: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Îți trimitem un cod de unică folosință pe e-mail. Nicio parolă de ținut minte."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Nu am testat cât de bine răspunde acest model în ele."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Am trimis un cod din 6 cifre la această adresă. Este valabil 10 minute."
@@ -27177,6 +27168,10 @@ msgstr "Ce văd clienții în fereastra de chat și categoriile pe care le aleg 
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Ce văd clienții când deschid o conversație în fereastra de chat sau în aplicație."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Ce vor vedea clienții"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
 msgstr "La ce au fost de acord?"
@@ -27234,10 +27229,6 @@ msgstr "Ce merge unde"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Ce pot alege oamenii când trimit feedback din aplicațiile și paginile tale"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Ce au scris oamenii"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Ce primești din ele se setează la „{label}”."
@@ -27270,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Ce primește clientul"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Ce vede clientul"
@@ -27338,10 +27328,6 @@ msgstr "Când o conversație se schimbă, regulile etichetează, atribuie, răsp
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Când o conversație ți se atribuie, cineva te menționează sau ceva are nevoie de tine, apare aici."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Când o conversație este închisă, clientul dă un deget în sus sau în jos și poate scrie un comentariu. Clienții din e-mail primesc un e-mail scurt cu două linkuri."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27555,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Unde ar trebui să scrie clienții către {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Unde au fost depășite țintele"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Unde stochează API-ul valoarea. Litere mici, cifre și liniuțe de subliniere."
@@ -27660,8 +27642,10 @@ msgstr "Cine află că o țintă urmează să expire sau a fost ratată cât tim
 msgid "Who is it for?"
 msgstr "Pentru cine este?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Cui i se poate spune"
 
@@ -27686,10 +27670,6 @@ msgstr "Cine trimite și despre ce?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Cine ar trebui să îl aprobe"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Toată echipa"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
@@ -27837,6 +27817,10 @@ msgstr "Fără o confirmare, oricine poate tasta adresa altcuiva în formularul 
 #: src/features/broadcasts/reviewText.ts
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Fără subiect propriu, acestea primesc subiectul în {base}: {languages}."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Încă fără răspuns: {rest}"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
@@ -28028,6 +28012,11 @@ msgstr "Dacă scrii @{shown} într-o notă, toți membrii echipei sunt notifica�
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Written by"
 msgstr "Scris de"
+
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Greșit"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
@@ -28281,6 +28270,10 @@ msgstr "Nu ai ciorne. E-mailurile pe care începi să le scrii sunt păstrate ai
 msgid "You have not connected any apps."
 msgstr "Nu ai conectat nicio aplicație."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Nu ai testat acest agent."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Nu ai scris încă în nicio discuție."
@@ -28457,7 +28450,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Așa spun instrucțiunile tale."
 
@@ -28621,6 +28614,15 @@ msgstr "Echipa ta vede acest nume și această culoare în panou, clienții tăi
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Echipa ta se conectează la Yuva prin furnizorul de identitate al companiei tale."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Părerea echipei tale"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Textul tău este păstrat. Trimite din nou ca să plece ca răspuns al tău."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

@@ -70,6 +70,7 @@ export function useActions({
   const lists = mail ? thread.inbound.filter(canUnsubscribe) : []
   const starts = canSplit(c, inbox, membership.member_id) ? thread.shown.filter(canStartSplit) : []
   const closed = c.status === "closed"
+  const handling = c.ai?.state === "handling"
   const explained = !!ai.target()
   const mate = colleagues.mate?.name ?? ""
 
@@ -99,9 +100,9 @@ export function useActions({
     ...entry("hand", t`Assign`, () => onOpen("assign"), takers.any, quiet),
     ...entry(
       "take",
-      t`Assign to me`,
+      handling ? t`Take over` : t`Assign to me`,
       () => void actions.claim(),
-      takers.any && c.assignee_id !== membership.member_id,
+      handling || (takers.any && c.assignee_id !== membership.member_id),
       quiet
     ),
     ...entry("leave", t`Leave it to ${mate}`, colleagues.leave, !!colleagues.mate, quiet),
@@ -223,6 +224,13 @@ export function useActions({
         if (run) ai.toggleWrong(run)
       },
       explained,
+      quiet
+    ),
+    ...entry(
+      "saveQuestion",
+      t`Save question`,
+      () => ai.setSaving(ai.savable(focusedMessage()) ?? null),
+      !!ai.savable(),
       quiet
     ),
     ...entry("history", t`Other conversations`, () => onDetails("earlier"), true, quiet),

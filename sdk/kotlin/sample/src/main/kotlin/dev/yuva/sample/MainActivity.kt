@@ -31,6 +31,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.Send
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
@@ -80,6 +81,7 @@ import dev.yuva.ui.YuvaConversationsView
 import dev.yuva.ui.YuvaFeedbackView
 import dev.yuva.ui.YuvaHelpView
 import dev.yuva.ui.YuvaRoadmapView
+import dev.yuva.ui.YuvaThreadView
 import dev.yuva.ui.YuvaUpdatePrompt
 import dev.yuva.ui.YuvaWhatsNewView
 import java.io.ByteArrayOutputStream
@@ -242,6 +244,7 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                     else -> null
                 },
             )
+            "new-message" -> if (current != null) YuvaThreadView(current, conversationId = null, onBack = { screen = null })
             "feedback" -> if (current != null) YuvaFeedbackView(current, screenshot = screenshot, screen = "sample.home", onDone = { screen = null })
             "help" -> if (current != null) YuvaHelpView(
                 current,
@@ -348,6 +351,7 @@ private fun Home(
             HomeRow("messages", "Messages and feedback", "Everything in one place", Icons.Default.Home, colors.primary),
             HomeRow("messages-only", "Messages only", "Conversations with the team", Icons.Default.Email, colors.secondary),
             HomeRow("feedback-list", "Feedback only", "Bugs, ideas and praise you sent", Icons.AutoMirrored.Filled.List, colors.tertiary),
+            HomeRow("new-message", "New message", "Straight to an empty conversation", Icons.Default.Edit, colors.primary),
             HomeRow("feedback", "Send feedback", "With a screenshot of this screen", Icons.AutoMirrored.Filled.Send, colors.error),
             HomeRow("help", "Help center", "Search and read articles", Icons.Default.Search, colors.primary),
             HomeRow("whats-new", "What's new", "The latest releases", Icons.Default.Notifications, colors.secondary),

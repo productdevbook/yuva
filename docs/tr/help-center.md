@@ -115,6 +115,14 @@ yalnızca onları gösterebilir. API ile makaleyi oluştururken `visibility` gö
   değişikliği `from` ve `to` ile `help.article_visibility_changed` olarak kaydeder.
 - **Kendi siteniz.** `/v1/help-centers/{centerId}` altındaki `GET /articles` ve `GET /search`, üyelere ve API
   anahtarlarına iki türü de döndürür. Bunlarla kurulan bir site `visibility=public` ister.
+- **Yapay zekâ temsilcisi.** Gelen kutusunda yapay zekâ temsilcisi kuruluysa, yayındaki ekip içi makaleyi yalnızca bir
+  üyenin önce okuduğu taslaklarda kullanır; taslak, ekip içi içerik kullandığını söyler. Panelde makalenin
+  ayrıntılarında, "Yapay zekâ temsilcisi" altında seçilir: "Kullan", "Kullanma" ve ekip içi makalede "Müşterilere
+  söyle". API ile, makalenin söylediklerini müşterilere de anlatabilmesi için makaleyi `PATCH` ile
+  `{"ai_use": "answers"}` yapın (bağlantısı hiç verilmez);
+  herkese açık ya da ekip içi bir makaleyi temsilciden uzak tutmak için `{"ai_use": "never"}` gönderin. Bunun için
+  taslakta da yayınlama yetkisi gerekir; asistan ya da OAuth belirteci yapamaz. Ekip içi olan makale `answers`
+  işaretini kaybeder. Denetim günlüğü `help.article_ai_use_changed` kaydeder.
 - **Görseller.** Ekip içi makalenin görsellerinin adresi tahmin edilemez, ama adresi bilen görseli açabilir.
 
 ## Diller ve çeviriler
@@ -274,8 +282,12 @@ okunur.
 - **Yolda neler değişir.** Makale HTML'i Markdown olur. Görseller indirilir, merkezin görselleri olarak
   saklanır ve yeniden yazılır; alınamayan görsel bağlantı olarak kalır. İçe aktarılan makaleler arası
   bağlantılar yeni sayfalarına yönelir.
+- **Kısıtlı makaleler.** Yalnızca bir kullanıcı segmentinin okuyabildiği Zendesk makalesi ve özel
+  (private) bir Help Scout Docs koleksiyonunun makalesi [ekip içi makale](#ekip-içi-makaleler) olarak
+  oluşturulur; böylece taslakları topluca yayımlamak onları web'e çıkarmaz. İçe aktarma bunları sayar.
 - **Yeniden çalıştırma.** Daha önce alınan makale taslağını günceller, çoğalmaz. Yuva'da sonradan
-  düzenlediğiniz taslak, üzerine yazmayı istemedikçe korunur.
+  düzenlediğiniz taslak, üzerine yazmayı istemedikçe korunur. Makaleyi kimin okuyabileceği, kaynak
+  sonradan değişse de sizin ayarladığınız gibi kalır.
 - **Yönlendirmeler.** İçe aktarma her eski adresi yeni adresiyle listeler (CSV olarak indirin).
   Eski adreste yönlendirmeyi kurmak size aittir; yeni adres, makaleyi yayımlayana kadar `404` verir.
   Ekip içi makaleler listede yer almaz.

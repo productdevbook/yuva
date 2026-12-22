@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import {
   AlarmClockIcon,
   AtSignIcon,
+  BotIcon,
   CalendarClockIcon,
   FileTextIcon,
   InboxIcon,
@@ -25,11 +26,13 @@ import { STATUS_VIEWS, toAutomatic, type InboxAddress, type InboxView } from "@/
 import { useCounts, useDrafts, useMentions } from "@/features/inbox/queries"
 import { useViewNames } from "@/features/inbox/viewNames"
 import type { ViewActions } from "@/features/inbox/views/useViewActions"
+import { useAi } from "@/features/settings/ai/useAi"
 import { useHome } from "@/features/overview/queries"
 import { useProducts } from "@/lib/products"
 import { useInboxes } from "@/lib/workspace"
 
 const ICONS: Partial<Record<InboxView, React.ReactNode>> = {
+  ai: <BotIcon />,
   mentions: <AtSignIcon />,
   snoozed: <AlarmClockIcon />,
   all: <MailIcon />,
@@ -53,9 +56,15 @@ export function useInboxNavKey(address: InboxAddress) {
   return (STATUS_VIEWS as readonly string[]).includes(view) ? "todo" : view
 }
 
+export function useAiView({ view }: InboxAddress) {
+  const connected = !!useAi().data?.connection
+  return connected || view === "ai"
+}
+
 export function useInboxNavGroups(address: InboxAddress, views: ViewActions, keepProduct = false) {
   const { t, i18n } = useLingui()
   const names = useViewNames()
+  const ai = useAiView(address)
   const counts = useCounts(undefined, null).data
   const home = useHome().data
   const products = useProducts() ?? []
@@ -84,6 +93,7 @@ export function useInboxNavGroups(address: InboxAddress, views: ViewActions, kee
       },
       item("mentions", mentions),
       item("suggested", suggested),
+      ...(ai ? [item("ai")] : []),
       item("snoozed", counts?.snoozed),
       item("all"),
     ],

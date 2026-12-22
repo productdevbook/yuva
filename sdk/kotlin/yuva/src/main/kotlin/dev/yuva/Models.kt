@@ -207,6 +207,16 @@ internal object AskEmailOfflineSerializer : KSerializer<Boolean> {
 internal data class ChatSettings(val askEmailOffline: Boolean = false)
 
 @Serializable
+data class YuvaInboxAi(
+    val name: String = "",
+    val now: Boolean = false,
+    val askConsent: Boolean = false,
+    val privacyUrl: String? = null,
+)
+
+internal object LossyInboxAiSerializer : LossySerializer<YuvaInboxAi>(YuvaInboxAi.serializer(), YuvaInboxAi())
+
+@Serializable
 data class YuvaInbox(
     val id: String,
     val name: String,
@@ -227,6 +237,7 @@ data class YuvaInbox(
     val feedbackCategoryItems: List<YuvaFeedbackCategoryItem> = emptyList(),
     val askForRating: Boolean = false,
     @SerialName("chat") @Serializable(AskEmailOfflineSerializer::class) val askEmailOffline: Boolean = false,
+    @Serializable(LossyInboxAiSerializer::class) val ai: YuvaInboxAi? = null,
 ) {
     val feedbackCategories: List<YuvaFeedbackCategory>
         get() = feedbackCategoryNames.mapNotNull { name -> YuvaFeedbackCategory.entries.firstOrNull { it.value == name } }
@@ -339,10 +350,16 @@ data class YuvaConversation(
     val canRate: Boolean = false,
     val rating: YuvaRating? = null,
     @Serializable(InstantSerializer::class) val createdAt: Instant,
+    val aiHandling: Boolean = false,
 )
 
 @Serializable
-data class YuvaMessageAuthor(val type: YuvaAuthorType, val name: String? = null, val initials: String? = null)
+data class YuvaMessageAuthor(
+    val type: YuvaAuthorType,
+    val name: String? = null,
+    val initials: String? = null,
+    val ai: Boolean = false,
+)
 
 @Serializable
 data class YuvaAttachment(
@@ -412,6 +429,7 @@ sealed interface YuvaEvent {
         val canRate: Boolean = false,
         val rating: YuvaRating? = null,
         val feedbackProgress: YuvaFeedbackProgress? = null,
+        val aiHandling: Boolean? = null,
     ) : YuvaEvent
     data class MessageCreated(val message: YuvaMessage) : YuvaEvent
     data class MessageUpdated(val message: YuvaMessage) : YuvaEvent

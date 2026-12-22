@@ -325,6 +325,7 @@ export function onSaveKeys(e: React.KeyboardEvent, { save, cancel }: { save: () 
 
 export function SaveCard({
   changed,
+  suggested = false,
   ready = true,
   saving,
   error,
@@ -349,6 +350,7 @@ export function SaveCard({
   className?: string
   children?: React.ReactNode
   changed: boolean
+  suggested?: boolean
   ready?: boolean
   saving: boolean
   error?: unknown
@@ -371,8 +373,9 @@ export function SaveCard({
   if (done && changed) setDone(false)
   if (tried && ready) setTried(false)
   useUnsaved(changed)
+  const savable = changed || suggested
   const save = () => {
-    if (!changed || saving) return
+    if (!savable || saving) return
     if (!ready) return setTried(true)
     onSave()
   }
@@ -421,7 +424,7 @@ export function SaveCard({
                 <Trans>Cancel</Trans>
               </Button>
             )}
-            <SaveButton changed={changed} ready={ready} saving={saving} submit={submit} />
+            <SaveButton changed={savable} ready={ready} saving={saving} submit={submit} />
           </>
         }
       >

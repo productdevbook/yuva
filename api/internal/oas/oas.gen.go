@@ -152,14 +152,62 @@ func (e AiConnectionState) Valid() bool {
 	}
 }
 
+// Defines values for AiDocumentError.
+const (
+	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
+	AiDocumentErrorNoText       AiDocumentError = "no_text"
+	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
+	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
+	AiDocumentErrorProvider     AiDocumentError = "provider"
+	AiDocumentErrorTooLong      AiDocumentError = "too_long"
+	AiDocumentErrorUnreadable   AiDocumentError = "unreadable"
+)
+
+// Valid indicates whether the value is a known member of the AiDocumentError enum.
+func (e AiDocumentError) Valid() bool {
+	switch e {
+	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
+		return true
+	case AiDocumentErrorNoText:
+		return true
+	case AiDocumentErrorNotConnected:
+		return true
+	case AiDocumentErrorPageTooLong:
+		return true
+	case AiDocumentErrorProvider:
+		return true
+	case AiDocumentErrorTooLong:
+		return true
+	case AiDocumentErrorUnreadable:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiDocumentKind.
 const (
-	AiDocumentText AiDocumentKind = "text"
+	AiDocumentDocx     AiDocumentKind = "docx"
+	AiDocumentHtml     AiDocumentKind = "html"
+	AiDocumentMarkdown AiDocumentKind = "markdown"
+	AiDocumentPdf      AiDocumentKind = "pdf"
+	AiDocumentText     AiDocumentKind = "text"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentKind enum.
 func (e AiDocumentKind) Valid() bool {
 	switch e {
+	case AiDocumentDocx:
+		return true
+	case AiDocumentHtml:
+		return true
+	case AiDocumentMarkdown:
+		return true
+	case AiDocumentPdf:
+		return true
 	case AiDocumentText:
 		return true
 	default:
@@ -169,14 +217,23 @@ func (e AiDocumentKind) Valid() bool {
 
 // Defines values for AiDocumentState.
 const (
-	AiDocumentReady   AiDocumentState = "ready"
-	AiDocumentWaiting AiDocumentState = "waiting"
+	AiDocumentFailed   AiDocumentState = "failed"
+	AiDocumentReading  AiDocumentState = "reading"
+	AiDocumentReady    AiDocumentState = "ready"
+	AiDocumentToReview AiDocumentState = "to_review"
+	AiDocumentWaiting  AiDocumentState = "waiting"
 )
 
 // Valid indicates whether the value is a known member of the AiDocumentState enum.
 func (e AiDocumentState) Valid() bool {
 	switch e {
+	case AiDocumentFailed:
+		return true
+	case AiDocumentReading:
+		return true
 	case AiDocumentReady:
+		return true
+	case AiDocumentToReview:
 		return true
 	case AiDocumentWaiting:
 		return true
@@ -250,13 +307,16 @@ func (e AiKnowledgeUse) Valid() bool {
 
 // Defines values for AiMode.
 const (
-	AiModeDrafts AiMode = "drafts"
-	AiModeOff    AiMode = "off"
+	AiModeAutomatic AiMode = "automatic"
+	AiModeDrafts    AiMode = "drafts"
+	AiModeOff       AiMode = "off"
 )
 
 // Valid indicates whether the value is a known member of the AiMode enum.
 func (e AiMode) Valid() bool {
 	switch e {
+	case AiModeAutomatic:
+		return true
 	case AiModeDrafts:
 		return true
 	case AiModeOff:
@@ -329,6 +389,39 @@ func (e AiProvider) Valid() bool {
 	}
 }
 
+// Defines values for AiPurpose.
+const (
+	AiPurposeAnswer   AiPurpose = "answer"
+	AiPurposeDraft    AiPurpose = "draft"
+	AiPurposeFile     AiPurpose = "file"
+	AiPurposeQuestion AiPurpose = "question"
+	AiPurposeSummary  AiPurpose = "summary"
+	AiPurposeTest     AiPurpose = "test"
+	AiPurposeTry      AiPurpose = "try"
+)
+
+// Valid indicates whether the value is a known member of the AiPurpose enum.
+func (e AiPurpose) Valid() bool {
+	switch e {
+	case AiPurposeAnswer:
+		return true
+	case AiPurposeDraft:
+		return true
+	case AiPurposeFile:
+		return true
+	case AiPurposeQuestion:
+		return true
+	case AiPurposeSummary:
+		return true
+	case AiPurposeTest:
+		return true
+	case AiPurposeTry:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AiQuestionExpect.
 const (
 	AiExpectAnswer   AiQuestionExpect = "answer"
@@ -391,6 +484,7 @@ func (e AiRegion) Valid() bool {
 
 // Defines values for AiRunPurpose.
 const (
+	AiRunAnswer  AiRunPurpose = "answer"
 	AiRunDraft   AiRunPurpose = "draft"
 	AiRunSummary AiRunPurpose = "summary"
 )
@@ -398,6 +492,8 @@ const (
 // Valid indicates whether the value is a known member of the AiRunPurpose enum.
 func (e AiRunPurpose) Valid() bool {
 	switch e {
+	case AiRunAnswer:
+		return true
 	case AiRunDraft:
 		return true
 	case AiRunSummary:
@@ -1677,6 +1773,7 @@ const (
 	AuditConversationTrashed                     AuditAction = "conversation.trashed"
 	AuditConversationsDeleted                    AuditAction = "conversations.deleted"
 	AuditEmailDesignUpdated                      AuditAction = "email_design.updated"
+	AuditHelpArticleAiUseChanged                 AuditAction = "help.article_ai_use_changed"
 	AuditHelpArticleVisibilityChanged            AuditAction = "help.article_visibility_changed"
 	AuditInboxCreated                            AuditAction = "inbox.created"
 	AuditInboxDeleted                            AuditAction = "inbox.deleted"
@@ -1855,6 +1952,8 @@ func (e AuditAction) Valid() bool {
 	case AuditConversationsDeleted:
 		return true
 	case AuditEmailDesignUpdated:
+		return true
+	case AuditHelpArticleAiUseChanged:
 		return true
 	case AuditHelpArticleVisibilityChanged:
 		return true
@@ -2251,6 +2350,7 @@ func (e AutomationActionType) Valid() bool {
 
 // Defines values for AutomationConditionField.
 const (
+	AutomationFieldAiState          AutomationConditionField = "ai_state"
 	AutomationFieldAssignee         AutomationConditionField = "assignee"
 	AutomationFieldBody             AutomationConditionField = "body"
 	AutomationFieldBusinessHours    AutomationConditionField = "business_hours"
@@ -2275,6 +2375,8 @@ const (
 // Valid indicates whether the value is a known member of the AutomationConditionField enum.
 func (e AutomationConditionField) Valid() bool {
 	switch e {
+	case AutomationFieldAiState:
+		return true
 	case AutomationFieldAssignee:
 		return true
 	case AutomationFieldBody:
@@ -2422,6 +2524,7 @@ func (e AutomationRunOutcome) Valid() bool {
 
 // Defines values for AutomationTrigger.
 const (
+	AutomationTriggerAiHandedOver        AutomationTrigger = "ai_handed_over"
 	AutomationTriggerConversationCreated AutomationTrigger = "conversation_created"
 	AutomationTriggerIdle                AutomationTrigger = "idle"
 	AutomationTriggerMailReceived        AutomationTrigger = "mail_received"
@@ -2432,6 +2535,8 @@ const (
 // Valid indicates whether the value is a known member of the AutomationTrigger enum.
 func (e AutomationTrigger) Valid() bool {
 	switch e {
+	case AutomationTriggerAiHandedOver:
+		return true
 	case AutomationTriggerConversationCreated:
 		return true
 	case AutomationTriggerIdle:
@@ -3779,6 +3884,21 @@ const (
 func (e ContactUpdatedEventType) Valid() bool {
 	switch e {
 	case ContactUpdatedEventTypeContactUpdated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ConversationAiHandedOverEventType.
+const (
+	ConversationHandedOverEvent ConversationAiHandedOverEventType = "conversation.ai_handed_over"
+)
+
+// Valid indicates whether the value is a known member of the ConversationAiHandedOverEventType enum.
+func (e ConversationAiHandedOverEventType) Valid() bool {
+	switch e {
+	case ConversationHandedOverEvent:
 		return true
 	default:
 		return false
@@ -5294,6 +5414,27 @@ const (
 func (e HealthStatus) Valid() bool {
 	switch e {
 	case Ok:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for HelpAiUse.
+const (
+	HelpAiAnswers HelpAiUse = "answers"
+	HelpAiDefault HelpAiUse = "default"
+	HelpAiNever   HelpAiUse = "never"
+)
+
+// Valid indicates whether the value is a known member of the HelpAiUse enum.
+func (e HelpAiUse) Valid() bool {
+	switch e {
+	case HelpAiAnswers:
+		return true
+	case HelpAiDefault:
+		return true
+	case HelpAiNever:
 		return true
 	default:
 		return false
@@ -9349,6 +9490,7 @@ func (e TriggeredSkipReason) Valid() bool {
 
 // Defines values for TypingAuthorType.
 const (
+	TypingAuthorTypeBot     TypingAuthorType = "bot"
 	TypingAuthorTypeContact TypingAuthorType = "contact"
 	TypingAuthorTypeMember  TypingAuthorType = "member"
 )
@@ -9356,6 +9498,8 @@ const (
 // Valid indicates whether the value is a known member of the TypingAuthorType enum.
 func (e TypingAuthorType) Valid() bool {
 	switch e {
+	case TypingAuthorTypeBot:
+		return true
 	case TypingAuthorTypeContact:
 		return true
 	case TypingAuthorTypeMember:
@@ -9498,6 +9642,7 @@ const (
 	WebhookEventTypeChangelogEntryUnpublished WebhookEventType = "changelog.entry.unpublished"
 	WebhookEventTypeContactDeleted            WebhookEventType = "contact.deleted"
 	WebhookEventTypeContactUpdated            WebhookEventType = "contact.updated"
+	WebhookEventTypeConversationAiHandedOver  WebhookEventType = "conversation.ai_handed_over"
 	WebhookEventTypeConversationCreated       WebhookEventType = "conversation.created"
 	WebhookEventTypeConversationDeleted       WebhookEventType = "conversation.deleted"
 	WebhookEventTypeConversationRated         WebhookEventType = "conversation.rated"
@@ -9555,6 +9700,8 @@ func (e WebhookEventType) Valid() bool {
 	case WebhookEventTypeContactDeleted:
 		return true
 	case WebhookEventTypeContactUpdated:
+		return true
+	case WebhookEventTypeConversationAiHandedOver:
 		return true
 	case WebhookEventTypeConversationCreated:
 		return true
@@ -10356,6 +10503,8 @@ type AiChannel struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10368,6 +10517,30 @@ type AiChannelInput struct {
 
 	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
 	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
+	//
+	// More modes are added over time.
+	Mode AiMode `json:"mode"`
+
+	// OtherLanguages Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+	// inbox. Absent, it stays as it is.
+	OtherLanguages *bool `json:"other_languages,omitempty"`
+
+	// Seen The channel's modes the caller read before. When they are others now, nothing changes
+	// (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+	Seen *AiChannelModes `json:"seen,omitempty"`
+}
+
+// AiChannelModes defines model for AiChannelModes.
+type AiChannelModes struct {
+	// ClosedMode Absent when it is as `mode`, as in `AiChannel`.
+	ClosedMode *AiMode `json:"closed_mode,omitempty"`
+
+	// Mode - `off`: nothing; no text of a customer leaves the server for the agent.
+	// - `drafts`: a draft for every question that waits; a member sends it.
+	// - `automatic`: the agent answers customers by itself and hands over to the team when it is
+	//   unsure or asked for a person. For `chat`, `app` and `api` channels.
 	//
 	// More modes are added over time.
 	Mode AiMode `json:"mode"`
@@ -10440,19 +10613,34 @@ type AiDocument struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// Body The text as Markdown. Absent in lists.
+	// Body The text as Markdown, empty until a PDF is read. Absent in lists.
 	Body *string `json:"body,omitempty"`
 
 	// Characters The length of the text.
-	Characters int32     `json:"characters"`
-	CreatedAt  time.Time `json:"created_at"`
+	Characters int32 `json:"characters"`
+
+	// CostLimitUsd The most it may cost, as confirmed; unusually dense pages in the last call can go over it. Only for
+	// owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
+	CostUsd   *float64  `json:"cost_usd,omitempty"`
+	CreatedAt time.Time `json:"created_at"`
 
 	// CreatedByMemberId Absent for a document an API key added and once the member left.
 	CreatedByMemberId *uuid.UUID `json:"created_by_member_id,omitempty"`
-	Id                uuid.UUID  `json:"id"`
-	InboxId           uuid.UUID  `json:"inbox_id"`
 
-	// Kind `text`: typed in. More kinds are added over time.
+	// Error Only for `failed`.
+	Error *AiDocumentError `json:"error,omitempty"`
+
+	// Filename Absent for a typed text, as are `size_bytes` and `pages`.
+	Filename *string   `json:"filename,omitempty"`
+	Id       uuid.UUID `json:"id"`
+	InboxId  uuid.UUID `json:"inbox_id"`
+
+	// Kind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+	// added over time.
 	Kind AiDocumentKind `json:"kind"`
 
 	// Locale A BCP 47 language tag.
@@ -10460,8 +10648,19 @@ type AiDocument struct {
 	// Examples: en, tr
 	Locale LanguageTag `json:"locale"`
 
-	// State - `waiting`: the present text is not read yet.
+	// Pages Only for a PDF.
+	Pages      *int32     `json:"pages,omitempty"`
+	ReviewedAt *time.Time `json:"reviewed_at,omitempty"`
+
+	// ReviewedByMemberId Who confirmed the text of a PDF; absent once the member left.
+	ReviewedByMemberId *uuid.UUID `json:"reviewed_by_member_id,omitempty"`
+	SizeBytes          *int64     `json:"size_bytes,omitempty"`
+
+	// State - `reading`: a model is writing out the text of a PDF.
+	// - `waiting`: the present text is not read yet.
+	// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 	// - `ready`: the agent uses the present text.
+	// - `failed`: the PDF could not be read; see `error`.
 	//
 	// More states are added over time.
 	State     AiDocumentState `json:"state"`
@@ -10471,6 +10670,12 @@ type AiDocument struct {
 	// Version Changes with the title, text, language and audience; send it as `base_version` with an edit.
 	// Compare it only for equality. Absent in lists.
 	Version *string `json:"version,omitempty"`
+}
+
+// AiDocumentConfirm defines model for AiDocumentConfirm.
+type AiDocumentConfirm struct {
+	// BaseVersion The `version` of the text that was checked.
+	BaseVersion string `json:"base_version"`
 }
 
 // AiDocumentCreate defines model for AiDocumentCreate.
@@ -10489,7 +10694,32 @@ type AiDocumentCreate struct {
 	Title  string       `json:"title"`
 }
 
-// AiDocumentKind `text`: typed in. More kinds are added over time.
+// AiDocumentError Why a PDF could not be read:
+// - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
+// - `not_connected`: there is no key any more.
+// - `provider`: the provider refuses the key, or did not answer twice.
+// - `page_too_long`: one page holds more text than a model writes in one answer.
+// - `unreadable`: some pages could not be read twice.
+// - `no_text`: the pages hold no text.
+// - `too_long`: the text has more than 400,000 characters.
+//
+// More reasons are added over time.
+type AiDocumentError string
+
+// AiDocumentFileUpload defines model for AiDocumentFileUpload.
+type AiDocumentFileUpload struct {
+	// BaseVersion The `version` of the document that gets the file.
+	BaseVersion string `json:"base_version"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+}
+
+// AiDocumentKind `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+// added over time.
 type AiDocumentKind string
 
 // AiDocumentPage defines model for AiDocumentPage.
@@ -10500,8 +10730,18 @@ type AiDocumentPage struct {
 	NextCursor *string `json:"next_cursor,omitempty"`
 }
 
-// AiDocumentState - `waiting`: the present text is not read yet.
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent; unusually dense pages
+	// in the last call can go over it.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
+}
+
+// AiDocumentState - `reading`: a model is writing out the text of a PDF.
+// - `waiting`: the present text is not read yet.
+// - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
 // - `ready`: the agent uses the present text.
+// - `failed`: the PDF could not be read; see `error`.
 //
 // More states are added over time.
 type AiDocumentState string
@@ -10515,7 +10755,7 @@ type AiDocumentUpdate struct {
 	// BaseVersion The `version` this edit started from; required to change `audience` to `customers`.
 	BaseVersion *string `json:"base_version,omitempty"`
 
-	// Body Markdown.
+	// Body Markdown, at most 100,000 characters for a typed text and 400,000 for a file.
 	Body *string `json:"body,omitempty"`
 
 	// Locale A BCP 47 language tag.
@@ -10523,6 +10763,24 @@ type AiDocumentUpdate struct {
 	// Examples: en, tr
 	Locale *LanguageTag `json:"locale,omitempty"`
 	Title  *string      `json:"title,omitempty"`
+}
+
+// AiDocumentUpload defines model for AiDocumentUpload.
+type AiDocumentUpload struct {
+	// Audience - `customers`: customers may be told what the text says.
+	// - `team`: only for drafts that a member reads first.
+	Audience AiAudience `json:"audience"`
+
+	// ConfirmCostUsd The most reading the PDF may cost; unusually dense pages in the last call can go over it. Ignored for
+	// other files, which cost nothing.
+	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
+	File           openapi_types.File `json:"file"`
+
+	// Locale The language of the file; the inbox's default language when absent.
+	//
+	// Examples: en, tr
+	Locale *LanguageTag `json:"locale,omitempty"`
+	Title  string       `json:"title"`
 }
 
 // AiDraftRequested defines model for AiDraftRequested.
@@ -10569,8 +10827,12 @@ type AiInbox struct {
 
 	// Knowledge What the agent has read. An article counts in one language, the center's default or the first it
 	// is published in.
-	Knowledge AiKnowledge   `json:"knowledge"`
-	Model     AiModelChoice `json:"model"`
+	Knowledge AiKnowledge `json:"knowledge"`
+
+	// Measured What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+	// 50 of them. For owners and admins signed in to the panel; absent for others.
+	Measured *[]AiMeasuredCost `json:"measured,omitempty"`
+	Model    AiModelChoice     `json:"model"`
 
 	// Name The agent's name; `AI agent` by default.
 	Name string `json:"name"`
@@ -10578,7 +10840,7 @@ type AiInbox struct {
 	// OtherLanguages Whether the agent also answers by itself in languages Yuva has not tested with this model.
 	OtherLanguages bool `json:"other_languages"`
 
-	// PrivacyUrl The page about privacy the agent's first message links; absent when there is none.
+	// PrivacyUrl The page about privacy client apps link where they name the agent; absent when there is none.
 	PrivacyUrl *string `json:"privacy_url,omitempty"`
 
 	// SetUp `false` until the agent is set up; the other fields are then the defaults.
@@ -10636,8 +10898,24 @@ type AiKnowledge struct {
 // - `search`: the agent searched for passages.
 type AiKnowledgeUse string
 
+// AiMeasuredCost defines model for AiMeasuredCost.
+type AiMeasuredCost struct {
+	// Answers The answers the average is made of. Questions back, greetings and handovers do not count.
+	Answers int64 `json:"answers"`
+
+	// AverageCostUsd The average of one answer in US dollars, every call for it included.
+	AverageCostUsd float64 `json:"average_cost_usd"`
+
+	// Model The provider's name of the model, as `AiModel.id`.
+	//
+	// Examples: claude-haiku-5-5
+	Model string `json:"model"`
+}
+
 // AiMode - `off`: nothing; no text of a customer leaves the server for the agent.
-// - `drafts`: a draft for every question that waits; a member sends it.
+//   - `drafts`: a draft for every question that waits; a member sends it.
+//   - `automatic`: the agent answers customers by itself and hands over to the team when it is
+//     unsure or asked for a person. For `chat`, `app` and `api` channels.
 //
 // More modes are added over time.
 type AiMode string
@@ -10646,10 +10924,17 @@ type AiMode string
 type AiModel struct {
 	Choice AiModelChoice `json:"choice"`
 
+	// FailedLanguages Languages this model failed the test in: the agent writes a draft and hands over, whatever
+	// `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+	FailedLanguages []LanguageTag `json:"failed_languages"`
+
 	// Id The provider's name of the model.
 	//
 	// Examples: claude-haiku-5-5
 	Id string `json:"id"`
+
+	// PassedLanguages Languages the agent may answer in by itself with this model, as it passed Yuva's test in them.
+	PassedLanguages []LanguageTag `json:"passed_languages"`
 
 	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
 	Prices *AiModelPrices `json:"prices,omitempty"`
@@ -10710,6 +10995,15 @@ type AiProviderModels struct {
 	Provider AiProvider `json:"provider"`
 }
 
+// AiPurpose - `answer`: an answer the agent sends by itself.
+// - `draft`: a draft for the team.
+// - `summary`: the note after a handover.
+// - `try`: Try it.
+// - `question`: saved questions.
+// - `file`: reading a file.
+// - `test`: a test of the key.
+type AiPurpose string
+
 // AiQuestion defines model for AiQuestion.
 type AiQuestion struct {
 	// ConversationId The conversation of that message.
@@ -10752,7 +11046,7 @@ type AiQuestionCreate struct {
 	// ArticleIds Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
-	// ConversationId Takes the customer's last message.
+	// ConversationId Takes the customer's last message, or the one `message_id` names.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// DocumentIds Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`.
@@ -10765,8 +11059,11 @@ type AiQuestionCreate struct {
 	// Locale The language of the question; the inbox's default when absent.
 	//
 	// Examples: en, tr
-	Locale   *LanguageTag `json:"locale,omitempty"`
-	Question *string      `json:"question,omitempty"`
+	Locale *LanguageTag `json:"locale,omitempty"`
+
+	// MessageId The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Question  *string    `json:"question,omitempty"`
 
 	// RunId A run with the verdict `wrong`; takes the message it answered.
 	RunId *uuid.UUID `json:"run_id,omitempty"`
@@ -10908,6 +11205,116 @@ type AiQuestionUpdate struct {
 // region and cost 10% more.
 type AiRegion string
 
+// AiReport defines model for AiReport.
+type AiReport struct {
+	// ClosedWithoutPerson Those of `conversations_answered` that were closed after the agent's last answer of the period, with no
+	// reply of a member and not reopened in the 72 hours after. It says nothing about whether the customer was
+	// helped. One closed less than 72 hours ago is not counted yet.
+	ClosedWithoutPerson int64 `json:"closed_without_person"`
+
+	// ConversationsAnswered Conversations with at least one answer the agent sent by itself in the period.
+	ConversationsAnswered int64 `json:"conversations_answered"`
+
+	// Cost What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+	// purpose. Its days are UTC days, whatever `timezone` is.
+	Cost *AiReportCost `json:"cost,omitempty"`
+
+	// Drafts What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+	// source replaced, is in none of them.
+	Drafts AiReportDrafts     `json:"drafts"`
+	From   openapi_types.Date `json:"from"`
+
+	// HandedOver How often the agent passed a conversation to the team.
+	HandedOver int64 `json:"handed_over"`
+
+	// HandoverReasons The handovers by reason, the most frequent first.
+	HandoverReasons []AiReportReason `json:"handover_reasons"`
+
+	// MarkedWrong Answers and drafts of the period that a member marked as wrong.
+	MarkedWrong int64 `json:"marked_wrong"`
+
+	// Ratings The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+	// before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+	Ratings  AiReportRatings    `json:"ratings"`
+	Timezone string             `json:"timezone"`
+	To       openapi_types.Date `json:"to"`
+}
+
+// AiReportCost What the agent cost by Yuva's own calculation from the list prices, the same sum by day, by inbox and by
+// purpose. Its days are UTC days, whatever `timezone` is.
+type AiReportCost struct {
+	// Days Days with a cost, oldest first.
+	Days     []AiReportCostDay     `json:"days"`
+	Inboxes  []AiReportCostInbox   `json:"inboxes"`
+	Purposes []AiReportCostPurpose `json:"purposes"`
+	TotalUsd float64               `json:"total_usd"`
+}
+
+// AiReportCostDay defines model for AiReportCostDay.
+type AiReportCostDay struct {
+	CostUsd float64            `json:"cost_usd"`
+	Day     openapi_types.Date `json:"day"`
+}
+
+// AiReportCostInbox defines model for AiReportCostInbox.
+type AiReportCostInbox struct {
+	CostUsd float64 `json:"cost_usd"`
+
+	// InboxId Absent for tests of the key, which belong to no inbox.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+}
+
+// AiReportCostPurpose defines model for AiReportCostPurpose.
+type AiReportCostPurpose struct {
+	CostUsd float64 `json:"cost_usd"`
+
+	// Purpose - `answer`: an answer the agent sends by itself.
+	// - `draft`: a draft for the team.
+	// - `summary`: the note after a handover.
+	// - `try`: Try it.
+	// - `question`: saved questions.
+	// - `file`: reading a file.
+	// - `test`: a test of the key.
+	Purpose AiPurpose `json:"purpose"`
+}
+
+// AiReportDrafts What became of the drafts written in the period. One that still waits, or that a newer draft or a changed
+// source replaced, is in none of them.
+type AiReportDrafts struct {
+	// Discarded Discarded by a member or a key. Not counted from before the server kept it.
+	Discarded     int64 `json:"discarded"`
+	SentEdited    int64 `json:"sent_edited"`
+	SentUnchanged int64 `json:"sent_unchanged"`
+}
+
+// AiReportRatings The ratings given in the period, by who wrote to the customer since the conversation was closed the time
+// before: `team` when a member replied, `ai` when only the agent did. Other ratings are in neither.
+type AiReportRatings struct {
+	Ai   ReportRatings `json:"ai"`
+	Team ReportRatings `json:"team"`
+}
+
+// AiReportReason defines model for AiReportReason.
+type AiReportReason struct {
+	Count int64 `json:"count"`
+
+	// Reason - `asked`: the customer asked for a person.
+	// - `not_in_sources`: nothing the agent knows answers it.
+	// - `needs_person`: it needs an account, a decision or an action.
+	// - `instructions`: the team's instructions say so.
+	// - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+	//   not usable.
+	// - `language`: the agent does not answer in this language by itself.
+	// - `attachment`: the customer sent only files.
+	// - `limit`: too many messages or answers.
+	// - `provider`: the provider did not answer or refused the key.
+	// - `budget`: the budget ran out on the way.
+	// - `turned_off`: the agent, or its answering by itself, was turned off.
+	//
+	// More reasons are added over time.
+	Reason AiHandoverReason `json:"reason"`
+}
+
 // AiRun defines model for AiRun.
 type AiRun struct {
 	CacheReadTokens  int64     `json:"cache_read_tokens"`
@@ -10939,7 +11346,8 @@ type AiRun struct {
 	// Ms How long the calls took together.
 	Ms int64 `json:"ms"`
 
-	// Outcome Only `answer` and `ask` make a draft.
+	// Outcome Only `answer` and `ask` make a draft. With the purpose `answer`, `greeting` and `thanks` were
+	// sent too; a second `thanks` passed the conversation to the team without a text.
 	Outcome      AiOutcome `json:"outcome"`
 	OutputTokens int64     `json:"output_tokens"`
 
@@ -10947,6 +11355,7 @@ type AiRun struct {
 	PromptVersion int32 `json:"prompt_version"`
 
 	// Purpose - `draft`: a draft for the team.
+	// - `answer`: an answer the agent sent by itself, or its handover.
 	// - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 	//
 	// More purposes are added over time.
@@ -10955,7 +11364,7 @@ type AiRun struct {
 	// Reason Only for `hand_over`.
 	Reason *AiHandoverReason `json:"reason,omitempty"`
 
-	// ReplyMessageId The draft, or the message it became, or the summary's note; absent when there was none or it was discarded.
+	// ReplyMessageId The draft, or the message it became, or the answer that was sent, or the summary's note; absent when there was none or it was discarded.
 	ReplyMessageId *uuid.UUID `json:"reply_message_id,omitempty"`
 
 	// RequestedByMemberId The member who asked for it; absent when a customer's message started it.
@@ -10981,6 +11390,7 @@ type AiRunPage struct {
 }
 
 // AiRunPurpose - `draft`: a draft for the team.
+// - `answer`: an answer the agent sent by itself, or its handover.
 // - `summary`: the note for the team at a handover; `hand_over` means that there is none.
 //
 // More purposes are added over time.
@@ -12379,6 +12789,9 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -12403,7 +12816,10 @@ type AnalyticsRangeProblem struct {
 
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
-	MergedIntoId  *uuid.UUID          `json:"merged_into_id,omitempty"`
+	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -13522,6 +13938,8 @@ type Attributes map[string]interface{}
 //     parameters used, never their values. The target is the broadcast.
 //   - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 //     `internal`). The target is the article (`help_article`).
+//   - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+//     `answers`). The target is the article.
 //   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 //     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 //     `to`, in US dollars a month. The target is the workspace.
@@ -13713,6 +14131,8 @@ type AuditEntry struct {
 	//   parameters used, never their values. The target is the broadcast.
 	// - `help.article_visibility_changed`: `center_id`, `number`, `from`, `to` (`public` or
 	//   `internal`). The target is the article (`help_article`).
+	// - `help.article_ai_use_changed`: `center_id`, `number`, `from`, `to` (`default`, `never` or
+	//   `answers`). The target is the article.
 	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
 	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
 	//   `to`, in US dollars a month. The target is the workspace.
@@ -13864,6 +14284,8 @@ type AutomationCondition struct {
 	//   with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 	// - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
 	//   inbox without hours is always inside, except on its closed days.
+	// - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+	//   agent has no part in has no state, so only `not_in` holds.
 	// - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 	//   `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 	//   brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -13899,6 +14321,8 @@ type AutomationCondition struct {
 //     with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
 //   - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
 //     inbox without hours is always inside, except on its closed days.
+//   - `ai_state` (`in`, `not_in`; `AiState` values): what the AI agent does in the conversation. One the
+//     agent has no part in has no state, so only `not_in` holds.
 //   - `mail_received` only, on the e-mail that arrived: `from` (its sender address), `to`,
 //     `cc` (one of its addresses), `list_id` (its `List-Id`, lower-cased and without angle
 //     brackets) with `contains` and `not_contains`, case-insensitive, a value of 3 to 200
@@ -13948,7 +14372,9 @@ type AutomationRule struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger   AutomationTrigger `json:"trigger"`
 	UpdatedAt time.Time         `json:"updated_at"`
 }
@@ -13988,7 +14414,9 @@ type AutomationRuleCreate struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14017,7 +14445,9 @@ type AutomationRulePreview struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14085,7 +14515,9 @@ type AutomationRuleUpdate struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger *AutomationTrigger `json:"trigger,omitempty"`
 }
 
@@ -14121,7 +14553,9 @@ type AutomationRun struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -14184,7 +14618,9 @@ type AutomationRunPage struct {
 // (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 // `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 // mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-// `mail` inbox, and the only trigger of a personal mailbox's filters.
+// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+// agent passed the conversation to the team, before automatic assignment looks for somebody.
+// Nothing else the agent does triggers a rule.
 type AutomationTrigger string
 
 // Availability `auto`: available in `live` inboxes while connected to `/v1/realtime` within business
@@ -14934,6 +15370,9 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -14962,6 +15401,9 @@ type BroadcastProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
 	Recipients *int64 `json:"recipients,omitempty"`
@@ -15855,6 +16297,9 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -15880,6 +16325,9 @@ type ChangelogConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -16832,6 +17280,10 @@ type ClientContactUpdatedEventType string
 
 // ClientConversation defines model for ClientConversation.
 type ClientConversation struct {
+	// AiHandling The AI agent answers in this conversation now: offer "Talk to a person", which sends `ask_person`.
+	// Turns `false` when the team takes over. Absent from servers older than this field.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate The contact may rate it now with `POST /client/v1/conversations/{id}/rating`: the inbox
 	// asks for ratings (`ask_for_rating`), the conversation is not a `feedback` (feedback is
 	// never rated), it is closed, was closed at most 30
@@ -16869,6 +17321,15 @@ type ClientConversation struct {
 
 // ClientConversationCreate defines model for ClientConversationCreate.
 type ClientConversationCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body The first message. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -16895,8 +17356,16 @@ type ClientConversationCreate struct {
 
 // ClientConversationCreateMultipart defines model for ClientConversationCreateMultipart.
 type ClientConversationCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -16968,6 +17437,9 @@ type ClientConversationRemovedEventType string
 
 // ClientConversationStatus defines model for ClientConversationStatus.
 type ClientConversationStatus struct {
+	// AiHandling As on `ClientConversation`.
+	AiHandling *bool `json:"ai_handling,omitempty"`
+
 	// CanRate As on `ClientConversation`.
 	CanRate bool `json:"can_rate"`
 
@@ -17325,6 +17797,10 @@ type ClientHelpSearchResults struct {
 // ClientInbox The inbox's public settings. `live` inboxes carry `presence`; `async` inboxes never do and
 // show `expected_reply_minutes` instead.
 type ClientInbox struct {
+	// Ai Absent unless the inbox's AI agent answers customers of the session's channel by itself, at all
+	// hours or a part of them, and can work. An `inbox.updated` frame brings every change.
+	Ai *ClientInboxAi `json:"ai,omitempty"`
+
 	// AppUpdate `app` channels only; absent for `chat` channels and from servers older than this field.
 	// An `inbox.updated` frame brings every change.
 	AppUpdate *ClientAppUpdate `json:"app_update,omitempty"`
@@ -17401,6 +17877,23 @@ type ClientInbox struct {
 	// server with `YUVA_WHATS_NEW=off`); show the What's new tile only then. An
 	// `inbox.updated` frame brings every change.
 	WhatsNew *ClientInboxWhatsNew `json:"whats_new,omitempty"`
+}
+
+// ClientInboxAi The AI agent that answers first on the session's channel.
+type ClientInboxAi struct {
+	// AskConsent Ask the customer before the first message and send `ai_consent` once they agree. Without it the
+	// message goes to the team and the agent reads nothing.
+	AskConsent bool `json:"ask_consent"`
+
+	// Name The name the team gave it, as on its messages.
+	Name string `json:"name"`
+
+	// Now It answers a new conversation at this moment. `false` outside the hours it answers in and while
+	// the team's budget for it is used up; the team answers then.
+	Now bool `json:"now"`
+
+	// PrivacyUrl The team's page about privacy, to link where the agent is named; absent when there is none.
+	PrivacyUrl *string `json:"privacy_url,omitempty"`
 }
 
 // ClientInboxBranding defines model for ClientInboxBranding.
@@ -17564,6 +18057,9 @@ type ClientMessage struct {
 
 // ClientMessageAuthor defines model for ClientMessageAuthor.
 type ClientMessageAuthor struct {
+	// Ai `true` for the inbox's AI agent (type `bot`): show the label "AI" beside the name; absent otherwise.
+	Ai *bool `json:"ai,omitempty"`
+
 	// AvatarUrl `bot` only, when the bot has an avatar.
 	AvatarUrl *string `json:"avatar_url,omitempty"`
 
@@ -17579,6 +18075,15 @@ type ClientMessageAuthor struct {
 
 // ClientMessageCreate defines model for ClientMessageCreate.
 type ClientMessageCreate struct {
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool `json:"ask_person,omitempty"`
+
 	// Body Plain text. Required unless files are attached.
 	Body *string `json:"body,omitempty"`
 
@@ -17598,8 +18103,16 @@ type ClientMessageCreate struct {
 
 // ClientMessageCreateMultipart defines model for ClientMessageCreateMultipart.
 type ClientMessageCreateMultipart struct {
-	Body     *string `json:"body,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
+	// AiConsent The customer agrees that the AI agent reads the conversation, which `ClientInbox.ai.ask_consent`
+	// asks for. Kept for the conversation from its first `true`, before this message is answered; ignored
+	// where the agent is off.
+	AiConsent *bool `json:"ai_consent,omitempty"`
+
+	// AskPerson The customer asks for a person ("Talk to a person"). Where the AI agent answers (`ClientInbox.ai`), it
+	// hands the conversation to the team at once; ignored otherwise. Send the request as the text too.
+	AskPerson *bool   `json:"ask_person,omitempty"`
+	Body      *string `json:"body,omitempty"`
+	ClientId  *string `json:"client_id,omitempty"`
 
 	// ClientInfo Replaces the session's `client_info` from this request on, so an SDK can refresh it
 	// without a new session. In multipart, a `client_info` part holding the JSON object.
@@ -17931,7 +18444,7 @@ type ClientTyping struct {
 	Typing         bool                `json:"typing"`
 }
 
-// ClientTypingEvent A member is typing a reply (`live` inboxes). No `id`; not replayed.
+// ClientTypingEvent A member is typing a reply (`live` inboxes), or the AI agent writes an answer (every inbox, author `bot`). No `id`; not replayed.
 type ClientTypingEvent struct {
 	ConversationId uuid.UUID             `json:"conversation_id"`
 	CreatedAt      time.Time             `json:"created_at"`
@@ -18987,6 +19500,44 @@ type ConversationAi struct {
 	// closed.
 	State AiState `json:"state"`
 }
+
+// ConversationAiHandedOverData defines model for ConversationAiHandedOverData.
+type ConversationAiHandedOverData struct {
+	Conversation Conversation `json:"conversation"`
+
+	// MessageId The customer's message that waits for the team; absent when none does.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+
+	// Reason - `asked`: the customer asked for a person.
+	// - `not_in_sources`: nothing the agent knows answers it.
+	// - `needs_person`: it needs an account, a decision or an action.
+	// - `instructions`: the team's instructions say so.
+	// - `unsure`: the check refused the answer, the agent would ask twice in a row or its answer was
+	//   not usable.
+	// - `language`: the agent does not answer in this language by itself.
+	// - `attachment`: the customer sent only files.
+	// - `limit`: too many messages or answers.
+	// - `provider`: the provider did not answer or refused the key.
+	// - `budget`: the budget ran out on the way.
+	// - `turned_off`: the agent, or its answering by itself, was turned off.
+	//
+	// More reasons are added over time.
+	Reason AiHandoverReason `json:"reason"`
+}
+
+// ConversationAiHandedOverEvent The AI agent passed the conversation to the team; `conversation.updated` comes before it.
+type ConversationAiHandedOverEvent struct {
+	ConversationId uuid.UUID                         `json:"conversation_id"`
+	CreatedAt      time.Time                         `json:"created_at"`
+	Data           ConversationAiHandedOverData      `json:"data"`
+	Id             int64                             `json:"id"`
+	InboxId        uuid.UUID                         `json:"inbox_id"`
+	Type           ConversationAiHandedOverEventType `json:"type"`
+	WorkspaceId    uuid.UUID                         `json:"workspace_id"`
+}
+
+// ConversationAiHandedOverEventType defines model for ConversationAiHandedOverEvent.Type.
+type ConversationAiHandedOverEventType string
 
 // ConversationBulkFailure defines model for ConversationBulkFailure.
 type ConversationBulkFailure struct {
@@ -21109,6 +21660,9 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21134,6 +21688,9 @@ type EmailDesignProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -21540,6 +22097,9 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -21565,6 +22125,9 @@ type EmailImageProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -22491,8 +23054,25 @@ type Health struct {
 // HealthStatus defines model for Health.Status.
 type HealthStatus string
 
+// HelpAiUse What the inbox's AI agent does with the published article.
+//
+//   - `default`: customers may be told what a public article says; an internal one serves only drafts
+//     that a member reads first.
+//   - `never`: the agent does not use it.
+//   - `answers`: customers may be told what the article says, also when it is internal. The agent
+//     never links or names an internal article to them.
+type HelpAiUse string
+
 // HelpArticle defines model for HelpArticle.
 type HelpArticle struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -22666,6 +23246,14 @@ type HelpArticleSignalType string
 
 // HelpArticleSummary defines model for HelpArticleSummary.
 type HelpArticleSummary struct {
+	// AiUse What the inbox's AI agent does with the published article.
+	//
+	// - `default`: customers may be told what a public article says; an internal one serves only drafts
+	//   that a member reads first.
+	// - `never`: the agent does not use it.
+	// - `answers`: customers may be told what the article says, also when it is internal. The agent
+	//   never links or names an internal article to them.
+	AiUse    HelpAiUse `json:"ai_use"`
 	CenterId uuid.UUID `json:"center_id"`
 
 	// CollectionId Absent for an article in no collection.
@@ -22774,6 +23362,8 @@ type HelpArticleTranslationWrite struct {
 
 // HelpArticleUpdate defines model for HelpArticleUpdate.
 type HelpArticleUpdate struct {
+	// AiUse Only for those who may publish.
+	AiUse        *HelpAiUse                   `json:"ai_use,omitempty"`
 	CollectionId nullable.Nullable[uuid.UUID] `json:"collection_id,omitempty"`
 	Paths        *[]string                    `json:"paths,omitempty"`
 	Position     *int32                       `json:"position,omitempty"`
@@ -23031,6 +23621,9 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -23056,6 +23649,9 @@ type HelpConflictProblem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -23154,8 +23750,11 @@ type HelpImportCounts struct {
 	Failed int32 `json:"failed"`
 
 	// ImagesFailed Images that stayed links to their original.
-	ImagesFailed        int32 `json:"images_failed"`
-	ImagesStored        int32 `json:"images_stored"`
+	ImagesFailed int32 `json:"images_failed"`
+	ImagesStored int32 `json:"images_stored"`
+
+	// Internal Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+	Internal            int32 `json:"internal"`
 	LinksRewritten      int32 `json:"links_rewritten"`
 	TranslationsCreated int32 `json:"translations_created"`
 
@@ -25132,7 +25731,9 @@ type MailFilterSuggestion struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -25521,6 +26122,53 @@ type MemberAppsSupport struct {
 	Push bool `json:"push"`
 }
 
+// MemberDevice defines model for MemberDevice.
+type MemberDevice struct {
+	AppId     string    `json:"app_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// Current The device of the app making this request; always false for a member session.
+	Current bool      `json:"current"`
+	Id      uuid.UUID `json:"id"`
+
+	// LastError Why the last failed push failed.
+	LastError     *string    `json:"last_error,omitempty"`
+	LastFailureAt *time.Time `json:"last_failure_at,omitempty"`
+
+	// LastSuccessAt When APNs or FCM last accepted a push to it.
+	LastSuccessAt *time.Time  `json:"last_success_at,omitempty"`
+	Name          string      `json:"name"`
+	Platform      AppPlatform `json:"platform"`
+
+	// UpdatedAt When the app last registered it.
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// MemberDeviceCreate defines model for MemberDeviceCreate.
+type MemberDeviceCreate struct {
+	// AppId The app's bundle id or package name.
+	AppId string `json:"app_id"`
+
+	// Environment The APNs environment the token is for. Android apps send `production`.
+	Environment AppPushEnvironment `json:"environment"`
+
+	// Key 32 random bytes, base64, made on the device for this registration: notifications are encrypted
+	// with it. Never returned.
+	Key string `json:"key"`
+
+	// Name Default the device name the app signed in with.
+	Name     *string     `json:"name,omitempty"`
+	Platform AppPlatform `json:"platform"`
+
+	// Token The APNs device token (hex) or the FCM registration token. Never returned.
+	Token string `json:"token"`
+}
+
+// MemberDeviceList defines model for MemberDeviceList.
+type MemberDeviceList struct {
+	Items []MemberDevice `json:"items"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -25667,7 +26315,12 @@ type MentionsSeen struct {
 type Message struct {
 	// AiDraft `true` for a message that began as a draft of the AI agent. Whoever sent it is its `author`.
 	// Absent otherwise, and never shown to customers.
-	AiDraft     *bool         `json:"ai_draft,omitempty"`
+	AiDraft *bool `json:"ai_draft,omitempty"`
+
+	// AiDraftId On a member's own draft: the draft of the AI agent it was written from, as set on
+	// `createMessage` or `updateMessage`. It stays when that draft is gone. Absent when unset
+	// and on sent messages (`ai_draft`).
+	AiDraftId   *uuid.UUID    `json:"ai_draft_id,omitempty"`
 	Attachments []Attachment  `json:"attachments"`
 	Author      MessageAuthor `json:"author"`
 
@@ -25829,6 +26482,10 @@ type MessageCardKind string
 
 // MessageCreate defines model for MessageCreate.
 type MessageCreate struct {
+	// AiDraftId A member's outgoing messages only: the waiting draft of the AI agent in this conversation
+	// the text was written from. See `createMessage`.
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only: help articles of the inbox's center to send as cards. Each must
 	// have a published translation and be public (`400 validation_failed` otherwise, for an
 	// internal one `article_ids: {id} is internal and cannot be sent to a customer`); the card
@@ -25886,6 +26543,11 @@ type MessageCreate struct {
 	// body as it likes; the server does not parse `@` in the text.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
 
+	// Reopen `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+	// keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+	// message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
+	Reopen *bool `json:"reopen,omitempty"`
+
 	// SavedFileIds Files of canned replies and macros the caller sees (`files`), copied onto the message;
 	// see `createMessage`.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -25913,6 +26575,8 @@ type MessageCreateKind string
 
 // MessageCreateMultipart defines model for MessageCreateMultipart.
 type MessageCreateMultipart struct {
+	AiDraftId *uuid.UUID `json:"ai_draft_id,omitempty"`
+
 	// ArticleIds Outgoing messages only, published public articles; repeat the field once per article id.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
@@ -25944,6 +26608,9 @@ type MessageCreateMultipart struct {
 
 	// Mentions Notes only; repeat the field once per member id.
 	Mentions *[]uuid.UUID `json:"mentions,omitempty"`
+
+	// Reopen `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`.
+	Reopen *bool `json:"reopen,omitempty"`
 
 	// SavedFileIds Repeat the field once per saved file id.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
@@ -26319,6 +26986,11 @@ type MessageUnsubscribe struct {
 
 // MessageUpdate Only the fields sent change.
 type MessageUpdate struct {
+	// AiDraftId A member's own reply draft only: the waiting draft of the AI agent the text was written
+	// from, checked as on `createMessage` when it changes; `null` makes the draft the
+	// member's own again. Absent keeps it.
+	AiDraftId nullable.Nullable[uuid.UUID] `json:"ai_draft_id,omitempty"`
+
 	// Bcc New mail drafts only; replaces the stored Bcc.
 	Bcc  *[]Email `json:"bcc,omitempty"`
 	Body *string  `json:"body,omitempty"`
@@ -26892,6 +27564,9 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -26920,6 +27595,9 @@ type MigrationFileProblem struct {
 
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
 	Reason *MigrationFileRefusal `json:"reason,omitempty"`
@@ -27679,7 +28357,8 @@ type NotificationChannels struct {
 	// Email An e-mail when it is still unread after `email_delay_minutes`.
 	Email bool `json:"email"`
 
-	// Push Web Push to every subscribed browser of the person.
+	// Push Web Push to every subscribed browser of the person, and a push to every device a member app
+	// registered in the workspace.
 	Push bool `json:"push"`
 }
 
@@ -28286,6 +28965,9 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
+	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
+
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
 	// on saved views: the filter parameter refused. `saved_file_gone`: the id of the saved file.
 	// `ai_key_refused`: `provider_workspace_id` when the key needs it.
@@ -28311,6 +28993,9 @@ type Problem struct {
 	// MergedIntoId `not_found` for a conversation merged into another one the caller sees: that
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
+
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
+	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
 	//
@@ -28459,7 +29144,7 @@ type PublicStatusUpdate struct {
 }
 
 // PushNotification The JSON a push delivers to the service worker (`event.data.json()`), encrypted per
-// RFC 8291 (`aes128gcm`). Show it with `registration.showNotification(title, {body, tag,
+// RFC 8291 (`aes128gcm`), and, with `badge`, to a member app (`POST /v1/me/devices`). Show it with `registration.showNotification(title, {body, tag,
 // data})` and open `url` on click. Pushes of one conversation share `tag` (and the push
 // `Topic`), so a newer one replaces the older.
 type PushNotification struct {
@@ -29224,8 +29909,8 @@ type SavedView struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Id      uuid.UUID        `json:"id"`
@@ -29252,8 +29937,8 @@ type SavedViewCreate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters SavedViewFilters `json:"filters"`
 	Name    string           `json:"name"`
@@ -29273,8 +29958,8 @@ type SavedViewCreate struct {
 // SavedViewFilters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 // name, each with its value as it would appear in the query string (lists
 // comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 // deleted label, team, contact tag or conversation field drops out of every view's filters.
 type SavedViewFilters map[string]string
 
@@ -29296,8 +29981,8 @@ type SavedViewUpdate struct {
 	// Filters Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
 	// name, each with its value as it would appear in the query string (lists
 	// comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-	// are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+	// or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and
+	// `limit` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
 	// deleted label, team, contact tag or conversation field drops out of every view's filters.
 	Filters  *SavedViewFilters `json:"filters,omitempty"`
 	Name     *string           `json:"name,omitempty"`
@@ -31793,12 +32478,14 @@ type TypingAuthor struct {
 	ContactId *uuid.UUID `json:"contact_id,omitempty"`
 	MemberId  *uuid.UUID `json:"member_id,omitempty"`
 
-	// Name The member's display name.
-	Name *string          `json:"name,omitempty"`
+	// Name The member's display name, or the AI agent's name.
+	Name *string `json:"name,omitempty"`
+
+	// Type `bot`: the AI agent writes an answer.
 	Type TypingAuthorType `json:"type"`
 }
 
-// TypingAuthorType defines model for TypingAuthor.Type.
+// TypingAuthorType `bot`: the AI agent writes an answer.
 type TypingAuthorType string
 
 // TypingCreate defines model for TypingCreate.
@@ -31993,7 +32680,9 @@ type WebhookAutomationTriggeredData struct {
 	// (checked every 5 minutes; once per quiet period). `mail_received`: an e-mail arrived in a
 	// `mail` inbox, the first of a conversation or a later one (not drafts, sent mail, imported
 	// mail or delivery reports from a mail server); only for rules with the `inbox_id` of a
-	// `mail` inbox, and the only trigger of a personal mailbox's filters.
+	// `mail` inbox, and the only trigger of a personal mailbox's filters. `ai_handed_over`: the AI
+	// agent passed the conversation to the team, before automatic assignment looks for somebody.
+	// Nothing else the agent does triggers a rule.
 	Trigger AutomationTrigger `json:"trigger"`
 }
 
@@ -32114,6 +32803,22 @@ type WebhookContactDeletedPayload struct {
 // WebhookContactPayload defines model for WebhookContactPayload.
 type WebhookContactPayload struct {
 	Data WebhookContactData `json:"data"`
+
+	// InboxId The conversation's inbox; absent for contact events.
+	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
+
+	// Timestamp When the event happened (not when it was sent).
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type `automation.triggered` cannot be listed in an endpoint's `events`: it is sent only to the
+	// endpoint a rule's `send_webhook` action names.
+	Type        WebhookEventType `json:"type"`
+	WorkspaceId uuid.UUID        `json:"workspace_id"`
+}
+
+// WebhookConversationAiHandedOverPayload defines model for WebhookConversationAiHandedOverPayload.
+type WebhookConversationAiHandedOverPayload struct {
+	Data ConversationAiHandedOverData `json:"data"`
 
 	// InboxId The conversation's inbox; absent for contact events.
 	InboxId *uuid.UUID `json:"inbox_id,omitempty"`
@@ -32751,6 +33456,12 @@ type AiDocumentId = uuid.UUID
 // AiQuestionId defines model for AiQuestionId.
 type AiQuestionId = uuid.UUID
 
+// AiReasonFilter defines model for AiReasonFilter.
+type AiReasonFilter = []AiHandoverReason
+
+// AiStateFilter defines model for AiStateFilter.
+type AiStateFilter = []AiState
+
 // AnalyticsAnnotationId defines model for AnalyticsAnnotationId.
 type AnalyticsAnnotationId = uuid.UUID
 
@@ -32867,6 +33578,9 @@ type DesignId = uuid.UUID
 
 // DesignVersion defines model for DesignVersion.
 type DesignVersion = int32
+
+// DeviceId defines model for DeviceId.
+type DeviceId = uuid.UUID
 
 // DiscussionId defines model for DiscussionId.
 type DiscussionId = uuid.UUID
@@ -33362,6 +34076,42 @@ type UpdateAiDocumentParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ConfirmAiDocumentParams defines parameters for ConfirmAiDocument.
+type ConfirmAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadAiDocumentFileParams defines parameters for DownloadAiDocumentFile.
+type DownloadAiDocumentFileParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ReplaceAiDocumentFileParams defines parameters for ReplaceAiDocumentFile.
+type ReplaceAiDocumentFileParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// RetryAiDocumentParams defines parameters for RetryAiDocument.
+type RetryAiDocumentParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // DeleteAiQuestionParams defines parameters for DeleteAiQuestion.
 type DeleteAiQuestionParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
@@ -33376,6 +34126,25 @@ type GetAiQuestionParams struct {
 
 // UpdateAiQuestionParams defines parameters for UpdateAiQuestion.
 type UpdateAiQuestionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiReportParams defines parameters for GetAiReport.
+type GetAiReportParams struct {
+	// From First local day of the report, in `timezone`.
+	From ReportFrom `form:"from" json:"from"`
+
+	// To Last local day of the report, included; before the same day 13 months after `from`.
+	// Days after today are empty.
+	To ReportTo `form:"to" json:"to"`
+
+	// Timezone IANA time zone whose days, weeks and months the report uses; the panel sends the browser's.
+	Timezone *ReportTimezone `form:"timezone,omitempty" json:"timezone,omitempty"`
+
+	// InboxId Only this inbox (`404` when the caller cannot see it).
+	InboxId *ReportInboxId `form:"inbox_id,omitempty" json:"inbox_id,omitempty"`
+
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -35014,6 +35783,16 @@ type ListConversationsParams struct {
 	// Priority Only conversations of these priorities, e.g. `priority=urgent,high`. Repeat the parameter or
 	// give a comma-separated list. Without it, every priority.
 	Priority *PriorityFilter `form:"priority,omitempty" json:"priority,omitempty"`
+
+	// AiState Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+	// the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+	// last closed has none and never matches.
+	AiState *AiStateFilter `form:"ai_state,omitempty" json:"ai_state,omitempty"`
+
+	// AiReason Only conversations the AI agent handed over for one of these reasons (`ai.reason`), e.g.
+	// `ai_reason=not_in_sources` for the questions without an answer. Repeat the parameter or give a
+	// comma-separated list. The reason goes when the conversation is closed.
+	AiReason *AiReasonFilter `form:"ai_reason,omitempty" json:"ai_reason,omitempty"`
 
 	// Assignee A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team).
 	Assignee *string `form:"assignee,omitempty" json:"assignee,omitempty"`
@@ -36900,6 +37679,30 @@ type VerifyMyAddressParams struct {
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
 
+// ListMyDevicesParams defines parameters for ListMyDevices.
+type ListMyDevicesParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateMyDeviceParams defines parameters for CreateMyDevice.
+type CreateMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteMyDeviceParams defines parameters for DeleteMyDevice.
+type DeleteMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestMyDeviceParams defines parameters for TestMyDevice.
+type TestMyDeviceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
 // ListFeedParams defines parameters for ListFeed.
 type ListFeedParams struct {
 	// Unread Only unread items.
@@ -38508,6 +39311,20 @@ type WebhookContactUpdatedParams struct {
 	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
 }
 
+// WebhookConversationAiHandedOverParams defines parameters for WebhookConversationAiHandedOver.
+type WebhookConversationAiHandedOverParams struct {
+	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
+	WebhookId WebhookIdHeader `json:"webhook-id"`
+
+	// WebhookTimestamp Unix seconds of this attempt. Refuse values far from your clock.
+	WebhookTimestamp WebhookTimestampHeader `json:"webhook-timestamp"`
+
+	// WebhookSignature Space-separated `v1,<base64>` signatures: HMAC-SHA256 over
+	// `<webhook-id>.<webhook-timestamp>.<body>` with the base64-decoded part of the
+	// `whsec_` secret (Standard Webhooks). Two during a secret rotation.
+	WebhookSignature WebhookSignatureHeader `json:"webhook-signature"`
+}
+
 // WebhookConversationCreatedParams defines parameters for WebhookConversationCreated.
 type WebhookConversationCreatedParams struct {
 	// WebhookId The delivery's id, the same on every retry; use it to ignore duplicates.
@@ -39119,6 +39936,15 @@ type SetAiConnectionJSONRequestBody = AiConnectionInput
 // UpdateAiDocumentJSONRequestBody defines body for UpdateAiDocument for application/json ContentType.
 type UpdateAiDocumentJSONRequestBody = AiDocumentUpdate
 
+// ConfirmAiDocumentJSONRequestBody defines body for ConfirmAiDocument for application/json ContentType.
+type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
+
+// ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
+type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
+
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -39518,6 +40344,9 @@ type UpdateInboxAiJSONRequestBody = AiInboxUpdate
 // CreateAiDocumentJSONRequestBody defines body for CreateAiDocument for application/json ContentType.
 type CreateAiDocumentJSONRequestBody = AiDocumentCreate
 
+// CreateAiDocumentMultipartRequestBody defines body for CreateAiDocument for multipart/form-data ContentType.
+type CreateAiDocumentMultipartRequestBody = AiDocumentUpload
+
 // CreateAiQuestionJSONRequestBody defines body for CreateAiQuestion for application/json ContentType.
 type CreateAiQuestionJSONRequestBody = AiQuestionCreate
 
@@ -39607,6 +40436,9 @@ type VerifyMyAddressJSONRequestBody = MemberAddressVerify
 
 // SetMyAvatarMultipartRequestBody defines body for SetMyAvatar for multipart/form-data ContentType.
 type SetMyAvatarMultipartRequestBody = AvatarUpload
+
+// CreateMyDeviceJSONRequestBody defines body for CreateMyDevice for application/json ContentType.
+type CreateMyDeviceJSONRequestBody = MemberDeviceCreate
 
 // MarkFeedDoneJSONRequestBody defines body for MarkFeedDone for application/json ContentType.
 type MarkFeedDoneJSONRequestBody = FeedDoneRequest
@@ -39832,6 +40664,9 @@ type WebhookContactDeletedJSONRequestBody = WebhookContactDeletedPayload
 
 // WebhookContactUpdatedJSONRequestBody defines body for WebhookContactUpdated for application/json ContentType.
 type WebhookContactUpdatedJSONRequestBody = WebhookContactPayload
+
+// WebhookConversationAiHandedOverJSONRequestBody defines body for WebhookConversationAiHandedOver for application/json ContentType.
+type WebhookConversationAiHandedOverJSONRequestBody = WebhookConversationAiHandedOverPayload
 
 // WebhookConversationCreatedJSONRequestBody defines body for WebhookConversationCreated for application/json ContentType.
 type WebhookConversationCreatedJSONRequestBody = WebhookConversationPayload
@@ -42106,6 +42941,32 @@ func (t *RealtimeMessage) MergeConversationSlaEvent(v ConversationSlaEvent) erro
 	return err
 }
 
+// AsConversationAiHandedOverEvent returns the union data inside the RealtimeMessage as a ConversationAiHandedOverEvent
+func (t RealtimeMessage) AsConversationAiHandedOverEvent() (ConversationAiHandedOverEvent, error) {
+	var body ConversationAiHandedOverEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationAiHandedOverEvent overwrites any union data inside the RealtimeMessage as the provided ConversationAiHandedOverEvent
+func (t *RealtimeMessage) FromConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationAiHandedOverEvent performs a merge with any union data inside the RealtimeMessage, using the provided ConversationAiHandedOverEvent
+func (t *RealtimeMessage) MergeConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsConversationReadEvent returns the union data inside the RealtimeMessage as a ConversationReadEvent
 func (t RealtimeMessage) AsConversationReadEvent() (ConversationReadEvent, error) {
 	var body ConversationReadEvent
@@ -43108,6 +43969,8 @@ func (t RealtimeMessage) ValueByDiscriminator() (interface{}, error) {
 		return t.AsContactReadEvent()
 	case "contact.updated":
 		return t.AsContactUpdatedEvent()
+	case "conversation.ai_handed_over":
+		return t.AsConversationAiHandedOverEvent()
 	case "conversation.created":
 		return t.AsConversationEvent()
 	case "conversation.deleted":
@@ -43635,6 +44498,32 @@ func (t *StoredEvent) MergeConversationSlaEvent(v ConversationSlaEvent) error {
 	return err
 }
 
+// AsConversationAiHandedOverEvent returns the union data inside the StoredEvent as a ConversationAiHandedOverEvent
+func (t StoredEvent) AsConversationAiHandedOverEvent() (ConversationAiHandedOverEvent, error) {
+	var body ConversationAiHandedOverEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromConversationAiHandedOverEvent overwrites any union data inside the StoredEvent as the provided ConversationAiHandedOverEvent
+func (t *StoredEvent) FromConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeConversationAiHandedOverEvent performs a merge with any union data inside the StoredEvent, using the provided ConversationAiHandedOverEvent
+func (t *StoredEvent) MergeConversationAiHandedOverEvent(v ConversationAiHandedOverEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsConversationReadEvent returns the union data inside the StoredEvent as a ConversationReadEvent
 func (t StoredEvent) AsConversationReadEvent() (ConversationReadEvent, error) {
 	var body ConversationReadEvent
@@ -44083,6 +44972,8 @@ func (t StoredEvent) ValueByDiscriminator() (interface{}, error) {
 		return t.AsContactReadEvent()
 	case "contact.updated":
 		return t.AsContactUpdatedEvent()
+	case "conversation.ai_handed_over":
+		return t.AsConversationAiHandedOverEvent()
 	case "conversation.created":
 		return t.AsConversationEvent()
 	case "conversation.deleted":
@@ -44407,6 +45298,18 @@ type ServerInterface interface {
 	// UpdateAiDocument Change an AI document
 	// (PATCH /v1/ai/documents/{documentId})
 	UpdateAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params UpdateAiDocumentParams)
+	// ConfirmAiDocument Confirm the text of a PDF for customers
+	// (POST /v1/ai/documents/{documentId}/confirm)
+	ConfirmAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ConfirmAiDocumentParams)
+	// DownloadAiDocumentFile Download the file of an AI document
+	// (GET /v1/ai/documents/{documentId}/file)
+	DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DownloadAiDocumentFileParams)
+	// ReplaceAiDocumentFile Replace the file of an AI document
+	// (POST /v1/ai/documents/{documentId}/file)
+	ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ReplaceAiDocumentFileParams)
+	// RetryAiDocument Read a failed PDF again
+	// (POST /v1/ai/documents/{documentId}/retry)
+	RetryAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params RetryAiDocumentParams)
 	// DeleteAiQuestion Delete a saved question
 	// (DELETE /v1/ai/questions/{questionId})
 	DeleteAiQuestion(w http.ResponseWriter, r *http.Request, questionId AiQuestionId, params DeleteAiQuestionParams)
@@ -44416,6 +45319,9 @@ type ServerInterface interface {
 	// UpdateAiQuestion Change a saved question
 	// (PATCH /v1/ai/questions/{questionId})
 	UpdateAiQuestion(w http.ResponseWriter, r *http.Request, questionId AiQuestionId, params UpdateAiQuestionParams)
+	// GetAiReport What the AI agent did
+	// (GET /v1/ai/report)
+	GetAiReport(w http.ResponseWriter, r *http.Request, params GetAiReportParams)
 	// SetAiRunVerdict Mark an AI run right or wrong
 	// (PUT /v1/ai/runs/{runId}/verdict)
 	SetAiRunVerdict(w http.ResponseWriter, r *http.Request, runId uuid.UUID, params SetAiRunVerdictParams)
@@ -45394,7 +46300,7 @@ type ServerInterface interface {
 	// ListAiDocuments List an inbox's AI documents
 	// (GET /v1/inboxes/{inboxId}/ai/documents)
 	ListAiDocuments(w http.ResponseWriter, r *http.Request, inboxId InboxId, params ListAiDocumentsParams)
-	// CreateAiDocument Add a text for the AI agent
+	// CreateAiDocument Add a text or a file for the AI agent
 	// (POST /v1/inboxes/{inboxId}/ai/documents)
 	CreateAiDocument(w http.ResponseWriter, r *http.Request, inboxId InboxId, params CreateAiDocumentParams)
 	// ListAiQuestions List an inbox's saved questions
@@ -45622,6 +46528,18 @@ type ServerInterface interface {
 	// SetMyAvatar Upload the signed-in person's avatar
 	// (PUT /v1/me/avatar)
 	SetMyAvatar(w http.ResponseWriter, r *http.Request)
+	// ListMyDevices List member app devices
+	// (GET /v1/me/devices)
+	ListMyDevices(w http.ResponseWriter, r *http.Request, params ListMyDevicesParams)
+	// CreateMyDevice Register a member app device
+	// (POST /v1/me/devices)
+	CreateMyDevice(w http.ResponseWriter, r *http.Request, params CreateMyDeviceParams)
+	// DeleteMyDevice Remove a member app device
+	// (DELETE /v1/me/devices/{deviceId})
+	DeleteMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params DeleteMyDeviceParams)
+	// TestMyDevice Send a test notification to a device
+	// (POST /v1/me/devices/{deviceId}/test)
+	TestMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params TestMyDeviceParams)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(w http.ResponseWriter, r *http.Request, params ListFeedParams)
@@ -48803,6 +49721,276 @@ func (siw *ServerInterfaceWrapper) UpdateAiDocument(w http.ResponseWriter, r *ht
 	handler.ServeHTTP(w, r)
 }
 
+// ConfirmAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) ConfirmAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ConfirmAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ConfirmAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadAiDocumentFile operation middleware
+func (siw *ServerInterfaceWrapper) DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadAiDocumentFileParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadAiDocumentFile(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ReplaceAiDocumentFile operation middleware
+func (siw *ServerInterfaceWrapper) ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ReplaceAiDocumentFileParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ReplaceAiDocumentFile(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RetryAiDocument operation middleware
+func (siw *ServerInterfaceWrapper) RetryAiDocument(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "documentId" -------------
+	var documentId AiDocumentId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "documentId", r.PathValue("documentId"), &documentId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "documentId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params RetryAiDocumentParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RetryAiDocument(w, r, documentId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteAiQuestion operation middleware
 func (siw *ServerInterfaceWrapper) DeleteAiQuestion(w http.ResponseWriter, r *http.Request) {
 
@@ -48944,6 +50132,99 @@ func (siw *ServerInterfaceWrapper) UpdateAiQuestion(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateAiQuestion(w, r, questionId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAiReport operation middleware
+func (siw *ServerInterfaceWrapper) GetAiReport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAiReportParams
+
+	// ------------- Required query parameter "from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "from", r.URL.Query(), &params.From, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "to", r.URL.Query(), &params.To, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "timezone" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "timezone", r.URL.Query(), &params.Timezone, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "timezone"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "timezone", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAiReport(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -60760,6 +62041,32 @@ func (siw *ServerInterfaceWrapper) ListConversations(w http.ResponseWriter, r *h
 			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "priority"})
 		} else {
 			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "priority", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ai_state" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ai_state", r.URL.Query(), &params.AiState, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ai_state"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ai_state", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ai_reason" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ai_reason", r.URL.Query(), &params.AiReason, runtime.BindQueryParameterOptions{Type: "array", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ai_reason"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ai_reason", Err: err})
 		}
 		return
 	}
@@ -74132,6 +75439,188 @@ func (siw *ServerInterfaceWrapper) SetMyAvatar(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyDevices operation middleware
+func (siw *ServerInterfaceWrapper) ListMyDevices(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListMyDevicesParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyDevices(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) CreateMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateMyDevice(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) DeleteMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "deviceId" -------------
+	var deviceId DeviceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "deviceId", r.PathValue("deviceId"), &deviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "deviceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteMyDevice(w, r, deviceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestMyDevice operation middleware
+func (siw *ServerInterfaceWrapper) TestMyDevice(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "deviceId" -------------
+	var deviceId DeviceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "deviceId", r.PathValue("deviceId"), &deviceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "deviceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestMyDeviceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestMyDevice(w, r, deviceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // ListFeed operation middleware
 func (siw *ServerInterfaceWrapper) ListFeed(w http.ResponseWriter, r *http.Request) {
 
@@ -85323,6 +86812,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions", wrapper.CreatePushSubscription)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/push-subscriptions/{pushSubscriptionId}", wrapper.DeletePushSubscription)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/push-subscriptions/{pushSubscriptionId}/test", wrapper.TestPushSubscription)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/devices", wrapper.ListMyDevices)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/devices", wrapper.CreateMyDevice)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/devices/{deviceId}", wrapper.DeleteMyDevice)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/devices/{deviceId}/test", wrapper.TestMyDevice)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/notifications", wrapper.GetNotificationSettings)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/me/notifications", wrapper.UpdateNotificationSettings)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/notifications/inboxes/{inboxId}", wrapper.DeleteInboxNotifications)
@@ -85934,6 +87427,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/connection", wrapper.DeleteAiConnection)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/ai/connection", wrapper.SetAiConnection)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/connection/test", wrapper.TestAiConnection)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/report", wrapper.GetAiReport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.GetInboxAi)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai", wrapper.UpdateInboxAi)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/inboxes/{inboxId}/ai/documents", wrapper.ListAiDocuments)
@@ -85954,6 +87448,10 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.DeleteAiDocument)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.GetAiDocument)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai/documents/{documentId}", wrapper.UpdateAiDocument)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai/documents/{documentId}/file", wrapper.DownloadAiDocumentFile)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/file", wrapper.ReplaceAiDocumentFile)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/retry", wrapper.RetryAiDocument)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/documents/{documentId}/confirm", wrapper.ConfirmAiDocument)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/slack", wrapper.DisconnectSlack)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/slack", wrapper.GetSlack)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/slack", wrapper.UpdateSlack)
@@ -85999,6 +87497,9 @@ type WebhookReceiverInterface interface {
 	// A contact changed
 	// HandleWebhookContactUpdatedWebhook handles the POST webhook for contact.updated.
 	HandleWebhookContactUpdatedWebhook(w http.ResponseWriter, r *http.Request, params WebhookContactUpdatedParams)
+	// The AI agent passed a conversation to the team
+	// HandleWebhookConversationAiHandedOverWebhook handles the POST webhook for conversation.ai_handed_over.
+	HandleWebhookConversationAiHandedOverWebhook(w http.ResponseWriter, r *http.Request, params WebhookConversationAiHandedOverParams)
 	// A conversation started
 	// HandleWebhookConversationCreatedWebhook handles the POST webhook for conversation.created.
 	HandleWebhookConversationCreatedWebhook(w http.ResponseWriter, r *http.Request, params WebhookConversationCreatedParams)
@@ -86845,6 +88346,98 @@ func WebhookContactUpdatedWebhookHandler(si WebhookReceiverInterface, errHandler
 		}
 
 		si.HandleWebhookContactUpdatedWebhook(w, r, params)
+	})
+	for _, mw := range middlewares {
+		h = mw(h)
+	}
+	return h
+}
+
+// WebhookConversationAiHandedOverWebhookHandler returns the http.Handler for the conversation.ai_handed_over webhook.
+// Mount this at the URL path advertised to webhook senders. errHandler
+// may be nil; if so, parameter-binding errors return 400 with the error
+// message. Middlewares are applied in the order provided -- the last
+// argument becomes the outermost wrapper.
+func WebhookConversationAiHandedOverWebhookHandler(si WebhookReceiverInterface, errHandler func(w http.ResponseWriter, r *http.Request, err error), middlewares ...WebhookReceiverMiddlewareFunc) http.Handler {
+	if errHandler == nil {
+		errHandler = func(w http.ResponseWriter, r *http.Request, err error) {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+		}
+	}
+	var h http.Handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var err error
+		_ = err
+
+		// Parameter object where we will unmarshal all parameters from the request.
+		var params WebhookConversationAiHandedOverParams
+
+		// ------------- Required header parameter "webhook-id" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-id")]; found {
+			var WebhookId WebhookIdHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-id", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-id", valueList[0], &WebhookId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-id", Err: err})
+				return
+			}
+			params.WebhookId = WebhookId
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-id is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-id", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-timestamp" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-timestamp")]; found {
+			var WebhookTimestamp WebhookTimestampHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-timestamp", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-timestamp", valueList[0], &WebhookTimestamp, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-timestamp", Err: err})
+				return
+			}
+			params.WebhookTimestamp = WebhookTimestamp
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-timestamp is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-timestamp", Err: err})
+			return
+		}
+
+		// ------------- Required header parameter "webhook-signature" -------------
+		if valueList, found := r.Header[http.CanonicalHeaderKey("webhook-signature")]; found {
+			var WebhookSignature WebhookSignatureHeader
+			n := len(valueList)
+			if n != 1 {
+				errHandler(w, r, &TooManyValuesForParamError{ParamName: "webhook-signature", Count: n})
+				return
+			}
+
+			err = runtime.BindStyledParameterWithOptions("simple", "webhook-signature", valueList[0], &WebhookSignature, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: true, Type: "string", Format: ""})
+			if err != nil {
+				errHandler(w, r, &InvalidParamFormatError{ParamName: "webhook-signature", Err: err})
+				return
+			}
+			params.WebhookSignature = WebhookSignature
+
+		} else {
+			err := fmt.Errorf("Header parameter webhook-signature is required, but not found")
+			errHandler(w, r, &RequiredHeaderError{ParamName: "webhook-signature", Err: err})
+			return
+		}
+
+		si.HandleWebhookConversationAiHandedOverWebhook(w, r, params)
 	})
 	for _, mw := range middlewares {
 		h = mw(h)
@@ -95774,6 +97367,436 @@ func (response UpdateAiDocument409ApplicationProblemPlusJSONResponse) VisitUpdat
 	return err
 }
 
+type ConfirmAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     ConfirmAiDocumentParams
+	Body       *ConfirmAiDocumentJSONRequestBody
+}
+
+type ConfirmAiDocumentResponseObject interface {
+	VisitConfirmAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type ConfirmAiDocument200JSONResponse AiDocument
+
+func (response ConfirmAiDocument200JSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ConfirmAiDocument400ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument401ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument403ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument404ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ConfirmAiDocument409ApplicationProblemPlusJSONResponse Problem
+
+func (response ConfirmAiDocument409ApplicationProblemPlusJSONResponse) VisitConfirmAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFileRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     DownloadAiDocumentFileParams
+}
+
+type DownloadAiDocumentFileResponseObject interface {
+	VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error
+}
+
+type DownloadAiDocumentFile200ResponseHeaders struct {
+	ContentDisposition  *string
+	XContentTypeOptions *string
+}
+
+type DownloadAiDocumentFile200AsteriskResponse struct {
+	Body          io.Reader
+	Headers       DownloadAiDocumentFile200ResponseHeaders
+	ContentType   string
+	ContentLength int64
+}
+
+func (response DownloadAiDocumentFile200AsteriskResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", response.ContentType)
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	if response.Headers.XContentTypeOptions != nil {
+		w.Header().Set("X-Content-Type-Options", fmt.Sprint(*response.Headers.XContentTypeOptions))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadAiDocumentFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadAiDocumentFile400ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile401ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile403ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadAiDocumentFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadAiDocumentFile404ApplicationProblemPlusJSONResponse) VisitDownloadAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFileRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     ReplaceAiDocumentFileParams
+	Body       *multipart.Reader
+}
+
+type ReplaceAiDocumentFileResponseObject interface {
+	VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error
+}
+
+type ReplaceAiDocumentFile200JSONResponse AiDocument
+
+func (response ReplaceAiDocumentFile200JSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ReplaceAiDocumentFile400ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile401ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile401ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile403ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile403ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile404ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile404ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile409ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile409ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile413ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile413ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse Problem
+
+func (response ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse) VisitReplaceAiDocumentFileResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocumentRequestObject struct {
+	DocumentId AiDocumentId `json:"documentId"`
+	Params     RetryAiDocumentParams
+	Body       *RetryAiDocumentJSONRequestBody
+}
+
+type RetryAiDocumentResponseObject interface {
+	VisitRetryAiDocumentResponse(w http.ResponseWriter) error
+}
+
+type RetryAiDocument200JSONResponse AiDocument
+
+func (response RetryAiDocument200JSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RetryAiDocument400ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument401ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument401ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument403ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument403ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument404ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument404ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument409ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument409ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument422ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument422ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteAiQuestionRequestObject struct {
 	QuestionId AiQuestionId `json:"questionId"`
 	Params     DeleteAiQuestionParams
@@ -95987,6 +98010,100 @@ func (response UpdateAiQuestion404ApplicationProblemPlusJSONResponse) VisitUpdat
 type UpdateAiQuestion409ApplicationProblemPlusJSONResponse Problem
 
 func (response UpdateAiQuestion409ApplicationProblemPlusJSONResponse) VisitUpdateAiQuestionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReportRequestObject struct {
+	Params GetAiReportParams
+}
+
+type GetAiReportResponseObject interface {
+	VisitGetAiReportResponse(w http.ResponseWriter) error
+}
+
+type GetAiReport200JSONResponse AiReport
+
+func (response GetAiReport200JSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetAiReport400ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport401ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport401ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport403ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport404ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiReport409ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAiReport409ApplicationProblemPlusJSONResponse) VisitGetAiReportResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := json.NewEncoder(&buf).Encode(response); err != nil {
@@ -122840,9 +124957,10 @@ func (response ListAiDocuments409ApplicationProblemPlusJSONResponse) VisitListAi
 }
 
 type CreateAiDocumentRequestObject struct {
-	InboxId InboxId `json:"inboxId"`
-	Params  CreateAiDocumentParams
-	Body    *CreateAiDocumentJSONRequestBody
+	InboxId       InboxId `json:"inboxId"`
+	Params        CreateAiDocumentParams
+	JSONBody      *CreateAiDocumentJSONRequestBody
+	MultipartBody *multipart.Reader
 }
 
 type CreateAiDocumentResponseObject interface {
@@ -122931,6 +125049,20 @@ func (response CreateAiDocument409ApplicationProblemPlusJSONResponse) VisitCreat
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateAiDocument413ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateAiDocument413ApplicationProblemPlusJSONResponse) VisitCreateAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(413)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -129088,6 +131220,267 @@ func (response SetMyAvatar429ApplicationProblemPlusJSONResponse) VisitSetMyAvata
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyDevicesRequestObject struct {
+	Params ListMyDevicesParams
+}
+
+type ListMyDevicesResponseObject interface {
+	VisitListMyDevicesResponse(w http.ResponseWriter) error
+}
+
+type ListMyDevices200JSONResponse MemberDeviceList
+
+func (response ListMyDevices200JSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyDevices401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyDevices401ApplicationProblemPlusJSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyDevices403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyDevices403ApplicationProblemPlusJSONResponse) VisitListMyDevicesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDeviceRequestObject struct {
+	Params CreateMyDeviceParams
+	Body   *CreateMyDeviceJSONRequestBody
+}
+
+type CreateMyDeviceResponseObject interface {
+	VisitCreateMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type CreateMyDevice201JSONResponse MemberDevice
+
+func (response CreateMyDevice201JSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateMyDevice400ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice401ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice403ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateMyDevice404ApplicationProblemPlusJSONResponse) VisitCreateMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDeviceRequestObject struct {
+	DeviceId DeviceId `json:"deviceId"`
+	Params   DeleteMyDeviceParams
+}
+
+type DeleteMyDeviceResponseObject interface {
+	VisitDeleteMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type DeleteMyDevice204Response struct {
+}
+
+func (response DeleteMyDevice204Response) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteMyDevice401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteMyDevice401ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyDevice403ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteMyDevice404ApplicationProblemPlusJSONResponse) VisitDeleteMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDeviceRequestObject struct {
+	DeviceId DeviceId `json:"deviceId"`
+	Params   TestMyDeviceParams
+}
+
+type TestMyDeviceResponseObject interface {
+	VisitTestMyDeviceResponse(w http.ResponseWriter) error
+}
+
+type TestMyDevice202JSONResponse PushNotification
+
+func (response TestMyDevice202JSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TestMyDevice401ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice403ApplicationProblemPlusJSONResponse Problem
+
+func (response TestMyDevice403ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestMyDevice404ApplicationProblemPlusJSONResponse Problem
+
+func (response TestMyDevice404ApplicationProblemPlusJSONResponse) VisitTestMyDeviceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -144170,6 +146563,18 @@ type StrictServerInterface interface {
 	// UpdateAiDocument Change an AI document
 	// (PATCH /v1/ai/documents/{documentId})
 	UpdateAiDocument(ctx context.Context, request UpdateAiDocumentRequestObject) (UpdateAiDocumentResponseObject, error)
+	// ConfirmAiDocument Confirm the text of a PDF for customers
+	// (POST /v1/ai/documents/{documentId}/confirm)
+	ConfirmAiDocument(ctx context.Context, request ConfirmAiDocumentRequestObject) (ConfirmAiDocumentResponseObject, error)
+	// DownloadAiDocumentFile Download the file of an AI document
+	// (GET /v1/ai/documents/{documentId}/file)
+	DownloadAiDocumentFile(ctx context.Context, request DownloadAiDocumentFileRequestObject) (DownloadAiDocumentFileResponseObject, error)
+	// ReplaceAiDocumentFile Replace the file of an AI document
+	// (POST /v1/ai/documents/{documentId}/file)
+	ReplaceAiDocumentFile(ctx context.Context, request ReplaceAiDocumentFileRequestObject) (ReplaceAiDocumentFileResponseObject, error)
+	// RetryAiDocument Read a failed PDF again
+	// (POST /v1/ai/documents/{documentId}/retry)
+	RetryAiDocument(ctx context.Context, request RetryAiDocumentRequestObject) (RetryAiDocumentResponseObject, error)
 	// DeleteAiQuestion Delete a saved question
 	// (DELETE /v1/ai/questions/{questionId})
 	DeleteAiQuestion(ctx context.Context, request DeleteAiQuestionRequestObject) (DeleteAiQuestionResponseObject, error)
@@ -144179,6 +146584,9 @@ type StrictServerInterface interface {
 	// UpdateAiQuestion Change a saved question
 	// (PATCH /v1/ai/questions/{questionId})
 	UpdateAiQuestion(ctx context.Context, request UpdateAiQuestionRequestObject) (UpdateAiQuestionResponseObject, error)
+	// GetAiReport What the AI agent did
+	// (GET /v1/ai/report)
+	GetAiReport(ctx context.Context, request GetAiReportRequestObject) (GetAiReportResponseObject, error)
 	// SetAiRunVerdict Mark an AI run right or wrong
 	// (PUT /v1/ai/runs/{runId}/verdict)
 	SetAiRunVerdict(ctx context.Context, request SetAiRunVerdictRequestObject) (SetAiRunVerdictResponseObject, error)
@@ -145157,7 +147565,7 @@ type StrictServerInterface interface {
 	// ListAiDocuments List an inbox's AI documents
 	// (GET /v1/inboxes/{inboxId}/ai/documents)
 	ListAiDocuments(ctx context.Context, request ListAiDocumentsRequestObject) (ListAiDocumentsResponseObject, error)
-	// CreateAiDocument Add a text for the AI agent
+	// CreateAiDocument Add a text or a file for the AI agent
 	// (POST /v1/inboxes/{inboxId}/ai/documents)
 	CreateAiDocument(ctx context.Context, request CreateAiDocumentRequestObject) (CreateAiDocumentResponseObject, error)
 	// ListAiQuestions List an inbox's saved questions
@@ -145385,6 +147793,18 @@ type StrictServerInterface interface {
 	// SetMyAvatar Upload the signed-in person's avatar
 	// (PUT /v1/me/avatar)
 	SetMyAvatar(ctx context.Context, request SetMyAvatarRequestObject) (SetMyAvatarResponseObject, error)
+	// ListMyDevices List member app devices
+	// (GET /v1/me/devices)
+	ListMyDevices(ctx context.Context, request ListMyDevicesRequestObject) (ListMyDevicesResponseObject, error)
+	// CreateMyDevice Register a member app device
+	// (POST /v1/me/devices)
+	CreateMyDevice(ctx context.Context, request CreateMyDeviceRequestObject) (CreateMyDeviceResponseObject, error)
+	// DeleteMyDevice Remove a member app device
+	// (DELETE /v1/me/devices/{deviceId})
+	DeleteMyDevice(ctx context.Context, request DeleteMyDeviceRequestObject) (DeleteMyDeviceResponseObject, error)
+	// TestMyDevice Send a test notification to a device
+	// (POST /v1/me/devices/{deviceId}/test)
+	TestMyDevice(ctx context.Context, request TestMyDeviceRequestObject) (TestMyDeviceResponseObject, error)
 	// ListFeed Your notifications
 	// (GET /v1/me/feed)
 	ListFeed(ctx context.Context, request ListFeedRequestObject) (ListFeedResponseObject, error)
@@ -148148,6 +150568,138 @@ func (sh *strictHandler) UpdateAiDocument(w http.ResponseWriter, r *http.Request
 	}
 }
 
+// ConfirmAiDocument operation middleware
+func (sh *strictHandler) ConfirmAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ConfirmAiDocumentParams) {
+	var request ConfirmAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body ConfirmAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ConfirmAiDocument(ctx, request.(ConfirmAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ConfirmAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ConfirmAiDocumentResponseObject); ok {
+		if err := validResponse.VisitConfirmAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadAiDocumentFile operation middleware
+func (sh *strictHandler) DownloadAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params DownloadAiDocumentFileParams) {
+	var request DownloadAiDocumentFileRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadAiDocumentFile(ctx, request.(DownloadAiDocumentFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadAiDocumentFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadAiDocumentFileResponseObject); ok {
+		if err := validResponse.VisitDownloadAiDocumentFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ReplaceAiDocumentFile operation middleware
+func (sh *strictHandler) ReplaceAiDocumentFile(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params ReplaceAiDocumentFileParams) {
+	var request ReplaceAiDocumentFileRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ReplaceAiDocumentFile(ctx, request.(ReplaceAiDocumentFileRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ReplaceAiDocumentFile")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ReplaceAiDocumentFileResponseObject); ok {
+		if err := validResponse.VisitReplaceAiDocumentFileResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RetryAiDocument operation middleware
+func (sh *strictHandler) RetryAiDocument(w http.ResponseWriter, r *http.Request, documentId AiDocumentId, params RetryAiDocumentParams) {
+	var request RetryAiDocumentRequestObject
+
+	request.DocumentId = documentId
+	request.Params = params
+
+	var body RetryAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RetryAiDocument(ctx, request.(RetryAiDocumentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RetryAiDocument")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RetryAiDocumentResponseObject); ok {
+		if err := validResponse.VisitRetryAiDocumentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // DeleteAiQuestion operation middleware
 func (sh *strictHandler) DeleteAiQuestion(w http.ResponseWriter, r *http.Request, questionId AiQuestionId, params DeleteAiQuestionParams) {
 	var request DeleteAiQuestionRequestObject
@@ -148229,6 +150781,32 @@ func (sh *strictHandler) UpdateAiQuestion(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateAiQuestionResponseObject); ok {
 		if err := validResponse.VisitUpdateAiQuestionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAiReport operation middleware
+func (sh *strictHandler) GetAiReport(w http.ResponseWriter, r *http.Request, params GetAiReportParams) {
+	var request GetAiReportRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAiReport(ctx, request.(GetAiReportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAiReport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAiReportResponseObject); ok {
+		if err := validResponse.VisitGetAiReportResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -157982,13 +160560,24 @@ func (sh *strictHandler) CreateAiDocument(w http.ResponseWriter, r *http.Request
 
 	request.InboxId = inboxId
 	request.Params = params
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "application/json") {
 
-	var body CreateAiDocumentJSONRequestBody
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
-		return
+		var body CreateAiDocumentJSONRequestBody
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+		request.JSONBody = &body
+
 	}
-	request.Body = &body
+	if strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/form-data") {
+		if reader, err := r.MultipartReader(); err != nil {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+			return
+		} else {
+			request.MultipartBody = reader
+		}
+	}
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
 		return sh.ssi.CreateAiDocument(ctx, request.(CreateAiDocumentRequestObject))
@@ -160221,6 +162810,119 @@ func (sh *strictHandler) SetMyAvatar(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SetMyAvatarResponseObject); ok {
 		if err := validResponse.VisitSetMyAvatarResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMyDevices operation middleware
+func (sh *strictHandler) ListMyDevices(w http.ResponseWriter, r *http.Request, params ListMyDevicesParams) {
+	var request ListMyDevicesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyDevices(ctx, request.(ListMyDevicesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyDevices")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyDevicesResponseObject); ok {
+		if err := validResponse.VisitListMyDevicesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateMyDevice operation middleware
+func (sh *strictHandler) CreateMyDevice(w http.ResponseWriter, r *http.Request, params CreateMyDeviceParams) {
+	var request CreateMyDeviceRequestObject
+
+	request.Params = params
+
+	var body CreateMyDeviceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateMyDevice(ctx, request.(CreateMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateMyDeviceResponseObject); ok {
+		if err := validResponse.VisitCreateMyDeviceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteMyDevice operation middleware
+func (sh *strictHandler) DeleteMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params DeleteMyDeviceParams) {
+	var request DeleteMyDeviceRequestObject
+
+	request.DeviceId = deviceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteMyDevice(ctx, request.(DeleteMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteMyDeviceResponseObject); ok {
+		if err := validResponse.VisitDeleteMyDeviceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestMyDevice operation middleware
+func (sh *strictHandler) TestMyDevice(w http.ResponseWriter, r *http.Request, deviceId DeviceId, params TestMyDeviceParams) {
+	var request TestMyDeviceRequestObject
+
+	request.DeviceId = deviceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestMyDevice(ctx, request.(TestMyDeviceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestMyDevice")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestMyDeviceResponseObject); ok {
+		if err := validResponse.VisitTestMyDeviceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

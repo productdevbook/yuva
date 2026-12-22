@@ -4,7 +4,7 @@ import { withoutCardLines } from "@/features/conversation/messages/ArticleCards"
 import type { ThreadContext } from "@/features/conversation/messages/context"
 import { Extras } from "@/features/conversation/messages/Extras"
 import { MessageMenu } from "@/features/conversation/messages/MessageMenu"
-import { Highlight, Time, useWho } from "@/features/conversation/messages/parts"
+import { AiMark, Highlight, Time, useWho } from "@/features/conversation/messages/parts"
 import { Said } from "@/features/conversation/messages/Said"
 import type { Message } from "@/lib/api"
 
@@ -29,6 +29,7 @@ export function ChatMessage({
       id={m.id}
       team={team}
       who={who}
+      mark={<AiMark m={m} />}
       time={<Time iso={m.created_at} />}
       menu={<MessageMenu m={m} ctx={ctx} />}
       found={ctx.find?.current === m.id}

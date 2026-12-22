@@ -329,9 +329,9 @@ webhook: devices and grants are private to the person.
   `/v1`, `/mcp` token and API key against every operation class; SSO grant; other workspace; no
   `via`; idempotency across grants.
 - **[Exists]** `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
-- `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
+- **[Exists]** `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
   lost access, a fake relay that decrypts.
-- `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
+- **[Exists]** `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.
 - Apps: unit tests for the OAuth flow, refresh, decryption (one shared fixture) and outbox; CI
   builds both (`apps-ios`, `apps-android` jobs, path-filtered). **[Exists]** for sign-in and refresh on iOS
   (`apps/ios/YuvaTests`, #369): requests sharing one refresh, a lost answer, revocation, SSO, the Keychain; and for

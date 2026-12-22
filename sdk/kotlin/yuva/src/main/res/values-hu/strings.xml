@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Kérdezze az MI-ügynököt</string>
+    <string name="yuva_ai_label">MI</string>
+    <string name="yuva_ai_line">Először egy MI-ügynök válaszol.</string>
+    <string name="yuva_ai_person">Beszélgetés munkatárssal</string>
+    <string name="yuva_ai_person_message">Munkatárssal szeretnék beszélni.</string>
+    <string name="yuva_ai_privacy">Adatvédelmi irányelvek</string>
     <string name="yuva_connection_connecting">Csatlakozás…</string>
     <string name="yuva_conversations_empty">Még nincsenek beszélgetések</string>
     <string name="yuva_conversations_empty_hint">Írjon nekünk, és válaszolunk.</string>

@@ -10,6 +10,7 @@ import { useProduct } from "@/lib/products"
 export const STATUS_VIEWS = ["todo", "waiting", "snoozed", "done"] as const
 const MENU_VIEWS = [
   "all",
+  "ai",
   "automatic",
   "mentions",
   "suggested",
@@ -42,6 +43,8 @@ const API_FILTERS = [
   "site",
   "channel_kind",
   "category",
+  "ai_state",
+  "ai_reason",
 ] as const
 const NARROWING = ["kind", "assignee", "unread", "order", ...API_FILTERS] as const
 const PASSING = ["m", "compose", "draft", "new", "contact", "thread"]
@@ -51,6 +54,7 @@ const viewFilters: Partial<Record<InboxView, ConversationFilters>> = {
   waiting: { status: ["pending"] },
   snoozed: { status: ["snoozed"] },
   done: { status: ["closed"] },
+  ai: { ai_state: ["handling"] },
   automatic: { status: ["open"], automatic: true },
   starred: { starred: true },
   sent: { sent: "mine" },

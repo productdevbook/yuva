@@ -204,22 +204,40 @@ public actor YuvaClient {
 
     public func startConversation(
         body: String, subject: String? = nil, attachments: [YuvaUpload] = [], helpArticleId: String? = nil,
-        clientId: String = UUID().uuidString
+        askPerson: Bool = false, aiConsent: Bool = false, clientId: String = UUID().uuidString
     ) async throws -> YuvaConversationStarted {
         var fields = ["body": body, "client_id": clientId]
         fields["subject"] = subject
         fields["help_article_id"] = helpArticleId
         return try await request(
             "POST", "client/v1/conversations",
-            body: Body(fields: fields, files: attachments, clientInfo: await clientInfoData()))
+            body: Body(
+                fields: fields, flags: Self.aiFlags(askPerson: askPerson, aiConsent: aiConsent), files: attachments,
+                clientInfo: await clientInfoData()))
     }
 
     public func sendMessage(
-        conversationId: String, body: String, attachments: [YuvaUpload] = [], clientId: String = UUID().uuidString
+        conversationId: String, body: String, attachments: [YuvaUpload] = [], askPerson: Bool = false,
+        aiConsent: Bool = false, clientId: String = UUID().uuidString
     ) async throws -> YuvaMessage {
         try await request(
             "POST", "client/v1/conversations/\(conversationId)/messages",
-            body: Body(fields: ["body": body, "client_id": clientId], files: attachments, clientInfo: await clientInfoData()))
+            body: Body(
+                fields: ["body": body, "client_id": clientId],
+                flags: Self.aiFlags(askPerson: askPerson, aiConsent: aiConsent), files: attachments,
+                clientInfo: await clientInfoData()))
+    }
+
+    @discardableResult
+    public func askPerson(
+        conversationId: String, body: String? = nil, clientId: String = UUID().uuidString
+    ) async throws -> YuvaMessage {
+        try await sendMessage(
+            conversationId: conversationId, body: body ?? L.t("ai.personMessage"), askPerson: true, clientId: clientId)
+    }
+
+    private static func aiFlags(askPerson: Bool, aiConsent: Bool) -> [String] {
+        (askPerson ? ["ask_person"] : []) + (aiConsent ? ["ai_consent"] : [])
     }
 
     @discardableResult
@@ -357,7 +375,8 @@ public actor YuvaClient {
         } else {
             fields["help_article_id"] = entry.helpArticleId
         }
-        let body = Body(fields: fields, files: uploads, clientInfo: await clientInfoData())
+        let flags = Self.aiFlags(askPerson: entry.askPerson == true, aiConsent: entry.aiConsent == true)
+        let body = Body(fields: fields, flags: flags, files: uploads, clientInfo: await clientInfoData())
         let token = try await outboxToken(entry)
         let response: (Data, Int)
         do {
@@ -478,6 +497,7 @@ public actor YuvaClient {
         if stored.isAnotherUser(subject) {
             files.clear()
             helpRatings = [:]
+            changeOutboxUser()
             clearUnread()
         }
         adoptOutbox(subject)
@@ -578,14 +598,16 @@ public actor YuvaClient {
             self.json = try? YuvaJSON.encoder.encode(json)
         }
 
-        init(fields: [String: String], files: [YuvaUpload], clientInfo: Data? = nil) {
+        init(fields: [String: String], flags: [String] = [], files: [YuvaUpload], clientInfo: Data? = nil) {
             var fields = fields
             if files.isEmpty {
                 var object: [String: Any] = fields
+                for flag in flags { object[flag] = true }
                 if let clientInfo, let info = try? JSONSerialization.jsonObject(with: clientInfo) { object["client_info"] = info }
                 json = try? JSONSerialization.data(withJSONObject: object)
-            } else if let clientInfo {
-                fields["client_info"] = String(decoding: clientInfo, as: UTF8.self)
+            } else {
+                for flag in flags { fields[flag] = "true" }
+                if let clientInfo { fields["client_info"] = String(decoding: clientInfo, as: UTF8.self) }
             }
             self.fields = fields
             self.files = files
@@ -930,6 +952,7 @@ public actor YuvaClient {
         let canRate: Bool?
         let rating: String?
         let feedbackProgress: String?
+        let aiHandling: Bool?
     }
 
     private struct RemovedData: Decodable {
@@ -981,7 +1004,8 @@ public actor YuvaClient {
                 broadcast(.conversationUpdated(
                     conversationId: status.id, status: status.status, canRate: status.canRate ?? false,
                     rating: status.rating.flatMap(YuvaRating.init(rawValue:)),
-                    feedbackProgress: status.feedbackProgress.flatMap(YuvaFeedbackProgress.init(rawValue:))))
+                    feedbackProgress: status.feedbackProgress.flatMap(YuvaFeedbackProgress.init(rawValue:)),
+                    aiHandling: status.aiHandling))
             }
         case "message.created":
             scheduleUnread()

@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# liste} other {# lister}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-post} other {# e-poster}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# medlem var over målet for første svar} other {# medlemmer var over målet for første svar}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# poeng} other {# poeng}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# innlegg} other {# innlegg}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# produkt ber om en vurdering når en samtale lukkes.} other {# produkter ber om en vurdering når en samtale lukkes.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produkt} other {# produkter}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# vurdering} other {# vurderinger}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Lesere søkte etter # emne uten artikkel} other {Lesere
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {mottaker} other {mottakere}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Tilfredshet under målet for # medlem} other {Tilfredshet under målet for # medlemmer}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -410,6 +390,11 @@ msgstr "{0, plural, one {Vis # produkt} other {Vis alle # produkter}}"
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Noen har ventet # dag på svar} other {Noen har ventet # dager på svar}}"
+
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {Agenten besvarer # spørsmål på nytt. Ingenting sendes til kundene.} other {Agenten besvarer # spørsmål på nytt. Ingenting sendes til kundene.}}"
 
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
@@ -472,11 +457,6 @@ msgstr "{0} er ikke en e-postadresse"
 msgid "{0} left in the last {days} days"
 msgstr "{0} har forlatt listen de siste {days} dagene"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} medlemmer"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -497,18 +477,6 @@ msgstr "{0} ikke i teamet"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ikke åpen for dette teamet"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} av {1} kommentarer; de nyeste øverst."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} av {1}; de nyeste og de som fortsatt er forsinket, ligger øverst."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -561,11 +529,6 @@ msgstr "{0} melder om et problem"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "Innstillinger for {0}"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} team"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -636,6 +599,10 @@ msgstr "{author} på vegne av {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, sendt av {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} for 1000 samtaler, målt på {answers} svar her"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent er i ingen team og ser ingen postboks.} other {# agenter er i ingen team og ser ingen postboks.}}"
@@ -652,17 +619,9 @@ msgstr "{blocks, plural, one {# å rette} other {# å rette}}"
 msgid "{breached} breached"
 msgstr "{breached} brutt"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} åpne samtaler over tiden sin"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} inviterte deg som {role}. Invitasjonen er gyldig til {until}; når du blir med, legges {workspace} til arbeidsområdene dine."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} over"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -781,6 +740,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# produkt} other {# produkter}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# spørsmål er ennå ikke besvart.} other {# spørsmål er ennå ikke besvart.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -1099,10 +1062,6 @@ msgstr "{mailed, plural, one {# hendelse kommer også på e-post.} other {# hend
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} inviterte deg til {workspace} på Yuva som {roleName}. Logg inn med denne e-postadressen for å godta."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} nådd, {missedN} brutt"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "{mine} av dem av deg."
@@ -1310,6 +1269,10 @@ msgstr "{n} venter på kunden"
 #: src/features/conversation/composer/SavedFileChips.tsx
 msgid "{name} · no longer exists"
 msgstr "{name} · finnes ikke lenger"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} har allerede sendt et svar fra dette AI-utkastet."
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
@@ -1698,18 +1661,6 @@ msgstr "{rate} e-poster i sekundet"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} e-poster i sekundet · én hver {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# vurdering} other {# vurderinger}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} av {closedN} ferdige"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} av de {closedN} ferdige samtalene ble vurdert."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1803,10 +1754,6 @@ msgstr "{size, plural, one {# person} other {# personer}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · velg en annen fil"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} nær tiden sin"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2016,10 +1963,6 @@ msgstr "<0>{host}</0> er ikke blant de tillatte nettstedene; chatten kan ikke st
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> importert · {already} allerede i Yuva · <1>{skipped} hoppet over</1> · <2>{failed} mislyktes</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> mål ble nådd i tide og <1>{breachedText}</1> ble brutt. Målene for første svar, neste svar og løsning telles sammen."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> spurte {date}, på {page}"
@@ -2141,7 +2084,6 @@ msgid "90 days"
 msgstr "90 dager"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. persentil"
 
@@ -2266,10 +2208,6 @@ msgstr "En samtale kan ikke lukkes før dette feltet har en verdi. Søppelpost e
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "En samtale ble endret"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "En samtale teller for teamet den er gitt til nå. Et medlem kan være i flere team."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2542,6 +2480,10 @@ msgstr "En melding ble lagt til"
 msgid "A message was removed from a thread"
 msgstr "En melding ble fjernet fra en samtale"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "En modell kan lese en pris, en dato eller et telefonnummer feil. Til noen har kontrollert teksten, brukes den bare i utkast."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "En overvåker oppdager et problem før kundene dine gjør det, og endrer siden for deg."
@@ -2582,6 +2524,10 @@ msgstr "En ny versjon av appen er tilgjengelig med de nyeste forbedringene og fe
 msgid "A new version of Yuva is ready."
 msgstr "En ny versjon av Yuva er klar."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "En nyere kjøring har besvart dette spørsmålet. Se på det nye svaret først."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "En side vises her med den første vurderingen eller det første spørsmålet."
@@ -2609,6 +2555,10 @@ msgstr "En del av produktet ditt som kundene er avhengige av."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "en passnøkkel"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "En PDF kan ha høyst 100 sider."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -2660,14 +2610,6 @@ msgstr "En publisert oppføring i Nytt ble slettet"
 msgid "A question"
 msgstr "Et spørsmål"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "En vurdering teller for samtalens produkt og medlemmet den var tildelt."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "En vurdering teller for samtalens produkt og medlemmet den var tildelt. Bare samtaler som ble lukket etter at et produkt begynte å spørre, kan vurderes."
-
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
 msgstr "Innleggene til en leser venter på et medlem til ett av hens innlegg er godkjent. Innloggede brukere av appen din publiserer med en gang."
@@ -2691,6 +2633,10 @@ msgstr "Et svar fra {client} venter i samtalen slik"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Et svar kunne ikke leveres"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Et svar fra dette AI-utkastet er allerede sendt."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -3218,6 +3164,12 @@ msgstr "Legg til domene"
 msgid "Add endpoint"
 msgstr "Legg til endepunkt"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Legg til fil"
+
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add group"
@@ -3299,6 +3251,11 @@ msgstr "Legg til person"
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Add product"
 msgstr "Legg til produkt"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Legg til spørsmål"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
@@ -3593,15 +3550,23 @@ msgstr "Samtykket den"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "AI-agent"
 
@@ -3649,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3665,11 +3627,6 @@ msgstr "Alle"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Alle · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Alle {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3778,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Alle SLA-policyer"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Alle team"
 
@@ -3979,6 +3935,10 @@ msgstr "Svarene, notatene og de tildelte samtalene til en agent blir medlemmets.
 msgid "An analytics property of the inbox raised an alert"
 msgstr "En analytics-property i postboksen utløste et varsel"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Et svar"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "Et svar ble godkjent i <0>{title}</0>"
@@ -4045,6 +4005,10 @@ msgstr "En oppføring i zip-filen pakkes ut til mer enn 100 ganger størrelsen, 
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Et utropstegn og 1 til 20 små bokstaver."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "En forventet kilde ble brukt."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "En https-bildeadresse."
@@ -4058,8 +4022,12 @@ msgid "An import is already running in this help center."
 msgstr "En import pågår allerede i dette hjelpesenteret."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "En postboks kan ha høyst {most} tekster."
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "En postboks kan ha høyst {most} lagrede spørsmål. Slett ett først."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts and files."
+msgstr "En postboks kan ha høyst {most} tekster og filer."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -4285,7 +4253,7 @@ msgstr "Et annet arbeidsområde har bevist adressen til {name}"
 msgid "Another workspace proved this address later"
 msgstr "Et annet arbeidsområde bekreftet denne adressen senere"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Svar"
 
@@ -4296,6 +4264,12 @@ msgstr "Svar (valgfritt)"
 #: src/features/discussions/Thread.tsx
 msgid "Answer cleared"
 msgstr "Svar fjernet"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Svar også på andre språk"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
@@ -4317,23 +4291,6 @@ msgstr "Svar på støtteadressen din"
 #: src/features/discussions/DiscussionState.tsx
 msgid "Answered"
 msgstr "Besvart"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "besvart for sent av {by}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "besvart for sent"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Besvart for sent"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Besvart for sent {0}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
@@ -4390,10 +4347,6 @@ msgstr "Alle som åpner siden kan lese dette. Fjern navn, e-postadresser, ordren
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Alt som bruker denne nøkkelen, slutter å virke med en gang. Dette kan ikke angres."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Noe du vil legge til? (valgfritt)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -4612,6 +4565,10 @@ msgstr "Som en egendefinert kobling i claude.ai og Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Som en egendefinert MCP-server i ChatGPT på nettet"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Som forventet: {right} av {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5059,6 +5016,7 @@ msgid "Auto-reply"
 msgstr "Autosvar"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automatisk"
@@ -5145,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Tilbake til Å gjøre"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Dårlig"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Bare dårlige"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Dårlige vurderinger"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Dårlig, under null"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5192,10 +5135,6 @@ msgstr "Sender bare et signal når jobben lyktes."
 msgid "before {0}"
 msgstr "før {0}"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Før et mål går ut sendes et varsel, og når det brytes, en melding: til det tildelte medlemmet, eller til teamet deres når ingen er tildelt."
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Før den første meldingen"
@@ -5208,7 +5147,7 @@ msgstr "Før du kobler til"
 msgid "Before you send"
 msgstr "Før du sender"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Leses"
 
@@ -5381,9 +5320,6 @@ msgstr "Returnert: {bounced}"
 msgid "Brands"
 msgstr "Merkevarer"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Brutt"
@@ -5393,18 +5329,6 @@ msgstr "Brutt"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "brutt {0} ganger, før {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Brutte mål per dag"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Brutte mål per måned"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Brutte mål per uke"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5523,7 +5447,6 @@ msgid "by {0}"
 msgstr "etter {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Etter kanal"
 
@@ -5536,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "etter færrest åpne samtaler"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Etter etikett"
 
@@ -5550,12 +5472,10 @@ msgid "By list"
 msgstr "Etter liste"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Etter medlem"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Etter produkt"
 
@@ -5564,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "av regelen {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Etter SLA-policy"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Etter team"
 
@@ -5582,9 +5500,12 @@ msgstr "Av teamet"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Kom inn"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Resultat nå"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -5786,6 +5707,10 @@ msgstr "Endre"
 msgid "Change address"
 msgstr "Endre adresse"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Endre språk"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Endre tempo"
@@ -5909,7 +5834,6 @@ msgstr "Å endre avsenderdomenet slår av DKIM-signering til du slår den på ig
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6034,6 +5958,11 @@ msgstr "Sjekk installasjonen"
 msgid "Check the records"
 msgstr "Sjekk postene"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Kontroller teksten"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Sjekk hva den skriver og endrer i denne samtalen. Ingenting sendes før du sender."
@@ -6055,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "Avmerkingsbokser vises alltid."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Sjekket"
 
@@ -6276,7 +6206,7 @@ msgstr "Klokkene stilles den {date}; tidene forblir {start}–{end} lokal tid."
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6606,7 +6536,10 @@ msgstr "Koble til en assistent"
 msgid "Connect Claude or OpenAI"
 msgstr "Koble til Claude eller OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6793,10 +6726,6 @@ msgstr "Samtale"
 msgid "Conversation actions"
 msgstr "Handlinger for samtalen"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Samtale lukket"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Samtalefelt"
@@ -6875,10 +6804,6 @@ msgstr "Samtaler i postkasser du ikke kan lese slettes også."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Samtaler ingen skrev i etter importen slettes. Ingenting endres i {source}."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Samtaler over målet"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Startede samtaler: {started}"
@@ -6894,10 +6819,6 @@ msgstr "Samtaler som startet på den beholder meldingene sine."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Samtaler venter uten tildeling; et teammedlem tar én."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Samtaler uten team"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -6993,6 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopieringen fortsetter der den stoppet når tilkoblingen er tilbake."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Kostnad"
@@ -7000,6 +6925,10 @@ msgstr "Kostnad"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Kostnaden er anslått for tre svar per samtale, ut fra mengden kunnskap i denne postboksen og språket dens."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Kostnaden gjelder tre svar per samtale. Uten et målt gjennomsnitt er den anslått ut fra mengden kunnskap i denne postboksen og språket dens."
 
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
@@ -7030,10 +6959,6 @@ msgstr "Kunne ikke rotere hemmeligheten. Prøv igjen."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Kunne ikke lagre nøkkelen. Sjekk feltene og prøv igjen."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Antall"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7299,9 +7224,14 @@ msgstr "Kunde"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Kunder"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Kundene blir først bedt om å samtykke."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -7311,7 +7241,7 @@ msgstr "Kundene kan ikke se dette ennå."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Kundene får det som skrives, uten at noen gjennomgår det først."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Kan fortelles til kunder"
 
@@ -7347,6 +7277,10 @@ msgstr "Kunder med et språk som ikke står på listen, leser teksten over."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Kunder skriver via chat, app eller e-post; vurderinger, tildeling og SLA virker her."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Kunder, når den er kontrollert"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -7500,6 +7434,7 @@ msgstr "Stedfortredere"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7460,7 @@ msgstr "Slett"
 msgid "Delete “{name}”?"
 msgstr "Slette «{name}»?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Slette «{title}»?"
@@ -7819,6 +7755,7 @@ msgstr "Slette de personlige postboksene dine i {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7887,7 +7824,6 @@ msgstr "Slettede lister"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Slettet medlem"
@@ -7903,10 +7839,6 @@ msgstr "Slettet policy"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Slettet leser"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Slettet team"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8277,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "Nede siden {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Last ned"
@@ -8474,6 +8407,10 @@ msgstr "E-post"
 msgid "E-mail address"
 msgstr "E-postadresse"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "E-postadresser, kortnumre og IBAN-numre erstattes når det lagres."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8567,10 +8504,6 @@ msgstr "Hver samtale lukkes etter svaret. Kundene får det med en gang, og det k
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Hver samtale beholder statusen {provider} rapporterer for den: åpen, ventende eller lukket."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Hver prikk er et medlem: lenger til høyre betyr flere svar, høyere betyr senere første svar."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Hver går til e-postkanalen til postboksen sin for adressen sin, ellers til den eldste e-postkanalen i den postboksen, så svar når kunden. En postboks uten e-postkanal beholder dem bare som historikk."
@@ -8663,8 +8596,8 @@ msgstr "Økonomi"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -8862,6 +8795,7 @@ msgstr "Skriv inn et navn."
 msgid "Enter a size in MB, such as 10."
 msgstr "Oppgi en størrelse i MB, for eksempel 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Skriv inn en tittel på minst 3 tegn."
@@ -9164,6 +9098,16 @@ msgstr "Eksempel AS"
 msgid "Expected every"
 msgstr "Forventes hver"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Forventet resultat"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Forventede kilder"
+
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
 msgstr "Forventet status"
@@ -9254,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9318,10 @@ msgstr "Tall per liste"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Fil"
 
@@ -9502,7 +9451,6 @@ msgstr "Fullfør uten å sjekke"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Fullført"
 
@@ -9542,16 +9490,12 @@ msgstr "første svar"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Første svar"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "første svar {first}"
@@ -9568,10 +9512,6 @@ msgstr "Første svar {part} tregere: nå {a}, før {b}."
 msgid "First reply after {reply}."
 msgstr "Første svar etter {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Første svar teller for medlemmet som sendte det; løsning for medlemmet som lukket; tilfredshet og SLA for det tildelte medlemmet. Totalen teller også det som ikke ble skrevet til et medlem."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9580,7 +9520,6 @@ msgstr "Første svar, 90. persentil"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Første svar, median"
 
@@ -10109,23 +10048,9 @@ msgstr "Sendes til {people} personer."
 msgid "Goes to the customer"
 msgstr "Går til kunden"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Bra"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Gode og dårlige vurderinger"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Bare gode"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "God, over null"
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Å fortsette kan koste mer enn det som ble bekreftet."
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -10147,7 +10072,7 @@ msgstr "fikk den og klikket ikke på noe"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10172,8 +10097,6 @@ msgid "Group"
 msgstr "Gruppe"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Grupper etter"
 
@@ -10222,6 +10145,10 @@ msgstr "Overlat {name}"
 msgid "Hand over to {who}"
 msgstr "Overlat til {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Overlevering til teamet"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10231,8 +10158,11 @@ msgstr "Gi til automatisk tildeling"
 msgid "Handed over"
 msgstr "Overlatt"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Overlatt til teamet"
 
@@ -10251,6 +10181,10 @@ msgstr "håndtak"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Håndtak"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Årsak til overlevering"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10525,10 +10459,6 @@ msgstr "Hvordan selskaper finnes"
 msgid "How did they agree?"
 msgstr "Hvordan sa de ja?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Hvordan gikk det?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Hvordan sa abonnentene dine ja?"
@@ -10548,15 +10478,6 @@ msgstr "Hvor raskt teamet svarer på og løser samtalene hver policy passer med.
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Hvordan HTML-e-poster åpnes. Du kan fortsatt bytte for hver melding."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Hvordan det telles"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Hvordan det spørres"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -10669,6 +10590,10 @@ msgstr "Jeg vil ha e-poster om {listName} fra {inboxName}. Jeg kan melde meg av 
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Jeg svarer"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Jeg er AI-agenten for {name}. Du kan når som helst be om å snakke med en person."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -10999,10 +10924,6 @@ msgstr "Åpne Settings › Integrations › Developer Hub i Intercom, velg New a
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "I Microsoft 365 er det postboksvideresending eller en e-postflytregel; en admin må kanskje først tillate ekstern videresending."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "I produkter"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11052,10 +10973,6 @@ msgstr "I teksten i en e-post"
 msgid "In this browser tab"
 msgstr "I denne nettleserfanen"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "I denne perioden"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "I denne perioden kom <0>{visitors}</0> besøkende til nettstedene dine, {part} færre enn før."
@@ -11067,10 +10984,6 @@ msgstr "I denne perioden kom <0>{visitors}</0> besøkende til nettstedene dine, 
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "I denne perioden kom <0>{visitors}</0> besøkende til nettstedene dine."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "I denne perioden ga teamet <0>{replies}</0> svar og ferdigstilte <1>{closed}</1> samtaler."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11337,6 +11250,10 @@ msgstr "er en av"
 msgid "is set"
 msgstr "er satt"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Er dette svaret riktig?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11444,10 +11361,6 @@ msgstr "Det skjules sammen med alle andre innlegg fra forfatteren som fortsatt v
 msgid "It is in another member’s personal mailbox"
 msgstr "Den er i en annen medlems personlige postboks"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Den er av i {offNames}; ingen vurderinger kommer inn der."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Den fjernes fra hver samtale."
@@ -11472,7 +11385,7 @@ msgstr "Den må ende i nettleseren til medlemmet som startet den. Start den på 
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Den krever en offentlig liste som ikke er arkivert, og en kanal som kan sende."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Det trengs en konto, en avgjørelse eller en handling."
 
@@ -11499,6 +11412,14 @@ msgstr "Den stopper for godt. Det som er importert blir værende, og påloggings
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Den stopper for godt. Det som er importert blir værende, og Yuvas token slettes. Ingenting endres i {provider}."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Den får ingen varsler før appen åpnes igjen. For å stoppe dem helt, logg ut appen under Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Den stopper når du tar over eller sender et svar."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11675,7 +11596,7 @@ msgid "Keep everything"
 msgstr "Behold alt"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Behold min"
 
@@ -11805,7 +11726,6 @@ msgstr "Kjent siden {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Etikett"
@@ -11864,7 +11784,9 @@ msgstr "Etiketter sorterer samtaler etter emne; regler, svartider og rapporter f
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -11893,8 +11815,14 @@ msgstr "Språkversjoner"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Språk"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Språk for automatiske svar"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -12459,10 +12387,6 @@ msgstr "Live"
 msgid "Live chat"
 msgstr "Live-chat"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Belastning og første svar"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Last inn bilder"
@@ -12543,7 +12467,7 @@ msgstr "Lengst:"
 msgid "Look"
 msgstr "Utseende"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Se deres versjon"
 
@@ -12579,10 +12503,6 @@ msgstr "Små bokstaver, sifre, bindestreker og understreker; 2 til 32 tegn. Når
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Små bokstaver, sifre, bindestreker, understreker og punktum. Fast når utsendelsen er sendt."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Lavest blant medlemmene"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -12989,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "Medier, lenker og dokumenter"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "median"
 
@@ -13010,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "Median, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13022,8 +12938,6 @@ msgid "Member"
 msgstr "Medlem"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13047,10 +12961,6 @@ msgstr "Medlemmer ser dem i toppmenyen, inviterte personer i invitasjons-e-poste
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Medlemmer ser tider i sin egen sone; rapporter teller i denne for alle."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Medlemmer under målet"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13224,8 +13134,6 @@ msgstr "Meldinger til kunder"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Meldinger, notater, filer og etiketter flyttes til samtalen du beholder; de andre slettes og lenkene deres leder til den. Dette kan ikke angres."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Oppfylt"
@@ -13233,16 +13141,6 @@ msgstr "Oppfylt"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Oppfylt {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Nådd og brutt"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Andel nådd"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13342,6 +13240,7 @@ msgstr "Mobilapp"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Modell"
@@ -13598,7 +13497,6 @@ msgstr "Billett-e-posten min kom ikke frem; når kommer den?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14116,15 +14014,9 @@ msgid "next reply"
 msgstr "neste svar"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Neste svar"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "neste svar {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14214,6 +14106,10 @@ msgstr "Ingen utsendelse fra denne innboksen er sendt med klikksporing ennå, s�
 msgid "No broadcasts yet"
 msgstr "Ingen utsendelser ennå"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Ingen nettleser eller telefon får push-varsler ennå."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "Ingen ferdige svar ennå. Legg dem til i innstillingene."
@@ -14279,15 +14175,12 @@ msgstr "Ingen bekreftelse"
 msgid "No conversation #{number}"
 msgstr "Ingen samtale #{number}"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Ingen samtaler gikk over et mål i denne perioden."
-
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Ingen samtaler"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Ingen samtaler her."
@@ -14386,6 +14279,10 @@ msgstr "Ingen oppføringer samsvarer med disse filtrene."
 msgid "No events recorded."
 msgstr "Ingen hendelser registrert."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Ingen forventet kilde ble brukt."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Ingen eksporter ennå."
@@ -14471,6 +14368,10 @@ msgstr "Ingen etiketter ennå"
 msgid "No labels yet. Add them in settings."
 msgstr "Ingen etiketter ennå. Legg dem til i innstillingene."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "Ingen språk har bestått testen vår med {id} ennå. Hvis du ikke tillater andre språk, skriver agenten et utkast og overlater hver samtale til teamet."
+
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
 msgstr "Ingen språk passer"
@@ -14500,6 +14401,7 @@ msgid "No locked discussions."
 msgstr "Ingen låste diskusjoner."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Ikke lenger tilgjengelig"
 
@@ -14612,10 +14514,6 @@ msgstr "Ingen push-varsler fra {start} til {end}; e-poster venter til de stille 
 msgid "No ratings"
 msgstr "Ingen vurderinger"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Ingen vurderinger i denne perioden"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Ingen vurderinger i dette området."
@@ -14632,10 +14530,6 @@ msgstr "Ingen svar ennå."
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Ingen forespørsel som kan overskride det, startes. En måned er en kalendermåned i UTC."
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Ingen svartidsmål i denne perioden"
-
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Ingen kjøringer de siste 30 dagene."
@@ -14643,6 +14537,10 @@ msgstr "Ingen kjøringer de siste 30 dagene."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Ingen lagrede målgrupper ennå"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Ingen lagrede spørsmål ennå"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14693,7 +14591,6 @@ msgstr "Det finnes ingen statusside ennå. Opprett en under Status først."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Ingen emne"
@@ -14726,22 +14623,10 @@ msgstr "Ingen merker ennå"
 msgid "No target has started yet."
 msgstr "Ingen mål har startet ennå."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Ingen mål ble målt i denne perioden."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ingen team"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Ingen team"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Ingen team hadde aktivitet i denne perioden."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14833,10 +14718,6 @@ msgstr "Ingen funnet"
 msgid "Nobody has mentioned you yet"
 msgstr "Ingen har nevnt deg ennå"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Ingen har svart eller lukket noe i denne perioden."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Ingen her ennå"
@@ -14878,10 +14759,6 @@ msgstr "Ingen venter."
 msgid "Nobody joined or left in this window."
 msgstr "Ingen ble med eller forlot i dette området."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Ingen la igjen en kommentar med vurdering i denne perioden."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Ingen ser ut som duplikater"
@@ -14901,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Ingen har åpnet en lenke ennå."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Ingen vurderte en samtale i denne perioden."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -14981,6 +14854,22 @@ msgstr "Ikke admin"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Ikke en origin: {notOrigins}. Bruk bare skjema og vert, som https://www.example.com."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Ikke besvart i siste kjøring: agenten eller kundens samtale kunne ikke brukes."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Ikke besvart i siste kjøring: budsjettet er brukt opp."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Ikke besvart i siste kjøring: leverandøren svarte ikke."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Ikke som forventet"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
@@ -15084,6 +14973,10 @@ msgstr "ikke kjørt"
 msgid "Not run"
 msgstr "Ikke kjørt"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Ikke kjørt ennå"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Not saved"
@@ -15151,6 +15044,10 @@ msgstr "Ikke kommet etter et minutt? Se i søppelpost-mappen, eller send en ny k
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Not tracked"
 msgstr "Følges ikke"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Ikke brukt"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
@@ -15366,7 +15263,7 @@ msgstr "Ingenting sendt ennå."
 msgid "Nothing snoozed"
 msgstr "Ingenting utsatt"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Ingenting av det agenten vet, svarer på dette."
 
@@ -15398,13 +15295,8 @@ msgstr "Ingenting ulest."
 msgid "Nothing waiting"
 msgstr "Ingenting venter"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Ingenting ble ferdigstilt eller vurdert i denne perioden."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Ingenting ble målt i perioden."
@@ -15440,7 +15332,6 @@ msgstr "Varsler til abonnenter"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Varslingsinnstillinger"
 
@@ -15451,7 +15342,6 @@ msgstr "Varslingsinnstillinger"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15533,6 +15423,10 @@ msgstr "Nummer {place} i regellisten · endret {when}"
 msgid "Numbered list"
 msgstr "Nummerert liste"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Tall, datoer og adresser er merket. Sammenlign dem med originalen."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15546,10 +15440,6 @@ msgstr "Oktobernyhetsbrev"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Av {counted} personer som ble telt, ble {out} hoppet over da e-posten deres skulle sendes."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Av <0>{rated}</0> vurderinger var <1>{goodPart}</1> gode og <2>{badN}</2> dårlige."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15557,7 +15447,6 @@ msgstr "av"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -15670,6 +15559,10 @@ msgstr "På Mac, bruk Command i stedet for Ctrl"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Ved likhet får medlemmet som har ventet lengst den."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "På automatisk svarer den selv og overlater samtalen til teamet når den er usikker eller kunden ber om en person."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "På som standard. Lenker til nettstedene dine får utm_source=newsletter, utm_medium=email og kampanjenavnet, slik at Analytics viser besøkene denne utsendelsen gir. Lenker med egne utm_-parametere beholder dem."
@@ -15774,6 +15667,10 @@ msgstr "Én e-post hver {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "En av dem er i papirkurven eller søppelpost, er en ikke-sendt ny e-post, eller er av en annen type. Tilbakemeldinger kan bare slås sammen med tilbakemeldinger."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Én side har mer tekst enn det som kan leses på én gang."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -15887,10 +15784,6 @@ msgstr "Bare kanaler Yuva-roboten er medlem av, vises. I Slack inviterer du den 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Bare kontakter der språket er ett av disse."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Bare samtaler under en SLA-policy telles her."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16249,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "Åpne i Rapporter"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Åpne i postboksen"
 
@@ -16505,6 +16396,7 @@ msgid "Origin"
 msgstr "Opprinnelse"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Original"
@@ -16695,6 +16587,14 @@ msgstr "Pakke for React, Next.js og Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Side"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Side {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Side {number} kunne ikke vises."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Side der de sa ja (valgfritt)"
@@ -16704,13 +16604,23 @@ msgstr "Side der de sa ja (valgfritt)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Sider"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Sider som gjenstår å lese"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Sider som bygger inn den gamle nøkkelen kan ikke lenger starte chatter før du oppdaterer kodebiten. Besøkende som allerede chatter, beholder økten."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Leste sider beholdes og betales ikke på nytt."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16745,6 +16655,10 @@ msgstr "Brukte avsnitt"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Bestått"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Bestått i testen vår med {id}: {passed}. På andre språk skriver agenten et utkast og overlater samtalen til teamet."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -16899,6 +16813,10 @@ msgstr "På pause til {when}. Feeden din fylles fortsatt; ingenting pushes eller
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Satt på pause. Ingenting leses fra {from} før du fortsetter."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, tekst eller HTML, opptil {max}."
+
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -16961,10 +16879,6 @@ msgstr "Folk melder seg på via skjemaene dine, import eller API-et. Samtykket t
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Folk velger en av disse når de sender tilbakemelding fra appene og sidene til {name}."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Kontakter vurderer en samtale med en tommel når den lukkes. Prøv en lengre periode."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17297,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "Velg filen som skal importeres."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Velg filen, eller slipp den her"
 
@@ -17435,10 +17350,6 @@ msgstr "PNG, JPEG eller WebP, høyst 2 MB; det beskjæres til en firkant. Uten b
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Pek MX-postene mot Yuva slik e-postveiledningen beskriver. Synkroniseringen fanger opp e-posten som i mellomtiden fortsatt når den gamle serveren."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Policyer"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17537,19 +17448,11 @@ msgstr "Forrige samtale"
 msgid "Previous language"
 msgstr "Forrige språk"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Forrige periode"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "forrige periode {0}"
@@ -17621,7 +17524,6 @@ msgstr "Proaktive meldinger"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17883,11 +17785,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Sett disse to elementene under hver side. Leserne vurderer siden og stiller spørsmål der, og du svarer her."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Spørsmål"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Motspørsmål"
 
@@ -17928,10 +17831,6 @@ msgstr "Sitat"
 #: src/features/status/Responses.tsx
 msgid "Range"
 msgstr "Intervall"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Vurdert"
 
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
@@ -17977,18 +17876,6 @@ msgstr "Vurdering"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Vurderinger"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Vurderinger per dag"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Vurderinger per måned"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Vurderinger per uke"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18077,6 +17964,10 @@ msgstr "Les samtaler, meldinger, etiketter og ferdige svar"
 msgid "Read help centers, collections and articles"
 msgstr "Les hjelpesentre, samlinger og artikler"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Les den for høyst {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Les e-postlister, abonnenter og samtykkebevis"
@@ -18126,6 +18017,10 @@ msgstr "Les veiledningen"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Les arbeidsområdet, medlemmene, postboksene og kanalene"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Lese denne PDF-en?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18077,7 @@ msgstr "Visninger, 30 dager"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Klar"
 
@@ -18405,12 +18300,10 @@ msgid "Remove {0}?"
 msgstr "Fjerne {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Fjern {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Fjerne {dn}?"
 
@@ -18438,6 +18331,7 @@ msgstr "Fjern {first} …"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Fjern {name}"
 
@@ -18448,6 +18342,7 @@ msgstr "Fjerne {name} fra arbeidsområdet?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Fjerne {name}?"
 
@@ -18741,6 +18636,11 @@ msgstr "Åpnet igjen"
 msgid "Replace"
 msgstr "Erstatt"
 
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Erstatt fil"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -18753,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "svarte"
 
@@ -18773,8 +18672,6 @@ msgstr "Svarte"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Svar"
@@ -18920,7 +18817,7 @@ msgstr "Svar på en utsendelse"
 msgid "Reply to everyone"
 msgstr "Svar alle"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Svar på en takk"
 
@@ -19043,15 +18940,9 @@ msgid "resolution"
 msgstr "løsning"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Løsning"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "løsning {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19073,7 +18964,6 @@ msgstr "Løst"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Løst på"
 
@@ -19275,13 +19165,14 @@ msgstr "Oppheving avslutter tilgangen med en gang; for å bruke den igjen, koble
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Oppheving avslutter tilgangen med en gang; for å bruke den igjen, koble den til på nytt."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Riktig"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Rett etter påmeldingen får folk en kort e-post som bekrefter den, med en avmeldingslenke."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Akkurat nå"
 
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
@@ -19403,10 +19294,18 @@ msgstr "Regler kjører i denne rekkefølgen, hver høyst én gang per utløser; 
 msgid "Run a check"
 msgstr "Kjør en sjekk"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Kjør på nytt"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Kjørerekkefølge"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Kjør dem på nytt etter en endring for å se hva som blir annerledes."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19454,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Tilfredsheten falt til {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Fornøyde"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Fornøyde {a}; før {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Fornøyde, denne perioden"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19487,6 +19379,8 @@ msgstr "Lørdag"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19435,13 @@ msgstr "Lagre notat"
 msgid "Save now"
 msgstr "Lagre nå"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Lagre spørsmål"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Lagre mål"
@@ -19553,6 +19454,10 @@ msgstr "Lagre svarene du ofte skriver, og sett dem inn i redigeringsfeltet med e
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Lagre svarene du skriver ofte; agenter setter dem inn i svarfeltet med / og snarveien."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Lagre spørsmålet for å stille det på nytt etter en endring."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19469,10 @@ msgstr "Lagre denne målgruppen"
 msgid "Save this filter"
 msgstr "Lagre dette filteret"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Lagre det kundene spør om, her eller under «Prøv det». Kjør spørsmålene på nytt etter en endring for å se hva som blir annerledes."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19482,12 @@ msgstr "Lagre dette filteret"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Lagret"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Lagrede spørsmål"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19504,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Lagret; det blir i Utkast til du sender det."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Lagret."
 
@@ -19738,6 +19654,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Søk"
@@ -19774,10 +19692,6 @@ msgstr "Søk etter navn eller e-postadresse"
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Søk etter navn, e-post eller id"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Søk i kommentarer og personer"
 
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
@@ -19918,10 +19832,6 @@ msgstr "Søk i avsendere"
 msgid "Search shortcuts"
 msgstr "Søk i snarveier"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Søk etter emne eller person"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Søk i abonnenter"
@@ -19997,6 +19907,10 @@ msgstr "Se abonnenter"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Se loggen"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Se rapporten"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -20811,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "SHA-256-fingeravtrykk for sertifikatet serveren sendte"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Del"
 
@@ -20877,10 +20790,6 @@ msgstr "Hurtigtast"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -20899,11 +20808,6 @@ msgstr "Vis en forhåndsvisning av nye svar"
 msgid "Show activity"
 msgstr "Vis aktivitet"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Vis alle"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Vis alle samtaler"
@@ -20917,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "Vis alle produkter, ikke bare {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Vis som diagram"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Vis som tabell"
 
@@ -20933,11 +20835,6 @@ msgstr "Vis som sendt"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Vis feed, merke og innbygging"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Vis færre"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -20999,10 +20896,6 @@ msgstr "Vis svartider"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Vis dagene"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Vis de siste 30 dagene"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21478,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Nettsteder som lastet chatvinduet de siste 90 dagene, de nyeste først. Oppdateres live."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Størrelse"
@@ -21523,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA oppfylt"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA oppfylt / brutt"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA-policy"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -21694,6 +21580,10 @@ msgstr "Noen lenker bruker http: i stedet for https:."
 msgid "Some of the values are not valid."
 msgstr "Noen av verdiene er ugyldige."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Noen sider kunne ikke leses."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Noen deler av filen kom ikke fram. Velg samme fil igjen for å sende dem."
@@ -21702,6 +21592,10 @@ msgstr "Noen deler av filen kom ikke fram. Velg samme fil igjen for å sende dem
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Noen tekster er ikke oversatt, så teksten på {base} vises: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Noen andre har endret denne kanalen. Se over den og prøv igjen."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Noen har allerede meldt seg av denne e-postlisten herfra."
@@ -21709,6 +21603,11 @@ msgstr "Noen har allerede meldt seg av denne e-postlisten herfra."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Noen svarer på en videresending"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Noen har endret denne teksten. Kontroller den på nytt."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Noen lagret denne teksten i mellomtiden."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Noen lagret denne teksten mens du redigerte."
@@ -21803,6 +21703,7 @@ msgstr "Kilde"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Kilder"
 
@@ -22125,15 +22026,6 @@ msgstr "Trinn {n} av {0}"
 msgid "Steps"
 msgstr "Trinn"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Fortsatt forsinket"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Fortsatt forsinket {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22157,6 +22049,7 @@ msgstr "stoppet"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Stoppet"
@@ -22465,6 +22358,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Ta ut {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Ta over"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22474,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Henter mottakerne: {prepared} så langt"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Mål"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Mål {goalText}"
 
@@ -22525,23 +22420,10 @@ msgid "Target list"
 msgstr "Målliste"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Mål"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Målene kommer fra SLA-policyene i innstillingene. Prøv en lengre periode eller andre filtre."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Mål telles i arbeidstiden til postboksen. Klokken stopper mens en samtale venter eller er utsatt, og fortsetter med tiden som var igjen når den åpnes igjen."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Mål nådd i tide"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22567,8 +22449,6 @@ msgstr "TCP-sjekk"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22623,8 +22503,8 @@ msgstr "Teammedlem for {sender}"
 msgid "Team note"
 msgstr "Teamnotat"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Bare teamet"
 
@@ -22633,7 +22513,6 @@ msgid "Team panel"
 msgstr "Teampanel"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22648,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "Kolleger · åpne samtaler"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -22707,6 +22585,7 @@ msgstr "Tester går bare til medlemmer av arbeidsområdet, maks fem om gangen, m
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22814,7 +22693,7 @@ msgstr "Adressene {first} kan velge i Fra-feltet."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agenten svarer kunder bare ut fra det som her er oppført som «{told}»."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agenten svarer ikke av seg selv på dette språket."
 
@@ -22822,17 +22701,34 @@ msgstr "Agenten svarer ikke av seg selv på dette språket."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agenten jobber med det. Det kan ta et minutt."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agenten kan gjenta det for alle som skriver til deg."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agenten kan bruke teksten i den. Selve filen sendes aldri til kunder."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agenten slutter å bruke den med en gang."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agenten slutter å bruke den gamle teksten med en gang."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Agenten svarer deretter kundene selv, uten at et medlem leser teksten først."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agenten ble slått av."
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI-agenten overlot en samtale til teamet"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
@@ -22855,6 +22751,12 @@ msgstr "AI-agenten har stoppet. Gi nøkkelen tilgang hos {name} og test den, ell
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI-agenten har stoppet. Bytt nøkkelen, eller test den igjen hvis du har rettet den hos {name}."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+msgid "The AI agent is answering"
+msgstr "AI-agenten svarer"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI-agenten skriver et utkast…"
@@ -22871,9 +22773,13 @@ msgstr "AI-agenten stopper i alle postbokser. Du kan koble til en nøkkel igjen 
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI-agenten bruker din egen nøkkel. Leverandøren fakturerer deg direkte."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Svaret besto ikke kontrollen eller kunne ikke brukes."
+
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Svaret bør bruke minst én av dem."
 
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
@@ -22967,7 +22873,7 @@ msgstr "Nettleserne og enhetene du er logget inn på, gyldige i alle arbeidsomr�
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Nettleserne og enhetene du er logget inn på. Logg ut av resten hvis du ikke kjenner igjen en."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Budsjettet tok slutt underveis."
 
@@ -23151,7 +23057,7 @@ msgstr "Samtalene blir værende. Bare den lagrede visningen forsvinner."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Den nåværende adressen slutter å fungere med en gang. Oppdater alt som kaller den."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Kunden ba om å få snakke med et menneske."
 
@@ -23172,13 +23078,17 @@ msgstr "Kunden sa bare takk."
 msgid "The customer reads"
 msgstr "Kunden leser"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Kunden sendte bare filer."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Kunden trykker tommel opp eller ned når en samtale lukkes."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Kundens melding er fjernet eller flyttet, så dette spørsmålet kan ikke lenger lagres."
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
@@ -23310,6 +23220,10 @@ msgstr "Hendelsene du velger, sendes til denne adressen etter hvert som de skjer
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De nøyaktige ordene de så ved siden av avmerkingsboksen eller signaturen."
 
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Den forventede kostnaden har økt siden du så på den. Sjekk den og bekreft på nytt."
+
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
@@ -23331,6 +23245,20 @@ msgstr "Feltet vises, og hindrer lukking, bare i samtalene til disse postboksene
 msgid "The file"
 msgstr "Filen"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Filen kunne ikke leses"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Filen har mer enn 400 000 tegn tekst."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Filen har ingen tekst."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Filen inneholder ingen meldinger."
@@ -23346,6 +23274,15 @@ msgstr "Filen er {size}; denne serveren tar imot eksportfiler på opptil {max}. 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Filen er en eldre mboxo-fil"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Filen leses."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Filen er skadet eller kan ikke leses."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23301,13 @@ msgstr "Filen er større enn 20 MB. Del den i mindre filer."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Filen er større enn denne serveren tar imot for én eksportfil. Del eksporten, eller spør serverens operatør."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Filen er beskyttet. Fjern beskyttelsen, og legg den til på nytt."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Filen er for stor."
@@ -23399,9 +23342,9 @@ msgstr "Filene er for store. Eksporter uten vedlegg."
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Filene i de videresendte meldingene er til sammen større enn 20 MiB. Videresend uten vedlegg."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Den første aktiverte policyen som passer til en samtale, gjelder; et mål som ble nådd eller brutt, endres ikke etterpå."
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "Det første svaret begynner med denne setningen. Når agenten er usikker eller kunden ber om en person, overlater den samtalen og teamet får beskjed."
 
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
@@ -23733,16 +23676,11 @@ msgstr "Vedlikeholdet er ferdig. Alt fungerer som før."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox-filen er komprimert inne i zip-filen. Pakk ut Takeout-arkivet og last opp .mbox-filen."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Median for første svar var <0>{median}</0>, mot et mål på {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Median for første svar var <0>{median}</0>; før var den {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Median for første svar var <0>{median}</0>."
 
@@ -23790,14 +23728,6 @@ msgstr "Navnet og fargen kommer fra produkttrinnet. I live-modus vises teammedle
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Det nye navnet vises med en gang på hver samtale og regel som bruker etiketten."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "De nyeste og de som fortsatt er forsinket, ligger øverst."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "De nyeste øverst."
-
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
 msgstr "Antallet samtaler endret seg siden du så. Sjekk det og bekreft igjen."
@@ -23839,6 +23769,10 @@ msgstr "Den eldste har ventet siden {0}: «{1}»."
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "Originalen ble endret etter at denne oversettelsen ble skrevet."
+
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Originalen kunne ikke vises. Last den ned i stedet."
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -23883,6 +23817,11 @@ msgstr "Siden eller hendelsen er ikke offentlig"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Siden svarer ikke lenger på dette domenet. Adressen på denne serveren fungerer fortsatt."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Sidene i en PDF sendes til {provider}, som skriver ut teksten."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,7 +23938,8 @@ msgstr "Leverandøren ba om å senke farten"
 msgid "The provider declined to answer"
 msgstr "Leverandøren avslo å svare"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Leverandøren svarte ikke eller melder om et problem med nøkkelen eller kontoen."
 
@@ -24258,10 +24198,6 @@ msgstr "Oppsettet er beskrevet i dokumentasjonen til {name}."
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Oppsettstrinnene og sidefeltet følger det. Du kan endre det senere i Innstillinger › Generelt."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Andelen er gode vurderinger av alle vurderinger."
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
 msgstr "Kortnavnet vises i adresser og chatvinduet; høyst 64 tegn."
@@ -24376,9 +24312,13 @@ msgstr "Testen går fortsatt bare til medlemmene du valgte, aldri til kontakten.
 msgid "The test stopped at a step."
 msgstr "Testen stoppet ved et trinn."
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Teksten er riktig"
+
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Teksten i samtalen går til leverandøren du har koblet til, og hvert utkast koster penger på kontoen din der."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Teksten i samtalen går til leverandøren du har koblet til, og hvert utkast eller svar koster penger på kontoen din der."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24391,6 +24331,10 @@ msgstr "Billett-e-posten kom ikke frem; når kommer den?"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The ticket mail is late; I opened an issue."
 msgstr "Billett-e-posten er forsinket; jeg opprettet en sak."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Forrige resultat"
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
@@ -24595,7 +24539,7 @@ msgstr "Det finnes ikke noe slikt produkt, eller det er ikke åpent for deg"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Det er ingenting å svare ut fra ennå. Publiser en artikkel, eller legg til en tekst som kan fortelles til kunder."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Det var for mange meldinger eller svar."
 
@@ -24606,6 +24550,10 @@ msgstr "Disse gjelder hvert produkt som ikke har et eget mål for tallet."
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Disse samtalene venter på svar fra kunden."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Disse besto ikke og går alltid til teamet: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -24753,6 +24701,10 @@ msgstr "Denne adressen kan ikke leveres til. Fjern den i kontaktinformasjonen, e
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Denne adressen meldte seg av denne listen. Bare personen kan komme tilbake: velg «Send dem en bekreftelses-e-post» for å spørre."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Dette AI-utkastet ble forkastet eller erstattet."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Dette fjerner deg også fra alle arbeidsområder du tilhører. Innleggene dine blir værende, vist som fra en slettet leser."
@@ -24818,6 +24770,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Dette kan ikke angres; du skriver «{name}» for å bekrefte."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -24846,6 +24799,10 @@ msgstr "Denne kanalen sender via Amazon SES i en annen konto eller region, så Y
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Utsendelsene til denne kanalen går via Amazon SES, som signerer e-posten din med domenet ditt gjennom Easy DKIM. Yuva DKIM er for andre reléer; sett heller opp Easy DKIM for domenet ditt i SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Valget gjelder for alle automatiske kanaler i denne postboksen."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -24973,6 +24930,7 @@ msgstr "Denne e-postadressen ble returnert eller klaget, så svaret ble ikke sen
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Denne oppføringen er planlagt. Et medlem som kan publisere, gjør det."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Denne filtypen er ikke tillatt."
@@ -25071,6 +25029,10 @@ msgstr "Dette er høyere enn versjonen i butikken. Alle ville blitt stengt ute, 
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Dette er en administratornøkkel. Opprett en vanlig API-nøkkel."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Dette ventes å koste omtrent {cost} og teller mot budsjettet."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -25232,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "Budsjettet for denne måneden er brukt opp"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Budsjettet for denne måneden er brukt opp. Øk det for å fortsette."
@@ -25251,10 +25214,6 @@ msgstr "Denne siden kunne ikke lastes"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Denne siden er ikke offentlig ennå, så besøkende ser ingenting før du publiserer siden."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Denne perioden"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -25324,6 +25283,15 @@ msgstr "Denne serveren tilbyr ikke import fra denne typen postboks."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Denne serveren tilbyr ikke egne domener. Be operatøren slå dem på."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Denne serveren sender ikke push-varsler til nettlesere."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Denne serveren sender ikke push-varsler til telefoner."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -25562,6 +25530,7 @@ msgstr "Tidsavbrudd"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25565,10 @@ msgstr "til et medlem med <0>færre enn {cap}</0> åpne samtaler."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "For å hente inn en kundeliste uten å abonnere noen."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Må kontrolleres"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25728,7 @@ msgstr "Stol på dette sertifikatet for denne serveren. Gjør dette bare hvis de
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Prøv igjen"
@@ -25768,6 +25742,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Prøv igjen; hvis det fortsetter, si fra til operatøren av denne Yuva-serveren."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25833,6 +25808,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Slå av når logoen allerede inneholder navnet."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Slå på"
@@ -25840,6 +25816,10 @@ msgstr "Slå på"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Slå på tostegsverifisering for Google-kontoen, hvis den ikke er på ennå."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Slå på automatiske svar i {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -26270,6 +26250,7 @@ msgstr "Til i morgen tidlig"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Uten tittel"
 
@@ -26290,6 +26271,11 @@ msgstr "Oppe"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Opptil {max} og 100 000 rader, med en overskriftsrad. Excel-filer med tyrkiske eller vestlige tegnsett og kolonner skilt med komma, semikolon eller tabulator leses som de er."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "opptil {most}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
@@ -26382,6 +26368,7 @@ msgid "Upload logo"
 msgstr "Last opp logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Opplasting av {name}"
@@ -26578,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "Bruk det vanlige valget"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Bruk deres versjon"
 
@@ -26598,7 +26585,7 @@ msgstr "Brukes for samtaler gitt til dette teamet uten medlem. Bare teamets medl
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Brukes ved tildeling og i filtre; beskrivelsen vises under navnet i teamlisten."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Brukes bare i utkast som et medlem leser først."
 
@@ -26745,7 +26732,6 @@ msgstr "Besøkte {product} · {pages} sider"
 msgid "Visited your site · {pages} pages"
 msgstr "Besøkte nettstedet ditt · {pages} sider"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Besøkende"
@@ -26880,6 +26866,7 @@ msgstr "venter"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Venter"
@@ -27046,6 +27033,10 @@ msgstr "var: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Vi sender deg en engangskode på e-post. Ikke noe passord å huske."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Vi har ikke testet hvor godt denne modellen svarer på dem."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Vi sendte en 6-sifret kode til denne adressen. Den er gyldig i 10 minutter."
@@ -27177,6 +27168,10 @@ msgstr "Hva kundene ser i chatvinduet og kategoriene de velger når de sender ti
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Hva kundene ser når de åpner en samtale i chatvinduet eller appen."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Dette ser kundene"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
 msgstr "Hva sa de ja til?"
@@ -27234,10 +27229,6 @@ msgstr "Hva som flyttes hvor"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Hva folk kan velge når de sender tilbakemelding fra appene og sidene dine"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Hva folk skrev"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Hva du varsles om fra dem, velges under «{label}»."
@@ -27270,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Hva kunden mottar"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Hva kunden ser"
@@ -27338,10 +27328,6 @@ msgstr "Når en samtale endres, setter regler etikett, tildeler, svarer, utsette
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Når en samtale tildeles deg, noen nevner deg eller noe trenger deg, vises det her."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Når en samtale lukkes, gir kunden tommel opp eller ned og kan skrive en kommentar. E-postkunder får en kort e-post med to lenker."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27555,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Hvor skal kunder skrive til {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Hvor målene ble brutt"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Hvor API-et lagrer verdien. Små bokstaver, sifre og understreker."
@@ -27660,8 +27642,10 @@ msgstr "Hvem som får vite at et mål snart forfaller eller er brutt mens samtal
 msgid "Who is it for?"
 msgstr "Hvem er det for?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Hvem det kan fortelles til"
 
@@ -27686,10 +27670,6 @@ msgstr "Hvem sender, og om hva?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Hvem skal godkjenne den?"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Hele teamet"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
@@ -27837,6 +27817,10 @@ msgstr "Uten en bekreftelse kan hvem som helst skrive inn andres adresse i skjem
 #: src/features/broadcasts/reviewText.ts
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Uten eget emne får disse emnet på {base}: {languages}."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Ennå uten svar: {rest}"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
@@ -28028,6 +28012,11 @@ msgstr "Når du skriver @{shown} i et notat, varsles hvert medlem av teamet."
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Written by"
 msgstr "Skrevet av"
+
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Feil"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
@@ -28281,6 +28270,10 @@ msgstr "Du har ingen utkast. E-poster du begynner å skrive, lagres her."
 msgid "You have not connected any apps."
 msgstr "Du har ikke koblet til noen apper."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Du har ikke testet denne agenten."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Du har ikke skrevet i noen diskusjon ennå."
@@ -28457,7 +28450,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Det står i instruksjonene dine."
 
@@ -28621,6 +28614,15 @@ msgstr "Teamet ditt ser dette navnet og denne fargen i panelet, kundene dine i c
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Teamet ditt logger inn på Yuva gjennom identitetsleverandøren til firmaet ditt."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Teamets vurdering"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Teksten din er beholdt. Send på nytt for å sende den som ditt eget svar."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

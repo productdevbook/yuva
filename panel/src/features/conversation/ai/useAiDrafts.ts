@@ -1,9 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { useEffect, useState } from "react"
 
-import { expectsRun, isOlder, RUN_MS, runOf, runWithoutDraft, waitingMessage } from "@/features/conversation/ai/runs"
+import {
+  expectsRun,
+  isAnswering,
+  isOlder,
+  RUN_MS,
+  runOf,
+  runWithoutDraft,
+  waitingMessage,
+} from "@/features/conversation/ai/runs"
 import { drafts } from "@/features/settings/ai/changes"
-import { inboxAi, useAi } from "@/features/settings/ai/queries"
+import { inboxAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
 import { api, unwrap, type AiRun, type Conversation, type Inbox, type Message } from "@/lib/api"
 import { useErrorText } from "@/lib/errors"
 import { keys } from "@/lib/keys"
@@ -29,11 +38,12 @@ export function useAiDrafts({
   suggestion?: Message
 }) {
   const qc = useQueryClient()
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   const errorText = useErrorText()
   const [requested, setRequested] = useState<(Asked & { id: string }) | null>(null)
   const [late, setLate] = useState(false)
   const [why, setWhy] = useState<string | null>(null)
+  const [saving, setSaving] = useState<AiRun | null>(null)
   const path = { conversationId: c.id }
   const key = keys.aiRuns(ws, c.id)
   const agent = useQuery({
@@ -57,12 +67,13 @@ export function useAiDrafts({
     refetchInterval: (q) => {
       const known = q.state.data ?? NONE
       const asked = !!requested && !late && !known.some((r) => r.id === requested.id)
-      const own = drafting && (!suggestion || older) && expectsRun(known, waiting)
+      const own = drafting && (!suggestion || older) && expectsRun(known.filter(isAnswering), waiting)
       return asked ? 2_000 : own && 5_000
     },
   }).data
   const runs = stored ?? NONE
-  const newest = stored && (stored[0]?.id ?? null)
+  const answering = runs.filter(isAnswering)
+  const newest = stored && (answering[0]?.id ?? null)
 
   const done = !!requested && runs.some((r) => r.id === requested.id)
   const overtaken =
@@ -95,6 +106,7 @@ export function useAiDrafts({
   const writing = request.isPending || (!!requested && !ended && !late)
   const stopped = ai?.connection?.state === "failing" || ai?.spending?.state === "spent"
   const explained = [suggestion, ...shown.toReversed()].filter((m) => runOf(runs, m?.id))
+  const canSave = (run: AiRun) => canManage && editable && !c.spam && run.verdict === "wrong"
   return {
     offered:
       editable && !c.spam && ready && !!ai?.connection && shown.some((m) => m.direction === "in" && !!m.body.trim()),
@@ -106,7 +118,13 @@ export function useAiDrafts({
     writing,
     error: request.variables?.scene === scene ? request.error : null,
     late: late && !ended && requested?.scene === scene,
-    undrafted: runWithoutDraft({ runs, shown, waiting, draft: suggestion, requested: requested?.id }),
+    undrafted: runWithoutDraft({
+      runs: runs.filter((r) => r.purpose === "draft"),
+      shown,
+      waiting,
+      draft: suggestion,
+      requested: requested?.id,
+    }),
     stopped: stopped && !!waiting && (!suggestion || older),
     spent: ai?.spending?.state === "spent",
     isOlder: (m: Message) => isOlder(m, waiting),
@@ -115,6 +133,13 @@ export function useAiDrafts({
     target: (focused?: string) => explained.find((m) => m?.id === focused) ?? explained[0],
     why,
     toggleWhy: (messageId: string) => setWhy((id) => (id === messageId ? null : messageId)),
+    canSave,
+    savable: (focused?: string) => {
+      const wrong = explained.flatMap((m) => runOf(runs, m?.id) ?? []).filter(canSave)
+      return wrong.find((r) => r.reply_message_id === focused) ?? wrong[0]
+    },
+    saving,
+    setSaving,
     toggleWrong: (run: AiRun) => {
       if (!verdict.isPending) verdict.mutate(run)
     },

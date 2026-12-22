@@ -16,6 +16,7 @@ public struct YuvaOutboxMessage: Sendable, Identifiable {
     public let attachments: [YuvaUpload]
     public let state: YuvaOutboxState
     public let error: YuvaError?
+    public let askPerson: Bool
     public let createdAt: Date
 
     public var id: String { clientId }
@@ -26,10 +27,12 @@ public struct YuvaOutbox: Sendable {
 
     @discardableResult
     public func send(
-        conversationId: String? = nil, body: String, attachments: [YuvaUpload] = [], helpArticleId: String? = nil
+        conversationId: String? = nil, body: String, attachments: [YuvaUpload] = [], helpArticleId: String? = nil,
+        askPerson: Bool = false, aiConsent: Bool = false
     ) async throws -> YuvaOutboxMessage {
         try await client.enqueue(
-            conversationId: conversationId, body: body, attachments: attachments, helpArticleId: helpArticleId)
+            conversationId: conversationId, body: body, attachments: attachments, helpArticleId: helpArticleId,
+            askPerson: askPerson, aiConsent: aiConsent)
     }
 
     public func pending(conversationId: String? = nil) async -> [YuvaOutboxMessage] {
@@ -70,6 +73,8 @@ struct OutboxEntry: Codable, Sendable {
     var conversationId: String?
     let body: String
     let helpArticleId: String?
+    var askPerson: Bool?
+    var aiConsent: Bool?
     let files: [File]
     let createdAt: Date
     var failure: Failure?
@@ -92,6 +97,7 @@ struct OutboxIndex: Codable, Sendable {
     mutating func move(from: String?, to target: String) {
         for position in messages.indices where messages[position].conversationId == from {
             messages[position].conversationId = target
+            if from != nil { messages[position].aiConsent = nil }
         }
         if let draft = drafts.removeValue(forKey: from ?? ""), drafts[target] == nil { drafts[target] = draft }
     }
@@ -212,6 +218,10 @@ struct OutboxPreview: Sendable, Equatable {
 
 struct OutboxAttachmentMissing: Error {}
 
+enum AiChoice: Sendable {
+    case agent, person
+}
+
 struct OutboxRuntime {
     struct Pause {
         let nap: Task<Void, Never>
@@ -225,6 +235,7 @@ struct OutboxRuntime {
     var attempts: [String: Int] = [:]
     var sending: Set<String> = []
     var delivered: [String: OutboxDelivery] = [:]
+    var user = 0
 
     mutating func stop(_ lane: String) {
         workers.removeValue(forKey: lane)?.cancel()
@@ -287,13 +298,18 @@ extension YuvaClient {
     private func lane(_ conversationId: String?) -> String { conversationId ?? "" }
 
     func enqueue(
-        conversationId: String?, body: String, attachments: [YuvaUpload], helpArticleId: String? = nil, follows: String? = nil
+        conversationId: String?, body: String, attachments: [YuvaUpload], helpArticleId: String? = nil, follows: String? = nil,
+        askPerson: Bool = false, aiConsent: Bool = false
     ) throws -> YuvaOutboxMessage {
         let limits = attachmentLimits
         if let refusal = attachments.lazy.compactMap(limits.refusal(for:)).first { throw refusal.error }
         let joined = follows.flatMap { outboxRuntime.delivered[$0]?.message.conversationId }
+        let target = conversationId ?? joined
+        let first = target == nil && !askPerson && !aiConsent
+            ? outboxStore.read().messages.first { $0.conversationId == nil } : nil
         let entry = OutboxEntry(
-            clientId: UUID().uuidString, conversationId: conversationId ?? joined, body: body, helpArticleId: helpArticleId,
+            clientId: UUID().uuidString, conversationId: target, body: body, helpArticleId: helpArticleId,
+            askPerson: askPerson ? true : first?.askPerson, aiConsent: aiConsent ? true : first?.aiConsent,
             files: attachments.map { .init(filename: $0.filename, contentType: $0.contentType, size: $0.data.count) },
             createdAt: Date())
         try outboxStore.add(entry, uploads: attachments, owner: outboxSubject)
@@ -326,7 +342,14 @@ extension YuvaClient {
             clientId: entry.clientId, conversationId: entry.conversationId, body: entry.body, attachments: attachments,
             state: entry.failure != nil ? .failed : outboxRuntime.sending.contains(entry.clientId) ? .sending : .queued,
             error: entry.failure.map { YuvaError(status: $0.status, code: $0.code, detail: $0.detail) },
-            createdAt: entry.createdAt)
+            askPerson: entry.askPerson == true, createdAt: entry.createdAt)
+    }
+
+    var outboxUser: Int { outboxRuntime.user }
+
+    func changeOutboxUser() {
+        outboxRuntime.user += 1
+        broadcast(.outboxChanged(conversationId: nil))
     }
 
     func retryWaiting(_ clientId: String) {
@@ -370,7 +393,8 @@ extension YuvaClient {
         outboxRuntime.sending = []
         outboxRuntime.delivered = [:]
         outboxStore.clear()
-        for id in changed { broadcast(.outboxChanged(conversationId: id)) }
+        for id in changed where id != nil { broadcast(.outboxChanged(conversationId: id)) }
+        changeOutboxUser()
     }
 
     func adoptOutbox(_ subject: String?) {

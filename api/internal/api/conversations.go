@@ -740,6 +740,12 @@ func (s *Server) parseConversationFilter(ctx context.Context, q *store.Queries, 
 	if arg.Priorities, err = enumList(prm.Priority, "priority must be low, normal, high or urgent"); err != nil {
 		return none, onParam("priority", err)
 	}
+	if arg.AiStates, err = enumList(prm.AiState, "ai_state must be handling, handed_over or stopped"); err != nil {
+		return none, onParam("ai_state", err)
+	}
+	if arg.AiReasons, err = enumList(prm.AiReason, "ai_reason must be a reason the AI agent hands over for, such as not_in_sources"); err != nil {
+		return none, onParam("ai_reason", err)
+	}
 	if prm.Assignee != nil {
 		switch a := strings.TrimSpace(*prm.Assignee); a {
 		case assigneeMe:
@@ -1009,6 +1015,11 @@ func (s *Server) CreateConversation(ctx context.Context, req oas.CreateConversat
 			return err
 		}
 		events.conversation(realtime.ConversationCreated, c, out)
+		if c.AssigneeID == nil {
+			if err := s.awaitCustomerForAI(ctx, q, events, c); err != nil {
+				return err
+			}
+		}
 		before := c
 		before.AssigneeID = nil
 		if err := s.recordChanges(ctx, q, events, p, before, c, labels, nil, now); err != nil {

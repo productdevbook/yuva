@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# টি তালিকা} other {# টি তাল�
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# টি মেইল} other {# টি মেইল}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# জন সদস্য প্রথম উত্তরের লক্ষ্যমাত্রা ছাড়িয়েছেন} other {# জন সদস্য প্রথম উত্তরের লক্ষ্যমাত্রা ছাড়িয়েছেন}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# পয়েন্ট} other {# পয়েন্ট
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# টি পোস্ট} other {# টি পোস্ট}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# টি পণ্য কথোপকথন বন্ধ হলে রেটিং চায়।} other {# টি পণ্য কথোপকথন বন্ধ হলে রেটিং চায়।}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# টি পণ্য} other {# টি পণ্য}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# টি রেটিং} other {# টি রেটিং}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {পাঠকেরা # টি বিষয়ে খ�
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {প্রাপক} other {প্রাপক}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {# জন সদস্যের সন্তুষ্টি লক্ষ্যের নিচে} other {# জন সদস্যের সন্তুষ্টি লক্ষ্যের নিচে}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -410,6 +390,11 @@ msgstr "{0, plural, one {#টি প্রোডাক্ট দেখান} ot
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {কেউ # দিন ধরে উত্তরের অপেক্ষায়} other {কেউ # দিন ধরে উত্তরের অপেক্ষায়}}"
+
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {এজেন্ট আবার #টি প্রশ্নের উত্তর দেবে। গ্রাহকদের কিছুই পাঠানো হয় না।} other {এজেন্ট আবার #টি প্রশ্নের উত্তর দেবে। গ্রাহকদের কিছুই পাঠানো হয় না।}}"
 
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
@@ -472,11 +457,6 @@ msgstr "{0} একটি ইমেল ঠিকানা নয়"
 msgid "{0} left in the last {days} days"
 msgstr "গত {days} দিনে {0} জন ছেড়ে গেছেন"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} জন সদস্য"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -497,18 +477,6 @@ msgstr "{0} টিমে নেই"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} এই টিমের জন্য খোলা নয়"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{1} টির মধ্যে {0} টি মন্তব্য; নতুনগুলো উপরে।"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1} টির মধ্যে {0} টি; নতুন এবং এখনও দেরিতে চলাগুলো উপরে।"
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -561,11 +529,6 @@ msgstr "{0} একটি সমস্যা জানাচ্ছে"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} সেটিংস"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} টি টিম"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -636,6 +599,10 @@ msgstr "{ownerName}-এর পক্ষে {author}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, {by}-এর পাঠানো"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "1,000 কথোপকথনে {average}, এখানকার {answers}টি উত্তর থেকে মাপা"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# জন এজেন্ট কোনো টিমে নেই এবং কোনো ইনবক্স দেখতে পান না।} other {# জন এজেন্ট কোনো টিমে নেই এবং কোনো ইনবক্স দেখতে পান না।}}"
@@ -652,17 +619,9 @@ msgstr "{blocks, plural, one {# টি ঠিক করার আছে} other {
 msgid "{breached} breached"
 msgstr "{breached} টি সীমা ছাড়িয়েছে"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} টি খোলা কথোপকথন সময় ছাড়িয়েছে"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} আপনাকে {role} হিসেবে আমন্ত্রণ জানিয়েছেন। আমন্ত্রণ {until} পর্যন্ত বৈধ; যোগ দিলে {workspace} আপনার ওয়ার্কস্পেসে যুক্ত হবে।"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} বেশি"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -781,6 +740,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# টি পণ্য} other {# টি পণ্য}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {#টি প্রশ্নের উত্তর এখনও বাকি।} other {#টি প্রশ্নের উত্তর এখনও বাকি।}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -1099,10 +1062,6 @@ msgstr "{mailed, plural, one {# টি ইভেন্ট ইমেইলেও 
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} আপনাকে Yuva-তে {workspace} ওয়ার্কস্পেসে {roleName} হিসেবে আমন্ত্রণ জানিয়েছেন। গ্রহণ করতে এই ইমেইল ঠিকানা দিয়ে সাইন ইন করুন।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} টি পূরণ, {missedN} টি লঙ্ঘিত"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "এর মধ্যে {mine} টি আপনার।"
@@ -1310,6 +1269,10 @@ msgstr "{n} টি গ্রাহকের অপেক্ষায়"
 #: src/features/conversation/composer/SavedFileChips.tsx
 msgid "{name} · no longer exists"
 msgstr "{name} · আর নেই"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} এই AI ড্রাফট থেকে আগেই একটি উত্তর পাঠিয়েছেন।"
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
@@ -1698,18 +1661,6 @@ msgstr "সেকেন্ডে {rate}টি মেইল"
 msgid "{rate} mails a second · one every {every}"
 msgstr "সেকেন্ডে {rate}টি মেইল · প্রতি {every}-এ একটি"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {#টি রেটিং} other {#টি রেটিং}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{closedN} টির মধ্যে {ratedN} টি শেষ হয়েছে"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "শেষ হওয়া {closedN} টি কথোপকথনের {ratedPart} টি রেটিং পেয়েছে।"
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1803,10 +1754,6 @@ msgstr "{size, plural, one {# জন} other {# জন}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · অন্য ফাইল বেছে নিন"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} টি সময়সীমার কাছাকাছি"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2016,10 +1963,6 @@ msgstr "<0>{host}</0> অনুমোদিত সাইটের মধ্য�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> ইমপোর্ট হয়েছে · {already} টি আগে থেকেই Yuva-তে · <1>{skipped} টি বাদ</1> · <2>{failed} টি ব্যর্থ</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> টি লক্ষ্য সময়মতো পূরণ হয়েছে এবং <1>{breachedText}</1> টি লঙ্ঘিত হয়েছে। প্রথম উত্তর, পরবর্তী উত্তর ও সমাধানের লক্ষ্য একসঙ্গে গোনা হয়।"
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> {date} তারিখে {page}-এ জিজ্ঞেস করেছেন"
@@ -2141,7 +2084,6 @@ msgid "90 days"
 msgstr "৯০ দিন"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "৯০তম পার্সেন্টাইল"
 
@@ -2266,10 +2208,6 @@ msgstr "এই ফিল্ডে মান না থাকলে কথোপ�
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "একটি কথোপকথন বদলেছে"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "কথোপকথন এখন যে টিমকে দেওয়া হয়েছে তার হিসাবে গোনা হয়। একজন সদস্য একাধিক টিমে থাকতে পারেন।"
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2542,6 +2480,10 @@ msgstr "একটি বার্তা যোগ হয়েছে"
 msgid "A message was removed from a thread"
 msgstr "কথোপকথন থেকে একটি বার্তা সরানো হয়েছে"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "মডেল কোনো দাম, তারিখ বা ফোন নম্বর ভুল পড়তে পারে। কেউ টেক্সট যাচাই না করা পর্যন্ত এটি শুধু ড্রাফটে ব্যবহার হয়।"
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "মনিটর আপনার গ্রাহকদের আগেই সমস্যা ধরে এবং আপনার হয়ে পেজ বদলে দেয়।"
@@ -2582,6 +2524,10 @@ msgstr "সর্বশেষ উন্নতি ও সংশোধনসহ �
 msgid "A new version of Yuva is ready."
 msgstr "Yuva-র একটি নতুন সংস্করণ প্রস্তুত।"
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "পরে চালানো একটি রানে এই প্রশ্নের উত্তর দেওয়া হয়েছে। আগে নতুন উত্তরটি দেখুন।"
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "প্রথম রেটিং বা প্রশ্ন আসার সঙ্গে সঙ্গে একটি পেজ এখানে দেখা যায়।"
@@ -2609,6 +2555,10 @@ msgstr "আপনার প্রোডাক্টের যে অংশের
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "একটি পাসকি"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "একটি PDF-এ সর্বোচ্চ 100টি পৃষ্ঠা থাকতে পারে।"
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -2660,14 +2610,6 @@ msgstr "একটি প্রকাশিত \"নতুন কী\" এন্�
 msgid "A question"
 msgstr "একটি প্রশ্ন"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "রেটিং কথোপকথনের পণ্য এবং যে সদস্যকে এটি অ্যাসাইন করা হয়েছিল, তাঁর হিসাবে গোনা হয়।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "রেটিং কথোপকথনের পণ্য এবং যে সদস্যকে এটি অ্যাসাইন করা হয়েছিল, তাঁর হিসাবে গোনা হয়। পণ্য রেটিং চাওয়া শুরু করার পরে বন্ধ হওয়া কথোপকথনেই শুধু রেটিং দেওয়া যায়।"
-
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
 msgstr "পাঠকের একটি পোস্ট অনুমোদিত না হওয়া পর্যন্ত তার পোস্ট একজন সদস্যের অপেক্ষায় থাকে। আপনার অ্যাপের সাইন-ইন করা ব্যবহারকারীরা সঙ্গে সঙ্গে প্রকাশ করে।"
@@ -2691,6 +2633,10 @@ msgstr "{client}-এর লেখা উত্তর কথোপকথনে �
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "একটি উত্তর পৌঁছানো যায়নি"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "এই AI ড্রাফট থেকে আগেই একটি উত্তর পাঠানো হয়েছে।"
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -3218,6 +3164,12 @@ msgstr "ডোমেন যোগ করুন"
 msgid "Add endpoint"
 msgstr "এন্ডপয়েন্ট যোগ করুন"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "ফাইল যোগ করুন"
+
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add group"
@@ -3299,6 +3251,11 @@ msgstr "ব্যক্তি যোগ করুন"
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Add product"
 msgstr "প্রোডাক্ট যোগ করুন"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "প্রশ্ন যোগ করুন"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
@@ -3593,15 +3550,23 @@ msgstr "সম্মতির তারিখ"
 msgid "Ahmet Yılmaz"
 msgstr "আহমেদ ইলমাজ"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "AI এজেন্ট"
 
@@ -3649,10 +3614,7 @@ msgstr "অ্যালেক্স মরগান"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3665,11 +3627,6 @@ msgstr "সব"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "সব · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "সব {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3778,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "সব SLA নীতি"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "সব টিম"
 
@@ -3979,6 +3935,10 @@ msgstr "একজন এজেন্টের উত্তর, নোট ও অ
 msgid "An analytics property of the inbox raised an alert"
 msgstr "ইনবক্সের একটি অ্যানালিটিক্স প্রপার্টি অ্যালার্ট তুলেছে"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "একটি উত্তর"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "<0>{title}</0>-এ একটি উত্তর গৃহীত হয়েছে"
@@ -4045,6 +4005,10 @@ msgstr "zip-এর একটি এন্ট্রি আনপ্যাক ক�
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "একটি বিস্ময়চিহ্ন এবং 1 থেকে 20টি ছোট হাতের অক্ষর।"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "একটি প্রত্যাশিত উৎস ব্যবহৃত হয়েছে।"
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "একটি https ছবির ঠিকানা।"
@@ -4058,8 +4022,12 @@ msgid "An import is already running in this help center."
 msgstr "এই সহায়তা কেন্দ্রে একটি ইম্পোর্ট ইতিমধ্যে চলছে।"
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "একটি ইনবক্সে সর্বোচ্চ {most}টি টেক্সট থাকতে পারে।"
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "একটি ইনবক্সে সর্বোচ্চ {most}টি সংরক্ষিত প্রশ্ন থাকতে পারে। আগে একটি মুছুন।"
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts and files."
+msgstr "একটি ইনবক্সে সর্বোচ্চ {most}টি টেক্সট ও ফাইল থাকতে পারে।"
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -4285,7 +4253,7 @@ msgstr "আরেকটি ওয়ার্কস্পেস {name}-এর �
 msgid "Another workspace proved this address later"
 msgstr "আরেকটি ওয়ার্কস্পেস পরে এই ঠিকানা প্রমাণ করেছে"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "উত্তর"
 
@@ -4296,6 +4264,12 @@ msgstr "উত্তর (ঐচ্ছিক)"
 #: src/features/discussions/Thread.tsx
 msgid "Answer cleared"
 msgstr "উত্তর মুছে ফেলা হয়েছে"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "অন্য ভাষাতেও উত্তর দিন"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
@@ -4317,23 +4291,6 @@ msgstr "আপনার সাপোর্ট ঠিকানার উত্ত
 #: src/features/discussions/DiscussionState.tsx
 msgid "Answered"
 msgstr "উত্তর দেওয়া হয়েছে"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} দেরিতে উত্তর দিয়েছেন"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "দেরিতে উত্তর দেওয়া হয়েছে"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "দেরিতে উত্তর দেওয়া হয়েছে"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "দেরিতে উত্তর {0}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
@@ -4390,10 +4347,6 @@ msgstr "যে পেজ খোলে সে-ই এটি পড়তে প�
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "এই কী ব্যবহার করা সবকিছু সঙ্গে সঙ্গে কাজ করা বন্ধ করবে। এটি পূর্বাবস্থায় ফেরানো যাবে না।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "আর কিছু যোগ করতে চান? (ঐচ্ছিক)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -4612,6 +4565,10 @@ msgstr "claude.ai ও Claude Desktop-এ কাস্টম কানেক্�
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "ওয়েবে ChatGPT-তে কাস্টম MCP সার্ভার হিসেবে"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "প্রত্যাশামতো: {all}টির মধ্যে {right}টি"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5059,6 +5016,7 @@ msgid "Auto-reply"
 msgstr "অটো-রিপ্লাই"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "স্বয়ংক্রিয়"
@@ -5145,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "করণীয়তে ফিরে যান"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "খারাপ"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "শুধু খারাপ"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "খারাপ রেটিং"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "খারাপ, শূন্যের নিচে"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5192,10 +5135,6 @@ msgstr "কাজ সফল হলে তবেই সংকেত পাঠা�
 msgid "before {0}"
 msgstr "{0}-এর আগে"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "লক্ষ্য শেষ হওয়ার আগে একটি সতর্কতা যায়, আর লঙ্ঘিত হলে একটি নোটিশ: অ্যাসাইন করা সদস্যকে, বা কেউ অ্যাসাইন না থাকলে তাঁর টিমকে।"
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "প্রথম বার্তার আগে"
@@ -5208,7 +5147,7 @@ msgstr "সংযোগ করার আগে"
 msgid "Before you send"
 msgstr "পাঠানোর আগে"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "পড়া হচ্ছে"
 
@@ -5381,9 +5320,6 @@ msgstr "বাউন্স: {bounced}"
 msgid "Brands"
 msgstr "ব্র্যান্ড"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "লঙ্ঘিত"
@@ -5393,18 +5329,6 @@ msgstr "লঙ্ঘিত"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{1}-এর আগে {0} বার লঙ্ঘিত"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "দিন অনুযায়ী লঙ্ঘিত লক্ষ্য"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "মাস অনুযায়ী লঙ্ঘিত লক্ষ্য"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "সপ্তাহ অনুযায়ী লঙ্ঘিত লক্ষ্য"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5523,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0} দ্বারা"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "চ্যানেল অনুযায়ী"
 
@@ -5536,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "সবচেয়ে কম খোলা কথোপকথন অনুযায়ী"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "লেবেল অনুযায়ী"
 
@@ -5550,12 +5472,10 @@ msgid "By list"
 msgstr "লিস্ট অনুযায়ী"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "সদস্য অনুযায়ী"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "প্রোডাক্ট অনুযায়ী"
 
@@ -5564,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "নিয়ম {rule} দ্বারা"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA নীতি অনুযায়ী"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "টিম অনুযায়ী"
 
@@ -5582,9 +5500,12 @@ msgstr "টিমের দ্বারা"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "এসেছে"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "এখনকার ফলাফল"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -5786,6 +5707,10 @@ msgstr "বদলান"
 msgid "Change address"
 msgstr "ঠিকানা বদলান"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "ভাষা পরিবর্তন করুন"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "গতি বদলান"
@@ -5909,7 +5834,6 @@ msgstr "পাঠানোর ডোমেন বদলালে নতুন �
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6034,6 +5958,11 @@ msgstr "ইনস্টলেশন যাচাই করুন"
 msgid "Check the records"
 msgstr "রেকর্ড যাচাই করুন"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "টেক্সট যাচাই করুন"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "এই কথোপকথনে এটি কী লেখে ও বদলায় তা দেখুন। আপনি পাঠানো পর্যন্ত কিছু পাঠানো হয় না।"
@@ -6055,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "চেকবক্স সবসময় দেখা যায়।"
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "যাচাই হয়েছে"
 
@@ -6276,7 +6206,7 @@ msgstr "ঘড়ি {date} তারিখে বদলায়; সময় 
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6606,7 +6536,10 @@ msgstr "একটি অ্যাসিস্ট্যান্ট সংযু�
 msgid "Connect Claude or OpenAI"
 msgstr "Claude বা OpenAI সংযুক্ত করুন"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6793,10 +6726,6 @@ msgstr "কথোপকথন"
 msgid "Conversation actions"
 msgstr "কথোপকথনের কাজ"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "কথোপকথন বন্ধ হয়েছে"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "কথোপকথনের ফিল্ড"
@@ -6875,10 +6804,6 @@ msgstr "আপনি পড়তে পারেন না এমন মেই�
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "ইম্পোর্টের পরে যেসব কথোপকথনে কেউ লেখেননি সেগুলি মুছে যায়। {source}-এ কিছু বদলায় না।"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "লক্ষ্য ছাড়ানো কথোপকথন"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "শুরু হওয়া কথোপকথন: {started}"
@@ -6894,10 +6819,6 @@ msgstr "এতে শুরু হওয়া কথোপকথনের ব�
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "কথোপকথন অ্যাসাইনহীন অবস্থায় অপেক্ষা করে; একজন টিম সদস্য একটি নেন।"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "টিমহীন কথোপকথন"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -6993,6 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "আবার সংযুক্ত হলে কপি যেখানে থেমেছিল সেখান থেকে চলবে।"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "খরচ"
@@ -7000,6 +6925,10 @@ msgstr "খরচ"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "প্রতি কথোপকথনে তিনটি উত্তর ধরে, এই ইনবক্সের জ্ঞানের পরিমাণ ও ভাষা অনুযায়ী খরচ অনুমান করা হয়েছে।"
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "খরচ প্রতি কথোপকথনে তিনটি উত্তর ধরে। মাপা গড় না থাকলে এই ইনবক্সের জ্ঞানের পরিমাণ ও ভাষা অনুযায়ী অনুমান করা হয়।"
 
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
@@ -7030,10 +6959,6 @@ msgstr "সিক্রেট বদলানো যায়নি। আবা
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "কী সংরক্ষণ করা যায়নি। ঘরগুলো দেখে আবার চেষ্টা করুন।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "সংখ্যা"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7299,9 +7224,14 @@ msgstr "গ্রাহক"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "গ্রাহক"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "আগে গ্রাহকদের সম্মতি চাওয়া হয়।"
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -7311,7 +7241,7 @@ msgstr "গ্রাহকরা এখনও এটি দেখতে পা�
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "গ্রাহকেরা যা লেখে তা-ই পায়, আগে কেউ পর্যালোচনা করে না।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "গ্রাহকদের বলা যাবে"
 
@@ -7347,6 +7277,10 @@ msgstr "যেসব গ্রাহকের ভাষা তালিকায
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "গ্রাহকরা চ্যাট, অ্যাপ বা ই-মেইলে লেখেন; রেটিং, অ্যাসাইনমেন্ট ও SLA এখানে কাজ করে।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "গ্রাহক, যাচাইয়ের পরে"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -7500,6 +7434,7 @@ msgstr "প্রতিনিধি"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7460,7 @@ msgstr "মুছুন"
 msgid "Delete “{name}”?"
 msgstr "“{name}” মুছবেন?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "“{title}” মুছবেন?"
@@ -7819,6 +7755,7 @@ msgstr "{name}-এ আপনার ব্যক্তিগত মেইলব�
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7887,7 +7824,6 @@ msgstr "মুছে ফেলা লিস্ট"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "মুছে ফেলা সদস্য"
@@ -7903,10 +7839,6 @@ msgstr "মুছে ফেলা নীতি"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "মুছে ফেলা পাঠক"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "মুছে ফেলা টিম"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8277,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "{since} থেকে বন্ধ"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "ডাউনলোড"
@@ -8474,6 +8407,10 @@ msgstr "ই-মেইল"
 msgid "E-mail address"
 msgstr "ই-মেইল ঠিকানা"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "সংরক্ষণের সময় ই-মেইল ঠিকানা, কার্ড নম্বর ও IBAN বদলে দেওয়া হয়।"
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8567,10 +8504,6 @@ msgstr "উত্তর দেওয়ার পর প্রতিটি ক�
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "প্রতিটি কথোপকথন তার জন্য {provider} যে স্ট্যাটাস জানায় তা রাখে: খোলা, মুলতুবি বা বন্ধ।"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "প্রতিটি বিন্দু একজন সদস্য: ডানে মানে বেশি উত্তর, উপরে মানে প্রথম উত্তর দেরিতে।"
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "প্রতিটি তার ঠিকানার ইনবক্সের ই-মেইল চ্যানেলে যায়, না থাকলে ওই ইনবক্সের সবচেয়ে পুরোনো ই-মেইল চ্যানেলে, যাতে উত্তর গ্রাহকের কাছে পৌঁছায়। ই-মেইল চ্যানেল ছাড়া ইনবক্স এগুলো শুধু ইতিহাস হিসেবে রাখে।"
@@ -8663,8 +8596,8 @@ msgstr "সাশ্রয়ী"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -8862,6 +8795,7 @@ msgstr "একটি নাম লিখুন।"
 msgid "Enter a size in MB, such as 10."
 msgstr "MB-তে একটি আকার লিখুন, যেমন 10।"
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "কমপক্ষে ৩ অক্ষরের শিরোনাম লিখুন।"
@@ -9164,6 +9098,16 @@ msgstr "Example Ltd."
 msgid "Expected every"
 msgstr "প্রত্যাশিত প্রতি"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "প্রত্যাশিত ফলাফল"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "প্রত্যাশিত উৎস"
+
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
 msgstr "প্রত্যাশিত স্ট্যাটাস"
@@ -9254,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9318,10 @@ msgstr "লিস্ট অনুযায়ী সংখ্যা"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "ফাইল"
 
@@ -9502,7 +9451,6 @@ msgstr "পরীক্ষা না করেই শেষ করুন"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "শেষ হয়েছে"
 
@@ -9542,16 +9490,12 @@ msgstr "প্রথম উত্তর"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "প্রথম উত্তর"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "প্রথম উত্তর {first}"
@@ -9568,10 +9512,6 @@ msgstr "প্রথম উত্তর {part} ধীর: এখন {a}, আগ�
 msgid "First reply after {reply}."
 msgstr "{reply} পরে প্রথম উত্তর।"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "প্রথম উত্তর যে সদস্য পাঠিয়েছেন তাঁর হিসাবে গোনা হয়; সমাধান যিনি বন্ধ করেছেন তাঁর; সন্তুষ্টি ও SLA অ্যাসাইন করা সদস্যের। মোট সংখ্যায় কোনো সদস্যের নামে না লেখা বিষয়ও গোনা হয়।"
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9580,7 +9520,6 @@ msgstr "প্রথম উত্তর, ৯০তম পার্সেন্�
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "প্রথম উত্তরের মধ্যমান"
 
@@ -10109,23 +10048,9 @@ msgstr "{people} জনের কাছে যাবে।"
 msgid "Goes to the customer"
 msgstr "গ্রাহকের কাছে যায়"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "ভালো"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "ভালো ও খারাপ রেটিং"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "শুধু ভালো"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "ভালো, শূন্যের উপরে"
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "চালিয়ে গেলে নিশ্চিত করা খরচের চেয়ে বেশি লাগতে পারে।"
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -10147,7 +10072,7 @@ msgstr "পেয়েছেন, কিন্তু কিছুতে ক্�
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10172,8 +10097,6 @@ msgid "Group"
 msgstr "গ্রুপ"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "গ্রুপ করুন"
 
@@ -10222,6 +10145,10 @@ msgstr "{name} হস্তান্তর করুন"
 msgid "Hand over to {who}"
 msgstr "{who}-কে হস্তান্তর করুন"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "টিমকে হস্তান্তর"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10231,8 +10158,11 @@ msgstr "স্বয়ংক্রিয় অ্যাসাইনমেন�
 msgid "Handed over"
 msgstr "হস্তান্তর হয়েছে"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "টিমকে হস্তান্তর হয়েছে"
 
@@ -10251,6 +10181,10 @@ msgstr "হ্যান্ডেল"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "হ্যান্ডেল"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "হস্তান্তরের কারণ"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10525,10 +10459,6 @@ msgstr "কোম্পানি কীভাবে খোঁজা হয়"
 msgid "How did they agree?"
 msgstr "তারা কীভাবে রাজি হয়েছিল?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "আমরা কেমন করলাম?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "আপনার সাবস্ক্রাইবাররা কীভাবে রাজি হয়েছিল?"
@@ -10548,15 +10478,6 @@ msgstr "প্রতিটি নীতি যেসব কথোপকথনে
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML ই-মেইল কীভাবে খোলে। আপনি তবুও প্রতিটি বার্তা বদলাতে পারেন।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "কীভাবে গোনা হয়"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "কীভাবে জিজ্ঞেস করা হয়"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -10669,6 +10590,10 @@ msgstr "আমি {inboxName} থেকে {listName} সম্পর্কে �
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "আমি উত্তর দেব"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "আমি {name}-এর AI এজেন্ট। আপনি যেকোনো সময় একজন ব্যক্তির সঙ্গে কথা বলতে চাইতে পারেন।"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -10999,10 +10924,6 @@ msgstr "Intercom-এ Settings › Integrations › Developer Hub খুলুন
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365-এ এটি মেলবক্স ফরওয়ার্ডিং বা মেইল ফ্লো নিয়ম; আগে একজন অ্যাডমিনকে বাহ্যিক ফরওয়ার্ডিং অনুমোদন করতে হতে পারে।"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "পণ্যে"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11052,10 +10973,6 @@ msgstr "ইমেইলের লেখায়"
 msgid "In this browser tab"
 msgstr "এই ব্রাউজার ট্যাবে"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "এই সময়কালে"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "এই সময়কালে আপনার সাইটে <0>{visitors}</0> জন ভিজিটর এসেছেন, আগের চেয়ে {part} কম।"
@@ -11067,10 +10984,6 @@ msgstr "এই সময়কালে আপনার সাইটে <0>{visi
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "এই সময়কালে আপনার সাইটে <0>{visitors}</0> জন ভিজিটর এসেছেন।"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "এই সময়কালে টিম <0>{replies}</0> টি উত্তর দিয়েছে এবং <1>{closed}</1> টি কথোপকথন শেষ করেছে।"
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11337,6 +11250,10 @@ msgstr "এগুলোর একটি"
 msgid "is set"
 msgstr "সেট করা আছে"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "এই উত্তরটি কি সঠিক?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11444,10 +11361,6 @@ msgstr "এটি তার লেখকের অনুমোদনের অ�
 msgid "It is in another member’s personal mailbox"
 msgstr "এটি অন্য সদস্যের ব্যক্তিগত মেইলবক্সে আছে"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames}-এ এটি বন্ধ; সেখানে কোনো রেটিং আসে না।"
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "এটি প্রতিটি কথোপকথন থেকে সরানো হয়।"
@@ -11472,7 +11385,7 @@ msgstr "এটি অবশ্যই যে সদস্য শুরু কর�
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "এর জন্য একটি পাবলিক লিস্ট লাগবে যা আর্কাইভ করা নয়, এবং পাঠাতে পারে এমন একটি চ্যানেল।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "এর জন্য অ্যাকাউন্ট, সিদ্ধান্ত বা পদক্ষেপ দরকার।"
 
@@ -11499,6 +11412,14 @@ msgstr "এটি চিরতরে থেমে যায়। যা ইম�
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "এটি চিরতরে থেমে যায়। যা ইমপোর্ট হয়েছে তা থাকে, এবং Yuva-র টোকেন মুছে ফেলা হয়। {provider}-এ কিছু বদলায় না।"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "অ্যাপটি আবার না খোলা পর্যন্ত এতে নোটিফিকেশন আসবে না। স্থায়ীভাবে বন্ধ করতে প্রোফাইল থেকে অ্যাপটি সাইন আউট করুন।"
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "আপনি দায়িত্ব নিলে বা উত্তর পাঠালে এটি থেমে যায়।"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11675,7 +11596,7 @@ msgid "Keep everything"
 msgstr "সবকিছু রাখুন"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "আমারটি রাখুন"
 
@@ -11805,7 +11726,6 @@ msgstr "{since} থেকে পরিচিত।"
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "লেবেল"
@@ -11864,7 +11784,9 @@ msgstr "লেবেল কথোপকথনকে বিষয় অনুয
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -11893,8 +11815,14 @@ msgstr "ভাষার সংস্করণ"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "ভাষা"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "স্বয়ংক্রিয় উত্তরের ভাষা"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -12459,10 +12387,6 @@ msgstr "লাইভ"
 msgid "Live chat"
 msgstr "লাইভ চ্যাট"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "লোড ও প্রথম উত্তর"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "ছবি লোড করুন"
@@ -12543,7 +12467,7 @@ msgstr "সবচেয়ে দীর্ঘ:"
 msgid "Look"
 msgstr "চেহারা"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "তাদের সংস্করণ দেখুন"
 
@@ -12579,10 +12503,6 @@ msgstr "ছোট হাতের অক্ষর, সংখ্যা, ড্য
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "ছোট হাতের অক্ষর, অঙ্ক, ড্যাশ, আন্ডারস্কোর ও ডট। ব্রডকাস্ট পাঠানোর পর স্থির হয়ে যায়।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "সদস্যদের মধ্যে সর্বনিম্ন"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -12989,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "মিডিয়া, লিংক ও ডক্স"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "মধ্যমা"
 
@@ -13010,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "মধ্যমা, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13022,8 +12938,6 @@ msgid "Member"
 msgstr "সদস্য"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13047,10 +12961,6 @@ msgstr "সদস্যরা এগুলো হেডার মেনুতে
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "সদস্যরা নিজের জোনে সময় দেখেন; রিপোর্ট সবার জন্য এই জোনে গোনা হয়।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "লক্ষ্যের নিচে থাকা সদস্য"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13224,8 +13134,6 @@ msgstr "গ্রাহকদের বার্তা"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "বার্তা, নোট, ফাইল ও লেবেল আপনার রাখা কথোপকথনে যায়; বাকিগুলো মুছে যায় এবং তাদের লিঙ্ক এটিতে নিয়ে যায়। এটি পূর্বাবস্থায় ফেরানো যায় না।"
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "পূরণ হয়েছে"
@@ -13233,16 +13141,6 @@ msgstr "পূরণ হয়েছে"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at}-এ পূরণ হয়েছে"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "পূরণ ও লঙ্ঘিত"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "পূরণের অনুপাত"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13342,6 +13240,7 @@ msgstr "মোবাইল অ্যাপ"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "মডেল"
@@ -13598,7 +13497,6 @@ msgstr "আমার টিকিট ইমেইল আসেনি; কখন 
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14116,15 +14014,9 @@ msgid "next reply"
 msgstr "পরবর্তী উত্তর"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "পরবর্তী উত্তর"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "পরবর্তী উত্তর {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14214,6 +14106,10 @@ msgstr "এই ইনবক্সের কোনো ব্রডকাস্ট
 msgid "No broadcasts yet"
 msgstr "এখনও কোনো ব্রডকাস্ট নেই"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "এখনও কোনো ব্রাউজার বা ফোন পুশ নোটিফিকেশন পায় না।"
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "এখনও কোনো ক্যানড রিপ্লাই নেই। সেটিংসে যোগ করুন।"
@@ -14279,15 +14175,12 @@ msgstr "কোনো নিশ্চিতকরণ নেই"
 msgid "No conversation #{number}"
 msgstr "#{number} নম্বরের কোনো কথোপকথন নেই"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "এই সময়কালে কোনো কথোপকথন লক্ষ্য ছাড়ায়নি।"
-
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "কোনো কথোপকথন নেই"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "এখানে কোনো কথোপকথন নেই।"
@@ -14386,6 +14279,10 @@ msgstr "এই ফিল্টারগুলোর সঙ্গে মেলে
 msgid "No events recorded."
 msgstr "কোনো ইভেন্ট রেকর্ড হয়নি।"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "কোনো প্রত্যাশিত উৎস ব্যবহৃত হয়নি।"
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "এখনও কোনো এক্সপোর্ট নেই।"
@@ -14471,6 +14368,10 @@ msgstr "এখনও কোনো লেবেল নেই"
 msgid "No labels yet. Add them in settings."
 msgstr "এখনও কোনো লেবেল নেই। সেটিংসে যোগ করুন।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "{id} দিয়ে এখনো কোনো ভাষা আমাদের পরীক্ষায় উত্তীর্ণ হয়নি। আপনি অন্য ভাষার অনুমতি না দিলে এজেন্ট একটি ড্রাফট লেখে এবং প্রতিটি কথোপকথন টিমকে হস্তান্তর করে।"
+
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
 msgstr "কোনো ভাষা মেলেনি"
@@ -14500,6 +14401,7 @@ msgid "No locked discussions."
 msgstr "কোনো লক করা আলোচনা নেই।"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "আর পাওয়া যাচ্ছে না"
 
@@ -14612,10 +14514,6 @@ msgstr "{start} থেকে {end} পর্যন্ত কোনো পুশ 
 msgid "No ratings"
 msgstr "কোনো রেটিং নেই"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "এই সময়ে কোনো রেটিং নেই"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "এই সময়সীমায় কোনো রেটিং নেই।"
@@ -14632,10 +14530,6 @@ msgstr "এখনও কোনো উত্তর নেই।"
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "বাজেট ছাড়াতে পারে এমন কোনো অনুরোধ শুরু হয় না। মাস মানে UTC অনুযায়ী ক্যালেন্ডার মাস।"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "এই সময়কালে উত্তরের সময়ের কোনো লক্ষ্য নেই"
-
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "গত ৩০ দিনে কোনো রান নেই।"
@@ -14643,6 +14537,10 @@ msgstr "গত ৩০ দিনে কোনো রান নেই।"
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "এখনও কোনো সংরক্ষিত শ্রোতা নেই"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "এখনও কোনো সংরক্ষিত প্রশ্ন নেই"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14693,7 +14591,6 @@ msgstr "এখনও কোনো স্ট্যাটাস পেজ নে�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "কোনো বিষয় নেই"
@@ -14726,22 +14623,10 @@ msgstr "এখনও কোনো ট্যাগ নেই"
 msgid "No target has started yet."
 msgstr "এখনও কোনো লক্ষ্য শুরু হয়নি।"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "এই সময়কালে কোনো লক্ষ্য পরিমাপ করা হয়নি।"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "টিম নেই"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "টিম নেই"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "এই সময়কালে কোনো টিমের কোনো কার্যকলাপ ছিল না।"
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14833,10 +14718,6 @@ msgstr "কাউকে পাওয়া যায়নি"
 msgid "Nobody has mentioned you yet"
 msgstr "এখনও কেউ আপনাকে উল্লেখ করেনি"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "এই সময়ে কেউ উত্তর দেয়নি বা কিছু বন্ধ করেনি।"
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "এখানে এখনও কেউ নেই"
@@ -14878,10 +14759,6 @@ msgstr "কেউ অপেক্ষায় নেই।"
 msgid "Nobody joined or left in this window."
 msgstr "এই সময়সীমায় কেউ যোগ দেয়নি বা ছেড়ে যায়নি।"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "এই সময়ে কেউ রেটিং সহ মন্তব্য রাখেননি।"
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "কাউকে ডুপ্লিকেট মনে হচ্ছে না"
@@ -14901,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "এখনও কেউ লিংক খোলেনি।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "এই সময়কালে কেউ কোনো কথোপকথনে রেটিং দেননি।"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -14981,6 +14854,22 @@ msgstr "অ্যাডমিন নন"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "অরিজিন নয়: {notOrigins}। শুধু স্কিম ও হোস্ট ব্যবহার করুন, যেমন https://www.example.com।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "শেষ রানে উত্তর দেওয়া হয়নি: এজেন্ট বা গ্রাহকের কথোপকথন ব্যবহার করা যায়নি।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "শেষ রানে উত্তর দেওয়া হয়নি: বাজেট শেষ।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "শেষ রানে উত্তর দেওয়া হয়নি: প্রদানকারী উত্তর দেয়নি।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "প্রত্যাশামতো নয়"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
@@ -15084,6 +14973,10 @@ msgstr "চলেনি"
 msgid "Not run"
 msgstr "চালানো হয়নি"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "এখনও চালানো হয়নি"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Not saved"
@@ -15151,6 +15044,10 @@ msgstr "এক মিনিট পরেও আসেনি? আপনার স
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Not tracked"
 msgstr "ট্র্যাক করা হয় না"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "ব্যবহার হয় না"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
@@ -15366,7 +15263,7 @@ msgstr "এখনও কিছু পাঠানো হয়নি।"
 msgid "Nothing snoozed"
 msgstr "কিছু স্নুজ করা নেই"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "এজেন্ট যা জানে তাতে এর উত্তর নেই।"
 
@@ -15398,13 +15295,8 @@ msgstr "কিছু অপঠিত নেই।"
 msgid "Nothing waiting"
 msgstr "কিছু অপেক্ষায় নেই"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "এই সময়কালে কিছু শেষ বা রেটিং হয়নি।"
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "এই সময়ে কিছু পরিমাপ করা হয়নি।"
@@ -15440,7 +15332,6 @@ msgstr "সাবস্ক্রাইবারদের নোটিস"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "বিজ্ঞপ্তি সেটিংস"
 
@@ -15451,7 +15342,6 @@ msgstr "বিজ্ঞপ্তি সেটিংস"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15533,6 +15423,10 @@ msgstr "নিয়মের তালিকায় {place} নম্বর �
 msgid "Numbered list"
 msgstr "ক্রমিক তালিকা"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "সংখ্যা, তারিখ ও ঠিকানা চিহ্নিত করা আছে। মূল ফাইলের সঙ্গে মিলিয়ে দেখুন।"
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15546,10 +15440,6 @@ msgstr "অক্টোবরের নিউজলেটার"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "গোনা {counted} জনের মধ্যে {out} জনকে বাদ দেওয়া হয়েছে যখন তাদের মেইলের সময় এসেছিল।"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> টি রেটিংয়ের মধ্যে <1>{goodPart}</1> ভালো এবং <2>{badN}</2> খারাপ ছিল।"
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15557,7 +15447,6 @@ msgstr "বন্ধ"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -15670,6 +15559,10 @@ msgstr "Mac-এ Ctrl-এর বদলে Command ব্যবহার করু
 msgid "On a tie, the member who waited longest gets it."
 msgstr "সমান হলে যিনি সবচেয়ে বেশি অপেক্ষা করেছেন তিনি পান।"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "স্বয়ংক্রিয় মোডে এটি নিজেই উত্তর দেয়, আর নিশ্চিত না হলে বা গ্রাহক একজন ব্যক্তিকে চাইলে টিমকে হস্তান্তর করে।"
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "ডিফল্টভাবে চালু। আপনার সাইটের লিংকে utm_source=newsletter, utm_medium=email ও ক্যাম্পেইনের নাম যোগ হয়, যাতে অ্যানালিটিক্স দেখায় এই ব্রডকাস্ট কত ভিজিট আনে। নিজের utm_ প্যারামিটারওয়ালা লিংক সেগুলো রাখে।"
@@ -15774,6 +15667,10 @@ msgstr "প্রতি {every}-এ একটি মেইল"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "এদের একটি ট্র্যাশ বা স্প্যামে আছে, না পাঠানো নতুন ইমেইল, বা অন্য ধরনের। ফিডব্যাক শুধু ফিডব্যাকের সঙ্গে মার্জ হয়।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "একটি পৃষ্ঠায় একবারে যতটা পড়া যায় তার চেয়ে বেশি টেক্সট আছে।"
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -15887,10 +15784,6 @@ msgstr "শুধু যেসব চ্যানেলের সদস্য Yu
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "শুধু সেই কনট্যাক্ট যাদের ভাষা এগুলোর একটি।"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "এখানে শুধু SLA নীতির অধীনের কথোপকথন গোনা হয়।"
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16249,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "রিপোর্টে খুলুন"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "ইনবক্সে খুলুন"
 
@@ -16505,6 +16396,7 @@ msgid "Origin"
 msgstr "উৎস"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "মূল"
@@ -16695,6 +16587,14 @@ msgstr "React, Next.js ও Nuxt-এর প্যাকেজ: <0>npm install use
 msgid "Page"
 msgstr "পেজ"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "পৃষ্ঠা {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "পৃষ্ঠা {number} দেখানো যায়নি।"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "যে পেজে তারা রাজি হয়েছে (ঐচ্ছিক)"
@@ -16704,13 +16604,23 @@ msgstr "যে পেজে তারা রাজি হয়েছে (ঐচ
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "পেজ"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "পড়া বাকি পৃষ্ঠা"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "যে পেজ পুরোনো কী এমবেড করে সেগুলো স্নিপেট আপডেট না করা পর্যন্ত নতুন চ্যাট শুরু করতে পারে না। যে ভিজিটররা আগে থেকে চ্যাট করছে তাদের সেশন থাকে।"
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "পড়া পৃষ্ঠাগুলি রাখা হয় এবং সেগুলির জন্য আবার টাকা লাগে না।"
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16745,6 +16655,10 @@ msgstr "ব্যবহৃত অংশ"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "পাস"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "{id} দিয়ে আমাদের পরীক্ষায় উত্তীর্ণ: {passed}। অন্য ভাষায় এজেন্ট একটি ড্রাফট লেখে এবং টিমকে হস্তান্তর করে।"
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -16899,6 +16813,10 @@ msgstr "{when} পর্যন্ত বিরতিতে। আপনার �
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "বিরতিতে। আবার চালু না করা পর্যন্ত {from} থেকে কিছু পড়া হবে না।"
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, টেক্সট বা HTML, সর্বোচ্চ {max}।"
+
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -16961,10 +16879,6 @@ msgstr "মানুষ আপনার ফর্ম, ইমপোর্ট ব�
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name}-এর অ্যাপ ও পেজ থেকে ফিডব্যাক পাঠানোর সময় মানুষ এগুলোর একটি বেছে নেয়।"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "যোগাযোগকারীরা কথোপকথন বন্ধ হলে বুড়ো আঙুল দিয়ে রেটিং দেন। দীর্ঘতর সময় চেষ্টা করুন।"
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17297,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "ইমপোর্ট করার ফাইল বেছে নিন।"
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "ফাইল বেছে নিন, বা এখানে ছাড়ুন"
 
@@ -17435,10 +17350,6 @@ msgstr "PNG, JPEG বা WebP, সর্বোচ্চ ২ MB; এটি বর
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ই-মেইল গাইডে বর্ণিত মতো MX রেকর্ড Yuva-র দিকে নির্দেশ করুন। সিঙ্ক এর মধ্যে পুরোনো সার্ভারে যে মেইল এখনও পৌঁছায় তা ধরে নেয়।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "নীতিমালা"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17537,19 +17448,11 @@ msgstr "আগের কথোপকথন"
 msgid "Previous language"
 msgstr "আগের ভাষা"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "আগের সময়কাল"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "আগের সময়কাল {0}"
@@ -17621,7 +17524,6 @@ msgstr "প্রোঅ্যাকটিভ বার্তা"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17883,11 +17785,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "এই দুটি এলিমেন্ট প্রতিটি পেজের নিচে রাখুন। পাঠকরা সেখানে পেজ রেট করেন ও প্রশ্ন করেন, আর আপনি এখানে উত্তর দেন।"
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "প্রশ্ন"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "পাল্টা প্রশ্ন"
 
@@ -17928,10 +17831,6 @@ msgstr "উদ্ধৃতি"
 #: src/features/status/Responses.tsx
 msgid "Range"
 msgstr "সময়সীমা"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "রেটিং দেওয়া হয়েছে"
 
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
@@ -17977,18 +17876,6 @@ msgstr "রেটিং"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "রেটিং"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "দিন অনুযায়ী রেটিং"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "মাস অনুযায়ী রেটিং"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "সপ্তাহ অনুযায়ী রেটিং"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18077,6 +17964,10 @@ msgstr "কথোপকথন, বার্তা, লেবেল ও ক্য
 msgid "Read help centers, collections and articles"
 msgstr "সহায়তা কেন্দ্র, সংগ্রহ ও নিবন্ধ পড়ুন"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "সর্বোচ্চ {most} খরচে পড়ুন"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "মেইলিং লিস্ট, সাবস্ক্রাইবার ও সম্মতির রেকর্ড পড়ুন"
@@ -18126,6 +18017,10 @@ msgstr "গাইড পড়ুন"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "ওয়ার্কস্পেস, সদস্য, ইনবক্স ও চ্যানেল পড়ুন"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "এই PDF পড়বেন?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18077,7 @@ msgstr "পড়া, ৩০ দিন"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "প্রস্তুত"
 
@@ -18405,12 +18300,10 @@ msgid "Remove {0}?"
 msgstr "{0} সরাবেন?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} সরান"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} সরাবেন?"
 
@@ -18438,6 +18331,7 @@ msgstr "{first} সরান…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} সরান"
 
@@ -18448,6 +18342,7 @@ msgstr "ওয়ার্কস্পেস থেকে {name}-কে সর�
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name}-কে সরাবেন?"
 
@@ -18741,6 +18636,11 @@ msgstr "আবার খোলা হয়েছে"
 msgid "Replace"
 msgstr "প্রতিস্থাপন করুন"
 
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "ফাইল বদলান"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -18753,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "উত্তর দিয়েছেন"
 
@@ -18773,8 +18672,6 @@ msgstr "উত্তর দিয়েছে"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "উত্তর"
@@ -18920,7 +18817,7 @@ msgstr "ব্রডকাস্টের উত্তর"
 msgid "Reply to everyone"
 msgstr "সবাইকে উত্তর দিন"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "ধন্যবাদের জবাব"
 
@@ -19043,15 +18940,9 @@ msgid "resolution"
 msgstr "সমাধান"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "সমাধান"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "সমাধান {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19073,7 +18964,6 @@ msgstr "Resolved"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "সমাধানের সময়"
 
@@ -19275,13 +19165,14 @@ msgstr "প্রত্যাহার করলে অ্যাক্সেস 
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "প্রত্যাহার করলে অ্যাক্সেস তখনই শেষ হয়; আবার ব্যবহার করতে আবার সংযুক্ত করুন।"
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "সঠিক"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "সাবস্ক্রাইব করার সঙ্গে সঙ্গে মানুষ এটি নিশ্চিত করা একটি ছোট মেইল পায়, আনসাবস্ক্রাইব লিংকসহ।"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "এই মুহূর্তে"
 
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
@@ -19403,10 +19294,18 @@ msgstr "নিয়মগুলো এই ক্রমে চলে, প্র�
 msgid "Run a check"
 msgstr "একটি পরীক্ষা চালান"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "আবার চালান"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "চালানোর ক্রম"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "কোনো পরিবর্তনের পর আবার চালিয়ে দেখুন কী ভিন্ন হয়।"
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19454,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "সন্তুষ্টি কমে {percent} হয়েছে"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "সন্তুষ্ট"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "সন্তুষ্ট {a}; আগে {b}।"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "সন্তুষ্ট, এই সময়কালে"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19487,6 +19379,8 @@ msgstr "শনিবার"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19435,13 @@ msgstr "নোট সংরক্ষণ করুন"
 msgid "Save now"
 msgstr "এখনই সংরক্ষণ করুন"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "প্রশ্ন সংরক্ষণ করুন"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "লক্ষ্য সংরক্ষণ করুন"
@@ -19553,6 +19454,10 @@ msgstr "আপনি যে উত্তর প্রায়ই লেখে�
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "প্রায়ই লেখা উত্তরগুলো সংরক্ষণ করুন; এজেন্টরা / ও শর্টকাট দিয়ে সেগুলো কম্পোজারে বসান।"
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "পরিবর্তনের পর আবার জিজ্ঞাসা করতে প্রশ্নটি সংরক্ষণ করুন।"
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19469,10 @@ msgstr "এই শ্রোতা সংরক্ষণ করুন"
 msgid "Save this filter"
 msgstr "এই ফিল্টার সংরক্ষণ করুন"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "গ্রাহকরা যা জিজ্ঞাসা করেন তা এখানে বা “চেষ্টা করুন” ট্যাবে সংরক্ষণ করুন। কোনো পরিবর্তনের পর প্রশ্নগুলো আবার চালিয়ে দেখুন কী ভিন্ন হয়।"
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19482,12 @@ msgstr "এই ফিল্টার সংরক্ষণ করুন"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "সংরক্ষিত"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "সংরক্ষিত প্রশ্ন"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19504,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "সংরক্ষিত; আপনি না পাঠানো পর্যন্ত এটি ড্রাফটে থাকে।"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "সংরক্ষিত।"
 
@@ -19738,6 +19654,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "অনুসন্ধান"
@@ -19774,10 +19692,6 @@ msgstr "নাম বা ইমেল ঠিকানা দিয়ে খু�
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "নাম, ইমেল বা আইডি দিয়ে খুঁজুন"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "মন্তব্য ও মানুষ খুঁজুন"
 
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
@@ -19918,10 +19832,6 @@ msgstr "প্রেরক খুঁজুন"
 msgid "Search shortcuts"
 msgstr "শর্টকাট খুঁজুন"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "বিষয় বা ব্যক্তি খুঁজুন"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "সাবস্ক্রাইবার অনুসন্ধান করুন"
@@ -19997,6 +19907,10 @@ msgstr "সাবস্ক্রাইবার দেখুন"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "লগ দেখুন"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "রিপোর্ট দেখুন"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -20811,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "সার্ভারের পাঠানো সার্টিফিকেটের SHA-256 ফিঙ্গারপ্রিন্ট"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "শেয়ার করুন"
 
@@ -20877,10 +20790,6 @@ msgstr "শর্টকাট"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -20899,11 +20808,6 @@ msgstr "নতুন উত্তরের প্রিভিউ দেখান
 msgid "Show activity"
 msgstr "কার্যকলাপ দেখান"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "সব দেখান"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "সব কথোপকথন দেখান"
@@ -20917,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "শুধু {name} নয়, সব প্রোডাক্ট দেখান"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "চার্ট হিসেবে দেখান"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "টেবিল হিসেবে দেখান"
 
@@ -20933,11 +20835,6 @@ msgstr "পাঠানো হিসেবে দেখান"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ফিড, ব্যাজ ও এমবেড দেখান"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "কম দেখান"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -20999,10 +20896,6 @@ msgstr "প্রতিক্রিয়া-সময় দেখান"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "দিনগুলি দেখান"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "শেষ ৩০ দিন দেখান"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21478,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "গত ৯০ দিনে যে সাইটগুলো চ্যাট উইন্ডো লোড করেছে, নতুনটি আগে। লাইভ আপডেট হয়।"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "আকার"
@@ -21523,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA পূরণ হয়েছে"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA পূরণ / লঙ্ঘিত"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA নীতি"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -21694,6 +21580,10 @@ msgstr "কিছু লিংক https: এর বদলে http: ব্যব�
 msgid "Some of the values are not valid."
 msgstr "কিছু মান বৈধ নয়।"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "কিছু পৃষ্ঠা পড়া যায়নি।"
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "ফাইলের কিছু অংশ পৌঁছায়নি। সেগুলো পাঠাতে একই ফাইল আবার বেছে নিন।"
@@ -21702,6 +21592,10 @@ msgstr "ফাইলের কিছু অংশ পৌঁছায়নি।
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "কিছু লেখা অনুবাদ হয়নি, তাই {base} লেখা দেখায়: {languages}।"
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "অন্য কেউ এই চ্যানেলটি পরিবর্তন করেছেন। দেখে নিয়ে আবার চেষ্টা করুন।"
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "কেউ এখান থেকে এই মেইলিং লিস্ট আগেই আনসাবস্ক্রাইব করেছেন।"
@@ -21709,6 +21603,11 @@ msgstr "কেউ এখান থেকে এই মেইলিং লিস�
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "কেউ একটি ফরোয়ার্ডের উত্তর দেয়"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "কেউ এই টেক্সট বদলেছেন। আবার যাচাই করুন।"
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "ইতিমধ্যে কেউ এই লেখা সংরক্ষণ করেছেন।"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "আপনার সম্পাদনার সময় কেউ এই লেখা সংরক্ষণ করেছেন।"
@@ -21803,6 +21703,7 @@ msgstr "উৎস"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "উৎস"
 
@@ -22125,15 +22026,6 @@ msgstr "ধাপ {n}/{0}"
 msgid "Steps"
 msgstr "ধাপ"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "এখনও দেরি"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "এখনও দেরি {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22157,6 +22049,7 @@ msgstr "বন্ধ হয়েছে"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "থামানো হয়েছে"
@@ -22465,6 +22358,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "{0} বাদ দিন"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "দায়িত্ব নিন"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22474,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "প্রাপক নেওয়া হচ্ছে: এখন পর্যন্ত {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "লক্ষ্য"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "লক্ষ্য {goalText}"
 
@@ -22525,23 +22420,10 @@ msgid "Target list"
 msgstr "লক্ষ্যের তালিকা"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "লক্ষ্য"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "লক্ষ্য সেটিংসের SLA নীতি থেকে আসে। দীর্ঘতর সময়কাল বা অন্য ফিল্টার চেষ্টা করুন।"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "লক্ষ্য ইনবক্সের কর্মঘণ্টা অনুযায়ী গণনা হয়। কথোপকথন মুলতুবি বা স্নুজ থাকলে ঘড়ি থেমে থাকে এবং আবার খুললে যে সময় বাকি ছিল তা থেকে চলে।"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "সময়মতো পূরণ হওয়া লক্ষ্য"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22567,8 +22449,6 @@ msgstr "TCP পরীক্ষা"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22623,8 +22503,8 @@ msgstr "{sender}-এর জন্য টিম সদস্য"
 msgid "Team note"
 msgstr "টিম নোট"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "শুধু টিম"
 
@@ -22633,7 +22513,6 @@ msgid "Team panel"
 msgstr "টিম প্যানেল"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22648,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "সহকর্মী · খোলা কথোপকথন"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -22707,6 +22585,7 @@ msgstr "টেস্ট শুধু ওয়ার্কস্পেসের 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22814,7 +22693,7 @@ msgstr "From ফিল্ডে {first} যে ঠিকানাগুলো �
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "এজেন্ট শুধু এখানে “{told}” হিসেবে থাকা বিষয় থেকে গ্রাহকদের উত্তর দেয়।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "এজেন্ট এই ভাষায় নিজে থেকে উত্তর দেয় না।"
 
@@ -22822,17 +22701,34 @@ msgstr "এজেন্ট এই ভাষায় নিজে থেকে �
 msgid "The agent is working on it. This can take a minute."
 msgstr "এজেন্ট কাজ করছে। এতে এক মিনিট লাগতে পারে।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "আপনাকে যে কেউ লিখলে এজেন্ট তাকে এটি বলতে পারে।"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "এজেন্ট এর টেক্সট ব্যবহার করতে পারে। ফাইলটি নিজে কখনও গ্রাহকদের পাঠানো হয় না।"
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "এজেন্ট সঙ্গে সঙ্গে এটি ব্যবহার বন্ধ করে।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "এজেন্ট সঙ্গে সঙ্গে পুরোনো টেক্সট ব্যবহার বন্ধ করে।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "এরপর এজেন্ট নিজেই গ্রাহকদের উত্তর দেয়, আগে কোনো সদস্য লেখাটি পড়েন না।"
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "এজেন্ট বন্ধ করা হয়েছে।"
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI এজেন্ট একটি কথোপকথন টিমকে হস্তান্তর করেছে"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
@@ -22855,6 +22751,12 @@ msgstr "AI এজেন্ট থেমে গেছে। {name}-এ কী-ক
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI এজেন্ট থেমে গেছে। কী বদলান, অথবা {name}-এ ঠিক করে থাকলে আবার টেস্ট করুন।"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+msgid "The AI agent is answering"
+msgstr "AI এজেন্ট উত্তর দিচ্ছে"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI এজেন্ট একটি ড্রাফট লিখছে…"
@@ -22871,9 +22773,13 @@ msgstr "সব ইনবক্সে AI এজেন্ট থেমে যা�
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI এজেন্ট আপনার নিজের কী দিয়ে চলে। প্রদানকারী সরাসরি আপনাকে বিল করে।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "উত্তরটি যাচাইয়ে উত্তীর্ণ হয়নি বা ব্যবহারযোগ্য ছিল না।"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "উত্তরে এগুলোর অন্তত একটি ব্যবহৃত হওয়া উচিত।"
 
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
@@ -22967,7 +22873,7 @@ msgstr "যে ব্রাউজার ও ডিভাইসে আপনি �
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "যেসব ব্রাউজার ও ডিভাইসে আপনি সাইন ইন আছেন। কোনোটি চিনতে না পারলে বাকিগুলো থেকে সাইন আউট করুন।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "মাঝপথে বাজেট শেষ হয়ে গেছে।"
 
@@ -23151,7 +23057,7 @@ msgstr "কথোপকথন যেখানে আছে সেখানেই
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "বর্তমান ঠিকানা সঙ্গে সঙ্গে কাজ করা বন্ধ করে। যা কিছু এটি কল করে সেগুলো আপডেট করুন।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "গ্রাহক একজন মানুষের সঙ্গে কথা বলতে চেয়েছেন।"
 
@@ -23172,13 +23078,17 @@ msgstr "গ্রাহক শুধু ধন্যবাদ জানিয়
 msgid "The customer reads"
 msgstr "গ্রাহক যা পড়েন"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "গ্রাহক শুধু ফাইল পাঠিয়েছেন।"
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "কথোপকথন বন্ধ হলে গ্রাহক থাম্বস আপ বা ডাউন চাপেন।"
+
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "গ্রাহকের বার্তাটি সরিয়ে ফেলা বা স্থানান্তর করা হয়েছে, তাই এই প্রশ্নটি আর সংরক্ষণ করা যাবে না।"
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
@@ -23310,6 +23220,10 @@ msgstr "আপনার বেছে নেওয়া ইভেন্টগু
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "চেকবক্স বা স্বাক্ষরের পাশে তারা যে হুবহু শব্দ দেখেছে।"
 
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "আপনি দেখার পর প্রত্যাশিত খরচ বেড়েছে। দেখে আবার নিশ্চিত করুন।"
+
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
@@ -23331,6 +23245,20 @@ msgstr "ফিল্ডটি শুধু এই ইনবক্সগুলো
 msgid "The file"
 msgstr "ফাইল"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "ফাইলটি পড়া যায়নি"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "ফাইলে 400,000-এর বেশি অক্ষরের টেক্সট আছে।"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "ফাইলে কোনো টেক্সট নেই।"
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "ফাইলে কোনো বার্তা নেই।"
@@ -23346,6 +23274,15 @@ msgstr "ফাইলটি {size}; এই সার্ভার {max} পর্�
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "ফাইলটি একটি পুরোনো mboxo ফাইল"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "ফাইলটি পড়া হচ্ছে।"
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "ফাইলটি নষ্ট বা পড়া যায় না।"
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23301,13 @@ msgstr "ফাইল 20 MB-এর চেয়ে বড়। এটি ছো�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ফাইল একটি এক্সপোর্ট ফাইলের জন্য এই সার্ভারের সীমার চেয়ে বড়। এক্সপোর্ট ভাগ করুন, বা সার্ভারের অপারেটরকে জিজ্ঞেস করুন।"
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "ফাইলটি সুরক্ষিত। সুরক্ষা সরিয়ে আবার যোগ করুন।"
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ফাইল অনেক বড়।"
@@ -23399,9 +23342,9 @@ msgstr "ফাইলগুলো খুব বড়। সংযুক্তি
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "ফরওয়ার্ড করা বার্তাগুলোর ফাইল মিলিয়ে ২০ MiB-এর বেশি। সংযুক্তি ছাড়া ফরওয়ার্ড করুন।"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "কথোপকথনের সাথে মেলে এমন প্রথম চালু নীতি প্রযোজ্য হয়; যে লক্ষ্য পূরণ বা লঙ্ঘিত হয়েছে তা পরে বদলায় না।"
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "প্রথম উত্তর এই বাক্য দিয়ে শুরু হয়। এজেন্ট নিশ্চিত না হলে বা গ্রাহক একজন ব্যক্তিকে চাইলে এটি কথোপকথন হস্তান্তর করে এবং টিমকে জানানো হয়।"
 
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
@@ -23733,16 +23676,11 @@ msgstr "রক্ষণাবেক্ষণ সম্পন্ন হয়ে�
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ফাইল zip-এর ভেতরে সংকুচিত। Takeout আর্কাইভ আনজিপ করুন এবং .mbox ফাইল আপলোড করুন।"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "প্রথম উত্তরের মধ্যমা ছিল <0>{median}</0>, লক্ষ্য {target}।"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "প্রথম উত্তরের মধ্যমা ছিল <0>{median}</0>; আগে ছিল {old}।"
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "প্রথম উত্তরের মধ্যমা ছিল <0>{median}</0>।"
 
@@ -23790,14 +23728,6 @@ msgstr "নাম ও রং পণ্যের ধাপ থেকে আসে
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "নতুন নাম লেবেলটি ব্যবহার করা প্রতিটি কথোপকথন ও নিয়মে তখনই দেখায়।"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "সবচেয়ে নতুন এবং এখনও দেরিতে চলাগুলো উপরে।"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "সবচেয়ে নতুন উপরে।"
-
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
 msgstr "আপনি দেখার পর কথোপকথনের সংখ্যা বদলেছে। এটি পরীক্ষা করে আবার নিশ্চিত করুন।"
@@ -23839,6 +23769,10 @@ msgstr "সবচেয়ে পুরোনোটি {0} থেকে অপ�
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "এই অনুবাদ লেখার পর মূল লেখা বদলেছে।"
+
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "মূল ফাইলটি দেখানো যায়নি। বদলে ডাউনলোড করুন।"
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -23883,6 +23817,11 @@ msgstr "পেজ বা ঘটনাটি সর্বজনীন নয়"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "পেজটি আর এই ডোমেনে সাড়া দেবে না। এই সার্ভারে এর ঠিকানা কাজ করতে থাকবে।"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "PDF-এর পৃষ্ঠাগুলি {provider}-এর কাছে পাঠানো হয়, যা সেগুলির টেক্সট লিখে দেয়।"
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,7 +23938,8 @@ msgstr "প্রদানকারী ধীর হতে বলেছে"
 msgid "The provider declined to answer"
 msgstr "প্রদানকারী উত্তর দিতে অস্বীকার করেছে"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "প্রদানকারী উত্তর দেয়নি, বা কী বা অ্যাকাউন্টে সমস্যার কথা জানাচ্ছে।"
 
@@ -24258,10 +24198,6 @@ msgstr "সেটআপ {name}-এর নিজস্ব ডকুমেন্�
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "সেটআপের ধাপ ও সাইডবার এটি অনুসরণ করে। পরে সেটিংস › সাধারণে এটি বদলাতে পারবেন।"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "অংশ হলো সব রেটিংয়ের মধ্যে ভালো রেটিং।"
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
 msgstr "সংক্ষিপ্ত নাম ঠিকানা ও চ্যাট উইন্ডোতে দেখায়; সর্বোচ্চ ৬৪ অক্ষর।"
@@ -24376,9 +24312,13 @@ msgstr "টেস্ট এখনও শুধু আপনার বেছে �
 msgid "The test stopped at a step."
 msgstr "টেস্ট একটি ধাপে থেমে গেছে।"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "টেক্সট ঠিক আছে"
+
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "কথোপকথনের লেখা আপনার সংযুক্ত প্রদানকারীর কাছে যায়, আর প্রতিটি ড্রাফটের খরচ সেখানে আপনার অ্যাকাউন্টে পড়ে।"
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "কথোপকথনের লেখা আপনার সংযুক্ত প্রদানকারীর কাছে যায়, আর প্রতিটি ড্রাফট বা উত্তরের খরচ সেখানে আপনার অ্যাকাউন্টে পড়ে।"
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24391,6 +24331,10 @@ msgstr "টিকিটের ইমেইল পৌঁছায়নি; ক�
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The ticket mail is late; I opened an issue."
 msgstr "টিকিটের মেল দেরি করছে; আমি একটি ইস্যু খুলেছি।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "আগেরবারের ফলাফল"
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
@@ -24595,7 +24539,7 @@ msgstr "এমন কোনো প্রোডাক্ট নেই, বা এ
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "উত্তর দেওয়ার মতো এখনও কিছু নেই। একটি নিবন্ধ প্রকাশ করুন বা গ্রাহকদের বলা যাবে এমন টেক্সট যোগ করুন।"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "বার্তা বা উত্তর খুব বেশি ছিল।"
 
@@ -24606,6 +24550,10 @@ msgstr "এগুলো এমন প্রতিটি পণ্যে প্�
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "এই কথোপকথনগুলো গ্রাহকের উত্তরের অপেক্ষায় আছে।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "এগুলো উত্তীর্ণ হয়নি এবং সব সময় টিমের কাছে যায়: {failed}।"
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -24753,6 +24701,10 @@ msgstr "এই ঠিকানায় ডেলিভারি অসম্ভ
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "এই ঠিকানা এই লিস্ট থেকে আনসাবস্ক্রাইব করেছে। শুধু ব্যক্তি নিজে ফিরতে পারে: তাদের জিজ্ঞেস করতে “তাদের একটি নিশ্চিতকরণ মেইল করুন” বেছে নিন।"
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "এই AI ড্রাফট বাতিল বা বদলানো হয়েছে।"
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "এটি আপনাকে আপনার প্রতিটি ওয়ার্কস্পেস থেকেও সরিয়ে দেয়। আপনার পোস্ট থাকে, মুছে ফেলা পাঠকের হিসেবে দেখা যায়।"
@@ -24818,6 +24770,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "এটি পূর্বাবস্থায় ফেরানো যায় না; নিশ্চিত করতে “{name}” লিখুন।"
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -24846,6 +24799,10 @@ msgstr "এই চ্যানেল অন্য অ্যাকাউন্ট
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "এই চ্যানেলের ব্রডকাস্ট Amazon SES দিয়ে যায়, যা Easy DKIM-এর মাধ্যমে আপনার মেইলে আপনার ডোমেন দিয়ে সাইন করে। Yuva DKIM অন্য রিলের জন্য; এর বদলে SES-এ আপনার ডোমেনের জন্য Easy DKIM সেট আপ করুন।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "এই পছন্দ এই ইনবক্সের প্রতিটি স্বয়ংক্রিয় চ্যানেলে প্রযোজ্য।"
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -24973,6 +24930,7 @@ msgstr "এই ই-মেইল ঠিকানা বাউন্স হয়�
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "এই এন্ট্রি নির্ধারিত। প্রকাশ করার অনুমতি থাকা একজন সদস্য এটি করেন।"
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "এই ফাইলের ধরন অনুমোদিত নয়।"
@@ -25071,6 +25029,10 @@ msgstr "এটি স্টোরের সংস্করণের চেয়
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "এটি একটি অ্যাডমিন কী। একটি সাধারণ API কী তৈরি করুন।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "এতে প্রায় {cost} খরচ হতে পারে এবং তা বাজেটে ধরা হয়।"
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -25232,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "এই মাসের বাজেট শেষ"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "এই মাসের বাজেট শেষ। চালিয়ে যেতে বাজেট বাড়ান।"
@@ -25251,10 +25214,6 @@ msgstr "এই পেজ লোড করা যায়নি"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "এই পেজ এখনও পাবলিক নয়, তাই আপনি পেজটি প্রকাশ না করা পর্যন্ত দর্শকরা কিছুই দেখতে পাবেন না।"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "এই সময়কাল"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -25324,6 +25283,15 @@ msgstr "এই সার্ভার এই ধরনের মেলবক্�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "এই সার্ভার নিজস্ব ডোমেন দেয় না। এর অপারেটরকে চালু করতে বলুন।"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "এই সার্ভার ব্রাউজারে পুশ নোটিফিকেশন পাঠায় না।"
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "এই সার্ভার ফোনে পুশ নোটিফিকেশন পাঠায় না।"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -25562,6 +25530,7 @@ msgstr "টাইমআউট"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25565,10 @@ msgstr "<0>{cap}টির কম</0> খোলা কথোপকথন আছ�
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "কাউকে সাবস্ক্রাইব না করিয়ে গ্রাহক তালিকা আনতে।"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "যাচাই বাকি"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25728,7 @@ msgstr "এই সার্ভারের জন্য এই সার্ট�
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "আবার চেষ্টা করুন"
@@ -25768,6 +25742,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "আবার চেষ্টা করুন; এটি বারবার হলে এই Yuva সার্ভারের অপারেটরকে জানান।"
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25833,6 +25808,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "লোগোতে আগে থেকেই নাম থাকলে এটি বন্ধ করুন।"
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "চালু করুন"
@@ -25840,6 +25816,10 @@ msgstr "চালু করুন"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Google অ্যাকাউন্টের জন্য 2-Step Verification এখনও চালু না থাকলে চালু করুন।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "{channel}-এ স্বয়ংক্রিয় উত্তর চালু করবেন?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -26270,6 +26250,7 @@ msgstr "আগামীকাল সকাল পর্যন্ত"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "শিরোনামহীন"
 
@@ -26290,6 +26271,11 @@ msgstr "চালু"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "{max} ও 100,000 সারি পর্যন্ত, হেডার সারিসহ। তুর্কি বা পশ্চিমা এনকোডিংয়ে Excel ফাইল এবং কমা, সেমিকোলন বা ট্যাব দিয়ে আলাদা কলাম যেমন আছে তেমন পড়া হয়।"
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "সর্বোচ্চ {most}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
@@ -26382,6 +26368,7 @@ msgid "Upload logo"
 msgstr "লোগো আপলোড করুন"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "{name}-এর আপলোড"
@@ -26578,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "স্বাভাবিক পছন্দ ব্যবহার করুন"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "তাদের সংস্করণ ব্যবহার করুন"
 
@@ -26598,7 +26585,7 @@ msgstr "সদস্য ছাড়া এই টিমকে দেওয়�
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "অ্যাসাইনমেন্ট ও ফিল্টারে ব্যবহৃত হয়; বিবরণ টিমের তালিকায় নামের নিচে দেখায়।"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "শুধু সেই ড্রাফটে ব্যবহার হয় যা আগে একজন সদস্য পড়েন।"
 
@@ -26745,7 +26732,6 @@ msgstr "{product} দেখেছেন · {pages}টি পেজ"
 msgid "Visited your site · {pages} pages"
 msgstr "আপনার সাইট দেখেছেন · {pages}টি পেজ"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "ভিজিটর"
@@ -26880,6 +26866,7 @@ msgstr "অপেক্ষায়"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "অপেক্ষায়"
@@ -27046,6 +27033,10 @@ msgstr "ছিল: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "আমরা আপনাকে একবারের কোড ই-মেইল করি। মনে রাখার মতো কোনো পাসওয়ার্ড নেই।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "এই মডেল এসব ভাষায় কতটা ভালো উত্তর দেয়, তা আমরা পরীক্ষা করিনি।"
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "আমরা এই ঠিকানায় ৬ সংখ্যার একটি কোড মেইল করেছি। এটি ১০ মিনিট বৈধ।"
@@ -27177,6 +27168,10 @@ msgstr "চ্যাট উইন্ডোতে গ্রাহকরা যা
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "চ্যাট উইন্ডো বা অ্যাপে কথোপকথন খুললে গ্রাহকরা যা দেখেন।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "গ্রাহকেরা যা দেখবেন"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
 msgstr "তারা কীসে রাজি হয়েছে?"
@@ -27234,10 +27229,6 @@ msgstr "কী কোথায় যায়"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "আপনার অ্যাপ ও পেজ থেকে মতামত পাঠানোর সময় মানুষ যা বেছে নিতে পারে"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "মানুষ কী লিখেছেন"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "এগুলো থেকে কী আপনার কাছে পৌঁছাবে তা “{label}”-এর অধীনে ঠিক করা হয়।"
@@ -27270,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "গ্রাহক যা পান"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "গ্রাহক যা দেখেন"
@@ -27338,10 +27328,6 @@ msgstr "কথোপকথন বদলালে নিয়ম লেবেল
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "কোনো কথোপকথন আপনাকে অ্যাসাইন হলে, কেউ আপনাকে উল্লেখ করলে বা কিছুতে আপনার দরকার হলে, তা এখানে দেখা যায়।"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "কথোপকথন বন্ধ হলে গ্রাহক থাম্বস আপ বা ডাউন দেন এবং মন্তব্য লিখতে পারেন। ইমেইল গ্রাহকরা দুটি লিংকসহ একটি ছোট ইমেইল পান।"
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27555,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "গ্রাহকরা {name}-কে কোথায় লিখবেন?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "যেখানে লক্ষ্য লঙ্ঘিত হয়েছে"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API যেখানে মান সংরক্ষণ করে। ছোট হাতের অক্ষর, সংখ্যা ও আন্ডারস্কোর।"
@@ -27660,8 +27642,10 @@ msgstr "কথোপকথনে দায়িত্বপ্রাপ্ত �
 msgid "Who is it for?"
 msgstr "এটি কার জন্য?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "কাকে বলা যাবে"
 
@@ -27686,10 +27670,6 @@ msgstr "কে পাঠায়, আর কী নিয়ে?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "কে অনুমোদন করবেন"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "পুরো টিম"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
@@ -27837,6 +27817,10 @@ msgstr "নিশ্চিতকরণ ছাড়া যে কেউ আপ�
 #: src/features/broadcasts/reviewText.ts
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "নিজস্ব বিষয় না থাকায় এগুলো {base} বিষয় পায়: {languages}।"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "এখনো উত্তর নেই: {rest}"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
@@ -28028,6 +28012,11 @@ msgstr "নোটে @{shown} লিখলে টিমের প্রতিট
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Written by"
 msgstr "লিখেছেন"
+
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "ভুল"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
@@ -28281,6 +28270,10 @@ msgstr "আপনার কোনো খসড়া নেই। আপনি �
 msgid "You have not connected any apps."
 msgstr "আপনি কোনো অ্যাপ সংযুক্ত করেননি।"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "আপনি এই এজেন্ট পরীক্ষা করেননি।"
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "আপনি এখনও কোনো আলোচনায় লেখেননি।"
@@ -28457,7 +28450,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "আপনার নির্দেশনায় তা-ই আছে।"
 
@@ -28621,6 +28614,15 @@ msgstr "আপনার টিম প্যানেলে এই নাম ও 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "আপনার টিম আপনার কোম্পানির আইডেন্টিটি প্রদানকারীর মাধ্যমে Yuva-তে সাইন ইন করে।"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "আপনার টিমের মূল্যায়ন"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "আপনার লেখা রাখা আছে। নিজের উত্তর হিসেবে পাঠাতে আবার পাঠান।"
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"

@@ -46,7 +46,10 @@ export function WhenFields({ draft, set, inbox, onInbox }: PartProps & { onInbox
   const personal = isPersonal(inbox)
   const triggers = personal
     ? (["mail_received"] as const)
-    : TRIGGERS.filter((x) => x !== "mail_received" || inbox?.purpose === "mail")
+    : TRIGGERS.filter((x) => {
+        const mail = inbox?.purpose === "mail"
+        return x === draft.trigger || (x === "mail_received" ? mail : x !== "ai_handed_over" || !mail)
+      })
   const idle = Number(draft.idle)
   return (
     <>
@@ -107,7 +110,9 @@ export function ConditionFields({ draft, set, issue }: PartProps & { issue?: Con
             <ConditionRow
               key={c.id}
               c={c}
-              fields={conditionFields(draft.trigger)}
+              fields={conditionFields(draft.trigger).filter(
+                (f) => f !== "ai_state" || f === c.field || draft.trigger !== "mail_received"
+              )}
               error={issue?.at === n ? issue.text : undefined}
               onChange={(next) => set({ conditions: draft.conditions.map((x) => (x.id === c.id ? next : x)) })}
               onRemove={() => set({ conditions: draft.conditions.filter((x) => x.id !== c.id) })}

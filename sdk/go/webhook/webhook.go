@@ -55,6 +55,19 @@ type MessageFailed struct {
 	Message        json.RawMessage `json:"message"`
 }
 
+// EventConversationAIHandedOver is the `type` of a webhook about a conversation the AI agent passed to the team; its
+// `data` is a ConversationAIHandedOver.
+const EventConversationAIHandedOver = "conversation.ai_handed_over"
+
+// ConversationAIHandedOver is the `data` of a `conversation.ai_handed_over` webhook. Reason is why, such as `asked` or
+// `not_in_sources`; more are added over time. MessageID is the customer's message that waits, empty when none does.
+// Conversation is the conversation as the API returns it; decode it into the Conversation of the client package.
+type ConversationAIHandedOver struct {
+	Reason       string          `json:"reason"`
+	MessageID    string          `json:"message_id,omitempty"`
+	Conversation json.RawMessage `json:"conversation"`
+}
+
 func key(secret string) ([]byte, error) {
 	k, err := base64.StdEncoding.DecodeString(strings.TrimPrefix(strings.TrimSpace(secret), secretPrefix))
 	if err != nil || len(k) == 0 {

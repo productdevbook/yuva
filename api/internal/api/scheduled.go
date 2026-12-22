@@ -534,12 +534,12 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 		URL:         s.auth.PublicURL + conversationPath(ws, c.ID),
 		SettingsURL: s.auth.PublicURL + "/settings/notifications?workspace_id=" + ws.String(),
 	}
-	if ch.Push && s.push != nil {
-		subs, err := s.pushSubscriptionsFor(ctx, r.PersonID, ws, s.now())
+	if ch.Push && s.pushOn() {
+		targets, err := s.pushTargetsFor(ctx, r.ID, r.PersonID, ws, s.now())
 		if err != nil {
 			return err
 		}
-		if len(subs) > 0 {
+		if len(targets) > 0 {
 			m, err := mail.Render("push_scheduled_failed", r.Locale, data)
 			if err != nil {
 				return err
@@ -549,11 +549,9 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 				Event: oas.ScheduledSendFailed, Title: m.Subject, Body: strings.TrimSpace(m.Text), Url: conversationPath(ws, c.ID),
 				Tag: "scheduled-" + msg.ID.String(), ConversationId: &conv, WorkspaceId: &ws, InboxId: &inbox,
 			}
-			jobs := make([]river.InsertManyParams, 0, len(subs))
-			for _, id := range subs {
-				jobs = append(jobs, river.InsertManyParams{Args: s.pushArgs(&ws, id, payload, in, c), InsertOpts: pushOpts()})
-			}
-			if _, err := s.jobs.InsertMany(ctx, jobs); err != nil {
+			args := s.pushArgs(&ws, payload, in, c)
+			args.MessageID = &msg.ID
+			if _, err := s.jobs.InsertMany(ctx, pushJobs(targets, args)); err != nil {
 				return err
 			}
 		}

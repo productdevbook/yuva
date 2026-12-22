@@ -2,6 +2,7 @@ import type { InfiniteData, QueryClient, QueryKey } from "@tanstack/react-query"
 
 import { ApiError } from "@/lib/api"
 import type {
+  AiQuestion,
   Broadcast,
   BroadcastProgress,
   Channel,
@@ -90,6 +91,8 @@ function matches(
   if (f.contact_id && c.contact_id !== f.contact_id) return false
   if (f.label_id && !c.labels.includes(f.label_id)) return false
   if (f.team_id && c.team_id !== f.team_id) return false
+  if (f.ai_state?.length && !(c.ai && f.ai_state.includes(c.ai.state))) return false
+  if (f.ai_reason?.length && !(c.ai?.reason && f.ai_reason.includes(c.ai.reason))) return false
   if (f.sla_state?.length && !(c.sla && f.sla_state.includes(c.sla.state))) return false
   if (f.assignee === "unassigned" && c.assignee_id) return false
   if (f.assignee === "me" && c.assignee_id !== memberId) return false
@@ -163,7 +166,7 @@ function updateLists(qc: QueryClient, ctx: LiveContext, c: Conversation, patch: 
       continue
     }
     if (!base) continue
-    const item: ConversationListItem = { ...base, ...c, ...patch }
+    const item: ConversationListItem = { ...base, ...c, ...patch, ai: c.ai }
     if (!c.sla) delete item.sla
     item.snooze_returned_at = c.snooze_returned_at
     if ((f.sort === "sla_due" || f.sla_state?.length) && slaMark(base) !== slaMark(item)) {
@@ -410,6 +413,17 @@ function refreshRuns(qc: QueryClient, ws: string, m: Message) {
   if (m.author.ai || m.ai_draft) void qc.invalidateQueries({ queryKey: keys.aiRuns(ws, m.conversation_id) })
 }
 
+function forgetQuestions(qc: QueryClient, ws: string, conversationId: string) {
+  const queryKey = keys.aiQuestionLists(ws)
+  qc.removeQueries({ queryKey, type: "inactive" })
+  const kept = qc
+    .getQueriesData<AiQuestion[]>({ queryKey })
+    .map(([key, all]) => [key, all?.filter((q) => q.conversation_id !== conversationId)] as const)
+  // A reset also stops an answer on its way that was read before the text went.
+  void qc.resetQueries({ queryKey })
+  for (const [key, questions] of kept) if (questions) qc.setQueryData(key, questions)
+}
+
 function refreshDrafts(qc: QueryClient, ws: string) {
   void qc.invalidateQueries({ queryKey: keys.draftLists(ws) })
   for (const [key] of listCaches(qc, ws)) {
@@ -645,6 +659,7 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
       }
       void qc.invalidateQueries({ queryKey: keys.contactSummary(ctx.ws, event.data.contact_id) })
       void qc.invalidateQueries({ queryKey: keys.contact(ctx.ws, event.data.contact_id), refetchType: "active" })
+      forgetQuestions(qc, ctx.ws, id)
       refreshCounts(qc, ctx.ws)
       refreshMentions(qc, ctx.ws)
       refreshDrafts(qc, ctx.ws)
@@ -690,6 +705,7 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
         void qc.resetQueries({ queryKey: keys.conversation(ctx.ws, id), exact: true })
         void qc.resetQueries({ queryKey: keys.messages(ctx.ws, id), exact: true })
       }
+      forgetQuestions(qc, ctx.ws, id)
       refreshCounts(qc, ctx.ws)
       refreshMentions(qc, ctx.ws)
       refreshDrafts(qc, ctx.ws)
@@ -713,6 +729,7 @@ export function applyEvent(qc: QueryClient, ctx: LiveContext, event: LiveEvent) 
     case "message.redacted":
       replaceMessage(qc, ctx, event.data)
       redactPreview(qc, ctx.ws, event.data)
+      forgetQuestions(qc, ctx.ws, event.data.conversation_id)
       if (event.data.kind === "note") refreshMentions(qc, ctx.ws)
       return
     case "draft.created":

@@ -154,6 +154,7 @@ func memberAppCalls(tm team, person, conv, note, draft, run string) []struct {
 		{"DeleteMySignature", "DELETE", "/v1/me/signatures/" + tm.inbox, nil},
 		{"ListMyAddresses", "GET", "/v1/me/addresses", nil},
 		{"ListMyApps", "GET", "/v1/me/apps", nil},
+		{"ListMyDevices", "GET", "/v1/me/devices", nil},
 	}
 }
 
@@ -214,6 +215,7 @@ var sessionOnlyCalls = map[string]string{
 	"DeleteAiConnection":          "DELETE /v1/ai/connection",
 	"TestAiConnection":            "POST /v1/ai/connection/test",
 	"SetChannelAi":                "PUT /v1/channels/{channelId}/ai",
+	"ConfirmAiDocument":           "POST /v1/ai/documents/{documentId}/confirm",
 	"CreateAiQuestion":            "POST /v1/inboxes/{inboxId}/ai/questions",
 	"UpdateAiQuestion":            "PATCH /v1/ai/questions/{questionId}",
 	"DeleteAiQuestion":            "DELETE /v1/ai/questions/{questionId}",
@@ -294,7 +296,7 @@ func TestMemberAppOperations(t *testing.T) {
 	calls := memberAppCalls(tm, person, conv, note, draft, aiRunOf(tm, conv))
 	app, session := api.MemberSessionOperations()
 	for _, op := range app {
-		if op != "SetMyAvatar" && op != "DeleteMyAvatar" && op != "RevokeMyApp" && !slices.ContainsFunc(calls, func(c struct {
+		if op != "SetMyAvatar" && op != "DeleteMyAvatar" && op != "RevokeMyApp" && op != "CreateMyDevice" && op != "DeleteMyDevice" && op != "TestMyDevice" && !slices.ContainsFunc(calls, func(c struct {
 			op, method, path string
 			body             any
 		}) bool {

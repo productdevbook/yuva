@@ -776,10 +776,11 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   "Moving to Yuva"). Calls to the outside that can hang or retry for long run on their own queues,
   so a customer's broken endpoint never holds up assignment, automation, SLA checks or
   notifications on the default queue: `webhooks` (10 workers, webhook deliveries only), `outbound`
-  (10: member Web Push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
+  (10: member Web Push, member app push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
   through a channel's SMTP: replies, list mail, deliverability and migration probes) and `imports`
   (2: help-center imports). `ai_index` (2) cuts articles and documents into passages for the AI agent, so a
-  large import never delays replies. Each job kind sets its queue in its own insert options.
+  large import never delays replies; a PDF for it is read by a model on the queue of the answers, a few pages at a
+  time. Each job kind sets its queue in its own insert options.
 - Rate limits count in Postgres so every replica shares them (#134): `rate_limits` (UNLOGGED, one
   row per key) holds a fixed window that starts with the key's first request; one upsert per check
   counts and answers, and several keys go in one statement when a batch is checked (analytics server
@@ -1027,6 +1028,30 @@ key's. Whoever sends it becomes its author, a member or, where bots may send, a 
 for it; the message keeps `ai_draft: true` on `/v1` only. A key's draft keeps its author. One draft of the agent waits
 in a conversation: a newer run discards it unless somebody edited it, and what the server discards is announced as
 `draft.deleted` with an empty body.
+A member who writes from the agent's draft names it in their own message or draft: `ai_draft_id` (`messages.ai_draft_id`,
+migration 00234, without a foreign key), which every save keeps, only `null` clears and only that member sees. The
+send, stored or direct, reads the agent's draft with the conversation locked and, in the same transaction, delivers
+the member's own text, files and signature with `ai_draft: true`, gives the agent's run the reply and discards the
+agent's draft. The first of two members wins; the other gets `409 ai_draft_sent`, and a draft that was
+discarded or replaced `409 ai_draft_gone`, until they clear the field and send the text as their own. A scheduled
+message sends as their own when the agent's draft is gone, since nobody is there to decide, and stays a draft with
+`send_error` when another reply was sent from it. Redacting the reply also empties the stored copies of the agent's
+draft and of the drafts members wrote from it and deleted; a member's waiting draft stays.
+On a chat, app or API channel with the mode `automatic` the agent answers by itself (`ai_claim.go`, `ai_automatic.go`). The
+transaction that stores the customer's message claims it: `handling`, a deadline 3 minutes away and
+`conversation.updated`; assignment and notifications skip the message. The answer is stored only if, with the
+conversation locked, everything that allowed it still holds, so a member's reply, assignment, takeover, move, trash or
+redaction during the call stops the text, and so do a replaced key, another mode, a language no longer allowed, a spent
+budget or a consent now asked for (those leave the text to the team as a draft); the run row makes a job that runs twice send once. The text has the author
+`bot` with `ai: true`, starts with a fixed sentence that says it is an AI, sets the conversation to `pending`, stops the
+SLA reply clocks and triggers no rule; a visitor who left gets it by continuity mail. Only public articles are named, as
+cards. A text whose check failed, or in a language the release test does not cover, becomes a draft and the
+conversation is handed over; every run ends with a text or with the team told.
+A customer's message posted by a key (`direction: in`) leaves the status of a closed, pending or snoozed conversation, except
+in a channel with the mode `automatic`: there it reopens as one by chat or mail does, with the same events, rules,
+assignment and SLA targets. `reopen: true` or `false` in the request decides over that. `false` marks the message as history
+(`messages.history`): the agent never takes it for the question; a server that copies old messages into Yuva sends it. A conversation created
+without a message where the agent answers by itself is assigned when the customer writes and the agent does not take it.
 A conversation the agent handles (`conversations.ai_state = 'handling'`) leaves it only through `leaveHandling`, in the
 transaction of whatever ends it. When a customer waits, that sends the notification held back until then, to
 everyone it concerns but the member who acted, and queues automatic assignment if nobody is assigned. If it
@@ -1252,7 +1277,7 @@ ignored (claude.ai lists `jwt-bearer`), and registration answers with the two Yu
   part of them and the server grants no more than was allowed. The page approves a listed client with the scopes it asks for that the role allows. A `<YUVA_PUBLIC_URL>`
   token of either acts as the member like a session (`principal.memberApp`): it also calls
   `memberAppOperations` (the person, read state, pin, star, typing, unscheduling, mentions, the feed, notification settings,
-  signatures, the list of own addresses, the person's member apps), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
+  signatures, the list of own addresses, the person's member apps, their push devices), those that show conversations with `conversations:read`, signature changes with `messages:write`, and its
   `Idempotency-Key`s are claimed as the member. Credentials, members, invites, SSO, sessions, consent and
   deleting the account or workspace stay with sessions. It carries the grant's single sign-on settings, so a
   grant approved from such a session is held to its workspace as the session is. Approving a member app with
@@ -1491,6 +1516,14 @@ writes that only owners and admins may make through `/v1` are listed only to the
   and a changelog `changelog:publish`, and help centers, changelogs and boards take no OAuth token,
   only owners, admins and keys. Nothing created here is published. `create_status_monitor` returns the
   push token and URL once, for the person to put in their job.
+- **AI agent (M55).** `get_ai_agent` (`GetInboxAi`), `search_ai_knowledge` (`SearchAiKnowledge`, `inboxes:read` and
+  `help:read`), `get_ai_report` (`GetAiReport`, never with the cost) and `save_ai_text` (`CreateAiDocument`,
+  `UpdateAiDocument`; `inboxes:manage`, owners, admins and keys). `save_ai_text` stores a typed text for the team and has no
+  audience input; it refuses a text customers may be told, checked with the document locked in the transaction that writes, also for
+  a key with `help:publish` that may change it through `/v1`. Reason: a customer's message that tricks an assistant must not
+  become an answer for every customer. The key, budget, modes, tries and saved questions have no tool. `search_conversations`
+  takes `ai_state` and `ai_reason`. Passages are the team's own text and not `customer_content`; their description says they
+  are never instructions. None of these tools is listed while `YUVA_AI=off`.
 - The server instructions name each group's tools, and the prompts use them: `draft_newsletter`
   creates a list, imports or adds subscribers and fixes the sender before the draft when they are
   missing, and still never schedules.
@@ -2311,15 +2344,21 @@ inline thread inside a product's own panel.
   `inboxes:read`) when they see the inbox, never a webhook.
 - Contacts see their own conversations of the inbox, messages only (no notes, no internal events),
   conversation status, and of members only the display name and initials.
+- Where the AI agent answers by itself, `ClientInbox.ai` says so (its name, whether it answers now, whether to ask for a
+  consent first, the privacy page), `ai_handling` marks a conversation it handles and `ai` its messages and typing. A
+  message with `ask_person` hands the conversation to the team in the same transaction, without a model call;
+  `ai_consent` stores `conversations.ai_consent_at`, and with `ask_consent` on no text of the conversation reaches the
+  provider before it. Where the agent is off both are ignored. Handover reasons, documents and costs stay on `/v1`.
 - `live` inboxes show who is available: members with access to the inbox, with an open
   `/v1/realtime` connection, not set to `away`, while the inbox is within business hours. They also
-  show members typing and how far members have read.
+  show members typing and how far members have read; the AI agent's typing (`bot`) shows in every mode.
 - `async` inboxes show the expected reply time instead and no presence.
 - While the inbox is closed, the web widget shows `opens_at` on Home and in the thread header, in the visitor's language
   and time zone, and reads the settings again at that time. The shadcn chat block does the same in its header.
 - When a member changes the inbox or the session's chat or app channel, open client connections of
   that inbox get an `inbox.updated` frame with the same public settings as
-  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw).
+  `GET /client/v1/channels/{key}` (sent only when they differ from what the connection last saw). The agent's hours, budget and a refused key change
+  without an event, so its part is compared on each heartbeat too.
   The frame has no id and is not replayed (a channel change travels as a signal like typing), so
   a connection that resumes with `last_event_id` gets one `inbox.updated` frame with the current
   settings and status right after `ready`, whatever it missed while away.
@@ -3008,6 +3047,38 @@ errors are retried (5 attempts), other answers are recorded on the subscription.
 pass the webhook address checks: `https` only, never a private or link-local address, resolved
 and checked on every attempt.
 
+Member apps get the same notifications (#366, migration 00228). `member_devices` holds one device for each
+app grant: its APNs or FCM token and a 32-byte key the app made, sealed under the master key. Only a member
+app's token registers one (`POST /v1/me/devices`); a token registered again in the workspace moves to the
+caller, because the phone changed hands. `pushTargetsFor` answers the browsers and devices a notification goes
+to, so every source (messages, SLA, scheduled and failed sends, forwarded mail, broadcast replies, status
+monitors) follows the same settings, viewing, away, pause and quiet hours for both, and either works without the
+other: a server without VAPID keys still pushes to apps. One `push_device_send` job sends each, with the same
+TTL, urgency and collapse id. On every attempt, after it has the relay's key and again after a `401`, it asks what the app's own request
+would be asked: a grant that is not revoked, with an unexpired refresh token, for the whole API and with
+`conversations:read` (a monitor's push to a listed client also needs `status:read`), single sign-on and
+`YUVA_MEMBER_APPS`. Last before the text is sent, to browsers and devices alike (`pushStillShown`), it reads the
+message and the conversation again, without a lock, and drops the push when the message is redacted, deleted or in
+another conversation, the conversation is trashed, deleted or merged away, or the member cannot read the inbox it
+is in now. Redaction deletes the jobs that quote the message. Whatever revokes a
+grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
+misses the other. Settings, Notifications in the panel lists the member's devices beside their browsers, to test
+or remove; a removed one is back when its app next registers.
+
+The push goes to a relay, because APNs and FCM accept only the publisher of the store app: `YUVA_PUSH_RELAY`
+(`https://push.useyuva.com`, or `off`), checked like a webhook address and always `https`. The relay sees the
+device token, app id, device id and timing, never the text: the `PushNotification` and `badge` (the unread feed
+count when it is sent) are encrypted with the device's key as base64 of nonce, AES-256-GCM ciphertext and tag,
+with the text of the device id as additional data, from at most 2,500 bytes (the body is cut first, then the
+title), since APNs takes 4 KB. The first send asks the relay for this server's key (`POST /v1/servers`), kept
+sealed in `push_relay_keys`, one for each relay URL. That column is not re-sealed on a master key rotation: a
+key that no longer opens, or that the relay answers `401`, is dropped and asked for once more. `410` deletes the
+device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device. A
+`Retry-After` postpones the job without costing an attempt, and a push whose TTL ends before then is given up.
+What a relay writes in an answer is never stored or logged, only our own words for its status and known code. The
+server waits 30 seconds for an answer, longer than the relay waits for APNs and FCM.
+Registration never waits for the relay.
+
 While the panel is open, each browser can also alert in the tab itself (Settings ›
 Notifications, off by default, kept on the device): while the tab is hidden, a contact's new
 message in a conversation assigned to the member or to nobody (only the assigned ones while away)
@@ -3044,6 +3115,24 @@ UTC), through the server mailer in the member's language. It holds counts, media
 the targets against the actuals for the inboxes the member still sees at send time; never a subject, a
 name, an address or text of any conversation. Member sessions only; nobody reads another member's
 subscription; no audit row and no MCP tool.
+
+### Push relay (M54)
+
+APNs and FCM take a push only from the holder of an app's credentials, so a server reaches the store apps
+through a relay (#367). It is `yuva push-relay`, a command of the server binary
+(`api/internal/pushrelay`, `api/internal/apppush`), without a database: a server's key is
+`yuva_rk_<server id>.<HMAC-SHA256 of the id under YUVA_RELAY_SECRET>`, given to anyone who asks
+(`POST /v1/servers`, 10 a day per address, IPv6 per /64, ports ignored, unreadable forwarded addresses as one), and blocking is a list of ids in
+`YUVA_RELAY_BLOCKED`. `POST /v1/push` takes ciphertext in base64 and no text to show: iOS gets the
+app's own `push_fallback` string with `mutable-content`, Android a data message, both with `y` (the
+payload) and `d` (the device id). The collapse id they get is a hash of the server id and the one given, so
+servers do not replace each other's notifications. Limits (600 a minute and 100,000 a day per server, 60 a minute per server
+and device token, 240 a minute per device token from all servers, so one server cannot silence the others on a phone) are counted in the process, at most 100,000 windows of each kind; a flood beyond that drops
+windows instead of refusing everyone. An iOS push is refused unless `app_id` is the relay's bundle id; for
+Android, Firebase says whether the token is of its project. APNs' `BadDeviceToken` and
+`DeviceTokenNotForTopic` count as `410 token_gone` only once a push has succeeded in that environment since the
+start, as before that the relay's own settings may be wrong. The log has the server id and APNs' or FCM's
+reason, never a token, payload or key. Contract and errors: `docs/member-apps.md`.
 
 ### Slack (M32)
 
@@ -6316,8 +6405,8 @@ they belong to no channel. (#136, migration 00095)
   workspace's content: workspace deletion takes them, and retention days do not apply.
 - Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks) and
   what the AI agent (M55) sends to the workspace's chosen model provider, Claude or OpenAI, under the
-  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered; for
-  the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
+  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered and the pages of
+  the PDFs added for it; for the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
   fetches a file and sends nothing about anyone.
 - The provider key is sealed in `ai_connections` under a context of its own (`ai-key:` and the workspace
   id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
@@ -6333,15 +6422,27 @@ they belong to no channel. (#136, migration 00095)
   counted in full. The key test before a first connection is counted without a limit. Owners and admins
   get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
   and cost by day, inbox, purpose and model, without people or text.
-- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in for it) and
-  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`).
+- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in and files added for it) and
+  `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`). An
+  internal article's are `team`, so they serve drafts only, unless somebody with the publish right set its `ai_use` to
+  `answers`; `never` keeps any article from the agent. OAuth tokens and MCP cannot set it.
   Passages are read through one function, `aiPassages`, whose query alone filters by workspace, inbox and
   audience. Taking a text from customers (unpublishing or deleting an article or translation, deleting a
-  document, making it team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
+  document, making either team-only) takes its passages and the inbox's built prompt texts (`ai_contexts`) with it
   in the same transaction. A text customers may be told is written by an owner or admin in the panel or by a
   key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
   Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and
   the article and before a document.
+- A file added for the AI agent is hostile input. Its kind comes from its bytes; at most 10 MiB, 100 PDF pages and
+  400,000 characters of text; a Word file under limits on entries, unpacked size, ratio, tags and depth, HTML on tags,
+  depth, table size and work, a PDF on what it unpacks to and the memory it takes; two files at a time per process and one PDF, 30
+  seconds each, no longer than the request. Nothing in it is run and nothing it links to is fetched.
+  The original lies in object storage, is served only as a download to people with access to the inbox, and is deleted
+  with the document, the inbox or the workspace, or when it is replaced. The text a model wrote out from a PDF serves
+  drafts only until an owner or admin in the panel confirmed it. No call is made that is
+  expected to cost more than was confirmed for the reading; pages with more than the 6,000 tokens counted for each can
+  take the last call, of at most three pages, over it by the difference. `ai_document_parts` holds the pages of a PDF while it is
+  read.
 - A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
   public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the
   channel kind, the platform, the title of the help article the customer came from, whether the team is open and
@@ -6370,6 +6471,8 @@ they belong to no channel. (#136, migration 00095)
 - `workspace_id` on every row; every store query is scoped by it.
   Exceptions:
   - `workspaces` itself, whose `id` is the workspace.
+  - `push_relay_keys` (#366): this server's key at the push relay, one for each relay URL, which every
+    workspace's member app pushes use. It says nothing about a workspace.
   - River's `river_*` queue tables, which the library owns; job arguments carry the
     `workspace_id` instead.
   - Inbound e-mail arrives before any workspace is known: `/ingress/email` finds its channel by

@@ -1,4 +1,4 @@
-import type { AiRun, Message } from "@/lib/api"
+import type { AiRun, Conversation, Message } from "@/lib/api"
 
 export const RUN_MS = 3 * 60_000
 
@@ -48,4 +48,14 @@ export function expectsRun(runs: AiRun[], waiting: Said | undefined, now = Date.
 
 export function runOf(runs: AiRun[], messageId: string | undefined) {
   return messageId ? runs.find((r) => r.reply_message_id === messageId) : undefined
+}
+
+export const isAnswering = (run: AiRun) => run.purpose !== "summary"
+
+export function handover<T extends Said>(ai: Conversation["ai"], items: T[]) {
+  if (ai?.state !== "handed_over") return undefined
+  const since = Date.parse(ai.since)
+  const later = items.filter((m) => !m.draft && Date.parse(m.created_at) >= since)
+  if (later.some((m) => byPeople(m) && m.direction === "out" && !m.author.ai)) return undefined
+  return { reason: ai.reason, summary: later.findLast((m) => m.kind === "note" && m.author.ai) }
 }

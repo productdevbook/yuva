@@ -39,6 +39,7 @@ type HelpArticle struct {
 	URL          string
 	Position     int
 	Draft        bool
+	Restricted   bool
 	UpdatedAt    time.Time
 }
 
@@ -211,6 +212,8 @@ func (z *Zendesk) HelpArticles(ctx context.Context, locale string, c ArticleCurs
 			SectionID int64     `json:"section_id"`
 			Locale    string    `json:"locale"`
 			Draft     bool      `json:"draft"`
+			Segment   *int64    `json:"user_segment_id"`
+			Segments  []int64   `json:"user_segment_ids"`
 			Position  int       `json:"position"`
 			Labels    []string  `json:"label_names"`
 			UpdatedAt time.Time `json:"updated_at"`
@@ -227,7 +230,7 @@ func (z *Zendesk) HelpArticles(ctx context.Context, locale string, c ArticleCurs
 		}
 		out.Articles = append(out.Articles, HelpArticle{
 			ID: idString(a.ID), LinkKey: idString(a.ID), CollectionID: "s" + idString(a.SectionID), Title: a.Title, HTML: a.Body, Keywords: a.Labels,
-			URL: a.HTMLURL, Position: a.Position, Draft: a.Draft, UpdatedAt: a.UpdatedAt.UTC(),
+			URL: a.HTMLURL, Position: a.Position, Draft: a.Draft, Restricted: a.Segment != nil || len(a.Segments) > 0, UpdatedAt: a.UpdatedAt.UTC(),
 		})
 	}
 	return out, nil

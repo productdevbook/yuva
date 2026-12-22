@@ -157,6 +157,16 @@ func (s *Server) RedactMessage(ctx context.Context, req oas.RedactMessageRequest
 			}
 			reds = append(reds, written...)
 		}
+		copies, err := draftCopiesOf(ctx, q, c, m)
+		if err != nil {
+			return err
+		}
+		for _, id := range copies {
+			texts, reds = append(texts, id), append(reds, redaction{messageID: id.String()})
+			if err := s.scrubSlackMessage(ctx, q, events, p.workspaceID, c.ID, id); err != nil {
+				return err
+			}
+		}
 		if err := q.DeleteAiQuestionsOfMessage(ctx, store.DeleteAiQuestionsOfMessageParams{WorkspaceID: p.workspaceID, MessageID: m.ID}); err != nil {
 			return err
 		}
@@ -349,7 +359,7 @@ func htmlText(src string) string {
 // A push being sent right now cannot be stopped.
 func (s *Server) dropPushes(ctx context.Context, messageID uuid.UUID) {
 	ctx = context.WithoutCancel(ctx)
-	params := river.NewJobListParams().Kinds(PushArgs{}.Kind()).First(1000).
+	params := river.NewJobListParams().Kinds(PushArgs{}.Kind(), DevicePushArgs{}.Kind()).First(1000).
 		States(rivertype.JobStateAvailable, rivertype.JobStateCancelled, rivertype.JobStateCompleted, rivertype.JobStateDiscarded,
 			rivertype.JobStatePending, rivertype.JobStateRetryable, rivertype.JobStateScheduled).
 		Where("args->>'message_id' = @message_id", river.NamedArgs{"message_id": messageID.String()})

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react"
 import type { DesignPick } from "@/features/conversation/design"
 import { clearSendFailure } from "@/features/conversation/outbox"
 import { readDraft, writeDraft } from "@/features/conversation/drafts"
+import type { Source } from "@/features/conversation/ai/source"
 import { followEdit, takenAt, withoutDrafts, type Taken } from "@/features/conversation/ai/taken"
 import type { MacroPick } from "@/features/conversation/macros"
 import type { SavedFile } from "@/lib/api"
@@ -22,6 +23,7 @@ export type Fields = {
   cc?: string[]
   bcc: string[]
   taken: Taken[]
+  source?: Source
   unsigned: boolean
 }
 
@@ -37,6 +39,7 @@ export const EMPTY: Omit<Fields, "mode"> = {
   cc: undefined,
   bcc: [],
   taken: [],
+  source: undefined,
   unsigned: false,
 }
 
@@ -58,13 +61,14 @@ type Patch = Partial<Fields> | ((f: Fields) => Partial<Fields>)
 
 export function patched(f: Fields, patch: Patch): Fields {
   const change = typeof patch === "function" ? patch(f) : patch
-  const next = { ...f, ...change }
+  const all = { ...f, ...change }
+  const next = all.body.trim() ? all : { ...all, source: undefined }
   return change.taken ? next : { ...next, taken: followEdit(f.taken, f.body, next.body) }
 }
 
-export function useFields(id: string) {
+export function useFields(key: string) {
   const [fields, setFields] = useState<Fields>(() => {
-    const { taken, from, bcc, ...d } = readDraft(id)
+    const { taken, from, bcc, ...d } = readDraft(key)
     return { ...EMPTY, ...d, from: from ?? null, bcc: bcc ?? [], taken: taken ?? [] }
   })
   const set = useCallback((patch: Patch) => setFields((f) => patched(f, patch)), [])
@@ -74,15 +78,21 @@ export function useFields(id: string) {
 export type SetFields = (patch: Patch) => void
 
 export function useKeptFields(
-  id: string,
+  key: string,
   fields: Fields,
-  { paused, reloads, gone, savedId }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string }
+  {
+    paused,
+    reloads,
+    gone,
+    savedId,
+    stored,
+  }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string; stored: boolean }
 ) {
   useEffect(() => {
     if (paused) return
-    const { mode, body, files, savedFiles, articles, macro, to, cc, bcc, design, from, taken } = fields
+    const { mode, body, files, savedFiles, articles, macro, to, cc, bcc, design, from, taken, source } = fields
     writeDraft(
-      id,
+      key,
       {
         mode,
         body,
@@ -96,23 +106,26 @@ export function useKeptFields(
         design,
         from: from ?? undefined,
         taken,
+        source,
       },
       reloads
         ? {
             mode,
             ...withoutDrafts(body, taken, gone),
+            source: gone.some((x) => x.id === source?.id) ? undefined : source,
             to,
             cc,
             bcc,
             design,
             from: from ?? undefined,
             savedId,
+            stored,
           }
         : undefined
     )
-  }, [id, fields, paused, reloads, gone, savedId])
+  }, [key, fields, paused, reloads, gone, savedId, stored])
   const empty = !fields.body.trim()
   useEffect(() => {
-    if (empty) clearSendFailure(id)
-  }, [id, empty])
+    if (empty) clearSendFailure(key)
+  }, [key, empty])
 }

@@ -31,10 +31,12 @@ export function LinkForm({
   busy,
   ready,
   destructive,
+  locked,
   remove,
   error,
   onSubmit,
   onClose,
+  finalFocus,
   children,
 }: {
   title: React.ReactNode
@@ -43,14 +45,22 @@ export function LinkForm({
   busy: boolean
   ready: boolean
   destructive?: boolean
+  locked?: boolean
   remove?: Removal & { id: string }
   error: unknown
   onSubmit: () => void
   onClose: () => void
+  finalFocus?: () => HTMLElement | boolean
   children: React.ReactNode
 }) {
   return (
-    <PanelDialog title={title} description={description} onClose={onClose} className="max-h-[90svh] overflow-y-auto">
+    <PanelDialog
+      title={title}
+      description={description}
+      onClose={() => !locked && onClose()}
+      className="max-h-[90svh] overflow-y-auto"
+      finalFocus={finalFocus}
+    >
       <form
         className="flex flex-col gap-6"
         onSubmit={(e) => {
@@ -70,6 +80,7 @@ export function LinkForm({
           busy={busy}
           ready={ready}
           destructive={destructive}
+          locked={locked}
           start={remove && <RemoveButton removal={remove} id={remove.id} onDone={onClose} />}
           onCancel={onClose}
         />

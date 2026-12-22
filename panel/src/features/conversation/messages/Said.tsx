@@ -40,6 +40,7 @@ export function Said({
   team,
   tint = team ? "team" : "customer",
   who,
+  mark,
   label,
   time,
   menu,
@@ -53,6 +54,7 @@ export function Said({
   team: boolean
   tint?: "customer" | "team" | "note" | "draft" | "failed"
   who?: React.ReactNode
+  mark?: React.ReactNode
   label?: React.ReactNode
   time?: React.ReactNode
   menu?: React.ReactNode
@@ -100,6 +102,7 @@ export function Said({
           )}
         >
           {who && <span className="truncate font-medium">{who}</span>}
+          {mark}
           {time && (
             <span className="shrink-0 text-muted-foreground">
               <span className="max-md:hidden">

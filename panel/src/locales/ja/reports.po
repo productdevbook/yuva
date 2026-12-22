@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ja\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, other {初回返信の目標を超えたメンバーが # 人います}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, other {会話のクローズ時に評価を求める製品は # 件です。}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, other {# 件の評価}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, other {満足度が目標を下回っているメンバー # 人}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} 人のメンバー"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{1} 件中 {0} 件のコメント。新しい順。"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1} 件中 {0} 件。新しいものと遅れているものが先頭に表示されます。"
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} 件のチーム"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "時間を超過したオープンな会話 {breachedN} 件"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} 超過"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "達成 {metN} 件、超過 {missedN} 件"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, other {評価 # 件}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "完了 {closedN} 件中 {ratedN} 件"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "完了した {closedN} 件の会話のうち {ratedPart} 件が評価されました。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "期限間近 {soonN} 件"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "定価にもとづく Yuva 独自の計算で {total}。日付は UTC です。"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> 件の目標を期限内に達成し、<1>{breachedText}</1> 件が超過しました。初回返信、次回返信、解決の目標を合わせて集計しています。"
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90パーセンタイル"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "会話は、現在割り当てられているチームのものとして集計されます。メンバーは複数のチームに所属できます。"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "評価は、会話の製品と割り当てられたメンバーに対して集計されます。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "評価は、会話の製品と割り当てられたメンバーに対して集計されます。製品が評価を求め始めた後にクローズされた会話のみ評価できます。"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "メンバーが返信していた場合の評価はチームに、それ以外はエージェントに数えます。"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI エージェント"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "すべて"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "すべての {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "すべてのチーム"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} さんが遅れて回答"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "遅れて回答"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "遅れて回答"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "遅れて回答 {0} 件"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "自動で送信した回答"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "ほかにお伝えしたいことはありますか？（任意）"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "記事"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "悪い"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "低評価のみ"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "低評価"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "低評価、ゼロ未満"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "目標の期限が切れる前に警告が、超過すると通知が、担当メンバーに送信されます。担当者がいない場合は、そのチームに送信されます。"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "違反"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "日別の超過した目標"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "月別の超過した目標"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "週別の超過した目標"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "チャンネル別"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "ラベル別"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "メンバー別"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "製品別"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA ポリシー別"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "チーム別"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "受信"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "チャネル"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "人の対応なしで終了"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "人の対応なしで終了: メンバーが返信せず、72 時間以内に再開されなかった会話です。お客様の問題が解決したことを示すものではありません。直近 72 時間はまだ数えていません。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "会話をクローズ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "目標超過の会話"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "AI エージェントが回答した会話"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "チームのない会話"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "費用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "日別の費用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "受信トレイ別の費用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "用途別の費用"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "件数"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "削除された受信トレイ"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "削除されたメンバー"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "削除したチーム"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "破棄されたドラフト"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "チーム向けのドラフト"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "変更なしで送信したドラフト"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "編集して送信したドラフト"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "1 つの点が 1 人のメンバーです。右ほど返信が多く、上ほど初回返信が遅いことを示します。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "編集"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "完了"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "初回返信"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "初回返信 {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "初回返信は送信したメンバー、解決はクローズしたメンバー、満足度と SLA は担当メンバーに集計されます。合計には、メンバーに紐付かないものも含まれます。"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "最初の返信(中央値)"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "良い"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "高評価と低評価"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "高評価のみ"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "高評価、ゼロ超"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "グループ化"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "チームに引き継ぎました"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "引き継ぎの理由"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "いかがでしたか？"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "集計方法"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "質問方法"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "製品内"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "この期間"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "この期間、チームは <0>{replies}</0> 件の返信を送り、<1>{closed}</1> 件の会話を完了しました。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "{offNames} ではオフです。そこでは評価が届きません。"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "ラベル"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "読み込みと初回返信"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "さらに読み込む"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "メンバー中で最低"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "誤りとマークされたもの"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "中央値"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "メンバー"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "メンバー"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "目標未達のメンバー"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "達成"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "達成と超過"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "達成率"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "名前"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "次の返信"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "次回返信 {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "この期間に目標を超えた会話はありません。"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "ここに会話はありません。"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "この期間に評価はありません"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "この期間に応答時間の目標はありません"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "件名なし"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "この期間に測定された目標はありません。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "チームなし"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "この期間にアクティビティのあったチームはありません。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "この期間に返信や解決をした人はいません。"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "この期間に評価付きのコメントを残した人はいません。"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "この期間に会話を評価した人はいません。"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "引き継ぎ後のメモ"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "エージェントの知識に、これらの質問への答えがありません。期間にかかわらず、今もチームが対応中のものです。"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "この期間に完了または評価されたものはありません。"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "この期間には計測されたものがありません。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "通知設定"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "通知"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> 件の評価のうち、高評価は <1>{goodPart}</1>、低評価は <2>{badN}</2> 件でした。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "オフ"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "ここでは SLA ポリシーの対象の会話のみ集計されます。"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "受信トレイで開く"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "連絡先は会話がクローズされると親指で評価します。より長い期間をお試しください。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "ポリシー"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "前の期間"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "前の期間 {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "製品"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "答えのない質問"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "評価済み"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "評価"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "日別の評価"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "月別の評価"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "週別の評価"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "ファイルの読み取り"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "理由"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "返信済み"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "返信"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "解決"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "解決 {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "解決までの時間"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "今すぐ"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "満足"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "満足（この期間）"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "保存した質問"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "コメントと人を検索"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "件名または人を検索"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "設定"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "共有"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "表示"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "すべて表示"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "グラフで表示"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "表で表示"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "表示を減らす"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "直近 30 日を表示"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA 達成 / 違反"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA ポリシー"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "まだ遅延中"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "まだ遅延中 {0} 件"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "目標"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "目標 {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "目標"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "目標は設定の SLA ポリシーから取得されます。期間を長くするか、ほかのフィルターをお試しください。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "目標は受信トレイの営業時間で数えます。会話が保留中またはスヌーズ中は時計が止まり、再オープンすると残りの時間から再開します。"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "期限内に達成した目標"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "チーム"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "チームのパフォーマンス"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "チーム"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "キーのテスト"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "テキスト"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "この期間に AI エージェントは何もしていません"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI エージェントはサポート用の受信トレイでのみ動作します"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "会話に一致する最初の有効なポリシーが適用されます。達成または超過した目標は、その後も変わりません。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "初回返信の中央値は <0>{median}</0> で、目標は {target} でした。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "初回返信の中央値は <0>{median}</0> でした。"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "新しいものと、まだ遅れているものが先頭に表示されます。"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "新しい順。"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "割合は、全評価に占める高評価です。"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "この期間"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "試す"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "訪問者"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "届いた内容"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "お客様に表示される内容"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "会話がクローズされると、お客様は高評価または低評価をつけ、コメントを書けます。メールのお客様には、2 つのリンク付きの短いメールが送られます。"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "目標を超過した場所"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "チーム全体"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "足りない答えを書く"

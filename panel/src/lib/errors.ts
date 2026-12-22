@@ -8,6 +8,7 @@ export function useErrorText() {
   const { t, i18n } = useLingui()
   return (err: unknown, designed = false): string => {
     if (!(err instanceof ApiError)) return t`Could not reach the server. Check your connection and try again.`
+    if (err.code === "push_disabled") return t`This server does not send push notifications to phones.`
     if (err.code === "email_opted_out")
       return t`This person opted out of mail like this, so it cannot go out in a design. Send it without a design.`
     if (err.code === "sender_identity_missing")
@@ -53,6 +54,12 @@ export function useErrorText() {
     if (err.code === "attachments_too_large") {
       const max = formatBytes(MAX_MAIL_BYTES, i18n.locale)
       return t`The files are larger than the ${max} a mail can carry. Remove some of them to send it.`
+    }
+    if (err.code === "ai_draft_sent" || err.code === "ai_draft_gone") {
+      const kept = t`Your text is kept. Send again to send it as your own reply.`
+      return err.code === "ai_draft_sent"
+        ? `${t`A reply from this AI draft was already sent.`} ${kept}`
+        : `${t`This AI draft was discarded or replaced.`} ${kept}`
     }
     if (err.code === "saved_file_gone")
       return t`A saved file no longer exists. Remove it, then insert the reply or macro again.`

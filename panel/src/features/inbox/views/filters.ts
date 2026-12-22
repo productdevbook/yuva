@@ -2,7 +2,7 @@ import type { SavedViewFilters } from "@/lib/api"
 import type { ConversationFilters } from "@/lib/keys"
 
 const FIELD = "field."
-const LISTS = new Set(["status", "kind", "channel_kind", "priority", "sla_state"])
+const LISTS = new Set(["status", "kind", "channel_kind", "priority", "sla_state", "ai_state", "ai_reason"])
 const FLAGS = new Set(["spam", "automatic", "trashed", "pinned"])
 
 export function toViewFilters(f: ConversationFilters): SavedViewFilters {

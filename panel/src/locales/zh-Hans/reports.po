@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-Hans\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, other {# 位成员超出首次回复目标}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, other {# 个产品在对话关闭时请求评分。}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, other {# 个评分}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, other {# 位成员的满意度低于目标}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} 位成员"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "共 {1} 条评论，显示 {0} 条；最新的在最上面。"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "共 {1} 条，显示 {0} 条；最新的和仍在超时的在最上面。"
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} 个团队"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} 个未处理对话已超时"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} 个超时"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} 个达标，{missedN} 个超时"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, other {# 个评分}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "已完成的 {closedN} 个中有 {ratedN} 个"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "{closedN} 个已完成的对话中有 {ratedPart} 个获得评分。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} 个即将超时"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "按 Yuva 以标价自行统计为 {total}。日期按 UTC 计算。"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> 个目标按时达成，<1>{breachedText}</1> 个超时。首次回复、后续回复和解决目标合并计算。"
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "第 90 百分位"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "对话计入当前所分配到的团队。一位成员可以属于多个团队。"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "评分计入该对话所属的产品和所分配到的成员。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "评分计入该对话所属的产品和所分配到的成员。只有产品开始请求评分之后关闭的对话才能被评分。"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "如果有成员回复过，评价计入团队，否则计入智能体。"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI 智能体"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "全部"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "全部 {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "所有团队"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by}回复得晚"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "回复得晚"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "回复得晚"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "回复得晚 {0} 个"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "自行发送的回答"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "还有什么想补充的吗？（可选）"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "文章"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "差"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "仅差评"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "差评"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "差评，低于零"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "目标耗尽前会发出警告，超时后会发出通知：发给已分配的成员，无人分配时发给其团队。"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "已违反"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "按天统计的超时目标"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "按月统计的超时目标"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "按周统计的超时目标"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "按渠道"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "按标签"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "按成员"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "按产品"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "按 SLA 策略"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "按团队"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "新增"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "渠道"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "无人介入即关闭"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "无人介入即关闭：没有成员回复，且 72 小时内未重新打开。这并不表示客户得到了帮助。最近 72 小时尚未计入。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "对话已关闭"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "超出目标的对话"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "AI 智能体回答的对话"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "没有团队的对话"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "费用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "按天统计的费用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "按收件箱统计的费用"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "按用途统计的费用"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "数量"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "已删除的收件箱"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "已删除的成员"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "已删除的团队"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "丢弃的草稿"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "给团队的草稿"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "未改动即发送的草稿"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "编辑后发送的草稿"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "每个点代表一位成员：越靠右回复越多，越靠上首次回复越晚。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "编辑"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "已完成"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "首次回复"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "首次回复 {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "首次回复计入发送它的成员；解决计入关闭对话的成员；满意度和 SLA 计入所分配的成员。总数还包括未写给任何成员的部分。"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "首次回复(中位数)"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "良好"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "好评和差评"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "仅好评"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "好评，高于零"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "分组依据"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "已移交给团队"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "移交原因"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "我们做得怎么样？"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "计算方式"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "询问方式"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "在产品中"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "在此时段"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "在此时段团队回复了 <0>{replies}</0> 次，完成了 <1>{closed}</1> 个对话。"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "它在{offNames}中已关闭；那里不会收到评分。"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "标签"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "加载和首次回复"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "加载更多"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "成员中最低"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "标记为错误"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "中位数"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "成员"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "成员"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "低于目标的成员"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "已达成"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "达标和超时"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "达标率"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "名称"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "后续回复"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "后续回复 {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "此时段内没有对话超出目标。"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "这里没有对话。"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "此期间没有评价"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "此时段没有响应时间目标"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "无主题"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "此时段没有衡量任何目标。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "无团队"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "此时段没有任何团队有活动。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "此期间没有人回复或关闭任何会话。"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "此期间没有人留下带评分的评论。"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "此时段没有人评价对话。"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "移交后的备注"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "智能体所知的内容无法回答这些问题。无论选择哪个期间，它们现在仍在团队手中。"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "此时段没有完成或评价的内容。"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "此期间没有测量到任何数据。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "通知设置"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "通知"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "在 <0>{rated}</0> 个评分中，<1>{goodPart}</1> 为好评，<2>{badN}</2> 为差评。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "关"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "这里只统计适用 SLA 策略的对话。"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "在收件箱中打开"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "联系人会在会话关闭时用大拇指评价。试试更长的时间段。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "策略"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "上一时段"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "上一时段 {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "产品"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "没有答案的问题"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "已评分"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "评分"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "按天统计的评分"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "按月统计的评分"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "按周统计的评分"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "读取文件"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "原因"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "已回复"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "回复"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "解决"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "解决 {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "解决用时"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "此刻"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "满意"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "满意，此时段"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "已保存的问题"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "搜索评论和联系人"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "搜索主题或联系人"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "设置"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "占比"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "显示"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "显示全部"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "以图表显示"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "以表格显示"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "显示更少"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "显示最近 30 天"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA 已达成 / 已违反"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA 策略"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "仍然超时"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "仍然超时 {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "目标"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "目标 {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "目标"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "目标来自设置中的 SLA 策略。请尝试更长的时段或其他筛选条件。"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "目标按收件箱的工作时间计算。对话处于待处理或已推迟时计时暂停，重新开启后从剩余时间继续。"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "按时达成的目标"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "团队"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "团队表现"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "团队"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "密钥测试"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "文本"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "AI 智能体在此期间没有任何活动"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI 智能体只在支持收件箱中工作"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "适用匹配某个对话的第一个启用的策略；已达标或已超时的目标之后不会改变。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "首次回复中位数为 <0>{median}</0>，目标为 {target}。"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "首次回复中位数为 <0>{median}</0>。"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "最新的和仍在超时的在最上面。"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "最新的在最上面。"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "占比为好评数占全部评分数的比例。"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "此时段"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "试一试"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "访客"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "人们写了什么"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "客户看到的内容"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "对话关闭时，客户可以点赞或点踩并留下评论。邮件客户会收到一封带两个链接的简短邮件。"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "目标超时的位置"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "整个团队"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "撰写缺少的答案"

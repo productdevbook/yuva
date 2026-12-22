@@ -212,7 +212,8 @@
         "message",
         "message-scroller",
         "spinner",
-        "https://useyuva.com/r/use-yuva-chat.json"
+        "https://useyuva.com/r/use-yuva-chat.json",
+        "https://useyuva.com/r/yuva-chat-ai.json"
       ],
       "files": [
         {
@@ -237,7 +238,8 @@
         "input-group",
         "kbd",
         "label",
-        "https://useyuva.com/r/use-yuva-chat.json"
+        "https://useyuva.com/r/use-yuva-chat.json",
+        "https://useyuva.com/r/yuva-chat-ai.json"
       ],
       "files": [
         {
@@ -246,6 +248,23 @@
         },
         {
           "path": "registry/yuva/components/yuva-chat-details.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "yuva-chat-ai",
+      "type": "registry:component",
+      "title": "Yuva chat AI agent",
+      "description": "The AI label beside an agent's name, the line or consent card before the first message with a link to the privacy page, and a Talk to a person button while the AI agent answers.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://useyuva.com/r/use-yuva-chat.json"
+      ],
+      "files": [
+        {
+          "path": "registry/yuva/components/yuva-chat-ai.tsx",
           "type": "registry:component"
         }
       ]

@@ -90,6 +90,7 @@ export function usePlaces(): Place[] {
         { to: "/reports/sla", label: t`Response times`, icon: ClockIcon },
         { to: "/reports/team", label: t`Team performance`, icon: UsersIcon },
         { to: "/reports/ratings", label: t`Satisfaction`, icon: ThumbsUpIcon },
+        { to: "/reports/ai", label: t`AI agent`, icon: SparklesIcon },
       ],
     },
     {

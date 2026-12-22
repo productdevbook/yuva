@@ -15,12 +15,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { articleLink, useHelpCenters } from "@/features/help/centerQueries"
 import { useConversations } from "@/features/inbox/queries"
 import { useModelOptions } from "@/features/settings/ai/AgentCards"
-import { useAi, useTryAi } from "@/features/settings/ai/queries"
-import { textLink, useAiError, useMoney, useReasonText, useStepText } from "@/features/settings/ai/text"
+import { useTryAi } from "@/features/settings/ai/queries"
+import { useAi } from "@/features/settings/ai/useAi"
+import { QuestionDialog } from "@/features/settings/ai/QuestionDialog"
+import { textLink, useAiError, useMoney, useOutcomeText, useStepText } from "@/features/settings/ai/text"
+import { useReasonText } from "@/features/settings/ai/reasons"
 import { AreaField } from "@/features/settings/inputs"
 import { Note } from "@/features/settings/Note"
 import { useDebounced } from "@/hooks/use-debounced"
-import { ApiError, type AiInbox, type AiPassage, type AiStep, type AiTry, type Inbox } from "@/lib/api"
+import {
+  ApiError,
+  type AiInbox,
+  type AiPassage,
+  type AiStep,
+  type AiTry,
+  type AiTryRequest,
+  type Inbox,
+} from "@/lib/api"
 import { usePreviewText } from "@/lib/enums"
 import { formatMs, formatShort, useLanguageName } from "@/lib/format"
 
@@ -164,8 +175,9 @@ function ToConnection() {
   )
 }
 
-function Result({ inboxId, result }: { inboxId: string; result: AiTry }) {
+function Result({ inboxId, asked, result }: { inboxId: string; asked: AiTryRequest; result: AiTry }) {
   const { t } = useLingui()
+  const [saving, setSaving] = useState(false)
   const { exact } = useMoney()
   const language = useLanguageName()
   const reasonText = useReasonText()
@@ -173,13 +185,7 @@ function Result({ inboxId, result }: { inboxId: string; result: AiTry }) {
   const { outcome, sources, steps } = result
   const handed = outcome === "hand_over"
   const total = exact(result.cost_usd)
-  const outcomes = {
-    answer: t`Answer`,
-    ask: t`Question back`,
-    greeting: t`Greeting`,
-    thanks: t`Reply to thanks`,
-    hand_over: t`Handed over to the team`,
-  }
+  const outcomes = useOutcomeText()
   const linkOf = (p: AiPassage) =>
     p.document_id
       ? textLink(inboxId, p.document_id)
@@ -192,6 +198,16 @@ function Result({ inboxId, result }: { inboxId: string; result: AiTry }) {
         title={handed ? outcomes.hand_over : <Trans>The customer reads</Trans>}
         badge={!handed && <Dot tone="good">{outcomes[outcome] ?? outcome}</Dot>}
         text={handed && reasonText(result.reason)}
+        foot={
+          <>
+            <p>
+              <Trans>Save the question to ask it again after a change.</Trans>
+            </p>
+            <Button variant="outline" size="sm" onClick={() => setSaving(true)}>
+              <Trans>Save question</Trans>
+            </Button>
+          </>
+        }
       >
         {handed && result.reason === "provider" && <ToConnection />}
         {result.text && (
@@ -225,6 +241,16 @@ function Result({ inboxId, result }: { inboxId: string; result: AiTry }) {
           ]}
         />
       </Card>
+      {saving && (
+        <QuestionDialog
+          inboxId={inboxId}
+          origin={asked.conversation_id ? { conversationId: asked.conversation_id } : undefined}
+          question={asked.question}
+          expect={handed ? "hand_over" : "answer"}
+          locale={result.language}
+          onClose={() => setSaving(false)}
+        />
+      )}
       {sources.length > 0 && (
         <Card
           title={<Trans>Passages used</Trans>}
@@ -342,7 +368,9 @@ export function TryIt({ inbox, agent }: { inbox: Inbox; agent: AiInbox }) {
           {error instanceof ApiError && error.code === "ai_paused" && <ToConnection />}
         </Card>
       </form>
-      {run.data && !run.isPending && <Result inboxId={inbox.id} result={run.data} />}
+      {run.data && run.variables && !run.isPending && (
+        <Result inboxId={inbox.id} asked={run.variables} result={run.data} />
+      )}
     </CardStack>
   )
 }

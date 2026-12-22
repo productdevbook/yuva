@@ -126,6 +126,10 @@ msgstr "Adding the words readers use to an article’s search words helps too."
 msgid "Address"
 msgstr "Address"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI agent"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Create help center"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Customers find it on the public page, in the widget and in your app once it is published."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Customers may be told what it says, without a link to it."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Customers may be told what it says."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Customers will no longer see this article."
@@ -379,6 +391,10 @@ msgstr "Description"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Differences"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Do not use"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Every translation, its revisions and its counters are deleted."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Everyone"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Everyone who writes to you may be told what this article says."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Only {0} of readers found it helpful. Readers wrote to you right after r
 msgid "Only for your team?"
 msgstr "Only for your team?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Only members who may publish can change this."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Only teammates who see this inbox read it. It cannot be sent to a customer."
@@ -1003,6 +1027,14 @@ msgstr "Team"
 msgid "Team only"
 msgstr "Team only"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Tell customers"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "The agent does not know this article."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "The draft is the same as the published copy."
@@ -1088,6 +1120,14 @@ msgstr "Untitled"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Updated"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Use"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Used only in drafts that a member reads first."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

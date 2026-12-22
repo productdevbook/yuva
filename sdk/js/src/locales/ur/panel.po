@@ -35,6 +35,10 @@ msgstr "{name} گفتگو میں شامل ہو گئے"
 msgid "A bug, an idea, a thank-you"
 msgstr "ایک بگ، ایک خیال، ایک شکریہ"
 
+#: src/panel/ai.ts
+msgid "AI"
+msgstr "AI"
+
 #: src/panel/chat.ts
 #: src/panel/home.ts
 msgid "All conversations"
@@ -44,9 +48,17 @@ msgstr "تمام گفتگوئیں"
 msgid "All systems operational"
 msgstr "تمام سسٹم کام کر رہے ہیں"
 
+#: src/panel/ai.ts
+msgid "An AI agent answers first."
+msgstr "پہلے ایک AI ایجنٹ جواب دیتا ہے۔"
+
 #: src/panel/chat.ts
 msgid "Anything you'd like to add? (optional)"
 msgstr "کچھ شامل کرنا چاہتے ہیں؟ (اختیاری)"
+
+#: src/panel/ai.ts
+msgid "Ask the AI agent"
+msgstr "AI ایجنٹ سے پوچھیں"
 
 #: src/panel/chat.ts
 msgid "Attach files"
@@ -213,6 +225,10 @@ msgid "How did we do?"
 msgstr "ہم نے کیسا کام کیا؟"
 
 #: src/panel/chat.ts
+msgid "I'd like to talk to a person."
+msgstr "مجھے کسی شخص سے بات کرنی ہے۔"
+
+#: src/panel/chat.ts
 msgid "Identified"
 msgstr "وجہ کی نشاندہی ہو گئی"
 
@@ -303,6 +319,10 @@ msgstr "جزوی رکاوٹ"
 #: src/panel/home.ts
 msgid "Powered by {brand}"
 msgstr "{brand} کی فراہم کردہ"
+
+#: src/panel/ai.ts
+msgid "Privacy policy"
+msgstr "رازداری کی پالیسی"
 
 #: src/panel/chat.ts
 msgid "Reconnecting…"
@@ -400,6 +420,11 @@ msgstr "اسٹیٹس"
 #: src/panel/chat.ts
 msgid "Take a screenshot"
 msgstr "اسکرین شاٹ لیں"
+
+#: src/panel/ai.ts
+#: src/panel/chat.ts
+msgid "Talk to a person"
+msgstr "کسی شخص سے بات کریں"
 
 #: src/panel/home.ts
 msgid "Talk to us"

@@ -8,6 +8,7 @@ import { LinkButton } from "@/components/LinkButton"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useContact } from "@/features/contact/queries"
 import { useConversationActions } from "@/features/conversation/actions"
+import { AiBar } from "@/features/conversation/ai/AiBar"
 import { useAiDrafts } from "@/features/conversation/ai/useAiDrafts"
 import { Collision } from "@/features/conversation/Collision"
 import { useComposer, type Composer } from "@/features/conversation/composer/handle"
@@ -65,6 +66,9 @@ const PersonTagsDialog = lazy(() =>
 )
 const TranscriptDialog = lazy(() =>
   import("@/features/conversation/TranscriptDialog").then((m) => ({ default: m.TranscriptDialog }))
+)
+const QuestionDialog = lazy(() =>
+  import("@/features/settings/ai/QuestionDialog").then((m) => ({ default: m.QuestionDialog }))
 )
 const LinkDialog = lazy(() => import("@/features/linking/LinkDialog").then((m) => ({ default: m.LinkDialog })))
 
@@ -221,6 +225,7 @@ function Loaded({
             />
             {editable && (
               <footer className="mt-6 flex flex-col gap-2 border-t pt-6 max-sm:sticky max-sm:bottom-(--tab-inset) max-sm:z-10 max-sm:-mx-4 max-sm:mt-4 max-sm:max-h-[65svh] max-sm:overflow-y-auto max-sm:bg-background max-sm:px-4 max-sm:pt-3 max-sm:pb-[max(0px,calc(env(safe-area-inset-bottom)-var(--tab-inset)))]">
+                <AiBar items={thread.items} />
                 <Collision colleagues={colleagues} />
                 <ReplyBar composer={composer} thread={thread} ctx={ctx} fallback={fallback} />
               </footer>
@@ -242,6 +247,14 @@ function Loaded({
         {open === "print" && <PrintDialog title={title} thread={thread} ctx={ctx} onClose={() => setOpen(null)} />}
         {open === "tags" && <PersonTagsDialog contactId={c.contact_id} onClose={() => setOpen(null)} />}
         {open === "transcript" && <TranscriptDialog c={c} onClose={() => setOpen(null)} />}
+        {ai.saving && (
+          <QuestionDialog
+            inboxId={c.inbox_id}
+            origin={{ conversationId: c.id, run: { id: ai.saving.id, messageId: ai.saving.message_id } }}
+            locale={ai.saving.language}
+            onClose={() => ai.setSaving(null)}
+          />
+        )}
         {splitting && <SplitDialog c={c} m={splitting} onClose={() => setOpen(null)} />}
         {leaving && <UnsubscribeDialog m={leaving} ctx={ctx} onClose={() => setOpen(null)} />}
         {open && typeof open === "object" && "forward" in open && (

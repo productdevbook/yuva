@@ -45,6 +45,7 @@ virgülle ayrılır. Boolean değerler `true`/`false`, `1`/`0` ve `t`/`f` kabul 
 | `YUVA_MCP` | `on` | `off`, MCP uç noktası `/mcp`'yi kapatır (`404` döner). OAuth açık kalır. |
 | `YUVA_PANEL` | `on` | `off`, panelin ve OAuth onay sayfasının sunulmasını durdurur; API anahtarları çalışmaya devam eder. |
 | `YUVA_MEMBER_APPS` | `on` | Üyeler Yuva'nın kendi iOS ve Android uygulamalarıyla giriş yapabilir; başka bir ayar gerekmez. Telefondaki başka bir uygulama kendini Yuva'nınki gibi gösterebileceği için onay sayfası hangi cihazın istediğini gösterir ve yalnızca az önce başlattığınız bir girişe devam etmeniz için uyarır. `off`: giriş yapamazlar, önceden giriş yapmış olanlar `403 member_apps_disabled` alır. Onayı panel istediği için panel de açık olmalıdır. Bkz. [Üye uygulamaları](headless.md#üye-uygulamaları). |
+| `YUVA_PUSH_RELAY` | `https://push.useyuva.com` | Yuva'nın iOS ve Android uygulamalarının bildirimlerini Apple ve Google'a ileten aktarıcı. Bildirim metni bu sunucudan çıkmadan önce yalnızca o cihaz için şifrelenir; aktarıcı cihazın push token'ını ve uygulamayı görür, metni asla görmez. Bir üye uygulaması cihazını kaydedene ve gönderilecek bir bildirim olana kadar hiçbir yere bağlanılmaz. Bir `https` URL'si başka bir aktarıcı kullanır; özel bir adres yalnızca `YUVA_WEBHOOK_ALLOW_PRIVATE=true` ile kabul edilir. `off`: uygulamalara push gitmez. [Web Push](#web-push) anahtarları olmadan da çalışır. |
 | `YUVA_PANEL_ANALYTICS_KEY` | boş | Bu sunucuda, alan adı panelinki olan bir [Analitik](analytics.md) web sitesinin herkese açık anahtarı (`yuva_ak_…`). Panel kendi ekranlarını orada sayar; kayıt kimlikleri `:id` olarak gider (`/conversations/:id`), hiçbir konuşma ya da kişi kimliği gönderilmez. |
 | `YUVA_OAUTH_FIRST_PARTY_CLIENTS` | atanmamış | Yuva'nın yerleşik gelen iOS ve Android uygulamalarının yanında, kendi üye uygulamalarınız olan OAuth `client_id`'leri; virgül ya da boşlukla ayrılır (meta veri belgesiyle kaydolan uygulamalar için `https` adresi). Yalnızca üye uygulamaları tüm API'yi isteyebilir ve [Botlar gönderebilir](headless.md#botlar-gönderebilir) ne derse desin üye olarak gönderebilir; diğer her istemci bir asistandır. Tam eşleşir. Atanmamışsa yalnızca yerleşik uygulamalar üye uygulamasıdır. |
 | `YUVA_WIDGET` | `on` | `off`, `/yuva.js`, `/yuva-chat.js`, `/yuva-docs.js` ve `/yuva-analytics.js` dosyalarının sunulmasını durdurur; `/client/v1` kalır. |
@@ -262,7 +263,7 @@ Komutlar, [Operatör komutları](operations.md#operatör-komutları) bölümünd
 |---|---|---|
 | `YUVA_AI` | `on` | `off` yapay zekâ temsilcisini kaldırır: uç noktaları `404` verir, Claude'a ya da OpenAI'ye hiçbir şey gönderilmez. Açıkken de bir çalışma alanı kendi anahtarını bağlayana kadar bir şey yapmaz. |
 | `YUVA_AI_STUB` | `false` | Claude ve OpenAI yerine yerleşik sabit yanıtları koyar; yapay zekâ temsilcisi anahtarsız ve ücretsiz denenebilir. Yalnızca geliştirme ve CI için; `YUVA_SIGNUP=open` ile birlikte açıksa sunucu başlamaz. |
-| `YUVA_AI_MAX_DOCUMENTS` | `YUVA_SIGNUP=open` ise `50`, değilse `200` | Bir gelen kutusunun yapay zekâ temsilcisi için yardım merkezi dışında en fazla kaç metin eklenebileceği. Aşılırsa eklemek `422 hosted_limit` verir. |
+| `YUVA_AI_MAX_DOCUMENTS` | `YUVA_SIGNUP=open` ise `50`, değilse `200` | Bir gelen kutusunun yapay zekâ temsilcisi için yardım merkezi dışında en fazla kaç metin ve dosya eklenebileceği. Aşılırsa eklemek `422 hosted_limit` verir. |
 
 ## Slack
 
@@ -278,6 +279,21 @@ Komutlar, [Operatör komutları](operations.md#operatör-komutları) bölümünd
 | `YUVA_VAPID_PUBLIC_KEY` | atanmamış | VAPID genel anahtarı. İki anahtarı birlikte atayın ya da hiçbirini; `yuva vapid-keys` bir çift üretir. |
 | `YUVA_VAPID_PRIVATE_KEY` | atanmamış | VAPID özel anahtarı. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + `YUVA_SMTP_FROM` adresi, yoksa `https` ise `YUVA_PUBLIC_URL` | Push servisleri için iletişim adresi: `mailto:…` ya da `https://…`. |
+
+## Push aktarıcısı
+
+Yalnızca `yuva push-relay` okur; yukarıdaki değişkenlerden sadece `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` ve `YUVA_TRUSTED_PROXIES` onun için de geçerlidir. Bkz.
+[Aktarıcı çalıştırma](member-apps.md#aktarıcı-çalıştırma).
+
+| Değişken | Varsayılan | Anlamı |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | zorunlu | En az 32 rastgele karakter (`openssl rand -base64 32`). Aktarıcının sunuculara verdiği anahtarları imzalar; değiştirmek onları geçersiz kılar. |
+| `YUVA_RELAY_BLOCKED` | atanmamış | Bildirimleri `403 server_blocked` ile reddedilen sunucu kimlikleri, virgülle ayrılır. |
+| `YUVA_RELAY_APNS_KEY` | atanmamış | APNs anahtar dosyasının (`.p8`) metni. Dört APNs değişkenini birlikte atayın ya da hiçbirini; aktarıcı APNs, FCM ya da ikisini gerektirir. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | atanmamış | Anahtarın kimliği ve Apple ekip kimliğiniz, her biri 10 karakter. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | atanmamış | iOS uygulamasının paket kimliği. Başka bir iOS uygulamasına bildirim reddedilir. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | atanmamış | Android uygulamasının Firebase projesindeki bir hizmet hesabının JSON anahtar dosyasının metni. |
 
 ## Dağıtık izleme
 

@@ -44,13 +44,15 @@ type AISettings struct {
 var aiOperations = map[string]bool{
 	"GetAi": true, "UpdateAi": true, "SetAiConnection": true, "DeleteAiConnection": true, "TestAiConnection": true,
 	"GetInboxAi": true, "UpdateInboxAi": true, "ListAiDocuments": true, "CreateAiDocument": true, "GetAiDocument": true,
-	"UpdateAiDocument": true, "DeleteAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
+	"UpdateAiDocument": true, "DeleteAiDocument": true, "DownloadAiDocumentFile": true, "ReplaceAiDocumentFile": true,
+	"RetryAiDocument": true, "ConfirmAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
 	"SetChannelAi": true, "RequestAiDraft": true, "ListAiRuns": true, "SetAiRunVerdict": true,
 	"ListAiQuestions": true, "CreateAiQuestion": true, "GetAiQuestion": true, "UpdateAiQuestion": true, "DeleteAiQuestion": true,
-	"GetAiQuestionRun": true, "RunAiQuestions": true,
+	"GetAiQuestionRun": true, "RunAiQuestions": true, "GetAiReport": true,
 }
 
 var (
+	errAIModeChanged  = problem(http.StatusConflict, "ai_mode_changed", "somebody changed what the AI does in this channel; look at it again")
 	errAINotConnected = problem(http.StatusConflict, "ai_not_connected", "connect Claude or OpenAI first")
 	errAINoCredit     = problem(http.StatusBadRequest, "ai_no_credit", "the key works but the account has no credit or reached its spend limit")
 	errAIProvider     = problem(http.StatusBadGateway, "ai_provider_error", "the provider did not answer; try again")
@@ -85,7 +87,10 @@ func (s *Server) aiBody(ctx context.Context, p principal) (oas.Ai, error) {
 			if err != nil {
 				return out, err
 			}
-			model := oas.AiModel{Choice: oas.AiModelChoice(choice), Id: m.ID}
+			model := oas.AiModel{
+				Choice: oas.AiModelChoice(choice), Id: m.ID,
+				PassedLanguages: append([]oas.LanguageTag{}, m.PassedLanguages...), FailedLanguages: append([]oas.LanguageTag{}, m.FailedLanguages...),
+			}
 			if managing {
 				model.Prices = aiPrices(m.Prices)
 			}
@@ -174,6 +179,7 @@ func (s *Server) UpdateAi(ctx context.Context, req oas.UpdateAiRequestObject) (o
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.UpdateAi200JSONResponse(out), nil
 }
 
@@ -314,6 +320,7 @@ func (s *Server) SetAiConnection(ctx context.Context, req oas.SetAiConnectionReq
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.SetAiConnection200JSONResponse(out), nil
 }
 
@@ -339,6 +346,7 @@ func (s *Server) DeleteAiConnection(ctx context.Context, _ oas.DeleteAiConnectio
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.DeleteAiConnection204Response{}, nil
 }
 
@@ -357,6 +365,7 @@ func (s *Server) TestAiConnection(ctx context.Context, _ oas.TestAiConnectionReq
 	if err != nil {
 		return nil, err
 	}
+	s.presenceHint(ctx, p.workspaceID)
 	return oas.TestAiConnection200JSONResponse(out), nil
 }
 

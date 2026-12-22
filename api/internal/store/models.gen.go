@@ -66,19 +66,38 @@ type AiContext struct {
 }
 
 type AiDocument struct {
-	ID                uuid.UUID
-	WorkspaceID       uuid.UUID
-	InboxID           uuid.UUID
-	Title             string
-	Locale            string
-	Kind              string
-	Audience          string
-	Body              string
-	State             string
-	CreatedByMemberID *uuid.UUID
-	CreatedAt         time.Time
-	UpdatedAt         time.Time
-	StorageKey        *string
+	ID                 uuid.UUID
+	WorkspaceID        uuid.UUID
+	InboxID            uuid.UUID
+	Title              string
+	Locale             string
+	Kind               string
+	Audience           string
+	Body               string
+	State              string
+	CreatedByMemberID  *uuid.UUID
+	CreatedAt          time.Time
+	UpdatedAt          time.Time
+	StorageKey         *string
+	Filename           *string
+	SizeBytes          *int64
+	Pages              *int32
+	Error              *string
+	CostMicros         int64
+	CostLimitMicros    int64
+	ReadID             *uuid.UUID
+	ReviewedAt         *time.Time
+	ReviewedByMemberID *uuid.UUID
+}
+
+type AiDocumentPart struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	DocumentID  uuid.UUID
+	FirstPage   int32
+	Pages       int32
+	Attempts    int32
+	Body        *string
 }
 
 type AiInbox struct {
@@ -185,6 +204,7 @@ type AiRun struct {
 	Verdict             *string
 	VerdictByMemberID   *uuid.UUID
 	CreatedAt           time.Time
+	DraftDiscardedAt    *time.Time
 }
 
 type AiUsageDaily struct {
@@ -1644,6 +1664,7 @@ type HelpArticle struct {
 	CreatedAt         time.Time
 	UpdatedAt         time.Time
 	Visibility        string
+	AiUse             string
 }
 
 type HelpArticleDaily struct {
@@ -2152,6 +2173,24 @@ type MemberAddress struct {
 	CreatedAt     time.Time
 }
 
+type MemberDevice struct {
+	ID            uuid.UUID
+	WorkspaceID   uuid.UUID
+	MemberID      uuid.UUID
+	GrantID       uuid.UUID
+	Platform      string
+	Environment   string
+	Token         string
+	AppID         string
+	Key           []byte
+	Name          string
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
+	LastSuccessAt *time.Time
+	LastFailureAt *time.Time
+	LastError     *string
+}
+
 type MemberFeed struct {
 	ID               uuid.UUID
 	WorkspaceID      uuid.UUID
@@ -2265,6 +2304,8 @@ type Message struct {
 	FailureNotified    bool
 	AuthorAi           bool
 	AiDraft            bool
+	History            bool
+	AiDraftID          *uuid.UUID
 }
 
 type MessageEmail struct {
@@ -2660,6 +2701,13 @@ type PushDevice struct {
 	AppID       string
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
+}
+
+type PushRelayKey struct {
+	RelayUrl  string
+	ServerID  string
+	Key       []byte
+	CreatedAt time.Time
 }
 
 type PushSubscription struct {

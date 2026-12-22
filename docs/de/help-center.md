@@ -117,6 +117,14 @@ und kann nur sie zeigen. Per API senden Sie `visibility` beim Anlegen des Artike
   jede Änderung als `help.article_visibility_changed` mit `from` und `to` fest.
 - **Ihre eigene Website.** `GET /articles` und `GET /search` unter `/v1/help-centers/{centerId}` liefern
   Mitgliedern und API-Schlüsseln beide Arten. Eine darauf gebaute Website fragt mit `visibility=public`.
+- **Der KI-Agent.** Hat der Posteingang einen KI-Agenten, nutzt dieser einen veröffentlichten internen Artikel nur für
+  Entwürfe, die zuerst ein Mitglied liest; der Entwurf sagt, dass er Inhalte nur für das Team nutzt. Im
+  Panel steht die Wahl in den Details des Artikels unter „KI-Agent“: „Verwenden“, „Nicht verwenden“ und, bei einem
+  internen Artikel, „Kunden sagen“. Über die API: Mit `PATCH` und
+  `{"ai_use": "answers"}` darf der Agent auch Kunden sagen, was im Artikel steht, nie mit einem Link darauf; mit
+  `{"ai_use": "never"}` nutzt er einen Artikel gar nicht, ob öffentlich oder intern. Dafür braucht es auch bei einem
+  Entwurf das Recht zu veröffentlichen; ein Assistent oder OAuth-Token kann es nicht. Ein Artikel, der intern
+  wird, verliert die Markierung `answers`. Das Audit-Log hält `help.article_ai_use_changed` fest.
 - **Bilder** eines internen Artikels haben Adressen, die niemand erraten kann; wer die Adresse hat, kann das
   Bild aber öffnen.
 
@@ -288,9 +296,13 @@ wird nur gelesen.
 - **Was unterwegs geschieht.** Artikel-HTML wird Markdown. Bilder werden geladen, als Bilder des
   Centers gespeichert und umgeschrieben; ein nicht ladbares bleibt ein Link. Links zwischen
   importierten Artikeln zeigen auf die neuen Seiten.
+- **Eingeschränkte Artikel.** Ein Zendesk-Artikel, den nur ein Benutzersegment lesen darf, und ein
+  Artikel einer privaten Help-Scout-Docs-Sammlung werden als [interne Artikel](#interne-artikel)
+  angelegt, sodass das Veröffentlichen aller Entwürfe sie nicht ins Web stellt. Der Import zählt sie.
 - **Erneut ausführen.** Ein früher importierter Artikel aktualisiert seinen Entwurf und wird nie
   verdoppelt. Ein Entwurf, den Sie seitdem in Yuva bearbeitet haben, bleibt erhalten, außer Sie
-  wählen Überschreiben.
+  wählen Überschreiben. Wer einen Artikel lesen kann, bleibt so, wie Sie es eingestellt haben, auch wenn
+  sich die Quelle später ändert.
 - **Weiterleitungen.** Der Import listet jede alte URL mit der neuen (als CSV herunterladbar). Die
   Weiterleitung unter der alten Adresse einzurichten ist Ihre Sache; die neue URL antwortet `404`,
   bis Sie den Artikel veröffentlichen. Interne Artikel fehlen in der Liste.

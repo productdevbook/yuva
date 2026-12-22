@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# seznam} few {# seznamy} many {# seznamu} other {# sez
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-mail} few {# e-maily} many {# e-mailu} other {# e-mailů}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# člen překročil cíl první odpovědi} few {# členové překročili cíl první odpovědi} many {# člena překročilo cíl první odpovědi} other {# členů překročilo cíl první odpovědi}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# bod} few {# body} many {# bodu} other {# bodů}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# příspěvek} few {# příspěvky} many {# příspěvku} other {# příspěvků}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# produkt žádá o hodnocení po uzavření konverzace.} few {# produkty žádají o hodnocení po uzavření konverzace.} many {# produktu žádá o hodnocení po uzavření konverzace.} other {# produktů žádá o hodnocení po uzavření konverzace.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# produkt} few {# produkty} many {# produktu} other {# produktů}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# hodnocení} few {# hodnocení} many {# hodnocení} other {# hodnocení}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Čtenáři hledali # téma bez článku} few {Čtenář
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {příjemce} few {příjemci} many {příjemce} other {příjemců}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Spokojenost pod cílem u # člena} few {Spokojenost pod cílem u # členů} many {Spokojenost pod cílem u # člena} other {Spokojenost pod cílem u # členů}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -410,6 +390,11 @@ msgstr "{0, plural, one {Zobrazit # produkt} few {Zobrazit všechny # produkty} 
 #: src/features/overview/HealthNote.tsx
 msgid "{0, plural, one {Someone has waited # day for a reply} other {Someone has waited # days for a reply}}"
 msgstr "{0, plural, one {Někdo čeká na odpověď # den} few {Někdo čeká na odpověď # dny} many {Někdo čeká na odpověď # dne} other {Někdo čeká na odpověď # dní}}"
+
+#. placeholder {0}: plan.questions
+#: src/features/settings/ai/Questions.tsx
+msgid "{0, plural, one {The agent answers # question again. Nothing is sent to customers.} other {The agent answers # questions again. Nothing is sent to customers.}}"
+msgstr "{0, plural, one {Agent znovu odpoví na # otázku. Zákazníkům se nic neposílá.} few {Agent znovu odpoví na # otázky. Zákazníkům se nic neposílá.} many {Agent znovu odpoví na # otázky. Zákazníkům se nic neposílá.} other {Agent znovu odpoví na # otázek. Zákazníkům se nic neposílá.}}"
 
 #. placeholder {0}: text.role[m.role]
 #: src/features/settings/team/MemberPage.tsx
@@ -472,11 +457,6 @@ msgstr "{0} není e-mailová adresa"
 msgid "{0} left in the last {days} days"
 msgstr "Za posledních {days} dní se odhlásilo: {0}"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} členů"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -497,18 +477,6 @@ msgstr "{0} není v týmu"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} není otevřeno pro tento tým"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} z {1} komentářů; nejnovější nahoře."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} z {1}; nejnovější a ty, které se stále zpožďují, jsou nahoře."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -561,11 +529,6 @@ msgstr "{0} hlásí problém"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} nastavení"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} týmů"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -636,6 +599,10 @@ msgstr "{author} jménem {ownerName}"
 msgid "{author}, sent by {by}"
 msgstr "{author}, odeslal(a) {by}"
 
+#: src/features/settings/ai/AgentCards.tsx
+msgid "{average} for 1,000 conversations, measured over {answers} answers here"
+msgstr "{average} za 1 000 konverzací, změřeno na zdejších odpovědích ({answers})"
+
 #: src/features/settings/team/TeamsPage.tsx
 msgid "{bareAgents, plural, one {# agent is in no team and sees no inbox.} other {# agents are in no team and see no inbox.}}"
 msgstr "{bareAgents, plural, one {# agent není v žádném týmu a nevidí žádnou schránku.} few {# agenti nejsou v žádném týmu a nevidí žádnou schránku.} many {# agenta není v žádném týmu a nevidí žádnou schránku.} other {# agentů není v žádném týmu a nevidí žádnou schránku.}}"
@@ -652,17 +619,9 @@ msgstr "{blocks, plural, one {# k opravě} few {# k opravě} many {# k opravě} 
 msgid "{breached} breached"
 msgstr "{breached} porušeno"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} otevřených konverzací překročilo svůj čas"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} vás pozval jako {role}. Pozvánka platí do {until}; připojením se {workspace} přidá k vašim pracovním prostorům."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} přes"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -781,6 +740,10 @@ msgstr "{count, plural, one {# person} other {# people}} who signed in before wo
 #: src/features/overview/OverviewPage.tsx
 msgid "{count, plural, one {# product} other {# products}}"
 msgstr "{count, plural, one {# produkt} few {# produkty} many {# produktu} other {# produktů}}"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "{count, plural, one {# question is still to be answered.} other {# questions are still to be answered.}}"
+msgstr "{count, plural, one {# otázka ještě čeká na odpověď.} few {# otázky ještě čekají na odpověď.} many {# otázky ještě čeká na odpověď.} other {# otázek ještě čeká na odpověď.}}"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "{count, plural, one {It goes to # recipient.} other {It goes to # recipients.}}"
@@ -1099,10 +1062,6 @@ msgstr "{mailed, plural, one {# událost přichází také e-mailem.} few {# ud�
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} vás pozval do {workspace} v Yuva jako {roleName}. Pro přijetí se přihlaste touto e-mailovou adresou."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} splněno, {missedN} porušeno"
-
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
 msgstr "{mine} z nich od vás."
@@ -1310,6 +1269,10 @@ msgstr "{n} čeká na zákazníka"
 #: src/features/conversation/composer/SavedFileChips.tsx
 msgid "{name} · no longer exists"
 msgstr "{name} · už neexistuje"
+
+#: src/features/conversation/ai/AiFacts.tsx
+msgid "{name} already sent a reply from this AI draft."
+msgstr "{name} už z tohoto konceptu AI odpověď odeslal(a)."
 
 #: src/features/settings/products/HoursTab.tsx
 msgid "{name} always counts as open; the chat window never says you are away."
@@ -1698,18 +1661,6 @@ msgstr "{rate} zpráv za sekundu"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} zpráv za sekundu · jedna každých {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# hodnocení} few {# hodnocení} many {# hodnocení} other {# hodnocení}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} z {closedN} dokončených"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} z {closedN} dokončených konverzací bylo hodnoceno."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1803,10 +1754,6 @@ msgstr "{size, plural, one {# osoba} few {# osoby} many {# osoby} other {# osob}
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · vyberte jiný soubor"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} blízko termínu"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2016,10 +1963,6 @@ msgstr "<0>{host}</0> není mezi povolenými weby; chat tam nemůže zahajovat k
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> importováno · {already} už v Yuva · <1>{skipped} přeskočeno</1> · <2>{failed} selhalo</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> cílů bylo splněno včas a <1>{breachedText}</1> bylo porušeno. Cíle první odpovědi, další odpovědi a vyřešení se počítají dohromady."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> se zeptal(a) dne {date} na stránce {page}"
@@ -2141,7 +2084,6 @@ msgid "90 days"
 msgstr "90 dní"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. percentil"
 
@@ -2266,10 +2208,6 @@ msgstr "Konverzaci nelze zavřít, dokud toto pole nemá hodnotu. Spam je vyňat
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Konverzace se změnila"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Konverzace se počítá týmu, kterému je právě přiřazena. Člen může být ve více týmech."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2542,6 +2480,10 @@ msgstr "Zpráva byla přidána"
 msgid "A message was removed from a thread"
 msgstr "Zpráva byla odebrána z konverzace"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Model může špatně přečíst cenu, datum nebo telefonní číslo. Dokud někdo text nezkontroluje, používá se jen v konceptech."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Monitor si problému všimne dřív než vaši zákazníci a stránku za vás změní."
@@ -2582,6 +2524,10 @@ msgstr "K dispozici je nová verze aplikace s nejnovějšími vylepšeními a op
 msgid "A new version of Yuva is ready."
 msgstr "Je připravena nová verze Yuvy."
 
+#: src/features/settings/ai/text.ts
+msgid "A newer run answered this question. Look at the new answer first."
+msgstr "Na tuto otázku odpovědělo novější spuštění. Nejdřív se podívejte na novou odpověď."
+
 #: src/features/docs/Pages.tsx
 msgid "A page appears here with its first rating or question."
 msgstr "Stránka se tu objeví s prvním hodnocením nebo dotazem."
@@ -2609,6 +2555,10 @@ msgstr "Část vašeho produktu, na které zákazníci závisejí."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "přístupový klíč"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF může mít nejvýše 100 stran."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -2660,14 +2610,6 @@ msgstr "Byl smazán zveřejněný záznam v Novinkách"
 msgid "A question"
 msgstr "Otázka"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Hodnocení se počítá produktu konverzace a členovi, kterému byla přiřazena."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Hodnocení se počítá produktu konverzace a členovi, kterému byla přiřazena. Hodnotit lze jen konverzace uzavřené poté, co se produkt začal ptát."
-
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
 msgstr "Příspěvky čtenáře čekají na člena, dokud není schválen jeden z nich. Přihlášení uživatelé vaší aplikace publikují hned."
@@ -2691,6 +2633,10 @@ msgstr "Odpověď, kterou napíše {client}, čeká v konverzaci takto"
 #: src/features/settings/you/events.ts
 msgid "A reply could not be delivered"
 msgstr "Odpověď se nepodařilo doručit"
+
+#: src/lib/errors.ts
+msgid "A reply from this AI draft was already sent."
+msgstr "Z tohoto konceptu AI už byla odpověď odeslána."
 
 #: src/features/notifications/feedText.ts
 msgid "A reply to {contact} was not delivered"
@@ -3218,6 +3164,12 @@ msgstr "Přidat doménu"
 msgid "Add endpoint"
 msgstr "Přidat koncový bod"
 
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Přidat soubor"
+
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
 msgid "Add group"
@@ -3299,6 +3251,11 @@ msgstr "Přidat osobu"
 #: src/features/settings/products/ProductsPage.tsx
 msgid "Add product"
 msgstr "Přidat produkt"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Add question"
+msgstr "Přidat otázku"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Add ratings and questions under the documentation on your own site. They arrive here with the page they are about."
@@ -3593,15 +3550,23 @@ msgstr "Datum souhlasu"
 msgid "Ahmet Yılmaz"
 msgstr "Ahmet Yılmaz"
 
-#: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/composer/Suggestion.tsx
+#: src/features/conversation/messages/parts.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
+#: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/pages.ts
+#: src/features/settings/rules/text.ts
 msgid "AI agent"
 msgstr "AI agent"
 
@@ -3649,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3665,11 +3627,6 @@ msgstr "Vše"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Vše · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Vše {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3778,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Všechny politiky SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Všechny týmy"
 
@@ -3979,6 +3935,10 @@ msgstr "Odpovědi, poznámky a přiřazené konverzace agenta se stanou členov�
 msgid "An analytics property of the inbox raised an alert"
 msgstr "Analytická vlastnost schránky vyvolala upozornění"
 
+#: src/features/settings/ai/text.ts
+msgid "An answer"
+msgstr "Odpověď"
+
 #: src/features/account/AccountLists.tsx
 msgid "An answer was accepted in <0>{title}</0>"
 msgstr "V <0>{title}</0> byla přijata odpověď"
@@ -4045,6 +4005,10 @@ msgstr "Položka v archivu zip se rozbalí na více než 100násobek své veliko
 msgid "An exclamation mark and 1 to 20 lowercase letters."
 msgstr "Vykřičník a 1 až 20 malých písmen."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "An expected source was used."
+msgstr "Byl použit očekávaný zdroj."
+
 #: src/features/settings/connections/KeyFields.tsx
 msgid "An https image address."
 msgstr "Adresa obrázku https."
@@ -4058,8 +4022,12 @@ msgid "An import is already running in this help center."
 msgstr "V tomto centru nápovědy už import běží."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Schránka může mít nejvýše {most} textů."
+msgid "An inbox can have at most {most} saved questions. Delete one first."
+msgstr "Schránka může mít nejvýše {most} uložených otázek. Nejdřív jednu smažte."
+
+#: src/features/settings/ai/text.ts
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Schránka může mít nejvýše {most} textů a souborů."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -4285,7 +4253,7 @@ msgstr "Jiný pracovní prostor již ověřil adresu {name}"
 msgid "Another workspace proved this address later"
 msgstr "Jiný pracovní prostor tuto adresu ověřil později"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Answer"
 msgstr "Odpověď"
 
@@ -4296,6 +4264,12 @@ msgstr "Odpověď (volitelné)"
 #: src/features/discussions/Thread.tsx
 msgid "Answer cleared"
 msgstr "Odpověď vymazána"
+
+#: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Answer in other languages too"
+msgstr "Odpovídat i v jiných jazycích"
 
 #: src/features/docs/DocsPage.tsx
 msgid "Answer readers where they get stuck"
@@ -4317,23 +4291,6 @@ msgstr "Odpovězte na svou adresu podpory"
 #: src/features/discussions/DiscussionState.tsx
 msgid "Answered"
 msgstr "Zodpovězeno"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "odpověděl(a) {by} pozdě"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "odpovězeno pozdě"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Odpovězeno pozdě"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Odpovězeno pozdě {0}"
 
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
@@ -4390,10 +4347,6 @@ msgstr "Kdokoli, kdo stránku otevře, to může číst. Odeberte jména, e-mail
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Vše, co tento klíč používá, okamžitě přestane fungovat. Tuto akci nelze vrátit zpět."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Chcete ještě něco dodat? (nepovinné)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -4612,6 +4565,10 @@ msgstr "Jako vlastní konektor v claude.ai a Claude Desktop"
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "As a custom MCP server in ChatGPT on the web"
 msgstr "Jako vlastní server MCP v ChatGPT na webu"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "As expected: {right} of {all}"
+msgstr "Podle očekávání: {right} z {all}"
 
 #: src/features/broadcasts/pace.ts
 msgid "As fast as allowed"
@@ -5059,6 +5016,7 @@ msgid "Auto-reply"
 msgstr "Automatická odpověď"
 
 #: src/features/account/MemberAccount.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/status/Updates.tsx
 msgid "Automatic"
 msgstr "Automaticky"
@@ -5145,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Zpět na K vyřízení"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Špatné"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Jen špatné"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Špatná hodnocení"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Špatné, pod nulou"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5192,10 +5135,6 @@ msgstr "Pošle signál, jen když úloha uspěla."
 msgid "before {0}"
 msgstr "před {0}"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Než cíl vyprší, odejde varování, a při jeho porušení oznámení: přiřazenému členovi, nebo jeho týmu, pokud není nikdo přiřazen."
-
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Před první zprávou"
@@ -5208,7 +5147,7 @@ msgstr "Než se připojíte"
 msgid "Before you send"
 msgstr "Před odesláním"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Čte se"
 
@@ -5381,9 +5320,6 @@ msgstr "Nedoručeno: {bounced}"
 msgid "Brands"
 msgstr "Značky"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Porušeno"
@@ -5393,18 +5329,6 @@ msgstr "Porušeno"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "porušeno {0}krát, před {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Porušené cíle podle dne"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Porušené cíle podle měsíce"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Porušené cíle podle týdne"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5523,7 +5447,6 @@ msgid "by {0}"
 msgstr "od {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Podle kanálu"
 
@@ -5536,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "podle nejmenšího počtu otevřených konverzací"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Podle štítku"
 
@@ -5550,12 +5472,10 @@ msgid "By list"
 msgstr "Podle seznamu"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Podle člena"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Podle produktu"
 
@@ -5564,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "pravidlem {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Podle politiky SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Podle týmu"
 
@@ -5582,9 +5500,12 @@ msgstr "Týmem"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Přišlo"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Came out now"
+msgstr "Výsledek teď"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/OptionFields.tsx
@@ -5786,6 +5707,10 @@ msgstr "Změnit"
 msgid "Change address"
 msgstr "Změnit adresu"
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Change languages"
+msgstr "Změnit jazyky"
+
 #: src/features/broadcasts/BroadcastPage.tsx
 msgid "Change pace"
 msgstr "Změnit tempo"
@@ -5909,7 +5834,6 @@ msgstr "Změna odesílací domény vypne podepisování DKIM, dokud ho pro novou
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6034,6 +5958,11 @@ msgstr "Zkontrolovat instalaci"
 msgid "Check the records"
 msgstr "Zkontrolovat záznamy"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Zkontrolovat text"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Zkontrolujte, co v této konverzaci píše a mění. Nic se neodešle, dokud neodešlete."
@@ -6055,6 +5984,7 @@ msgid "Checkboxes always show."
 msgstr "Zaškrtávací pole se zobrazují vždy."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Zkontrolováno"
 
@@ -6276,7 +6206,7 @@ msgstr "Hodiny se mění {date}; hodiny zůstávají {start}–{end} místního 
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6606,7 +6536,10 @@ msgstr "Připojit asistenta"
 msgid "Connect Claude or OpenAI"
 msgstr "Připojit Claude nebo OpenAI"
 
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6793,10 +6726,6 @@ msgstr "Konverzace"
 msgid "Conversation actions"
 msgstr "Akce konverzace"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Konverzace uzavřena"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Pole konverzace"
@@ -6875,10 +6804,6 @@ msgstr "Smažou se i konverzace ve schránkách, které nemůžete číst."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Konverzace, do kterých po importu nikdo nepsal, se smažou. Ve zdroji {source} se nic nezmění."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Konverzace nad cílem"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Zahájené konverzace: {started}"
@@ -6894,10 +6819,6 @@ msgstr "Konverzace, které na něm začaly, si zachovají své zprávy."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Konverzace čekají nepřiřazené; jednu z nich vezme člen týmu."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Konverzace bez týmu"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -6993,6 +6914,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopírování pokračuje tam, kde skončilo, jakmile se znovu připojí."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Cena"
@@ -7000,6 +6925,10 @@ msgstr "Cena"
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Costs are estimated for three answers a conversation, from the size of this inbox’s knowledge and its language."
 msgstr "Cena je odhad pro tři odpovědi na konverzaci podle rozsahu znalostí této schránky a jejího jazyka."
+
+#: src/features/settings/ai/AgentCards.tsx
+msgid "Costs are for three answers a conversation. Without a measured average they are estimated from the size of this inbox’s knowledge and its language."
+msgstr "Cena platí pro tři odpovědi na konverzaci. Kde chybí změřený průměr, je to odhad podle rozsahu znalostí této schránky a jejího jazyka."
 
 #: src/features/conversation/messages/PlannedDraft.tsx
 msgid "Could not be sent"
@@ -7030,10 +6959,6 @@ msgstr "Tajemství se nepodařilo obnovit. Zkuste to znovu."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Klíč se nepodařilo uložit. Zkontrolujte pole a zkuste to znovu."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Počet"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7299,9 +7224,14 @@ msgstr "Zákazník"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Zákazníci"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Customers are asked to agree first."
+msgstr "Zákazníci jsou nejdřív požádáni o souhlas."
 
 #: src/features/status/MonitorPage.tsx
 msgid "Customers cannot see this yet."
@@ -7311,7 +7241,7 @@ msgstr "Zákazníci to zatím nevidí."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Zákazníci dostanou, co napíšou, aniž by to někdo předem zkontroloval."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Smí se říct zákazníkům"
 
@@ -7347,6 +7277,10 @@ msgstr "Zákazníci, jejichž jazyk není v seznamu, čtou text výše."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Zákazníci píší přes chat, aplikaci nebo e-mail; hodnocení, přidělování a SLA fungují zde."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Zákazníci, po kontrole"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -7500,6 +7434,7 @@ msgstr "Zástupci"
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/migrations/useMigrationConfirms.tsx
 #: src/features/public/DeletePart.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7525,6 +7460,7 @@ msgstr "Smazat"
 msgid "Delete “{name}”?"
 msgstr "Smazat „{name}“?"
 
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Delete “{title}”?"
 msgstr "Smazat „{title}“?"
@@ -7819,6 +7755,7 @@ msgstr "Smazat vaše osobní schránky v {name}?"
 
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/PeopleBulk.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/FieldEditor.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
@@ -7887,7 +7824,6 @@ msgstr "Smazané seznamy"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Smazaný člen"
@@ -7903,10 +7839,6 @@ msgstr "Smazaná politika"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Smazaný čtenář"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Smazaný tým"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8277,6 +8209,7 @@ msgid "Down since {since}"
 msgstr "Nedostupné od {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Stáhnout"
@@ -8474,6 +8407,10 @@ msgstr "E-mail"
 msgid "E-mail address"
 msgstr "E-mailová adresa"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "E-mail addresses, card numbers and IBANs are replaced when it is saved."
+msgstr "E-mailové adresy, čísla karet a IBANy se při uložení nahradí."
+
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "E-mail attribute"
 msgstr "E-mail attribute"
@@ -8567,10 +8504,6 @@ msgstr "Každá konverzace se po odpovědi zavře. Zákazníci ji dostanou hned 
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Každá konverzace si ponechá stav, který o ní {provider} hlásí: otevřená, čekající nebo uzavřená."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Každá tečka je člen: více vpravo znamená více odpovědí, výše pozdější první odpověď."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Každá jde do e-mailového kanálu své schránky pro její adresu, jinak do nejstaršího e-mailového kanálu té schránky, aby odpovědi dorazily zákazníkovi. Schránka bez e-mailového kanálu je uchová jen jako historii."
@@ -8663,8 +8596,8 @@ msgstr "Úsporný"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/connections/BotSending.tsx
 #: src/features/settings/inbox/FieldsPage.tsx
@@ -8862,6 +8795,7 @@ msgstr "Zadejte název."
 msgid "Enter a size in MB, such as 10."
 msgstr "Zadejte velikost v MB, například 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Zadejte název o délce alespoň 3 znaků."
@@ -9164,6 +9098,16 @@ msgstr "Příklad s.r.o."
 msgid "Expected every"
 msgstr "Očekáváno každých"
 
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected result"
+msgstr "Očekávaný výsledek"
+
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Expected sources"
+msgstr "Očekávané zdroje"
+
 #: src/features/status/MonitorPage.tsx
 msgid "Expected status"
 msgstr "Očekávaný stav"
@@ -9254,6 +9198,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9318,10 @@ msgstr "Čísla podle seznamu"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Soubor"
 
@@ -9502,7 +9451,6 @@ msgstr "Dokončit bez kontroly"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Dokončeno"
 
@@ -9542,16 +9490,12 @@ msgstr "první odpověď"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "První odpověď"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "první odpověď {first}"
@@ -9568,10 +9512,6 @@ msgstr "První odpověď je o {part} pomalejší: nyní {a}, předtím {b}."
 msgid "First reply after {reply}."
 msgstr "První odpověď po {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "První odpověď se počítá členovi, který ji odeslal; vyřešení členovi, který konverzaci uzavřel; spokojenost a SLA přiřazenému členovi. Celkový součet zahrnuje i to, co nebylo přiřazeno členovi."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9580,7 +9520,6 @@ msgstr "První odpověď, 90. percentil"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "První odpověď, medián"
 
@@ -10109,23 +10048,9 @@ msgstr "Odejde {people} lidem."
 msgid "Goes to the customer"
 msgstr "Odejde zákazníkovi"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Dobré"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Dobrá a špatná hodnocení"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Jen dobré"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Dobré, nad nulou"
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Pokračování by mohlo stát víc, než bylo potvrzeno."
 
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
@@ -10147,7 +10072,7 @@ msgstr "dostal(a) ji a na nic neklikl(a)"
 msgid "Grafana"
 msgstr "Grafana"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10172,8 +10097,6 @@ msgid "Group"
 msgstr "Skupina"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Seskupit podle"
 
@@ -10222,6 +10145,10 @@ msgstr "Předat {name}"
 msgid "Hand over to {who}"
 msgstr "Předat uživateli {who}"
 
+#: src/features/settings/ai/text.ts
+msgid "Hand over to the team"
+msgstr "Předání týmu"
+
 #: src/features/conversation/messages/RuleText.tsx
 #: src/features/settings/rules/text.ts
 msgid "Hand to automatic assignment"
@@ -10231,8 +10158,11 @@ msgstr "Předat automatickému přiřazení"
 msgid "Handed over"
 msgstr "Předáno"
 
+#: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+#: src/features/settings/ai/text.ts
 msgid "Handed over to the team"
 msgstr "Předáno týmu"
 
@@ -10251,6 +10181,10 @@ msgstr "zkrácený název"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Zkrácený název"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Důvod předání"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10525,10 +10459,6 @@ msgstr "Jak se firmy nacházejí"
 msgid "How did they agree?"
 msgstr "Jak souhlasili?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Jak jsme na tom?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Jak souhlasili vaši odběratelé?"
@@ -10548,15 +10478,6 @@ msgstr "Jak rychle tým odpovídá na konverzace, které každá politika zahrnu
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Jak se otevírají e-maily HTML. Každou zprávu můžete stále přepnout."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Jak se počítá"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Jak se ptáme"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -10669,6 +10590,10 @@ msgstr "Chci dostávat e-maily o {listName} od {inboxName}. Mohu se kdykoli odhl
 #: src/features/conversation/Collision.tsx
 msgid "I'll reply"
 msgstr "Odpovím"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "I’m the AI agent of {name}. You can ask for a person at any time."
+msgstr "Jsem AI agent, který odpovídá za {name}. Kdykoli můžete požádat o člověka."
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "I’ve passed this to the team. A person will answer here."
@@ -10999,10 +10924,6 @@ msgstr "V Intercomu otevřete Settings › Integrations › Developer Hub, zvolt
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "V Microsoft 365 je to přeposílání schránky nebo pravidlo toku pošty; správce možná nejprve musí povolit externí přeposílání."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "V produktech"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11052,10 +10973,6 @@ msgstr "V textu e-mailu"
 msgid "In this browser tab"
 msgstr "V této kartě prohlížeče"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "V tomto období"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "V tomto období přišlo na vaše weby <0>{visitors}</0> návštěvníků, o {part} méně než dříve."
@@ -11067,10 +10984,6 @@ msgstr "V tomto období přišlo na vaše weby <0>{visitors}</0> návštěvník�
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "V tomto období přišlo na vaše weby <0>{visitors}</0> návštěvníků."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "V tomto období tým poslal <0>{replies}</0> odpovědí a dokončil <1>{closed}</1> konverzací."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11337,6 +11250,10 @@ msgstr "je jedno z"
 msgid "is set"
 msgstr "je nastaveno"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Is this answer right?"
+msgstr "Je tato odpověď správná?"
+
 #: src/features/conversation/details/useLinks.ts
 msgid "Issue"
 msgstr "Issue"
@@ -11444,10 +11361,6 @@ msgstr "Je skrytý spolu s každým dalším příspěvkem jeho autora, který �
 msgid "It is in another member’s personal mailbox"
 msgstr "Je v osobní schránce jiného člena"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "V {offNames} je vypnuto; žádná hodnocení tam nepřicházejí."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Odebere se ze všech konverzací."
@@ -11472,7 +11385,7 @@ msgstr "Musí skončit v prohlížeči člena, který ji zahájil. Zahajte ji zn
 msgid "It needs a public list that is not archived, and a channel that can send."
 msgstr "Vyžaduje veřejný seznam, který není archivovaný, a kanál, který umí odesílat."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "It needs an account, a decision or an action."
 msgstr "Je potřeba účet, rozhodnutí nebo úkon."
 
@@ -11499,6 +11412,14 @@ msgstr "Zastaví se natrvalo. Co bylo importováno, zůstává, a přihlašovac�
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Zastaví se natrvalo. Co bylo importováno, zůstává, a token Yuvy se smaže. V {provider} se nic nemění."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Oznámení nebude dostávat, dokud se aplikace znovu neotevře. Chcete-li je vypnout natrvalo, odhlaste aplikaci v části Profil."
+
+#: src/features/conversation/ai/AiBar.tsx
+msgid "It stops when you take over or send a reply."
+msgstr "Přestane, když konverzaci převezmete nebo odešlete odpověď."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
@@ -11675,7 +11596,7 @@ msgid "Keep everything"
 msgstr "Ponechat vše"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Ponechat moje"
 
@@ -11805,7 +11726,6 @@ msgstr "Známý od {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Štítek"
@@ -11864,7 +11784,9 @@ msgstr "Štítky třídí konverzace podle tématu; pravidla, doby odpovědi a r
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -11893,8 +11815,14 @@ msgstr "Jazykové verze"
 #: src/features/broadcasts/reviewText.ts
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/Languages.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 msgid "Languages"
 msgstr "Jazyky"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "Languages of automatic answers"
+msgstr "Jazyky automatických odpovědí"
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Languages the team answers in"
@@ -12459,10 +12387,6 @@ msgstr "Živě"
 msgid "Live chat"
 msgstr "Živý chat"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Zátěž a první odpověď"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Načíst obrázky"
@@ -12543,7 +12467,7 @@ msgstr "Nejdéle:"
 msgid "Look"
 msgstr "Vzhled"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Zobrazit jejich verzi"
 
@@ -12579,10 +12503,6 @@ msgstr "Malá písmena, číslice, pomlčky a podtržítka; 2 až 32 znaků. Pok
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Malá písmena, číslice, pomlčky, podtržítka a tečky. Po odeslání hromadné zprávy je pevné."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Nejnižší mezi členy"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -12989,7 +12909,6 @@ msgid "Media, links and docs"
 msgstr "Média, odkazy a dokumenty"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "medián"
 
@@ -13010,9 +12929,6 @@ msgid "Median, {current}"
 msgstr "Medián, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13022,8 +12938,6 @@ msgid "Member"
 msgstr "Člen"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13047,10 +12961,6 @@ msgstr "Členové je vidí v menu v záhlaví, pozvaní lidé v e-mailu s pozvá
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Členové vidí časy ve své vlastní zóně; reporty se pro všechny počítají v této."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Členové pod cílem"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13224,8 +13134,6 @@ msgstr "Zprávy zákazníkům"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Zprávy, poznámky, soubory a štítky se přesunou do konverzace, kterou si ponecháte; ostatní se smažou a jejich odkazy vedou do ní. Tuto akci nelze vrátit zpět."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Splněno"
@@ -13233,16 +13141,6 @@ msgstr "Splněno"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Splněno {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Splněno a porušeno"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Podíl splněných"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13342,6 +13240,7 @@ msgstr "Mobilní aplikace"
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/Connected.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Model"
 msgstr "Model"
@@ -13598,7 +13497,6 @@ msgstr "Můj e-mail s lístkem nedorazil; kdy dorazí?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14116,15 +14014,9 @@ msgid "next reply"
 msgstr "další odpověď"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Další odpověď"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "další odpověď {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14214,6 +14106,10 @@ msgstr "Z této schránky ještě nebyla odeslána žádná hromadná zpráva se
 msgid "No broadcasts yet"
 msgstr "Zatím žádné hromadné zprávy"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Zatím žádný prohlížeč ani telefon nedostává push oznámení."
+
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
 msgstr "Zatím žádné předpřipravené odpovědi. Přidejte je v nastavení."
@@ -14279,15 +14175,12 @@ msgstr "Bez potvrzení"
 msgid "No conversation #{number}"
 msgstr "Konverzace #{number} neexistuje"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "V tomto období žádná konverzace nepřekročila cíl."
-
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
 msgstr "Žádné konverzace"
 
 #: src/features/contact/PersonConversations.tsx
+#: src/features/inbox/EmptyList.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No conversations here."
 msgstr "Žádné konverzace."
@@ -14386,6 +14279,10 @@ msgstr "Žádný záznam neodpovídá těmto filtrům."
 msgid "No events recorded."
 msgstr "Nezaznamenány žádné události."
 
+#: src/features/settings/ai/Questions.tsx
+msgid "No expected source was used."
+msgstr "Nebyl použit žádný očekávaný zdroj."
+
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "No exports yet."
 msgstr "Zatím žádné exporty."
@@ -14471,6 +14368,10 @@ msgstr "Zatím žádné štítky"
 msgid "No labels yet. Add them in settings."
 msgstr "Zatím žádné štítky. Přidejte je v nastavení."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "No language has passed our test with {id} yet. Unless you allow other languages, the agent writes a draft and hands every conversation over to the team."
+msgstr "S {id} zatím naším testem neprošel žádný jazyk. Pokud nepovolíte jiné jazyky, agent napíše koncept a každou konverzaci předá týmu."
+
 #: src/components/LanguagePicker.tsx
 msgid "No language matches"
 msgstr "Žádný jazyk neodpovídá"
@@ -14500,6 +14401,7 @@ msgid "No locked discussions."
 msgstr "Žádné zamčené diskuse."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "No longer available"
 msgstr "Už není k dispozici"
 
@@ -14612,10 +14514,6 @@ msgstr "Žádná push oznámení od {start} do {end}; e-maily čekají, dokud kl
 msgid "No ratings"
 msgstr "Žádná hodnocení"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "V tomto období nejsou žádná hodnocení"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "V tomto okně nejsou žádná hodnocení."
@@ -14632,10 +14530,6 @@ msgstr "Zatím žádné odpovědi."
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Nespustí se žádný požadavek, který by ho mohl překročit. Měsíc je kalendářní měsíc v UTC."
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "V tomto období žádné cíle doby odpovědi"
-
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
 msgstr "Žádná spuštění za posledních 30 dnů."
@@ -14643,6 +14537,10 @@ msgstr "Žádná spuštění za posledních 30 dnů."
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "No saved audiences yet"
 msgstr "Zatím žádná uložená publika"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "No saved questions yet"
+msgstr "Zatím žádné uložené otázky"
 
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "No saved reply matches this search."
@@ -14693,7 +14591,6 @@ msgstr "Zatím není žádná stránka stavu. Nejprve ji vytvořte v části Sta
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Bez předmětu"
@@ -14726,22 +14623,10 @@ msgstr "Zatím žádné štítky"
 msgid "No target has started yet."
 msgstr "Žádný cíl ještě nezačal."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "V tomto období nebyl změřen žádný cíl."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "žádný tým"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Žádný tým"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "V tomto období neměl žádný tým žádnou aktivitu."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -14833,10 +14718,6 @@ msgstr "Nikdo nenalezen"
 msgid "Nobody has mentioned you yet"
 msgstr "Nikdo vás zatím nezmínil"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "V tomto období nikdo neodpověděl ani nic neuzavřel."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Zatím tu nikdo není"
@@ -14878,10 +14759,6 @@ msgstr "Nikdo nečeká."
 msgid "Nobody joined or left in this window."
 msgstr "V tomto okně se nikdo nepřipojil ani neodešel."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "V tomto období nikdo nezanechal komentář s hodnocením."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Nikdo nevypadá jako duplicita"
@@ -14901,10 +14778,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Zatím nikdo neotevřel odkaz."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "V tomto období nikdo neohodnotil žádnou konverzaci."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -14981,6 +14854,22 @@ msgstr "Není správce"
 #: src/features/settings/products/ChatFields.tsx
 msgid "Not an origin: {notOrigins}. Use scheme and host only, such as https://www.example.com."
 msgstr "Není origin: {notOrigins}. Použijte jen schéma a hostitele, například https://www.example.com."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the agent or the customer’s conversation could not be used."
+msgstr "Při posledním spuštění bez odpovědi: agenta nebo konverzaci zákazníka nešlo použít."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the budget is spent."
+msgstr "Při posledním spuštění bez odpovědi: rozpočet je vyčerpaný."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not answered in the last run: the provider did not answer."
+msgstr "Při posledním spuštění bez odpovědi: poskytovatel neodpověděl."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Not as expected"
+msgstr "Jinak, než se čekalo"
 
 #: src/features/status/MonitorForm.tsx
 msgid "Not at all"
@@ -15084,6 +14973,10 @@ msgstr "neprovedeno"
 msgid "Not run"
 msgstr "Nespuštěno"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Not run yet"
+msgstr "Zatím nespuštěno"
+
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/useReplyStatus.ts
 msgid "Not saved"
@@ -15151,6 +15044,10 @@ msgstr "Po minutě nedorazilo? Podívejte se do složky se spamem nebo si níže
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Not tracked"
 msgstr "Nesleduje se"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Nepoužívá se"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
@@ -15366,7 +15263,7 @@ msgstr "Zatím nic neodesláno."
 msgid "Nothing snoozed"
 msgstr "Nic odloženo"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Nothing the agent knows answers this."
 msgstr "Nic z toho, co agent zná, na to neodpovídá."
 
@@ -15398,13 +15295,8 @@ msgstr "Nic nepřečteného."
 msgid "Nothing waiting"
 msgstr "Nic nečeká"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "V tomto období nebylo nic dokončeno ani ohodnoceno."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "V tomto období se nic neměřilo."
@@ -15440,7 +15332,6 @@ msgstr "Oznámení odběratelům"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Nastavení oznámení"
 
@@ -15451,7 +15342,6 @@ msgstr "Nastavení oznámení"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15533,6 +15423,10 @@ msgstr "Číslo {place} v seznamu pravidel · změněno {when}"
 msgid "Numbered list"
 msgstr "Číslovaný seznam"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Čísla, data a adresy jsou označené. Porovnejte je s originálem."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15546,10 +15440,6 @@ msgstr "Říjnový newsletter"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Z {counted} započtených osob bylo {out} přeskočeno, když byla jejich pošta na řadě."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Z <0>{rated}</0> hodnocení bylo <1>{goodPart}</1> dobrých a <2>{badN}</2> špatných."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15557,7 +15447,6 @@ msgstr "vypnuto"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -15670,6 +15559,10 @@ msgstr "Na Macu použijte Command místo Ctrl"
 msgid "On a tie, the member who waited longest gets it."
 msgstr "Při shodě ji dostane člen, který čekal nejdéle."
 
+#: src/features/settings/ai/ChannelsCard.tsx
+msgid "On automatic, it answers by itself and hands over to the team when it is unsure or the customer asks for a person."
+msgstr "V automatickém režimu odpovídá sám a předá konverzaci týmu, když si není jistý nebo zákazník požádá o člověka."
+
 #: src/features/broadcasts/OptionFields.tsx
 msgid "On by default. Links to your sites get utm_source=newsletter, utm_medium=email and the campaign name, so Analytics shows the visits this broadcast brings. Links with their own utm_ parameters keep them."
 msgstr "Ve výchozím stavu zapnuto. Odkazy na vaše weby dostanou utm_source=newsletter, utm_medium=email a název kampaně, takže Analytika ukáže návštěvy, které tato hromadná zpráva přivede. Odkazy s vlastními parametry utm_ si je ponechají."
@@ -15774,6 +15667,10 @@ msgstr "Jedna zpráva každých {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Jeden z nich je v koši nebo spamu, je neodeslaný nový e-mail, nebo je jiného druhu. Zpětná vazba se sloučí jen se zpětnou vazbou."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Jedna strana obsahuje víc textu, než lze přečíst najednou."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -15887,10 +15784,6 @@ msgstr "Zobrazují se jen kanály, jejichž členem je bot Yuva. Ve Slacku ho po
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Jen kontakty, jejichž jazyk je jeden z těchto."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Zde se počítají jen konverzace podle politiky SLA."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16249,8 +16142,6 @@ msgid "Open in Reports"
 msgstr "Otevřít v Reportech"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Otevřít ve schránce"
 
@@ -16505,6 +16396,7 @@ msgid "Origin"
 msgstr "Původ"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Originál"
@@ -16695,6 +16587,14 @@ msgstr "Balíček pro React, Next.js a Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Stránka"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Strana {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Stranu {number} se nepodařilo zobrazit."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Stránka, kde souhlasili (volitelné)"
@@ -16704,13 +16604,23 @@ msgstr "Stránka, kde souhlasili (volitelné)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Stránky"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Zbývá přečíst stran"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Stránky, které vkládají starý klíč, už nemohou zahajovat chaty, dokud neaktualizujete úryvek. Návštěvníci, kteří už chatují, relaci zachovají."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Přečtené strany zůstávají uložené a znovu se neplatí."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16745,6 +16655,10 @@ msgstr "Použité úryvky"
 #: src/features/migrations/ConnectParts.tsx
 msgid "Passed"
 msgstr "Prošlo"
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Passed our test with {id}: {passed}. In other languages the agent writes a draft and hands over to the team."
+msgstr "Naším testem s {id} prošly: {passed}. V jiných jazycích agent napíše koncept a předá konverzaci týmu."
 
 #: src/features/broadcasts/sending/checks.tsx
 msgid "Passing"
@@ -16899,6 +16813,10 @@ msgstr "Pozastaveno do {when}. Váš kanál se dál plní; do té doby se nic ne
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Pozastaveno. Ze zdroje {from} se nic nečte, dokud nepokračujete."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, text nebo HTML, nejvýše {max}."
+
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
 msgid "Pending"
@@ -16961,10 +16879,6 @@ msgstr "Lidé se přihlašují přes vaše formuláře, importem nebo přes API.
 #: src/features/settings/products/ChatTab.tsx
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Lidé si jednu z nich vyberou, když posílají zpětnou vazbu z aplikací a stránek {name}."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Kontakty hodnotí konverzaci palcem, když je uzavřena. Zkuste delší období."
 
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17297,6 +17211,7 @@ msgid "Pick the file to import."
 msgstr "Vyberte soubor k importu."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Vyberte soubor, nebo ho sem přetáhněte"
 
@@ -17435,10 +17350,6 @@ msgstr "PNG, JPEG nebo WebP, nejvýše 2 MB; ořízne se do čtverce. Bez ní se
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Nasměrujte záznamy MX na Yuvu, jak popisuje průvodce e-mailem. Synchronizace zachytí poštu, která mezitím stále chodí na starý server."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Politiky"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17537,19 +17448,11 @@ msgstr "Předchozí konverzace"
 msgid "Previous language"
 msgstr "Předchozí jazyk"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Předchozí období"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "předchozí období {0}"
@@ -17621,7 +17524,6 @@ msgstr "Proaktivní zprávy"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -17883,11 +17785,12 @@ msgid "Put these two elements under every page. Readers rate the page and ask qu
 msgstr "Vložte tyto dva prvky pod každou stránku. Čtenáři na ní hodnotí a kladou dotazy a vy odpovídáte zde."
 
 #: src/features/linking/DiscussionDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Question"
 msgstr "Otázka"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Question back"
 msgstr "Doplňující otázka"
 
@@ -17928,10 +17831,6 @@ msgstr "Citace"
 #: src/features/status/Responses.tsx
 msgid "Range"
 msgstr "Rozsah"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Hodnoceno"
 
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
@@ -17977,18 +17876,6 @@ msgstr "Hodnocení"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Hodnocení"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Hodnocení podle dne"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Hodnocení podle měsíce"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Hodnocení podle týdne"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -18077,6 +17964,10 @@ msgstr "Číst konverzace, zprávy, štítky a předpřipravené odpovědi"
 msgid "Read help centers, collections and articles"
 msgstr "Čtení center nápovědy, kolekcí a článků"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Přečíst za nejvýše {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Číst e-mailové skupiny, odběratele a záznamy o souhlasu"
@@ -18126,6 +18017,10 @@ msgstr "Přečíst průvodce"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Číst pracovní prostor, členy, schránky a kanály"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Přečíst toto PDF?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18077,7 @@ msgstr "Přečtení, 30 dní"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Připraveno"
 
@@ -18405,12 +18300,10 @@ msgid "Remove {0}?"
 msgstr "Odebrat {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Odebrat {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Odebrat {dn}?"
 
@@ -18438,6 +18331,7 @@ msgstr "Odebrat {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Odebrat {name}"
 
@@ -18448,6 +18342,7 @@ msgstr "Odebrat {name} z pracovního prostoru?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Odebrat uživatele {name}?"
 
@@ -18741,6 +18636,11 @@ msgstr "Znovu otevřeno"
 msgid "Replace"
 msgstr "Nahradit"
 
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Nahradit soubor"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
@@ -18753,7 +18653,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "odpověděl(a)"
 
@@ -18773,8 +18672,6 @@ msgstr "Odpověděl(a)"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Odpovědi"
@@ -18920,7 +18817,7 @@ msgstr "Odpovědět na hromadnou zprávu"
 msgid "Reply to everyone"
 msgstr "Odpovědět všem"
 
-#: src/features/settings/ai/TryIt.tsx
+#: src/features/settings/ai/text.ts
 msgid "Reply to thanks"
 msgstr "Odpověď na poděkování"
 
@@ -19043,15 +18940,9 @@ msgid "resolution"
 msgstr "vyřešení"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Vyřešení"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "vyřešení {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19073,7 +18964,6 @@ msgstr "Vyřešeno"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Vyřešeno za"
 
@@ -19275,13 +19165,14 @@ msgstr "Zrušením přístup okamžitě skončí; chcete-li ho znovu použít, p
 msgid "Revoking ends the access at once; to use it again, connect it again."
 msgstr "Zrušením přístup okamžitě skončí; chcete-li ho znovu použít, připojte ho znovu."
 
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Right"
+msgstr "Správně"
+
 #: src/features/broadcasts/lists/ListFields.tsx
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Hned po přihlášení k odběru lidé dostanou krátkou zprávu, která to potvrdí, s odkazem na odhlášení."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Právě teď"
 
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
@@ -19403,10 +19294,18 @@ msgstr "Pravidla se spouštějí v tomto pořadí, každé nejvýše jednou na s
 msgid "Run a check"
 msgstr "Spustit kontrolu"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Run again"
+msgstr "Spustit znovu"
+
 #: src/features/settings/rules/MailFiltersPage.tsx
 #: src/features/settings/rules/RulesPage.tsx
 msgid "Run order"
 msgstr "Pořadí spouštění"
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Run them again after a change to see what comes out differently."
+msgstr "Po změně je spusťte znovu a uvidíte, co vychází jinak."
 
 #: src/features/settings/rules/RuleCards.tsx
 msgid "Runs whenever the event and conditions fit."
@@ -19454,23 +19353,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Spokojenost klesla na {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Spokojení"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Spokojeno {a}; předtím {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Spokojeno, toto období"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -19487,6 +19379,8 @@ msgstr "Sobota"
 #: src/features/conversation/header/Header.tsx
 #: src/features/discussions/ThreadPage.tsx
 #: src/features/inbox/views/ViewDialog.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 #: src/features/settings/connections/KeyFields.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
@@ -19541,6 +19435,13 @@ msgstr "Uložit poznámku"
 msgid "Save now"
 msgstr "Uložit hned"
 
+#: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/conversation/useActions.ts
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save question"
+msgstr "Uložit otázku"
+
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Save targets"
 msgstr "Uložit cíle"
@@ -19553,6 +19454,10 @@ msgstr "Uložte si odpovědi, které píšete často, a vkládejte je do editoru
 msgid "Save the answers you write often; agents insert them in the composer with / and the shortcut."
 msgstr "Uložte si odpovědi, které píšete často; agenti je vkládají do editoru pomocí / a zkratky."
 
+#: src/features/settings/ai/TryIt.tsx
+msgid "Save the question to ask it again after a change."
+msgstr "Uložte otázku, abyste ji mohli po změně položit znovu."
+
 #: src/features/broadcasts/AudienceFields.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "Save this audience"
@@ -19564,6 +19469,10 @@ msgstr "Uložit toto publikum"
 msgid "Save this filter"
 msgstr "Uložit tento filtr"
 
+#: src/features/settings/ai/Questions.tsx
+msgid "Save what customers ask, here or in Try it. Run the questions again after a change to see what comes out differently."
+msgstr "Ukládejte, na co se zákazníci ptají, tady nebo na kartě „Vyzkoušet“. Po změně otázky spusťte znovu a uvidíte, co vychází jinak."
+
 #: src/features/broadcasts/lists/ListSettings.tsx
 #: src/features/broadcasts/SavedAudiences.tsx
 #: src/features/broadcasts/SaveLine.tsx
@@ -19573,6 +19482,12 @@ msgstr "Uložit tento filtr"
 #: src/features/public/writing/WritingPage.tsx
 msgid "Saved"
 msgstr "Uloženo"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
+#: src/features/settings/ai/Questions.tsx
+msgid "Saved questions"
+msgstr "Uložené otázky"
 
 #: src/features/settings/pages.ts
 msgid "Saved replies"
@@ -19589,6 +19504,7 @@ msgid "Saved; it stays in Drafts until you send it."
 msgstr "Uloženo; zůstane v Konceptech, dokud ho neodešlete."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Saved."
 msgstr "Uloženo."
 
@@ -19738,6 +19654,8 @@ msgstr "SDK"
 #: src/features/conversation/composer/InsertMenu.tsx
 #: src/features/conversation/header/AssignList.tsx
 #: src/features/settings/ai/AiPage.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "Search"
 msgstr "Hledat"
@@ -19774,10 +19692,6 @@ msgstr "Hledat podle jména nebo e-mailové adresy"
 #: src/features/contact/PeopleSearch.tsx
 msgid "Search by name, e-mail or id"
 msgstr "Hledat podle jména, e-mailu nebo ID"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Hledat komentáře a lidi"
 
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
@@ -19918,10 +19832,6 @@ msgstr "Hledat odesílatele"
 msgid "Search shortcuts"
 msgstr "Hledat zkratky"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Hledat předmět nebo osobu"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Hledat odběratele"
@@ -19997,6 +19907,10 @@ msgstr "Zobrazit odběratele"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Zobrazit protokol"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Zobrazit přehled"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -20811,7 +20725,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Otisk SHA-256 certifikátu, který server poslal"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Podíl"
 
@@ -20877,10 +20790,6 @@ msgstr "Zkratka"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -20899,11 +20808,6 @@ msgstr "Zobrazit náhled nových odpovědí"
 msgid "Show activity"
 msgstr "Zobrazit aktivitu"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Zobrazit vše"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Zobrazit všechny konverzace"
@@ -20917,12 +20821,10 @@ msgid "Show all products, not only {name}"
 msgstr "Zobrazit všechny produkty, nejen {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Zobrazit jako graf"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Zobrazit jako tabulku"
 
@@ -20933,11 +20835,6 @@ msgstr "Zobrazit jako odeslané"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Zobrazit kanál, odznak a vložení"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Zobrazit méně"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -20999,10 +20896,6 @@ msgstr "Zobrazit doby odezvy"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Zobrazit dny"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Zobrazit posledních 30 dní"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21478,6 +21371,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Weby, které za posledních 90 dní načetly okno chatu, od nejnovějšího. Aktualizuje se živě."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Velikost"
@@ -21523,14 +21417,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA splněno"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA splněno / porušeno"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Politika SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -21694,6 +21580,10 @@ msgstr "Některé odkazy používají http: místo https:."
 msgid "Some of the values are not valid."
 msgstr "Některé hodnoty nejsou platné."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Některé strany se nepodařilo přečíst."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Některé části souboru nedorazily. Vyberte znovu stejný soubor, aby se odeslaly."
@@ -21702,6 +21592,10 @@ msgstr "Některé části souboru nedorazily. Vyberte znovu stejný soubor, aby 
 msgid "Some texts are not translated, so the {base} text shows: {languages}."
 msgstr "Některé texty nejsou přeložené, proto se zobrazí text v jazyce {base}: {languages}."
 
+#: src/features/settings/ai/text.ts
+msgid "Somebody else changed this channel. Check it and try again."
+msgstr "Tento kanál mezitím změnil někdo jiný. Zkontrolujte ho a zkuste to znovu."
+
 #: src/lib/errors.ts
 msgid "Someone already unsubscribed from this mailing list here."
 msgstr "Někdo se odtud z tohoto mailing listu už odhlásil."
@@ -21709,6 +21603,11 @@ msgstr "Někdo se odtud z tohoto mailing listu už odhlásil."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Někdo odpoví na přeposlání"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Někdo tento text změnil. Zkontrolujte ho znovu."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21634,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Mezitím tento text někdo uložil."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Zatímco jste upravovali, někdo tento text uložil."
@@ -21803,6 +21703,7 @@ msgstr "Zdroj"
 #: src/features/conversation/ai/AiFacts.tsx
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/Questions.tsx
 msgid "Sources"
 msgstr "Zdroje"
 
@@ -22125,15 +22026,6 @@ msgstr "Krok {n} z {0}"
 msgid "Steps"
 msgstr "Kroky"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Stále pozdě"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Stále pozdě {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22157,6 +22049,7 @@ msgstr "zastaveno"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Zastaveno"
@@ -22465,6 +22358,11 @@ msgstr "Take {name} off the waiting list?"
 msgid "Take out {0}"
 msgstr "Vyjmout {0}"
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/conversation/useActions.ts
+msgid "Take over"
+msgstr "Převzít"
+
 #: src/lib/enums.ts
 msgid "Taken off the waiting list"
 msgstr "Taken off the waiting list"
@@ -22474,13 +22372,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Určují se příjemci: zatím {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Cíl"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Cíl {goalText}"
 
@@ -22525,23 +22420,10 @@ msgid "Target list"
 msgstr "Seznam cílů"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Cíle"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Cíle pocházejí z politik SLA v nastavení. Zkuste delší období nebo jiné filtry."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Cíle se počítají v pracovní době schránky. Čas se zastaví, když je konverzace čekající nebo odložená, a po jejím znovuotevření pokračuje se zbývajícím časem."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Cíle splněné včas"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22567,8 +22449,6 @@ msgstr "Kontrola TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22623,8 +22503,8 @@ msgstr "Člen týmu pro {sender}"
 msgid "Team note"
 msgstr "Poznámka týmu"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Jen tým"
 
@@ -22633,7 +22513,6 @@ msgid "Team panel"
 msgstr "Panel týmu"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22648,7 +22527,6 @@ msgid "Teammates · open conversations"
 msgstr "Kolegové · otevřené konverzace"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -22707,6 +22585,7 @@ msgstr "Testy jdou jen členům pracovního prostoru, nejvýše pěti najednou, 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22814,7 +22693,7 @@ msgstr "Adresy, které může {first} vybrat v poli Od."
 msgid "The agent answers customers only from what is listed here as “{told}”."
 msgstr "Agent odpovídá zákazníkům jen z toho, co je zde uvedeno jako „{told}“."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The agent does not answer in this language by itself."
 msgstr "Agent v tomto jazyce sám neodpovídá."
 
@@ -22822,17 +22701,34 @@ msgstr "Agent v tomto jazyce sám neodpovídá."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agent na tom pracuje. Může to trvat minutu."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agent to smí zopakovat komukoli, kdo vám napíše."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agent může použít jeho text. Samotný soubor se zákazníkům nikdy neposílá."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agent ho hned přestane používat."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agent hned přestane používat starý text."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The agent then answers customers by itself, without a member reading the text first."
+msgstr "Agent pak odpovídá zákazníkům sám, aniž by text předtím četl člen týmu."
+
+#: src/features/settings/ai/reasons.ts
 msgid "The agent was turned off."
 msgstr "Agent byl vypnut."
+
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI agent předal konverzaci týmu"
 
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
@@ -22855,6 +22751,12 @@ msgstr "AI agent stojí. Dejte klíči přístup u {name} a otestujte ho, nebo k
 msgid "The AI agent has stopped. Replace the key, or test it again if you repaired it at {name}."
 msgstr "AI agent stojí. Nahraďte klíč, nebo ho znovu otestujte, pokud jste ho u {name} opravili."
 
+#: src/features/conversation/ai/AiBar.tsx
+#: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
+msgid "The AI agent is answering"
+msgstr "AI agent odpovídá"
+
 #: src/features/conversation/ai/AiStatus.tsx
 msgid "The AI agent is writing a draft…"
 msgstr "AI agent píše koncept…"
@@ -22871,9 +22773,13 @@ msgstr "AI agent se zastaví ve všech schránkách. Klíč můžete později zn
 msgid "The AI agent works with your own key. The provider bills you directly."
 msgstr "AI agent pracuje s vaším vlastním klíčem. Poskytovatel účtuje přímo vám."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The answer did not pass the check, or was not usable."
 msgstr "Odpověď neprošla kontrolou nebo nebyla použitelná."
+
+#: src/features/settings/ai/QuestionDialog.tsx
+msgid "The answer should use at least one of them."
+msgstr "Odpověď by měla použít aspoň jeden z nich."
 
 #: src/features/settings/ai/text.ts
 msgid "The answer was not usable"
@@ -22967,7 +22873,7 @@ msgstr "Prohlížeče a zařízení, ve kterých jste přihlášeni, platné ve 
 msgid "The browsers and devices you are signed in on. Sign out of the rest if you do not know one."
 msgstr "Prohlížeče a zařízení, na kterých jste přihlášeni. Pokud některé nepoznáváte, ostatní odhlaste."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The budget ran out on the way."
 msgstr "Rozpočet cestou došel."
 
@@ -23151,7 +23057,7 @@ msgstr "Konverzace zůstanou, kde jsou. Smaže se jen uložený pohled."
 msgid "The current address stops working at once. Update whatever calls it."
 msgstr "Stávající adresa přestane fungovat okamžitě. Aktualizujte vše, co ji volá."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer asked for a person."
 msgstr "Zákazník chtěl mluvit s člověkem."
 
@@ -23172,13 +23078,17 @@ msgstr "Zákazník jen poděkoval."
 msgid "The customer reads"
 msgstr "Zákazník čte"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "The customer sent only files."
 msgstr "Zákazník poslal jen soubory."
 
 #: src/features/settings/products/ChatTab.tsx
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Zákazník klepne na palec nahoru nebo dolů, když je konverzace uzavřena."
+
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Zpráva zákazníka byla odstraněna nebo přesunuta, takže tuto otázku už nelze uložit."
 
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
@@ -23310,6 +23220,10 @@ msgstr "Vybrané události se na tuto adresu posílají, jakmile nastanou."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Přesná slova, která viděli vedle zaškrtávacího políčka nebo podpisu."
 
+#: src/features/settings/ai/text.ts
+msgid "The expected cost went up since you looked. Check it and confirm again."
+msgstr "Očekávaná cena se od vašeho zobrazení zvýšila. Zkontrolujte ji a potvrďte znovu."
+
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "The export failed on the server."
@@ -23331,6 +23245,20 @@ msgstr "Pole se zobrazuje a blokuje uzavření jen u konverzací těchto schrán
 msgid "The file"
 msgstr "Soubor"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Soubor se nepodařilo přečíst"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Soubor má více než 400 000 znaků textu."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Soubor neobsahuje žádný text."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Soubor neobsahuje žádné zprávy."
@@ -23346,6 +23274,15 @@ msgstr "Soubor má {size}; tento server přijímá exportní soubory do {max}. R
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Soubor je starší soubor mboxo"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Soubor se čte."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Soubor je poškozený nebo ho nelze přečíst."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23301,13 @@ msgstr "Soubor je větší než 20 MB. Rozdělte ho na menší soubory."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Soubor je větší, než tento server přijímá pro jeden exportní soubor. Rozdělte export, nebo se zeptejte provozovatele serveru."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Soubor je chráněný. Odstraňte ochranu a přidejte ho znovu."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Soubor je příliš velký."
@@ -23399,9 +23342,9 @@ msgstr "Soubory jsou příliš velké. Exportujte bez příloh."
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
 msgstr "Soubory přeposílaných zpráv dohromady přesahují 20 MiB. Přepošlete bez příloh."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Platí první zapnutá politika, která konverzaci odpovídá; cíl, který byl splněn nebo porušen, se poté nemění."
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
+msgstr "První odpověď začíná touto větou. Když si agent není jistý nebo zákazník požádá o člověka, předá konverzaci a tým dostane upozornění."
 
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
@@ -23733,16 +23676,11 @@ msgstr "Údržba je dokončena. Vše funguje jako dřív."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Soubor mbox je uvnitř archivu zip komprimovaný. Rozbalte archiv Takeout a nahrajte soubor .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Medián první odpovědi byl <0>{median}</0> při cíli {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Medián první odpovědi byl <0>{median}</0>; předtím {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Medián první odpovědi byl <0>{median}</0>."
 
@@ -23790,14 +23728,6 @@ msgstr "Název a barva pocházejí z kroku produktu. V živém režimu se zobraz
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Nový název se okamžitě zobrazí u každé konverzace a pravidla, která štítek používají."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Nejnovější a ty, které stále zpožďují, jsou nahoře."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Nejnovější nahoře."
-
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
 msgstr "Počet konverzací se od vašeho pohledu změnil. Zkontrolujte ho a potvrďte znovu."
@@ -23839,6 +23769,10 @@ msgstr "Nejstarší čeká od {0}: „{1}“."
 #: src/features/public/writing/WritingPage.tsx
 msgid "The original changed after this translation was written."
 msgstr "Originál se změnil po napsání tohoto překladu."
+
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Originál se nepodařilo zobrazit. Stáhněte si ho."
 
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
@@ -23883,6 +23817,11 @@ msgstr "Stránka nebo incident není veřejný"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Stránka na této doméně přestane odpovídat. Její adresa na tomto serveru dál funguje."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Strany PDF se odesílají do služby {provider}, která vypíše jejich text."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,7 +23938,8 @@ msgstr "Poskytovatel požádal o zpomalení"
 msgid "The provider declined to answer"
 msgstr "Poskytovatel odmítl odpovědět"
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Poskytovatel neodpověděl nebo hlásí problém s klíčem či účtem."
 
@@ -24258,10 +24198,6 @@ msgstr "Nastavení je popsáno v dokumentaci {name}."
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Kroky nastavení a postranní panel se jím řídí. Později ho můžete změnit v Nastavení › Obecné."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Podíl je počet dobrých hodnocení ze všech hodnocení."
-
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
 msgstr "Krátký název se zobrazuje v adresách a v okně chatu; nejvýše 64 znaků."
@@ -24376,9 +24312,13 @@ msgstr "Test stále jde jen členům, které jste vybrali, nikdy kontaktu."
 msgid "The test stopped at a step."
 msgstr "Test se zastavil u kroku."
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Text je správný"
+
 #: src/features/settings/ai/ChannelsCard.tsx
-msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
-msgstr "Text konverzace jde k poskytovateli, kterého jste připojili, a každý koncept stojí peníze na vašem účtu u něj."
+msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
+msgstr "Text konverzace jde k poskytovateli, kterého jste připojili, a každý koncept nebo odpověď stojí peníze na vašem účtu u něj."
 
 #: src/features/conversation/composer/MailSize.tsx
 msgid "The text shows a picture ({mark}) that is not attached. Remove it from the text or add the picture again."
@@ -24391,6 +24331,10 @@ msgstr "E-mail s lístkem nedorazil; kdy dorazí?"
 #: src/features/settings/slack/SlackPage.tsx
 msgid "The ticket mail is late; I opened an issue."
 msgstr "E-mail s lístkem se zpožďuje; otevřel(a) jsem problém."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "The time before"
+msgstr "Předchozí výsledek"
 
 #: src/lib/errors.ts
 msgid "The time the author asked for has passed. Pick a new time."
@@ -24595,7 +24539,7 @@ msgstr "Takový produkt neexistuje, nebo pro vás není otevřen"
 msgid "There is nothing to answer from yet. Publish an article or add a text that customers may be told."
 msgstr "Zatím není z čeho odpovídat. Zveřejněte článek nebo přidejte text, který se smí říct zákazníkům."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "There were too many messages or answers."
 msgstr "Zpráv nebo odpovědí bylo příliš mnoho."
 
@@ -24606,6 +24550,10 @@ msgstr "Platí pro každý produkt, který nemá pro dané číslo vlastní cíl
 #: src/features/inbox/TodoDone.tsx
 msgid "These conversations wait for the customer’s reply."
 msgstr "Tyto konverzace čekají na odpověď zákazníka."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "These did not pass and always go to the team: {failed}."
+msgstr "Tyto neprošly a jdou vždy k týmu: {failed}."
 
 #: src/features/overview/WaitingCard.tsx
 msgid "These first"
@@ -24753,6 +24701,10 @@ msgstr "Na tuto adresu nelze doručovat. Vymažte ji v podrobnostech kontaktu, n
 msgid "This address unsubscribed from this list. Only the person can come back: choose “Mail them a confirmation” to ask them."
 msgstr "Tato adresa se odhlásila z této skupiny. Vrátit se může jen sama osoba: zvolte „Poslat jim potvrzení“, abyste se jí zeptali."
 
+#: src/lib/errors.ts
+msgid "This AI draft was discarded or replaced."
+msgstr "Tento koncept AI byl zahozen nebo nahrazen."
+
 #: src/features/account/AccountPage.tsx
 msgid "This also removes you from every workspace you belong to. Your posts stay, shown as from a deleted reader."
 msgstr "Tím vás také odebereme ze všech pracovních prostorů, do kterých patříte. Vaše příspěvky zůstanou, zobrazené jako od smazaného čtenáře."
@@ -24818,6 +24770,7 @@ msgid "This cannot be undone; you type “{name}” to confirm."
 msgstr "Tuto akci nelze vrátit zpět; potvrdíte zadáním „{name}“."
 
 #: src/components/SettingsCard.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/products/ClosedDays.tsx
 msgid "This cannot be undone."
@@ -24846,6 +24799,10 @@ msgstr "Tento kanál odesílá přes Amazon SES v jiném účtu nebo oblasti, ta
 #: src/features/settings/products/Dkim.tsx
 msgid "This channel’s broadcasts go through Amazon SES, which signs your mail with your domain through Easy DKIM. Yuva DKIM is for other relays; set up Easy DKIM for your domain in SES instead."
 msgstr "Hromadné zprávy tohoto kanálu jdou přes Amazon SES, který podepisuje vaši poštu vaší doménou přes Easy DKIM. Yuva DKIM je pro jiná relé; místo toho nastavte Easy DKIM pro svou doménu v SES."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "This choice holds for every automatic channel of this inbox."
+msgstr "Tato volba platí pro všechny automatické kanály této schránky."
 
 #: src/lib/errors.ts
 msgid "This code has expired. Ask for a new one."
@@ -24973,6 +24930,7 @@ msgstr "Tato e-mailová adresa se nedoručila nebo si stěžovala, takže odpov�
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Tento záznam je naplánován. Provede to člen, který smí publikovat."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Tento typ souboru není povolen."
@@ -25071,6 +25029,10 @@ msgstr "To je víc než verze v obchodě. Všichni by byli zablokováni a neměl
 #: src/features/settings/ai/text.ts
 msgid "This is an admin key. Create a normal API key."
 msgstr "Toto je klíč správce. Vytvořte běžný klíč API."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "This is expected to cost about {cost} and counts towards the budget."
+msgstr "Očekávaná cena je asi {cost} a započítává se do rozpočtu."
 
 #: src/features/status/NoticePreview.tsx
 msgid "This is how subscribers would see the notice. Nothing is sent."
@@ -25232,6 +25194,7 @@ msgid "This month’s budget is spent"
 msgstr "Rozpočet na tento měsíc je vyčerpaný"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Rozpočet na tento měsíc je vyčerpaný. Zvyšte ho, abyste mohli pokračovat."
@@ -25251,10 +25214,6 @@ msgstr "Tuto stránku se nepodařilo načíst"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Tato stránka zatím není veřejná, takže návštěvníci nic neuvidí, dokud ji nezveřejníte."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Toto období"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -25324,6 +25283,15 @@ msgstr "Tento server nenabízí import z tohoto druhu schránky."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Tento server nenabízí vlastní domény. Požádejte jeho provozovatele o zapnutí."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Tento server neposílá push oznámení do prohlížečů."
+
+#: src/features/settings/you/PushDevices.tsx
+#: src/lib/errors.ts
+msgid "This server does not send push notifications to phones."
+msgstr "Tento server neposílá push oznámení do telefonů."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."
@@ -25562,6 +25530,7 @@ msgstr "Časový limit"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25565,10 @@ msgstr "členovi s <0>méně než {cap}</0> otevřenými konverzacemi."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Pro převedení seznamu zákazníků bez přihlášení kohokoli k odběru."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Ke kontrole"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25728,7 @@ msgstr "Důvěřujte tomuto certifikátu pro tento server. Udělejte to jen tehd
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Zkusit znovu"
@@ -25768,6 +25742,7 @@ msgid "Try again; if this keeps happening, tell the operator of this Yuva server
 msgstr "Zkuste to znovu; pokud se to opakuje, řekněte to provozovateli tohoto serveru Yuvy."
 
 #: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Try it"
@@ -25833,6 +25808,7 @@ msgid "Turn off when the logo already contains the name."
 msgstr "Vypněte, když logo už název obsahuje."
 
 #: src/features/broadcasts/lists/HostedPage.tsx
+#: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/connections/BotSending.tsx
 msgid "Turn on"
 msgstr "Zapnout"
@@ -25840,6 +25816,10 @@ msgstr "Zapnout"
 #: src/features/migrations/guides.ts
 msgid "Turn on 2-Step Verification for the Google account, if it is not on yet."
 msgstr "Zapněte dvoufázové ověření pro účet Google, pokud ještě není zapnuté."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Turn on automatic answers in {channel}?"
+msgstr "Zapnout automatické odpovědi v {channel}?"
 
 #: src/features/settings/you/PushDevices.tsx
 msgid "Turn on for this device"
@@ -26270,6 +26250,7 @@ msgstr "Do zítřejšího rána"
 
 #: src/features/overview/RecentActivity.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/QuestionDialog.tsx
 msgid "Untitled"
 msgstr "Bez názvu"
 
@@ -26290,6 +26271,11 @@ msgstr "Funguje"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Až {max} a 100 000 řádků, s řádkem záhlaví. Soubory Excelu v tureckém nebo západním kódování a sloupce oddělené čárkami, středníky nebo tabulátory se čtou tak, jak jsou."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "nejvýše {most}"
 
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
@@ -26382,6 +26368,7 @@ msgid "Upload logo"
 msgstr "Nahrát logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Nahrávání {name}"
@@ -26578,7 +26565,7 @@ msgid "Use the usual choice"
 msgstr "Použít obvyklou volbu"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Použít jejich verzi"
 
@@ -26598,7 +26585,7 @@ msgstr "Používá se pro konverzace předané tomuto týmu bez člena. Počíta
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Používá se při přiřazování a ve filtrech; popis se zobrazuje pod názvem v seznamu týmů."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Používá se jen v konceptech, které nejdřív čte člen."
 
@@ -26745,7 +26732,6 @@ msgstr "Navštívil(a) {product} · {pages} stránek"
 msgid "Visited your site · {pages} pages"
 msgstr "Navštívil(a) váš web · {pages} stránek"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Návštěvník"
@@ -26880,6 +26866,7 @@ msgstr "čeká"
 #: src/features/migrations/parts.tsx
 #: src/features/overview/ProductTable.tsx
 #: src/features/public/SummaryTable.tsx
+#: src/features/settings/ai/Questions.tsx
 #: src/features/settings/products/Install.tsx
 msgid "Waiting"
 msgstr "Čeká"
@@ -27046,6 +27033,10 @@ msgstr "bylo: {0}"
 msgid "We e-mail you a one-time code. No password to remember."
 msgstr "Pošleme vám e-mailem jednorázový kód. Žádné heslo k zapamatování."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "We have not tested how well this model answers in them."
+msgstr "Nezkoušeli jsme, jak dobře v nich tento model odpovídá."
+
 #: src/features/settings/you/AddressesPage.tsx
 msgid "We mailed a 6-digit code to this address. It is valid for 10 minutes."
 msgstr "Na tuto adresu jsme poslali šestimístný kód. Platí 10 minut."
@@ -27177,6 +27168,10 @@ msgstr "Co zákazníci vidí v okně chatu a kategorie, ze kterých vybírají p
 msgid "What customers see when they open a conversation in the chat window or the app."
 msgstr "Co zákazníci vidí, když otevřou konverzaci v okně chatu nebo v aplikaci."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "What customers will see"
+msgstr "Co uvidí zákazníci"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "What did they agree to?"
 msgstr "S čím souhlasili?"
@@ -27234,10 +27229,6 @@ msgstr "Co se kam přesune"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Co mohou lidé vybrat, když posílají zpětnou vazbu z vašich aplikací a stránek"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Co lidé napsali"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Co z nich dostanete, se nastavuje u položky „{label}“."
@@ -27270,7 +27261,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Co zákazník dostane"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Co zákazník vidí"
@@ -27338,10 +27328,6 @@ msgstr "Když se konverzace změní, pravidla přidají štítek, přiřadí, od
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Když vám je přiřazena konverzace, někdo vás zmíní nebo vás něco potřebuje, ukáže se to tady."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Když je konverzace uzavřena, zákazník dá palec nahoru nebo dolů a může napsat komentář. E-mailoví zákazníci dostanou krátký e-mail se dvěma odkazy."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -27555,10 +27541,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Kam mají zákazníci psát do {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Kde byly cíle porušeny"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Kde API hodnotu ukládá. Malá písmena, číslice a podtržítka."
@@ -27660,8 +27642,10 @@ msgstr "Kdo se dozví, že se blíží termín cíle nebo že cíl nebyl splněn
 msgid "Who is it for?"
 msgstr "Pro koho to je?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Komu se to smí říct"
 
@@ -27686,10 +27670,6 @@ msgstr "Kdo odesílá a o čem?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Kdo by to měl schválit"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Celý tým"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
@@ -27837,6 +27817,10 @@ msgstr "Bez potvrzení může kdokoli zadat do vašeho formuláře cizí adresu 
 #: src/features/broadcasts/reviewText.ts
 msgid "Without a subject of their own, these get the {base} subject: {languages}."
 msgstr "Bez vlastního předmětu dostanou tyto předmět v jazyce {base}: {languages}."
+
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "Without an answer yet: {rest}"
+msgstr "Zatím bez odpovědi: {rest}"
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
@@ -28028,6 +28012,11 @@ msgstr "Napsání @{shown} v poznámce upozorní každého člena týmu."
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
 msgid "Written by"
 msgstr "Autor"
+
+#: src/features/settings/ai/Questions.tsx
+msgctxt "an answer of the AI agent"
+msgid "Wrong"
+msgstr "Špatně"
 
 #: src/features/conversation/ai/WhyAnswer.tsx
 #: src/features/conversation/useActions.ts
@@ -28281,6 +28270,10 @@ msgstr "Nemáte žádné koncepty. E-maily, které začnete psát, se uchovají 
 msgid "You have not connected any apps."
 msgstr "Nemáte připojené žádné aplikace."
 
+#: src/features/settings/ai/AutomaticDialog.tsx
+msgid "You have not tested this agent."
+msgstr "Tohoto agenta jste nevyzkoušeli."
+
 #: src/features/account/AccountLists.tsx
 msgid "You have not written in any discussion yet."
 msgstr "Zatím jste nenapsali do žádné diskuse."
@@ -28457,7 +28450,7 @@ msgstr "Your identity provider"
 msgid "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 msgstr "Your identity provider has not verified your e-mail address, so Yuva cannot trust it. Ask your administrator to verify it there."
 
-#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/reasons.ts
 msgid "Your instructions say so."
 msgstr "Říkají to vaše pokyny."
 
@@ -28621,6 +28614,15 @@ msgstr "Váš tým vidí tento název a barvu v panelu, zákazníci v okně chat
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "Your team signs in to Yuva through your company’s identity provider."
 msgstr "Váš tým se do Yuva přihlašuje přes poskytovatele identity vaší firmy."
+
+#: src/features/settings/ai/Questions.tsx
+msgid "Your team’s verdict"
+msgstr "Hodnocení vašeho týmu"
+
+#: src/features/conversation/ai/AiFacts.tsx
+#: src/lib/errors.ts
+msgid "Your text is kept. Send again to send it as your own reply."
+msgstr "Váš text zůstal zachován. Odešlete ho znovu jako vlastní odpověď."
 
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "Your website"
