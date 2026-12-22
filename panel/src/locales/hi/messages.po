@@ -2799,6 +2799,10 @@ msgstr "एक कार्यक्षेत्र में अधिकतम
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "वर्कस्पेस में आपकी टीम, इनबॉक्स और बातचीत होती हैं। आप इसके ओनर हैं और बाद में दूसरों को आमंत्रित कर सकते हैं।"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "इस व्यक्ति के बारे में आपके पास मौजूद सब कुछ वाली ZIP फ़ाइल।"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "घड़ियाँ {date} को बदलती हैं; घंट
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "प्रतिनिधि"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "बंद"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since} से बंद"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "डाउनलोड"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} को खत्म हुआ"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "समाप्ति: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "समाप्ति"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "एक्सपोर्ट"
@@ -8746,6 +8761,11 @@ msgstr "सभी मेल खाते नतीजे एक्सपोर�
 msgid "Export all matching"
 msgstr "सभी मेल खाते नतीजे एक्सपोर्ट करें"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "डेटा एक्सपोर्ट करें"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "एक्सपोर्ट फ़ाइल"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "एक बार .zip फ़ाइल के रूप में एक्सपोर्ट करें। तैयार होने पर Google आपको लिंक मेल करता है; बड़े मेलबॉक्स के लिए इसमें एक दिन या ज़्यादा लग सकता है।"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "अटैचमेंट के बिना एक्सपोर्ट करें"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "इनबॉक्स 80 अक्षरों से लंबे व�
 msgid "Incident"
 msgstr "घटना"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "अटैचमेंट शामिल करें"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "आंतरिक नोट शामिल करें"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "पसंद"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "पसंदीदा: प्रोवाइडर के सर्टिफ़िकेट बदलने पर Yuva इसे फिर से पढ़ता है।"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "तैयारी हो रही है"
@@ -22078,6 +22109,10 @@ msgstr "आपके चुने इवेंट होते ही इस प
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "चेकबॉक्स या हस्ताक्षर के पास उन्होंने जो ठीक-ठीक शब्द देखे।"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "एक्सपोर्ट सर्वर पर विफल रहा।"
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "एक्सपोर्ट फ़ाइल"
@@ -22127,6 +22162,7 @@ msgstr "फ़ाइल 20 MB से बड़ी है। उसे छोट�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "फ़ाइल एक एक्सपोर्ट फ़ाइल के लिए इस सर्वर की सीमा से बड़ी है। एक्सपोर्ट को बाँटें, या सर्वर के ऑपरेटर से पूछें।"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "फ़ाइल बहुत बड़ी है।"
@@ -22139,10 +22175,18 @@ msgstr "फ़ाइल अस्वीकार की गई।"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "फ़ाइल के हिस्से हटा दिए गए। अपलोड करने के लिए सुधारी हुई फ़ाइल चुनें।"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "फ़ाइलें सबके लिए हट गई हैं।"
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "फ़ाइलें एक ईमेल की {max} की सीमा से बड़ी हैं। भेजने के लिए कुछ हटाएँ।"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "फ़ाइलें बहुत बड़ी हैं। अटैचमेंट के बिना एक्सपोर्ट करें।"
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "केवल आपकी टीम के मेल वाले थ्
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "वे थ्रेड जिनका आख़िरी संदेश इस तारीख़ को या उसके बाद है"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "इस वर्कस्पेस में तीन एक्सपोर्ट पहले से चल रहे हैं। एक के खत्म होने पर फिर कोशिश करें।"
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "खुली बातचीत के साथ"
 msgid "With an open conversation · {waiting}"
 msgstr "खुली बातचीत वाले · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "अटैचमेंट सहित"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "आंतरिक नोट सहित"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "अपना विषय न होने से इन्हें {ba
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "अनाम विज़िटर न हों तो केवल आइडेंटिटी टोकन से साइन इन यूज़र ही लिख सकते हैं।"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "अटैचमेंट के बिना"
@@ -26623,6 +26677,10 @@ msgstr "आप यह टैब बंद करके ऐप पर लौट �
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "आप यह विंडो बंद करके {host} पर लौट सकते हैं।"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "आप इसे बंद कर सकते हैं; फ़ाइल 7 दिन रहती है।"
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

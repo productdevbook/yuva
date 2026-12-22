@@ -2799,6 +2799,10 @@ msgstr "Un spațiu de lucru are cel mult 100 de politici SLA. Ștergeți mai în
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Un spațiu de lucru conține echipa, căsuțele și conversațiile tale. Ești proprietarul lui și poți invita pe alții mai târziu."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Un fișier ZIP cu tot ce păstrați despre această persoană."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Ceasurile se schimbă pe {date}; orele rămân {start}–{end} ora local
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Delegați"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Căzut"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Indisponibil din {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Descarcă"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "A expirat {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Expiră pe {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Expirare"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportă"
@@ -8746,6 +8761,11 @@ msgstr "Exportă toate potrivirile (CSV)"
 msgid "Export all matching"
 msgstr "Exportă toate potrivirile"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Exportă datele"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Fișier de export"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportă o singură dată ca fișier .zip. Google îți trimite un link pe e-mail când este gata; pentru o căsuță mare poate dura o zi sau mai mult."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exportă fără atașamente"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Căsuțele taie subiectele mai lungi de 80 de caractere."
 msgid "Incident"
 msgstr "Incident"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Include atașamentele"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Include notele interne"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Preferințe"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Recomandat: Yuva îl citește din nou când furnizorul își schimbă certificatul."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Se pregătește"
@@ -22078,6 +22109,10 @@ msgstr "Evenimentele pe care le alegi sunt trimise la această adresă pe măsur
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Cuvintele exacte pe care le-au văzut lângă caseta de bifat sau semnătură."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Exportul a eșuat pe server."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Fișierul de export"
@@ -22127,6 +22162,7 @@ msgstr "Fișierul este mai mare de 20 MB. Împarte-l în fișiere mai mici."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Fișierul este mai mare decât acceptă acest server pentru un fișier de export. Împarte exportul sau întreabă operatorul serverului."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Fișierul este prea mare."
@@ -22139,10 +22175,18 @@ msgstr "Fișierul a fost refuzat."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Părțile fișierului au fost șterse. Alege un fișier corectat pentru încărcare."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Fișierele dispar pentru toți."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Fișierele depășesc cei {max} pe care îi poate transporta un e-mail. Elimină câteva ca să îl trimiți."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Fișierele sunt prea mari. Exportă fără atașamente."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Fire care conțin doar e-mailul echipei tale"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Fire al căror ultim mesaj este în această zi sau după"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Trei exporturi rulează deja în acest spațiu de lucru. Încearcă din nou când se termină unul."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Cu o conversație deschisă"
 msgid "With an open conversation · {waiting}"
 msgstr "Cu o conversație deschisă · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "cu atașamente"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "cu note interne"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Fără subiect propriu, acestea primesc subiectul în {base}: {languages
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Fără vizitatori anonimi, pot scrie doar utilizatorii conectați cu un token de identitate."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "fără atașamente"
@@ -26623,6 +26677,10 @@ msgstr "Poți închide această filă și te poți întoarce în aplicație."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Poți închide această fereastră și te poți întoarce la {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Poți închide fereastra; fișierul rămâne 7 zile."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "Ein Arbeitsbereich hat höchstens 100 SLA-Richtlinien. Löschen Sie zuer
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Ein Workspace enthält Ihr Team, Postfächer und Unterhaltungen. Sie sind sein Eigentümer und können später andere einladen."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Eine ZIP-Datei mit allem, was Sie über diese Person speichern."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Die Uhr wird am {date} umgestellt; die Sendezeiten bleiben {start}–{en
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Stellvertreter"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Ausgefallen"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Ausgefallen seit {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Herunterladen"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Abgelaufen"
 msgid "Expired {ends}"
 msgstr "Abgelaufen {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Läuft ab: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Ablauf"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportieren"
@@ -8746,6 +8761,11 @@ msgstr "Alle Treffer exportieren (CSV)"
 msgid "Export all matching"
 msgstr "Alle Treffer exportieren"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Daten exportieren"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Exportdatei"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportieren Sie einmal als .zip-Datei. Google sendet Ihnen einen Link per Mail, wenn sie fertig ist; bei einem großen Postfach kann das einen Tag oder länger dauern."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Ohne Anhänge exportieren"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Zusätzliche Scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Postfächer schneiden Betreffzeilen ab, die länger als 80 Zeichen sind.
 msgid "Incident"
 msgstr "Vorfall"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Anhänge einschließen"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Interne Notizen einschließen"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Einstellungen"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Bevorzugt: Yuva liest es erneut, wenn der Anbieter sein Zertifikat erneuert."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Wird vorbereitet"
@@ -22078,6 +22109,10 @@ msgstr "Die gewählten Ereignisse werden an diese Adresse gesendet, sobald sie e
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Der genaue Wortlaut, den sie neben dem Kontrollkästchen oder der Unterschrift sahen."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Der Export ist auf dem Server fehlgeschlagen."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Die Exportdatei"
@@ -22127,6 +22162,7 @@ msgstr "Die Datei ist größer als 20 MB. Teilen Sie sie in kleinere Dateien."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Die Datei ist größer, als dieser Server für eine Exportdatei annimmt. Teilen Sie den Export oder fragen Sie den Betreiber des Servers."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Die Datei ist zu groß."
@@ -22139,10 +22175,18 @@ msgstr "Die Datei wurde abgelehnt."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Die Teile der Datei wurden gelöscht. Wählen Sie eine korrigierte Datei zum Hochladen."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Die Dateien sind für alle weg."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Die Dateien sind größer als die {max}, die eine E-Mail fassen kann. Entfernen Sie einige, um sie zu senden."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Die Dateien sind zu groß. Exportieren Sie ohne Anhänge."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Threads nur mit Mail Ihres Teams"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Threads, deren letzte Nachricht am oder nach diesem Datum liegt"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "In diesem Workspace laufen bereits drei Exporte. Versuchen Sie es erneut, wenn einer fertig ist."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Mit einer offenen Unterhaltung"
 msgid "With an open conversation · {waiting}"
 msgstr "Mit offener Unterhaltung · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "mit Anhängen"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "mit internen Notizen"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Ohne eigenen Betreff erhalten diese den Betreff auf {base}: {languages}.
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Ohne anonyme Besucher können nur mit einem Identitäts-Token angemeldete Nutzer schreiben."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ohne Anhänge"
@@ -26623,6 +26677,10 @@ msgstr "Sie können diesen Tab schließen und zur App zurückkehren."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Sie können dieses Fenster schließen und zu {host} zurückgehen."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Sie können dieses Fenster schließen; die Datei bleibt 7 Tage."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

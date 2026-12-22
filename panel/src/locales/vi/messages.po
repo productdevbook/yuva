@@ -2799,6 +2799,10 @@ msgstr "Một không gian làm việc có tối đa 100 chính sách SLA. Hãy x
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Không gian làm việc chứa nhóm, hộp thư và các cuộc trò chuyện của bạn. Bạn là chủ sở hữu và có thể mời người khác sau."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Tệp ZIP chứa mọi thứ bạn lưu về người này."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Đồng hồ đổi vào {date}; giờ gửi vẫn là {start}–{end} t
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Người được ủy quyền"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Ngừng hoạt động"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Ngừng hoạt động từ {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Tải xuống"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Đã hết hạn {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Hết hạn {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Hết hạn"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Xuất"
@@ -8746,6 +8761,11 @@ msgstr "Xuất tất cả kết quả khớp (CSV)"
 msgid "Export all matching"
 msgstr "Xuất tất cả kết quả khớp"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Xuất dữ liệu"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Tệp xuất"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Xuất một lần dưới dạng tệp .zip. Google sẽ gửi cho bạn một liên kết khi sẵn sàng; với hộp thư lớn có thể mất một ngày hoặc hơn."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Xuất không kèm tệp đính kèm"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Hộp thư cắt bớt chủ đề dài hơn 80 ký tự."
 msgid "Incident"
 msgstr "Sự cố"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Bao gồm tệp đính kèm"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Bao gồm ghi chú nội bộ"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Tùy chọn"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Ưu tiên: Yuva đọc lại khi nhà cung cấp xoay vòng chứng chỉ của mình."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Đang chuẩn bị"
@@ -22078,6 +22109,10 @@ msgstr "Các sự kiện bạn chọn được gửi đến địa chỉ này kh
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Nguyên văn họ đã thấy bên cạnh ô tích hoặc chữ ký."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Việc xuất thất bại trên máy chủ."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Tệp xuất"
@@ -22127,6 +22162,7 @@ msgstr "Tệp lớn hơn 20 MB. Hãy chia thành các tệp nhỏ hơn."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Tệp lớn hơn mức máy chủ này nhận cho một tệp xuất. Hãy chia nhỏ bản xuất, hoặc hỏi người vận hành máy chủ."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Tệp quá lớn."
@@ -22139,10 +22175,18 @@ msgstr "Tệp bị từ chối."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Các phần của tệp đã bị xóa. Hãy chọn một tệp đã sửa để tải lên."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Các tệp sẽ biến mất với mọi người."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Các tệp vượt quá {max} mà một email có thể mang. Hãy bỏ bớt để gửi."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Các tệp quá lớn. Hãy xuất không kèm tệp đính kèm."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Các chuỗi chỉ có thư của nhóm bạn"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Các chuỗi có tin nhắn cuối từ ngày"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Đã có ba lần xuất đang chạy trong không gian làm việc này. Hãy thử lại khi một lần kết thúc."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Với cuộc trò chuyện đang mở"
 msgid "With an open conversation · {waiting}"
 msgstr "Có cuộc trò chuyện đang mở · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "có tệp đính kèm"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "có ghi chú nội bộ"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Không có tiêu đề riêng, các ngôn ngữ này nhận tiêu đề 
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Không có khách truy cập ẩn danh, chỉ người dùng đăng nhập bằng token danh tính mới viết được."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "không có tệp đính kèm"
@@ -26623,6 +26677,10 @@ msgstr "Bạn có thể đóng thẻ này và quay lại ứng dụng."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Bạn có thể đóng cửa sổ này và quay lại {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Bạn có thể đóng cửa sổ này; tệp được giữ trong 7 ngày."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

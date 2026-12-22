@@ -2799,6 +2799,10 @@ msgstr "ఒక వర్క్‌స్పేస్‌లో గరిష్ట�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "వర్క్‌స్పేస్ మీ బృందం, ఇన్‌బాక్స్‌లు మరియు సంభాషణలను కలిగి ఉంటుంది. మీరు దాని యజమాని, తర్వాత ఇతరులను ఆహ్వానించవచ్చు."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "ఈ వ్యక్తి గురించి మీ వద్ద ఉన్న ప్రతిదానితో కూడిన ZIP ఫైల్."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "{date} న గడియారాలు మారతాయి; సమయ�
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "ప్రతినిధులు"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "నిలిచిపోయింది"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since} నుండి నిలిచిపోయింది"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "డౌన్‌లోడ్"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} గడువు ముగిసింది"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "గడువు: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "గడువు"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "ఎగుమతి"
@@ -8746,6 +8761,11 @@ msgstr "అన్ని సరిపోలికలను ఎగుమతి చ
 msgid "Export all matching"
 msgstr "అన్ని సరిపోలికలను ఎగుమతి చేయండి"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "డేటాను ఎగుమతి చేయండి"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "ఎగుమతి ఫైల్"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip ఫైల్‌గా ఒకసారి ఎగుమతి చేయండి. సిద్ధమైనప్పుడు Google మీకు లింక్‌ను మెయిల్ చేస్తుంది; పెద్ద మెయిల్‌బాక్స్‌కు ఒక రోజు లేదా అంతకంటే ఎక్కువ పట్టవచ్చు."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "అటాచ్‌మెంట్‌లు లేకుండా ఎగుమతి చేయండి"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "ఇన్‌బాక్స్‌లు 80 అక్షరాల కం�
 msgid "Incident"
 msgstr "ఘటన"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "అటాచ్‌మెంట్‌లను చేర్చండి"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "అంతర్గత నోట్‌లను చేర్చండి"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "ప్రాధాన్యతలు"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "ప్రాధాన్యమైనది: ప్రొవైడర్ సర్టిఫికెట్‌ను మార్చినప్పుడు Yuva దాన్ని మళ్లీ చదువుతుంది."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "సిద్ధం చేస్తోంది"
@@ -22078,6 +22109,10 @@ msgstr "మీరు ఎంచుకున్న ఈవెంట్‌లు జ
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "చెక్‌బాక్స్ లేదా సంతకం పక్కన వారు చూసిన ఖచ్చితమైన పదాలు."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "సర్వర్‌లో ఎగుమతి విఫలమైంది."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "ఎగుమతి ఫైల్"
@@ -22127,6 +22162,7 @@ msgstr "ఫైల్ 20 MB కంటే పెద్దది. దాన్న�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ఫైల్ ఈ సర్వర్ ఒక ఎగుమతి ఫైల్‌కు తీసుకునే దాని కంటే పెద్దది. ఎగుమతిని విభజించండి, లేదా సర్వర్ ఆపరేటర్‌ను అడగండి."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ఫైల్ చాలా పెద్దది."
@@ -22139,10 +22175,18 @@ msgstr "ఫైల్ తిరస్కరించబడింది."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ఫైల్ భాగాలు తొలగించబడ్డాయి. అప్‌లోడ్ చేయడానికి సరిచేసిన ఫైల్‌ను ఎంచుకోండి."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "ఫైల్‌లు అందరికీ పోయాయి."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "ఫైల్‌లు ఒక ఇమెయిల్ పరిమితి అయిన {max} కంటే పెద్దవి. పంపడానికి కొన్నింటిని తీసివేయండి."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "ఫైల్‌లు చాలా పెద్దవి. అటాచ్‌మెంట్‌లు లేకుండా ఎగుమతి చేయండి."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "మీ బృందం మెయిల్ మాత్రమే ఉన�
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "చివరి సందేశం ఈ తేదీ లేదా తర్వాత ఉన్న థ్రెడ్‌లు"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "ఈ వర్క్‌స్పేస్‌లో మూడు ఎగుమతులు ఇప్పటికే నడుస్తున్నాయి. ఒకటి ముగిసినప్పుడు మళ్లీ ప్రయత్నించండి."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "తెరిచిన సంభాషణతో"
 msgid "With an open conversation · {waiting}"
 msgstr "తెరిచిన సంభాషణతో · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "అటాచ్‌మెంట్‌లతో"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "అంతర్గత నోట్‌లతో"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "సొంత విషయం లేనందున వీటికి {b
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "అనామక సందర్శకులు లేకపోతే, ఐడెంటిటీ టోకెన్‌తో సైన్ ఇన్ అయిన యూజర్‌లు మాత్రమే రాయగలరు."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "అటాచ్‌మెంట్‌లు లేకుండా"
@@ -26623,6 +26677,10 @@ msgstr "మీరు ఈ ట్యాబ్‌ను మూసివేసి �
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "మీరు ఈ విండోను మూసివేసి {host} కు తిరిగి వెళ్లవచ్చు."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "మీరు దీన్ని మూసివేయవచ్చు; ఫైల్ 7 రోజులు ఉంటుంది."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "Ruang kerja memiliki paling banyak 100 kebijakan SLA. Hapus satu terlebi
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Ruang kerja berisi tim, kotak masuk, dan percakapan Anda. Anda pemiliknya dan dapat mengundang orang lain nanti."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Berkas ZIP berisi semua yang Anda simpan tentang orang ini."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Jam berubah pada {date}; jam tetap {start}–{end} waktu setempat."
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Delegasi"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Mati"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Mati sejak {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Unduh"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Kedaluwarsa {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Kedaluwarsa {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Kedaluwarsa"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Ekspor"
@@ -8746,6 +8761,11 @@ msgstr "Ekspor semua yang cocok (CSV)"
 msgid "Export all matching"
 msgstr "Ekspor semua yang cocok"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Ekspor data"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "File ekspor"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Ekspor sekali sebagai file .zip. Google mengirim tautan lewat email saat siap; untuk kotak surat besar bisa makan waktu sehari atau lebih."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Ekspor tanpa lampiran"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Kotak masuk memotong subjek yang lebih dari 80 karakter."
 msgid "Incident"
 msgstr "Insiden"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Sertakan lampiran"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Sertakan catatan internal"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Preferensi"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Disarankan: Yuva membacanya lagi saat penyedia merotasi sertifikatnya."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Menyiapkan"
@@ -22078,6 +22109,10 @@ msgstr "Peristiwa yang Anda pilih dikirim ke alamat ini saat terjadi."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Kata-kata persis yang mereka lihat di samping kotak centang atau tanda tangan."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Ekspor gagal di server."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "File ekspor"
@@ -22127,6 +22162,7 @@ msgstr "File lebih besar dari 20 MB. Bagi menjadi file yang lebih kecil."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "File lebih besar dari yang diterima server ini untuk satu file ekspor. Bagi ekspor, atau tanyakan operator server."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "File terlalu besar."
@@ -22139,10 +22175,18 @@ msgstr "File ditolak."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Bagian file dihapus. Pilih file yang sudah diperbaiki untuk diunggah."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "File hilang untuk semua orang."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Ukuran file melebihi {max} yang bisa dibawa satu email. Hapus sebagian untuk mengirimnya."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Berkas terlalu besar. Ekspor tanpa lampiran."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Utas yang hanya berisi email tim Anda"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Utas yang pesan terakhirnya pada atau setelah"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Tiga ekspor sudah berjalan di ruang kerja ini. Coba lagi setelah salah satu selesai."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Dengan percakapan terbuka"
 msgid "With an open conversation · {waiting}"
 msgstr "Dengan percakapan terbuka · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "dengan lampiran"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "dengan catatan internal"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Tanpa subjek sendiri, bahasa-bahasa ini mendapat subjek dalam {base}: {l
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Tanpa pengunjung anonim, hanya pengguna yang masuk dengan token identitas yang dapat menulis."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "tanpa lampiran"
@@ -26623,6 +26677,10 @@ msgstr "Anda dapat menutup tab ini dan kembali ke aplikasi."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Anda dapat menutup jendela ini dan kembali ke {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Anda dapat menutup ini; berkas disimpan selama 7 hari."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

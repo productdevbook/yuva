@@ -2799,6 +2799,10 @@ msgstr "워크스페이스에는 SLA 정책을 최대 100개까지 만들 수 �
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "워크스페이스에는 팀, 받은 편지함, 대화가 들어 있습니다. 당신이 소유자이며 나중에 다른 사람을 초대할 수 있습니다."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "이 사람에 대해 보관 중인 모든 내용을 담은 ZIP 파일입니다."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "{date}에 시계가 바뀝니다. 발송 시간은 현지 시간으로 {
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "대리인"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "다운"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since}부터 중단됨"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "다운로드"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} 만료됨"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "{expires}에 만료"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "만료"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "내보내기"
@@ -8746,6 +8761,11 @@ msgstr "일치하는 항목 모두 내보내기(CSV)"
 msgid "Export all matching"
 msgstr "일치하는 항목 모두 내보내기"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "데이터 내보내기"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "내보내기 파일"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip 파일로 한 번 내보내세요. 준비되면 Google이 링크를 메일로 보내 주며, 큰 메일함은 하루 이상 걸릴 수 있습니다."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "첨부 파일 없이 내보내기"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "받은 편지함은 80자를 넘는 제목을 잘라냅니다."
 msgid "Incident"
 msgstr "인시던트"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "첨부 파일 포함"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "내부 메모 포함"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "환경설정"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "권장: 공급자가 인증서를 교체하면 Yuva가 다시 읽습니다."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "준비 중"
@@ -22078,6 +22109,10 @@ msgstr "선택한 이벤트가 발생하는 즉시 이 주소로 전송됩니다
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "체크박스나 서명 옆에 표시된 정확한 문구."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "서버에서 내보내기에 실패했습니다."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "내보내기 파일"
@@ -22127,6 +22162,7 @@ msgstr "파일이 20MB보다 큽니다. 더 작은 파일로 나누세요."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "파일이 이 서버가 내보내기 파일 하나로 받는 크기보다 큽니다. 내보내기를 나누거나 서버 운영자에게 문의하세요."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "파일이 너무 큽니다."
@@ -22139,10 +22175,18 @@ msgstr "파일이 거부되었습니다."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "파일의 부분이 삭제되었습니다. 수정된 파일을 선택해 업로드하세요."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "파일이 모든 사람에게서 사라집니다."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "파일이 메일에 담을 수 있는 {max}보다 큽니다. 보내려면 일부를 제거하세요."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "파일이 너무 큽니다. 첨부 파일 없이 내보내세요."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "팀 메일만 있는 스레드"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "마지막 메시지가 다음 날짜 이후인 스레드"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "이 워크스페이스에서 이미 내보내기 세 건이 실행 중입니다. 하나가 끝난 뒤 다시 시도하세요."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "열린 대화가 있음"
 msgid "With an open conversation · {waiting}"
 msgstr "열린 대화 있음 · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "첨부 파일 포함"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "내부 메모 포함"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "자체 제목이 없어 {base} 제목을 받는 언어: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "익명 방문자가 없으면 ID 토큰으로 로그인한 사용자만 작성할 수 있습니다."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "첨부 파일 없음"
@@ -26623,6 +26677,10 @@ msgstr "이 탭을 닫고 앱으로 돌아가도 됩니다."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "이 창을 닫고 {host}(으)로 돌아가도 됩니다."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "이 창을 닫아도 됩니다. 파일은 7일 동안 보관됩니다."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "Un espai de treball té com a màxim 100 polítiques d'SLA. Elimineu-ne 
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Un espai de treball conté el teu equip, les safates i les converses. En ets el propietari i pots convidar-hi altres persones més tard."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Un fitxer ZIP amb tot el que teniu sobre aquesta persona."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Els rellotges canvien el {date}; l’horari continua sent {start}–{end
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Delegats"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Caigut"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Caigut des de les {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Descarrega"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Va caducar {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Caduca el {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Caducitat"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exporta"
@@ -8746,6 +8761,11 @@ msgstr "Exporta totes les coincidències (CSV)"
 msgid "Export all matching"
 msgstr "Exporta totes les coincidències"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Exporta les dades"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Fitxer d'exportació"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exporta una vegada com a fitxer .zip. Google t'envia un enllaç per correu quan és a punt; per a una bústia gran pot trigar un dia o més."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exporta sense adjunts"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Les safates tallen els assumptes de més de 80 caràcters."
 msgid "Incident"
 msgstr "Incident"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Inclou els adjunts"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Inclou les notes internes"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Preferències"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Preferit: Yuva el torna a llegir quan el proveïdor renova el certificat."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Preparant"
@@ -22078,6 +22109,10 @@ msgstr "Els esdeveniments que triïs s’envien a aquesta adreça a mesura que p
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Les paraules exactes que van veure al costat de la casella o la signatura."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "L'exportació ha fallat al servidor."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "El fitxer d'exportació"
@@ -22127,6 +22162,7 @@ msgstr "El fitxer és més gran de 20 MB. Divideix-lo en fitxers més petits."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "El fitxer és més gran del que accepta aquest servidor per a un fitxer d'exportació. Divideix l'exportació o consulta l'operador del servidor."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "El fitxer és massa gran."
@@ -22139,10 +22175,18 @@ msgstr "El fitxer s'ha rebutjat."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "S'han eliminat les parts del fitxer. Tria un fitxer corregit per pujar."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Els fitxers desapareixen per a tothom."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Els fitxers superen els {max} que pot portar un correu. Treu-ne alguns per enviar-lo."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Els fitxers són massa grans. Exporta sense adjunts."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Fils només de correu del teu equip"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Fils l'últim missatge dels quals és el dia indicat o després"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Ja s'estan executant tres exportacions en aquest espai de treball. Torna-ho a provar quan acabi una."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Amb una conversa oberta"
 msgid "With an open conversation · {waiting}"
 msgstr "Amb una conversa oberta · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "amb adjunts"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "amb notes internes"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Sense assumpte propi, aquestes reben l’assumpte en {base}: {languages}
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Sense visitants anònims, només poden escriure els usuaris que han iniciat la sessió amb un token d’identitat."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "sense adjunts"
@@ -26623,6 +26677,10 @@ msgstr "Pots tancar aquesta pestanya i tornar a l’app."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Pots tancar aquesta finestra i tornar a {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Pots tancar això; el fitxer es conserva 7 dies."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

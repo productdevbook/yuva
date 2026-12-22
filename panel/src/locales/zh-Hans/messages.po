@@ -2799,6 +2799,10 @@ msgstr "一个工作区最多有 100 条 SLA 策略。请先删除一条。"
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "工作区包含你的团队、收件箱和对话。你是它的所有者,之后可以邀请其他人。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "一个 ZIP 文件，包含你们保存的有关此人的所有内容。"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "时钟将在 {date} 调整；发送时段仍为当地时间 {start}–{e
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "代理人"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "故障"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "自 {since} 起宕机"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "下载"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends}已过期"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "{expires} 过期"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "有效期"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "导出"
@@ -8746,6 +8761,11 @@ msgstr "导出所有匹配项（CSV）"
 msgid "Export all matching"
 msgstr "导出所有匹配项"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "导出数据"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "导出文件"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "导出一次为 .zip 文件。准备好后 Google 会用邮件发给你链接;邮箱很大时可能需要一天或更久。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "不带附件导出"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "收件箱会截断超过 80 个字符的主题。"
 msgid "Incident"
 msgstr "事件"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "包含附件"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "包含内部备注"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "偏好设置"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "推荐:提供商轮换证书后,Yuva 会重新读取。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "准备中"
@@ -22078,6 +22109,10 @@ msgstr "你选择的事件发生时会发送到此地址。"
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "他们在复选框或签名旁看到的原话。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "服务器上的导出失败了。"
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "导出文件"
@@ -22127,6 +22162,7 @@ msgstr "文件大于 20 MB。请拆分成更小的文件。"
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "文件大于此服务器接受的单个导出文件大小。请拆分导出,或联系服务器运维人员。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "文件太大。"
@@ -22139,10 +22175,18 @@ msgstr "文件被拒绝。"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "该文件的各部分已被删除。请选择修正后的文件重新上传。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "这些文件将对所有人删除。"
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "文件超过了一封邮件可携带的 {max}。请移除一些再发送。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "文件太大。请不带附件导出。"
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "只有你团队邮件的会话串"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "最后一条消息在此日期当天或之后的会话串"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "此工作区已有三个导出正在运行。请等其中一个完成后再试。"
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "有待处理对话"
 msgid "With an open conversation · {waiting}"
 msgstr "有未处理对话 · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "含附件"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "含内部备注"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "没有自己的主题，将使用{base}主题的语言：{languages}。"
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "没有匿名访客时，只有使用身份令牌登录的用户才能写信。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "不含附件"
@@ -26623,6 +26677,10 @@ msgstr "你可以关闭此标签页并返回应用。"
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "你可以关闭此窗口并回到 {host}。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "可以关闭此窗口；文件会保留 7 天。"
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

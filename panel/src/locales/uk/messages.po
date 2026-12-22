@@ -2799,6 +2799,10 @@ msgstr "У робочому просторі може бути не більше
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Робочий простір об'єднує вашу команду, скриньки й розмови. Ви його власник і зможете пізніше запрошувати інших."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "ZIP-файл з усім, що ви зберігаєте про цю людину."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Годинники переводять {date}; години лишаю�
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Делеговані"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Не працює"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Недоступний з {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Завантажити"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Закінчився {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Спливає {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Термін дії"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Експорт"
@@ -8746,6 +8761,11 @@ msgstr "Експортувати всі збіги (CSV)"
 msgid "Export all matching"
 msgstr "Експортувати всі збіги"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Експортувати дані"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Файл експорту"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Експортуйте один раз як файл .zip. Google надішле посилання поштою, коли він буде готовий; для великої скриньки це може зайняти день і більше."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Експортувати без вкладень"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Вхідні обрізають теми довші за 80 символ
 msgid "Incident"
 msgstr "Інцидент"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Додати вкладення"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Додати внутрішні нотатки"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Налаштування"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Бажано: Yuva перечитує його, коли постачальник змінює свій сертифікат."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Підготовка"
@@ -22078,6 +22109,10 @@ msgstr "Вибрані події надсилаються на цю адрес�
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Точні слова, які вони бачили поруч із прапорцем чи підписом."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Експорт не вдався на сервері."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Файл експорту"
@@ -22127,6 +22162,7 @@ msgstr "Файл більший за 20 МБ. Розділіть його на �
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Файл більший, ніж цей сервер приймає для одного файлу експорту. Розділіть експорт або запитайте оператора сервера."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Файл завеликий."
@@ -22139,10 +22175,18 @@ msgstr "Файл відхилено."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Частини файлу видалено. Виберіть виправлений файл для завантаження."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Файли зникли для всіх."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Файли більші за {max}, які вміщує лист. Вилучіть частину, щоб надіслати його."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Файли завеликі. Експортуйте без вкладень."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Ланцюжки лише з листів вашої команди"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Ланцюжки, останнє повідомлення яких не раніше"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "У цьому робочому просторі вже тривають три експорти. Повторіть, коли один завершиться."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "З відкритою розмовою"
 msgid "With an open conversation · {waiting}"
 msgstr "З відкритою розмовою · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "з вкладеннями"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "з внутрішніми нотатками"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Без власної теми ці версії отримують те
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Без анонімних відвідувачів писати можуть лише користувачі, що ввійшли з токеном посвідчення."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "без вкладень"
@@ -26623,6 +26677,10 @@ msgstr "Цю вкладку можна закрити й повернутися 
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Це вікно можна закрити й повернутися на {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Це вікно можна закрити: файл зберігається 7 днів."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

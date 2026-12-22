@@ -2799,6 +2799,10 @@ msgstr "Pracovný priestor má najviac 100 politík SLA. Najprv jednu odstráňt
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Pracovný priestor obsahuje váš tím, schránky a konverzácie. Ste jeho vlastník a môžete neskôr pozvať ďalších."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Súbor ZIP so všetkým, čo o tejto osobe uchovávate."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Hodiny sa menia {date}; hodiny zostávajú {start}–{end} miestneho ča
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Zástupcovia"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Nefunguje"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Nedostupné od {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Stiahnuť"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Vypršalo {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Vyprší {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Platnosť"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportovať"
@@ -8746,6 +8761,11 @@ msgstr "Exportovať všetky zhody (CSV)"
 msgid "Export all matching"
 msgstr "Exportovať všetky zhody"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Exportovať údaje"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Exportný súbor"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportujte raz ako súbor .zip. Google vám pošle odkaz e-mailom, keď bude pripravený; pri veľkej schránke to môže trvať deň aj dlhšie."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exportovať bez príloh"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Schránky orezávajú predmety dlhšie než 80 znakov."
 msgid "Incident"
 msgstr "Incident"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Zahrnúť prílohy"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Zahrnúť interné poznámky"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Predvoľby"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Uprednostnené: Yuva ho znova načíta, keď poskytovateľ vymení certifikát."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Pripravuje sa"
@@ -22078,6 +22109,10 @@ msgstr "Vybrané udalosti sa na túto adresu posielajú, len čo nastanú."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Presné slová, ktoré videli vedľa začiarkavacieho políčka alebo podpisu."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Export na serveri zlyhal."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Exportný súbor"
@@ -22127,6 +22162,7 @@ msgstr "Súbor je väčší než 20 MB. Rozdeľte ho na menšie súbory."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Súbor je väčší, než tento server prijíma pre jeden exportný súbor. Rozdeľte export, alebo sa opýtajte prevádzkovateľa servera."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Súbor je príliš veľký."
@@ -22139,10 +22175,18 @@ msgstr "Súbor bol odmietnutý."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Časti súboru boli odstránené. Vyberte opravený súbor na nahratie."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Súbory sú preč pre všetkých."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Súbory sú väčšie ako {max}, ktoré e-mail unesie. Ak ho chcete odoslať, niektoré odstráňte."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Súbory sú príliš veľké. Exportujte bez príloh."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Vlákna len s poštou vášho tímu"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Vlákna, ktorých posledná správa je v tento deň alebo neskôr"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "V tomto pracovnom priestore už bežia tri exporty. Skúste to znova, keď jeden skončí."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "S otvorenou konverzáciou"
 msgid "With an open conversation · {waiting}"
 msgstr "S otvorenou konverzáciou · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "s prílohami"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "s internými poznámkami"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Bez vlastného predmetu dostanú tieto predmet v jazyku {base}: {languag
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Bez anonymných návštevníkov môžu písať len používatelia prihlásení identifikačným tokenom."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "bez príloh"
@@ -26623,6 +26677,10 @@ msgstr "Túto kartu môžete zavrieť a vrátiť sa do aplikácie."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Toto okno môžete zavrieť a vrátiť sa na {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Okno môžete zavrieť; súbor zostane 7 dní."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

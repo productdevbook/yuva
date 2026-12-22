@@ -2799,6 +2799,10 @@ msgstr "ワークスペースに作成できる SLA ポリシーは最大 100 �
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "ワークスペースには、チーム、受信トレイ、会話が含まれます。あなたがオーナーで、後から他のメンバーを招待できます。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "この人について保持しているすべてを収めた ZIP ファイルです。"
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "{date}に時計が切り替わります。送信時間は現地時間で
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "代理人"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "ダウン"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since} から停止中"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "ダウンロード"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} に期限切れ"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "有効期限: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "有効期限"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "エクスポート"
@@ -8746,6 +8761,11 @@ msgstr "一致するすべてをエクスポート（CSV）"
 msgid "Export all matching"
 msgstr "一致するすべてをエクスポート"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "データをエクスポート"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "エクスポートファイル"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip ファイルとして一度エクスポートしてください。準備ができると Google がリンクをメールで送ります。大きなメールボックスでは 1 日以上かかることがあります。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "添付ファイルなしでエクスポート"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "受信トレイでは、80 文字を超える件名は切り捨てられ
 msgid "Incident"
 msgstr "インシデント"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "添付ファイルを含める"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "内部メモを含める"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "環境設定"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "推奨: プロバイダーが証明書を更新したとき、Yuva が再度読み取ります。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "準備中"
@@ -22078,6 +22109,10 @@ msgstr "選択したイベントは、発生するたびにこのアドレスへ
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "チェックボックスまたは署名の隣に表示されていた正確な文言。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "サーバーでエクスポートに失敗しました。"
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "エクスポートファイル"
@@ -22127,6 +22162,7 @@ msgstr "ファイルが 20 MB を超えています。小さなファイルに�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ファイルが、このサーバーが受け付けるエクスポートファイル 1 つのサイズを超えています。エクスポートを分割するか、サーバーの運用担当者に相談してください。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ファイルが大きすぎます。"
@@ -22139,10 +22175,18 @@ msgstr "ファイルが拒否されました。"
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ファイルのパートは削除されました。修正したファイルを選んでアップロードしてください。"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "ファイルはすべての人から削除されます。"
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "ファイルの合計が、メールで送れる {max} を超えています。送信するにはいくつか外してください。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "ファイルが大きすぎます。添付ファイルなしでエクスポートしてください。"
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "チームのメールのみのスレッド"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "最後のメッセージが次の日付以降のスレッド"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "このワークスペースではすでに 3 件のエクスポートが実行中です。1 件が終わってからもう一度お試しください。"
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "オープンな会話あり"
 msgid "With an open conversation · {waiting}"
 msgstr "未解決の会話あり · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "添付ファイルあり"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "内部メモあり"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "独自の件名がないため、{base}の件名が使われる言語: {
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "匿名の訪問者を許可しない場合、ID トークンでサインインしたユーザーのみ書き込めます。"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "添付ファイルなし"
@@ -26623,6 +26677,10 @@ msgstr "このタブを閉じてアプリに戻れます。"
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "このウィンドウを閉じて {host} に戻れます。"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "閉じてもかまいません。ファイルは 7 日間保存されます。"
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

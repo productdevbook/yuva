@@ -2799,6 +2799,10 @@ msgstr "Een werkruimte heeft maximaal 100 SLA-beleidsregels. Verwijder er eerst 
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Een werkruimte bevat je team, mailboxen en gesprekken. Jij bent de eigenaar en kunt later anderen uitnodigen."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Een ZIP-bestand met alles wat je over deze persoon bewaart."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "De klok verandert op {date}; de uren blijven {start}–{end} lokale tijd
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Gemachtigden"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Uitgevallen"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Offline sinds {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Downloaden"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Verlopen {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Verloopt {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Vervaldatum"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exporteren"
@@ -8746,6 +8761,11 @@ msgstr "Alle resultaten exporteren (CSV)"
 msgid "Export all matching"
 msgstr "Alle resultaten exporteren"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Gegevens exporteren"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Exportbestand"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exporteer één keer als .zip-bestand. Google mailt je een link wanneer het klaar is; voor een grote mailbox kan dat een dag of langer duren."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exporteren zonder bijlagen"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Inboxen kappen onderwerpen af die langer zijn dan 80 tekens."
 msgid "Incident"
 msgstr "Incident"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Bijlagen opnemen"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Interne notities opnemen"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Voorkeuren"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Voorkeur: Yuva leest het opnieuw wanneer de provider het certificaat vernieuwt."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Voorbereiden"
@@ -22078,6 +22109,10 @@ msgstr "De gekozen gebeurtenissen worden naar dit adres verzonden zodra ze plaat
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De exacte woorden die ze naast het selectievakje of de handtekening zagen."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "De export is mislukt op de server."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Het exportbestand"
@@ -22127,6 +22162,7 @@ msgstr "Het bestand is groter dan 20 MB. Splits het in kleinere bestanden."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Het bestand is groter dan deze server voor één exportbestand aanneemt. Splits de export, of vraag het aan de beheerder van de server."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Het bestand is te groot."
@@ -22139,10 +22175,18 @@ msgstr "Het bestand is geweigerd."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "De delen van het bestand zijn verwijderd. Kies een gecorrigeerd bestand om te uploaden."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "De bestanden zijn voor iedereen weg."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "De bestanden zijn groter dan de {max} die een mail kan bevatten. Verwijder er een paar om hem te versturen."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "De bestanden zijn te groot. Exporteer zonder bijlagen."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Threads met alleen mail van je team"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Threads waarvan het laatste bericht op of na deze datum valt"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "In deze werkruimte lopen al drie exports. Probeer het opnieuw als er een klaar is."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Met een open gesprek"
 msgid "With an open conversation · {waiting}"
 msgstr "Met een open gesprek · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "met bijlagen"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "met interne notities"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Zonder eigen onderwerp krijgen deze het onderwerp in het {base}: {langua
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Zonder anonieme bezoekers kunnen alleen gebruikers die met een identiteitstoken zijn ingelogd schrijven."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "zonder bijlagen"
@@ -26623,6 +26677,10 @@ msgstr "Je kunt dit tabblad sluiten en teruggaan naar de app."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Je kunt dit venster sluiten en teruggaan naar {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Je kunt dit sluiten; het bestand blijft 7 dagen staan."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

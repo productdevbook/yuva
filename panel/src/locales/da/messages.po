@@ -2799,6 +2799,10 @@ msgstr "Et arbejdsområde har højst 100 SLA-politikker. Slet først en."
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Et arbejdsområde rummer dit team, postkasser og samtaler. Du er ejer og kan invitere andre senere."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "En ZIP-fil med alt, hvad I har om denne person."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Urene skifter den {date}; tiderne forbliver {start}–{end} lokal tid."
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Stedfortrædere"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Nede"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Nede siden {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Download"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Udløbet {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Udløber {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Udløb"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Eksportér"
@@ -8746,6 +8761,11 @@ msgstr "Eksportér alle resultater (CSV)"
 msgid "Export all matching"
 msgstr "Eksportér alle resultater"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Eksportér data"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Eksportfil"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Eksportér én gang som en .zip-fil. Google sender dig et link, når den er klar; for en stor postkasse kan det tage en dag eller mere."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Eksportér uden vedhæftede filer"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Indbakker afkorter emner, der er længere end 80 tegn."
 msgid "Incident"
 msgstr "Hændelse"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Medtag vedhæftede filer"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Medtag interne noter"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Præferencer"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Foretrukket: Yuva læser den igen, når udbyderen skifter sit certifikat."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Forbereder"
@@ -22078,6 +22109,10 @@ msgstr "De valgte hændelser sendes til denne adresse, når de sker."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "De præcise ord, de så ved siden af afkrydsningsfeltet eller underskriften."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Eksporten mislykkedes på serveren."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Eksportfilen"
@@ -22127,6 +22162,7 @@ msgstr "Filen er større end 20 MB. Del den i mindre filer."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Filen er større, end denne server tager imod for én eksportfil. Del eksporten, eller spørg serverens operatør."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Filen er for stor."
@@ -22139,10 +22175,18 @@ msgstr "Filen blev afvist."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Filens dele blev slettet. Vælg en rettet fil at uploade."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Filerne er væk for alle."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Filerne fylder mere end de {max}, en mail kan rumme. Fjern nogle af dem for at sende den."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Filerne er for store. Eksportér uden vedhæftede filer."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Tråde med kun dit teams mail"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Tråde, hvis sidste besked er på eller efter"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Tre eksporter kører allerede i dette arbejdsområde. Prøv igen, når en er færdig."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Med en åben samtale"
 msgid "With an open conversation · {waiting}"
 msgstr "Med en åben samtale · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "med vedhæftede filer"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "med interne noter"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Uden deres eget emne får disse emnet på {base}: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Uden anonyme besøgende kan kun brugere, der er logget ind med et identitetstoken, skrive."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "uden vedhæftede filer"
@@ -26623,6 +26677,10 @@ msgstr "Du kan lukke denne fane og gå tilbage til appen."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Du kan lukke dette vindue og gå tilbage til {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Du kan lukke dette; filen bliver liggende i 7 dage."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "Ένας χώρος εργασίας έχει έως 100 πολιτικ�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Ένας χώρος εργασίας περιέχει την ομάδα, τα εισερχόμενα και τις συνομιλίες σας. Είστε ο ιδιοκτήτης του και μπορείτε να προσκαλέσετε άλλους αργότερα."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Ένα αρχείο ZIP με όλα όσα τηρείτε για αυτό το άτομο."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Η ώρα αλλάζει στις {date}· οι ώρες παραμέν�
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Εντεταλμένοι"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Εκτός λειτουργίας"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Εκτός λειτουργίας από {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Λήψη"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Έληξε {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Λήγει {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Λήξη"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Εξαγωγή"
@@ -8746,6 +8761,11 @@ msgstr "Εξαγωγή όλων των αποτελεσμάτων (CSV)"
 msgid "Export all matching"
 msgstr "Εξαγωγή όλων των αποτελεσμάτων"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Εξαγωγή δεδομένων"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Αρχείο εξαγωγής"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Εξαγάγετε μία φορά ως αρχείο .zip. Η Google σας στέλνει σύνδεσμο όταν είναι έτοιμο· για μεγάλο γραμματοκιβώτιο μπορεί να πάρει μια μέρα ή και περισσότερο."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Εξαγωγή χωρίς συνημμένα"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Τα εισερχόμενα κόβουν θέματα μεγαλύτερ
 msgid "Incident"
 msgstr "Περιστατικό"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Συμπερίληψη συνημμένων"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Συμπερίληψη εσωτερικών σημειώσεων"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Προτιμήσεις"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Προτιμάται: το Yuva το διαβάζει ξανά όταν ο πάροχος ανανεώνει το πιστοποιητικό του."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Προετοιμασία"
@@ -22078,6 +22109,10 @@ msgstr "Τα συμβάντα που επιλέγετε στέλνονται σ�
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Τα ακριβή λόγια που είδαν δίπλα στο πλαίσιο επιλογής ή την υπογραφή."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Η εξαγωγή απέτυχε στον διακομιστή."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Το αρχείο εξαγωγής"
@@ -22127,6 +22162,7 @@ msgstr "Το αρχείο είναι μεγαλύτερο από 20 MB. Χωρί
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Το αρχείο είναι μεγαλύτερο από όσο δέχεται αυτός ο διακομιστής για ένα αρχείο εξαγωγής. Χωρίστε την εξαγωγή ή ρωτήστε τον διαχειριστή του διακομιστή."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Το αρχείο είναι πολύ μεγάλο."
@@ -22139,10 +22175,18 @@ msgstr "Το αρχείο απορρίφθηκε."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Τα μέρη του αρχείου διαγράφηκαν. Επιλέξτε διορθωμένο αρχείο για μεταφόρτωση."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Τα αρχεία έχουν χαθεί για όλους."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Τα αρχεία ξεπερνούν τα {max} που χωράει ένα email. Αφαιρέστε μερικά για να το στείλετε."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Τα αρχεία είναι πολύ μεγάλα. Κάνε εξαγωγή χωρίς συνημμένα."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Νήματα μόνο με αλληλογραφία της ομάδας 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Νήματα των οποίων το τελευταίο μήνυμα είναι την ή μετά από"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Τρεις εξαγωγές τρέχουν ήδη σε αυτόν τον χώρο εργασίας. Δοκιμάστε ξανά όταν τελειώσει μία."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Με ανοιχτή συνομιλία"
 msgid "With an open conversation · {waiting}"
 msgstr "Με ανοιχτή συνομιλία · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "με συνημμένα"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "με εσωτερικές σημειώσεις"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Χωρίς δικό τους θέμα, αυτές λαμβάνουν τ�
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Χωρίς ανώνυμους επισκέπτες, μόνο χρήστες που έχουν συνδεθεί με token ταυτότητας μπορούν να γράφουν."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "χωρίς συνημμένα"
@@ -26623,6 +26677,10 @@ msgstr "Μπορείτε να κλείσετε αυτή την καρτέλα κ
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Μπορείτε να κλείσετε αυτό το παράθυρο και να επιστρέψετε στο {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Μπορείς να κλείσεις το παράθυρο· το αρχείο μένει για 7 ημέρες."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "ಒಂದು ಕಾರ್ಯಕ್ಷೇತ್ರದಲ್ಲಿ ಗರ�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "ವರ್ಕ್‌ಸ್ಪೇಸ್ ನಿಮ್ಮ ತಂಡ, ಇನ್‌ಬಾಕ್ಸ್‌ಗಳು ಮತ್ತು ಸಂಭಾಷಣೆಗಳನ್ನು ಹೊಂದಿರುತ್ತದೆ. ನೀವು ಅದರ ಮಾಲೀಕರು ಮತ್ತು ನಂತರ ಇತರರನ್ನು ಆಹ್ವಾನಿಸಬಹುದು."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "ಈ ವ್ಯಕ್ತಿಯ ಬಗ್ಗೆ ನೀವು ಹೊಂದಿರುವ ಎಲ್ಲವನ್ನೂ ಒಳಗೊಂಡ ZIP ಫೈಲ್."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "{date} ರಂದು ಗಡಿಯಾರಗಳು ಬದಲಾಗುತ್
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "ಪ್ರತಿನಿಧಿಗಳು"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "ಸ್ಥಗಿತ"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since} ರಿಂದ ಸ್ಥಗಿತ"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "ಡೌನ್‌ಲೋಡ್"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "{ends} ಅವಧಿ ಮುಗಿಯಿತು"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "ಅವಧಿ ಮುಗಿಯುವುದು: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "ಅವಧಿ ಮುಕ್ತಾಯ"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "ರಫ್ತು"
@@ -8746,6 +8761,11 @@ msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್�
 msgid "Export all matching"
 msgstr "ಎಲ್ಲಾ ಹೊಂದಾಣಿಕೆಗಳನ್ನು ರಫ್ತು ಮಾಡಿ"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "ಡೇಟಾ ರಫ್ತು ಮಾಡಿ"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "ರಫ್ತು ಫೈಲ್"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip ಫೈಲ್ ಆಗಿ ಒಮ್ಮೆ ರಫ್ತು ಮಾಡಿ. ಅದು ಸಿದ್ಧವಾದಾಗ Google ನಿಮಗೆ ಲಿಂಕ್ ಮೇಲ್ ಮಾಡುತ್ತದೆ; ದೊಡ್ಡ ಮೇಲ್‌ಬಾಕ್ಸ್‌ಗೆ ಅದು ಒಂದು ದಿನ ಅಥವಾ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳಬಹುದು."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "ಲಗತ್ತುಗಳಿಲ್ಲದೆ ರಫ್ತು ಮಾಡಿ"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "ಇನ್‌ಬಾಕ್ಸ್‌ಗಳು 80 ಅಕ್ಷರಗಳಿ�
 msgid "Incident"
 msgstr "ಘಟನೆ"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "ಲಗತ್ತುಗಳನ್ನು ಸೇರಿಸಿ"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "ಆಂತರಿಕ ಟಿಪ್ಪಣಿಗಳನ್ನು ಸೇರಿಸಿ"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "ಆದ್ಯತೆಗಳು"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "ಆದ್ಯತೆ: ಪೂರೈಕೆದಾರರು ತಮ್ಮ ಪ್ರಮಾಣಪತ್ರವನ್ನು ಬದಲಾಯಿಸಿದಾಗ Yuva ಅದನ್ನು ಮತ್ತೆ ಓದುತ್ತದೆ."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ"
@@ -22078,6 +22109,10 @@ msgstr "ನೀವು ಆರಿಸಿದ ಈವೆಂಟ್‌ಗಳು ನಡೆ
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "ಚೆಕ್‌ಬಾಕ್ಸ್ ಅಥವಾ ಸಹಿ ಪಕ್ಕದಲ್ಲಿ ಅವರು ಕಂಡ ನಿಖರ ಪದಗಳು."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "ಸರ್ವರ್‌ನಲ್ಲಿ ರಫ್ತು ವಿಫಲವಾಯಿತು."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "ರಫ್ತು ಫೈಲ್"
@@ -22127,6 +22162,7 @@ msgstr "ಫೈಲ್ 20 MB ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ಅ�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "ಫೈಲ್ ಈ ಸರ್ವರ್ ಒಂದು ರಫ್ತು ಫೈಲ್‌ಗೆ ತೆಗೆದುಕೊಳ್ಳುವುದಕ್ಕಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ರಫ್ತನ್ನು ವಿಭಜಿಸಿ, ಅಥವಾ ಸರ್ವರ್‌ನ ನಿರ್ವಾಹಕರನ್ನು ಕೇಳಿ."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "ಫೈಲ್ ತುಂಬಾ ದೊಡ್ಡದು."
@@ -22139,10 +22175,18 @@ msgstr "ಫೈಲ್ ಅನ್ನು ನಿರಾಕರಿಸಲಾಯಿತು.
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "ಫೈಲ್‌ನ ಭಾಗಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ. ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ಸರಿಪಡಿಸಿದ ಫೈಲ್ ಆರಿಸಿ."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "ಫೈಲ್‌ಗಳು ಎಲ್ಲರಿಗೂ ಇಲ್ಲವಾಗಿವೆ."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "ಫೈಲ್‌ಗಳು ಒಂದು ಇಮೇಲ್‌ನ ಮಿತಿಯಾದ {max} ಗಿಂತ ದೊಡ್ಡದಾಗಿವೆ. ಕಳುಹಿಸಲು ಕೆಲವನ್ನು ತೆಗೆಯಿರಿ."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "ಫೈಲ್‌ಗಳು ತುಂಬಾ ದೊಡ್ಡದಾಗಿವೆ. ಲಗತ್ತುಗಳಿಲ್ಲದೆ ರಫ್ತು ಮಾಡಿ."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "ನಿಮ್ಮ ತಂಡದ ಮೇಲ್ ಮಾತ್ರ ಇರುವ �
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "ಕೊನೆಯ ಸಂದೇಶ ಈ ದಿನಾಂಕದಂದು ಅಥವಾ ನಂತರ ಇರುವ ಥ್ರೆಡ್‌ಗಳು"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "ಈ ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನಲ್ಲಿ ಈಗಾಗಲೇ ಮೂರು ರಫ್ತುಗಳು ಚಲಿಸುತ್ತಿವೆ. ಒಂದು ಮುಗಿದಾಗ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "ತೆರೆದ ಸಂಭಾಷಣೆಯೊಂದಿಗೆ"
 msgid "With an open conversation · {waiting}"
 msgstr "ತೆರೆದ ಸಂಭಾಷಣೆಯೊಂದಿಗೆ · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "ಲಗತ್ತುಗಳೊಂದಿಗೆ"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "ಆಂತರಿಕ ಟಿಪ್ಪಣಿಗಳೊಂದಿಗೆ"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "ಸ್ವಂತ ವಿಷಯವಿಲ್ಲದ ಕಾರಣ ಇವುಗ
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "ಅನಾಮಧೇಯ ಸಂದರ್ಶಕರಿಲ್ಲದಿದ್ದರೆ, ಗುರುತಿನ ಟೋಕನ್‌ನೊಂದಿಗೆ ಸೈನ್ ಇನ್ ಆದ ಬಳಕೆದಾರರು ಮಾತ್ರ ಬರೆಯಬಹುದು."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "ಲಗತ್ತುಗಳಿಲ್ಲದೆ"
@@ -26623,6 +26677,10 @@ msgstr "ನೀವು ಈ ಟ್ಯಾಬ್ ಮುಚ್ಚಿ ಆ್ಯಪ್�
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "ನೀವು ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚಿ {host} ಗೆ ಹಿಂತಿರುಗಬಹುದು."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "ನೀವು ಇದನ್ನು ಮುಚ್ಚಬಹುದು; ಫೈಲ್ 7 ದಿನ ಇರುತ್ತದೆ."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

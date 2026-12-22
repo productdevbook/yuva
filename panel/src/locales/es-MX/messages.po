@@ -2799,6 +2799,10 @@ msgstr "Un espacio de trabajo tiene como máximo 100 políticas de SLA. Elimina 
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "Un espacio de trabajo reúne a tu equipo, buzones y conversaciones. Eres su propietario y podrás invitar a otros más tarde."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "Un archivo ZIP con todo lo que guardan sobre esta persona."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Los relojes cambian el {date}; el horario sigue siendo {start}–{end} h
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Delegados"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Caído"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Caído desde las {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Descargar"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Caducó {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Vence el {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Caducidad"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportar"
@@ -8746,6 +8761,11 @@ msgstr "Exportar todas las coincidencias (CSV)"
 msgid "Export all matching"
 msgstr "Exportar todas las coincidencias"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Exportar datos"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Archivo de exportación"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exporta una vez como archivo .zip. Google te envía un enlace por correo cuando esté listo; en un buzón grande puede tardar un día o más."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exportar sin adjuntos"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "Las bandejas de entrada cortan los asuntos de más de 80 caracteres."
 msgid "Incident"
 msgstr "Incidente"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Incluir archivos adjuntos"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Incluir notas internas"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Preferencias"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Preferido: Yuva lo vuelve a leer cuando el proveedor renueva su certificado."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Preparando"
@@ -22078,6 +22109,10 @@ msgstr "Los eventos que elijas se envían a esta dirección según ocurren."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "Las palabras exactas que vieron junto a la casilla o la firma."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "La exportación falló en el servidor."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "El archivo de exportación"
@@ -22127,6 +22162,7 @@ msgstr "El archivo es más grande que 20 MB. Divídelo en archivos más pequeño
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "El archivo es más grande de lo que este servidor acepta para un archivo de exportación. Divide la exportación o consulta al operador del servidor."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "El archivo es demasiado grande."
@@ -22139,10 +22175,18 @@ msgstr "Se rechazó el archivo."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "Se eliminaron las partes del archivo. Elige un archivo corregido para subir."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "Los archivos desaparecen para todos."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "Los archivos superan los {max} que admite un correo. Quita algunos para enviarlo."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "Los archivos son demasiado grandes. Exporta sin adjuntos."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Hilos solo de correo de tu equipo"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Hilos cuyo último mensaje es de esta fecha o posterior"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Ya hay tres exportaciones en curso en este espacio de trabajo. Inténtalo de nuevo cuando termine una."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Con una conversación abierta"
 msgid "With an open conversation · {waiting}"
 msgstr "Con una conversación abierta · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "con adjuntos"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "con notas internas"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Sin asunto propio, estos reciben el asunto en {base}: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Sin visitantes anónimos, solo pueden escribir los usuarios que iniciaron sesión con un token de identidad."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "sin adjuntos"
@@ -26623,6 +26677,10 @@ msgstr "Puedes cerrar esta pestaña y volver a la app."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Puedes cerrar esta ventana y volver a {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Puedes cerrar esto; el archivo se conserva 7 días."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

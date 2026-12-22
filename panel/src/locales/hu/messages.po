@@ -2799,6 +2799,10 @@ msgstr "Egy munkaterület legfeljebb 100 SLA-szabályt tartalmazhat. Előbb tör
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "A munkaterület a csapatodat, a postafiókokat és a beszélgetéseket tartalmazza. Te vagy a tulajdonosa, és később meghívhatsz másokat."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "ZIP-fájl mindennel, amit erről a személyről tároltok."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "Az óraátállítás {date} napján van; az órák helyi idő szerint {s
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "Meghatalmazottak"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "Leállt"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "Leállva ekkortól: {since}"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "Letöltés"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "Lejárt: {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "Lejár: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "Lejárat"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "Exportálás"
@@ -8746,6 +8761,11 @@ msgstr "Az összes találat exportálása (CSV)"
 msgid "Export all matching"
 msgstr "Az összes találat exportálása"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "Adatok exportálása"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "Exportfájl"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr "Exportáld egyszer .zip fájlként. A Google e-mailben küld egy linket, amikor kész; nagy postafióknál ez egy napig vagy tovább is tarthat."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "Exportálás melléklet nélkül"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "A postafiókok levágják a 80 karakternél hosszabb tárgyakat."
 msgid "Incident"
 msgstr "Incidens"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "Mellékletekkel együtt"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "Belső jegyzetekkel együtt"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "Beállítások"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "Előnyben részesített: a Yuva újra beolvassa, amikor a szolgáltató lecseréli a tanúsítványát."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "Előkészítés"
@@ -22078,6 +22109,10 @@ msgstr "A kiválasztott események ide mennek, amint bekövetkeznek."
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "A pontos szavak, amelyeket a jelölőnégyzet vagy az aláírás mellett láttak."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "Az export a szerveren meghiúsult."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "Az exportfájl"
@@ -22127,6 +22162,7 @@ msgstr "A fájl nagyobb, mint 20 MB. Oszd fel kisebb fájlokra."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "A fájl nagyobb, mint amit ez a szerver egy exportfájlnál elfogad. Oszd fel az exportot, vagy kérdezd a szerver üzemeltetőjét."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "A fájl túl nagy."
@@ -22139,10 +22175,18 @@ msgstr "A fájlt elutasították."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "A fájl részeit törölték. Válassz egy javított fájlt a feltöltéshez."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "A fájlok mindenki számára törlődtek."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "A fájlok nagyobbak, mint az egy levélben elküldhető {max}. Távolíts el néhányat a küldéshez."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "A fájlok túl nagyok. Exportálj melléklet nélkül."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "Csak a csapatod leveleit tartalmazó szálak"
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "Szálak, amelyek utolsó üzenete ezen a napon vagy utána van"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "Ebben a munkaterületben már három export fut. Próbáld újra, ha egy befejeződik."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "Nyitott beszélgetéssel"
 msgid "With an open conversation · {waiting}"
 msgstr "Nyitott beszélgetéssel · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "mellékletekkel"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "belső jegyzetekkel"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "Saját tárgy nélkül ezek a(z) {base} tárgyat kapják: {languages}."
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "Névtelen látogatók nélkül csak az identitástokennel bejelentkezett felhasználók írhatnak."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "melléklet nélkül"
@@ -26623,6 +26677,10 @@ msgstr "Bezárhatod ezt a lapot, és visszatérhetsz az alkalmazáshoz."
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "Bezárhatod ezt az ablakot, és visszatérhetsz ide: {host}."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "Ezt bezárhatod; a fájl 7 napig megmarad."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."

@@ -2799,6 +2799,10 @@ msgstr "ஒரு பணியிடத்தில் அதிகபட்ச�
 msgid "A workspace holds your team, inboxes and conversations. You are its owner and can invite others later."
 msgstr "பணியிடம் உங்கள் குழு, இன்பாக்ஸ்கள், உரையாடல்களை வைத்திருக்கும். நீங்கள் அதன் உரிமையாளர்; பிறகு மற்றவர்களை அழைக்கலாம்."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "A ZIP file with everything you hold about this person."
+msgstr "இந்த நபரைப் பற்றி நீங்கள் வைத்திருக்கும் அனைத்தும் அடங்கிய ZIP கோப்பு."
+
 #: src/features/contact/PersonFacts.tsx
 #: src/features/product/ProductAbout.tsx
 msgid "About"
@@ -5986,6 +5990,7 @@ msgstr "{date} அன்று கடிகாரங்கள் மாறுக
 #: src/components/SheetPage.tsx
 #: src/components/Toasts.tsx
 #: src/features/broadcasts/sending/SenderIdentity.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/conversation/composer/DesignPreview.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
@@ -7134,6 +7139,7 @@ msgstr "பிரதிநிதிகள்"
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/broadcasts/useDeletion.tsx
 #: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/DeletePeople.tsx
 #: src/features/contact/DeletePersonDialog.tsx
 #: src/features/contact/PersonNotes.tsx
@@ -7888,6 +7894,10 @@ msgstr "செயலிழப்பு"
 #: src/features/status/MonitorPage.tsx
 msgid "Down since {since}"
 msgstr "{since} முதல் செயலிழப்பு"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Download"
+msgstr "பதிவிறக்கு"
 
 #. placeholder {0}: a.filename
 #: src/features/conversation/messages/Files.tsx
@@ -8730,10 +8740,15 @@ msgstr "Expired"
 msgid "Expired {ends}"
 msgstr "காலாவதியானது {ends}"
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "Expires {expires}"
+msgstr "காலாவதி: {expires}"
+
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Expiry"
 msgstr "காலாவதி"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/contact/PeopleBulk.tsx
 msgid "Export"
 msgstr "ஏற்றுமதி"
@@ -8746,6 +8761,11 @@ msgstr "பொருந்தும் அனைத்தையும் ஏற�
 msgid "Export all matching"
 msgstr "பொருந்தும் அனைத்தையும் ஏற்றுமதி செய்"
 
+#: src/features/contact/ContactPage.tsx
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export data"
+msgstr "தரவை ஏற்றுமதி செய்"
+
 #: src/features/migrations/SourceStep.tsx
 #: src/features/migrations/text.ts
 msgid "Export file"
@@ -8754,6 +8774,10 @@ msgstr "ஏற்றுமதிக் கோப்பு"
 #: src/features/migrations/guides.ts
 msgid "Export once as a .zip file. Google mails you a link when it is ready; for a large mailbox that can take a day or more."
 msgstr ".zip கோப்பாக ஒருமுறை ஏற்றுமதி செய்யுங்கள். தயாரானதும் Google இணைப்பை மின்னஞ்சலில் அனுப்பும்; பெரிய அஞ்சல்பெட்டிக்கு ஒரு நாள் அல்லது அதற்கு மேல் ஆகலாம்."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Export without attachments"
+msgstr "இணைப்புகள் இல்லாமல் ஏற்றுமதி செய்"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Exported the consent records of contacts"
@@ -8772,6 +8796,7 @@ msgid "Extra scopes"
 msgstr "Extra scopes"
 
 #: src/features/broadcasts/lists/import/importText.ts
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
@@ -10589,9 +10614,14 @@ msgstr "இன்பாக்ஸ்கள் 80 எழுத்துகளு�
 msgid "Incident"
 msgstr "சம்பவம்"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/ForwardDialog.tsx
 msgid "Include attachments"
 msgstr "இணைப்புகளைச் சேர்"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Include internal notes"
+msgstr "உள் குறிப்புகளைச் சேர்"
 
 #: src/features/settings/connections/WebhookEvents.tsx
 msgid "Include notes"
@@ -16589,6 +16619,7 @@ msgstr "விருப்பத்தேர்வுகள்"
 msgid "Preferred: Yuva reads it again when the provider rotates its certificate."
 msgstr "விருப்பமானது: வழங்குநர் சான்றிதழை மாற்றும்போது Yuva அதை மீண்டும் படிக்கும்."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/enums.ts
 msgid "Preparing"
 msgstr "தயாரிக்கிறது"
@@ -22078,6 +22109,10 @@ msgstr "நீங்கள் தேர்ந்தெடுக்கும் �
 msgid "The exact words they saw next to the checkbox or signature."
 msgstr "தேர்வுப்பெட்டி அல்லது கையொப்பத்தின் அருகே அவர்கள் பார்த்த சரியான சொற்கள்."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The export failed on the server."
+msgstr "சேவையகத்தில் ஏற்றுமதி தோல்வியடைந்தது."
+
 #: src/features/migrations/Access.tsx
 msgid "The export file"
 msgstr "ஏற்றுமதிக் கோப்பு"
@@ -22127,6 +22162,7 @@ msgstr "கோப்பு 20 MB-ஐ விடப் பெரியது. ச�
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "கோப்பு இந்தச் சேவையகம் ஒரு ஏற்றுமதிக் கோப்புக்கு ஏற்பதை விடப் பெரியது. ஏற்றுமதியைப் பிரியுங்கள், அல்லது சேவையக இயக்குநரிடம் கேளுங்கள்."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "கோப்பு மிகப் பெரியது."
@@ -22139,10 +22175,18 @@ msgstr "கோப்பு மறுக்கப்பட்டது."
 msgid "The file's parts were deleted. Pick a corrected file to upload."
 msgstr "கோப்பின் பகுதிகள் நீக்கப்பட்டன. பதிவேற்ற திருத்திய கோப்பைத் தேர்ந்தெடுங்கள்."
 
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are gone for everyone."
+msgstr "கோப்புகள் அனைவருக்கும் நீங்கிவிட்டன."
+
 #: src/features/conversation/composer/MailSize.tsx
 #: src/lib/errors.ts
 msgid "The files are larger than the {max} a mail can carry. Remove some of them to send it."
 msgstr "கோப்புகள் ஒரு மின்னஞ்சலின் வரம்பான {max}-ஐ விடப் பெரியவை. அனுப்ப சிலவற்றை நீக்குங்கள்."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "The files are too large. Export without attachments."
+msgstr "கோப்புகள் மிகப் பெரியவை. இணைப்புகள் இல்லாமல் ஏற்றுமதி செய்யவும்."
 
 #: src/lib/errors.ts
 msgid "The files of the forwarded messages are larger than 20 MiB together. Forward without attachments."
@@ -24082,6 +24126,10 @@ msgstr "உங்கள் குழுவின் அஞ்சல் மட்
 #: src/features/migrations/ChooseStep.tsx
 msgid "Threads whose last message is on or after"
 msgstr "கடைசிச் செய்தி இந்தத் தேதி அல்லது அதற்குப் பிறகு உள்ள இழைகள்"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "Three exports are already running in this workspace. Try again when one finishes."
+msgstr "இந்தப் பணியிடத்தில் மூன்று ஏற்றுமதிகள் ஏற்கெனவே ஓடுகின்றன. ஒன்று முடிந்ததும் மீண்டும் முயலுங்கள்."
 
 #: src/features/oauth/DraftPreview.tsx
 msgid "through {client}"
@@ -26234,9 +26282,14 @@ msgstr "திறந்த உரையாடலுடன்"
 msgid "With an open conversation · {waiting}"
 msgstr "திறந்த உரையாடலுடன் · {waiting}"
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "with attachments"
 msgstr "இணைப்புகளுடன்"
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "with internal notes"
+msgstr "உள் குறிப்புகளுடன்"
 
 #: src/features/contact/merge/MergeMoves.tsx
 msgid "With its sessions and visitor ids. Connected apps get the contact.deleted webhook with merged_into_id."
@@ -26316,6 +26369,7 @@ msgstr "சொந்தப் பொருள் இல்லாததால் 
 msgid "Without anonymous visitors, only users signed in with an identity token can write."
 msgstr "அநாமதேயப் பார்வையாளர்கள் இல்லையெனில், அடையாள டோக்கனுடன் உள்நுழைந்த பயனர்கள் மட்டுமே எழுத முடியும்."
 
+#: src/features/contact/DataExportDialog.tsx
 #: src/features/conversation/messages/Forward.tsx
 msgid "without attachments"
 msgstr "இணைப்புகள் இல்லாமல்"
@@ -26623,6 +26677,10 @@ msgstr "இந்தத் தாவலை மூடி ஆப்புக்க
 #: src/features/account/ConnectPage.tsx
 msgid "You can close this window and go back to {host}."
 msgstr "இந்தச் சாளரத்தை மூடி {host}-க்குத் திரும்பலாம்."
+
+#: src/features/contact/DataExportDialog.tsx
+msgid "You can close this; the file stays for 7 days."
+msgstr "இதை மூடலாம்; கோப்பு 7 நாட்கள் இருக்கும்."
 
 #: src/features/oauth/Consent.tsx
 msgid "You can disconnect it at any time in Settings, under Connected apps."
