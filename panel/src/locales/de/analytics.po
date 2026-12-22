@@ -1028,6 +1028,7 @@ msgstr "Format"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Von"
 
@@ -2431,8 +2432,9 @@ msgstr "Wie oft die Seite als nicht hilfreich bewertet wurde."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "An"
+msgstr "Bis"
 
 #: src/features/analytics/text.ts
 msgid "Today"

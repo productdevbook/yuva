@@ -1028,8 +1028,9 @@ msgstr "형식"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "보낸 사람"
+msgstr "시작"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "페이지가 도움 안 됨으로 평가된 횟수."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "받는 사람"
+msgstr "종료"
 
 #: src/features/analytics/text.ts
 msgid "Today"

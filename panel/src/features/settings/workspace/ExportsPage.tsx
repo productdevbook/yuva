@@ -121,7 +121,7 @@ function NewExport({ running }: { running: boolean }) {
           <div className="grid gap-3 sm:grid-cols-2">
             <TextField
               id="export-from"
-              label={<Trans>From</Trans>}
+              label={<Trans context="date range">From</Trans>}
               type="date"
               max={form.to || undefined}
               value={form.from}
@@ -129,7 +129,7 @@ function NewExport({ running }: { running: boolean }) {
             />
             <TextField
               id="export-to"
-              label={<Trans>To</Trans>}
+              label={<Trans context="date range">To</Trans>}
               type="date"
               min={form.from || undefined}
               error={!valid && <Trans>The end must be after the start.</Trans>}

@@ -1,3 +1,4 @@
+import { FactsCard, type FactRow } from "@/components/FactsCard"
 import { SaveCard } from "@/components/SettingsCard"
 import { changes, draftOf, problems, type ProductDraft } from "@/features/settings/products/draft"
 import { useSaveInbox } from "@/features/settings/products/inboxQueries"
@@ -38,6 +39,7 @@ export function ProductCard({
   preview,
   after,
   atField,
+  facts,
   children,
 }: {
   draft: CardDraft
@@ -49,6 +51,7 @@ export function ProductCard({
   preview?: React.ReactNode
   after?: React.ReactNode
   atField?: (error: unknown) => boolean
+  facts: FactRow[]
   children: React.ReactNode | ((error: unknown) => React.ReactNode)
 }) {
   const save = useSaveInbox(inbox)
@@ -59,13 +62,14 @@ export function ProductCard({
   const current = placed && JSON.stringify(save.variables) === JSON.stringify(body)
   const bad = problems(mine)
   const ready = !(Object.keys(bad) as Problem[]).some((p) => bad[p] && keys.includes(PROBLEM_KEYS[p]))
+  if (locked) return <FactsCard title={title} text={text} rows={facts} preview={preview} />
   return (
     <SaveCard
       id={id}
       title={title}
       text={text}
       note={note}
-      changed={!locked && Object.keys(body).length > 0}
+      changed={Object.keys(body).length > 0}
       ready={ready}
       saving={save.isPending}
       error={placed ? null : save.error}

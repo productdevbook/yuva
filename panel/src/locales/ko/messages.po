@@ -2586,6 +2586,7 @@ msgstr "개인 메일함은 소유자만 열 수 있으며, 다른 사람에게�
 msgid "A policy that is off keeps its place in the list."
 msgstr "꺼진 정책도 목록에서 자리를 유지합니다."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "볼 수 없는 제품"
@@ -3504,6 +3505,7 @@ msgstr "새 전달 주소를 설정하면 이전 주소로 온 메일은 거부�
 msgid "After merging"
 msgstr "병합 후"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "첫 메시지 뒤"
@@ -3772,6 +3774,7 @@ msgstr "다시 허용"
 msgid "Allow anonymous users"
 msgstr "익명 사용자 허용"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "익명 방문자 허용"
@@ -4622,6 +4625,7 @@ msgstr "종료 후 평가 요청"
 msgid "Ask for a sign-off"
 msgstr "승인 요청"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "오프라인일 때 이메일 주소 요청"
@@ -4635,10 +4639,12 @@ msgstr "승인 요청"
 msgid "Ask for changes"
 msgstr "수정 요청"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "이메일 요청"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "이름 요청"
@@ -5139,6 +5145,7 @@ msgstr "작업이 성공했을 때만 비트를 보냅니다."
 msgid "before {0}"
 msgstr "{0} 이전"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "첫 메시지 전"
@@ -5286,10 +5293,12 @@ msgstr "이 워크스페이스에서는 봇의 발송이 허용되지 않으며,
 msgid "Bots may send"
 msgstr "봇 발송 허용"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "왼쪽 아래"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "오른쪽 아래"
@@ -8139,6 +8148,7 @@ msgstr "문서"
 msgid "Docs site"
 msgstr "문서 사이트"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "문서 토론"
@@ -9838,21 +9848,26 @@ msgstr "통합이 읽는 자유 형식 설정으로, JSON 객체입니다."
 msgid "Friday"
 msgstr "금요일"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "보낸 사람"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "시작"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "보낸 사람(선택)"
+msgstr "시작(선택)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "핸들"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "핸들"
 
@@ -12043,10 +12060,12 @@ msgstr "최근 활동"
 msgid "Latest page"
 msgstr "최근 페이지"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "런처 색상"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "런처 위치"
@@ -13257,6 +13276,7 @@ msgstr "모바일 앱"
 msgid "Model"
 msgstr "모델"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "승인제"
@@ -14044,6 +14064,10 @@ msgstr "다음으로 가져올 위치를 선택하세요."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "아니요"
@@ -14494,6 +14518,7 @@ msgstr "아직 정책이 없습니다. 대화에 답장 시간 목표가 없습�
 msgid "No proactive messages yet"
 msgstr "아직 선제 메시지가 없습니다"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "제품 없음"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "발송 안 됨"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "설정 안 됨"
 
@@ -15289,6 +15315,7 @@ msgstr "아직 답변에 쓸 내용이 없음"
 msgid "Nothing to pick from yet."
 msgstr "아직 선택할 항목이 없습니다."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "끔"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "오래된 순"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "열림"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "선택 사항"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "공유 매크로는 소유자와 관리자가 변경합니다. 어떤 대화에서든 사용할 수 있습니다."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "소유자와 관리자가 이 설정을 변경합니다."
@@ -17338,6 +17373,7 @@ msgstr "플랫폼"
 msgid "Platforms"
 msgstr "플랫폼"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "새 답장이 오면 소리 재생"
@@ -17544,6 +17580,7 @@ msgstr "선제 메시지"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "요청 본문"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "필수"
@@ -20703,6 +20741,7 @@ msgstr "테넌트를 설정하는 중…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "보기"
 msgid "Show a message when a newer version is out"
 msgstr "새 버전이 나오면 메시지 표시"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "새 답장 미리보기 표시"
@@ -20923,6 +20963,7 @@ msgstr "일별로 보기"
 msgid "Show the name next to the logo"
 msgstr "로고 옆에 이름 표시"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "채팅 버튼에 새 소식 수 표시"
@@ -25572,7 +25613,6 @@ msgstr "제목"
 msgid "TLS (port 465)"
 msgstr "TLS(포트 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS(포트 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "받는 사람"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "종료"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "일일 방문자"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "방문자는 백엔드의 ID 토큰 없이 채팅할 수 있습니다."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "방문자가 대화를 자신의 이메일로 보낼 수 있음"
@@ -27120,6 +27166,7 @@ msgstr "이 제품의 웹훅"
 msgid "Website"
 msgstr "웹사이트"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "나에게 배정된 대화, 또는 내가 다시 알림을 설정했고 
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "때가 되면 조건을 다시 확인하여 더 이상 해당하지 않는 사람은 건너뜁니다. 제거한 사람에게는 이 이메일이 발송되지 않습니다."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "묻는 시점"
@@ -28083,6 +28131,10 @@ msgstr "작성함: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "예"

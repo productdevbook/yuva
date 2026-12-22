@@ -43,7 +43,7 @@ export function Incidents({ page }: { page: StatusPage }) {
   const list = useRows({
     title: t`History`,
     rows,
-    to: (i) => at(`/status/incidents/${page.id}/${i.id}`),
+    to: (i) => at(`/status-pages/${page.id}/incidents/${i.id}`),
     scope: view,
     selectable: canManage ? (i) => !i.published_at : undefined,
   })

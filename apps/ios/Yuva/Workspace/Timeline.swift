@@ -28,6 +28,8 @@ final class Timeline {
     @ObservationIgnored let workspace: Workspace
     @ObservationIgnored private var read: String?
     @ObservationIgnored private var isReading = false
+    /// Answers asked for in an earlier round show what may have been taken away since.
+    @ObservationIgnored private var round = 0
 
     init(_ id: String, known: Conversation? = nil, workspace: Workspace) {
         self.id = id
@@ -37,14 +39,18 @@ final class Timeline {
     }
 
     var inbox: Inbox? { workspace.directory.inbox(conversation?.inboxId) }
+    /// Whether the member may send, change or retry anything here.
+    var isWritable: Bool { inbox?.isWritable == true }
 
     // MARK: Loading
 
     func load() async {
+        let asked = round
         do {
             async let conversation = workspace.send(.conversation(id), as: Conversation.self)
             async let page = workspace.send(.messages(of: id, cursor: nil, limit: Self.pageSize), as: Page<Message>.self)
             let (latest, loaded) = try await (conversation, page)
+            guard asked == round else { return }
             self.conversation = self.conversation?.updated(with: latest) ?? latest
             show(loaded)
             state = .ready
@@ -54,8 +60,26 @@ final class Timeline {
             await loadContact()
             keep()
         } catch {
-            fail(error)
+            if asked == round { fail(error) }
         }
+    }
+
+    /// Shows nothing until the server has said that the conversation is still the member's to see.
+    private func loadAnew() async {
+        round += 1
+        workspace.cache.forget(id)
+        clear()
+        state = .loading
+        await load()
+    }
+
+    private func clear() {
+        messages = []
+        conversation = nil
+        contact = nil
+        earlier = nil
+        failure = nil
+        updatedAt = nil
     }
 
     /// Shows what was kept on this device until the server answers.
@@ -91,7 +115,9 @@ final class Timeline {
 
     private func loadContact() async {
         guard contact == nil, let conversation else { return }
-        contact = try? await workspace.send(.contact(conversation.contactId), as: Contact.self).person
+        let asked = round
+        let loaded = try? await workspace.send(.contact(conversation.contactId), as: Contact.self).person
+        if asked == round { contact = loaded }
     }
 
     private func fail(_ error: any Error) {
@@ -108,24 +134,25 @@ final class Timeline {
     }
 
     private func leave(mergedInto target: String?) {
-        messages = []
-        conversation = nil
+        clear()
         state = .gone(mergedInto: target)
         workspace.tell(.conversationGone(id, deleted: false))
     }
 
     func loadEarlier() async {
         guard let cursor = earlier, !isLoadingEarlier else { return }
+        let asked = round
         isLoadingEarlier = true
         defer { isLoadingEarlier = false }
         do {
             let page = try await workspace.send(.messages(of: id, cursor: cursor, limit: Self.pageSize), as: Page<Message>.self)
+            guard asked == round, earlier == cursor else { return }
             let known = Set(messages.map(\.id))
             messages = page.items.reversed().filter { !known.contains($0.id) } + messages
             earlier = page.nextCursor
             failure = nil
         } catch {
-            fail(error)
+            if asked == round { fail(error) }
         }
     }
 
@@ -157,16 +184,16 @@ final class Timeline {
         case .contactRead(let conversation, let time) where conversation == id:
             self.conversation?.lastReadByContactAt = time
         case .conversationMoved(let conversation) where conversation == id:
-            await load()
+            await loadAnew()
         case .conversationGone(let conversation, _) where conversation == id:
             if case .gone = state { return }
-            await load()
+            await loadAnew()
         case .contact(let contact) where contact.id == conversation?.contactId:
             self.contact = contact.person
         case .contactDeleted(let contact) where contact == conversation?.contactId:
-            await load()
-        case .inboxAccess(let inbox, _) where inbox == conversation?.inboxId:
-            await load()
+            await loadAnew()
+        case .inboxAccess(let inbox, let isGranted) where inbox == conversation?.inboxId:
+            if isGranted { await load() } else { await loadAnew() }
         case .ready where failure != nil || state != .ready, .reload:
             await load()
         default:
@@ -209,6 +236,14 @@ final class Timeline {
     /// Changes the text only: the draft keeps its recipients, sender, design and files.
     func edit(_ draft: Message, text: String) async throws {
         workspace.tell(.message(try await workspace.send(.editDraft(draft.id, text))))
+    }
+
+    /// Downloads a file to show it.
+    func file(_ attachment: Attachment, of message: Message) async throws -> URL {
+        guard let conversation else { throw CancellationError() }
+        return try await workspace.cache.file(attachment, of: message, in: conversation) {
+            try await workspace.data(for: .attachment(attachment.id))
+        }
     }
 
     func fullEmail(of message: Message) async throws -> FullEmail { try await workspace.send(.fullEmail(message.id)) }

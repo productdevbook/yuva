@@ -1028,6 +1028,7 @@ msgstr "Format"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
 msgstr "Från"
 
@@ -2431,6 +2432,7 @@ msgstr "Antal gånger sidan betygsattes som inte till hjälp."
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Till"
 

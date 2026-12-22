@@ -2586,6 +2586,7 @@ msgstr "Kişisel posta kutusu yalnızca sahibine açılır; diğerleri onu kilit
 msgid "A policy that is off keeps its place in the list."
 msgstr "Kapalı bir politika listedeki yerini korur."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Göremediğiniz bir ürün"
@@ -3504,6 +3505,7 @@ msgstr "Yeni bir yönlendirme adresinden sonra eski adrese gelen e-postalar redd
 msgid "After merging"
 msgstr "Birleştirmeden sonra"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "İlk mesajdan sonra"
@@ -3772,6 +3774,7 @@ msgstr "Yeniden izin ver"
 msgid "Allow anonymous users"
 msgstr "Anonim kullanıcılara izin ver"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Anonim ziyaretçilere izin ver"
@@ -4622,6 +4625,7 @@ msgstr "Bitince değerlendirme iste"
 msgid "Ask for a sign-off"
 msgstr "Onay iste"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Çevrimdışıyken e-posta adresi iste"
@@ -4635,10 +4639,12 @@ msgstr "Onay iste"
 msgid "Ask for changes"
 msgstr "Değişiklik iste"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "E-posta iste"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Ad iste"
@@ -5139,6 +5145,7 @@ msgstr "Yalnızca iş başarılı olduğunda sinyal gönderir."
 msgid "before {0}"
 msgstr "önceki dönem: {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "İlk mesajdan önce"
@@ -5286,10 +5293,12 @@ msgstr "Bu çalışma alanında botların göndermesine izin yok ve bu yanıt bi
 msgid "Bots may send"
 msgstr "Botlar gönderebilir"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Sol alt"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Sağ alt"
@@ -8139,6 +8148,7 @@ msgstr "Dokümanlar"
 msgid "Docs site"
 msgstr "Dokümantasyon sitesi"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Dokümantasyon tartışmaları"
@@ -9838,19 +9848,24 @@ msgstr "Entegrasyonunuzun okuduğu serbest biçimli ayarlar, JSON nesnesi olarak
 msgid "Friday"
 msgstr "Cuma"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Kimden"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Başlangıç"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Başlangıç (isteğe bağlı)"
 
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "ad"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Ad"
 
@@ -12043,10 +12060,12 @@ msgstr "Son hareket"
 msgid "Latest page"
 msgstr "Son sayfa"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Düğme rengi"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Düğme konumu"
@@ -13257,6 +13276,7 @@ msgstr "Mobil uygulama"
 msgid "Model"
 msgstr "Model"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Denetimli"
@@ -14044,6 +14064,10 @@ msgstr "Şimdi nereye gideceklerini seçin."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Hayır"
@@ -14494,6 +14518,7 @@ msgstr "Henüz politika yok. Konuşmaların yanıt süresi hedefi yok."
 msgid "No proactive messages yet"
 msgstr "Henüz proaktif mesaj yok"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ürün yok"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "Gönderilmedi"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Ayarlanmadı"
 
@@ -15289,6 +15315,7 @@ msgstr "Henüz yanıt verecek bilgi yok"
 msgid "Nothing to pick from yet."
 msgstr "Henüz seçilecek bir şey yok."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "kapalı"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "Önce en eski"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "aç"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "isteğe bağlı"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "sahip/depo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Paylaşılan makroları sahipler ve yöneticiler değiştirir. Bunu herhangi bir konuşmada kullanabilirsiniz."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Bu ayarı sahipler ve yöneticiler değiştirir."
@@ -17338,6 +17373,7 @@ msgstr "Platform"
 msgid "Platforms"
 msgstr "Platformlar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Yeni yanıtlarda ses çal"
@@ -17544,6 +17580,7 @@ msgstr "Proaktif mesajlar"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "İstek gövdesi"
 msgid "Require single sign-on"
 msgstr "Tek oturum açmayı zorunlu kıl"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Zorunlu"
@@ -20703,6 +20741,7 @@ msgstr "Kiracı kuruluyor…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "Göster"
 msgid "Show a message when a newer version is out"
 msgstr "Daha yeni bir sürüm çıktığında mesaj göster"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Yeni yanıtların önizlemesini göster"
@@ -20923,6 +20963,7 @@ msgstr "Gösterilecek günler"
 msgid "Show the name next to the logo"
 msgstr "Adı logonun yanında göster"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Sohbet düğmesinde yeni güncelleme sayısını göster"
@@ -25572,7 +25613,6 @@ msgstr "Başlık"
 msgid "TLS (port 465)"
 msgstr "TLS (port 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Kime"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Bitiş"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "Günlük ziyaretçi"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Ziyaretçiler, sunucunuzdan bir kimlik belirteci olmadan da sohbet edebilir."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Ziyaretçiler konuşmayı kendilerine e-postayla gönderebilir"
@@ -27120,6 +27166,7 @@ msgstr "Bu ürünün webhook'ları"
 msgid "Website"
 msgstr "Web sitesi"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "Bana atanmış bir konuşmanın ya da kimseye atanmamışken benim ertel
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Zamanı geldiğinde koşullar yeniden kontrol edilir ve artık uymayanlar atlanır. Çıkardığınız kişi bu e-postayı asla almaz."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Ne zaman sorulsun"
@@ -28083,6 +28131,10 @@ msgstr "Yazdı: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Evet"

@@ -60,7 +60,7 @@ export function Monitors({ page, onAdd }: { page: StatusPage; onAdd: () => void 
   const list = useRows({
     title: t`Monitors`,
     rows,
-    to: (x) => at(`/status/monitors/${page.id}/${x.id}`),
+    to: (x) => at(`/status-pages/${page.id}/monitors/${x.id}`),
     scope: state,
     selectable: canManage ? () => true : undefined,
   })

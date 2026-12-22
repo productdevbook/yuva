@@ -1028,8 +1028,9 @@ msgstr "ఫార్మాట్"
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "From"
-msgstr "From"
+msgstr "ప్రారంభం"
 
 #: src/features/analytics/settings/TestEvents.tsx
 msgid "From a site that is not one of the domains, or from an app whose platform is not turned on."
@@ -2431,8 +2432,9 @@ msgstr "పేజీ ఉపయోగకరం కాదని రేట్ చ�
 #: src/features/analytics/NoteDialog.tsx
 #: src/features/analytics/settings/DeleteData.tsx
 #: src/features/analytics/settings/NewExport.tsx
+msgctxt "date range"
 msgid "To"
-msgstr "To"
+msgstr "ముగింపు"
 
 #: src/features/analytics/text.ts
 msgid "Today"

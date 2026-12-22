@@ -54,7 +54,7 @@ export function NoteDialog({
           <div className="grid grid-cols-2 gap-3">
             <Field>
               <FieldLabel htmlFor="note-from">
-                <Trans>From</Trans>
+                <Trans context="date range">From</Trans>
               </FieldLabel>
               <Input
                 id="note-from"
@@ -69,7 +69,7 @@ export function NoteDialog({
             </Field>
             <Field>
               <FieldLabel htmlFor="note-to">
-                <Trans>To</Trans>
+                <Trans context="date range">To</Trans>
               </FieldLabel>
               <Input id="note-to" type="date" value={to} min={from} onChange={(e) => setTo(e.target.value)} />
             </Field>

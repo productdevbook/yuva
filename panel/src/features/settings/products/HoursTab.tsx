@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
 
+import type { FactRow } from "@/components/FactsCard"
 import { CardIntro } from "@/components/SettingsCard"
 import { CheckLine } from "@/components/SettingsBlocks"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -14,7 +15,7 @@ import { useEnumText } from "@/lib/enums"
 import { cn } from "@/lib/utils"
 import { zoneLabel } from "@/lib/zones"
 
-function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onChange: (next: DayHours) => void }) {
+function DayRow({ x, onChange }: { x: DayHours; onChange: (next: DayHours) => void }) {
   const { t } = useLingui()
   const text = useEnumText()
   const day = text.weekday[x.day]
@@ -27,12 +28,7 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
       )}
     >
       <label htmlFor={`day-${x.day}`} className="flex items-center gap-2.5 text-sm font-medium max-sm:min-h-10">
-        <Checkbox
-          id={`day-${x.day}`}
-          checked={x.on}
-          disabled={disabled}
-          onCheckedChange={(on) => onChange({ ...x, on: on === true })}
-        />
+        <Checkbox id={`day-${x.day}`} checked={x.on} onCheckedChange={(on) => onChange({ ...x, on: on === true })} />
         {day}
       </label>
       {x.on ? (
@@ -41,7 +37,6 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
             type="time"
             aria-label={t`${day} opens`}
             className="w-32"
-            disabled={disabled}
             value={x.start}
             aria-invalid={bad || undefined}
             onChange={(e) => onChange({ ...x, start: e.target.value })}
@@ -53,7 +48,6 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
             type="time"
             aria-label={t`${day} closes`}
             className="w-32"
-            disabled={disabled}
             value={x.end}
             aria-invalid={bad || undefined}
             onChange={(e) => onChange({ ...x, end: e.target.value })}
@@ -69,7 +63,8 @@ function DayRow({ x, disabled, onChange }: { x: DayHours; disabled: boolean; onC
 }
 
 export function HoursCards({ draft }: { draft: CardDraft }) {
-  const { i18n } = useLingui()
+  const { t, i18n } = useLingui()
+  const text = useEnumText()
   const { d, setD, inbox, locked } = draft
   const name = inbox.name
   const [now] = useState(() => new Date())
@@ -98,12 +93,17 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
         title={<Trans>Office hours</Trans>}
         text={<Trans>The days and hours {name} appears open to customers.</Trans>}
         note={<Trans>Closing must be after opening.</Trans>}
+        facts={[
+          [t`Appear online only in office hours`, d.hoursOn ? t`Yes` : t`No`],
+          ...(d.hoursOn
+            ? d.week.map((x): FactRow => [text.weekday[x.day], x.on ? `${x.start} – ${x.end}` : t`Closed`])
+            : []),
+        ]}
       >
         <CheckLine
           id="inbox-hours"
           title={<Trans>Appear online only in office hours</Trans>}
           hint={<Trans>Outside them the product counts as closed.</Trans>}
-          disabled={locked}
           checked={d.hoursOn}
           onChange={(hoursOn) => setD((x) => ({ ...x, hoursOn }))}
         />
@@ -116,7 +116,6 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
               <DayRow
                 key={x.day}
                 x={x}
-                disabled={locked}
                 onChange={(next) => setD((p) => ({ ...p, week: p.week.map((y) => (y.day === next.day ? next : y)) }))}
               />
             ))}
@@ -140,15 +139,11 @@ export function HoursCards({ draft }: { draft: CardDraft }) {
         title={<Trans>Time zone</Trans>}
         text={<Trans>Opening and closing times are read in this zone.</Trans>}
         note={<Trans>Pick a zone from the list; you can search by city.</Trans>}
+        facts={[[t`Time zone`, zone]]}
       >
         <FieldRow id="inbox-zone" label={<span className="sr-only">{<Trans>Time zone</Trans>}</span>}>
           <div className="max-w-sm">
-            <ZoneInput
-              id="inbox-zone"
-              value={d.zone}
-              disabled={locked}
-              onChange={(zone) => setD((x) => ({ ...x, zone }))}
-            />
+            <ZoneInput id="inbox-zone" value={d.zone} onChange={(zone) => setD((x) => ({ ...x, zone }))} />
           </div>
         </FieldRow>
       </ProductCard>

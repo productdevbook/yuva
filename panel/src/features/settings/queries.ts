@@ -39,11 +39,11 @@ export function useWorkspaceSettings() {
 }
 
 export function useWebhooks(inboxId?: string, enabled = true) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return useQuery({
     queryKey: keys.webhookList(ws, inboxId ?? ""),
     queryFn: () =>
       unwrap(api.GET("/v1/webhooks", { params: { query: inboxId ? { inbox_id: inboxId } : {} } })).then((r) => r.items),
-    enabled,
+    enabled: enabled && canManage,
   })
 }

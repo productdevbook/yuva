@@ -26,7 +26,7 @@ export function ProductMenu() {
   return (
     <MenuButton
       align="start"
-      className="w-64"
+      className="min-w-64"
       button={
         <Button variant="ghost" className="h-9 min-w-0 gap-1.5 px-1.5">
           {product ? (

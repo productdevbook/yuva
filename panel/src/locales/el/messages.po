@@ -2586,6 +2586,7 @@ msgstr "Ένα προσωπικό γραμματοκιβώτιο ανοίγει 
 msgid "A policy that is off keeps its place in the list."
 msgstr "Μια πολιτική που είναι ανενεργή κρατά τη θέση της στη λίστα."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Ένα προϊόν που δεν μπορείτε να δείτε"
@@ -3504,6 +3505,7 @@ msgstr "Μετά από νέα διεύθυνση προώθησης, η αλλ�
 msgid "After merging"
 msgstr "Μετά τη συγχώνευση"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Μετά το πρώτο μήνυμα"
@@ -3772,6 +3774,7 @@ msgstr "Να επιτρέπεται ξανά"
 msgid "Allow anonymous users"
 msgstr "Να επιτρέπονται ανώνυμοι χρήστες"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Να επιτρέπονται ανώνυμοι επισκέπτες"
@@ -4622,6 +4625,7 @@ msgstr "Να ζητείται βαθμολογία μετά το κλείσιμ�
 msgid "Ask for a sign-off"
 msgstr "Αίτημα έγκρισης"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Να ζητείται διεύθυνση e-mail όταν είμαστε εκτός σύνδεσης"
@@ -4635,10 +4639,12 @@ msgstr "Να ζητείται έγκριση"
 msgid "Ask for changes"
 msgstr "Αίτημα αλλαγών"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Να ζητείται e-mail"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Να ζητείται όνομα"
@@ -5139,6 +5145,7 @@ msgstr "Στέλνει σήμα μόνο όταν η εργασία πέτυχε
 msgid "before {0}"
 msgstr "πριν από {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Πριν από το πρώτο μήνυμα"
@@ -5286,10 +5293,12 @@ msgstr "Τα bots δεν επιτρέπεται να στέλνουν σε αυ�
 msgid "Bots may send"
 msgstr "Επιτρέπεται η αποστολή από bots"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Κάτω αριστερά"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Κάτω δεξιά"
@@ -8139,6 +8148,7 @@ msgstr "Τεκμηρίωση"
 msgid "Docs site"
 msgstr "Ιστότοπος τεκμηρίωσης"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Συζητήσεις τεκμηρίωσης"
@@ -9838,19 +9848,24 @@ msgstr "Ελεύθερες ρυθμίσεις που διαβάζει η ενσ�
 msgid "Friday"
 msgstr "Παρασκευή"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Από"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Από"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Από (προαιρετικά)"
 
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "αναγνωριστικό"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Αναγνωριστικό"
 
@@ -12043,10 +12060,12 @@ msgstr "Πιο πρόσφατη δραστηριότητα"
 msgid "Latest page"
 msgstr "Τελευταία σελίδα"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Χρώμα κουμπιού συνομιλίας"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Θέση κουμπιού συνομιλίας"
@@ -13257,6 +13276,7 @@ msgstr "Εφαρμογή για κινητά"
 msgid "Model"
 msgstr "Μοντέλο"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Με εποπτεία"
@@ -14044,6 +14064,10 @@ msgstr "Στη συνέχεια, επιλέξτε πού θα πάνε."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Όχι"
@@ -14494,6 +14518,7 @@ msgstr "Δεν υπάρχουν ακόμη πολιτικές. Οι συνομι
 msgid "No proactive messages yet"
 msgstr "Δεν υπάρχουν ακόμη προληπτικά μηνύματα"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Κανένα προϊόν"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "Δεν στάλθηκε"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Δεν έχει οριστεί"
 
@@ -15289,6 +15315,7 @@ msgstr "Δεν υπάρχει ακόμη υλικό για απαντήσεις"
 msgid "Nothing to pick from yet."
 msgstr "Δεν υπάρχει ακόμη κάτι για επιλογή."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "ανενεργό"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "Πρώτα τα παλαιότερα"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "ανοιχτό"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "προαιρετικό"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "ιδιοκτήτης/αποθετήριο"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Τις κοινόχρηστες μακροεντολές τις αλλάζουν οι ιδιοκτήτες και οι διαχειριστές. Μπορείτε να τη χρησιμοποιήσετε σε οποιαδήποτε συνομιλία."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Αυτή τη ρύθμιση την αλλάζουν οι ιδιοκτήτες και οι διαχειριστές."
@@ -17338,6 +17373,7 @@ msgstr "Πλατφόρμα"
 msgid "Platforms"
 msgstr "Πλατφόρμες"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Αναπαραγωγή ήχου για νέες απαντήσεις"
@@ -17544,6 +17580,7 @@ msgstr "Προληπτικά μηνύματα"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "Σώμα αιτήματος"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Υποχρεωτικό"
@@ -20703,6 +20741,7 @@ msgstr "Ρύθμιση του μισθωτή…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "Εμφάνιση"
 msgid "Show a message when a newer version is out"
 msgstr "Εμφάνιση μηνύματος όταν κυκλοφορεί νεότερη έκδοση"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Εμφάνιση προεπισκόπησης νέων απαντήσεων"
@@ -20923,6 +20963,7 @@ msgstr "Εμφάνιση των ημερών"
 msgid "Show the name next to the logo"
 msgstr "Εμφάνιση του ονόματος δίπλα στο λογότυπο"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Εμφάνιση του αριθμού των νέων στο κουμπί της συνομιλίας"
@@ -25572,7 +25613,6 @@ msgstr "Τίτλος"
 msgid "TLS (port 465)"
 msgstr "TLS (θύρα 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS (θύρα 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "Προς"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "Έως"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "Επισκέπτες ανά ημέρα"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Οι επισκέπτες μπορούν να συνομιλούν χωρίς διακριτικό ταυτότητας από το backend σας."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Οι επισκέπτες μπορούν να στείλουν τη συνομιλία στο e-mail τους"
@@ -27120,6 +27166,7 @@ msgstr "Webhooks αυτού του προϊόντος"
 msgid "Website"
 msgstr "Ιστότοπος"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "Όταν λήγει η αναβολή συνομιλίας που μου
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Όταν έρχεται η ώρα κάποιου, οι συνθήκες ελέγχονται ξανά και όποιος δεν ταιριάζει πια παραλείπεται. Όποιον αφαιρείτε δεν λαμβάνει ποτέ αυτό το e-mail."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Πότε γίνεται η ερώτηση"
@@ -28083,6 +28131,10 @@ msgstr "Γράφτηκε: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ναι"

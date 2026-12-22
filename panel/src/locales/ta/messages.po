@@ -2586,6 +2586,7 @@ msgstr "தனிப்பட்ட அஞ்சல்பெட்டி அத�
 msgid "A policy that is off keeps its place in the list."
 msgstr "முடக்கப்பட்ட கொள்கை பட்டியலில் தன் இடத்தை வைத்திருக்கும்."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "நீங்கள் பார்க்க முடியாத தயாரிப்பு"
@@ -3504,6 +3505,7 @@ msgstr "புதிய முன்னனுப்பு முகவரிக�
 msgid "After merging"
 msgstr "இணைத்த பிறகு"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "முதல் செய்திக்குப் பின்"
@@ -3772,6 +3774,7 @@ msgstr "மீண்டும் அனுமதி"
 msgid "Allow anonymous users"
 msgstr "அடையாளமற்ற பயனர்களை அனுமதி"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "அடையாளமற்ற பார்வையாளர்களை அனுமதி"
@@ -4622,6 +4625,7 @@ msgstr "மூடிய பிறகு மதிப்பீடு கேள்
 msgid "Ask for a sign-off"
 msgstr "ஒப்புதல் கேள்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ஆஃப்லைனில் இருக்கும்போது மின்னஞ்சல் முகவரி கேள்"
@@ -4635,10 +4639,12 @@ msgstr "ஒப்புதல் கேள்"
 msgid "Ask for changes"
 msgstr "மாற்றங்களைக் கேள்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "மின்னஞ்சல் கேள்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "பெயர் கேள்"
@@ -5139,6 +5145,7 @@ msgstr "வேலை வெற்றிபெற்றால் மட்டு�
 msgid "before {0}"
 msgstr "{0} க்கு முன்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "முதல் செய்திக்கு முன்"
@@ -5286,10 +5293,12 @@ msgstr "இந்தப் பணியிடத்தில் போட்க�
 msgid "Bots may send"
 msgstr "பாட்கள் அனுப்பலாம்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "கீழ் இடது"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "கீழ் வலது"
@@ -8139,6 +8148,7 @@ msgstr "ஆவணங்கள்"
 msgid "Docs site"
 msgstr "ஆவணத் தளம்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "ஆவண விவாதங்கள்"
@@ -9838,21 +9848,26 @@ msgstr "உங்கள் ஒருங்கிணைப்பு படிக�
 msgid "Friday"
 msgstr "வெள்ளிக்கிழமை"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "அனுப்பியவர்"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "தொடக்கம்"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "From (விருப்பம்)"
+msgstr "தொடக்கம் (விருப்பம்)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "கைப்பிடி"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "கைப்பிடி"
 
@@ -12043,10 +12060,12 @@ msgstr "சமீபத்திய செயல்பாடு"
 msgid "Latest page"
 msgstr "கடைசிப் பக்கம்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "துவக்கி நிறம்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "துவக்கி நிலை"
@@ -13257,6 +13276,7 @@ msgstr "மொபைல் ஆப்"
 msgid "Model"
 msgstr "மாடல்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "மட்டுறுத்தப்பட்டது"
@@ -14044,6 +14064,10 @@ msgstr "அடுத்து, அவர்கள் எங்கே செல�
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "இல்லை"
@@ -14494,6 +14518,7 @@ msgstr "இன்னும் கொள்கைகள் இல்லை. உ�
 msgid "No proactive messages yet"
 msgstr "இன்னும் முன்முயற்சி செய்திகள் இல்லை"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "தயாரிப்பு இல்லை"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "அனுப்பப்படவில்லை"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "அமைக்கப்படவில்லை"
 
@@ -15289,6 +15315,7 @@ msgstr "பதிலளிக்க இன்னும் எதுவும் 
 msgid "Nothing to pick from yet."
 msgstr "தேர்ந்தெடுக்க இன்னும் எதுவும் இல்லை."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "அணை"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "பழையது முதலில்"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "திறந்தவை"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "விருப்பம்"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "பகிரப்பட்ட மேக்ரோக்களை உரிமையாளர்களும் நிர்வாகிகளும் மாற்றுகிறார்கள். எந்த உரையாடலிலும் பயன்படுத்தலாம்."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "இந்த அமைப்பை உரிமையாளர்களும் நிர்வாகிகளும் மாற்றுகிறார்கள்."
@@ -17338,6 +17373,7 @@ msgstr "தளம்"
 msgid "Platforms"
 msgstr "தளங்கள்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "புதிய பதில்களுக்கு ஒலி இயக்கு"
@@ -17544,6 +17580,7 @@ msgstr "முன்முயற்சி செய்திகள்"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "கோரிக்கை உடல்"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "கட்டாயம்"
@@ -20703,6 +20741,7 @@ msgstr "டெனன்ட்டை அமைக்கிறது…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "காட்டு"
 msgid "Show a message when a newer version is out"
 msgstr "புதிய பதிப்பு வெளிவரும்போது செய்தியைக் காட்டு"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "புதிய பதில்களின் முன்னோட்டத்தைக் காட்டு"
@@ -20923,6 +20963,7 @@ msgstr "நாட்களைக் காட்டு"
 msgid "Show the name next to the logo"
 msgstr "லோகோவின் அருகில் பெயரைக் காட்டு"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "அரட்டைப் பொத்தானில் புதிய புதுப்பிப்புகளின் எண்ணிக்கையைக் காட்டு"
@@ -25572,7 +25613,6 @@ msgstr "தலைப்பு"
 msgid "TLS (port 465)"
 msgstr "TLS (போர்ட் 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS (போர்ட் 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "To"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "முடிவு"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "ஒரு நாளைக்குப் பார்வையாளர�
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "பார்வையாளர்கள் உங்கள் பின்தளத்தின் அடையாளக் குறியீடு இல்லாமல் அரட்டையடிக்கலாம்."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "பார்வையாளர்கள் உரையாடலைத் தங்களுக்கே மின்னஞ்சல் செய்யலாம்"
@@ -27120,6 +27166,7 @@ msgstr "இந்த தயாரிப்பின் வெப்ஹூக்�
 msgid "Website"
 msgstr "இணையதளம்"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "எனக்கு ஒதுக்கப்பட்ட உரையா�
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "அவர்களின் நேரம் வரும்போது நிபந்தனைகள் மீண்டும் சரிபார்க்கப்பட்டு, இனி பொருந்தாதவர் தவிர்க்கப்படுவார். நீங்கள் நீக்கியவர் இந்த மின்னஞ்சலைப் பெறவே மாட்டார்."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "எப்போது கேட்க வேண்டும்"
@@ -28083,6 +28131,10 @@ msgstr "எழுதினார்: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ஆம்"

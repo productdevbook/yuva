@@ -25,7 +25,7 @@ import {
 import { useAiOff } from "@/features/settings/ai/useAi"
 import { SHORTCUTS } from "@/lib/shortcuts"
 
-type Page = { to: string; label: string; keys?: string; icon?: LucideIcon }
+type Page = { to: string; label: string; keys?: string; icon?: LucideIcon; records?: string }
 
 export type Place = { key: string; to: string; label: string; icon: LucideIcon; pages: Page[]; also?: string[] }
 
@@ -76,7 +76,13 @@ export function usePlaces(): Place[] {
         { to: "/knowledge", label: t`Help center`, keys: SHORTCUTS.helpCenter, icon: BookOpenIcon },
         { to: "/updates", label: t`Updates`, keys: SHORTCUTS.updates, icon: SparklesIcon },
         { to: "/board", label: t`Roadmap`, keys: SHORTCUTS.roadmap, icon: MapIcon },
-        { to: "/status", label: t`Status`, keys: SHORTCUTS.status, icon: ActivityIcon },
+        {
+          to: "/status",
+          label: t`Status`,
+          keys: SHORTCUTS.status,
+          icon: ActivityIcon,
+          records: "/status-pages",
+        },
         { to: "/docs", label: t`Docs`, keys: SHORTCUTS.docs, icon: FileTextIcon },
       ],
     },
@@ -118,14 +124,18 @@ function within(pathname: string, root: string) {
   return pathname === root || pathname.startsWith(`${root}/`)
 }
 
+function holds(page: Page, pathname: string) {
+  return within(pathname, page.to) || (!!page.records && within(pathname, page.records))
+}
+
 export function placeAt(places: Place[], pathname: string) {
   return places.find(
-    (p) => p.pages.some((page) => within(pathname, page.to)) || p.also?.some((root) => within(pathname, root))
+    (p) => p.pages.some((page) => holds(page, pathname)) || p.also?.some((root) => within(pathname, root))
   )
 }
 
 export function pageAt(pages: Page[], pathname: string) {
-  return pages.filter((p) => within(pathname, p.to)).toSorted((a, b) => b.to.length - a.to.length)[0]
+  return pages.filter((p) => holds(p, pathname)).toSorted((a, b) => b.to.length - a.to.length)[0]
 }
 
 export function scoped(to: string, product: string) {

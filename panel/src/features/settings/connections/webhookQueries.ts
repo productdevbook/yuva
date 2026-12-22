@@ -5,10 +5,11 @@ import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
 
 export function useWebhook(id: string) {
-  const { workspaceId: ws } = useSession()
+  const { workspaceId: ws, canManage } = useSession()
   return useQuery({
     queryKey: keys.webhook(ws, id),
     queryFn: () => unwrap(api.GET("/v1/webhooks/{webhookId}", { params: { path: { webhookId: id } } })),
+    enabled: canManage,
   })
 }
 

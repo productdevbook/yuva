@@ -3,6 +3,7 @@ import { FileUpIcon } from "lucide-react"
 import { Suspense, useEffect, useRef, useState } from "react"
 import { useRouter } from "@hamur/adapter-react"
 
+import { usePhoneFrame } from "@/app/frame"
 import { EmptyPage } from "@/components/EmptyPage"
 import { LinkButton } from "@/components/LinkButton"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -282,6 +283,7 @@ function Merged({ from, to }: { from: string; to: string }) {
 }
 
 export function ConversationView(props: Props) {
+  usePhoneFrame({ tabBar: false })
   const errorText = useErrorText()
   const conversation = useConversation(props.id)
   const c = conversation.data

@@ -74,7 +74,8 @@ e-mails already sent link to them.
   reply and team note. Recipients are one quiet line; it opens for To, Cc, Bcc and reply all.
   Attach, emoji, saved replies and design are icons that appear once the box is open. Send is the
   accent button; its menu holds Send and done, Send later. A suggested reply is offered above the box.
-- **After acting.** Done and Send open the next one on a wide screen and return to the list on a phone.
+- **After acting.** Done, and Send and done, open the next one on a wide screen and return to the list on a
+  phone. Send alone stays on the conversation, so the member sees what went out (#217).
 - **Details.** Closed by default and remembered per browser. The contact first, then what can be
   changed (assignee, labels, priority, fields), then earlier conversations. Plain headings and space,
   no bands, no row that repeats the header, nothing shown for an empty value except a way to add it.

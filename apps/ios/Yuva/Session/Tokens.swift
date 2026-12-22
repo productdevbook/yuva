@@ -4,6 +4,8 @@ struct Tokens: Codable, Equatable, Sendable, CustomStringConvertible, CustomDebu
     var access: String
     var refresh: String
     var expiresAt: Date
+    /// The sign-in they come from. Refreshing keeps it.
+    var signIn: UUID?
 
     var description: String { "Tokens(expiresAt: \(expiresAt))" }
     var debugDescription: String { description }
@@ -14,4 +16,6 @@ struct Tokens: Codable, Equatable, Sendable, CustomStringConvertible, CustomDebu
 struct Revocation: Codable, Sendable {
     let server: Server
     let refresh: String
+    /// Set when the sign-in may still be in use. It is not sent while that one's tokens are here.
+    var signIn: UUID?
 }

@@ -32,6 +32,11 @@ final class Accounts {
         didSet { if selection != oldValue { save() } }
     }
 
+    /// Called when an account was signed in, or signed out or removed.
+    @ObservationIgnored var onSignIn: (Account.ID, Bool) -> Void = { _, _ in }
+    /// Called when something written has left an outbox.
+    @ObservationIgnored var onGone: (Outgoing.ID) -> Void = { _ in }
+
     // One for each account for as long as the app runs, also after a sign-out: see Session.
     @ObservationIgnored private var sessions: [Account.ID: Session] = [:]
     @ObservationIgnored private var outboxes: [Account.ID: Outbox] = [:]
@@ -40,6 +45,8 @@ final class Accounts {
     @ObservationIgnored private var changes: [Account.ID: Int] = [:]
     @ObservationIgnored private let dependencies: Dependencies
     @ObservationIgnored private let revocations: Revocations
+    // Notes of sign-ins that are not finished. They are sent only when the app ends or the sign-in fails before it is.
+    @ObservationIgnored private var unfinished: Set<String> = []
     @ObservationIgnored private let log = Logger(subsystem: "Yuva", category: "accounts")
 
     init(_ dependencies: Dependencies = Dependencies()) {
@@ -51,7 +58,9 @@ final class Accounts {
             selection = saved.selection
             // Tokens outlive the app's own files when it is deleted, and nothing lists them then.
             let known = Set(items.map(\.id))
-            for key in try dependencies.tokens.keys() where !known.contains(key) { try dependencies.tokens.delete(key) }
+            for key in try dependencies.tokens.keys() where !known.contains(key) {
+                revocations.take(key, on: Account.server(of: key), from: dependencies.tokens)
+            }
             dependencies.file.deleteData(except: items.map(\.id))
         } catch {
             log.error("Accounts were not loaded: \(String(describing: error), privacy: .public)")
@@ -69,6 +78,17 @@ final class Accounts {
     }
 
     func account(_ id: Account.ID?) -> Account? { items.first { $0.id == id } }
+
+    /// A number that is another one after each sign-in and sign-out of the account.
+    func change(of id: Account.ID) -> Int { changes[id, default: 0] }
+
+    var unread: Int { items.reduce(0) { $0 + ($1.state == .active ? $1.unread : 0) } }
+
+    func setUnread(_ unread: Int, of id: Account.ID) {
+        guard let index = items.firstIndex(where: { $0.id == id }), items[index].unread != unread else { return }
+        items[index].unread = unread
+        save()
+    }
 
     /// Sends the requests of one workspace.
     func session(_ id: Account.ID) -> Session? {
@@ -97,6 +117,7 @@ final class Accounts {
                 throw error
             }
         }
+        outbox.onGone = { [weak self] in self?.onGone($0) }
         outboxes[id] = outbox
         return outbox
     }
@@ -148,12 +169,23 @@ final class Accounts {
         let code = try oauth.code(from: callback, state: state)
         do {
             let grant = try await oauth.exchange(code: code, verifier: pkce.verifier)
+            let id = UUID()
+            let note = revocations.note(Revocation(server: server, refresh: grant.refreshToken, signIn: id))
+            guard note.isSaved else {
+                await send(note)
+                throw SignInError.failed
+            }
+            unfinished.insert(note.key)
+            defer { unfinished.remove(note.key) }
+            let replaced: Revocations.Note?
             do {
-                try await add(grant, server: server)
+                replaced = try await add(grant, as: id, server: server)
             } catch {
-                await send(revocations.note(Revocation(server: server, refresh: grant.refreshToken)))
+                await send(note)
                 throw error
             }
+            revocations.drop(note)
+            if let replaced { await send(replaced) }
         } catch is URLError {
             throw SignInError.unreachable(server.name)
         } catch let failure as OAuthFailure {
@@ -163,14 +195,17 @@ final class Accounts {
         }
     }
 
-    private func add(_ grant: OAuthClient.Grant, server: Server) async throws {
+    /// Returns the sign-out of the sign-in it replaced, to be sent.
+    private func add(_ grant: OAuthClient.Grant, as signIn: UUID, server: Server) async throws -> Revocations.Note? {
         guard let memberID = grant.memberId else { throw SignInError.failed }
         let now = dependencies.clock.now()
         let api = APIClient(server: server, transport: dependencies.transport)
         let me = try APIClient.decoder.decode(Me.self, from: await api.send(Me.request, accessToken: grant.accessToken))
         guard let account = Account(server: server, memberID: memberID, me: me, at: now) else { throw SignInError.failed }
 
-        let replaced = try await session(account.id, on: server).replace(with: grant.tokens(at: now))
+        var tokens = grant.tokens(at: now)
+        tokens.signIn = signIn
+        let replaced = try await session(account.id, on: server).replace(with: tokens)
         changes[account.id, default: 0] += 1
         troubles[account.id] = nil
         if let index = items.firstIndex(where: { $0.id == account.id }) {
@@ -181,7 +216,8 @@ final class Accounts {
         selection = account.id
         save()
         outbox(account.id)?.start()
-        if let replaced { await send(replaced) }
+        onSignIn(account.id, true)
+        return replaced
     }
 
     // MARK: Signing out
@@ -191,14 +227,10 @@ final class Accounts {
         // Written before the account is forgotten. A refresh may be spending this token; the server ends the grant
         // for a spent one too.
         let saved = try? dependencies.tokens.value(Tokens.self, for: id)
-        let note = saved.map { revocations.note(Revocation(server: account.server, refresh: $0.refresh)) }
+        let noted = saved.map { revocations.note(Revocation(server: account.server, refresh: $0.refresh)) }.flatMap { $0.isSaved ? $0 : nil }
         forget(id)
-        let last = await session.close()
-        if let note {
-            await send(note)
-        } else if let last {
-            await send(revocations.note(Revocation(server: account.server, refresh: last)))
-        }
+        let last = await session.close(isNoted: noted != nil)
+        if let note = noted ?? last { await send(note) }
     }
 
     private func forget(_ id: Account.ID) {
@@ -210,6 +242,7 @@ final class Accounts {
         dependencies.file.deleteData(of: id)
         if selection == id { selection = nil }
         save()
+        onSignIn(id, false)
     }
 
     /// The note stays until the server has answered, so signing out offline still ends the grant.
@@ -225,7 +258,19 @@ final class Accounts {
     }
 
     private func sendRevocations() async {
-        for note in revocations.all() { await send(note) }
+        for session in sessions.values { await session.settle() }
+        for note in revocations.all() where !unfinished.contains(note.key) && !isInUse(note) { await send(note) }
+    }
+
+    /// Whether the sign-in it would end was finished after all, and only the note could not be deleted.
+    private func isInUse(_ note: Revocations.Note) -> Bool {
+        guard let signIn = note.revocation.signIn else { return false }
+        let tokens = dependencies.tokens
+        do {
+            return try tokens.keys().contains { try tokens.value(Tokens.self, for: $0)?.signIn == signIn }
+        } catch {
+            return true
+        }
     }
 
     // MARK: Staying current
@@ -246,19 +291,26 @@ final class Accounts {
         } catch {
             result = .failure(error)
         }
-        guard changes[id] == change, let index = items.firstIndex(where: { $0.id == id }) else { return }
+        guard changes[id] == change, self.account(id) != nil else { return }
         switch result {
         case .success(let me):
-            guard let current = Account(server: account.server, memberID: account.memberID, me: me, at: dependencies.clock.now()) else {
-                return await leave(id)
-            }
-            items[index] = current
-            troubles[id] = nil
-            save()
+            guard show(me, of: id) else { return await leave(id) }
             outbox(id)?.start()
         case .failure(let error):
             await handle(error, of: id)
         }
+    }
+
+    /// Says whether the person is still a member.
+    @discardableResult
+    func show(_ me: Me, of id: Account.ID) -> Bool {
+        guard let index = items.firstIndex(where: { $0.id == id && $0.state != .signedOut }) else { return true }
+        let old = items[index]
+        guard let current = Account(server: old.server, memberID: old.memberID, me: me, at: dependencies.clock.now()) else { return false }
+        items[index] = current
+        troubles[id] = nil
+        save()
+        return true
     }
 
     nonisolated static func concernsTheSignIn(_ error: any Error) -> Bool {
@@ -304,6 +356,7 @@ final class Accounts {
         items[index].state = state
         troubles[id] = nil
         save()
+        if state == .signedOut { onSignIn(id, false) }
     }
 
     private func leave(_ id: Account.ID) async {

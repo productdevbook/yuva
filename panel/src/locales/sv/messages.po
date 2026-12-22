@@ -2586,6 +2586,7 @@ msgstr "En personlig brevlåda öppnas bara för sin ägare; andra ser den låst
 msgid "A policy that is off keeps its place in the list."
 msgstr "En policy som är av behåller sin plats i listan."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "En produkt som du inte kan se"
@@ -3504,6 +3505,7 @@ msgstr "Efter en ny vidarebefordringsadress avvisas e-post till den gamla."
 msgid "After merging"
 msgstr "Efter sammanslagningen"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Efter det första meddelandet"
@@ -3772,6 +3774,7 @@ msgstr "Tillåt igen"
 msgid "Allow anonymous users"
 msgstr "Tillåt anonyma användare"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Tillåt anonyma besökare"
@@ -4622,6 +4625,7 @@ msgstr "Be om ett betyg efter stängning"
 msgid "Ask for a sign-off"
 msgstr "Be om ett godkännande"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Be om en e-postadress när ingen är online"
@@ -4635,10 +4639,12 @@ msgstr "Be om godkännande"
 msgid "Ask for changes"
 msgstr "Be om ändringar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Be om e-post"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Be om namn"
@@ -5139,6 +5145,7 @@ msgstr "Skickar bara en signal när jobbet lyckades."
 msgid "before {0}"
 msgstr "före {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Före det första meddelandet"
@@ -5286,10 +5293,12 @@ msgstr "Botar får inte skicka i den här arbetsytan, och svaret sparades inte a
 msgid "Bots may send"
 msgstr "Botar får skicka"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Nere till vänster"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Nere till höger"
@@ -8139,6 +8148,7 @@ msgstr "Docs"
 msgid "Docs site"
 msgstr "Dokumentationssajt"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Dokumentationsdiskussioner"
@@ -9838,19 +9848,24 @@ msgstr "Fria inställningar som din integration läser, som ett JSON-objekt."
 msgid "Friday"
 msgstr "Fredag"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Från"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Från"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Från (valfritt)"
 
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "handtag"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Handtag"
 
@@ -12043,10 +12060,12 @@ msgstr "Senaste aktivitet"
 msgid "Latest page"
 msgstr "Senaste sida"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Startknappens färg"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Startknappens position"
@@ -13257,6 +13276,7 @@ msgstr "Mobilapp"
 msgid "Model"
 msgstr "Modell"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Modererad"
@@ -14044,6 +14064,10 @@ msgstr "Välj sedan vart de ska."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Nej"
@@ -14494,6 +14518,7 @@ msgstr "Inga policyer ännu. Konversationer har inga mål för svarstid."
 msgid "No proactive messages yet"
 msgstr "Inga proaktiva meddelanden än"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Ingen produkt"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "Inte skickat"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Inte angivet"
 
@@ -15289,6 +15315,7 @@ msgstr "Inget att svara utifrån ännu"
 msgid "Nothing to pick from yet."
 msgstr "Inget att välja än."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "av"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "Äldst först"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "öppen"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "valfritt"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "ägare/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Ägare och admins ändrar delade makron. Du kan använda det i vilken konversation som helst."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Ägare och admins ändrar den här inställningen."
@@ -17338,6 +17373,7 @@ msgstr "Plattform"
 msgid "Platforms"
 msgstr "Plattformar"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Spela ett ljud vid nya svar"
@@ -17544,6 +17580,7 @@ msgstr "Proaktiva meddelanden"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "Förfrågans innehåll"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Obligatoriskt"
@@ -20703,6 +20741,7 @@ msgstr "Ställer in tenanten…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "Visa"
 msgid "Show a message when a newer version is out"
 msgstr "Visa ett meddelande när en nyare version finns"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Visa en förhandsvisning av nya svar"
@@ -20923,6 +20963,7 @@ msgstr "Visa dagarna"
 msgid "Show the name next to the logo"
 msgstr "Visa namnet bredvid logotypen"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Visa antalet nyheter på chattknappen"
@@ -25572,7 +25613,6 @@ msgstr "Titel"
 msgid "TLS (port 465)"
 msgstr "TLS (port 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,8 +25623,13 @@ msgstr "TLS (port 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Till"
+
+#: src/components/DatesDialog.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Till"
 
@@ -26794,6 +26839,7 @@ msgstr "Besökare per dag"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Besökare kan chatta utan en identitetstoken från din backend."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Besökare kan mejla konversationen till sig själva"
@@ -27120,6 +27166,7 @@ msgstr "Webhooks för den här produkten"
 msgid "Website"
 msgstr "Webbplats"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "När snoozen tar slut för en konversation som är tilldelad mig, eller 
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "När deras tid kommer kontrolleras villkoren igen och den som inte längre matchar hoppas över. Någon du tar bort får aldrig det här e-postmeddelandet."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "När frågan ställs"
@@ -28083,6 +28131,10 @@ msgstr "Skrev: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Ja"

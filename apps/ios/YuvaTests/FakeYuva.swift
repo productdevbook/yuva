@@ -42,12 +42,21 @@ actor FakeYuva: Transport {
     var refreshStatus = 200
     var appsOff = false
     var meProblem: (status: Int, code: String)?
-    var refreshDelay = Duration.zero
-    var meDelay = Duration.zero
+    private var gates: [String: Gate] = [:]
 
     init(issuer: String = "https://support.example.com") { self.issuer = issuer }
 
     func change(_ edit: @Sendable (isolated FakeYuva) -> Void) { edit(self) }
+
+    /// Keeps back the answers of one path until the gate is opened.
+    func hold(_ path: String) -> Gate {
+        let gate = Gate()
+        gates[path] = gate
+        return gate
+    }
+
+    /// Answers what is asked from now on at once; what is held already stays held.
+    func holdNoMore(_ path: String) { gates[path] = nil }
 
     func count(_ path: String) -> Int { requests.count { $0.url?.path() == path } }
 
@@ -79,16 +88,19 @@ actor FakeYuva: Transport {
         case "/.well-known/oauth-authorization-server":
             return answer(request, 200, #"{"issuer":"\#(metadataIssuer ?? issuer)"}"#)
         case "/oauth/token":
-            if refreshDelay > .zero { try? await Task.sleep(for: refreshDelay) }
+            await gates["/oauth/token"]?.pass()
             return try token(request)
         case "/oauth/revoke":
             let token = Self.form(request)["token"]!
             grants.removeAll { $0.refresh == token || $0.used[token] != nil }
             return answer(request, 200, "")
-        case "/v1/me":
+        case "/v1/me" where answers["\(request.httpMethod!) /v1/me"] == nil:
             let answer = me(request)
-            if meDelay > .zero { try? await Task.sleep(for: meDelay) }
+            await gates["/v1/me"]?.pass()
             return answer
+        case "/v1/me/devices" where request.httpMethod == "POST" && answers["POST /v1/me/devices"] == nil:
+            guard let grant = grants.first(where: { $0.access == access(of: request) }) else { return expired(request) }
+            return answer(request, 201, #"{"id":"device-\#(grant.member)","platform":"ios"}"#)
         case let path:
             guard let known = answers["\(request.httpMethod!) \(path)"] else { return answer(request, 404, "<html>") }
             guard isSignedIn(request) else { return expired(request) }
@@ -96,6 +108,7 @@ actor FakeYuva: Transport {
                 lostAnswers -= 1
                 throw URLError(.networkConnectionLost)
             }
+            await gates[path]?.pass()
             return answer(request, known.status, known.body)
         }
     }
@@ -109,10 +122,11 @@ actor FakeYuva: Transport {
         return socket
     }
 
-    private func isSignedIn(_ request: URLRequest) -> Bool {
-        let access = request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
-        return grants.contains { $0.access == access }
+    private func access(of request: URLRequest) -> String? {
+        request.value(forHTTPHeaderField: "Authorization")?.replacing("Bearer ", with: "")
     }
+
+    private func isSignedIn(_ request: URLRequest) -> Bool { grants.contains { $0.access == access(of: request) } }
 
     private func expired(_ request: URLRequest) -> (Data, HTTPURLResponse) {
         answer(request, 401, #"{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}"#)
@@ -189,6 +203,22 @@ actor FakeYuva: Transport {
     }
 }
 
+/// Holds back whoever comes to it until the test opens it.
+actor Gate {
+    private var isOpen = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+
+    func pass() async {
+        if !isOpen { await withCheckedContinuation { waiting.append($0) } }
+    }
+
+    func open() {
+        isOpen = true
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+}
+
 /// The server's end of a live connection.
 final class FakeSocket: Socket, @unchecked Sendable {
     private let frames: AsyncStream<String>
@@ -220,9 +250,11 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
     private let lock = NSLock()
     private var items: [String: Data] = [:]
     private var refusals = 0
+    private var deleteRefusals = 0
 
     /// Fails the next writes, as a Keychain in trouble does.
     func refuseWrites(_ count: Int) { lock.withLock { refusals = count } }
+    func refuseDeletes(_ count: Int) { lock.withLock { deleteRefusals = count } }
 
     func read(_ key: String) throws -> Data? { lock.withLock { items[key] } }
     func write(_ data: Data, for key: String) throws {
@@ -234,7 +266,15 @@ final class MemoryStore: SecretStore, @unchecked Sendable {
             items[key] = data
         }
     }
-    func delete(_ key: String) throws { lock.withLock { items[key] = nil } }
+    func delete(_ key: String) throws {
+        try lock.withLock {
+            if deleteRefusals > 0 {
+                deleteRefusals -= 1
+                throw KeychainError(status: errSecNotAvailable)
+            }
+            items[key] = nil
+        }
+    }
     func keys() throws -> [String] { lock.withLock { Array(items.keys) } }
 }
 

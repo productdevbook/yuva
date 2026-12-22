@@ -35,7 +35,8 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   copyright holder under the CLA's sublicensing right, noted in `LICENSING.md`). Their `/v1` client
   is written by hand for the operations they use, like the SDKs. Nothing from `apps/` moves to `sdk/`.
   As built: `apps/ios` and `apps/android` sign in and hold the workspaces (#369, #374), read their conversations live
-  (#370, #375) and answer and sort them (#371, #376); the rest of the screens is **[New]** where nothing else is said.
+  (#370, #375) and answer and sort them (#371, #376), and `apps/ios` shows their
+  pushes (#372) and has the member's settings (#472); the rest of the screens is **[New]** where nothing else is said.
 - **[Exists]** iOS 27 (Swift 6.4, SwiftUI), Android 16+ (Compose, Material 3 Expressive), English,
   Turkish and German.
 
@@ -117,12 +118,12 @@ as the member (`callerMember`), so a retry after signing in again does not send 
   Its last tokens end with it and a refresh is `invalid_grant`.
 - **[Exists]** First-party only: reusing a refresh token within 60 seconds of its use, while its
   successor is unused, replaces the successor pair and issues a new one, so one lost response on a mobile
-  network, or the notification extension refreshing beside the app, does not sign the member out. Later
+  network does not sign the member out. Later
   reuse still revokes (#365). As built: the window runs from the first use, however often it is repeated,
   and a repeat with another `resource` is `invalid_target` and changes nothing. The replaced access token stops
   working and the replaced refresh token counts as spent without a successor: presenting it, even within the
   60 seconds, is reuse and revokes the grant, so a stolen token replayed in the window is found out by the
-  phone's next refresh. The app and its extension must refresh one at a time.
+  phone's next refresh. The app refreshes one at a time, and its notification extension never does.
 - **[Exists]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
   `oauth_tokens.successor_id` (`oauth_requests.device_name` and `workspace_hint` came with
   `member_app_clients`); the unique index
@@ -270,7 +271,8 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   (#371, #376). A merged conversation offers the one it went to.
 - **Composer** (iOS **[Exists]**, #371; Android **[Exists]**, #376)**:** reply or note, mentions, canned replies, signature, attachments from camera, photos
   and files, send and close, schedule, undo. A collision or refused send keeps the text and shows the
-  server's `detail`. Delegates who only read get no composer.
+  server's `detail`. Delegates who only read get no composer,
+  and no way to send, edit or retry what is in the timeline or the outbox.
   As built: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits or was
   refused back into the composer; a reply and a note never mix, the one being written waits until the other is sent.
   The text and files of a reply go along, in sight, when switching to a note for the first time; a note stays a note,
@@ -294,13 +296,26 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   delete or export.
 - **Contact** (iOS **[Exists]**, #371; Android **[Exists]**, #376)**:** details, earlier conversations, notes; edit name and attributes.
 - **Activity** (iOS **[Exists]**, #370; Android **[Exists]**, #375)**:** feed and mentions with read, snooze, done.
-- **Settings:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
+- **Settings** (iOS **[Exists]**, #472)**:** profile, availability, pause, quiet hours, event toggles, per-inbox overrides,
   devices and signed-in apps, signature, language, cache size and clear, "Delete account" (opens the
   server's account page, as the stores require a path), sign out.
-- **Push:** permission is asked after the first sign-in with a short reason; denied shows a row in
+  As built on iOS: it is what the account button opens. A change shows at once and goes back with the server's reason
+  when it is refused or there is no connection. Quiet hours and the events of an inbox are stored as a whole, so they are
+  read again before a change; a signature that was not saved stays in its editor. The first quiet hours send the device's time zone along, as the server
+  needs one. An app signs out only itself, so the other apps have a link to the panel's profile page; the job title is
+  changed in the panel too, as `UpdateMember` is not open to member apps. The language is the one of the panel and of
+  the server's messages; the app itself follows the device. Clearing the cache leaves the outbox and the drafts.
+- **Push** (iOS **[Exists]**, #372)**:** permission is asked after the first sign-in with a short reason; denied shows a row in
   Settings with a link to system settings. Tap opens the conversation in the right workspace. Quick
   reply sends with an `Idempotency-Key`; failure posts a local notification that keeps the text.
   A payload that cannot be decrypted shows the fallback text only.
+  As built on iOS: the row is under Notifications in Settings. The device is registered again
+  with the same key each time the app opens. "Reply" is offered only when the push quotes a customer, asks for the
+  phone to be unlocked and goes through the outbox without the undo time; not sent after 20 seconds, the local
+  notification says so, and it goes away when the outbox has sent the reply. A reply refused because the member was
+  removed is said too, without the customer's name. The badge adds the last known count of every workspace. Two members
+  of one workspace on a phone share its token, and the server keeps the last to register: the other account shows "Off"
+  and is registered again when that one signs out.
 - **Large screens** (iOS **[Exists]**, #370; Android **[Exists]**, #374 and #375, from 600 dp)**:** list and detail side by side on iPad, tablets and unfolded phones.
 
 ## Data on the device
@@ -309,22 +324,26 @@ Tokens and device keys in the Keychain (access group shared with the notificatio
 device only) and the Android Keystore. iOS tokens **[Exists]** (#369), as built: one refresh at a time inside the app,
 repeated with the same token when the answer is lost, for less than the server's 60 seconds, and the new pair
 is saved before it is used. For each account refreshing, signing in again and signing out wait for each other, and
-a grant to revoke is noted in the Keychain before the account is forgotten. The access group, and a lock so that the app and the extension do not refresh at
-once, come with the extension.
+a grant to revoke is noted in the Keychain before the account is forgotten; one that cannot be noted keeps its tokens
+until it can. A new grant is noted for revocation until its workspace is on the list (the note names its sign-in, so one that could not be
+deleted is not sent while that sign-in is in use), and tokens without a workspace are
+revoked at the next start. The push keys
+**[Exists]** (#372) are in an access group of their own, the only one the notification extension can read: it
+decrypts without a request, never holds a token and never refreshes, so the two need no lock.
 Android tokens **[Exists]** (#374), as built: the same order of refreshing, saving and revoking; a new grant is noted for
 revocation until its workspace is on the list, and tokens without a workspace are revoked at the next start. Tokens, grants still to
 revoke and a sign-in waiting for the browser are encrypted with an AES-256-GCM key that never leaves the Keystore, in
 app-private files that no backup or device transfer copies; so a sign-in also ends when the system has stopped the app
 behind the browser. The cache holds lists and conversations opened in the last 30 days, in
 app-private storage excluded from backups. It is wiped on sign-out (which also calls
-`DELETE /v1/me/devices/{id}` and `/oauth/revoke`), `invalid_grant` and `not_a_member`. Redaction,
+`/oauth/revoke`, where the server removes the device with the grant), `invalid_grant` and `not_a_member`. Redaction,
 deletion and inbox access events purge what they name; `410 cursor_expired` or `resync_required`
-(events are kept 7 days **[Exists]**) reloads from the server. **[Exists]** on both (#371, #376) without the devices call,
-as built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
-is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages.
-On Android a download that a removal overtakes is asked for again, a conversation that is open when it is removed, moved
-or its inbox is taken away shows nothing until the server has answered, and after signing out nothing more is written
-for the account. No third-party crash or analytics SDK.
+(events are kept 7 days **[Exists]**) reloads from the server. **[Exists]** on both (#371, #376), as
+built: the last event applied is kept with the cache, so what was removed while the app was closed is purged when it
+is back; when those events are no longer there, the whole cache goes. Downloaded attachments go with their messages,
+and a download that a removal overtakes is asked for again. A conversation that is open when it is removed, moved or its
+inbox is taken away shows nothing until the server has answered, and after signing out nothing more is written for the
+account. No third-party crash or analytics SDK.
 
 ## Realtime, webhooks, audit
 
@@ -368,7 +387,10 @@ webhook: devices and grants are private to the person.
   answer, revocation, SSO, the Keychain or the encrypted store. The Android Keystore itself is tested on an emulator
   (`src/androidTest`), not in CI. Also for reading (#370, #375): values of a later server, the mail page's policy,
   paging, live changes, reconnecting, lost access; for the outbox and the cache (#371, #376): order, one key for each item, a
-  lost answer, a restart, undo, 20 hours, refusals, sign-out, and what each event purges.
+  lost answer, a restart, undo, 20 hours, refusals, sign-out, and what each event purges; for push on iOS (#372): the payload in
+  `api/internal/api/testdata/device_push.json`, which `TestDevicePushFixture` opens on the server, registration, the
+  badge, taps and quick replies. The simulator runs no notification extension for `simctl push`, so the whole path needs
+  a phone.
 
 ## Docs
 

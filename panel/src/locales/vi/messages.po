@@ -2586,6 +2586,7 @@ msgstr "Hộp thư cá nhân chỉ mở cho chủ của nó; người khác th�
 msgid "A policy that is off keeps its place in the list."
 msgstr "Chính sách đang tắt vẫn giữ vị trí trong danh sách."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "Một sản phẩm bạn không thể xem"
@@ -3504,6 +3505,7 @@ msgstr "Sau khi đặt địa chỉ chuyển tiếp mới, thư gửi đến đ�
 msgid "After merging"
 msgstr "Sau khi gộp"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "Sau tin nhắn đầu tiên"
@@ -3772,6 +3774,7 @@ msgstr "Cho phép lại"
 msgid "Allow anonymous users"
 msgstr "Cho phép người dùng ẩn danh"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "Cho phép khách truy cập ẩn danh"
@@ -4622,6 +4625,7 @@ msgstr "Hỏi đánh giá sau khi đóng"
 msgid "Ask for a sign-off"
 msgstr "Nhờ phê duyệt"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "Hỏi địa chỉ email khi ngoại tuyến"
@@ -4635,10 +4639,12 @@ msgstr "Yêu cầu duyệt"
 msgid "Ask for changes"
 msgstr "Yêu cầu chỉnh sửa"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "Hỏi email"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "Hỏi tên"
@@ -5139,6 +5145,7 @@ msgstr "Chỉ gửi tín hiệu khi tác vụ thành công."
 msgid "before {0}"
 msgstr "trước {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "Trước tin nhắn đầu tiên"
@@ -5286,10 +5293,12 @@ msgstr "Bot không được phép gửi trong không gian làm việc này, và 
 msgid "Bots may send"
 msgstr "Cho phép bot gửi"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "Dưới cùng bên trái"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "Dưới cùng bên phải"
@@ -8139,6 +8148,7 @@ msgstr "Tài liệu"
 msgid "Docs site"
 msgstr "Trang tài liệu"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "Thảo luận về tài liệu"
@@ -9838,19 +9848,24 @@ msgstr "Cài đặt tự do mà tích hợp của bạn đọc, dưới dạng �
 msgid "Friday"
 msgstr "Thứ Sáu"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "Từ"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "Từ"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
 msgstr "Từ (không bắt buộc)"
 
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "tên định danh"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "Tên định danh"
 
@@ -12043,10 +12060,12 @@ msgstr "Hoạt động mới nhất"
 msgid "Latest page"
 msgstr "Trang gần nhất"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "Màu nút mở chat"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "Vị trí nút mở chat"
@@ -13257,6 +13276,7 @@ msgstr "Ứng dụng di động"
 msgid "Model"
 msgstr "Mô hình"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "Có kiểm duyệt"
@@ -14044,6 +14064,10 @@ msgstr "Tiếp theo, chọn nơi họ được đưa vào."
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "Không"
@@ -14494,6 +14518,7 @@ msgstr "Chưa có chính sách. Các cuộc trò chuyện không có mục tiêu
 msgid "No proactive messages yet"
 msgstr "Chưa có tin nhắn chủ động nào"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "Không có sản phẩm"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "Chưa gửi"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "Chưa đặt"
 
@@ -15289,6 +15315,7 @@ msgstr "Chưa có gì để trả lời"
 msgid "Nothing to pick from yet."
 msgstr "Chưa có gì để chọn."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "tắt"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "Cũ nhất trước"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "đang mở"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "không bắt buộc"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "Chủ sở hữu và quản trị viên thay đổi macro dùng chung. Bạn dùng được trong mọi cuộc trò chuyện."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "Chủ sở hữu và quản trị viên thay đổi cài đặt này."
@@ -17338,6 +17373,7 @@ msgstr "Nền tảng"
 msgid "Platforms"
 msgstr "Nền tảng"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "Phát âm thanh khi có câu trả lời mới"
@@ -17544,6 +17580,7 @@ msgstr "Tin nhắn chủ động"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "Nội dung yêu cầu"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "Bắt buộc"
@@ -20703,6 +20741,7 @@ msgstr "Đang thiết lập tenant…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "Hiện"
 msgid "Show a message when a newer version is out"
 msgstr "Hiện thông báo khi có phiên bản mới hơn"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "Hiện bản xem trước của câu trả lời mới"
@@ -20923,6 +20963,7 @@ msgstr "Hiển thị các ngày"
 msgid "Show the name next to the logo"
 msgstr "Hiện tên bên cạnh logo"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "Hiện số cập nhật mới trên nút chat"
@@ -25572,7 +25613,6 @@ msgstr "Tiêu đề"
 msgid "TLS (port 465)"
 msgstr "TLS (cổng 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,8 +25623,13 @@ msgstr "TLS (cổng 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
+msgid "To"
+msgstr "Đến"
+
+#: src/components/DatesDialog.tsx
 #: src/features/settings/workspace/AuditLogPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
 msgid "To"
 msgstr "Đến"
 
@@ -26794,6 +26839,7 @@ msgstr "Khách truy cập mỗi ngày"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "Khách truy cập có thể chat mà không cần token danh tính từ backend của bạn."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "Khách truy cập có thể tự gửi cuộc trò chuyện qua email cho mình"
@@ -27120,6 +27166,7 @@ msgstr "Webhook của sản phẩm này"
 msgid "Website"
 msgstr "Trang web"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "Khi hết thời gian tạm hoãn của cuộc trò chuyện được gi
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "Khi đến lượt, các điều kiện được kiểm tra lại và người không còn khớp sẽ bị bỏ qua. Người bạn gỡ ra sẽ không bao giờ nhận e-mail này."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "Khi nào hỏi"
@@ -28083,6 +28131,10 @@ msgstr "Đã viết: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "Có"

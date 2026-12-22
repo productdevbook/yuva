@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRef, useState } from "react"
 
 import { ErrorAlert } from "@/components/ErrorAlert"
+import { FactsCard } from "@/components/FactsCard"
 import { SaveCard } from "@/components/SettingsCard"
 import { RadioList } from "@/components/SettingsBlocks"
 import { Button } from "@/components/ui/button"
@@ -12,7 +13,7 @@ import { api, unwrap } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import type { components } from "@/lib/schema.gen"
 import { meKey, useSession } from "@/lib/session"
-import { addDays, browserZone, localParts } from "@/lib/zones"
+import { addDays, browserZone, localParts, zoneLabel } from "@/lib/zones"
 
 type WorkspaceUpdate = components["schemas"]["WorkspaceUpdate"]
 type Workspace = components["schemas"]["Workspace"]
@@ -38,10 +39,18 @@ export function useSaveWorkspace() {
   })
 }
 
+function LogoImage({ w }: { w: Workspace }) {
+  return (
+    <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border bg-muted text-sm font-medium">
+      {w.logo_url ? <img src={w.logo_url} alt="" className="size-full object-cover" /> : w.name.slice(0, 1)}
+    </span>
+  )
+}
+
 function Logo({ w }: { w: Workspace }) {
   const { t } = useLingui()
   const qc = useQueryClient()
-  const { workspaceId: ws, canManage } = useSession()
+  const { workspaceId: ws } = useSession()
   const apply = useApply()
   const input = useRef<HTMLInputElement>(null)
   const [wrong, setWrong] = useState<string>()
@@ -82,45 +91,39 @@ function Logo({ w }: { w: Workspace }) {
       }
     >
       <div className="flex flex-wrap items-center gap-3">
-        <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-[10px] border bg-muted text-sm font-medium">
-          {w.logo_url ? <img src={w.logo_url} alt="" className="size-full object-cover" /> : w.name.slice(0, 1)}
-        </span>
-        {canManage && (
-          <>
-            <input
-              ref={input}
-              id="workspace-logo"
-              type="file"
-              accept={IMAGE_TYPES.join(",")}
-              className="sr-only"
-              onChange={(e) => {
-                pick(e.target.files?.[0])
-                e.target.value = ""
-              }}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="max-sm:h-10"
-              disabled={upload.isPending}
-              onClick={() => input.current?.click()}
-            >
-              {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Upload logo</Trans>}
-            </Button>
-            {w.logo_url && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                className="max-sm:h-10"
-                disabled={remove.isPending}
-                onClick={() => remove.mutate()}
-              >
-                <Trans>Remove</Trans>
-              </Button>
-            )}
-          </>
+        <LogoImage w={w} />
+        <input
+          ref={input}
+          id="workspace-logo"
+          type="file"
+          accept={IMAGE_TYPES.join(",")}
+          className="sr-only"
+          onChange={(e) => {
+            pick(e.target.files?.[0])
+            e.target.value = ""
+          }}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          className="max-sm:h-10"
+          disabled={upload.isPending}
+          onClick={() => input.current?.click()}
+        >
+          {upload.isPending ? <Trans>Uploading…</Trans> : <Trans>Upload logo</Trans>}
+        </Button>
+        {w.logo_url && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="max-sm:h-10"
+            disabled={remove.isPending}
+            onClick={() => remove.mutate()}
+          >
+            <Trans>Remove</Trans>
+          </Button>
         )}
       </div>
       {(wrong || upload.error || remove.error) && <ErrorAlert error={wrong ?? upload.error ?? remove.error} />}
@@ -129,13 +132,27 @@ function Logo({ w }: { w: Workspace }) {
 }
 
 export function NameCard({ w }: { w: Workspace }) {
+  const { t } = useLingui()
   const { canManage } = useSession()
   const [name, setName] = useState(w.name)
   const save = useSaveWorkspace()
+  const heading = {
+    title: <Trans>Name and logo</Trans>,
+    text: <Trans>Members see them in the header menu, invited people in the invite e-mail.</Trans>,
+  }
+  if (!canManage)
+    return (
+      <FactsCard
+        {...heading}
+        rows={[
+          [t`Name`, <bdi key="name">{w.name}</bdi>],
+          [t`Logo`, <LogoImage key="logo" w={w} />],
+        ]}
+      />
+    )
   return (
     <SaveCard
-      title={<Trans>Name and logo</Trans>}
-      text={<Trans>Members see them in the header menu, invited people in the invite e-mail.</Trans>}
+      {...heading}
       note={
         <Trans>
           Names up to 80 characters; a change shows for every member at once. A new logo is saved as soon as you pick
@@ -154,7 +171,6 @@ export function NameCard({ w }: { w: Workspace }) {
         label={<Trans>Name</Trans>}
         className="max-w-sm"
         maxLength={80}
-        disabled={!canManage}
         value={name}
         onChange={setName}
       />
@@ -186,10 +202,23 @@ export function ReportsCard({ w }: { w: Workspace }) {
     new Date(`${from}T00:00:00Z`),
     new Date(`${to}T00:00:00Z`)
   )
+  const heading = {
+    title: <Trans>Reports</Trans>,
+    text: <Trans>Where a day and a week start and end in reports; every member sees the same figures.</Trans>,
+  }
+  if (!canManage)
+    return (
+      <FactsCard
+        {...heading}
+        rows={[
+          [t`Time zone`, now ? zoneLabel(now, new Date(`${today}T12:00:00Z`), i18n.locale) : t`Not set`],
+          [t`First day of the week`, day({ sunday: 1, monday: 2, saturday: 7 }[w.week_start])],
+        ]}
+      />
+    )
   return (
     <SaveCard
-      title={<Trans>Reports</Trans>}
-      text={<Trans>Where a day and a week start and end in reports; every member sees the same figures.</Trans>}
+      {...heading}
       note={<Trans>The change also splits past reports by the new day and zone.</Trans>}
       changed={zone !== now || week !== w.week_start}
       ready={!!zone}
@@ -213,7 +242,7 @@ export function ReportsCard({ w }: { w: Workspace }) {
         }
       >
         <div className="max-w-sm">
-          <ZoneInput id="workspace-zone" value={zone} disabled={!canManage} onChange={setZone} />
+          <ZoneInput id="workspace-zone" value={zone} onChange={setZone} />
         </div>
       </FieldRow>
       <div className="flex flex-col gap-2">
@@ -224,7 +253,6 @@ export function ReportsCard({ w }: { w: Workspace }) {
           id="workspace-week"
           label={t`First day of the week`}
           row
-          disabled={!canManage}
           value={week}
           onChange={setWeek}
           options={[

@@ -8,6 +8,7 @@ import {
   type ConversationKind,
   type InboxPurpose,
 } from "@/lib/api"
+import { kindFilters, type InboxAddress } from "@/features/inbox/address"
 import { keys, type ConversationFilters, type DraftFilters } from "@/lib/keys"
 import { applyEvent } from "@/lib/live"
 import { isLive } from "@/lib/realtime"
@@ -45,6 +46,11 @@ export function useCounts(kind?: ConversationKind[], purpose: InboxPurpose | nul
         })
       ),
   })
+}
+
+export function useListCounts({ kind, product }: Pick<InboxAddress, "kind" | "product">) {
+  const only = kind ? kindFilters[kind] : {}
+  return useCounts(only.kind, only.purpose ?? null, product)
 }
 
 export function useBulkUpdateConversations() {

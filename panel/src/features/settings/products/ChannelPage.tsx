@@ -12,6 +12,7 @@ import { Attachments } from "@/features/settings/products/Attachments"
 import { ApiSettings, ChannelKeys, General, RemoveChannel } from "@/features/settings/products/ChannelBasics"
 import { channelFix, channelState } from "@/features/settings/products/channelState"
 import { ChannelStateBadge, ChannelSummary, SendingFailure } from "@/features/settings/products/ChannelText"
+import { ChatFacts } from "@/features/settings/products/ChatFacts"
 import { AppSettings, ChatSettings } from "@/features/settings/products/ChatSettings"
 import { Deliverability } from "@/features/settings/products/Deliverability"
 import { Dkim } from "@/features/settings/products/Dkim"
@@ -19,6 +20,7 @@ import { AutoReply, BroadcastSending, Forwarding, Receiving, Replies } from "@/f
 import { FirstMessage, Install } from "@/features/settings/products/Install"
 import { ProactiveMessages } from "@/features/settings/products/ProactiveMessages"
 import { Push } from "@/features/settings/products/Push"
+import { SeenOrigins } from "@/features/settings/products/SeenOrigins"
 import { Ses } from "@/features/settings/products/Ses"
 import { SettingsPage } from "@/features/settings/SettingsPage"
 import { useQueryString } from "@/hooks/use-query"
@@ -87,7 +89,8 @@ function Body({ ch }: { ch: Channel }) {
   if (!canManage)
     return (
       <>
-        <ChatSettings channel={ch} />
+        <ChatFacts channel={ch} />
+        <SeenOrigins channel={ch} />
         <ProactiveMessages channel={ch} />
       </>
     )

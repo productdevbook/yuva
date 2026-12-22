@@ -63,7 +63,7 @@ const viewFilters: Partial<Record<InboxView, ConversationFilters>> = {
   trash: { trashed: true },
 }
 
-const kindFilters: Record<InboxKind, ConversationFilters> = {
+export const kindFilters: Record<InboxKind, Pick<ConversationFilters, "purpose" | "kind">> = {
   chat: { purpose: "support", kind: ["conversation"] },
   mail: { purpose: "mail" },
   feedback: { kind: ["feedback"] },

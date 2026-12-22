@@ -2586,6 +2586,7 @@ msgstr "ਨਿੱਜੀ ਮੇਲਬਾਕਸ ਸਿਰਫ਼ ਆਪਣੇ ਮ�
 msgid "A policy that is off keeps its place in the list."
 msgstr "ਬੰਦ ਕੀਤੀ ਨੀਤੀ ਸੂਚੀ ਵਿੱਚ ਆਪਣੀ ਥਾਂ ਰੱਖਦੀ ਹੈ।"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "ਇੱਕ ਉਤਪਾਦ ਜੋ ਤੁਸੀਂ ਨਹੀਂ ਦੇਖ ਸਕਦੇ"
@@ -3504,6 +3505,7 @@ msgstr "ਨਵੇਂ ਫਾਰਵਰਡਿੰਗ ਪਤੇ ਤੋਂ ਬਾਅ�
 msgid "After merging"
 msgstr "ਮਿਲਾਉਣ ਤੋਂ ਬਾਅਦ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "ਪਹਿਲੇ ਸੁਨੇਹੇ ਤੋਂ ਬਾਅਦ"
@@ -3772,6 +3774,7 @@ msgstr "ਮੁੜ ਇਜਾਜ਼ਤ ਦਿਓ"
 msgid "Allow anonymous users"
 msgstr "ਅਗਿਆਤ ਯੂਜ਼ਰਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "ਅਗਿਆਤ ਵਿਜ਼ਿਟਰਾਂ ਨੂੰ ਇਜਾਜ਼ਤ ਦਿਓ"
@@ -4622,6 +4625,7 @@ msgstr "ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਰੇਟਿੰਗ ਮੰਗ�
 msgid "Ask for a sign-off"
 msgstr "ਮਨਜ਼ੂਰੀ ਮੰਗੋ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ਆਫ਼ਲਾਈਨ ਹੋਣ ਉੱਤੇ ਈ-ਮੇਲ ਪਤਾ ਮੰਗੋ"
@@ -4635,10 +4639,12 @@ msgstr "ਮਨਜ਼ੂਰੀ ਮੰਗੋ"
 msgid "Ask for changes"
 msgstr "ਤਬਦੀਲੀਆਂ ਮੰਗੋ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ਈ-ਮੇਲ ਮੰਗੋ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "ਨਾਮ ਮੰਗੋ"
@@ -5139,6 +5145,7 @@ msgstr "ਸਿਰਫ਼ ਉਦੋਂ ਸੰਕੇਤ ਭੇਜਦਾ ਹੈ ਜ�
 msgid "before {0}"
 msgstr "{0} ਤੋਂ ਪਹਿਲਾਂ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "ਪਹਿਲੇ ਸੁਨੇਹੇ ਤੋਂ ਪਹਿਲਾਂ"
@@ -5286,10 +5293,12 @@ msgstr "ਇਸ ਵਰਕਸਪੇਸ ਵਿੱਚ ਬੌਟਾਂ ਨੂੰ ਭ�
 msgid "Bots may send"
 msgstr "ਬੋਟ ਭੇਜ ਸਕਦੇ ਹਨ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "ਹੇਠਾਂ ਖੱਬੇ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "ਹੇਠਾਂ ਸੱਜੇ"
@@ -8139,6 +8148,7 @@ msgstr "ਡੌਕਸ"
 msgid "Docs site"
 msgstr "ਦਸਤਾਵੇਜ਼ ਸਾਈਟ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "ਦਸਤਾਵੇਜ਼ਾਂ ਦੀਆਂ ਚਰਚਾਵਾਂ"
@@ -9838,21 +9848,26 @@ msgstr "ਖੁੱਲ੍ਹੀਆਂ ਸੈਟਿੰਗਾਂ ਜੋ ਤੁਹਾ
 msgid "Friday"
 msgstr "ਸ਼ੁੱਕਰਵਾਰ"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "ਭੇਜਣ ਵਾਲਾ"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "ਸ਼ੁਰੂਆਤ"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "ਭੇਜਣ ਵਾਲਾ (ਵਿਕਲਪਿਕ)"
+msgstr "ਸ਼ੁਰੂਆਤ (ਵਿਕਲਪਿਕ)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "ਹੈਂਡਲ"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "ਹੈਂਡਲ"
 
@@ -12043,10 +12060,12 @@ msgstr "ਤਾਜ਼ਾ ਸਰਗਰਮੀ"
 msgid "Latest page"
 msgstr "ਆਖ਼ਰੀ ਪੰਨਾ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "ਲਾਂਚਰ ਦਾ ਰੰਗ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "ਲਾਂਚਰ ਦੀ ਥਾਂ"
@@ -13257,6 +13276,7 @@ msgstr "ਮੋਬਾਈਲ ਐਪ"
 msgid "Model"
 msgstr "ਮਾਡਲ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "ਮਾਡਰੇਟਿਡ"
@@ -14044,6 +14064,10 @@ msgstr "ਅੱਗੇ, ਚੁਣੋ ਕਿ ਉਹ ਕਿੱਥੇ ਜਾਣ।"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ਨਹੀਂ"
@@ -14494,6 +14518,7 @@ msgstr "ਹਾਲੇ ਕੋਈ ਨੀਤੀ ਨਹੀਂ। ਗੱਲਬਾਤ�
 msgid "No proactive messages yet"
 msgstr "ਅਜੇ ਕੋਈ ਪ੍ਰੋਐਕਟਿਵ ਸੁਨੇਹਾ ਨਹੀਂ"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ਕੋਈ ਉਤਪਾਦ ਨਹੀਂ"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "ਭੇਜੇ ਨਹੀਂ ਗਏ"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "ਸੈੱਟ ਨਹੀਂ"
 
@@ -15289,6 +15315,7 @@ msgstr "ਜਵਾਬ ਦੇਣ ਲਈ ਅਜੇ ਕੁਝ ਨਹੀਂ"
 msgid "Nothing to pick from yet."
 msgstr "ਚੁਣਨ ਲਈ ਹਾਲੇ ਕੁਝ ਨਹੀਂ।"
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "ਬੰਦ"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "ਸਭ ਤੋਂ ਪੁਰਾਣਾ ਪਹਿਲਾਂ"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "ਖੁੱਲ੍ਹਾ"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "ਵਿਕਲਪਿਕ"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਸਾਂਝੇ ਮੈਕਰੋ ਬਦਲਦੇ ਹਨ। ਤੁਸੀਂ ਇਸਨੂੰ ਕਿਸੇ ਵੀ ਗੱਲਬਾਤ ਵਿੱਚ ਵਰਤ ਸਕਦੇ ਹੋ।"
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ ਇਹ ਸੈਟਿੰਗ ਬਦਲਦੇ ਹਨ।"
@@ -17338,6 +17373,7 @@ msgstr "ਪਲੇਟਫਾਰਮ"
 msgid "Platforms"
 msgstr "ਪਲੇਟਫਾਰਮ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "ਨਵੇਂ ਜਵਾਬਾਂ ਲਈ ਆਵਾਜ਼ ਚਲਾਓ"
@@ -17544,6 +17580,7 @@ msgstr "ਪ੍ਰੋਐਕਟਿਵ ਸੁਨੇਹੇ"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "ਬੇਨਤੀ ਦੀ ਬਾਡੀ"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "ਲਾਜ਼ਮੀ"
@@ -20703,6 +20741,7 @@ msgstr "ਟੈਨੈਂਟ ਸੈੱਟ ਅੱਪ ਹੋ ਰਿਹਾ ਹੈ…"
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "ਵਿਖਾਓ"
 msgid "Show a message when a newer version is out"
 msgstr "ਨਵਾਂ ਵਰਜਨ ਆਉਣ 'ਤੇ ਸੁਨੇਹਾ ਦਿਖਾਓ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "ਨਵੇਂ ਜਵਾਬਾਂ ਦੀ ਝਲਕ ਦਿਖਾਓ"
@@ -20923,6 +20963,7 @@ msgstr "ਦਿਨ ਵਿਖਾਓ"
 msgid "Show the name next to the logo"
 msgstr "ਲੋਗੋ ਦੇ ਨਾਲ ਨਾਮ ਦਿਖਾਓ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "ਚੈਟ ਬਟਨ ਉੱਤੇ ਨਵੀਆਂ ਅਪਡੇਟਾਂ ਦੀ ਗਿਣਤੀ ਦਿਖਾਓ"
@@ -25572,7 +25613,6 @@ msgstr "ਸਿਰਲੇਖ"
 msgid "TLS (port 465)"
 msgstr "TLS (ਪੋਰਟ 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS (ਪੋਰਟ 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "ਨੂੰ"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "ਅੰਤ"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "ਰੋਜ਼ਾਨਾ ਵਿਜ਼ਿਟਰ"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "ਵਿਜ਼ਿਟਰ ਤੁਹਾਡੇ ਬੈਕਐਂਡ ਦੇ ਆਈਡੈਂਟਿਟੀ ਟੋਕਨ ਤੋਂ ਬਿਨਾਂ ਚੈਟ ਕਰ ਸਕਦੇ ਹਨ।"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "ਮਹਿਮਾਨ ਗੱਲਬਾਤ ਆਪਣੇ ਆਪ ਨੂੰ ਈ-ਮੇਲ ਕਰ ਸਕਦੇ ਹਨ"
@@ -27120,6 +27166,7 @@ msgstr "ਇਸ ਉਤਪਾਦ ਦੇ ਵੈੱਬਹੁੱਕ"
 msgid "Website"
 msgstr "ਵੈੱਬਸਾਈਟ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "ਜਦੋਂ ਮੈਨੂੰ ਸੌਂਪੀ ਗੱਲਬਾਤ ਦਾ �
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "ਜਦੋਂ ਉਹਨਾਂ ਦਾ ਸਮਾਂ ਆਉਂਦਾ ਹੈ, ਸ਼ਰਤਾਂ ਦੁਬਾਰਾ ਜਾਂਚੀਆਂ ਜਾਂਦੀਆਂ ਹਨ ਅਤੇ ਜੋ ਹੁਣ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ ਉਸਨੂੰ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ। ਜਿਸਨੂੰ ਤੁਸੀਂ ਹਟਾਉਂਦੇ ਹੋ ਉਸਨੂੰ ਇਹ ਈ-ਮੇਲ ਕਦੇ ਨਹੀਂ ਮਿਲਦੀ।"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "ਕਦੋਂ ਪੁੱਛਣਾ ਹੈ"
@@ -28083,6 +28131,10 @@ msgstr "ਲਿਖਿਆ: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "ਹਾਂ"

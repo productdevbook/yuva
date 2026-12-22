@@ -13,6 +13,7 @@ const { ApiError } = await import("@/lib/api")
 const { keys } = await import("@/lib/keys")
 const { SessionProvider } = await import("@/lib/session")
 const { GreetingField, PreChatFields } = await import("@/features/settings/products/ChatFields")
+const { ChatFacts } = await import("@/features/settings/products/ChatFacts")
 const { ChatSettings } = await import("@/features/settings/products/ChatSettings")
 const { chatChannelInput, chatErrorField, chatForm } = await import("@/features/settings/products/chatForm")
 const { changes, draftOf, problems } = await import("@/features/settings/products/draft")
@@ -152,14 +153,14 @@ test("the cards show what is stored", async () => {
   assert.match(control(html, "chat-reply-sound"), / checked=""/)
 })
 
-test("an agent reads the settings and changes none", async () => {
-  const picks = ["chat-ask-name", "chat-ask-email-field", "chat-ask-when"]
-  const checks = ["chat-anonymous", "chat-ask-email", "chat-reply-preview", "chat-reply-sound"]
-  const [owner, agent] = [await page(), await page({ role: "agent" })]
-  for (const id of ["chat-origins", "chat-greeting", ...picks, ...checks]) {
-    assert.doesNotMatch(control(owner, id), /disabled=""|aria-disabled="true"/, id)
-    assert.match(control(agent, id), /disabled=""|aria-disabled="true"/, id)
-  }
+test("an agent reads the settings as values, with nothing to fill in or save", async () => {
+  const html = await render(h(ChatFacts, { channel: { ...channel, chat: translated } } as never), { role: "agent" })
+  assert.doesNotMatch(html, /<(?:input|textarea|select|button)\b|disabled/)
+  assert.match(html, /Website addresses.*https:\/\/www\.example\.com/s)
+  assert.match(html, /Ask for name.*Optional.*Ask for e-mail.*Required.*When to ask.*After the first message/s)
+  assert.match(html, /Show a preview of new replies.*?No.*?Play a sound for new replies.*?Yes/s)
+  assert.match(html, /Greeting.*Hello.*Turkish.*Merhaba/s)
+  assert.match(html, /Owners and admins change this setting\./)
 })
 
 const translated = { ...chat, greeting: "Hello", greeting_translations: { tr: "Merhaba", "pt-br": "Olá" } }

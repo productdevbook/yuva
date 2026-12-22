@@ -22,10 +22,13 @@ struct KeychainError: Error { let status: OSStatus }
 
 struct Keychain: SecretStore {
     let service: String
+    /// Nil keeps an item to the app itself.
+    var group: String?
 
     private func query(_ key: String? = nil) -> [CFString: Any] {
         var query: [CFString: Any] = [kSecClass: kSecClassGenericPassword, kSecAttrService: service, kSecUseDataProtectionKeychain: true]
         query[kSecAttrAccount] = key
+        query[kSecAttrAccessGroup] = group
         return query
     }
 

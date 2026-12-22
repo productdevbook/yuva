@@ -1,4 +1,5 @@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { useOpener } from "@/hooks/use-opener"
 
 export function PanelDialog({
   title,
@@ -15,9 +16,10 @@ export function PanelDialog({
   finalFocus?: () => HTMLElement | boolean
   children: React.ReactNode
 }) {
+  const opener = useOpener(finalFocus)
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent showCloseButton={false} className={className} finalFocus={finalFocus}>
+      <DialogContent {...opener} showCloseButton={false} className={className}>
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}

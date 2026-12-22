@@ -2586,6 +2586,7 @@ msgstr "സ്വകാര്യ മെയിൽബോക്സ് അതിന�
 msgid "A policy that is off keeps its place in the list."
 msgstr "ഓഫ് ചെയ്ത നയം ലിസ്റ്റിൽ അതിന്റെ സ്ഥാനം നിലനിർത്തുന്നു."
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "A product you cannot see"
 msgstr "നിങ്ങൾക്ക് കാണാനാകാത്ത ഒരു ഉൽപ്പന്നം"
@@ -3504,6 +3505,7 @@ msgstr "പുതിയ ഫോർവേഡിംഗ് വിലാസത്ത�
 msgid "After merging"
 msgstr "ലയിപ്പിച്ച ശേഷം"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "After the first message"
 msgstr "ആദ്യ സന്ദേശത്തിന് ശേഷം"
@@ -3772,6 +3774,7 @@ msgstr "വീണ്ടും അനുവദിക്കുക"
 msgid "Allow anonymous users"
 msgstr "അജ്ഞാത ഉപയോക്താക്കളെ അനുവദിക്കുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Allow anonymous visitors"
 msgstr "അജ്ഞാത സന്ദർശകരെ അനുവദിക്കുക"
@@ -4622,6 +4625,7 @@ msgstr "അടച്ച ശേഷം റേറ്റിംഗ് ചോദിക
 msgid "Ask for a sign-off"
 msgstr "അംഗീകാരം ചോദിക്കുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for an e-mail address when offline"
 msgstr "ഓഫ്‌ലൈൻ ആയിരിക്കുമ്പോൾ ഇമെയിൽ വിലാസം ചോദിക്കുക"
@@ -4635,10 +4639,12 @@ msgstr "അംഗീകാരം ആവശ്യപ്പെടുക"
 msgid "Ask for changes"
 msgstr "മാറ്റങ്ങൾ ആവശ്യപ്പെടുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for e-mail"
 msgstr "ഇമെയിൽ ചോദിക്കുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Ask for name"
 msgstr "പേര് ചോദിക്കുക"
@@ -5139,6 +5145,7 @@ msgstr "ജോലി വിജയിക്കുമ്പോൾ മാത്ര�
 msgid "before {0}"
 msgstr "മുമ്പ് {0}"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
 msgstr "ആദ്യ സന്ദേശത്തിന് മുമ്പ്"
@@ -5286,10 +5293,12 @@ msgstr "ഈ വർക്ക്‌സ്‌പേസിൽ ബോട്ടുക�
 msgid "Bots may send"
 msgstr "ബോട്ടുകൾക്ക് അയയ്ക്കാം"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom left"
 msgstr "താഴെ ഇടത്"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Bottom right"
 msgstr "താഴെ വലത്"
@@ -8139,6 +8148,7 @@ msgstr "ഡോക്സ്"
 msgid "Docs site"
 msgstr "ഡോക്സ് സൈറ്റ്"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Documentation discussions"
 msgstr "ഡോക്യുമെന്റേഷൻ ചർച്ചകൾ"
@@ -9838,21 +9848,26 @@ msgstr "നിങ്ങളുടെ ഇന്റഗ്രേഷൻ വായി�
 msgid "Friday"
 msgstr "വെള്ളിയാഴ്ച"
 
-#: src/components/DatesDialog.tsx
-#: src/features/broadcasts/HoursFields.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
 #: src/features/conversation/messages/Recipients.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 #: src/features/settings/you/AddressesPage.tsx
 msgid "From"
 msgstr "അയച്ചത്"
 
+#: src/components/DatesDialog.tsx
+#: src/features/broadcasts/HoursFields.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "From"
+msgstr "തുടക്കം"
+
 #: src/features/broadcasts/lists/ExportDialog.tsx
+msgctxt "date range"
 msgid "From (optional)"
-msgstr "അയച്ചത് (ഓപ്ഷണൽ)"
+msgstr "തുടക്കം (ഓപ്ഷണൽ)"
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "From {from}"
@@ -10081,6 +10096,7 @@ msgid "Grafana"
 msgstr "Grafana"
 
 #: src/features/settings/ai/text.ts
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatTab.tsx
 #: src/features/settings/products/GreetingLanguages.tsx
@@ -10187,6 +10203,7 @@ msgid "handle"
 msgstr "ഹാൻഡിൽ"
 
 #: src/features/settings/team/TeamHandle.tsx
+#: src/features/settings/team/TeamPage.tsx
 msgid "Handle"
 msgstr "ഹാൻഡിൽ"
 
@@ -12043,10 +12060,12 @@ msgstr "ഏറ്റവും പുതിയ പ്രവർത്തനം"
 msgid "Latest page"
 msgstr "അവസാന പേജ്"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher color"
 msgstr "ലോഞ്ചർ നിറം"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Launcher position"
 msgstr "ലോഞ്ചർ സ്ഥാനം"
@@ -13257,6 +13276,7 @@ msgstr "മൊബൈൽ ആപ്പ്"
 msgid "Model"
 msgstr "മോഡൽ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Moderated"
 msgstr "മോഡറേറ്റ് ചെയ്തത്"
@@ -14044,6 +14064,10 @@ msgstr "അടുത്തതായി, അവർ എവിടേക്ക് �
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "No"
 msgstr "ഇല്ല"
@@ -14494,6 +14518,7 @@ msgstr "ഇതുവരെ നയങ്ങളില്ല. സംഭാഷണങ
 msgid "No proactive messages yet"
 msgstr "ഇതുവരെ മുൻകൂർ സന്ദേശങ്ങളില്ല"
 
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 msgid "No product"
 msgstr "ഉൽപ്പന്നമില്ല"
@@ -15002,6 +15027,7 @@ msgid "Not sent"
 msgstr "അയച്ചില്ല"
 
 #: src/features/fields/FieldSelect.tsx
+#: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Not set"
 msgstr "സജ്ജമാക്കിയിട്ടില്ല"
 
@@ -15289,6 +15315,7 @@ msgstr "ഉത്തരം നൽകാൻ ഇതുവരെ ഒന്നുമ
 msgid "Nothing to pick from yet."
 msgstr "തിരഞ്ഞെടുക്കാൻ ഇതുവരെ ഒന്നുമില്ല."
 
+#: src/features/broadcasts/MailPreview.tsx
 #: src/features/compose/MailForm.tsx
 #: src/features/conversation/composer/ReplyForm.tsx
 msgid "Nothing to preview"
@@ -15465,9 +15492,11 @@ msgstr "ഓഫ്"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/inbox/SlaPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/settings/products/OutOfOffice.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 #: src/features/settings/team/TeamPage.tsx
@@ -15558,6 +15587,7 @@ msgstr "ഏറ്റവും പഴയത് ആദ്യം"
 #: src/features/settings/inbox/PolicyCards.tsx
 #: src/features/settings/inbox/PolicyPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
+#: src/features/settings/products/ProactiveMessages.tsx
 #: src/features/settings/rules/RuleCards.tsx
 #: src/features/settings/rules/RulePage.tsx
 msgid "On"
@@ -16041,6 +16071,7 @@ msgstr "തുറന്നത്"
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/migrations/MigrationsPage.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 #: src/features/status/Incidents.tsx
 #: src/lib/enums.ts
@@ -16328,6 +16359,7 @@ msgstr "ഐച്ഛികം"
 
 #: src/components/SettingsBlocks.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/SenderTab.tsx
@@ -16552,10 +16584,13 @@ msgstr "owner/repo"
 msgid "Owners and admins change shared macros. You can use it in any conversation."
 msgstr "ഉടമകളും അഡ്മിനുകളും പങ്കിട്ട മാക്രോകൾ മാറ്റുന്നു. ഏത് സംഭാഷണത്തിലും നിങ്ങൾക്ക് ഇത് ഉപയോഗിക്കാം."
 
+#: src/components/FactsCard.tsx
+#: src/components/ListCard.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/workspace/WorkspacePage.tsx
 msgid "Owners and admins change this setting."
 msgstr "ഉടമകളും അഡ്മിനുകളും ഈ ക്രമീകരണം മാറ്റുന്നു."
@@ -17338,6 +17373,7 @@ msgstr "പ്ലാറ്റ്ഫോം"
 msgid "Platforms"
 msgstr "പ്ലാറ്റ്ഫോമുകൾ"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Play a sound for new replies"
 msgstr "പുതിയ മറുപടികൾക്ക് ശബ്ദം പ്ലേ ചെയ്യുക"
@@ -17544,6 +17580,7 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
 #: src/features/settings/products/ChannelPage.tsx
+#: src/features/settings/products/GeneralCards.tsx
 #: src/features/settings/products/ProductChoice.tsx
 #: src/features/settings/slack/SlackInboxes.tsx
 #: src/features/settings/you/NotificationEvents.tsx
@@ -18934,6 +18971,7 @@ msgstr "അഭ്യർത്ഥന ബോഡി"
 msgid "Require single sign-on"
 msgstr "Require single sign-on"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "Required"
 msgstr "നിർബന്ധം"
@@ -20703,6 +20741,7 @@ msgstr "ടെനന്റ് സജ്ജീകരിക്കുന്നു�
 #: src/app/places.ts
 #: src/app/ShortcutSheet.tsx
 #: src/app/WorkspaceItems.tsx
+#: src/components/FactsCard.tsx
 #: src/features/account/AccountPage.tsx
 #: src/features/account/Workspaces.tsx
 #: src/features/broadcasts/lists/ListPage.tsx
@@ -20822,6 +20861,7 @@ msgstr "കാണിക്കുക"
 msgid "Show a message when a newer version is out"
 msgstr "പുതിയ പതിപ്പ് വരുമ്പോൾ സന്ദേശം കാണിക്കുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show a preview of new replies"
 msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യൂ കാണിക്കുക"
@@ -20923,6 +20963,7 @@ msgstr "ദിവസങ്ങൾ കാണിക്കുക"
 msgid "Show the name next to the logo"
 msgstr "ലോഗോയ്ക്ക് അരികിൽ പേര് കാണിക്കുക"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Show the number of new updates on the chat button"
 msgstr "ചാറ്റ് ബട്ടണിൽ പുതിയ അപ്‌ഡേറ്റുകളുടെ എണ്ണം കാണിക്കുക"
@@ -25572,7 +25613,6 @@ msgstr "ശീർഷകം"
 msgid "TLS (port 465)"
 msgstr "TLS (പോർട്ട് 465)"
 
-#: src/components/DatesDialog.tsx
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -25583,10 +25623,15 @@ msgstr "TLS (പോർട്ട് 465)"
 #: src/features/conversation/messages/Recipients.tsx
 #: src/features/conversation/print/PrintedConversation.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
-#: src/features/settings/workspace/AuditLogPage.tsx
-#: src/features/settings/workspace/ExportsPage.tsx
 msgid "To"
 msgstr "ഇവർക്ക്"
+
+#: src/components/DatesDialog.tsx
+#: src/features/settings/workspace/AuditLogPage.tsx
+#: src/features/settings/workspace/ExportsPage.tsx
+msgctxt "date range"
+msgid "To"
+msgstr "അവസാനം"
 
 #: src/features/settings/team/TeamPage.tsx
 msgid "to a member with <0>fewer than {cap}</0> open conversations."
@@ -26794,6 +26839,7 @@ msgstr "ദിവസേനയുള്ള സന്ദർശകർ"
 msgid "Visitors can chat without an identity token from your backend."
 msgstr "സന്ദർശകർക്ക് നിങ്ങളുടെ ബാക്കെൻഡിൽ നിന്നുള്ള ഐഡന്റിറ്റി ടോക്കൺ ഇല്ലാതെ ചാറ്റ് ചെയ്യാം."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Visitors can e-mail themselves the conversation"
 msgstr "സന്ദർശകർക്ക് സംഭാഷണം സ്വയം ഇമെയിൽ ചെയ്യാം"
@@ -27120,6 +27166,7 @@ msgstr "ഈ ഉൽപ്പന്നത്തിന്റെ വെബ്ഹൂ�
 msgid "Website"
 msgstr "വെബ്സൈറ്റ്"
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Website addresses"
@@ -27505,6 +27552,7 @@ msgstr "എനിക്ക് നൽകിയ സംഭാഷണത്തിന�
 msgid "When their time comes, the conditions are checked again and whoever no longer matches is skipped. Someone you remove never gets this e-mail."
 msgstr "അവരുടെ സമയമാകുമ്പോൾ, നിബന്ധനകൾ വീണ്ടും പരിശോധിക്കുകയും ഇനി യോജിക്കാത്തവരെ ഒഴിവാക്കുകയും ചെയ്യുന്നു. നിങ്ങൾ നീക്കം ചെയ്യുന്നവർക്ക് ഈ ഇ-മെയിൽ ഒരിക്കലും ലഭിക്കില്ല."
 
+#: src/features/settings/products/ChatFacts.tsx
 #: src/features/settings/products/ChatFields.tsx
 msgid "When to ask"
 msgstr "എപ്പോൾ ചോദിക്കണം"
@@ -28083,6 +28131,10 @@ msgstr "എഴുതി: {title}"
 #: src/features/fields/value.ts
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/products/ChatFacts.tsx
+#: src/features/settings/products/ChatTab.tsx
+#: src/features/settings/products/HoursTab.tsx
+#: src/features/settings/products/ProductMembers.tsx
 #: src/features/settings/rules/text.ts
 msgid "Yes"
 msgstr "അതെ"

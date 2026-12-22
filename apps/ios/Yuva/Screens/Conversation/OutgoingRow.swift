@@ -16,6 +16,7 @@ extension Outgoing {
 struct OutgoingRow: View {
     let item: Outgoing
     let outbox: Outbox
+    let isWritable: Bool
     let edit: () -> Void
 
     private var isNote: Bool { item.reply.kind == .note }
@@ -36,7 +37,7 @@ struct OutgoingRow: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-            OutgoingState(item: item, outbox: outbox, edit: edit)
+            OutgoingState(item: item, outbox: outbox, isWritable: isWritable, edit: edit)
         }
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.leading, 48)
@@ -48,6 +49,8 @@ struct OutgoingRow: View {
 struct OutgoingState: View {
     let item: Outgoing
     let outbox: Outbox
+    /// Whether the member may still write where it goes.
+    let isWritable: Bool
     var alignment = HorizontalAlignment.trailing
     let edit: () -> Void
 
@@ -71,7 +74,7 @@ struct OutgoingState: View {
                 } else {
                     Text("Sending…")
                 }
-                if outbox.canTakeBack(item) {
+                if isWritable, outbox.canTakeBack(item) {
                     Button(outbox.isInterrupted ? "Edit" : "Undo", action: edit).buttonStyle(StateButton())
                 }
             }
@@ -81,8 +84,8 @@ struct OutgoingState: View {
     }
 
     @ViewBuilder private var actions: some View {
-        Button("Send Again") { outbox.sendAgain(item.id) }.buttonStyle(StateButton())
-        if outbox.canTakeBack(item) { Button("Edit", action: edit).buttonStyle(StateButton()) }
+        if isWritable { Button("Send Again") { outbox.sendAgain(item.id) }.buttonStyle(StateButton()) }
+        if isWritable, outbox.canTakeBack(item) { Button("Edit", action: edit).buttonStyle(StateButton()) }
         Button("Delete", role: .destructive) { outbox.delete(item.id) }.buttonStyle(StateButton())
     }
 }

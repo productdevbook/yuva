@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro"
 import { MailIcon } from "lucide-react"
 
 import { Facts } from "@/components/Facts"
+import { LongValue } from "@/components/FactsCard"
 import { Card, CardBody, CardFoot, CardHeading, CardPreview } from "@/components/SettingsCard"
 import { AreaField, TextField } from "@/features/settings/inputs"
 import { Note } from "@/features/settings/Note"
@@ -14,13 +15,12 @@ import { useSession } from "@/lib/session"
 
 export function SenderCards({ draft }: { draft: CardDraft }) {
   const { t } = useLingui()
-  const { d, setD, inbox, locked } = draft
+  const { d, setD, inbox } = draft
   const name = inbox.name
   const sender = Object.fromEntries(Object.entries(d.sender).map(([k, v]) => [k, v.trim()]))
   const footer = [sender.legal_name, sender.postal_address, sender.registration, sender.contact].filter(Boolean)
   const field = (k: SenderKey) => ({
     id: `sender-${k}`,
-    disabled: locked,
     value: d.sender[k],
     onChange: (v: string) => setD((x) => ({ ...x, sender: { ...x.sender, [k]: v } })),
   })
@@ -45,6 +45,12 @@ export function SenderCards({ draft }: { draft: CardDraft }) {
             </span>
           )
         }
+        facts={[
+          [t`Legal name`, sender.legal_name || "–"],
+          [t`Postal address`, <LongValue key="address">{sender.postal_address}</LongValue>],
+          [t`Registration`, sender.registration || "–"],
+          [t`Contact`, sender.contact || "–"],
+        ]}
         preview={
           footer.length > 0 && (
             <CardPreview icon={<MailIcon />} label={<Trans>How a subscriber sees it at the end of a broadcast</Trans>}>
@@ -96,6 +102,7 @@ export function SenderCards({ draft }: { draft: CardDraft }) {
       <ProductCard
         draft={draft}
         keys={["signature"]}
+        facts={[[t`Default signature`, <LongValue key="signature">{d.signature}</LongValue>]]}
         title={<Trans>Default signature</Trans>}
         text={
           <Trans>
@@ -107,7 +114,6 @@ export function SenderCards({ draft }: { draft: CardDraft }) {
         <SignatureField
           id="inbox-signature"
           label={<span className="sr-only">{t`Default signature`}</span>}
-          disabled={locked}
           placeholder={t`Best regards,`}
           value={d.signature}
           onChange={(signature) => setD((x) => ({ ...x, signature }))}
