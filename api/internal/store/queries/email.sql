@@ -199,16 +199,30 @@ LIMIT @lim;
 SELECT email, contact_id FROM contact_emails WHERE workspace_id = @workspace_id AND email = ANY(@emails::text[]);
 
 -- Mail we sent in the contact's other conversations counts when it names one of header_ids, or when
--- one of their conversations was split after it: it may have quoted the message while both were in one.
+-- only splits after it lie between the two conversations: it may have quoted the message while both
+-- were in one. linked follows the splits from the timelines' events, which outlive a merge and the
+-- deletion of a conversation in between; at is the earliest split on the way.
 -- name: ListLaterOutboundEmailIDs :many
+WITH RECURSIVE splits AS (
+    SELECT s.conversation_id AS id, coalesce(r.to_id, (s.event->>'conversation_id')::uuid) AS other_id, s.created_at AS at
+    FROM messages s
+    JOIN conversations sc ON sc.workspace_id = s.workspace_id AND sc.id = s.conversation_id
+    LEFT JOIN conversation_redirects r ON r.workspace_id = s.workspace_id AND r.from_id = (s.event->>'conversation_id')::uuid
+    WHERE s.workspace_id = @workspace_id AND sc.contact_id = @contact_id AND s.kind = 'event' AND s.event->>'type' IN ('split_from', 'split_to')
+), edges AS (
+    SELECT id, other_id, at FROM splits
+    UNION
+    SELECT other_id, id, at FROM splits
+), linked AS (
+    SELECT @conversation_id::uuid AS id, 'infinity'::timestamptz AS at
+    UNION
+    SELECT n.other_id, least(l.at, n.at) FROM linked l JOIN edges n ON n.id = l.id
+)
 SELECT e.header_message_id, e.relay_message_id FROM message_emails e
 JOIN conversations c ON c.workspace_id = e.workspace_id AND c.id = e.conversation_id
 WHERE e.workspace_id = @workspace_id AND e.direction = 'out'
   AND (c.id = @conversation_id OR (c.contact_id = @contact_id AND (e.in_reply_to = ANY(@header_ids::text[]) OR e.references_ids && @header_ids::text[]
-      OR EXISTS (
-          SELECT 1 FROM messages s JOIN conversations sc ON sc.workspace_id = s.workspace_id AND sc.id = s.conversation_id
-          WHERE s.workspace_id = e.workspace_id AND sc.contact_id = @contact_id AND s.kind = 'event'
-            AND s.event->>'type' IN ('split_from', 'split_to') AND s.created_at >= e.created_at))))
+      OR EXISTS (SELECT 1 FROM linked l WHERE l.id = c.id AND l.at >= e.created_at))))
   AND e.message_id <> @message_id AND e.created_at >= @since::timestamptz;
 
 -- name: FindOutboundEmailByHeader :one

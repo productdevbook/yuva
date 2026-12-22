@@ -195,10 +195,10 @@ func TestSplitIncludesLaterAndRetries(t *testing.T) {
 		t.Error("the draft did not stay")
 	}
 
+	ws.nextOf("resync_required")
 	if m := ws.nextOf("conversation.updated"); m.ConversationID != conv || !strings.Contains(string(m.Data), `"split_at"`) {
 		t.Errorf("updated frame: %+v %s", m, m.Data)
 	}
-	ws.nextOf("resync_required")
 	if m := ws.nextOf("conversation.created"); m.ConversationID != id || !strings.Contains(string(m.Data), `"split_at"`) {
 		t.Errorf("created frame: %+v %s", m, m.Data)
 	}
@@ -382,6 +382,16 @@ func TestSplitRunsNoRulesAndReachesWebhooks(t *testing.T) {
 	h.runWebhooks(ct.ws)
 	if n := h.count("SELECT count(*) FROM webhook_deliveries WHERE workspace_id = $1 AND conversation_id = $2 AND event_type = 'conversation.created' AND payload::jsonb #>> '{data,conversation,split_from_id}' = $3", ct.ws, id, conv); n != 1 {
 		t.Errorf("conversation.created deliveries naming the original: %d", n)
+	}
+
+	h.clock.Advance(time.Minute)
+	cs.say(id, "third question")
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+id+"/split", splitBody(messageWith(t, ct.owner, id, "third question"), false))
+	if n := h.count("WITH d AS (DELETE FROM conversations WHERE id = $1 RETURNING 1) SELECT count(*) FROM d", conv); n != 1 {
+		t.Fatal("the original was not deleted")
+	}
+	if n := preview(); n != float64(0) {
+		t.Errorf("the preview counts %v conversations that splits created", n)
 	}
 }
 
@@ -658,8 +668,6 @@ func TestSplitThenRedactReachesAnswersToOurQuotes(t *testing.T) {
 	quote := "\n\nOn Monday Support wrote:\n> We are looking.\n>\n> My password is " + secret + "\n"
 	h.mailIn(et, "Re: Access", newMessageID(), "Thank you."+quote, map[string]string{"In-Reply-To": "<" + ours + ">", "References": "<" + ours + ">"})
 	quoting, moved := messageWith(t, et.owner, conv, "Thank you."), messageWith(t, et.owner, conv, secret)
-	h.clock.Advance(time.Second)
-	et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(moved, false))
 
 	h.clock.Advance(time.Second)
 	unrelated := h.mailIn(et, "Something else", newMessageID(), "A new matter", nil)
@@ -669,6 +677,14 @@ func TestSplitThenRedactReachesAnswersToOurQuotes(t *testing.T) {
 	h.mailIn(et, "Re: Something else", newMessageID(), "Fine."+quote, map[string]string{"In-Reply-To": "<" + later + ">", "References": "<" + later + ">"})
 	kept := messageWith(t, et.owner, unrelated, "Fine.")
 
+	h.clock.Advance(time.Second)
+	et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(moved, false))
+	h.clock.Advance(time.Second)
+	last := et.owner.expect(http.StatusCreated, "POST", "/v1/conversations/"+conv+"/split", splitBody(messageWith(t, et.owner, conv, "Any news?"), true)).str("id")
+	if b := strings.Join(bodiesOf(et.owner, last), "|"); !strings.Contains(b, "We are looking.") || !strings.Contains(b, "Thank you.") {
+		t.Fatalf("messages of the second split: %s", b)
+	}
+
 	et.owner.expect(http.StatusOK, "POST", "/v1/messages/"+moved+"/redact", nil)
 	full := et.owner.expect(http.StatusOK, "GET", "/v1/messages/"+quoting+"/email", nil)
 	if strings.Contains(string(full.raw), secret) || !strings.Contains(full.str("full_text"), "Thank you.") {
@@ -676,7 +692,7 @@ func TestSplitThenRedactReachesAnswersToOurQuotes(t *testing.T) {
 	}
 	et.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/messages/"+quoting+"/raw", nil)
 	if full := et.owner.expect(http.StatusOK, "GET", "/v1/messages/"+kept+"/email", nil); !strings.Contains(full.str("full_text"), "We are looking.") {
-		t.Errorf("an answer to mail sent after the split lost its history: %s", full.raw)
+		t.Errorf("an answer in a conversation that no split separated lost its history: %s", full.raw)
 	}
 }
 
