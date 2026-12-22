@@ -14882,8 +14882,8 @@ export interface paths {
          * What the AI agent did
          * @description What the AI agent answered, handed over and drafted from `from` to `to` in `timezone`, over the support
          *     inboxes the caller can see or in `inbox_id` (`409 purpose_mismatch` for a mail inbox). At most 13
-         *     months, which is how long the agent's runs are kept. Trashed conversations are left out. Runs count in
-         *     the inbox they were made in, handovers and ratings in the one the conversation is in now.
+         *     months, which is how long the agent's runs are kept. Trashed conversations are left out. As in
+         *     `GET /v1/reports`, everything counts in the inbox the conversation is in now.
          *
          *     `cost` is only for owners and admins signed in to the panel; agents, API keys and OAuth tokens do not
          *     get it. Scope: `inboxes:read`.

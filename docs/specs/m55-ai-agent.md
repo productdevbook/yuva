@@ -1221,7 +1221,8 @@ other reports.
 
 As built (Y-419): `ai_report.go`, migrations 00235 and 00236.
 
-- Only support inboxes the caller sees count; conversations in the trash do not. Days are those of `timezone`, but the
+- Only support inboxes the caller sees count; conversations in the trash do not. Everything but the cost counts in the inbox
+  the conversation is in now, as in the team's reports, so a caller learns nothing about one moved to an inbox they do not see. Days are those of `timezone`, but the
   cost has the UTC days it is stored in.
 - Answered, drafts and answers marked wrong come from `ai_runs`. Handovers come from the timeline events: a customer who
   asks for a person, a limit, a passed deadline and a mode turned off hand over without a run.
