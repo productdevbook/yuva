@@ -58,7 +58,7 @@ func publicDirection(tag string) string {
 
 // readerLanguage picks the language of a page one person opens from a link: their contact's locale,
 // else ?lang=, else fallback. keep is what the page's own links carry in ?lang=: "" when none was
-// given, the page has no words in it or it is the fallback's language.
+// given, the page has no words in it or the page is in that language without it.
 func readerLanguage(r *http.Request, contact *string, fallback string) (code, keep string) {
 	own, _ := publicLanguage(fallback)
 	asked, ok := publicLanguage(r.URL.Query().Get("lang"))
@@ -66,8 +66,12 @@ func readerLanguage(r *http.Request, contact *string, fallback string) (code, ke
 		keep = asked
 	}
 	if contact != nil && *contact != "" {
-		if c, known := publicLanguage(*contact); known || !ok {
+		c, known := publicLanguage(*contact)
+		if known || !ok {
 			return c, keep
+		}
+		if asked != c {
+			keep = asked
 		}
 	}
 	if ok {

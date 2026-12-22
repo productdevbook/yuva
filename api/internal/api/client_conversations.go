@@ -486,7 +486,22 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		return nil, err
 	}
 	var convID, msgID uuid.UUID
+	created := true
 	err = s.inTx(ctx, cp.workspaceID, func(q *store.Queries, events *eventBatch) error {
+		if in.clientID != nil {
+			if _, err := q.HoldContact(ctx, store.HoldContactParams{WorkspaceID: cp.workspaceID, ID: cp.contactID}); err != nil && !store.IsNotFound(err) {
+				return err
+			}
+			prev, err := q.FindContactMessageByClientID(ctx, store.FindContactMessageByClientIDParams{
+				WorkspaceID: cp.workspaceID, InboxID: cp.inboxID, ContactID: cp.contactID, ClientID: *in.clientID,
+			})
+			if err == nil {
+				convID, msgID, created = prev.ConversationID, prev.ID, false
+			}
+			if err == nil || !store.IsNotFound(err) {
+				return err
+			}
+		}
 		subject := ""
 		if in.subject != nil {
 			subject = *in.subject
@@ -529,11 +544,13 @@ func (s *Server) CreateClientConversation(ctx context.Context, req oas.CreateCli
 		convID, msgID = c.ID, msg.ID
 		return err
 	})
-	if err != nil {
+	if err != nil || !created {
 		s.deleteObjects(ctx, stored)
+	}
+	if err != nil {
 		return nil, err
 	}
-	if article != nil {
+	if article != nil && created {
 		s.countHelpArticle(articleCenter, *article, articleLocale, helpArticleCount{conversations: 1})
 	}
 	out, err := s.clientConversationCreated(ctx, cp, convID, msgID)

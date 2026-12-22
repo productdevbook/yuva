@@ -196,6 +196,9 @@ func TestAICallWithUnknownOutcomeStaysCounted(t *testing.T) {
 	step("refused key", ai.Result{}, &ai.Error{Kind: ai.ErrKey, Status: 401}, 0)
 	step("busy", ai.Result{}, &ai.Error{Kind: ai.ErrBusy, Status: 429}, 0)
 	step("cut", tenCents, &ai.Error{Kind: ai.ErrCut, Status: 200}, 100_000)
+	step("refused answer", tenCents, &ai.Error{Kind: ai.ErrRefused, Status: 200}, 100_000)
+	step("refused answer without usage", ai.Result{PriceFactor: 100}, &ai.Error{Kind: ai.ErrRefused, Status: 200}, b.most)
+	step("refused request", ai.Result{}, &ai.Error{Kind: ai.ErrRefused, Status: 400}, 0)
 	step("no usage", ai.Result{JSON: []byte("{}"), PriceFactor: 100}, nil, b.most)
 	if day := int64(h.count("SELECT day_customer_micros FROM ai_budgets WHERE workspace_id = $1", b.ws)); day != want {
 		t.Errorf("%d in the day's share, want %d", day, want)
@@ -302,6 +305,32 @@ func TestAIBudgetWarnsStopsAndGoesOn(t *testing.T) {
 	}
 	if n := b.mails(warned); n != 2 {
 		t.Errorf("%d warnings in two months", n)
+	}
+}
+
+func TestAILoweredBudgetWarnsAtOnce(t *testing.T) {
+	t.Parallel()
+	fake := newPaidAI()
+	h := paidHarness(t, fake)
+	b := newAIBudgetTeam(t, h, fake)
+	b.budget(10)
+	for range 9 {
+		if err := b.call(false); err != nil {
+			t.Fatal(err)
+		}
+	}
+	b.budget(2)
+	if n := b.mails("80%"); n != 0 {
+		t.Errorf("%d warnings at 45%%", n)
+	}
+	b.budget(1)
+	if s, n := b.spending(), b.mails("80%"); s["state"] != "warning" || n != 1 {
+		t.Errorf("lowered to 90%% spent: %v, %d warnings", s["state"], n)
+	}
+	b.budget(2)
+	b.budget(1)
+	if n := b.mails("80%"); n != 1 {
+		t.Errorf("%d warnings in one month", n)
 	}
 }
 

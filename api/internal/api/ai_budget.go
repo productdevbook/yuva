@@ -198,7 +198,7 @@ func (s *Server) warnAI(ctx context.Context, q *store.Queries, events *eventBatc
 // bill a call that got no answer.
 func aiCost(model ai.Model, res ai.Result, err error, most int64) int64 {
 	e, isAI := errors.AsType[*ai.Error](err)
-	billed := err == nil || isAI && (e.Kind == ai.ErrCut || e.Kind == ai.ErrSchema)
+	billed := err == nil || isAI && (e.Kind == ai.ErrCut || e.Kind == ai.ErrSchema || e.Kind == ai.ErrRefused && e.Status == http.StatusOK)
 	switch {
 	case isAI && e.Uncertain, billed && res.Usage == ai.Usage{}:
 		return most
