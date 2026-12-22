@@ -144,7 +144,7 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 
 Inboxes, external ids, lists and counts cover only the inboxes you can see. A cell that starts with `=`, `+`, `-`,
 `@`, a tab or a carriage return gets a leading `'`, so a spreadsheet does not run it as a formula. If the server
-cannot read a later page, the connection is cut, so a partial file never looks complete.
+cannot read a later page, the connection is cut: check that the download finished, and discard a partial file.
 
 Owners, admins and keys not limited to inboxes may export (`contacts:read`); others get `403 forbidden`. Each
 finished export is in the [audit log](operations.md#audit-log) as `contacts.exported`, with the number of contacts and

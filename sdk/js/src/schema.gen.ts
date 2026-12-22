@@ -3063,7 +3063,8 @@ export interface paths {
          *
          *     Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
          *     a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
-         *     the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+         *     the connection is cut: check that the download finished, and discard a partial file.
+         *     Recorded in the audit log as
          *     `contacts.exported` once the last row is written. Not offered through MCP.
          *
          *     Owners, admins and API keys not limited to inboxes. Scope: `contacts:read`.
@@ -8188,7 +8189,8 @@ export interface paths {
          *
          *     Every cell is quoted, and cells starting with `=`, `+`, `-`, `@`, tab or carriage return get
          *     a leading `'`, so spreadsheets do not run them as formulas. When reading a later page fails,
-         *     the connection is cut, so a partial file never looks complete. Recorded in the audit log as
+         *     the connection is cut: check that the download finished, and discard a partial file.
+         *     Recorded in the audit log as
          *     `broadcast.recipients_exported` once the last row is written. Not offered through MCP.
          *
          *     Owners, admins and API keys not limited to inboxes. Scopes: `broadcasts:read` and

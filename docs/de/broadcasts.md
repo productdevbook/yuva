@@ -380,8 +380,8 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 
 Ein Entwurf liefert nur die Kopfzeile, eine ausgelöste E-Mail die Mails der letzten 400 Tage. Eine Zelle, die mit `=`,
 `+`, `-`, `@`, Tabulator oder Wagenrücklauf beginnt, bekommt ein `'` vorangestellt, damit eine Tabellenkalkulation sie
-nicht als Formel ausführt. Kann der Server eine spätere Seite nicht lesen, wird die Verbindung getrennt; eine
-unvollständige Datei sieht so nie vollständig aus.
+nicht als Formel ausführt. Kann der Server eine spätere Seite nicht lesen, wird die Verbindung getrennt:
+Prüfen Sie, ob der Download abgeschlossen ist, und verwerfen Sie eine unvollständige Datei.
 
 Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen mit `broadcasts:read` und `contacts:read` exportieren;
 andere erhalten `403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als

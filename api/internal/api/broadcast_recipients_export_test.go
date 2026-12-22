@@ -139,6 +139,23 @@ func TestBroadcastRecipientsExport(t *testing.T) {
 	}
 }
 
+func TestBroadcastRecipientsExportFailedWrite(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	bt := newBroadcastTeam(t, h, bs)
+	bt.subscribe(t, "ada@example.org", "bob@example.org")
+	id := bt.draft(t, nil)
+	bt.schedule(t, id)
+	bt.run(t)
+	key := keyClient(h, bt.owner, "broadcasts:read", "contacts:read")
+	for _, failAt := range []int{1, 2} {
+		expectBrokenExport(t, key, "/v1/broadcasts/"+id+"/deliveries/export", failAt)
+	}
+	if n := len(actionEntries(t, bt.owner, "broadcast.recipients_exported")); n != 0 {
+		t.Fatalf("%d entries for failed exports", n)
+	}
+}
+
 func TestBroadcastRecipientsExportClicks(t *testing.T) {
 	t.Parallel()
 	h, bs := newBroadcastHarness(t, nil)

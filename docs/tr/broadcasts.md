@@ -363,7 +363,7 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 
 Taslak yalnızca başlık satırını, tetiklenen e-posta son 400 günün e-postalarını verir. `=`, `+`, `-`, `@`, sekme ya da
 satır başı ile başlayan bir hücrenin başına `'` eklenir; böylece hesap tablosu onu formül olarak çalıştırmaz. Sunucu
-sonraki bir sayfayı okuyamazsa bağlantı kesilir; yarım bir dosya asla tamammış gibi görünmez.
+sonraki bir sayfayı okuyamazsa bağlantı kesilir: indirmenin tamamlandığını kontrol edin, yarım kalan dosyayı atın.
 
 Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar `broadcasts:read` ve `contacts:read` ile dışa
 aktarabilir; diğerleri `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)

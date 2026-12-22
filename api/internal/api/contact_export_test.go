@@ -4,7 +4,9 @@ import (
 	"bytes"
 	"context"
 	"encoding/csv"
+	"errors"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"slices"
 	"strconv"
@@ -54,6 +56,46 @@ func exportContacts(t *testing.T, c *client, query string) contactExport {
 		out.rows = append(out.rows, m)
 	}
 	return out
+}
+
+type brokenWriter struct {
+	*httptest.ResponseRecorder
+	writes, failAt int
+}
+
+func (w *brokenWriter) Write(p []byte) (int, error) {
+	w.writes++
+	if w.writes >= w.failAt {
+		return 0, errors.New("connection reset")
+	}
+	return w.ResponseRecorder.Write(p)
+}
+
+func expectBrokenExport(t *testing.T, c *client, path string, failAt int) {
+	t.Helper()
+	req := httptest.NewRequest(http.MethodGet, path, nil)
+	req.Header.Set("Authorization", "Bearer "+c.bearer)
+	w := &brokenWriter{ResponseRecorder: httptest.NewRecorder(), failAt: failAt}
+	defer func() {
+		if v := recover(); v != http.ErrAbortHandler || w.writes != failAt {
+			t.Fatalf("write %d failed: panic %v after %d writes, status %d", failAt, v, w.writes, w.Code)
+		}
+	}()
+	c.h.srv.Handler().ServeHTTP(w, req)
+}
+
+func TestContactExportFailedWrite(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	tm.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": "Second"})
+	key := keyClient(h, tm.owner, "contacts:read")
+	for _, failAt := range []int{1, 2} {
+		expectBrokenExport(t, key, "/v1/contacts/export", failAt)
+	}
+	if n := len(actionEntries(t, tm.owner, "contacts.exported")); n != 0 {
+		t.Fatalf("%d entries for failed exports", n)
+	}
 }
 
 func TestContactExportFilterParity(t *testing.T) {

@@ -123,11 +123,19 @@ func (r recipientStream) VisitExportBroadcastDeliveriesResponse(w http.ResponseW
 	h.Set("Content-Disposition", `attachment; filename="broadcast-recipients-`+r.s.now().UTC().Format(time.DateOnly)+`.csv"`)
 	h.Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte(r.header()))
+	abort := func(err error) {
+		r.s.log.ErrorContext(r.ctx, "broadcast recipients export", slog.Any("error", err))
+		panic(http.ErrAbortHandler)
+	}
+	if _, err := w.Write([]byte(r.header())); err != nil {
+		abort(err)
+	}
 	arg, rows, count := r.arg, r.first, 0
 	for {
 		for _, d := range rows {
-			_, _ = w.Write([]byte(r.row(d)))
+			if _, err := w.Write([]byte(r.row(d))); err != nil {
+				abort(err)
+			}
 		}
 		count += len(rows)
 		if len(rows) < recipientExportPage {
@@ -136,8 +144,7 @@ func (r recipientStream) VisitExportBroadcastDeliveriesResponse(w http.ResponseW
 		arg.After = &rows[len(rows)-1].ID
 		var err error
 		if rows, err = r.page(arg); err != nil {
-			r.s.log.ErrorContext(r.ctx, "broadcast recipients export", slog.Any("error", err))
-			panic(http.ErrAbortHandler)
+			abort(err)
 		}
 	}
 	ctx := context.WithoutCancel(r.ctx)

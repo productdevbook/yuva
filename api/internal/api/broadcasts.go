@@ -788,6 +788,9 @@ func (s *Server) checkBroadcastLimit(ctx context.Context, q *store.Queries, ws u
 	if s.broadcastMode() != broadcastsApproval {
 		return nil
 	}
+	if _, err := q.LockWorkspaceRows(ctx, ws); err != nil {
+		return err
+	}
 	n, err := q.CountBroadcasts(ctx, ws)
 	if err != nil {
 		return err

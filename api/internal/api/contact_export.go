@@ -219,10 +219,12 @@ func (c contactStream) VisitExportContactsResponse(w http.ResponseWriter) error 
 	h.Set("Content-Disposition", `attachment; filename="contacts-`+c.s.now().UTC().Format(time.DateOnly)+`.csv"`)
 	h.Set("Cache-Control", "no-store")
 	w.WriteHeader(http.StatusOK)
-	_, _ = w.Write([]byte(c.header()))
 	abort := func(err error) {
 		c.s.log.ErrorContext(c.ctx, "contact export", slog.Any("error", err))
 		panic(http.ErrAbortHandler)
+	}
+	if _, err := w.Write([]byte(c.header())); err != nil {
+		abort(err)
 	}
 	arg, page, count := c.arg, c.first, 0
 	for {
@@ -231,7 +233,9 @@ func (c contactStream) VisitExportContactsResponse(w http.ResponseWriter) error 
 			if err != nil {
 				abort(err)
 			}
-			_, _ = w.Write([]byte(line))
+			if _, err := w.Write([]byte(line)); err != nil {
+				abort(err)
+			}
 		}
 		n := len(page.contacts)
 		count += n

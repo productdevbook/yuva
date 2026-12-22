@@ -143,7 +143,8 @@ curl -OJ -H "Authorization: Bearer $YUVA_API_KEY" \
 
 Gelen kutuları, harici kimlikler, listeler ve sayılar yalnızca görebildiğiniz gelen kutularını kapsar. `=`, `+`, `-`,
 `@`, sekme ya da satır başı ile başlayan bir hücrenin başına `'` eklenir; böylece hesap tablosu onu formül olarak
-çalıştırmaz. Sunucu sonraki bir sayfayı okuyamazsa bağlantı kesilir; yarım bir dosya asla tamammış gibi görünmez.
+çalıştırmaz. Sunucu sonraki bir sayfayı okuyamazsa bağlantı kesilir: indirmenin tamamlandığını
+kontrol edin, yarım kalan dosyayı atın.
 
 Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar dışa aktarabilir (`contacts:read`); diğerleri
 `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
