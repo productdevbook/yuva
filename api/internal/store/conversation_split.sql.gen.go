@@ -593,3 +593,19 @@ func (q *Queries) RewindSplitReads(ctx context.Context, arg RewindSplitReadsPara
 	_, err := q.db.Exec(ctx, rewindSplitReads, arg.WorkspaceID, arg.SourceID, arg.MessageIds)
 	return err
 }
+
+const setSplitContactReadAt = `-- name: SetSplitContactReadAt :exec
+UPDATE conversations c SET last_read_by_contact_at = (
+    SELECT r.last_read_at FROM contact_reads r WHERE r.workspace_id = c.workspace_id AND r.conversation_id = c.id)
+WHERE c.workspace_id = $1 AND c.id = $2 AND c.last_read_by_contact_at IS NOT NULL
+`
+
+type SetSplitContactReadAtParams struct {
+	WorkspaceID uuid.UUID
+	SourceID    uuid.UUID
+}
+
+func (q *Queries) SetSplitContactReadAt(ctx context.Context, arg SetSplitContactReadAtParams) error {
+	_, err := q.db.Exec(ctx, setSplitContactReadAt, arg.WorkspaceID, arg.SourceID)
+	return err
+}

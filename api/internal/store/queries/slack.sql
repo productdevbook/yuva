@@ -121,13 +121,22 @@ ON CONFLICT DO NOTHING;
 -- name: PruneSlackEvents :exec
 DELETE FROM slack_events WHERE workspace_id = @workspace_id AND received_at < @before;
 
--- name: AddSlackPost :execrows
+-- name: AddSlackPost :exec
 INSERT INTO slack_posts (workspace_id, channel_id, ts, conversation_id, message_id, with_content, created_at)
 SELECT @workspace_id, @channel_id, @ts, c.id, sqlc.narg(message_id), @with_content, @now FROM conversations c
 WHERE c.workspace_id = @workspace_id AND c.id = @conversation_id AND c.trashed_at IS NULL
   AND (sqlc.narg(message_id)::uuid IS NULL OR EXISTS (
       SELECT 1 FROM messages m WHERE m.workspace_id = @workspace_id AND m.id = sqlc.narg(message_id)::uuid AND m.redacted_at IS NULL))
 ON CONFLICT DO NOTHING;
+
+-- The conversation of a post and the one its message is in now; waits for a trash, deletion, redaction
+-- or split of them in progress.
+-- name: ShareSlackPostConversations :exec
+SELECT c.id FROM conversations c
+WHERE c.workspace_id = @workspace_id AND (c.id = @conversation_id::uuid
+    OR c.id = (SELECT m.conversation_id FROM messages m WHERE m.workspace_id = @workspace_id AND m.id = sqlc.narg(message_id)::uuid))
+ORDER BY c.id
+FOR SHARE;
 
 -- name: ListSlackPostsBatch :many
 SELECT channel_id, ts, conversation_id FROM slack_posts WHERE workspace_id = @workspace_id ORDER BY created_at, ts LIMIT @max_rows;
