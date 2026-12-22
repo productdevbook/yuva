@@ -2646,6 +2646,10 @@ msgstr "ไอเดียในโรดแมปย้ายไปยังข
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "แถวที่มีที่อยู่ของบุคคลที่รู้จักอยู่แล้วจะถูกเพิ่มให้บุคคลนั้น และเติมชื่อกับภาษาหากยังว่าง ที่อยู่ที่ยังไม่มีใครมีจะกลายเป็นบุคคลใหม่และปรากฏใน ผู้คน"
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "กฎเกี่ยวกับการคลิกใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว จึงไม่ทราบอีกต่อไปว่าใครคลิกในนั้น"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "กฎเป็นผู้ส่ง แต่คีย์ API หรือเอเจนต์บันทึกข้อความนั้นล่าสุด ระบบจะพักไว้จนกว่าเจ้าของหรือผู้ดูแลจะบันทึก"
@@ -2902,6 +2906,10 @@ msgstr "กิจกรรม"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "ความเคลื่อนไหวในการสนทนาที่ฉันติดตาม"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "กฎกิจกรรม"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "ที่อยู่ IP"
 msgid "is"
 msgstr "คือ"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "หลังจาก"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "เป็นหนึ่งใน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ก่อน"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "ไม่ใช่สักอย่างใน"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ไม่ใช่"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ไม่อยู่ใน … วันที่ผ่านมา"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "หยุดเอง: ผู้รับตั้งแต่ 0.3% ข�
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "หยุดเอง: อีเมลที่ส่งตั้งแต่ 5% ขึ้นไปตีกลับ ตรวจสอบรายชื่อว่ามีที่อยู่เก่าหรือพิมพ์ผิดหรือไม่ก่อนดำเนินต่อ"
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "หยุดเอง กฎเกี่ยวกับการคลิกใช้บรอดคาสต์ก่อนหน้าที่ถูกลบหรือเสร็จสิ้นไปนานกว่า 400 วันแล้ว จึงไม่ทราบอีกต่อไปว่าใครคลิกในนั้น"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

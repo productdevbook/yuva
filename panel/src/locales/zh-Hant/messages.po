@@ -2646,6 +2646,10 @@ msgstr "一個路線圖點子進入了另一個階段"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "如果某一行的地址屬於已知的聯絡人，會新增到該聯絡人，姓名和語言為空時會補全。無人使用的地址會成為新的聯絡人，並顯示在聯絡人下。"
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "一條關於點擊的規則使用了先前的一次群發,該群發已被刪除或在 400 多天前完成,因此已無法得知誰點擊過。"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "由規則傳送，但 API 金鑰或助手最後儲存了其文字；在所有者或管理員儲存之前會被暫扣。"
@@ -2902,6 +2906,10 @@ msgstr "動態"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "我關注的對話有動態時"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "活動規則"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP 位址"
 msgid "is"
 msgstr "等於"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "晚於"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "是其中之一"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "早於"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "在最近 … 天內"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "不是其中任何一個"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "不是"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "不在最近 … 天內"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "已自動暫停:0.3% 或以上的收件人把這封郵件舉報為垃圾
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "已自動暫停:已發郵件中有 5% 或以上被退回。繼續之前,請檢查列表中是否有過時或拼錯的地址。"
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "已自動暫停。一條關於點擊的規則使用了先前的一次群發,該群發已被刪除或在 400 多天前完成,因此已無法得知誰點擊過。"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

@@ -546,12 +546,21 @@ func (s *Server) StartBroadcast(ctx context.Context, ws, id uuid.UUID, budget ti
 		if err != nil {
 			return err
 		}
+		ruleProblem, err := s.audienceRuleProblem(ctx, q, b)
+		if err != nil {
+			return err
+		}
 		prev := b.State
 		switch {
 		case s.broadcastMode() == broadcastsOff || w.BroadcastsStatus != wsAllowed:
 			b.State, b.PauseReason = bcPaused, new(string(oas.BroadcastPauseReasonWorkspaceSuspended))
 			b.StateDetail = new("the workspace may not send broadcasts now")
 			if _, err := s.noteActivity(ctx, q, principal{workspaceID: ws}, b, oas.BroadcastActivityKindPaused, "", pausedDetail(oas.BroadcastPauseReasonWorkspaceSuspended, b.StateDetail)); err != nil {
+				return err
+			}
+		case ruleProblem != "":
+			b.State, b.PauseReason, b.StateDetail = bcPaused, new(string(oas.BroadcastPauseReasonAudienceRules)), optionalText(ruleProblem, 1000)
+			if _, err := s.noteActivity(ctx, q, principal{workspaceID: ws}, b, oas.BroadcastActivityKindPaused, "", pausedDetail(oas.BroadcastPauseReasonAudienceRules, b.StateDetail)); err != nil {
 				return err
 			}
 		case b.Kind == bcTriggered:
@@ -602,8 +611,18 @@ func (s *Server) StartBroadcast(ctx context.Context, ws, id uuid.UUID, budget ti
 			if cur.SnapshotAfter != nil {
 				after = *cur.SnapshotAfter
 			}
-			rows, err := s.audiencePageAfter(ctx, q, ws, a, after)
+			if cur.AudienceAt == nil {
+				cur.AudienceAt = new(s.now())
+			}
+			rows, err := s.audiencePageAfter(ctx, q, cur, a, after)
 			if err != nil {
+				return err
+			}
+			if broken, err := s.audienceRuleProblem(ctx, q, cur); err != nil {
+				return err
+			} else if broken != "" {
+				done = true
+				_, err := s.pauseBroadcast(ctx, q, events, id, ws, oas.BroadcastPauseReasonAudienceRules, broken)
 				return err
 			}
 			var ins store.InsertBroadcastDeliveriesParams

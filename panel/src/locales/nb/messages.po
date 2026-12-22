@@ -2646,6 +2646,10 @@ msgstr "En idé på veikartet ble flyttet til et annet trinn"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "En rad med en adresse som tilhører en person vi allerede kjenner, legges til den personen; navn og språk fylles ut når de er tomme. En adresse ingen har ennå, blir en ny person og vises under Personer."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "En regel om klikk bruker en tidligere utsendelse som er slettet eller ble ferdig for mer enn 400 dager siden, så det er ikke lenger kjent hvem som klikket i den."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "En regel sender den, men en API-nøkkel eller en agent lagret teksten sist; den holdes tilbake til en eier eller administrator lagrer den."
@@ -2902,6 +2906,10 @@ msgstr "Aktivitet"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Aktivitet i en samtale jeg følger"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Aktivitetsregler"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP-adresse"
 msgid "is"
 msgstr "er"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "er etter"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "er en av"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "er før"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "er i løpet av de siste … dagene"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "er ingen av"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "er ikke"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "er ikke i løpet av de siste … dagene"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Satte seg selv på pause: 0,3 % eller flere av mottakerne rapporterte e-
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Satte seg selv på pause: 5 % eller flere av de sendte e-postene ble returnert. Sjekk listen for gamle eller feilskrevne adresser før du gjenopptar."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Satte seg selv på pause. En regel om klikk bruker en tidligere utsendelse som er slettet eller ble ferdig for mer enn 400 dager siden, så det er ikke lenger kjent hvem som klikket i den."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

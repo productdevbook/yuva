@@ -2646,6 +2646,10 @@ msgstr "ರೋಡ್‌ಮ್ಯಾಪ್‌ನ ಒಂದು ಆಲೋಚನೆ 
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "ಈಗಾಗಲೇ ತಿಳಿದಿರುವ ವ್ಯಕ್ತಿಗೆ ಸೇರಿದ ವಿಳಾಸವಿರುವ ಸಾಲನ್ನು ಆ ವ್ಯಕ್ತಿಗೆ ಸೇರಿಸಲಾಗುತ್ತದೆ; ಅವರ ಹೆಸರು ಮತ್ತು ಭಾಷೆ ಖಾಲಿ ಇದ್ದರೆ ತುಂಬಲಾಗುತ್ತದೆ. ಯಾರಿಗೂ ಇನ್ನೂ ಇಲ್ಲದ ವಿಳಾಸ ಹೊಸ ವ್ಯಕ್ತಿಯಾಗಿ ಜನರು ಅಡಿಯಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "ಕ್ಲಿಕ್‌ಗಳ ಕುರಿತ ನಿಯಮವೊಂದು ಅಳಿಸಲಾದ ಅಥವಾ 400 ದಿನಗಳಿಗಿಂತ ಹಿಂದೆ ಮುಗಿದ ಹಿಂದಿನ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರಲ್ಲಿ ಯಾರು ಕ್ಲಿಕ್ ಮಾಡಿದ್ದರು ಎಂಬುದು ಈಗ ತಿಳಿದಿಲ್ಲ."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ನಿಯಮ ಅದನ್ನು ಕಳುಹಿಸುತ್ತದೆ, ಆದರೆ API ಕೀಲಿ ಅಥವಾ ಏಜೆಂಟ್ ಅದರ ಪಠ್ಯವನ್ನು ಕೊನೆಯದಾಗಿ ಉಳಿಸಿದೆ; ಮಾಲೀಕರು ಅಥವಾ ನಿರ್ವಾಹಕರು ಉಳಿಸುವವರೆಗೆ ಅದನ್ನು ತಡೆಹಿಡಿಯಲಾಗುತ್ತದೆ."
@@ -2902,6 +2906,10 @@ msgstr "ಚಟುವಟಿಕೆ"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "ನಾನು ಅನುಸರಿಸುವ ಸಂಭಾಷಣೆಯಲ್ಲಿ ಚಟುವಟಿಕೆ"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "ಚಟುವಟಿಕೆ ನಿಯಮಗಳು"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP ವಿಳಾಸ"
 msgid "is"
 msgstr "ಆಗಿದೆ"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "ಇದರ ನಂತರ"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "ಇವುಗಳಲ್ಲಿ ಒಂದು"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ಇದಕ್ಕಿಂತ ಮೊದಲು"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "ಕಳೆದ … ದಿನಗಳಲ್ಲಿದೆ"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "ಇವುಗಳಲ್ಲಿ ಯಾವುದೂ ಅಲ್ಲ"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ಅಲ್ಲ"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ಕಳೆದ … ದಿನಗಳಲ್ಲಿಲ್ಲ"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "ತಾನಾಗಿ ವಿರಾಮಗೊಂಡಿದೆ: 0.3% ಅಥವ�
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "ತಾನಾಗಿ ವಿರಾಮಗೊಂಡಿದೆ: ಕಳುಹಿಸಿದ ಮೇಲ್‌ಗಳಲ್ಲಿ 5% ಅಥವಾ ಹೆಚ್ಚು ಬೌನ್ಸ್ ಆಗಿವೆ. ಮುಂದುವರಿಸುವ ಮೊದಲು ಪಟ್ಟಿಯಲ್ಲಿ ಹಳೆಯ ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಮಾಡಿದ ವಿಳಾಸಗಳಿವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "ತಾನಾಗಿ ವಿರಾಮಗೊಂಡಿದೆ. ಕ್ಲಿಕ್‌ಗಳ ಕುರಿತ ನಿಯಮವೊಂದು ಅಳಿಸಲಾದ ಅಥವಾ 400 ದಿನಗಳಿಗಿಂತ ಹಿಂದೆ ಮುಗಿದ ಹಿಂದಿನ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್ ಅನ್ನು ಬಳಸುತ್ತದೆ, ಆದ್ದರಿಂದ ಅದರಲ್ಲಿ ಯಾರು ಕ್ಲಿಕ್ ಮಾಡಿದ್ದರು ಎಂಬುದು ಈಗ ತಿಳಿದಿಲ್ಲ."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

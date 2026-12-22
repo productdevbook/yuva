@@ -53,6 +53,12 @@ Narrow it down if you like:
 - **Conditions** (up to 10; all must match) compare a contact attribute: is, is not, contains (ignoring
   case), is more than, is less than, is one of, is set, is not set. A contact without the attribute
   matches only "is not" and "is not set".
+- **Date conditions**, through the API, read an attribute as a date: `before` and `after` with a day as
+  `YYYY-MM-DD` (that day itself not included), `in_last_days` and `not_in_last_days` with 1 to 3650 days.
+  The attribute is text like `2026-10-04` or a time like `2026-10-04T09:30:00Z`; a contact without it, or with
+  anything else in it, matches none of the four.
+- **Activity rules** (`audience.rules`, up to 10; all must match), through the API, see
+  [below](#activity-rules).
 - **Languages** (up to 20) keep only contacts whose language is one of them; `tr` also keeps `tr-TR`.
   Empty keeps everyone.
 
@@ -66,8 +72,37 @@ get nothing:
 | Bounced or reported as spam | The address is suppressed. |
 | Objected to all mail | The person objected to mail from your workspace. |
 | Blocked contacts | You blocked the contact. |
-| Left out by a condition or language | A condition or language does not match. |
+| Left out by a condition or language | A condition, rule or language does not match. |
 | On several lists, one mail each | The extra subscriptions. |
+
+#### Activity rules
+
+```json
+"audience": {
+  "list_ids": ["LIST-ID"],
+  "rules": [
+    { "type": "last_active", "op": "not_in_last_days", "value": "90" },
+    { "type": "clicked", "op": "not_clicked", "broadcast_id": "BROADCAST-ID" }
+  ]
+}
+```
+
+| `type` | `op` | Keeps |
+|---|---|---|
+| `first_seen` | `before`, `after`, `in_last_days`, `not_in_last_days` | By the day the contact was created. |
+| `last_active` | The same. | By the day the contact last wrote or was seen; the day it was created when it never was. |
+| `clicked` | `clicked` | Who clicked a link in that broadcast's mail. |
+| `clicked` | `not_clicked` | Who was sent that broadcast and clicked nothing. Someone who was not sent it is left out. |
+
+Days are whole days in the broadcast's time zone. `in_last_days` with 7 keeps today and the 7 days before it;
+`not_in_last_days` keeps every other date, later ones too. Today is the day the audience is taken: the day the
+broadcast starts, not the day you wrote it, and for a [triggered e-mail](#8-triggered-e-mails) the day a
+contact's mail is due.
+
+A `clicked` rule names a broadcast or triggered e-mail of the same inbox that was sent with
+[click tracking](#click-tracking), else `400 click_rule_invalid`. Yuva does not track opens, so there is no rule
+for them. Who clicked is known for 400 days after that broadcast finished. When it is older or deleted, the review
+stops you, and a broadcast already scheduled pauses at its start: it never goes to more people than you chose.
 
 ### The content
 
@@ -133,6 +168,7 @@ the send; warnings do not.
 | Permission to send | The server has broadcasts off, the workspace awaits [approval](#approval-on-hosted-servers) or is suspended. |
 | Design | None is chosen, or it renders to more than 500 KB of HTML. |
 | Recipients | No list is chosen, or nobody would get the mail. |
+| Activity rules | Listed when the audience has [rules](#activity-rules). The broadcast a `clicked` rule names was deleted or finished more than 400 days ago. |
 | Merge fields | A field without a fallback would be empty for some recipient. |
 | Mail size | Over 102 KB of HTML, where Gmail cuts the mail off (footer and unsubscribe link with it). A warning above 90 KB. |
 | Image descriptions | Warning: an image has no alt text. |
@@ -254,9 +290,14 @@ A broadcast pauses itself, with the reason on the page, when:
 | Sender error | The SMTP server refuses the account or its TLS, refuses 20 mails in a row, or cannot be reached for 30 minutes. The server's answer is shown. |
 | Workspace suspended | See below. |
 | Amazon SES tenant | Amazon SES paused the inbox's [tenant](email.md#amazon-ses-tenants), or the channel lost its tenant isolation. The page says which. Other inboxes keep sending. |
+| Activity rules | The broadcast a `clicked` [rule](#activity-rules) names was deleted or finished more than 400 days ago before the audience was fully taken. The page says which rule. |
 | Member, operator | Someone paused it. |
 
 Fix the cause, then resume. After a resume the rates count from that moment.
+
+Resuming a broadcast paused for its activity rules is refused with `409 review_failed`: its audience can no longer
+change, so cancel it, duplicate it and change the rule in the copy. In a triggered e-mail you change the rule
+while it is paused, then resume.
 
 Resuming is refused with `409 ses_tenant_blocked` while the tenant is paused; the server's operator reinstates it.
 
@@ -467,7 +508,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
   Triggered e-mails go out before one-off broadcasts of the same channel.
 - **Sending hours.** `timezone` and `send_window` work as for [broadcasts](#sending-pace) and can be changed
   while it is running.
-- **Audience.** Conditions and languages (up to 10 and 20) are checked at the contact's due time, not when
+- **Audience.** Conditions, [activity rules](#activity-rules) and languages (up to 10, 10 and 20) are checked at the contact's due time, not when
   they are identified. A contact who no longer matches is skipped.
 
 ### Events
@@ -476,7 +517,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
 |---|---|---|
 | `contact_identified` | Nothing. | The contact gets its first external id in the inbox. |
 | `subscribed` | `trigger.list_id`: a list of the inbox (not a status page's). | A subscription to that list is confirmed. The trigger time is the moment it is confirmed; a double opt-in counts when the person confirms, not while it is pending. Subscriptions created by an import never trigger it. |
-| `attribute_changed` | `trigger.condition`: a [broadcast condition](#2-write-the-broadcast). | A write makes a contact match the condition when it did not before; a new contact that matches counts. The writes are an identity token, `POST` and `PATCH /v1/contacts` and a subscription that creates its contact. |
+| `attribute_changed` | `trigger.condition`: a [broadcast condition](#2-write-the-broadcast). | A write makes a contact match the condition when it did not before; a new contact that matches counts. The writes are an identity token, `POST` and `PATCH /v1/contacts` and a subscription that creates its contact. A date condition such as `in_last_days` is checked at that write too; a day going by triggers nothing. |
 
 ```json
 { "event": "subscribed", "list_id": "LIST-ID", "delay_minutes": 60, "basis": "marketing" }
@@ -531,7 +572,7 @@ the write enrolls nobody. Imports, help-desk migrations and merges never trigger
 
 While it is **active** you can change the pace, time zone, sending hours, the delay (it moves the due time of
 everyone waiting) and click tracking. While it is **paused** you can also change the design, subjects, preheader,
-translations, conditions and languages; resuming reviews it again. The event, its list or condition, the basis, the lists and the channel
+translations, conditions, activity rules and languages; resuming reviews it again. The event, its list or condition, the basis, the lists and the channel
 never change after the draft; make a new e-mail for that. Pause, resume and stop need `broadcasts:send`.
 
 ### Who waits
@@ -550,7 +591,7 @@ never enrolled again. Only a waiting contact can be removed (`409 invalid_state`
 | `opted_out` | The person objected to all mail from the workspace. |
 | `stopped` | `service`: the person stopped the inbox's mail like this. |
 | `not_subscribed` | `marketing`: on none of its lists. |
-| `not_matching` | A condition or language does not match. |
+| `not_matching` | A condition, activity rule or language does not match. |
 | `late` | Due more than 7 days before it could be processed, after a long pause or the daily limit. |
 | `removed` | Taken off the waiting list. |
 
@@ -693,7 +734,7 @@ Both reach callers with `broadcasts:read` who can see the broadcast's inbox. Rep
 | Limit | Value |
 |---|---|
 | Lists per broadcast | 10 |
-| Conditions, languages | 10, 20 |
+| Conditions, activity rules, languages | 10, 10, 20 |
 | Name, subject, preview text | 200, 300, 300 characters |
 | Scheduling ahead | 90 days |
 | Test sends | 20 an hour per workspace; 1 to 5 members each |

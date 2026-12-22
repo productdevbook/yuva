@@ -110,18 +110,23 @@ SELECT DISTINCT ON (s.contact_id)
     s.contact_id, s.email, s.list_id, c.name, c.attributes, c.blocked, c.locale,
     EXISTS (SELECT 1 FROM email_suppressions x WHERE x.workspace_id = s.workspace_id AND x.email = s.email AND x.scope <> 'confirmations')::bool AS suppressed,
     (count(*) OVER (PARTITION BY s.contact_id))::bigint AS subscriptions,
-    broadcast_audience_matches(c.attributes, c.locale, $1::jsonb, $2::text[])::bool AS matches
+    (broadcast_audience_matches_at(c.attributes, c.locale, $1::jsonb, $2::text[], $3::text, $4::timestamptz, $5::timestamptz)
+     AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, $6::jsonb, $3::text, $4::timestamptz, $5::timestamptz))::bool AS matches
 FROM list_subscriptions s
 JOIN contacts c ON c.workspace_id = s.workspace_id AND c.id = s.contact_id
-WHERE s.workspace_id = $3 AND s.list_id = ANY($4::uuid[]) AND s.state = 'subscribed'
-  AND s.contact_id > $5::uuid
-ORDER BY s.contact_id, array_position($4::uuid[], s.list_id)
-LIMIT $6
+WHERE s.workspace_id = $7 AND s.list_id = ANY($8::uuid[]) AND s.state = 'subscribed'
+  AND s.contact_id > $9::uuid
+ORDER BY s.contact_id, array_position($8::uuid[], s.list_id)
+LIMIT $10
 `
 
 type BroadcastAudiencePageParams struct {
 	Conditions  []byte
 	Locales     []string
+	Timezone    string
+	MeasuredAt  time.Time
+	Now         time.Time
+	Rules       []byte
 	WorkspaceID uuid.UUID
 	ListIds     []uuid.UUID
 	After       uuid.UUID
@@ -142,12 +147,16 @@ type BroadcastAudiencePageRow struct {
 }
 
 // One mail per contact: the subscription of the first list in the broadcast's order. A contact
-// matches when every condition and one of the languages match; suppressed and blocked rows are
+// matches when every condition, every rule and one of the languages match; suppressed and blocked rows are
 // returned so they can be counted.
 func (q *Queries) BroadcastAudiencePage(ctx context.Context, arg BroadcastAudiencePageParams) ([]BroadcastAudiencePageRow, error) {
 	rows, err := q.db.Query(ctx, broadcastAudiencePage,
 		arg.Conditions,
 		arg.Locales,
+		arg.Timezone,
+		arg.MeasuredAt,
+		arg.Now,
+		arg.Rules,
 		arg.WorkspaceID,
 		arg.ListIds,
 		arg.After,
@@ -476,7 +485,7 @@ VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10,
         $17, $18, $19, $20,
         $21, $22, $23, $24, $25, $26,
         $27, $28, $28)
-RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id
+RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at
 `
 
 type CreateBroadcastParams struct {
@@ -593,6 +602,7 @@ func (q *Queries) CreateBroadcast(ctx context.Context, arg CreateBroadcastParams
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -868,7 +878,7 @@ func (q *Queries) FindBroadcastDeliveryByTokens(ctx context.Context, arg FindBro
 }
 
 const getBroadcast = `-- name: GetBroadcast :one
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts WHERE workspace_id = $1 AND id = $2
 `
 
 type GetBroadcastParams struct {
@@ -930,6 +940,7 @@ func (q *Queries) GetBroadcast(ctx context.Context, arg GetBroadcastParams) (Bro
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -1377,7 +1388,7 @@ func (q *Queries) ListBroadcastSenderDomains(ctx context.Context, arg ListBroadc
 }
 
 const listBroadcasts = `-- name: ListBroadcasts :many
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts b
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts b
 WHERE b.workspace_id = $1
   AND ($2::uuid IS NULL OR b.inbox_id = $2::uuid)
   AND ($3::text[] IS NULL OR b.state = ANY($3::text[]))
@@ -1480,6 +1491,7 @@ func (q *Queries) ListBroadcasts(ctx context.Context, arg ListBroadcastsParams) 
 			&i.ServiceConfirmedByKey,
 			&i.ServiceConfirmedAt,
 			&i.GoalID,
+			&i.AudienceAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1492,7 +1504,7 @@ func (q *Queries) ListBroadcasts(ctx context.Context, arg ListBroadcastsParams) 
 }
 
 const listLatestBroadcasts = `-- name: ListLatestBroadcasts :many
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts WHERE workspace_id = $1 ORDER BY created_at DESC, id DESC LIMIT $2
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts WHERE workspace_id = $1 ORDER BY created_at DESC, id DESC LIMIT $2
 `
 
 type ListLatestBroadcastsParams struct {
@@ -1560,6 +1572,7 @@ func (q *Queries) ListLatestBroadcasts(ctx context.Context, arg ListLatestBroadc
 			&i.ServiceConfirmedByKey,
 			&i.ServiceConfirmedAt,
 			&i.GoalID,
+			&i.AudienceAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1600,8 +1613,54 @@ func (q *Queries) ListOptOutHashes(ctx context.Context, arg ListOptOutHashesPara
 	return items, nil
 }
 
+const listRuleBroadcasts = `-- name: ListRuleBroadcasts :many
+SELECT id, inbox_id, name, started_at, finished_at, (click_tracking OR coalesce((counts ->> 'clicked')::bigint, 0) > 0)::bool AS clicks
+FROM broadcasts WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type ListRuleBroadcastsParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+type ListRuleBroadcastsRow struct {
+	ID         uuid.UUID
+	InboxID    uuid.UUID
+	Name       string
+	StartedAt  *time.Time
+	FinishedAt *time.Time
+	Clicks     bool
+}
+
+func (q *Queries) ListRuleBroadcasts(ctx context.Context, arg ListRuleBroadcastsParams) ([]ListRuleBroadcastsRow, error) {
+	rows, err := q.db.Query(ctx, listRuleBroadcasts, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRuleBroadcastsRow
+	for rows.Next() {
+		var i ListRuleBroadcastsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.InboxID,
+			&i.Name,
+			&i.StartedAt,
+			&i.FinishedAt,
+			&i.Clicks,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listRunningBroadcasts = `-- name: ListRunningBroadcasts :many
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts
 WHERE workspace_id = $1 AND state IN ('scheduled', 'preparing', 'sending', 'active')
 ORDER BY created_at, id
 `
@@ -1666,6 +1725,7 @@ func (q *Queries) ListRunningBroadcasts(ctx context.Context, workspaceID uuid.UU
 			&i.ServiceConfirmedByKey,
 			&i.ServiceConfirmedAt,
 			&i.GoalID,
+			&i.AudienceAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1678,7 +1738,7 @@ func (q *Queries) ListRunningBroadcasts(ctx context.Context, workspaceID uuid.UU
 }
 
 const listSendingBroadcastsOfChannel = `-- name: ListSendingBroadcastsOfChannel :many
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts
 WHERE workspace_id = $1 AND channel_id = $2 AND state IN ('sending', 'active')
 ORDER BY (kind = 'triggered') DESC, started_at, id
 `
@@ -1749,6 +1809,7 @@ func (q *Queries) ListSendingBroadcastsOfChannel(ctx context.Context, arg ListSe
 			&i.ServiceConfirmedByKey,
 			&i.ServiceConfirmedAt,
 			&i.GoalID,
+			&i.AudienceAt,
 		); err != nil {
 			return nil, err
 		}
@@ -1796,7 +1857,7 @@ func (q *Queries) ListSendingDays(ctx context.Context, arg ListSendingDaysParams
 }
 
 const lockBroadcast = `-- name: LockBroadcast :one
-SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id FROM broadcasts WHERE workspace_id = $1 AND id = $2 FOR UPDATE
+SELECT id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at FROM broadcasts WHERE workspace_id = $1 AND id = $2 FOR UPDATE
 `
 
 type LockBroadcastParams struct {
@@ -1858,6 +1919,7 @@ func (q *Queries) LockBroadcast(ctx context.Context, arg LockBroadcastParams) (B
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -2305,13 +2367,14 @@ UPDATE broadcasts SET channel_id = $1, name = $2, subject = $3, preheader = $4,
     state_detail = $15, scheduled_at = $16, waiting_until = $17,
     started_at = $18, resumed_at = $19, finished_at = $20,
     last_test_at = $21, snapshot_after = $22, snapshot_done = $23,
-    sender_failing_since = $24, scheduled_by = $25,
-    scheduled_by_key = $26, trigger = $27, delay_minutes = $28,
-    basis = $29, backfill_days = $30, service_confirmed_by = $31,
-    service_confirmed_by_key = $32, service_confirmed_at = $33,
-    updated_at = $34::timestamptz
-WHERE workspace_id = $35 AND id = $36
-RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id
+    audience_at = $24,
+    sender_failing_since = $25, scheduled_by = $26,
+    scheduled_by_key = $27, trigger = $28, delay_minutes = $29,
+    basis = $30, backfill_days = $31, service_confirmed_by = $32,
+    service_confirmed_by_key = $33, service_confirmed_at = $34,
+    updated_at = $35::timestamptz
+WHERE workspace_id = $36 AND id = $37
+RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at
 `
 
 type SaveBroadcastParams struct {
@@ -2338,6 +2401,7 @@ type SaveBroadcastParams struct {
 	LastTestAt            *time.Time
 	SnapshotAfter         *uuid.UUID
 	SnapshotDone          bool
+	AudienceAt            *time.Time
 	SenderFailingSince    *time.Time
 	ScheduledBy           *uuid.UUID
 	ScheduledByKey        *uuid.UUID
@@ -2378,6 +2442,7 @@ func (q *Queries) SaveBroadcast(ctx context.Context, arg SaveBroadcastParams) (B
 		arg.LastTestAt,
 		arg.SnapshotAfter,
 		arg.SnapshotDone,
+		arg.AudienceAt,
 		arg.SenderFailingSince,
 		arg.ScheduledBy,
 		arg.ScheduledByKey,
@@ -2444,6 +2509,7 @@ func (q *Queries) SaveBroadcast(ctx context.Context, arg SaveBroadcastParams) (B
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -2503,7 +2569,7 @@ func (q *Queries) SetBroadcastCounts(ctx context.Context, arg SetBroadcastCounts
 const setBroadcastGoal = `-- name: SetBroadcastGoal :one
 UPDATE broadcasts SET goal_id = $1, updated_at = $2::timestamptz
 WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id
+RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at
 `
 
 type SetBroadcastGoalParams struct {
@@ -2572,6 +2638,7 @@ func (q *Queries) SetBroadcastGoal(ctx context.Context, arg SetBroadcastGoalPara
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -2580,7 +2647,7 @@ const setBroadcastPace = `-- name: SetBroadcastPace :one
 UPDATE broadcasts SET pace_per_hour = $1, pace_per_day = $2,
     pace_per_month = $3, pace_next_at = $4, updated_at = $5::timestamptz
 WHERE workspace_id = $6 AND id = $7
-RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id
+RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at
 `
 
 type SetBroadcastPaceParams struct {
@@ -2655,6 +2722,7 @@ func (q *Queries) SetBroadcastPace(ctx context.Context, arg SetBroadcastPacePara
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }
@@ -2663,7 +2731,7 @@ const setBroadcastSendWindow = `-- name: SetBroadcastSendWindow :one
 UPDATE broadcasts SET timezone = $1, send_window_start = $2,
     send_window_end = $3, updated_at = $4::timestamptz
 WHERE workspace_id = $5 AND id = $6
-RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id
+RETURNING id, workspace_id, inbox_id, channel_id, name, subject, preheader, design_id, design_version, document, audience, click_tracking, state, pause_reason, state_detail, scheduled_at, waiting_until, started_at, resumed_at, finished_at, last_test_at, snapshot_after, snapshot_done, sender_failing_since, counts, created_by, scheduled_by, scheduled_by_key, created_at, updated_at, utm, utm_campaign, pace_per_hour, pace_per_day, pace_per_month, pace_next_at, changelog_entry_id, timezone, send_window_start, send_window_end, translations, kind, trigger, delay_minutes, basis, backfill_days, service_confirmed_by, service_confirmed_by_key, service_confirmed_at, goal_id, audience_at
 `
 
 type SetBroadcastSendWindowParams struct {
@@ -2736,6 +2804,7 @@ func (q *Queries) SetBroadcastSendWindow(ctx context.Context, arg SetBroadcastSe
 		&i.ServiceConfirmedByKey,
 		&i.ServiceConfirmedAt,
 		&i.GoalID,
+		&i.AudienceAt,
 	)
 	return i, err
 }

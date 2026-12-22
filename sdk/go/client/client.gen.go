@@ -2181,6 +2181,57 @@ func (e BroadcastActivityKind) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastAudienceRuleOp.
+const (
+	RuleAfter         BroadcastAudienceRuleOp = "after"
+	RuleBefore        BroadcastAudienceRuleOp = "before"
+	RuleInLastDays    BroadcastAudienceRuleOp = "in_last_days"
+	RuleNotInLastDays BroadcastAudienceRuleOp = "not_in_last_days"
+	RuleOpClicked     BroadcastAudienceRuleOp = "clicked"
+	RuleOpNotClicked  BroadcastAudienceRuleOp = "not_clicked"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleOp enum.
+func (e BroadcastAudienceRuleOp) Valid() bool {
+	switch e {
+	case RuleAfter:
+		return true
+	case RuleBefore:
+		return true
+	case RuleInLastDays:
+		return true
+	case RuleNotInLastDays:
+		return true
+	case RuleOpClicked:
+		return true
+	case RuleOpNotClicked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastAudienceRuleType.
+const (
+	RuleClicked    BroadcastAudienceRuleType = "clicked"
+	RuleFirstSeen  BroadcastAudienceRuleType = "first_seen"
+	RuleLastActive BroadcastAudienceRuleType = "last_active"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleType enum.
+func (e BroadcastAudienceRuleType) Valid() bool {
+	switch e {
+	case RuleClicked:
+		return true
+	case RuleFirstSeen:
+		return true
+	case RuleLastActive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -2216,19 +2267,27 @@ func (e BroadcastBulkChangeAction) Valid() bool {
 
 // Defines values for BroadcastConditionOp.
 const (
-	ConditionContains  BroadcastConditionOp = "contains"
-	ConditionEq        BroadcastConditionOp = "eq"
-	ConditionExists    BroadcastConditionOp = "exists"
-	ConditionGt        BroadcastConditionOp = "gt"
-	ConditionIn        BroadcastConditionOp = "in"
-	ConditionLt        BroadcastConditionOp = "lt"
-	ConditionNeq       BroadcastConditionOp = "neq"
-	ConditionNotExists BroadcastConditionOp = "not_exists"
+	ConditionAfter         BroadcastConditionOp = "after"
+	ConditionBefore        BroadcastConditionOp = "before"
+	ConditionContains      BroadcastConditionOp = "contains"
+	ConditionEq            BroadcastConditionOp = "eq"
+	ConditionExists        BroadcastConditionOp = "exists"
+	ConditionGt            BroadcastConditionOp = "gt"
+	ConditionIn            BroadcastConditionOp = "in"
+	ConditionInLastDays    BroadcastConditionOp = "in_last_days"
+	ConditionLt            BroadcastConditionOp = "lt"
+	ConditionNeq           BroadcastConditionOp = "neq"
+	ConditionNotExists     BroadcastConditionOp = "not_exists"
+	ConditionNotInLastDays BroadcastConditionOp = "not_in_last_days"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastConditionOp enum.
 func (e BroadcastConditionOp) Valid() bool {
 	switch e {
+	case ConditionAfter:
+		return true
+	case ConditionBefore:
+		return true
 	case ConditionContains:
 		return true
 	case ConditionEq:
@@ -2239,11 +2298,15 @@ func (e BroadcastConditionOp) Valid() bool {
 		return true
 	case ConditionIn:
 		return true
+	case ConditionInLastDays:
+		return true
 	case ConditionLt:
 		return true
 	case ConditionNeq:
 		return true
 	case ConditionNotExists:
+		return true
+	case ConditionNotInLastDays:
 		return true
 	default:
 		return false
@@ -2315,6 +2378,7 @@ func (e BroadcastKind) Valid() bool {
 
 // Defines values for BroadcastPauseReason.
 const (
+	BroadcastPauseReasonAudienceRules      BroadcastPauseReason = "audience_rules"
 	BroadcastPauseReasonBounceRate         BroadcastPauseReason = "bounce_rate"
 	BroadcastPauseReasonComplaintRate      BroadcastPauseReason = "complaint_rate"
 	BroadcastPauseReasonMember             BroadcastPauseReason = "member"
@@ -2327,6 +2391,8 @@ const (
 // Valid indicates whether the value is a known member of the BroadcastPauseReason enum.
 func (e BroadcastPauseReason) Valid() bool {
 	switch e {
+	case BroadcastPauseReasonAudienceRules:
+		return true
 	case BroadcastPauseReasonBounceRate:
 		return true
 	case BroadcastPauseReasonComplaintRate:
@@ -2365,6 +2431,7 @@ func (e BroadcastProgressEventType) Valid() bool {
 const (
 	BroadcastReviewKeyApproval         BroadcastReviewKey = "approval"
 	BroadcastReviewKeyAudienceNonempty BroadcastReviewKey = "audience_nonempty"
+	BroadcastReviewKeyAudienceRules    BroadcastReviewKey = "audience_rules"
 	BroadcastReviewKeyBasis            BroadcastReviewKey = "basis"
 	BroadcastReviewKeyClickTracking    BroadcastReviewKey = "click_tracking"
 	BroadcastReviewKeyDailyCap         BroadcastReviewKey = "daily_cap"
@@ -2393,6 +2460,8 @@ func (e BroadcastReviewKey) Valid() bool {
 	case BroadcastReviewKeyApproval:
 		return true
 	case BroadcastReviewKeyAudienceNonempty:
+		return true
+	case BroadcastReviewKeyAudienceRules:
 		return true
 	case BroadcastReviewKeyBasis:
 		return true
@@ -13070,7 +13139,9 @@ type Broadcast struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+	// the rule.
 	PauseReason *BroadcastPauseReason `json:"pause_reason,omitempty"`
 
 	// Preheader The preview text after the subject; the design's own when empty.
@@ -13210,7 +13281,9 @@ type BroadcastActivityDetail struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+	// the rule.
 	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
 	Recipients *int64                `json:"recipients,omitempty"`
 	SendAt     *time.Time            `json:"send_at,omitempty"`
@@ -13249,6 +13322,9 @@ type BroadcastAudience struct {
 
 	// Locales Keep only contacts whose language is one of these (`tr` also matches `tr-TR`); empty keeps every language.
 	Locales []LanguageTag `json:"locales"`
+
+	// Rules Every rule must match, beside the conditions.
+	Rules []BroadcastAudienceRule `json:"rules"`
 }
 
 // BroadcastAudienceCount For a triggered e-mail, `recipients` is `backfill` plus the contacts waiting now, and the
@@ -13268,7 +13344,7 @@ type BroadcastAudienceCount struct {
 
 	// Excluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 	// the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-	// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+	// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 	// match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 	Excluded BroadcastAudienceExcluded `json:"excluded"`
 
@@ -13279,7 +13355,7 @@ type BroadcastAudienceCount struct {
 
 // BroadcastAudienceExcluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 // the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 // match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 type BroadcastAudienceExcluded struct {
 	Blocked      int64 `json:"blocked"`
@@ -13298,7 +13374,40 @@ type BroadcastAudienceInput struct {
 	// ListIds Lists of the broadcast's inbox; a status page's list (`kind` `status`) is refused with `400 validation_failed`.
 	ListIds []uuid.UUID    `json:"list_ids"`
 	Locales *[]LanguageTag `json:"locales,omitempty"`
+
+	// Rules Every rule must match, beside the conditions; none when absent.
+	Rules *[]BroadcastAudienceRule `json:"rules,omitempty"`
 }
+
+// BroadcastAudienceRule defines model for BroadcastAudienceRule.
+type BroadcastAudienceRule struct {
+	// BroadcastId `clicked` only: a broadcast or triggered e-mail of the same inbox that was sent with click
+	// tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
+	BroadcastId *uuid.UUID `json:"broadcast_id,omitempty"`
+
+	// Op `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+	// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+	// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+	// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+	Op BroadcastAudienceRuleOp `json:"op"`
+
+	// Type `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+	// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+	Type BroadcastAudienceRuleType `json:"type"`
+
+	// Value `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650.
+	Value *string `json:"value,omitempty"`
+}
+
+// BroadcastAudienceRuleOp `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+type BroadcastAudienceRuleOp string
+
+// BroadcastAudienceRuleType `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+type BroadcastAudienceRuleType string
 
 // BroadcastBasis Why the person may get the mail, chosen when the triggered e-mail is created and fixed after
 // the draft. `marketing`: only contacts subscribed to one of `audience.list_ids` (1 to 10) at
@@ -13343,6 +13452,14 @@ type BroadcastCondition struct {
 	// ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 	// `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 	// without the attribute matches only `neq` and `not_exists`.
+	//
+	// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+	// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+	// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+	// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+	// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+	// Today is the day the audience is taken, for a count the day it is asked for and for a
+	// triggered e-mail the day the contact's mail is due.
 	Op     BroadcastConditionOp `json:"op"`
 	Value  *string              `json:"value,omitempty"`
 	Values *[]string            `json:"values,omitempty"`
@@ -13352,6 +13469,14 @@ type BroadcastCondition struct {
 // ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 // `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 // without the attribute matches only `neq` and `not_exists`.
+//
+// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+// Today is the day the audience is taken, for a count the day it is asked for and for a
+// triggered e-mail the day the contact's mail is due.
 type BroadcastConditionOp string
 
 // BroadcastCounts `recipients` is the audience taken when sending started; `queued` the mails still to go
@@ -13384,7 +13509,7 @@ type BroadcastCounts struct {
 	//
 	// A triggered e-mail adds the contacts it decided not to mail at their due time:
 	// `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-	// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+	// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 	// days before it could be processed), `removed` (taken off the waiting list), `stopped`
 	// (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 	// count both enrollments and deliveries.
@@ -13660,7 +13785,9 @@ type BroadcastPage struct {
 // too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 // workspace was suspended from sending. `operator`: the server's operator paused it.
 // `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-// `state_detail` says which.
+// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+// the rule.
 type BroadcastPauseReason string
 
 // BroadcastProblem defines model for BroadcastProblem.
@@ -13912,7 +14039,10 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// Key `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+	// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+	// are no longer kept.
+	// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -13930,7 +14060,10 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// BroadcastReviewKey `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+// are no longer kept.
+// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 // listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 // Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -14111,7 +14244,7 @@ type BroadcastSkipReason string
 //
 // A triggered e-mail adds the contacts it decided not to mail at their due time:
 // `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 // days before it could be processed), `removed` (taken off the waiting list), `stopped`
 // (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 // count both enrollments and deliveries.
@@ -45523,9 +45656,11 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -45549,9 +45684,11 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -45668,13 +45805,14 @@ type ClientInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -45706,13 +45844,14 @@ type ClientInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -45741,7 +45880,7 @@ type ClientInterface interface {
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 	// of its lists (the address of the first list in the broadcast's order), matching every
-	// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+	// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 	// per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 	// stored; the audience is taken again when sending starts.
 	//
@@ -45954,7 +46093,8 @@ type ClientInterface interface {
 	// while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 	// when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 	// would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-	// isolation).
+	// isolation). While its audience is not fully taken, the review item `audience_rules` must
+	// not block either (`409 review_failed` with the item).
 	//
 	// A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 	// with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -45983,7 +46123,9 @@ type ClientInterface interface {
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-	// which schedules the broadcast.
+	// which schedules the broadcast. `audience_rules` (listed only when the audience has
+	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+	// than 400 days ago.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -61853,9 +61995,11 @@ func (c *Client) ListBroadcasts(ctx context.Context, params *ListBroadcastsParam
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -61889,9 +62033,11 @@ func (c *Client) CreateBroadcastWithBody(ctx context.Context, params *CreateBroa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -62068,13 +62214,14 @@ func (c *Client) GetBroadcast(ctx context.Context, broadcastId BroadcastId, para
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -62116,13 +62263,14 @@ func (c *Client) UpdateBroadcastWithBody(ctx context.Context, broadcastId Broadc
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -62171,7 +62319,7 @@ func (c *Client) ListBroadcastActivity(ctx context.Context, broadcastId Broadcas
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 // of its lists (the address of the first list in the broadcast's order), matching every
-// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 // per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 // stored; the audience is taken again when sending starts.
 //
@@ -62514,7 +62662,8 @@ func (c *Client) GetBroadcastReport(ctx context.Context, broadcastId BroadcastId
 // while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 // when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 // would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-// isolation).
+// isolation). While its audience is not fully taken, the review item `audience_rules` must
+// not block either (`409 review_failed` with the item).
 //
 // A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 // with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -62553,7 +62702,9 @@ func (c *Client) ResumeBroadcast(ctx context.Context, broadcastId BroadcastId, p
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 // worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-// which schedules the broadcast.
+// which schedules the broadcast. `audience_rules` (listed only when the audience has
+// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+// than 400 days ago.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -123845,9 +123996,11 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -123871,9 +124024,11 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-	// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-	// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 	// missing before it can be scheduled.
 	//
 	// `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -123996,13 +124151,14 @@ type ClientWithResponsesInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -124034,13 +124190,14 @@ type ClientWithResponsesInterface interface {
 	// A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 	// (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 	// `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-	// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-	// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+	// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+	// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 	// and `channel_id` never change after the draft, and other fields answer
 	// `409 invalid_state`.
 	//
 	// `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 	// shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+	// `400 click_rule_invalid`: a `clicked` rule as for creating.
 	//
 	// `goal_id` changes in every state, alone or with the fields the state allows: it only
 	// measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -124071,7 +124228,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 	// of its lists (the address of the first list in the broadcast's order), matching every
-	// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+	// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 	// per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 	// stored; the audience is taken again when sending starts.
 	//
@@ -124302,7 +124459,8 @@ type ClientWithResponsesInterface interface {
 	// while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 	// when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 	// would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-	// isolation).
+	// isolation). While its audience is not fully taken, the review item `audience_rules` must
+	// not block either (`409 review_failed` with the item).
 	//
 	// A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 	// with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -124333,7 +124491,9 @@ type ClientWithResponsesInterface interface {
 	// versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 	// worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-	// which schedules the broadcast.
+	// which schedules the broadcast. `audience_rules` (listed only when the audience has
+	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+	// than 400 days ago.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -183167,9 +183327,11 @@ func (c *ClientWithResponses) ListBroadcastsWithResponse(ctx context.Context, pa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -183199,9 +183361,11 @@ func (c *ClientWithResponses) CreateBroadcastWithBodyWithResponse(ctx context.Co
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-// when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-// be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
 // missing before it can be scheduled.
 //
 // `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -183360,13 +183524,14 @@ func (c *ClientWithResponses) GetBroadcastWithResponse(ctx context.Context, broa
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -183404,13 +183569,14 @@ func (c *ClientWithResponses) UpdateBroadcastWithBodyWithResponse(ctx context.Co
 // A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
 // (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
 // `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-// `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-// resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+// `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+// `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
 // and `channel_id` never change after the draft, and other fields answer
 // `409 invalid_state`.
 //
 // `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
 // shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+// `400 click_rule_invalid`: a `clicked` rule as for creating.
 //
 // `goal_id` changes in every state, alone or with the fields the state allows: it only
 // measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -183453,7 +183619,7 @@ func (c *ClientWithResponses) ListBroadcastActivityWithResponse(ctx context.Cont
 //
 // Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
 // of its lists (the address of the first list in the broadcast's order), matching every
-// condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+// condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
 // per merge field without a fallback, the recipients for whom it would be empty. Nothing is
 // stored; the audience is taken again when sending starts.
 //
@@ -183762,7 +183928,8 @@ func (c *ClientWithResponses) GetBroadcastReportWithResponse(ctx context.Context
 // while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
 // when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
 // would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-// isolation).
+// isolation). While its audience is not fully taken, the review item `audience_rules` must
+// not block either (`409 review_failed` with the item).
 //
 // A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
 // with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -183799,7 +183966,9 @@ func (c *ClientWithResponses) ResumeBroadcastWithResponse(ctx context.Context, b
 // versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
 // worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-// which schedules the broadcast.
+// which schedules the broadcast. `audience_rules` (listed only when the audience has
+// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+// than 400 days ago.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //

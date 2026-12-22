@@ -52,6 +52,12 @@ sizin sıraladığınız listelerden ilkinin altında gider.
 - **Koşullar** (en fazla 10; hepsi uymalı) bir kişi özniteliğini karşılaştırır: eşittir, eşit değildir,
   içerir (büyük/küçük harf fark etmez), şundan büyüktür, şundan küçüktür, şunlardan biridir, vardır,
   yoktur. Özniteliği olmayan kişi yalnızca "eşit değildir" ve "yoktur" koşullarına uyar.
+- **Tarih koşulları** API ile verilir ve özniteliği tarih olarak okur: `before` ve `after` `YYYY-MM-DD` biçiminde bir
+  gün alır (o günün kendisi dahil değildir), `in_last_days` ve `not_in_last_days` 1 ile 3650 arasında gün sayısı alır.
+  Öznitelik `2026-10-04` gibi bir metin ya da `2026-10-04T09:30:00Z` gibi bir zamandır; özniteliği olmayan ya da içinde
+  başka bir şey olan kişi dördüne de uymaz.
+- **Etkinlik kuralları** (`audience.rules`, en fazla 10; hepsi uymalı) API ile verilir, [aşağıya](#etkinlik-kuralları)
+  bakın.
 - **Diller** (en fazla 20) yalnızca dili bunlardan biri olan kişileri tutar; `tr` aynı zamanda `tr-TR`
   kişilerini de tutar. Boş bırakırsanız herkes kalır.
 
@@ -65,8 +71,38 @@ almayacağını gösterir:
 | Geri döndü ya da spam bildirildi | Adres engelli listesinde. |
 | Tüm e-postalara itiraz etti | Kişi çalışma alanınızdan gelen e-postalara itiraz etti. |
 | Engellenmiş kişiler | Kişiyi siz engellediniz. |
-| Bir koşul ya da dil nedeniyle dışarıda | Bir koşul ya da dil uymuyor. |
+| Bir koşul ya da dil nedeniyle dışarıda | Bir koşul, kural ya da dil uymuyor. |
 | Birden çok listede, her birine tek e-posta | Fazladan abonelikler. |
+
+#### Etkinlik kuralları
+
+```json
+"audience": {
+  "list_ids": ["LIST-ID"],
+  "rules": [
+    { "type": "last_active", "op": "not_in_last_days", "value": "90" },
+    { "type": "clicked", "op": "not_clicked", "broadcast_id": "BROADCAST-ID" }
+  ]
+}
+```
+
+| `type` | `op` | Kimi tutar |
+|---|---|---|
+| `first_seen` | `before`, `after`, `in_last_days`, `not_in_last_days` | Kişinin oluşturulduğu güne göre. |
+| `last_active` | Aynıları. | Kişinin son yazdığı ya da görüldüğü güne göre; hiç görülmediyse oluşturulduğu güne göre. |
+| `clicked` | `clicked` | O bültenin e-postasında bir bağlantıya tıklayanlar. |
+| `clicked` | `not_clicked` | O bülten gönderilen ve hiçbir şeye tıklamayanlar. Bülten gönderilmemiş kişi dışarıda kalır. |
+
+Günler, bültenin saat dilimindeki tam günlerdir. 7 ile `in_last_days` bugünü ve önceki 7 günü tutar;
+`not_in_last_days` sonrakiler dahil diğer bütün tarihleri tutar. Bugün, alıcıların belirlendiği gündür: bülteni
+yazdığınız gün değil, başladığı gün; [tetiklenen e-postada](#8-tetiklenen-e-postalar) ise kişinin e-postasının
+zamanının geldiği gün.
+
+`clicked` kuralı, aynı gelen kutusunun [tıklama takibi](#tıklama-takibi) ile gönderilmiş bir bültenini ya da
+tetiklenen e-postasını gösterir; yoksa `400 click_rule_invalid` döner. Yuva açılmaları izlemez, bu yüzden onlar için
+kural yoktur. Kimin tıkladığı, o bülten bittikten sonra 400 gün bilinir. Bülten daha eskiyse ya da silindiyse gözden
+geçirme sizi durdurur; zaten zamanlanmış bir bülten ise başlarken duraklar: hiçbir zaman seçtiğinizden fazla kişiye
+gitmez.
 
 ### İçerik
 
@@ -133,6 +169,7 @@ maddeler göndermeyi durdurur; uyarılar durdurmaz.
 | Gönderim izni | Sunucuda bültenler kapalı, çalışma alanı [onay](#barındırılan-sunucularda-onay) bekliyor ya da askıda. |
 | Tasarım | Seçilmemiş ya da 500 KB'tan fazla HTML'ye dönüşüyor. |
 | Alıcılar | Liste seçilmemiş ya da hiç kimse e-posta almayacak. |
+| Etkinlik kuralları | Alıcılarda [kural](#etkinlik-kuralları) varsa listelenir. Bir `clicked` kuralının gösterdiği bülten silinmiş ya da biteli 400 günden fazla olmuş. |
 | Birleştirme alanları | Yedek değeri olmayan bir alan bir alıcıda boş kalacak. |
 | E-posta boyutu | 102 KB'tan fazla HTML; Gmail e-postayı keser (alt bilgi ve abonelikten çıkma bağlantısıyla birlikte). 90 KB üstü uyarıdır. |
 | Görsel açıklamaları | Uyarı: bir görselde alternatif metin yok. |
@@ -253,9 +290,14 @@ Bir bülten kendiliğinden duraklar ve nedeni sayfada görünür, eğer:
 | Gönderici hatası | SMTP sunucusu hesabı ya da TLS'i reddediyor, art arda 20 e-postayı reddediyor ya da 30 dakika boyunca erişilemiyor. Sunucunun yanıtı gösterilir. |
 | Çalışma alanı askıya alındı | Aşağıya bakın. |
 | Amazon SES tenant | Amazon SES gelen kutusunun [tenant](email.md#amazon-ses-tenantları)'ını duraklattı ya da kanal tenant yalıtımını kaybetti. Sayfa hangisi olduğunu söyler. Diğer gelen kutuları göndermeye devam eder. |
+| Etkinlik kuralları | Bir `clicked` [kuralının](#etkinlik-kuralları) gösterdiği bülten, alıcıların tamamı belirlenmeden silindi ya da biteli 400 günden fazla oldu. Sayfa hangi kural olduğunu söyler. |
 | Üye, operatör | Biri duraklattı. |
 
 Nedeni giderin, sonra sürdürün. Sürdürdükten sonra oranlar o andan itibaren sayılır.
+
+Etkinlik kuralları yüzünden duraklayan bir bülteni sürdürmek `409 review_failed` ile reddedilir: alıcıları artık
+değiştirilemez; bülteni iptal edin, çoğaltın ve kuralı kopyada değiştirin. Tetiklenen e-postada kuralı
+duraklatılmışken değiştirir, sonra sürdürürsünüz.
 
 Tenant duraklatılmışken sürdürme `409 ses_tenant_blocked` ile reddedilir; sunucunun operatörü yeniden etkinleştirir.
 
@@ -468,7 +510,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
   aynı kanalın tek seferlik bültenlerinden önce gider.
 - **Gönderim saatleri.** `timezone` ve `send_window` [bültenlerdeki](#gönderim-hızı) gibi çalışır ve e-posta
   çalışırken değiştirilebilir.
-- **Alıcılar.** Koşullar ve diller (en fazla 10 ve 20), kişinin tanındığı anda değil, gönderim zamanı geldiğinde
+- **Alıcılar.** Koşullar, [etkinlik kuralları](#etkinlik-kuralları) ve diller (en fazla 10, 10 ve 20), kişinin tanındığı anda değil, gönderim zamanı geldiğinde
   denetlenir. Artık uymayan kişi atlanır.
 
 ### Olaylar
@@ -477,7 +519,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
 |---|---|---|
 | `contact_identified` | Hiçbir şey. | Kişi gelen kutusunda ilk harici kimliğini alır. |
 | `subscribed` | `trigger.list_id`: gelen kutusunun bir listesi (durum sayfasınınki değil). | O listeye bir abonelik onaylanır. Tetikleme zamanı onaylandığı andır; çift onayda kişi onayladığında sayılır, beklerken sayılmaz. İçe aktarmayla oluşan abonelikler bunu asla tetiklemez. |
-| `attribute_changed` | `trigger.condition`: bir [bülten koşulu](#2-bülteni-yazın). | Bir yazma, kişiyi daha önce eşleşmediği koşulla eşleştirir; koşula uyan yeni bir kişi de sayılır. Yazmalar: kimlik belirteci, `POST` ve `PATCH /v1/contacts` ve kişisini oluşturan bir abonelik. |
+| `attribute_changed` | `trigger.condition`: bir [bülten koşulu](#2-bülteni-yazın). | Bir yazma, kişiyi daha önce eşleşmediği koşulla eşleştirir; koşula uyan yeni bir kişi de sayılır. Yazmalar: kimlik belirteci, `POST` ve `PATCH /v1/contacts` ve kişisini oluşturan bir abonelik. `in_last_days` gibi bir tarih koşulu da o yazmada denetlenir; yalnızca günün geçmesi hiçbir şeyi tetiklemez. |
 
 ```json
 { "event": "subscribed", "list_id": "LIST-ID", "delay_minutes": 60, "basis": "marketing" }
@@ -531,8 +573,8 @@ yazma kimseyi kaydetmez. İçe aktarmalar, destek masası taşımaları ve birle
 | Durdur (`POST .../cancel`) | Kalıcı olarak durdurur. Artık kayıt yapmaz ve bekleyenleri bırakır. Durdurulan e-posta yeniden başlatılamaz; yenisini oluşturun. |
 
 **Etkinken** hızı, saat dilimini, gönderim saatlerini, gecikmeyi (bekleyen herkesin zamanını kaydırır) ve tıklama
-takibini değiştirebilirsiniz. **Duraklatılmışken** ayrıca tasarımı, konuları, önizleme metnini, çevirileri, koşulları
-ve dilleri değiştirebilirsiniz; sürdürmek yeniden gözden geçirir. Olay, listesi ya da koşulu, dayanak, listeler ve kanal taslaktan sonra
+takibini değiştirebilirsiniz. **Duraklatılmışken** ayrıca tasarımı, konuları, önizleme metnini, çevirileri, koşulları,
+etkinlik kurallarını ve dilleri değiştirebilirsiniz; sürdürmek yeniden gözden geçirir. Olay, listesi ya da koşulu, dayanak, listeler ve kanal taslaktan sonra
 asla değişmez; bunun için yeni e-posta oluşturun. Duraklatma, sürdürme ve durdurma `broadcasts:send` ister.
 
 ### Kim bekliyor
@@ -551,7 +593,7 @@ atlanır ve bir daha kaydedilmez. Yalnızca bekleyen kişi çıkarılabilir (aks
 | `opted_out` | Kişi çalışma alanından gelen tüm e-postaya itiraz etti. |
 | `stopped` | `service`: kişi gelen kutusunun bu tür e-postalarını durdurdu. |
 | `not_subscribed` | `marketing`: listelerinden hiçbirine abone değil. |
-| `not_matching` | Bir koşul ya da dil uymuyor. |
+| `not_matching` | Bir koşul, etkinlik kuralı ya da dil uymuyor. |
 | `late` | Zamanı, uzun bir duraklatma ya da günlük sınır nedeniyle, işlenebilmesinden 7 günden fazla önce geçti. |
 | `removed` | Bekleme listesinden çıkarıldı. |
 
@@ -697,7 +739,7 @@ konuşmanın zaman çizelgesine bir `broadcast_reply` girdisi ekler.
 | Sınır | Değer |
 |---|---|
 | Bülten başına liste | 10 |
-| Koşul, dil | 10, 20 |
+| Koşul, etkinlik kuralı, dil | 10, 10, 20 |
 | Ad, konu, önizleme metni | 200, 300, 300 karakter |
 | İleri zamanlama | 90 gün |
 | Deneme gönderimi | Çalışma alanı başına saatte 20; her biri 1 ile 5 üyeye |

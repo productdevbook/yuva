@@ -7990,9 +7990,11 @@ export interface paths {
          * @description A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
          *     an SMTP account and an address to send from (`409 email_channel_required`). The audience
          *     names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-         *     languages to keep. `pace` sets its own pace (`BroadcastPace`). `timezone` is the inbox's
-         *     when absent; `send_window` limits sending to hours of the day in that zone. Everything can
-         *     be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
+         *     languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
+         *     on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+         *     of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
+         *     its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
+         *     sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
          *     missing before it can be scheduled.
          *
          *     `kind: triggered` makes a triggered e-mail: `trigger` names the event, the delay and the
@@ -8123,13 +8125,14 @@ export interface paths {
          *     A triggered e-mail after its draft: while scheduled or active also `trigger.delay_minutes`
          *     (it moves the due time of everyone waiting) and `click_tracking: false`; while paused also
          *     `design_id`, `subject`, `preheader`, `translations`, `click_tracking` and
-         *     `audience.conditions` and `audience.locales` (with the same `audience.list_ids`), which
-         *     resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
+         *     `audience.conditions`, `audience.rules` and `audience.locales` (with the same
+         *     `audience.list_ids`), which resuming reviews and freezes again. `trigger.event`, `trigger.basis`, `audience.list_ids`
          *     and `channel_id` never change after the draft, and other fields answer
          *     `409 invalid_state`.
          *
          *     `400 validation_failed`: a `timezone` that is not an IANA zone name, a `send_window`
          *     shorter than 30 minutes or with `start` equal to `end`, a malformed time.
+         *     `400 click_rule_invalid`: a `clicked` rule as for creating.
          *
          *     `goal_id` changes in every state, alone or with the fields the state allows: it only
          *     measures. A goal the caller cannot read is `404 goal_not_found`.
@@ -8191,7 +8194,7 @@ export interface paths {
          * Count the audience
          * @description Who the broadcast would go to if it were sent now: one mail per contact subscribed to one
          *     of its lists (the address of the first list in the broadcast's order), matching every
-         *     condition and language, and the contacts left out by reason. `missing_merge_fields` counts,
+         *     condition, rule and language, and the contacts left out by reason. `missing_merge_fields` counts,
          *     per merge field without a fallback, the recipients for whom it would be empty. Nothing is
          *     stored; the audience is taken again when sending starts.
          *
@@ -8228,7 +8231,9 @@ export interface paths {
          *     versions, `html_size`, `merge_fields`, `images_alt` and `links` check every version; the
          *     worst decides and `detail` names it. `signoff` (one-off broadcasts while the workspace's
          *     `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
-         *     which schedules the broadcast.
+         *     which schedules the broadcast. `audience_rules` (listed only when the audience has
+         *     `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
+         *     than 400 days ago.
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -8545,7 +8550,8 @@ export interface paths {
          *     while the workspace is suspended or keys may not schedule (`403`), `409 invalid_state`
          *     when it is not paused, and `409 ses_tenant_blocked` while the review item `ses_tenant`
          *     would block it (the inbox's Amazon SES tenant is paused, or its channel lost its tenant
-         *     isolation).
+         *     isolation). While its audience is not fully taken, the review item `audience_rules` must
+         *     not block either (`409 review_failed` with the item).
          *
          *     A triggered e-mail becomes `active` again: the review runs again (`409 review_failed`
          *     with the blocking `items`) and the design as saved now is frozen, so mail still queued
@@ -25383,29 +25389,67 @@ export interface components {
          *     too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
          *     workspace was suspended from sending. `operator`: the server's operator paused it.
          *     `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-         *     `state_detail` says which.
+         *     `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+         *     `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+         *     the rule.
          * @enum {string}
          */
-        BroadcastPauseReason: "member" | "bounce_rate" | "complaint_rate" | "sender_error" | "workspace_suspended" | "operator" | "ses_tenant";
+        BroadcastPauseReason: "member" | "bounce_rate" | "complaint_rate" | "sender_error" | "workspace_suspended" | "operator" | "ses_tenant" | "audience_rules";
         /**
          * @description Compares the contact attribute named by `attribute`: `eq`, `neq`, `contains` (text,
          *     ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
          *     `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
          *     without the attribute matches only `neq` and `not_exists`.
+         *
+         *     `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+         *     and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+         *     text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+         *     `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+         *     given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+         *     Today is the day the audience is taken, for a count the day it is asked for and for a
+         *     triggered e-mail the day the contact's mail is due.
          * @enum {string}
          */
-        BroadcastConditionOp: "eq" | "neq" | "exists" | "not_exists" | "contains" | "gt" | "lt" | "in";
+        BroadcastConditionOp: "eq" | "neq" | "exists" | "not_exists" | "contains" | "gt" | "lt" | "in" | "before" | "after" | "in_last_days" | "not_in_last_days";
         BroadcastCondition: {
             attribute: string;
             op: components["schemas"]["BroadcastConditionOp"];
             value?: string;
             values?: string[];
         };
+        /**
+         * @description `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+         *     seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+         * @enum {string}
+         */
+        BroadcastAudienceRuleType: "first_seen" | "last_active" | "clicked";
+        /**
+         * @description `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+         *     `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+         *     `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+         *     clicked nothing; who was not sent it does not match), with `broadcast_id`.
+         * @enum {string}
+         */
+        BroadcastAudienceRuleOp: "before" | "after" | "in_last_days" | "not_in_last_days" | "clicked" | "not_clicked";
+        BroadcastAudienceRule: {
+            type: components["schemas"]["BroadcastAudienceRuleType"];
+            op: components["schemas"]["BroadcastAudienceRuleOp"];
+            /** @description `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650. */
+            value?: string;
+            /**
+             * Format: uuid
+             * @description `clicked` only: a broadcast or triggered e-mail of the same inbox that was sent with click
+             *     tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
+             */
+            broadcast_id?: string;
+        };
         BroadcastAudience: {
             /** @description Lists of the broadcast's inbox, in order of preference for a contact on several. */
             list_ids: string[];
             /** @description Every condition must match. */
             conditions: components["schemas"]["BroadcastCondition"][];
+            /** @description Every rule must match, beside the conditions. */
+            rules: components["schemas"]["BroadcastAudienceRule"][];
             /** @description Keep only contacts whose language is one of these (`tr` also matches `tr-TR`); empty keeps every language. */
             locales: components["schemas"]["LanguageTag"][];
         };
@@ -25413,6 +25457,8 @@ export interface components {
             /** @description Lists of the broadcast's inbox; a status page's list (`kind` `status`) is refused with `400 validation_failed`. */
             list_ids: string[];
             conditions?: components["schemas"]["BroadcastCondition"][];
+            /** @description Every rule must match, beside the conditions; none when absent. */
+            rules?: components["schemas"]["BroadcastAudienceRule"][];
             locales?: components["schemas"]["LanguageTag"][];
         };
         /**
@@ -25421,7 +25467,7 @@ export interface components {
          *
          *     A triggered e-mail adds the contacts it decided not to mail at their due time:
          *     `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-         *     lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+         *     lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
          *     days before it could be processed), `removed` (taken off the waiting list), `stopped`
          *     (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
          *     count both enrollments and deliveries.
@@ -25755,7 +25801,7 @@ export interface components {
         /**
          * @description Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
          *     the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-         *     mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+         *     mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
          *     match) and `duplicate` (subscriptions beyond the one mail a contact gets).
          */
         BroadcastAudienceExcluded: {
@@ -25815,7 +25861,10 @@ export interface components {
             fallback: number;
         };
         /**
-         * @description `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+         * @description `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+         *     `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+         *     are no longer kept.
+         *     `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
          *     listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
          *     Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
          *     a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -25831,7 +25880,7 @@ export interface components {
          *     then.
          * @enum {string}
          */
-        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis" | "signoff";
+        BroadcastReviewKey: "sender_identity" | "sender_ready" | "approval" | "design" | "audience_nonempty" | "merge_fields" | "html_size" | "images_alt" | "links" | "subject" | "deliverability" | "daily_cap" | "pace" | "send_window" | "test_sent" | "click_tracking" | "ses_tenant" | "translations" | "message_block" | "trigger" | "basis" | "signoff" | "audience_rules";
         /** @enum {string} */
         BroadcastReviewStatus: "ok" | "warning" | "blocking";
         BroadcastReviewItem: {

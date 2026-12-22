@@ -2646,6 +2646,10 @@ msgstr "Ідея з дорожньої карти перейшла на інши
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Рядок з адресою вже відомої людини додається до неї; її ім’я та мова заповнюються, якщо порожні. Адреса, якої поки ні в кого немає, стає новою людиною та з’являється в розділі «Люди»."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Правило про переходи використовує попередню розсилку, яку видалено або яка завершилася понад 400 днів тому, тож уже невідомо, хто в ній переходив за посиланнями."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Правило надсилає його, але текст останнім зберіг ключ API або агент; його утримано, доки власник або адміністратор не збереже його."
@@ -2902,6 +2906,10 @@ msgstr "Активність"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Активність у розмові, за якою я стежу"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Правила активності"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP-адреса"
 msgid "is"
 msgstr "дорівнює"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "після"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "є одним із"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "до"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "за останні … дн."
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "не є жодним із"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "не дорівнює"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "не за останні … дн."
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Призупинено автоматично: 0,3% і більше от
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Призупинено автоматично: 5% і більше надісланих листів повернулися. Перш ніж відновити, перевірте список на старі чи неправильно набрані адреси."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Призупинено автоматично. Правило про переходи використовує попередню розсилку, яку видалено або яка завершилася понад 400 днів тому, тож уже невідомо, хто в ній переходив за посиланнями."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

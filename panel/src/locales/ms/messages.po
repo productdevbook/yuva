@@ -2646,6 +2646,10 @@ msgstr "Satu idea pelan hala tuju berpindah ke peringkat lain"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Baris yang alamatnya milik orang yang sudah dikenali ditambah kepada orang itu; nama dan bahasanya diisi apabila kosong. Alamat yang belum dimiliki sesiapa menjadi orang baharu dan muncul di bawah Orang."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Satu peraturan tentang klik menggunakan siaran terdahulu yang telah dipadamkan atau selesai lebih 400 hari lalu, jadi tidak diketahui lagi siapa yang mengklik di dalamnya."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Peraturan menghantarnya, tetapi kunci API atau ejen menyimpan teksnya yang terakhir; ia ditahan sehingga pemilik atau pentadbir menyimpannya."
@@ -2902,6 +2906,10 @@ msgstr "Aktiviti"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Aktiviti dalam perbualan yang saya ikuti"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Peraturan aktiviti"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "Alamat IP"
 msgid "is"
 msgstr "ialah"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "selepas"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "salah satu daripada"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "sebelum"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "dalam … hari lepas"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "bukan salah satu daripada"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "bukan"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "bukan dalam … hari lepas"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Dijeda sendiri: 0.3% atau lebih penerima melaporkan mel sebagai spam, ha
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Dijeda sendiri: 5% atau lebih mel yang dihantar melantun. Semak senarai untuk alamat lama atau tersalah taip sebelum anda menyambung."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Dijeda sendiri. Satu peraturan tentang klik menggunakan siaran terdahulu yang telah dipadamkan atau selesai lebih 400 hari lalu, jadi tidak diketahui lagi siapa yang mengklik di dalamnya."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

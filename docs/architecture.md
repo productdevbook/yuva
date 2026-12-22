@@ -3591,6 +3591,17 @@ Decisions:
   blocks. So a draft of basis `marketing` may have no lists: `PATCH` checks the lists against the basis only
   when it changes the audience or the trigger. No event and no audit entry, as for creating. The panel offers it to
   whoever may create one and first saves the draft's pending changes, so the copy has them.
+- **Audience rules (M52).** Attribute conditions take `before`, `after`, `in_last_days` and `not_in_last_days`, and
+  `audience.rules` (up to 10, all must match) narrows by `first_seen`, `last_active` and by `clicked` or `not_clicked` of
+  an earlier click-tracked broadcast of the inbox (`not_clicked`: was sent it and clicked nothing). Matching is SQL
+  (`broadcast_audience_matches_at`, `broadcast_rules_match`); `broadcast_audience_matches` stays for servers of the
+  release before while a deploy rolls. Days are whole days in the broadcast's zone, counted back from
+  `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
+  for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
+  at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
+  rules, blocks otherwise; taking the audience checks again after reading each page, in its transaction and without
+  locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
+  as `excluded.filtered` and `not_matching`. No open tracking.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is

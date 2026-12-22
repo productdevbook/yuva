@@ -157,6 +157,9 @@ func (s *Server) reviewBroadcast(ctx context.Context, q *store.Queries, b store.
 			l.add(oas.BroadcastReviewKeyAudienceNonempty, oas.ReviewOk, strconv.FormatInt(count.Recipients, 10)+" recipients")
 		}
 	}
+	if err := s.reviewAudienceRules(ctx, q, &l, b); err != nil {
+		return out, err
+	}
 	out.Recipients = count.Recipients
 	switch {
 	case b.Kind == bcTriggered:
@@ -812,6 +815,15 @@ func (s *Server) ResumeBroadcast(ctx context.Context, req oas.ResumeBroadcastReq
 		}
 		if err := s.sendGate(p, w); err != nil {
 			return err
+		}
+		if b.Kind == bcOnce && !b.SnapshotDone {
+			broken, err := s.audienceRuleProblem(ctx, q, *b)
+			if err != nil {
+				return err
+			}
+			if broken != "" {
+				return reviewFailed([]oas.BroadcastReviewItem{ruleReviewItem(*b, broken)})
+			}
 		}
 		if b.Kind == bcTriggered {
 			if !b.UpdatedAt.Equal(reviewed.UpdatedAt) {

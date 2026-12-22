@@ -2646,6 +2646,10 @@ msgstr "ରୋଡମ୍ୟାପର ଏକ ଧାରଣା ଅନ୍ୟ ପର�
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "ଯେଉଁ ଧାଡ଼ିର ଠିକଣା ପୂର୍ବରୁ ଜଣା ବ୍ୟକ୍ତିଙ୍କର, ତାହା ସେହି ବ୍ୟକ୍ତିଙ୍କଠାରେ ଯୋଡ଼ାଯାଏ; ଖାଲି ଥିଲେ ତାଙ୍କ ନାମ ଓ ଭାଷା ଭରାଯାଏ। କାହାର ନଥିବା ଠିକଣା ନୂଆ ବ୍ୟକ୍ତି ହୁଏ ଏବଂ ଲୋକମାନେ ଅଧୀନରେ ଦେଖାଯାଏ।"
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "କ୍ଲିକ୍ ବିଷୟରେ ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, ତେଣୁ ସେଥିରେ କିଏ କ୍ଲିକ୍ କରିଥିଲା ତାହା ଆଉ ଜଣା ନାହିଁ।"
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ଏକ ନିୟମ ଏହାକୁ ପଠାଏ, କିନ୍ତୁ ଏକ API କୀ କିମ୍ବା ଏଜେଣ୍ଟ ଶେଷରେ ଏହାର ଲେଖା ସେଭ୍ କରିଛି; ମାଲିକ କିମ୍ବା ଆଡମିନ୍ ସେଭ୍ ନକରିବା ଯାଏ ଏହା ଧରି ରଖାଯାଏ।"
@@ -2902,6 +2906,10 @@ msgstr "କାର୍ଯ୍ୟକଳାପ"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "ମୁଁ ଅନୁସରଣ କରୁଥିବା ବାର୍ତ୍ତାଳାପରେ କାର୍ଯ୍ୟକଳାପ"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "କାର୍ଯ୍ୟକଳାପ ନିୟମ"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP ଠିକଣା"
 msgid "is"
 msgstr "ଅଟେ"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "ଏହା ପରେ"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "ଏସବୁରୁ ଗୋଟିଏ"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "ଏହା ପୂର୍ବରୁ"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "ଗତ … ଦିନ ମଧ୍ୟରେ"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "ଏସବୁରୁ କୌଣସିଟି ନୁହେଁ"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ନୁହେଁ"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ଗତ … ଦିନ ମଧ୍ୟରେ ନୁହେଁ"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "ନିଜେ ଅଟକିଲା: ପ୍ରାପକଙ୍କ 0.3% କି
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "ନିଜେ ଅଟକିଲା: ପଠାଯାଇଥିବା ମେଲ୍ର 5% କିମ୍ବା ଅଧିକ ବାଉନ୍ସ ହେଲା। ଜାରି ରଖିବା ପୂର୍ବରୁ ତାଲିକାରେ ପୁରୁଣା କିମ୍ବା ଭୁଲ୍ ଟାଇପ୍ କରାଯାଇଥିବା ଠିକଣା ଯାଞ୍ଚ କରନ୍ତୁ।"
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "ନିଜେ ଅଟକିଲା। କ୍ଲିକ୍ ବିଷୟରେ ଏକ ନିୟମ ପୂର୍ବର ଏପରି ଏକ ବ୍ରଡକାଷ୍ଟ ବ୍ୟବହାର କରେ ଯାହା ବିଲୋପ ହୋଇଛି କିମ୍ବା 400 ଦିନରୁ ଅଧିକ ପୂର୍ବେ ଶେଷ ହୋଇଛି, ତେଣୁ ସେଥିରେ କିଏ କ୍ଲିକ୍ କରିଥିଲା ତାହା ଆଉ ଜଣା ନାହିଁ।"
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

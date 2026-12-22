@@ -2183,6 +2183,57 @@ func (e BroadcastActivityKind) Valid() bool {
 	}
 }
 
+// Defines values for BroadcastAudienceRuleOp.
+const (
+	RuleAfter         BroadcastAudienceRuleOp = "after"
+	RuleBefore        BroadcastAudienceRuleOp = "before"
+	RuleInLastDays    BroadcastAudienceRuleOp = "in_last_days"
+	RuleNotInLastDays BroadcastAudienceRuleOp = "not_in_last_days"
+	RuleOpClicked     BroadcastAudienceRuleOp = "clicked"
+	RuleOpNotClicked  BroadcastAudienceRuleOp = "not_clicked"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleOp enum.
+func (e BroadcastAudienceRuleOp) Valid() bool {
+	switch e {
+	case RuleAfter:
+		return true
+	case RuleBefore:
+		return true
+	case RuleInLastDays:
+		return true
+	case RuleNotInLastDays:
+		return true
+	case RuleOpClicked:
+		return true
+	case RuleOpNotClicked:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BroadcastAudienceRuleType.
+const (
+	RuleClicked    BroadcastAudienceRuleType = "clicked"
+	RuleFirstSeen  BroadcastAudienceRuleType = "first_seen"
+	RuleLastActive BroadcastAudienceRuleType = "last_active"
+)
+
+// Valid indicates whether the value is a known member of the BroadcastAudienceRuleType enum.
+func (e BroadcastAudienceRuleType) Valid() bool {
+	switch e {
+	case RuleClicked:
+		return true
+	case RuleFirstSeen:
+		return true
+	case RuleLastActive:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BroadcastBasis.
 const (
 	BasisMarketing BroadcastBasis = "marketing"
@@ -2218,19 +2269,27 @@ func (e BroadcastBulkChangeAction) Valid() bool {
 
 // Defines values for BroadcastConditionOp.
 const (
-	ConditionContains  BroadcastConditionOp = "contains"
-	ConditionEq        BroadcastConditionOp = "eq"
-	ConditionExists    BroadcastConditionOp = "exists"
-	ConditionGt        BroadcastConditionOp = "gt"
-	ConditionIn        BroadcastConditionOp = "in"
-	ConditionLt        BroadcastConditionOp = "lt"
-	ConditionNeq       BroadcastConditionOp = "neq"
-	ConditionNotExists BroadcastConditionOp = "not_exists"
+	ConditionAfter         BroadcastConditionOp = "after"
+	ConditionBefore        BroadcastConditionOp = "before"
+	ConditionContains      BroadcastConditionOp = "contains"
+	ConditionEq            BroadcastConditionOp = "eq"
+	ConditionExists        BroadcastConditionOp = "exists"
+	ConditionGt            BroadcastConditionOp = "gt"
+	ConditionIn            BroadcastConditionOp = "in"
+	ConditionInLastDays    BroadcastConditionOp = "in_last_days"
+	ConditionLt            BroadcastConditionOp = "lt"
+	ConditionNeq           BroadcastConditionOp = "neq"
+	ConditionNotExists     BroadcastConditionOp = "not_exists"
+	ConditionNotInLastDays BroadcastConditionOp = "not_in_last_days"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastConditionOp enum.
 func (e BroadcastConditionOp) Valid() bool {
 	switch e {
+	case ConditionAfter:
+		return true
+	case ConditionBefore:
+		return true
 	case ConditionContains:
 		return true
 	case ConditionEq:
@@ -2241,11 +2300,15 @@ func (e BroadcastConditionOp) Valid() bool {
 		return true
 	case ConditionIn:
 		return true
+	case ConditionInLastDays:
+		return true
 	case ConditionLt:
 		return true
 	case ConditionNeq:
 		return true
 	case ConditionNotExists:
+		return true
+	case ConditionNotInLastDays:
 		return true
 	default:
 		return false
@@ -2317,6 +2380,7 @@ func (e BroadcastKind) Valid() bool {
 
 // Defines values for BroadcastPauseReason.
 const (
+	BroadcastPauseReasonAudienceRules      BroadcastPauseReason = "audience_rules"
 	BroadcastPauseReasonBounceRate         BroadcastPauseReason = "bounce_rate"
 	BroadcastPauseReasonComplaintRate      BroadcastPauseReason = "complaint_rate"
 	BroadcastPauseReasonMember             BroadcastPauseReason = "member"
@@ -2329,6 +2393,8 @@ const (
 // Valid indicates whether the value is a known member of the BroadcastPauseReason enum.
 func (e BroadcastPauseReason) Valid() bool {
 	switch e {
+	case BroadcastPauseReasonAudienceRules:
+		return true
 	case BroadcastPauseReasonBounceRate:
 		return true
 	case BroadcastPauseReasonComplaintRate:
@@ -2367,6 +2433,7 @@ func (e BroadcastProgressEventType) Valid() bool {
 const (
 	BroadcastReviewKeyApproval         BroadcastReviewKey = "approval"
 	BroadcastReviewKeyAudienceNonempty BroadcastReviewKey = "audience_nonempty"
+	BroadcastReviewKeyAudienceRules    BroadcastReviewKey = "audience_rules"
 	BroadcastReviewKeyBasis            BroadcastReviewKey = "basis"
 	BroadcastReviewKeyClickTracking    BroadcastReviewKey = "click_tracking"
 	BroadcastReviewKeyDailyCap         BroadcastReviewKey = "daily_cap"
@@ -2395,6 +2462,8 @@ func (e BroadcastReviewKey) Valid() bool {
 	case BroadcastReviewKeyApproval:
 		return true
 	case BroadcastReviewKeyAudienceNonempty:
+		return true
+	case BroadcastReviewKeyAudienceRules:
 		return true
 	case BroadcastReviewKeyBasis:
 		return true
@@ -13024,7 +13093,9 @@ type Broadcast struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+	// the rule.
 	PauseReason *BroadcastPauseReason `json:"pause_reason,omitempty"`
 
 	// Preheader The preview text after the subject; the design's own when empty.
@@ -13164,7 +13235,9 @@ type BroadcastActivityDetail struct {
 	// too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-	// `state_detail` says which.
+	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+	// the rule.
 	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
 	Recipients *int64                `json:"recipients,omitempty"`
 	SendAt     *time.Time            `json:"send_at,omitempty"`
@@ -13203,6 +13276,9 @@ type BroadcastAudience struct {
 
 	// Locales Keep only contacts whose language is one of these (`tr` also matches `tr-TR`); empty keeps every language.
 	Locales []LanguageTag `json:"locales"`
+
+	// Rules Every rule must match, beside the conditions.
+	Rules []BroadcastAudienceRule `json:"rules"`
 }
 
 // BroadcastAudienceCount For a triggered e-mail, `recipients` is `backfill` plus the contacts waiting now, and the
@@ -13222,7 +13298,7 @@ type BroadcastAudienceCount struct {
 
 	// Excluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 	// the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-	// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+	// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 	// match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 	Excluded BroadcastAudienceExcluded `json:"excluded"`
 
@@ -13233,7 +13309,7 @@ type BroadcastAudienceCount struct {
 
 // BroadcastAudienceExcluded Contacts of the lists who would not get the mail: only `unsubscribed` or only `pending` on
 // the lists, `suppressed` (the address bounced or complained), `opted_out` (objected to all
-// mail from the workspace), `blocked` contacts, `filtered` (a condition or language does not
+// mail from the workspace), `blocked` contacts, `filtered` (a condition, rule or language does not
 // match) and `duplicate` (subscriptions beyond the one mail a contact gets).
 type BroadcastAudienceExcluded struct {
 	Blocked      int64 `json:"blocked"`
@@ -13252,7 +13328,40 @@ type BroadcastAudienceInput struct {
 	// ListIds Lists of the broadcast's inbox; a status page's list (`kind` `status`) is refused with `400 validation_failed`.
 	ListIds []uuid.UUID    `json:"list_ids"`
 	Locales *[]LanguageTag `json:"locales,omitempty"`
+
+	// Rules Every rule must match, beside the conditions; none when absent.
+	Rules *[]BroadcastAudienceRule `json:"rules,omitempty"`
 }
+
+// BroadcastAudienceRule defines model for BroadcastAudienceRule.
+type BroadcastAudienceRule struct {
+	// BroadcastId `clicked` only: a broadcast or triggered e-mail of the same inbox that was sent with click
+	// tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
+	BroadcastId *uuid.UUID `json:"broadcast_id,omitempty"`
+
+	// Op `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+	// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+	// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+	// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+	Op BroadcastAudienceRuleOp `json:"op"`
+
+	// Type `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+	// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+	Type BroadcastAudienceRuleType `json:"type"`
+
+	// Value `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650.
+	Value *string `json:"value,omitempty"`
+}
+
+// BroadcastAudienceRuleOp `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
+// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
+// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
+// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+type BroadcastAudienceRuleOp string
+
+// BroadcastAudienceRuleType `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
+// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+type BroadcastAudienceRuleType string
 
 // BroadcastBasis Why the person may get the mail, chosen when the triggered e-mail is created and fixed after
 // the draft. `marketing`: only contacts subscribed to one of `audience.list_ids` (1 to 10) at
@@ -13297,6 +13406,14 @@ type BroadcastCondition struct {
 	// ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 	// `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 	// without the attribute matches only `neq` and `not_exists`.
+	//
+	// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+	// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+	// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+	// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+	// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+	// Today is the day the audience is taken, for a count the day it is asked for and for a
+	// triggered e-mail the day the contact's mail is due.
 	Op     BroadcastConditionOp `json:"op"`
 	Value  *string              `json:"value,omitempty"`
 	Values *[]string            `json:"values,omitempty"`
@@ -13306,6 +13423,14 @@ type BroadcastCondition struct {
 // ignoring case) and `gt`, `lt` (as numbers when both sides are numbers, else as text) with
 // `value`; `in` with any of `values`; `exists` and `not_exists` with nothing. A contact
 // without the attribute matches only `neq` and `not_exists`.
+//
+// `before` and `after` (`value` a date, `YYYY-MM-DD`, itself not included) and `in_last_days`
+// and `not_in_last_days` (`value` a number of days, 1 to 3650) read the attribute as a date:
+// text that is `YYYY-MM-DD` or an RFC 3339 time, whose day is taken in the broadcast's
+// `timezone`. Anything else matches none of the four. `in_last_days` keeps today and the
+// given number of days before it; `not_in_last_days` keeps every other date, later ones too.
+// Today is the day the audience is taken, for a count the day it is asked for and for a
+// triggered e-mail the day the contact's mail is due.
 type BroadcastConditionOp string
 
 // BroadcastCounts `recipients` is the audience taken when sending started; `queued` the mails still to go
@@ -13338,7 +13463,7 @@ type BroadcastCounts struct {
 	//
 	// A triggered e-mail adds the contacts it decided not to mail at their due time:
 	// `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-	// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+	// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 	// days before it could be processed), `removed` (taken off the waiting list), `stopped`
 	// (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 	// count both enrollments and deliveries.
@@ -13614,7 +13739,9 @@ type BroadcastPage struct {
 // too many mails in a row (`state_detail` has its answer). `workspace_suspended`: the
 // workspace was suspended from sending. `operator`: the server's operator paused it.
 // `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
-// `state_detail` says which.
+// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
+// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
+// the rule.
 type BroadcastPauseReason string
 
 // BroadcastProblem defines model for BroadcastProblem.
@@ -13866,7 +13993,10 @@ type BroadcastReviewItem struct {
 	// Detail What is wrong or what to know, in English.
 	Detail *string `json:"detail,omitempty"`
 
-	// Key `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+	// Key `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+	// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+	// are no longer kept.
+	// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 	// a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -13884,7 +14014,10 @@ type BroadcastReviewItem struct {
 	Status BroadcastReviewStatus `json:"status"`
 }
 
-// BroadcastReviewKey `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
+// BroadcastReviewKey `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
+// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
+// are no longer kept.
+// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 // listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 // Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
 // a valid trigger), `basis` (`marketing`: `ok`, or `blocking` without lists; `service`: a
@@ -14065,7 +14198,7 @@ type BroadcastSkipReason string
 //
 // A triggered e-mail adds the contacts it decided not to mail at their due time:
 // `no_address` (no e-mail address), `blocked`, `not_subscribed` (marketing: on none of the
-// lists), `not_matching` (a condition or language does not match), `late` (due more than 7
+// lists), `not_matching` (a condition, rule or language does not match), `late` (due more than 7
 // days before it could be processed), `removed` (taken off the waiting list), `stopped`
 // (service: the person stopped the inbox's mail like this). Its `suppressed` and `opted_out`
 // count both enrollments and deliveries.

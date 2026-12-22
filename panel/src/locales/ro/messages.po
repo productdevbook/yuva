@@ -2646,6 +2646,10 @@ msgstr "O idee din foaia de parcurs a trecut la altă etapă"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Un rând a cărui adresă aparține unei persoane deja cunoscute se adaugă la acea persoană; numele și limba ei se completează dacă sunt goale. O adresă pe care nu o are încă nimeni devine o persoană nouă și apare la Persoane."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "O regulă despre clicuri folosește un mesaj în masă anterior care a fost șters sau s-a încheiat acum mai bine de 400 de zile, așa că nu se mai știe cine a dat clic în el."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "O regulă o trimite, dar o cheie API sau un agent a salvat textul ultimul; este reținută până când un proprietar sau administrator o salvează."
@@ -2902,6 +2906,10 @@ msgstr "Activitate"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Activitate într-o conversație pe care o urmăresc"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Reguli de activitate"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "Adresă IP"
 msgid "is"
 msgstr "este"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "este după"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "este una dintre"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "este înainte de"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "este în ultimele … zile"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "nu este niciuna dintre"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "nu este"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "nu este în ultimele … zile"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "S-a pus singur pe pauză: 0,3% sau mai mulți dintre destinatari au rapo
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "S-a pus singur pe pauză: 5% sau mai multe dintre e-mailurile trimise au fost respinse. Verifică lista pentru adrese vechi sau greșite înainte să reiei."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "S-a pus singur pe pauză. O regulă despre clicuri folosește un mesaj în masă anterior care a fost șters sau s-a încheiat acum mai bine de 400 de zile, așa că nu se mai știe cine a dat clic în el."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

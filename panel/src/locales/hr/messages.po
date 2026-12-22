@@ -2646,6 +2646,10 @@ msgstr "Ideja s plana razvoja prešla je u drugu fazu"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Redak čija adresa pripada već poznatoj osobi dodaje se toj osobi; njeno ime i jezik popunjavaju se ako su prazni. Adresa koju još nitko nema postaje nova osoba i pojavljuje se pod Osobe."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Pravilo o klikovima koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, pa se više ne zna tko je u njoj kliknuo."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Pravilo ga šalje, ali tekst je zadnji spremio API ključ ili agent; zadržan je dok ga vlasnik ili administrator ne spremi."
@@ -2902,6 +2906,10 @@ msgstr "Aktivnost"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Aktivnost u razgovoru koji pratim"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Pravila aktivnosti"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP adresa"
 msgid "is"
 msgstr "je"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "je nakon"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "je jedno od"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "je prije"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "je u posljednjih … dana"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "nije nijedno od"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "nije"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "nije u posljednjih … dana"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Samo se pauziralo: 0,3 % ili više primatelja prijavilo je poruku kao ne
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Samo se pauziralo: 5 % ili više poslanih poruka je vraćeno. Prije nastavka provjerite ima li na popisu starih ili pogrešno upisanih adresa."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Samo se pauziralo. Pravilo o klikovima koristi raniju masovnu poruku koja je izbrisana ili je završila prije više od 400 dana, pa se više ne zna tko je u njoj kliknuo."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

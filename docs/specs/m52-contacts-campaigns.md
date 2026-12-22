@@ -207,11 +207,14 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 - [Exists] `BroadcastAudience` is `list_ids`, up to 10 attribute `conditions`, `locales`; matching is the SQL
   function `broadcast_audience_matches`, shared with triggered e-mails.
-- [New] `BroadcastConditionOp` gains `before`, `after` (`value` `YYYY-MM-DD`), `in_last_days`, `not_in_last_days`
+- [Exists] `BroadcastConditionOp` gains `before`, `after` (`value` `YYYY-MM-DD`), `in_last_days`, `not_in_last_days`
   (`value` 1-3650). They read the attribute as a date (`YYYY-MM-DD` or RFC 3339); a missing or unreadable value
   matches none of them. A bad value: `400 validation_failed`, "<field>: <op> needs a date as YYYY-MM-DD" or
   "<field>: <op> needs a number of days from 1 to 3650".
-- [New] `BroadcastAudience.rules`: up to 10, all must match, beside `conditions`. A separate array, so
+  - As built: `before` and `after` leave out the named day. `in_last_days` N keeps today and the N days before it,
+    `not_in_last_days` every other readable date, later ones too. An `attribute_changed` trigger takes these ops as well,
+    checked at the write only. The new function is `broadcast_audience_matches_at`.
+- [Exists, but for type `tag`: Y-348] `BroadcastAudience.rules`: up to 10, all must match, beside `conditions`. A separate array, so
   `BroadcastCondition.attribute` stays required for current clients.
   - `{type: first_seen|last_active, op: before|after|in_last_days|not_in_last_days, value}`: `contacts.created_at`
     and `contacts.last_active_at` (null counts as `created_at`, as the list's sort).
@@ -220,15 +223,22 @@ Tags: [New], [Change] (with the reason), [Exists].
   - `{type: tag, op: has|has_not, tag_ids (1-10)}`: `has` any of them, `has_not` none.
   Days are whole days in the broadcast's time zone, measured when the audience is taken (a preview: now; a
   triggered e-mail: the contact's due time).
-- [New] Errors on write: `400 validation_failed` "audience.rules holds at most 10 rules", "audience.rules: type
+  - As built: `not_clicked` needs `sent_at`. An audience taken across midnight keeps the day of its first page. Activity
+    after a late processed due time still counts as within the last days.
+- [Exists, but for tags] Errors on write: `400 validation_failed` "audience.rules holds at most 10 rules", "audience.rules: type
   must be first_seen, last_active, clicked or tag", "audience.rules: <type> does not take <op>";
   `400 click_rule_invalid` "a click rule needs a broadcast of this inbox that was sent with click tracking"
   (unknown, foreign, other inbox, draft, scheduled, no tracking); unknown tag as in section 5.
-- [New] Review key `audience_rules`, `blocking` when a rule's broadcast was deleted, its tag deleted, or its
-  broadcast started more than 400 days ago (deliveries are purged then, so the rule would silently match
+  - As built: until Y-348 the type message is "audience.rules: type must be first_seen, last_active or clicked".
+- [Exists, but for tags] Review key `audience_rules`, `blocking` when a rule's broadcast was deleted, its tag deleted, or
+  its broadcast finished more than 400 days ago (deliveries are purged then, so the rule would silently match
   nobody). Scheduling and resuming answer the usual review refusal; a send already scheduled when the source
   disappears pauses with `state_detail` naming the rule, never sends to a wider audience.
-- [New] Counts: rule misses add to the existing `excluded.filtered` and triggered `not_matching`. Consent,
+  - As built: finished, not started, since deliveries are purged by finish and a send may take a year. The item is
+    listed only when the audience has rules. The pause has its own `pause_reason` `audience_rules`; a live triggered
+    e-mail pauses the same way and its contacts keep waiting. A one-off's audience cannot change while paused, so the
+    refusal says to cancel, duplicate and change the rule in the copy.
+- [Exists] Counts: rule misses add to the existing `excluded.filtered` and triggered `not_matching`. Consent,
   suppression, opt-out and blocked checks are unchanged. SQL function `broadcast_rules_match`; indexes on
   `broadcast_deliveries (workspace_id, broadcast_id, contact_id)` [Exists].
 - [New] Saved audiences: `GET/POST /v1/broadcast-audiences?inbox_id=`, `GET/PATCH/DELETE .../{id}`:
@@ -238,7 +248,8 @@ Tags: [New], [Change] (with the reason), [Exists].
   `409 audience_taken` "another saved audience of this inbox has this name"; `404` "no such audience".
   Validated as a broadcast's audience. Picking one copies it into the draft; editing or deleting it later changes
   no broadcast. Table `broadcast_audiences`, FK to inbox, cascade. No events. MCP `list_broadcast_audiences`;
-  `create_broadcast` and `update_broadcast` accept `rules`.
+  `create_broadcast` and `update_broadcast` accept `rules` [Exists].
+  - As built: the first tool is named `create_broadcast_draft`; `create_triggered_email` takes `rules` too.
 - [New] Panel, audience fields: condition ops for dates with a date or "days" input; "Activity" rows (First seen,
   Last active, Clicked a broadcast, Tag) with pickers; the broadcast picker lists sent broadcasts of the inbox
   with click tracking (empty state says why none); "Use a saved audience" and "Save this audience"; the review
@@ -255,8 +266,7 @@ Tags: [New], [Change] (with the reason), [Exists].
   `utm_campaign` is derived from the new name unless the source's was set by hand. Name: `name`, else
   "<source> (copy)" cut to 200.
   - As built: "set by hand" means it differs from the campaign the source's current name gives, as nothing records
-    who set it; a source renamed after creation therefore keeps its campaign in the copy. `rules` are
-    copied once Y-347 adds them to the stored audience.
+    who set it; a source renamed after creation therefore keeps its campaign in the copy.
 - [Exists] Design: the copy gets its own new design made from the source's frozen document, else from its design;
   neither: none. So editing the new newsletter changes no other draft.
 - [Change] A paused triggered e-mail gives its design as saved, not the frozen document. Reason: its design and

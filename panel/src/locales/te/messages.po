@@ -2646,6 +2646,10 @@ msgstr "రోడ్‌మ్యాప్‌లోని ఒక ఆలోచన 
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "తెలిసిన వ్యక్తికి చెందిన చిరునామా ఉన్న అడ్డు వరుస ఆ వ్యక్తికి జోడించబడుతుంది; వారి పేరు మరియు భాష ఖాళీగా ఉంటే నింపబడతాయి. ఇంకా ఎవరికీ లేని చిరునామా కొత్త వ్యక్తి అవుతుంది మరియు వ్యక్తులు కింద కనిపిస్తుంది."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "క్లిక్‌ల గురించిన ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను ఉపయోగిస్తోంది, కాబట్టి అందులో ఎవరు క్లిక్ చేశారో ఇక తెలియదు."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ఒక నియమం పంపుతుంది, కానీ API కీ లేదా ఏజెంట్ దాని టెక్స్ట్‌ను చివరగా సేవ్ చేశారు; యజమాని లేదా అడ్మిన్ సేవ్ చేసే వరకు అది నిలిపివేయబడుతుంది."
@@ -2902,6 +2906,10 @@ msgstr "కార్యకలాపం"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "నేను అనుసరిస్తున్న సంభాషణలో కార్యకలాపం"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "కార్యాచరణ నియమాలు"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP చిరునామా"
 msgid "is"
 msgstr "ఇది"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "దీని తర్వాత"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "వీటిలో ఒకటి"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "దీనికి ముందు"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "గత … రోజుల్లో ఉంది"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "వీటిలో ఏదీ కాదు"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "కాదు"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "గత … రోజుల్లో లేదు"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "తనంతట తానే పాజ్ అయింది: గ్ర�
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "తనంతట తానే పాజ్ అయింది: పంపిన మెయిల్‌లలో 5% లేదా అంతకంటే ఎక్కువ బౌన్స్ అయ్యాయి. కొనసాగించే ముందు, లిస్ట్‌లో పాత లేదా తప్పుగా టైప్ చేసిన చిరునామాలను తనిఖీ చేయండి."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "తనంతట తానే పాజ్ అయింది. క్లిక్‌ల గురించిన ఒక నియమం, తొలగించబడిన లేదా 400 రోజుల కంటే ముందే ముగిసిన మునుపటి బ్రాడ్‌కాస్ట్‌ను ఉపయోగిస్తోంది, కాబట్టి అందులో ఎవరు క్లిక్ చేశారో ఇక తెలియదు."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

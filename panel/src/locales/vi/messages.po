@@ -2646,6 +2646,10 @@ msgstr "Một ý tưởng trong lộ trình đã chuyển sang giai đoạn khá
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Dòng có địa chỉ thuộc người đã biết sẽ được thêm vào người đó; tên và ngôn ngữ của họ được điền nếu còn trống. Địa chỉ chưa ai có sẽ thành người mới và hiện trong Mọi người."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Một quy tắc về lượt nhấp dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, nên không còn biết ai đã nhấp trong đó."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Một quy tắc gửi nó, nhưng khóa API hoặc nhân viên hỗ trợ đã lưu nội dung gần nhất; nó bị giữ lại cho đến khi chủ sở hữu hoặc quản trị viên lưu."
@@ -2902,6 +2906,10 @@ msgstr "Hoạt động"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Hoạt động trong cuộc trò chuyện tôi theo dõi"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Quy tắc hoạt động"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "Địa chỉ IP"
 msgid "is"
 msgstr "là"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "sau"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "là một trong"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "trước"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "không phải một trong"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "không phải"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "không trong … ngày qua"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Tự tạm dừng: từ 0,3% người nhận trở lên đã báo thư l
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Tự tạm dừng: từ 5% thư đã gửi trở lên bị trả lại. Hãy kiểm tra danh sách xem có địa chỉ cũ hoặc gõ sai không trước khi tiếp tục."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Tự tạm dừng. Một quy tắc về lượt nhấp dùng một thư hàng loạt trước đó đã bị xóa hoặc đã xong hơn 400 ngày trước, nên không còn biết ai đã nhấp trong đó."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

@@ -2646,6 +2646,10 @@ msgstr "Tiekartan idea siirtyi toiseen vaiheeseen"
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "Rivi, jonka osoite kuuluu jo tunnetulle henkilölle, lisätään kyseiselle henkilölle; hänen nimensä ja kielensä täytetään, jos ne ovat tyhjiä. Osoite, jota kellään ei vielä ole, muuttuu uudeksi henkilöksi ja näkyy kohdassa Henkilöt."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Napsautuksia koskeva sääntö käyttää aiempaa joukkolähetystä, joka on poistettu tai päättyi yli 400 päivää sitten, joten ei enää tiedetä, kuka siinä napsautti."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "Sääntö lähettää sen, mutta API-avain tai agentti tallensi sen tekstin viimeksi; se pidätetään, kunnes omistaja tai ylläpitäjä tallentaa sen."
@@ -2902,6 +2906,10 @@ msgstr "Toiminta"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "Toimintaa keskustelussa, jota seuraan"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "Toimintasäännöt"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP-osoite"
 msgid "is"
 msgstr "on"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "on jälkeen"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "on jokin näistä"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "on ennen"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "on viimeisten … päivän aikana"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "ei ole mikään näistä"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "ei ole"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ei ole viimeisten … päivän aikana"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "Keskeytti itsensä: vähintään 0,3 % vastaanottajista ilmoitti viestin
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "Keskeytti itsensä: vähintään 5 % lähetetyistä viesteistä palautui. Tarkista lista vanhojen tai väärin kirjoitettujen osoitteiden varalta, ennen kuin jatkat."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "Keskeytti itsensä. Napsautuksia koskeva sääntö käyttää aiempaa joukkolähetystä, joka on poistettu tai päättyi yli 400 päivää sitten, joten ei enää tiedetä, kuka siinä napsautti."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

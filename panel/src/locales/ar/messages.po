@@ -2646,6 +2646,10 @@ msgstr "انتقلت فكرة في خريطة الطريق إلى مرحلة أ�
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "يُضاف الصف الذي ينتمي عنوانه إلى شخص معروف إلى ذلك الشخص؛ ويُملأ اسمه ولغته إن كانا فارغين. أما العنوان الذي لا يملكه أحد بعد فيصبح شخصًا جديدًا ويظهر ضمن الأشخاص."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "تعتمد قاعدة عن النقرات على رسالة جماعية سابقة حُذفت أو انتهت قبل أكثر من 400 يوم، فلم يعد معروفًا من نقر فيها."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "تُرسله قاعدة، لكن مفتاح API أو وكيلًا حفظ نصه آخر مرة؛ ويُحتجز حتى يحفظه مالك أو مشرف."
@@ -2902,6 +2906,10 @@ msgstr "النشاط"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "نشاط في محادثة أتابعها"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "قواعد النشاط"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "عنوان IP"
 msgid "is"
 msgstr "يساوي"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "بعد"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "هو أحد"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "قبل"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "خلال آخر … يومًا"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "ليس أيًّا من"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "لا يساوي"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "ليس خلال آخر … يومًا"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "أُوقف تلقائيًا: أبلغ 0.3% أو أكثر من المست
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "أُوقف تلقائيًا: ارتدّت 5% أو أكثر من الرسائل المرسلة. افحص القائمة بحثًا عن عناوين قديمة أو مكتوبة خطأً قبل الاستئناف."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "أُوقف تلقائيًا. تعتمد قاعدة عن النقرات على رسالة جماعية سابقة حُذفت أو انتهت قبل أكثر من 400 يوم، فلم يعد معروفًا من نقر فيها."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

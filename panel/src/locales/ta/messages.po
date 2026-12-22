@@ -2646,6 +2646,10 @@ msgstr "சாலை வரைபடத்தின் ஒரு யோசனை
 msgid "A row whose address belongs to a person already known is added to that person; their name and language are filled in when empty. An address nobody has yet becomes a new person and appears under People."
 msgstr "முகவரி ஏற்கனவே அறிந்த நபருடையதாக இருந்தால் அந்த வரிசை அந்த நபருடன் சேர்க்கப்படும்; அவர் பெயரும் மொழியும் காலியாக இருந்தால் நிரப்பப்படும். இதுவரை யாருக்கும் இல்லாத முகவரி புதிய நபராகி நபர்கள் பகுதியில் தோன்றும்."
 
+#: src/features/broadcasts/reviewText.ts
+msgid "A rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "கிளிக்குகள் பற்றிய ஒரு விதி, நீக்கப்பட்ட அல்லது 400 நாட்களுக்கு முன்பே முடிந்த முந்தைய ஒளிபரப்பைப் பயன்படுத்துகிறது, எனவே அதில் யார் கிளிக் செய்தார்கள் என்பது இனி தெரியாது."
+
 #: src/features/settings/inbox/SavedRepliesPage.tsx
 msgid "A rule sends it, but an API key or an agent saved its text last; it is held until an owner or admin saves it."
 msgstr "ஒரு விதி அனுப்புகிறது, ஆனால் API விசை அல்லது முகவர் அதன் உரையை இறுதியாகச் சேமித்தது; உரிமையாளர் அல்லது நிர்வாகி சேமிக்கும் வரை அது நிறுத்தி வைக்கப்படும்."
@@ -2902,6 +2906,10 @@ msgstr "செயல்பாடு"
 #: src/features/settings/you/events.ts
 msgid "Activity in a conversation I follow"
 msgstr "நான் பின்தொடரும் உரையாடலில் செயல்பாடு"
+
+#: src/features/broadcasts/reviewText.ts
+msgid "Activity rules"
+msgstr "செயல்பாட்டு விதிகள்"
 
 #: src/components/ListCard.tsx
 #: src/features/conversation/composer/Recipients.tsx
@@ -10769,9 +10777,21 @@ msgstr "IP முகவரி"
 msgid "is"
 msgstr "இது"
 
+#: src/features/broadcasts/audience.ts
+msgid "is after"
+msgstr "இதற்குப் பிறகு"
+
 #: src/features/settings/rules/text.ts
 msgid "is any of"
 msgstr "இவற்றில் ஒன்று"
+
+#: src/features/broadcasts/audience.ts
+msgid "is before"
+msgstr "இதற்கு முன்"
+
+#: src/features/broadcasts/audience.ts
+msgid "is in the last … days"
+msgstr "கடந்த … நாட்களுக்குள்"
 
 #: src/features/broadcasts/audience.ts
 msgid "is less than"
@@ -10789,6 +10809,10 @@ msgstr "இவற்றில் எதுவும் இல்லை"
 #: src/features/settings/rules/text.ts
 msgid "is not"
 msgstr "இது அல்ல"
+
+#: src/features/broadcasts/audience.ts
+msgid "is not in the last … days"
+msgstr "கடந்த … நாட்களுக்குள் இல்லை"
 
 #: src/features/broadcasts/audience.ts
 #: src/features/settings/rules/text.ts
@@ -16079,6 +16103,10 @@ msgstr "தானாக இடைநிறுத்தப்பட்டது: 
 #: src/lib/enums.ts
 msgid "Paused on its own: 5% or more of the mails sent bounced. Check the list for old or mistyped addresses before you resume."
 msgstr "தானாக இடைநிறுத்தப்பட்டது: அனுப்பிய அஞ்சல்களில் 5% அல்லது அதற்கு மேல் திரும்பின. தொடரும் முன், பட்டியலில் பழைய அல்லது தவறாகத் தட்டச்சு செய்த முகவரிகளைச் சரிபாருங்கள்."
+
+#: src/lib/enums.ts
+msgid "Paused on its own: a rule about clicks uses an earlier broadcast that was deleted or finished more than 400 days ago, so nobody knows anymore who clicked in it."
+msgstr "தானாக இடைநிறுத்தப்பட்டது. கிளிக்குகள் பற்றிய ஒரு விதி, நீக்கப்பட்ட அல்லது 400 நாட்களுக்கு முன்பே முடிந்த முந்தைய ஒளிபரப்பைப் பயன்படுத்துகிறது, எனவே அதில் யார் கிளிக் செய்தார்கள் என்பது இனி தெரியாது."
 
 #: src/lib/enums.ts
 msgid "Paused on its own: the SMTP server refused the account, its encryption or too many mails in a row. Check the channel's broadcast account, then resume."

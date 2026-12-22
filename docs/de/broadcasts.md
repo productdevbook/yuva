@@ -58,6 +58,12 @@ Auf Wunsch schränken Sie ein:
   enthält (ohne Beachtung der Groß-/Kleinschreibung), ist größer als, ist kleiner als, ist eines von,
   ist gesetzt, ist nicht gesetzt. Ein Kontakt ohne das Attribut passt nur zu „ist nicht“ und „ist nicht
   gesetzt“.
+- **Datumsbedingungen**, über die API, lesen ein Attribut als Datum: `before` und `after` mit einem Tag als
+  `YYYY-MM-DD` (der Tag selbst zählt nicht mit), `in_last_days` und `not_in_last_days` mit 1 bis 3650 Tagen. Das
+  Attribut ist Text wie `2026-10-04` oder eine Zeit wie `2026-10-04T09:30:00Z`; ein Kontakt ohne das Attribut oder mit
+  etwas anderem darin passt zu keiner der vier.
+- **Aktivitätsregeln** (`audience.rules`, bis zu 10; alle müssen passen), über die API, siehe
+  [unten](#aktivitätsregeln).
 - **Sprachen** (bis zu 20) behalten nur Kontakte, deren Sprache eine davon ist; `tr` behält auch
   `tr-TR`. Leer behält alle.
 
@@ -71,8 +77,38 @@ anderen nichts bekommen:
 | Bounced or reported as spam | Die Adresse ist gesperrt. |
 | Objected to all mail | Die Person hat allen Mails Ihres Workspaces widersprochen. |
 | Blocked contacts | Sie haben den Kontakt blockiert. |
-| Left out by a condition or language | Eine Bedingung oder Sprache passt nicht. |
+| Left out by a condition or language | Eine Bedingung, Regel oder Sprache passt nicht. |
 | On several lists, one mail each | Die überzähligen Abonnements. |
+
+#### Aktivitätsregeln
+
+```json
+"audience": {
+  "list_ids": ["LIST-ID"],
+  "rules": [
+    { "type": "last_active", "op": "not_in_last_days", "value": "90" },
+    { "type": "clicked", "op": "not_clicked", "broadcast_id": "BROADCAST-ID" }
+  ]
+}
+```
+
+| `type` | `op` | Behält |
+|---|---|---|
+| `first_seen` | `before`, `after`, `in_last_days`, `not_in_last_days` | Nach dem Tag, an dem der Kontakt angelegt wurde. |
+| `last_active` | Dieselben. | Nach dem Tag, an dem der Kontakt zuletzt schrieb oder gesehen wurde; wurde er es nie, nach dem Tag der Anlage. |
+| `clicked` | `clicked` | Wer in der Mail dieses Broadcasts einen Link geklickt hat. |
+| `clicked` | `not_clicked` | Wem dieser Broadcast gesendet wurde und wer nichts geklickt hat. Wem er nicht gesendet wurde, fällt heraus. |
+
+Tage sind ganze Tage in der Zeitzone des Broadcasts. `in_last_days` mit 7 behält heute und die 7 Tage davor;
+`not_in_last_days` behält jedes andere Datum, auch spätere. Heute ist der Tag, an dem die Zielgruppe ermittelt wird:
+der Tag, an dem der Broadcast startet, nicht der, an dem Sie ihn schrieben, und bei einer
+[ausgelösten E-Mail](#8-ausgelöste-e-mails) der Tag, an dem die Mail des Kontakts fällig ist.
+
+Eine `clicked`-Regel nennt einen Broadcast oder eine ausgelöste E-Mail desselben Posteingangs, gesendet mit
+[Klick-Tracking](#klick-tracking), sonst `400 click_rule_invalid`. Yuva verfolgt keine Öffnungen, deshalb gibt es dafür
+keine Regel. Wer geklickt hat, ist 400 Tage nach dem Ende jenes Broadcasts bekannt. Ist er älter oder gelöscht, hält die
+Prüfung Sie auf, und ein schon geplanter Broadcast pausiert beim Start: Er geht nie an mehr Personen, als Sie gewählt
+haben.
 
 ### Der Inhalt
 
@@ -142,6 +178,7 @@ den Versand; Warnungen nicht.
 | Permission to send | Broadcasts sind auf dem Server aus, der Workspace wartet auf [Freigabe](#freigabe-auf-gehosteten-servern) oder ist gesperrt. |
 | Design | Keines gewählt, oder es ergibt mehr als 500 KB HTML. |
 | Recipients | Keine Liste gewählt, oder niemand bekäme die Mail. |
+| Activity rules | Erscheint, wenn die Zielgruppe [Regeln](#aktivitätsregeln) hat. Der Broadcast, den eine `clicked`-Regel nennt, wurde gelöscht oder endete vor mehr als 400 Tagen. |
 | Merge fields | Ein Feld ohne Fallback wäre bei jemandem leer. |
 | Mail size | Über 102 KB HTML, wo Gmail die Mail abschneidet (samt Fußzeile und Abmeldelink). Ab 90 KB eine Warnung. |
 | Image descriptions | Warnung: einem Bild fehlt der Alternativtext. |
@@ -267,9 +304,14 @@ Ein Broadcast pausiert von selbst, mit dem Grund auf der Seite, wenn:
 | Absenderfehler | Der SMTP-Server lehnt das Konto oder sein TLS ab, lehnt 20 Mails hintereinander ab oder ist 30 Minuten nicht erreichbar. Seine Antwort wird angezeigt. |
 | Workspace gesperrt | Siehe unten. |
 | Amazon-SES-Tenant | Amazon SES hat den [Tenant](email.md#amazon-ses-tenants) des Posteingangs pausiert, oder der Kanal hat seine Tenant-Isolation verloren. Die Seite sagt, was von beidem. Andere Posteingänge senden weiter. |
+| Aktivitätsregeln | Der Broadcast, den eine `clicked`-[Regel](#aktivitätsregeln) nennt, wurde gelöscht oder endete vor mehr als 400 Tagen, bevor die Zielgruppe ganz ermittelt war. Die Seite sagt, welche Regel. |
 | Mitglied, Operator | Jemand hat pausiert. |
 
 Beheben Sie die Ursache und setzen Sie dann fort. Nach dem Fortsetzen zählen die Raten ab diesem
+
+Einen Broadcast fortzusetzen, der wegen seiner Aktivitätsregeln pausiert, wird mit `409 review_failed` abgelehnt: Seine
+Zielgruppe lässt sich nicht mehr ändern. Brechen Sie ihn ab, duplizieren Sie ihn und ändern Sie die Regel in der Kopie.
+Bei einer ausgelösten E-Mail ändern Sie die Regel, solange sie pausiert, und setzen dann fort.
 
 Fortsetzen wird mit `409 ses_tenant_blocked` abgelehnt, solange der Tenant pausiert ist; der Operator des Servers hebt die Pause auf.
 Moment.
@@ -487,7 +529,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
   Öffnung. Ausgelöste E-Mails werden vor den einmaligen Broadcasts desselben Kanals versendet.
 - **Versandzeiten.** `timezone` und `send_window` funktionieren wie bei [Broadcasts](#versandtempo) und lassen sich
   ändern, während die E-Mail läuft.
-- **Zielgruppe.** Bedingungen und Sprachen (bis zu 10 und 20) werden zur Fälligkeit des Kontakts geprüft, nicht bei
+- **Zielgruppe.** Bedingungen, [Aktivitätsregeln](#aktivitätsregeln) und Sprachen (bis zu 10, 10 und 20) werden zur Fälligkeit des Kontakts geprüft, nicht bei
   der Erkennung. Wer nicht mehr passt, wird übersprungen.
 
 ### Ereignisse
@@ -496,7 +538,7 @@ curl -X POST https://support.example.com/v1/broadcasts \
 |---|---|---|
 | `contact_identified` | Nichts. | Der Kontakt im Posteingang seine erste externe ID erhält. |
 | `subscribed` | `trigger.list_id`: eine Liste des Posteingangs (nicht die einer Statusseite). | Ein Abo dieser Liste bestätigt wird. Der Auslösezeitpunkt ist der Moment der Bestätigung; beim Double-Opt-in zählt es, wenn die Person bestätigt, nicht solange es aussteht. Durch einen Import entstandene Abos lösen es nie aus. |
-| `attribute_changed` | `trigger.condition`: eine [Broadcast-Bedingung](#2-den-broadcast-schreiben). | Ein Schreibvorgang den Kontakt eine Bedingung erfüllen lässt, die er vorher nicht erfüllte; ein neuer Kontakt, der passt, zählt. Schreibvorgänge: ein Identitäts-Token, `POST` und `PATCH /v1/contacts` und ein Abo, das seinen Kontakt anlegt. |
+| `attribute_changed` | `trigger.condition`: eine [Broadcast-Bedingung](#2-den-broadcast-schreiben). | Ein Schreibvorgang den Kontakt eine Bedingung erfüllen lässt, die er vorher nicht erfüllte; ein neuer Kontakt, der passt, zählt. Schreibvorgänge: ein Identitäts-Token, `POST` und `PATCH /v1/contacts` und ein Abo, das seinen Kontakt anlegt. Auch eine Datumsbedingung wie `in_last_days` wird bei diesem Schreibvorgang geprüft; dass ein Tag vergeht, löst nichts aus. |
 
 ```json
 { "event": "subscribed", "list_id": "LIST-ID", "delay_minutes": 60, "basis": "marketing" }
@@ -554,7 +596,7 @@ Zusammenführungen lösen nie aus.
 
 Solange sie **aktiv** ist, können Sie Tempo, Zeitzone, Versandzeiten, die Verzögerung (sie verschiebt die
 Fälligkeit aller Wartenden) und das Klick-Tracking ändern. Solange sie **pausiert** ist, auch Design, Betreffs,
-Vorschautext, Übersetzungen, Bedingungen und Sprachen; das Fortsetzen prüft sie erneut. Ereignis, seine Liste oder Bedingung, Grundlage, Listen
+Vorschautext, Übersetzungen, Bedingungen, Aktivitätsregeln und Sprachen; das Fortsetzen prüft sie erneut. Ereignis, seine Liste oder Bedingung, Grundlage, Listen
 und Kanal ändern sich nach dem Entwurf nie; legen Sie dafür eine neue E-Mail an. Pausieren, Fortsetzen und Stoppen
 brauchen `broadcasts:send`.
 
@@ -575,7 +617,7 @@ heraus: er wird als `removed` übersprungen und nie wieder erfasst. Nur ein wart
 | `opted_out` | Die Person widersprach jeder Mail des Workspace. |
 | `stopped` | `service`: die Person hat solche Mails des Posteingangs gestoppt. |
 | `not_subscribed` | `marketing`: auf keiner ihrer Listen. |
-| `not_matching` | Eine Bedingung oder Sprache passt nicht. |
+| `not_matching` | Eine Bedingung, Aktivitätsregel oder Sprache passt nicht. |
 | `late` | Mehr als 7 Tage vor der Verarbeitung fällig, nach langer Pause oder wegen des Tageslimits. |
 | `removed` | Von der Warteliste genommen. |
 
@@ -725,7 +767,7 @@ Antworten fügen der Zeitleiste der Unterhaltung einen Eintrag `broadcast_reply`
 | Grenze | Wert |
 |---|---|
 | Listen pro Broadcast | 10 |
-| Bedingungen, Sprachen | 10, 20 |
+| Bedingungen, Aktivitätsregeln, Sprachen | 10, 10, 20 |
 | Name, Betreff, Vorschautext | 200, 300, 300 Zeichen |
 | Vorausplanen | 90 Tage |
 | Testversand | 20 pro Stunde und Workspace; je 1 bis 5 Mitglieder |
