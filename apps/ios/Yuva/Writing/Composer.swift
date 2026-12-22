@@ -147,7 +147,9 @@ final class Composer {
         guard !reply.isEmpty else { return }
         let sent = reply
         change { $0.finish() }
-        outbox.add(sent, to: timeline.id, recipient: timeline.contact.displayName, closes: closing, at: time)
+        outbox.add(
+            sent, to: timeline.id, recipient: timeline.contact.displayName, inbox: timeline.conversation?.inboxId, closes: closing, at: time
+        )
     }
 
     /// The customer and the team see it for six seconds, so it is told again while the member writes.

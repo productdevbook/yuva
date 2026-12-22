@@ -22,8 +22,3 @@ struct CannedReply: Decodable, Hashable, Identifiable, Sendable {
         body.replacing(/\{\{\s*([a-z_.]+)\s*\}\}/) { values[String($0.output.1)] ?? String($0.output.0) }
     }
 }
-
-struct MemberSignature: Decodable, Sendable {
-    let inboxId: String
-    let text: String
-}

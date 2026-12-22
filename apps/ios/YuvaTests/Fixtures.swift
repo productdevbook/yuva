@@ -45,11 +45,13 @@ struct Desk {
     let workspace: Workspace
     private let dependencies: Accounts.Dependencies
 
-    init(clock: Session.Clock = TestClock().session) async throws {
+    init(clock: Session.Clock = TestClock().session, members: [String] = ["m1"]) async throws {
         dependencies = .init(transport: yuva, tokens: MemoryStore(), revocations: MemoryStore(), file: file, clock: clock)
         accounts = Accounts(dependencies)
         let yuva = yuva
-        try await accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0) }
+        for member in members {
+            try await accounts.signIn(at: "support.example.com", deviceName: "iPhone") { try await yuva.approve($0, member: member) }
+        }
         let account = accounts.items[0]
         workspace = accounts.workspace(account.id)!
     }
@@ -68,9 +70,11 @@ struct Desk {
 /// Waits for something another task does.
 @MainActor
 func eventually(_ condition: () async -> Bool) async -> Bool {
-    for _ in 0..<400 {
+    // Only a test that fails waits this long, also on a slow machine.
+    let end = ContinuousClock.now + .seconds(60)
+    while .now < end {
         if await condition() { return true }
         try? await Task.sleep(for: .milliseconds(10))
     }
-    return false
+    return await condition()
 }

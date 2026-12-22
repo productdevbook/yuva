@@ -190,6 +190,72 @@ struct TimelineTests {
         await timeline.apply(.inboxAccess(inbox: "i1", granted: false))
         #expect(timeline.state == .gone(mergedInto: nil))
     }
+
+    private nonisolated static let removals = [
+        RealtimeEvent.conversationGone("a", deleted: true), .conversationMoved("a"), .contactDeleted("c1"),
+        .inboxAccess(inbox: "i1", granted: false),
+    ]
+
+    private func showsNothing(_ timeline: Timeline) async -> Bool {
+        let kept = await timeline.workspace.cache.thread("a")
+        return timeline.messages.isEmpty && timeline.conversation == nil && timeline.contact == nil && timeline.earlier == nil && kept == nil
+    }
+
+    @Test(arguments: removals) func whatIsTakenAwayLeavesTheScreenBeforeTheServerIsAsked(event: RealtimeEvent) async throws {
+        let desk = try await Desk()
+        let timeline = await open(desk, messages: [Fixture.message("1", body: "secret")])
+        #expect(await timeline.workspace.cache.thread("a") != nil)
+        await desk.yuva.change { $0.offline = true }
+        await timeline.apply(event)
+        #expect(timeline.state == .failed(.offline))
+        #expect(await showsNothing(timeline))
+        await desk.yuva.change { $0.offline = false }
+        await timeline.apply(.ready(1))
+        #expect(timeline.state == .ready && timeline.messages.map(\.id) == ["1"])
+    }
+
+    @Test(arguments: removals) func anAnswerFromBeforeARemovalIsNotShown(event: RealtimeEvent) async throws {
+        let desk = try await Desk()
+        let timeline = await open(desk, messages: [])
+        let path = "/v1/conversations/a/messages"
+        await desk.answer("GET \(path)", Fixture.page([Fixture.message("2", at: 2, body: "secret")], next: "n"))
+        await timeline.load()
+        let gate = await desk.yuva.hold(path), asked = await desk.yuva.count(path)
+        let load = Task { await timeline.load() }, earlier = Task { await timeline.loadEarlier() }
+        while await desk.yuva.count(path) < asked + 2 { await Task.yield() }
+        await desk.yuva.change { $0.offline = true }
+        await timeline.apply(event)
+        await gate.open()
+        await load.value
+        await earlier.value
+        #expect(timeline.state == .failed(.offline))
+        #expect(await showsNothing(timeline))
+    }
+
+    @Test func gettingTheInboxKeepsTheConversationOnScreen() async throws {
+        let desk = try await Desk()
+        let timeline = await open(desk, messages: [Fixture.message("1")])
+        await desk.yuva.change { $0.offline = true }
+        await timeline.apply(.inboxAccess(inbox: "i1", granted: true))
+        #expect(timeline.state == .ready && timeline.failure == .offline && timeline.messages.count == 1)
+    }
+
+    @Test(arguments: [(#"{"access":"read"}"#, false), (#"{"access":"send"}"#, true), ("null", true)])
+    func onlyWhoMayWriteCanSendEditOrRetry(mailbox: String, isWritable: Bool) async throws {
+        let desk = try await Desk()
+        let timeline = await open(desk, messages: [Fixture.message("1")])
+        #expect(!timeline.isWritable)
+        for path in ["members", "teams", "labels"] { await desk.answer("GET /v1/\(path)", Fixture.page([])) }
+        await desk.answer("GET /v1/inboxes", Fixture.page([#"{"id":"i1","name":"Support","mailbox":\#(mailbox)}"#]))
+        await desk.workspace.loadDirectory()
+        #expect(timeline.isWritable == isWritable)
+        Composer(timeline: timeline).reply = Reply(text: "One")
+        Composer(timeline: timeline).send()
+        #expect(desk.outbox.items.map(desk.workspace.canWrite) == [isWritable])
+        await desk.answer("GET /v1/inboxes", Fixture.page([]))
+        await desk.workspace.loadDirectory()
+        #expect(!timeline.isWritable && desk.outbox.items.map(desk.workspace.canWrite) == [false])
+    }
 }
 
 @MainActor

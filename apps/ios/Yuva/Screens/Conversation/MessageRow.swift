@@ -76,7 +76,7 @@ struct MessageRow: View {
             } else {
                 bubble
             }
-            AttachmentList(attachments: listed, workspace: context.workspace, alignment: isOurs ? .trailing : .leading)
+            AttachmentList(attachments: listed, message: message, timeline: context.timeline, alignment: isOurs ? .trailing : .leading)
             if ends || state != nil { footer }
             if context.composer != nil { actions }
         }

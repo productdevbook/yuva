@@ -36,4 +36,6 @@ struct Account: Codable, Identifiable, Hashable, Sendable {
     }
 
     static func id(server: Server, memberID: String) -> String { "\(server.issuer)#\(memberID)" }
+
+    static func server(of id: String) -> Server { Server(issuer: String(id.prefix { $0 != "#" })) }
 }

@@ -4,13 +4,14 @@ import SwiftUI
 
 struct AttachmentList: View {
     let attachments: [Attachment]
-    let workspace: Workspace
+    let message: Message
+    let timeline: Timeline
     let alignment: HorizontalAlignment
 
     var body: some View {
         if !attachments.isEmpty {
             VStack(alignment: alignment, spacing: 6) {
-                ForEach(attachments) { AttachmentView(attachment: $0, workspace: workspace) }
+                ForEach(attachments) { AttachmentView(attachment: $0, message: message, timeline: timeline) }
             }
         }
     }
@@ -18,7 +19,8 @@ struct AttachmentList: View {
 
 private struct AttachmentView: View {
     let attachment: Attachment
-    let workspace: Workspace
+    let message: Message
+    let timeline: Timeline
 
     @State private var picture: UIImage?
     @State private var isLoading = false
@@ -50,7 +52,7 @@ private struct AttachmentView: View {
         .disabled(isLoading)
         .task {
             guard attachment.isPicture, attachment.size <= Self.largestPicture, picture == nil else { return }
-            guard let data = try? await workspace.data(for: .attachment(attachment.id)) else { return }
+            guard let data = try? await timeline.workspace.data(for: .attachment(attachment.id)) else { return }
             picture = await Self.thumbnail(data)
         }
         .quickLookPreview($preview)
@@ -90,7 +92,7 @@ private struct AttachmentView: View {
         isLoading = true
         $refusal.run {
             defer { isLoading = false }
-            let url = try await workspace.cache.keep(try await workspace.data(for: .attachment(attachment.id)), for: attachment)
+            let url = try await timeline.file(attachment, of: message)
             // A page or a drawing can load or run something when it is shown, so the member decides where it goes.
             if attachment.opensInApp { preview = url } else { shared = SharedFile(url: url) }
         }

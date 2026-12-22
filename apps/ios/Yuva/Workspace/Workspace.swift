@@ -18,6 +18,8 @@ final class Workspace {
     @ObservationIgnored var isOnScreen = true
     /// What the lists showed last, so that a conversation opens with its name.
     @ObservationIgnored var known: [Conversation.ID: Conversation] = [:]
+    /// Signatures the server does not have yet, by inbox.
+    @ObservationIgnored var signatureDrafts: [Inbox.ID: String] = [:]
     @ObservationIgnored let outbox: Outbox
     @ObservationIgnored let cache: ConversationCache
     @ObservationIgnored private let session: Session
@@ -61,6 +63,9 @@ final class Workspace {
         }
     }
 
+    /// What the server says about the person belongs to the list of workspaces too.
+    func show(_ me: Me) { accounts.show(me, of: account.id) }
+
     // MARK: Shared between the screens
 
     func loadDirectory() async {
@@ -81,7 +86,9 @@ final class Workspace {
     }
 
     func loadUnreadActivity() async {
-        if let counts = try? await send(.feedCounts, as: FeedCounts.self) { unreadActivity = counts.unread }
+        guard let counts = try? await send(.feedCounts, as: FeedCounts.self) else { return }
+        unreadActivity = counts.unread
+        accounts.setUnread(counts.unread, of: account.id)
     }
 
     /// The names of the other members who have the conversation open.
@@ -92,6 +99,9 @@ final class Workspace {
     func typists(in conversation: String) -> [Typist] {
         (typists[conversation] ?? [:]).keys.sorted { ($0.name ?? "") < ($1.name ?? "") }
     }
+
+    /// Whether the member may still send it. The server decides about one whose inbox is not known.
+    func canWrite(_ item: Outgoing) -> Bool { item.inboxID.map { directory.inbox($0)?.isWritable == true } ?? true }
 
     // MARK: Live events
 

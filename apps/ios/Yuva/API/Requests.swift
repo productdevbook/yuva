@@ -52,6 +52,13 @@ extension APIRequest {
         APIRequest(path: "/v1/realtime", query: id.map { ["last_event_id": String($0)] } ?? [:])
     }
 
+    static func registerDevice(token: String, key: Data, app: String, environment: PushEnvironment) -> APIRequest {
+        json("POST", "/v1/me/devices", [
+            "platform": "ios", "environment": .string(environment.rawValue), "token": .string(token), "app_id": .string(app),
+            "key": .string(key.base64EncodedString()),
+        ])
+    }
+
     // MARK: Changes
 
     static func update(_ id: String, _ fields: [String: JSONValue]) -> APIRequest { json("PATCH", "/v1/conversations/\(id)", fields) }

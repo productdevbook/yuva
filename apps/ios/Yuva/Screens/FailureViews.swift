@@ -77,6 +77,11 @@ extension View {
 }
 
 extension Binding where Value == RefusedChange? {
+    /// What a control shows, and the change it makes when the member picks something else.
+    @MainActor func saving<T: Sendable>(_ value: T, _ change: @escaping @MainActor (T) async throws -> Void) -> Binding<T> {
+        Binding<T>(get: { value }, set: { new in run { try await change(new) } })
+    }
+
     /// Runs a change of the member's and shows why it did not happen.
     @MainActor func run(_ change: @escaping @MainActor () async throws -> Void) {
         Task {
