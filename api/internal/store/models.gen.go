@@ -84,6 +84,7 @@ type AiDocument struct {
 	Pages              *int32
 	Error              *string
 	CostMicros         int64
+	CostLimitMicros    int64
 	ReadID             *uuid.UUID
 	ReviewedAt         *time.Time
 	ReviewedByMemberID *uuid.UUID

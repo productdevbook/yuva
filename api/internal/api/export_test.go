@@ -445,3 +445,9 @@ func (s *Server) HandOver(ctx context.Context, ws, conversation uuid.UUID, reaso
 		return s.handOver(ctx, q, ev, c, oas.AiHandoverReason(reason), language)
 	})
 }
+
+// ReadAIFile is the text found in an uploaded file.
+func ReadAIFile(ctx context.Context, data []byte, name string) (string, error) {
+	f, err := parseAIFile(ctx, data, name)
+	return f.text, err
+}

@@ -12,21 +12,6 @@ import (
 	"uuid"
 )
 
-const addAiDocumentCost = `-- name: AddAiDocumentCost :exec
-UPDATE ai_documents SET cost_micros = cost_micros + $1 WHERE workspace_id = $2 AND id = $3
-`
-
-type AddAiDocumentCostParams struct {
-	Micros      int64
-	WorkspaceID uuid.UUID
-	ID          uuid.UUID
-}
-
-func (q *Queries) AddAiDocumentCost(ctx context.Context, arg AddAiDocumentCostParams) error {
-	_, err := q.db.Exec(ctx, addAiDocumentCost, arg.Micros, arg.WorkspaceID, arg.ID)
-	return err
-}
-
 const addAiDocumentParts = `-- name: AddAiDocumentParts :exec
 INSERT INTO ai_document_parts (workspace_id, inbox_id, document_id, first_page, pages)
 SELECT $1, $2, $3, unnest($4::integer[]), unnest($5::integer[])
@@ -600,30 +585,31 @@ func (q *Queries) CountWaitingAiArticles(ctx context.Context, arg CountWaitingAi
 }
 
 const createAiDocument = `-- name: CreateAiDocument :one
-INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, state, storage_key, filename, size_bytes, pages, read_id,
+INSERT INTO ai_documents (id, workspace_id, inbox_id, title, locale, kind, audience, body, state, storage_key, filename, size_bytes, pages, read_id, cost_limit_micros,
                           created_by_member_id, created_at, updated_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11,
-        $12, $13, $14, $15, $16::timestamptz, $16::timestamptz)
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id
+        $12, $13, $14, $15, $16, $17::timestamptz, $17::timestamptz)
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id
 `
 
 type CreateAiDocumentParams struct {
-	ID          uuid.UUID
-	WorkspaceID uuid.UUID
-	InboxID     uuid.UUID
-	Title       string
-	Locale      string
-	Kind        string
-	Audience    string
-	Body        string
-	State       string
-	StorageKey  *string
-	Filename    *string
-	SizeBytes   *int64
-	Pages       *int32
-	ReadID      *uuid.UUID
-	MemberID    *uuid.UUID
-	Now         time.Time
+	ID              uuid.UUID
+	WorkspaceID     uuid.UUID
+	InboxID         uuid.UUID
+	Title           string
+	Locale          string
+	Kind            string
+	Audience        string
+	Body            string
+	State           string
+	StorageKey      *string
+	Filename        *string
+	SizeBytes       *int64
+	Pages           *int32
+	ReadID          *uuid.UUID
+	CostLimitMicros int64
+	MemberID        *uuid.UUID
+	Now             time.Time
 }
 
 func (q *Queries) CreateAiDocument(ctx context.Context, arg CreateAiDocumentParams) (AiDocument, error) {
@@ -642,6 +628,7 @@ func (q *Queries) CreateAiDocument(ctx context.Context, arg CreateAiDocumentPara
 		arg.SizeBytes,
 		arg.Pages,
 		arg.ReadID,
+		arg.CostLimitMicros,
 		arg.MemberID,
 		arg.Now,
 	)
@@ -665,6 +652,7 @@ func (q *Queries) CreateAiDocument(ctx context.Context, arg CreateAiDocumentPara
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -1192,7 +1180,7 @@ func (q *Queries) GetAiContext(ctx context.Context, arg GetAiContextParams) (AiC
 }
 
 const getAiDocument = `-- name: GetAiDocument :one
-SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id FROM ai_documents WHERE workspace_id = $1 AND id = $2
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id FROM ai_documents WHERE workspace_id = $1 AND id = $2
 `
 
 type GetAiDocumentParams struct {
@@ -1222,6 +1210,7 @@ func (q *Queries) GetAiDocument(ctx context.Context, arg GetAiDocumentParams) (A
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -1389,6 +1378,32 @@ func (q *Queries) HasAiRun(ctx context.Context, arg HasAiRunParams) (bool, error
 	var finished bool
 	err := row.Scan(&finished)
 	return finished, err
+}
+
+const holdAiDocumentCost = `-- name: HoldAiDocumentCost :execrows
+UPDATE ai_documents SET cost_micros = cost_micros + $1
+WHERE workspace_id = $2 AND id = $3 AND read_id = $4::uuid AND state = 'reading' AND cost_micros + $1 <= cost_limit_micros
+`
+
+type HoldAiDocumentCostParams struct {
+	Micros      int64
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	ReadID      uuid.UUID
+}
+
+// HoldAiDocumentCost counts the most a call can cost, unless that passes what was confirmed.
+func (q *Queries) HoldAiDocumentCost(ctx context.Context, arg HoldAiDocumentCostParams) (int64, error) {
+	result, err := q.db.Exec(ctx, holdAiDocumentCost,
+		arg.Micros,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.ReadID,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const lastWaitingMessage = `-- name: LastWaitingMessage :one
@@ -1695,7 +1710,7 @@ func (q *Queries) ListAiDocumentPartTexts(ctx context.Context, arg ListAiDocumen
 
 const listAiDocuments = `-- name: ListAiDocuments :many
 SELECT id, workspace_id, inbox_id, title, locale, kind, audience, length(body)::integer AS characters, state, filename, size_bytes, pages, error,
-       cost_micros, reviewed_at, reviewed_by_member_id, created_by_member_id, created_at, updated_at
+       cost_micros, cost_limit_micros, reviewed_at, reviewed_by_member_id, created_by_member_id, created_at, updated_at
 FROM ai_documents
 WHERE workspace_id = $1 AND inbox_id = $2
   AND ($3::timestamptz IS NULL OR (created_at, id) < ($3::timestamptz, $4::uuid))
@@ -1726,6 +1741,7 @@ type ListAiDocumentsRow struct {
 	Pages              *int32
 	Error              *string
 	CostMicros         int64
+	CostLimitMicros    int64
 	ReviewedAt         *time.Time
 	ReviewedByMemberID *uuid.UUID
 	CreatedByMemberID  *uuid.UUID
@@ -1763,6 +1779,7 @@ func (q *Queries) ListAiDocuments(ctx context.Context, arg ListAiDocumentsParams
 			&i.Pages,
 			&i.Error,
 			&i.CostMicros,
+			&i.CostLimitMicros,
 			&i.ReviewedAt,
 			&i.ReviewedByMemberID,
 			&i.CreatedByMemberID,
@@ -2483,7 +2500,7 @@ func (q *Queries) LockAiConnection(ctx context.Context, workspaceID uuid.UUID) (
 }
 
 const lockAiDocument = `-- name: LockAiDocument :one
-SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2 AND id = $3 FOR UPDATE
+SELECT id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id FROM ai_documents WHERE workspace_id = $1 AND inbox_id = $2 AND id = $3 FOR UPDATE
 `
 
 type LockAiDocumentParams struct {
@@ -2514,6 +2531,7 @@ func (q *Queries) LockAiDocument(ctx context.Context, arg LockAiDocumentParams) 
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -2920,24 +2938,25 @@ func (q *Queries) ReadAiPassages(ctx context.Context, arg ReadAiPassagesParams) 
 
 const replaceAiDocumentFile = `-- name: ReplaceAiDocumentFile :one
 UPDATE ai_documents SET kind = $1, body = $2, state = $3, storage_key = $4, filename = $5, size_bytes = $6,
-    pages = $7, read_id = $8, error = NULL, cost_micros = 0, reviewed_at = NULL, reviewed_by_member_id = NULL,
-    updated_at = $9::timestamptz
-WHERE workspace_id = $10 AND id = $11
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id
+    pages = $7, read_id = $8, error = NULL, cost_micros = 0, cost_limit_micros = $9, reviewed_at = NULL, reviewed_by_member_id = NULL,
+    updated_at = $10::timestamptz
+WHERE workspace_id = $11 AND id = $12
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id
 `
 
 type ReplaceAiDocumentFileParams struct {
-	Kind        string
-	Body        string
-	State       string
-	StorageKey  *string
-	Filename    *string
-	SizeBytes   *int64
-	Pages       *int32
-	ReadID      *uuid.UUID
-	Now         time.Time
-	WorkspaceID uuid.UUID
-	ID          uuid.UUID
+	Kind            string
+	Body            string
+	State           string
+	StorageKey      *string
+	Filename        *string
+	SizeBytes       *int64
+	Pages           *int32
+	ReadID          *uuid.UUID
+	CostLimitMicros int64
+	Now             time.Time
+	WorkspaceID     uuid.UUID
+	ID              uuid.UUID
 }
 
 // ReplaceAiDocumentFile makes the document that of another file, which nobody has checked yet.
@@ -2951,6 +2970,7 @@ func (q *Queries) ReplaceAiDocumentFile(ctx context.Context, arg ReplaceAiDocume
 		arg.SizeBytes,
 		arg.Pages,
 		arg.ReadID,
+		arg.CostLimitMicros,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -2975,6 +2995,7 @@ func (q *Queries) ReplaceAiDocumentFile(ctx context.Context, arg ReplaceAiDocume
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -3028,18 +3049,37 @@ func (q *Queries) ReserveAiBudget(ctx context.Context, arg ReserveAiBudgetParams
 	return day, err
 }
 
-const resetAiDocumentParts = `-- name: ResetAiDocumentParts :exec
-UPDATE ai_document_parts SET attempts = 0 WHERE workspace_id = $1 AND document_id = $2 AND body IS NULL
+const resetAiDocumentParts = `-- name: ResetAiDocumentParts :many
+UPDATE ai_document_parts SET attempts = 0, body = NULL
+WHERE workspace_id = $1 AND document_id = $2 AND (body IS NULL OR $3::bool)
+RETURNING pages
 `
 
 type ResetAiDocumentPartsParams struct {
 	WorkspaceID uuid.UUID
 	DocumentID  uuid.UUID
+	Again       bool
 }
 
-func (q *Queries) ResetAiDocumentParts(ctx context.Context, arg ResetAiDocumentPartsParams) error {
-	_, err := q.db.Exec(ctx, resetAiDocumentParts, arg.WorkspaceID, arg.DocumentID)
-	return err
+// ResetAiDocumentParts gives the parts that are still to be read their attempts again; with again, all of them are.
+func (q *Queries) ResetAiDocumentParts(ctx context.Context, arg ResetAiDocumentPartsParams) ([]int32, error) {
+	rows, err := q.db.Query(ctx, resetAiDocumentParts, arg.WorkspaceID, arg.DocumentID, arg.Again)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []int32
+	for rows.Next() {
+		var pages int32
+		if err := rows.Scan(&pages); err != nil {
+			return nil, err
+		}
+		items = append(items, pages)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const resumeAiBudget = `-- name: ResumeAiBudget :exec
@@ -3057,21 +3097,23 @@ func (q *Queries) ResumeAiBudget(ctx context.Context, arg ResumeAiBudgetParams) 
 }
 
 const retryAiDocument = `-- name: RetryAiDocument :one
-UPDATE ai_documents SET state = 'reading', error = NULL, read_id = $1::uuid, updated_at = $2::timestamptz
-WHERE workspace_id = $3 AND id = $4
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id
+UPDATE ai_documents SET state = 'reading', error = NULL, read_id = $1::uuid, cost_limit_micros = $2, updated_at = $3::timestamptz
+WHERE workspace_id = $4 AND id = $5
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id
 `
 
 type RetryAiDocumentParams struct {
-	ReadID      uuid.UUID
-	Now         time.Time
-	WorkspaceID uuid.UUID
-	ID          uuid.UUID
+	ReadID          uuid.UUID
+	CostLimitMicros int64
+	Now             time.Time
+	WorkspaceID     uuid.UUID
+	ID              uuid.UUID
 }
 
 func (q *Queries) RetryAiDocument(ctx context.Context, arg RetryAiDocumentParams) (AiDocument, error) {
 	row := q.db.QueryRow(ctx, retryAiDocument,
 		arg.ReadID,
+		arg.CostLimitMicros,
 		arg.Now,
 		arg.WorkspaceID,
 		arg.ID,
@@ -3096,6 +3138,7 @@ func (q *Queries) RetryAiDocument(ctx context.Context, arg RetryAiDocumentParams
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -3106,7 +3149,7 @@ func (q *Queries) RetryAiDocument(ctx context.Context, arg RetryAiDocumentParams
 const reviewAiDocument = `-- name: ReviewAiDocument :one
 UPDATE ai_documents SET state = $1, reviewed_at = $2::timestamptz, reviewed_by_member_id = $3::uuid
 WHERE workspace_id = $4 AND id = $5
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id
 `
 
 type ReviewAiDocumentParams struct {
@@ -3145,6 +3188,7 @@ func (q *Queries) ReviewAiDocument(ctx context.Context, arg ReviewAiDocumentPara
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,
@@ -3721,6 +3765,27 @@ func (q *Queries) SettleAiBudget(ctx context.Context, arg SettleAiBudgetParams) 
 	return err
 }
 
+const settleAiDocumentCost = `-- name: SettleAiDocumentCost :exec
+UPDATE ai_documents SET cost_micros = cost_micros + $1 WHERE workspace_id = $2 AND id = $3 AND read_id = $4::uuid
+`
+
+type SettleAiDocumentCostParams struct {
+	Delta       int64
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+	ReadID      uuid.UUID
+}
+
+func (q *Queries) SettleAiDocumentCost(ctx context.Context, arg SettleAiDocumentCostParams) error {
+	_, err := q.db.Exec(ctx, settleAiDocumentCost,
+		arg.Delta,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.ReadID,
+	)
+	return err
+}
+
 const settleMergedAiConsent = `-- name: SettleMergedAiConsent :exec
 UPDATE conversations t SET ai_consent_at = asked.first
 FROM (
@@ -3993,7 +4058,7 @@ func (q *Queries) TurnOffAiChannels(ctx context.Context, arg TurnOffAiChannelsPa
 const updateAiDocument = `-- name: UpdateAiDocument :one
 UPDATE ai_documents SET title = $1, locale = $2, audience = $3, body = $4, state = $5, updated_at = $6::timestamptz
 WHERE workspace_id = $7 AND id = $8
-RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, read_id, reviewed_at, reviewed_by_member_id
+RETURNING id, workspace_id, inbox_id, title, locale, kind, audience, body, state, created_by_member_id, created_at, updated_at, storage_key, filename, size_bytes, pages, error, cost_micros, cost_limit_micros, read_id, reviewed_at, reviewed_by_member_id
 `
 
 type UpdateAiDocumentParams struct {
@@ -4038,6 +4103,7 @@ func (q *Queries) UpdateAiDocument(ctx context.Context, arg UpdateAiDocumentPara
 		&i.Pages,
 		&i.Error,
 		&i.CostMicros,
+		&i.CostLimitMicros,
 		&i.ReadID,
 		&i.ReviewedAt,
 		&i.ReviewedByMemberID,

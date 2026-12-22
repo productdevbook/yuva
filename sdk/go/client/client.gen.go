@@ -153,6 +153,7 @@ func (e AiConnectionState) Valid() bool {
 // Defines values for AiDocumentError.
 const (
 	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
 	AiDocumentErrorNoText       AiDocumentError = "no_text"
 	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
 	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
@@ -165,6 +166,8 @@ const (
 func (e AiDocumentError) Valid() bool {
 	switch e {
 	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
 		return true
 	case AiDocumentErrorNoText:
 		return true
@@ -10570,7 +10573,11 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostUsd What reading the present PDF cost so far. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
 	CostUsd   *float64  `json:"cost_usd,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
@@ -10642,6 +10649,7 @@ type AiDocumentCreate struct {
 
 // AiDocumentError Why a PDF could not be read:
 // - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
 // - `not_connected`: there is no key any more.
 // - `provider`: the provider refuses the key, or did not answer twice.
 // - `page_too_long`: one page holds more text than a model writes in one answer.
@@ -10654,7 +10662,7 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10669,6 +10677,12 @@ type AiDocumentPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
 // AiDocumentState - `reading`: a model is writing out the text of a PDF.
@@ -10705,7 +10719,7 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 
@@ -12570,7 +12584,7 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -12599,7 +12613,7 @@ type AnalyticsRangeProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
@@ -15135,7 +15149,7 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -15167,7 +15181,7 @@ type BroadcastProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
@@ -16062,7 +16076,7 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -16091,7 +16105,7 @@ type ChangelogConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21322,7 +21336,7 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21351,7 +21365,7 @@ type EmailDesignProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21759,7 +21773,7 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21788,7 +21802,7 @@ type EmailImageProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23283,7 +23297,7 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -23312,7 +23326,7 @@ type HelpConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -27150,7 +27164,7 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -27182,7 +27196,7 @@ type MigrationFileProblem struct {
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
@@ -28550,7 +28564,7 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -28579,7 +28593,7 @@ type Problem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -39500,6 +39514,9 @@ type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
 // ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
 type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
 
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
+
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
 
@@ -46689,17 +46706,45 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
 	ReplaceAiDocumentFileWithBody(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RetryAiDocument Read a failed PDF again
+	// RetryAiDocumentWithBody Read a failed PDF again
 	//
-	// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
+	// Takes any type of body and a specified content type.
+	//
 	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-	RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RetryAiDocument Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAiQuestion Delete a saved question
 	//
@@ -54556,9 +54601,10 @@ type ClientInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -54585,9 +54631,10 @@ type ClientInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -63213,18 +63260,56 @@ func (c *Client) ReplaceAiDocumentFileWithBody(ctx context.Context, documentId A
 	return c.Client.Do(req)
 }
 
-// RetryAiDocument Read a failed PDF again
+// RetryAiDocumentWithBody Read a failed PDF again
 //
-// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.
 //
+// Takes any type of body and a specified content type.
+//
 // Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-func (c *Client) RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRetryAiDocumentRequest(c.Server, documentId, params)
+func (c *Client) RetryAiDocumentWithBody(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequestWithBody(c.Server, documentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RetryAiDocument Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *Client) RetryAiDocument(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRetryAiDocumentRequest(c.Server, documentId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -75630,9 +75715,10 @@ func (c *Client) ListAiDocuments(ctx context.Context, inboxId InboxId, params *L
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -75669,9 +75755,10 @@ func (c *Client) CreateAiDocumentWithBody(ctx context.Context, inboxId InboxId, 
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -89121,8 +89208,19 @@ func NewReplaceAiDocumentFileRequestWithBody(server string, documentId AiDocumen
 	return req, nil
 }
 
-// NewRetryAiDocumentRequest constructs an http.Request for the RetryAiDocument method
-func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *RetryAiDocumentParams) (*http.Request, error) {
+// NewRetryAiDocumentRequest calls the generic RetryAiDocument builder with application/json body
+func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRetryAiDocumentRequestWithBody(server, documentId, params, "application/json", bodyReader)
+}
+
+// NewRetryAiDocumentRequestWithBody constructs an http.Request for the RetryAiDocument method, with any body, and a specified content type
+func NewRetryAiDocumentRequestWithBody(server string, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -89147,10 +89245,12 @@ func NewRetryAiDocumentRequest(server string, documentId AiDocumentId, params *R
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -130390,19 +130490,45 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/ai/documents/{documentId}/file (the `ReplaceAiDocumentFile` operationId).
 	ReplaceAiDocumentFileWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *ReplaceAiDocumentFileParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReplaceAiDocumentFileResponse, error)
 
-	// RetryAiDocumentWithResponse Read a failed PDF again
+	// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
 	//
-	// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 	// when the budget is spent or the provider refuses the key.
 	//
 	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 	// `inboxes:manage`.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-	RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
+	RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
+
+	// RetryAiDocumentWithResponse Read a failed PDF again
+	//
+	// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+	// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+	// document_unreadable`.
+	//
+	// When what is left of the confirmed cost does not cover the pages still to be read, as after
+	// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+	// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+	// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+	// when the budget is spent or the provider refuses the key.
+	//
+	// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+	// `inboxes:manage`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+	RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error)
 
 	// DeleteAiQuestionWithResponse Delete a saved question
 	//
@@ -138657,9 +138783,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -138686,9 +138813,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 	// in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-	// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-	// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-	// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+	// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+	// longest answer to all pages: without it, or with less, nothing is stored and `409
+	// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+	// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 	// spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 	// `confirmAiDocument` its text serves drafts for the team only.
 	//
@@ -150114,6 +150242,8 @@ type RetryAiDocumentResponse struct {
 	ApplicationproblemJSON404 *Problem
 	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
 	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -150144,6 +150274,11 @@ func (r RetryAiDocumentResponse) GetApplicationproblemJSON404() *Problem {
 // GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
 func (r RetryAiDocumentResponse) GetApplicationproblemJSON409() *Problem {
 	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r RetryAiDocumentResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
 }
 
 // GetBody returns the raw response body bytes
@@ -193499,20 +193634,52 @@ func (c *ClientWithResponses) ReplaceAiDocumentFileWithBodyWithResponse(ctx cont
 	return ParseReplaceAiDocumentFileResponse(rsp)
 }
 
-// RetryAiDocumentWithResponse Read a failed PDF again
+// RetryAiDocumentWithBodyWithResponse Read a failed PDF again
 //
-// Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
 // `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
 // when the budget is spent or the provider refuses the key.
 //
 // Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
 // `inboxes:manage`.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
-func (c *ClientWithResponses) RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
-	rsp, err := c.RetryAiDocument(ctx, documentId, params, reqEditors...)
+func (c *ClientWithResponses) RetryAiDocumentWithBodyWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocumentWithBody(ctx, documentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRetryAiDocumentResponse(rsp)
+}
+
+// RetryAiDocumentWithResponse Read a failed PDF again
+//
+// Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+// after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+// document_unreadable`.
+//
+// When what is left of the confirmed cost does not cover the pages still to be read, as after
+// `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+// these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
+// `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+// when the budget is spent or the provider refuses the key.
+//
+// Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+// `inboxes:manage`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/ai/documents/{documentId}/retry (the `RetryAiDocument` operationId).
+func (c *ClientWithResponses) RetryAiDocumentWithResponse(ctx context.Context, documentId AiDocumentId, params *RetryAiDocumentParams, body RetryAiDocumentJSONRequestBody, reqEditors ...RequestEditorFn) (*RetryAiDocumentResponse, error) {
+	rsp, err := c.RetryAiDocument(ctx, documentId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -204496,9 +204663,10 @@ func (c *ClientWithResponses) ListAiDocumentsWithResponse(ctx context.Context, i
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -204531,9 +204699,10 @@ func (c *ClientWithResponses) CreateAiDocumentWithBodyWithResponse(ctx context.C
 //
 // A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
 // in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-// costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-// without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-// `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+// costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+// longest answer to all pages: without it, or with less, nothing is stored and `409
+// confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+// was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
 // spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
 // `confirmAiDocument` its text serves drafts for the team only.
 //
@@ -217033,6 +217202,13 @@ func ParseRetryAiDocumentResponse(rsp *http.Response) (*RetryAiDocumentResponse,
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
 
 	}
 

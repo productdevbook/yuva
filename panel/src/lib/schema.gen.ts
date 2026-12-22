@@ -14817,9 +14817,10 @@ export interface paths {
          *
          *     A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
          *     in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
-         *     costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
-         *     without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
-         *     `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+         *     costs some of the workspace's budget. `confirm_cost_usd` is the most it may cost and has to cover the
+         *     longest answer to all pages: without it, or with less, nothing is stored and `409
+         *     confirm_cost_mismatch` says `pages` and `estimated_cost_usd`. No call is made that could pass what
+         *     was confirmed; the reading stops as `failed` with `cost_limit` instead. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
          *     spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
          *     `confirmAiDocument` its text serves drafts for the team only.
          *
@@ -15188,7 +15189,13 @@ export interface paths {
         put?: never;
         /**
          * Read a failed PDF again
-         * @description Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+         * @description Goes on with a `failed` document. The pages that were read are kept and not paid for again, except
+         *     after `no_text`, when all are read anew. After `too_long` it would end the same way: `422
+         *     document_unreadable`.
+         *
+         *     When what is left of the confirmed cost does not cover the pages still to be read, as after
+         *     `cost_limit`, the answer is `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd` for
+         *     these pages. Send that as `confirm_cost_usd` to allow as much again on top of what was spent.
          *     `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
          *     when the budget is spent or the provider refuses the key.
          *
@@ -35144,12 +35151,12 @@ export interface components {
             inbox_ids?: string[];
             /**
              * Format: int32
-             * @description `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+             * @description `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
              */
             pages?: number;
             /**
              * Format: double
-             * @description `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+             * @description `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
              */
             estimated_cost_usd?: number;
             /**
@@ -35439,6 +35446,7 @@ export interface components {
         /**
          * @description Why a PDF could not be read:
          *     - `budget`: the monthly budget is spent.
+         *     - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
          *     - `not_connected`: there is no key any more.
          *     - `provider`: the provider refuses the key, or did not answer twice.
          *     - `page_too_long`: one page holds more text than a model writes in one answer.
@@ -35449,7 +35457,7 @@ export interface components {
          *     More reasons are added over time.
          * @enum {string}
          */
-        AiDocumentError: "budget" | "not_connected" | "provider" | "page_too_long" | "unreadable" | "no_text" | "too_long";
+        AiDocumentError: "budget" | "cost_limit" | "not_connected" | "provider" | "page_too_long" | "unreadable" | "no_text" | "too_long";
         AiDocument: {
             /** Format: uuid */
             id: string;
@@ -35485,9 +35493,15 @@ export interface components {
             error?: components["schemas"]["AiDocumentError"];
             /**
              * Format: double
-             * @description What reading the present PDF cost so far. Only for owners and admins in the panel.
+             * @description What reading the present PDF cost so far, a call under way counted with the most it can cost.
+             *     Only for owners and admins in the panel.
              */
             cost_usd?: number;
+            /**
+             * Format: double
+             * @description The most it may cost, as confirmed. Only for owners and admins in the panel.
+             */
+            cost_limit_usd?: number;
             /**
              * Format: uuid
              * @description Who confirmed the text of a PDF; absent once the member left.
@@ -35527,7 +35541,7 @@ export interface components {
             audience: components["schemas"]["AiAudience"];
             /**
              * Format: double
-             * @description What reading the PDF may cost. Ignored for other files, which cost nothing.
+             * @description The most reading the PDF may cost. Ignored for other files, which cost nothing.
              */
             confirm_cost_usd?: number;
         };
@@ -35536,7 +35550,14 @@ export interface components {
             file: string;
             /**
              * Format: double
-             * @description What reading the PDF may cost. Ignored for other files, which cost nothing.
+             * @description The most reading the PDF may cost. Ignored for other files, which cost nothing.
+             */
+            confirm_cost_usd?: number;
+        };
+        AiDocumentRetry: {
+            /**
+             * Format: double
+             * @description The most reading the pages that are left may cost, on top of what was spent.
              */
             confirm_cost_usd?: number;
         };
@@ -57680,7 +57701,11 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiDocumentRetry"];
+            };
+        };
         responses: {
             /** @description The document, `reading` again. */
             200: {
@@ -57696,6 +57721,7 @@ export interface operations {
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
             409: components["responses"]["Problem"];
+            422: components["responses"]["Problem"];
         };
     };
     confirmAiDocument: {

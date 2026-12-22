@@ -1,20 +1,8 @@
 -- +goose Up
-ALTER TABLE help_articles ADD COLUMN ai_use text NOT NULL DEFAULT 'default' CHECK (ai_use IN ('default', 'never', 'answers'));
--- Team-only articles were not read before. The jobs wait until a server of the version before is gone, which would
--- skip these articles; River's own tables may not exist yet on a new database.
--- +goose StatementBegin
-DO $$ BEGIN
-    IF to_regclass('river_job') IS NOT NULL THEN
-        INSERT INTO river_job (kind, args, queue, max_attempts, state, scheduled_at)
-        SELECT 'ai_index_inbox', jsonb_build_object('workspace_id', a.workspace_id, 'inbox_id', a.inbox_id), 'ai_index', 25, 'scheduled'::river_job_state,
-               now() + interval '10 minutes'
-        FROM ai_inboxes a
-        JOIN help_centers c ON c.workspace_id = a.workspace_id AND c.inbox_id = a.inbox_id
-        WHERE a.use_help_center
-          AND EXISTS (SELECT 1 FROM help_articles h WHERE h.workspace_id = c.workspace_id AND h.center_id = c.id AND h.visibility = 'internal');
-    END IF;
-END $$;
--- +goose StatementEnd
+-- 00232 validates the constraint outside a transaction, so help_articles is not scanned while it is locked.
+ALTER TABLE help_articles
+    ADD COLUMN ai_use text NOT NULL DEFAULT 'default',
+    ADD CONSTRAINT help_articles_ai_use_check CHECK (ai_use IN ('default', 'never', 'answers')) NOT VALID;
 
 -- +goose Down
 DELETE FROM ai_contexts c USING ai_passages p, help_articles h

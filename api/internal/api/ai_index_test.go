@@ -3,11 +3,14 @@ package api_test
 import (
 	"archive/zip"
 	"bytes"
+	"compress/zlib"
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
+	"math/rand/v2"
 	"net/http"
 	"slices"
 	"strings"
@@ -854,6 +857,10 @@ func TestAIOffHidesKnowledge(t *testing.T) {
 
 // testPDF has pages that say "Page 1", "Page 2" and so on.
 func testPDF(pages int) []byte {
+	return testPDFWith(pages, "", func(page int) string { return fmt.Sprintf("BT /F1 12 Tf 20 200 Td (Page %d) Tj ET", page) })
+}
+
+func testPDFWith(pages int, filter string, content func(page int) string) []byte {
 	var b bytes.Buffer
 	var at []int
 	object := func(format string, args ...any) {
@@ -870,8 +877,8 @@ func testPDF(pages int) []byte {
 	object("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
 	for i := range pages {
 		object("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 300 300] /Resources << /Font << /F1 3 0 R >> >> /Contents %d 0 R >>", 5+2*i)
-		text := fmt.Sprintf("BT /F1 12 Tf 20 200 Td (Page %d) Tj ET", i+1)
-		object("<< /Length %d >>\nstream\n%s\nendstream", len(text), text)
+		text := content(i + 1)
+		object("<< %s /Length %d >>\nstream\n%s\nendstream", filter, len(text), text)
 	}
 	xref := b.Len()
 	fmt.Fprintf(&b, "xref\n0 %d\n0000000000 65535 f \n", len(at)+1)
@@ -1033,9 +1040,63 @@ func TestAIFiles(t *testing.T) {
 	}
 }
 
+func TestAIWordFileHiddenText(t *testing.T) {
+	t.Parallel()
+	style := func(kind, id, based, props string) string {
+		return "<w:style w:type=\"" + kind + "\" w:styleId=\"" + id + "\"><w:basedOn w:val=\"" + based + "\"/>" + props + "</w:style>"
+	}
+	const hidden, shown = "<w:rPr><w:vanish/></w:rPr>", "<w:rPr><w:vanish w:val=\"0\"/></w:rPr>"
+	styles := "<w:styles xmlns:w=\"w\">" + style("character", "Secret", "", hidden) + style("character", "Child", "Secret", "") + style("character", "Open", "Secret", shown) +
+		style("paragraph", "Note", "", hidden) + style("paragraph", "NoteChild", "Note", "") + style("paragraph", "Round", "About", "") + style("paragraph", "About", "Round", hidden) +
+		style("table", "Grid", "", hidden) + "</w:styles>"
+	run := func(props string) string {
+		return "<w:p><w:r><w:rPr>" + props + "</w:rPr><w:t>secret</w:t></w:r><w:r><w:t>.</w:t></w:r></w:p>"
+	}
+	for name, body := range map[string]string{
+		"direct":                    run("<w:vanish/>"),
+		"direct, spelled out":       run("<w:vanish w:val=\"true\"/>"),
+		"character style":           run("<w:rStyle w:val=\"Secret\"/>"),
+		"inherited character style": run("<w:rStyle w:val=\"Child\"/>"),
+		"paragraph style":           docxLine("<w:pStyle w:val=\"Note\"/>", "secret"),
+		"inherited paragraph style": docxLine("<w:pStyle w:val=\"NoteChild\"/>", "secret"),
+		"styles in a circle":        docxLine("<w:pStyle w:val=\"Round\"/>", "secret"),
+		"table style":               "<w:tbl><w:tblPr><w:tblStyle w:val=\"Grid\"/></w:tblPr><w:tr><w:tc>" + docxLine("", "secret") + "</w:tc></w:tr></w:tbl>",
+	} {
+		text, err := api.ReadAIFile(context.Background(), testDocx(t, docxLine("", "Open text")+body, map[string]string{"word/styles.xml": styles}), "a.docx")
+		if err != nil || strings.Contains(text, "secret") || !strings.Contains(text, "Open text") {
+			t.Errorf("%s: %q %v", name, text, err)
+		}
+	}
+	for name, props := range map[string]string{
+		"not hidden here":     "<w:rStyle w:val=\"Secret\"/><w:vanish w:val=\"false\"/>",
+		"not hidden by style": "<w:rStyle w:val=\"Open\"/>",
+	} {
+		if text, err := api.ReadAIFile(context.Background(), testDocx(t, run(props), map[string]string{"word/styles.xml": styles}), "a.docx"); err != nil || text != "secret." {
+			t.Errorf("%s: %q %v", name, text, err)
+		}
+	}
+	every := map[string]string{"word/styles.xml": "<w:styles xmlns:w=\"w\"><w:docDefaults><w:rPrDefault>" + hidden + "</w:rPrDefault></w:docDefaults></w:styles>"}
+	if text, err := api.ReadAIFile(context.Background(), testDocx(t, docxLine("", "secret"), every), "a.docx"); err == nil {
+		t.Errorf("hidden by default: %q", text)
+	}
+}
+
+func TestAIFileReadingEndsWithTheRequest(t *testing.T) {
+	t.Parallel()
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	for name, data := range map[string][]byte{
+		"a.pdf": testPDF(3), "a.docx": testDocx(t, docxLine("", "Text"), nil), "a.html": []byte("<html><body>Text"),
+	} {
+		if _, err := api.ReadAIFile(ctx, data, name); !errors.Is(err, context.Canceled) {
+			t.Errorf("%s: %v", name, err)
+		}
+	}
+}
+
 func TestAIFileRefusals(t *testing.T) {
 	t.Parallel()
-	h := newHarness(t)
+	h := stepHarness(t, newStepAI())
 	tm, other := newTeam(t, h), newTeam(t, h)
 	tm.connectAI()
 	many := map[string]string{"word/document.xml": "<w:document xmlns:w=\"w\"/>"}
@@ -1049,37 +1110,52 @@ func TestAIFileRefusals(t *testing.T) {
 	}{{"PK\x03\x04", 6}, {"PK\x01\x02", 8}} {
 		locked[bytes.Index(locked, []byte(header.mark))+header.flag] |= 1
 	}
+	var packed bytes.Buffer
+	z := zlib.NewWriter(&packed)
+	_, _ = z.Write(bytes.Repeat([]byte("0 0 m 9 9 l S\n"), 2<<20))
+	_ = z.Close()
+	noise := make([]byte, 1<<20)
+	_, _ = rand.NewChaCha8([32]byte{}).Read(noise)
+	loose := "<!--" + base64.StdEncoding.EncodeToString(noise) + "-->"
 	const encrypted, empty, broken, kind = "the file is encrypted", "the file has no text", "the file is damaged or cannot be read",
 		"the file must be a PDF, a Word document (.docx), Markdown, text or HTML"
 	for name, tc := range map[string]struct {
 		data []byte
 		want string
 	}{
-		"PDF with a password":         {encryptedPDF(t, "user", "owner"), encrypted},
-		"PDF with an owner password":  {encryptedPDF(t, "", "owner"), encrypted},
-		"PDF without pages":           {testPDF(0), empty},
-		"PDF of 101 pages":            {testPDF(101), "a PDF can have at most 100 pages"},
-		"PDF that is cut off":         {testPDF(8)[:600], broken},
-		"PDF that is none":            {[]byte("%PDF-1.7\nhello"), broken},
-		"PDF with a missing page":     {bytes.Replace(testPDF(8), []byte("/Count 8"), []byte("/Count 9"), 1), broken},
-		"Word file with a password":   {append([]byte("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"), "E\x00n\x00c\x00r\x00y\x00p\x00t\x00e\x00d\x00P\x00a\x00c\x00k\x00a\x00g\x00e\x00"...), encrypted},
-		"old Word file":               {[]byte("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1 text"), kind},
-		"Word file, encrypted entry":  {locked, encrypted},
-		"Word file without text":      {testDocx(t, "<w:p/>", nil), empty},
-		"Word file, packed too well":  {testDocx(t, docxLine("", strings.Repeat("a", 5<<20)), nil), broken},
-		"Word file, too many entries": {testZip(t, many), broken},
-		"Word file, path outside":     {testDocx(t, docxLine("", "Text"), map[string]string{"../evil": "a"}), broken},
-		"Word file, own entity":       {testDocx(t, docxLine("", "&evil;"), nil), broken},
-		"spreadsheet":                 {testZip(t, map[string]string{"xl/workbook.xml": "<a/>"}), kind},
-		"zip that is none":            {[]byte("PK\x03\x04 hello"), broken},
-		"picture":                     {[]byte("\x89PNG\r\n\x1a\n\x00\x00"), kind},
-		"RTF":                         {[]byte("{\\rtf1 text}"), kind},
-		"empty file":                  {nil, empty},
-		"spaces":                      {[]byte(" \n\t"), empty},
-		"HTML without text":           {[]byte("<html><body><script>alert(1)</script></body></html>"), empty},
-		"HTML, nested too deep":       {[]byte("<html><body>" + strings.Repeat("<blockquote>", 400) + "a"), broken},
-		"HTML, table too wide":        {[]byte("<html><body><table><tr>" + strings.Repeat("<td>a", 1_000) + strings.Repeat("<tr><td>a", 1_000)), broken},
-		"text of 400,001 characters":  {[]byte(strings.Repeat("a", 400_001)), "a file can have at most 400000 characters of text"},
+		"PDF with a password":                        {encryptedPDF(t, "user", "owner"), encrypted},
+		"PDF with an owner password":                 {encryptedPDF(t, "", "owner"), encrypted},
+		"PDF without pages":                          {testPDF(0), empty},
+		"PDF of 101 pages":                           {testPDF(101), "a PDF can have at most 100 pages"},
+		"PDF that is cut off":                        {testPDF(8)[:600], broken},
+		"PDF that is none":                           {[]byte("%PDF-1.7\nhello"), broken},
+		"PDF with a missing page":                    {bytes.Replace(testPDF(8), []byte("/Count 8"), []byte("/Count 9"), 1), broken},
+		"PDF, page that unpacks to 28 MiB":           {testPDFWith(1, "/Filter /FlateDecode", func(int) string { return packed.String() }), broken},
+		"Word file, list defined twice":              {testDocx(t, docxLine("", "Text"), map[string]string{"word/numbering.xml": "<n>" + strings.Repeat("<abstractNum abstractNumId=\"1\"><lvl ilvl=\"0\"/></abstractNum>", 2) + "</n>"}), broken},
+		"Word file, tag of 3 MB":                     {testDocx(t, "<w:p "+strings.Repeat("a=\"\" ", 600_000)+"/>"+docxLine("", "Text")+loose, nil), broken},
+		"Word file, nested too deep":                 {testDocx(t, strings.Repeat("<w:sdt>", 1_000)+docxLine("", "Text")+strings.Repeat("</w:sdt>", 1_000), nil), broken},
+		"Word file, too many cells":                  {testDocx(t, "<w:tbl><w:tr>"+strings.Repeat("<w:tc/>", 200_001)+"</w:tr></w:tbl>"+docxLine("", "Text")+loose, nil), broken},
+		"Word file, all of it hidden":                {testDocx(t, "<w:p><w:r><w:rPr><w:vanish/></w:rPr><w:t>Text</w:t></w:r></w:p>", nil), empty},
+		"HTML of tags":                               {[]byte("<html><body>a" + strings.Repeat("<br>", 1_000_000)), broken},
+		"HTML, marks opened again in each paragraph": {[]byte("<html><body>" + strings.Repeat("<a href=\"https://acme.example\"><b><i><p>a", 200_000)), broken},
+		"Word file with a password":                  {append([]byte("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"), "E\x00n\x00c\x00r\x00y\x00p\x00t\x00e\x00d\x00P\x00a\x00c\x00k\x00a\x00g\x00e\x00"...), encrypted},
+		"old Word file":                              {[]byte("\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1 text"), kind},
+		"Word file, encrypted entry":                 {locked, encrypted},
+		"Word file without text":                     {testDocx(t, "<w:p/>", nil), empty},
+		"Word file, packed too well":                 {testDocx(t, docxLine("", strings.Repeat("a", 5<<20)), nil), broken},
+		"Word file, too many entries":                {testZip(t, many), broken},
+		"Word file, path outside":                    {testDocx(t, docxLine("", "Text"), map[string]string{"../evil": "a"}), broken},
+		"Word file, own entity":                      {testDocx(t, docxLine("", "&evil;"), nil), broken},
+		"spreadsheet":                                {testZip(t, map[string]string{"xl/workbook.xml": "<a/>"}), kind},
+		"zip that is none":                           {[]byte("PK\x03\x04 hello"), broken},
+		"picture":                                    {[]byte("\x89PNG\r\n\x1a\n\x00\x00"), kind},
+		"RTF":                                        {[]byte("{\\rtf1 text}"), kind},
+		"empty file":                                 {nil, empty},
+		"spaces":                                     {[]byte(" \n\t"), empty},
+		"HTML without text":                          {[]byte("<html><body><script>alert(1)</script></body></html>"), empty},
+		"HTML, nested too deep":                      {[]byte("<html><body>" + strings.Repeat("<blockquote>", 400) + "a"), broken},
+		"HTML, table too wide":                       {[]byte("<html><body><table><tr>" + strings.Repeat("<td>a", 1_000) + strings.Repeat("<tr><td>a", 1_000)), broken},
+		"text of 400,001 characters":                 {[]byte(strings.Repeat("a", 400_001)), "a file can have at most 400000 characters of text"},
 	} {
 		r := tm.aiFile(tm.owner, "team", file{"file", "application/octet-stream", tc.data}, map[string]string{"confirm_cost_usd": "1"})
 		if r.status != http.StatusUnprocessableEntity || r.str("code") != "document_unreadable" || r.str("detail") != tc.want {
@@ -1118,11 +1194,12 @@ func TestAIReadsPDF(t *testing.T) {
 	tm := newTeam(t, h)
 	tm.connectAI()
 	guide := file{"guide.pdf", "application/pdf", testPDF(8)}
-	r := tm.aiFile(tm.owner, "team", guide, map[string]string{"confirm_cost_usd": "0.015"})
-	if r.status != http.StatusConflict || r.str("code") != "confirm_cost_mismatch" || r.body["pages"] != 8.0 || r.body["estimated_cost_usd"] != 0.016 {
+	r := tm.aiFile(tm.owner, "team", guide, map[string]string{"confirm_cost_usd": "0.016"})
+	estimate, _ := r.body["estimated_cost_usd"].(float64)
+	if r.status != http.StatusConflict || r.str("code") != "confirm_cost_mismatch" || r.body["pages"] != 8.0 || estimate < 0.018 || estimate > 0.05 {
 		t.Errorf("less than the estimate: %d %s", r.status, r.raw)
 	}
-	r = tm.aiFile(tm.owner, "team", guide, map[string]string{"confirm_cost_usd": "0.016"})
+	r = tm.aiFile(tm.owner, "team", guide, map[string]string{"confirm_cost_usd": fmt.Sprint(estimate)})
 	id := r.str("id")
 	if r.status != http.StatusCreated || r.str("state") != "reading" || r.str("kind") != "pdf" || r.body["pages"] != 8.0 || r.str("body") != "" {
 		t.Fatalf("PDF %d %s", r.status, r.raw)
@@ -1157,7 +1234,8 @@ func TestAIReadsPDF(t *testing.T) {
 		}
 	}
 	r = tm.owner.expect(http.StatusOK, "GET", one, nil)
-	if r.str("state") != "waiting" || r.str("body") != "Part 1\n\nPart 2\n\nPart 3" || r.body["cost_usd"].(float64) <= 0 {
+	if r.str("state") != "waiting" || r.str("body") != "Part 1\n\nPart 2\n\nPart 3" || r.body["cost_usd"].(float64) <= 0 ||
+		r.body["cost_usd"].(float64) > estimate || r.body["cost_limit_usd"] != estimate {
 		t.Errorf("read %s", r.raw)
 	}
 	h.runAIIndex(tm.ws)
@@ -1170,7 +1248,7 @@ func TestAIReadsPDF(t *testing.T) {
 	if h.count("SELECT count(*) FROM ai_usage_daily WHERE workspace_id = $1 AND inbox_id = $2 AND purpose = 'file' AND calls = 3", tm.ws, tm.inbox) != 1 {
 		t.Error("the calls are not counted as files")
 	}
-	if key := tm.scopedKey(h, "inboxes:read", "help:read").expect(http.StatusOK, "GET", one, nil); key.body["cost_usd"] != nil {
+	if key := tm.scopedKey(h, "inboxes:read", "help:read").expect(http.StatusOK, "GET", one, nil); key.body["cost_usd"] != nil || key.body["cost_limit_usd"] != nil {
 		t.Errorf("a key sees the cost: %s", key.raw)
 	}
 	if h.count("SELECT count(*) FROM river_job WHERE args->>'workspace_id' = $1 AND (args::text LIKE '%Part 1%' OR args::text LIKE '%guide.pdf%')", tm.ws) != 0 {
@@ -1259,12 +1337,21 @@ func TestAIReadingStops(t *testing.T) {
 			t.Errorf("%s twice: %s after %d calls", name, twice.raw, len(fake.requests()))
 		}
 	}
-	if r, _ := read(4, func(int) (any, error) { return written(" "), nil }); r.str("error") != "no_text" {
-		t.Errorf("empty pages: %s", r.raw)
+	blank, _ := read(4, func(int) (any, error) { return written(" "), nil })
+	if blank.str("error") != "no_text" {
+		t.Errorf("empty pages: %s", blank.raw)
 	}
-	if r, _ := read(4, func(int) (any, error) { return written(strings.Repeat("a", 400_001)), nil }); r.str("error") != "too_long" || len(fake.requests()) != 1 {
-		t.Errorf("a text that is too long: %s after %d calls", r.raw, len(fake.requests()))
+	tm.owner.expect(http.StatusOK, "POST", "/v1/ai/documents/"+blank.str("id")+"/retry", nil)
+	fake.script(func(string, ai.Request) (any, error) { return written("Now read"), nil })
+	h.runAIReading(tm.ws)
+	if r := tm.owner.expect(http.StatusOK, "GET", "/v1/ai/documents/"+blank.str("id"), nil); r.str("body") != "Now read\n\nNow read" || !slices.Equal(pagesAsked(fake), []int64{3, 1}) {
+		t.Errorf("empty pages read again: %s after parts of %v pages", r.raw, pagesAsked(fake))
 	}
+	long, _ := read(4, func(int) (any, error) { return written(strings.Repeat("a", 400_001)), nil })
+	if long.str("error") != "too_long" || len(fake.requests()) != 1 {
+		t.Errorf("a text that is too long: %s after %d calls", long.raw, len(fake.requests()))
+	}
+	tm.owner.expectProblem(http.StatusUnprocessableEntity, "document_unreadable", "POST", "/v1/ai/documents/"+long.str("id")+"/retry", nil)
 
 	stopped, _ := read(6, func(n int) (any, error) {
 		h.exec("UPDATE ai_budgets SET spent_micros = 20000000 WHERE workspace_id = $1", tm.ws)
@@ -1294,6 +1381,41 @@ func TestAIReadingStops(t *testing.T) {
 		t.Errorf("connection after a refused key: %v", c)
 	}
 	tm.owner.expectProblem(http.StatusConflict, "ai_paused", "POST", "/v1/ai/documents/"+refused.str("id")+"/retry", nil)
+}
+
+func TestAIReadingKeepsToTheConfirmedCost(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h := stepHarness(t, fake)
+	tm := newTeam(t, h)
+	tm.connectAI()
+	page := file{"page.pdf", "application/pdf", testPDF(1)}
+	estimate := tm.aiFile(tm.owner, "team", page, nil).body["estimated_cost_usd"].(float64)
+	r := tm.aiFile(tm.owner, "team", page, map[string]string{"confirm_cost_usd": fmt.Sprint(estimate)})
+	one := "/v1/ai/documents/" + r.str("id")
+	fake.script(func(string, ai.Request) (any, error) { return nil, &ai.Error{Kind: ai.ErrSchema, Status: 200} })
+	h.runAIReading(tm.ws)
+	r = tm.owner.expect(http.StatusOK, "GET", one, nil)
+	spent := r.body["cost_usd"].(float64)
+	if r.str("state") != "failed" || r.str("error") != "cost_limit" || len(fake.requests()) != 1 || spent <= 0 || spent > estimate {
+		t.Fatalf("a second call that could pass the confirmed cost: %s after %d calls", r.raw, len(fake.requests()))
+	}
+	for name, body := range map[string]any{"nothing": nil, "too little": map[string]any{"confirm_cost_usd": estimate / 2}} {
+		r := tm.owner.expect(http.StatusConflict, "POST", one+"/retry", body)
+		if r.str("code") != "confirm_cost_mismatch" || r.body["pages"] != 1.0 || r.body["estimated_cost_usd"] != estimate {
+			t.Errorf("retry with %s confirmed: %s", name, r.raw)
+		}
+	}
+	tm.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", one+"/retry", map[string]any{"confirm_cost_usd": -1})
+	r = tm.owner.expect(http.StatusOK, "POST", one+"/retry", map[string]any{"confirm_cost_usd": estimate})
+	if r.str("state") != "reading" || r.body["cost_limit_usd"].(float64) <= estimate {
+		t.Errorf("confirmed again: %s", r.raw)
+	}
+	fake.script(func(string, ai.Request) (any, error) { return written("Text"), nil })
+	h.runAIReading(tm.ws)
+	if r := tm.owner.expect(http.StatusOK, "GET", one, nil); r.str("body") != "Text" || r.body["cost_usd"].(float64) <= spent || r.body["cost_usd"].(float64) > r.body["cost_limit_usd"].(float64) {
+		t.Errorf("read at last: %s", r.raw)
+	}
 }
 
 func TestAIPDFForCustomersIsReviewed(t *testing.T) {
@@ -1434,6 +1556,72 @@ func (h *harness) text(query string, args ...any) string {
 func (h *harness) storageDeleted(ws, key string) bool {
 	h.t.Helper()
 	return slices.ContainsFunc(h.jobs("storage_delete", ws), func(j riverJob) bool { return strings.Contains(string(j.args), key) })
+}
+
+func TestAIFileReplacedWhileItsInboxIsDeleted(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")})
+	r := tm.aiFile(tm.owner, "team", file{"a.md", "text/markdown", []byte("Text.")}, nil)
+	if r.status != http.StatusCreated {
+		t.Fatalf("file %d %s", r.status, r.raw)
+	}
+	id := r.str("id")
+	ctx := context.Background()
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback(ctx)
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM ai_inboxes WHERE inbox_id = $1 FOR UPDATE", tm.inbox); err != nil {
+		t.Fatal(err)
+	}
+	waiting := func(on int32) int32 {
+		t.Helper()
+		for end := time.Now().Add(5 * time.Second); time.Now().Before(end); time.Sleep(10 * time.Millisecond) {
+			var pid int32
+			if err := h.st.Pool.QueryRow(ctx, "SELECT coalesce(max(pid), 0) FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid))", on).Scan(&pid); err != nil {
+				t.Fatal(err)
+			}
+			if pid != 0 {
+				return pid
+			}
+		}
+		t.Fatal("nothing waits")
+		return 0
+	}
+	replaced, deleted := make(chan response, 1), make(chan response, 1)
+	go func() {
+		replaced <- tm.owner.uploadAs("/v1/ai/documents/"+id+"/file", "file", nil, []file{{"b.md", "text/markdown", []byte("Newer.")}})
+	}()
+	replacing := waiting(int32(tx.Conn().PgConn().PID()))
+	go func() { deleted <- tm.owner.do("DELETE", "/v1/inboxes/"+tm.inbox, nil) }()
+	waiting(replacing)
+	if err := tx.Rollback(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-replaced; r.status != http.StatusOK {
+		t.Fatalf("replaced %d %s", r.status, r.raw)
+	}
+	if r := <-deleted; r.status != http.StatusNoContent {
+		t.Fatalf("deleted %d %s", r.status, r.raw)
+	}
+	var keys []string
+	for _, j := range h.jobs("storage_delete", tm.ws) {
+		var a api.StorageDeleteArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			t.Fatal(err)
+		}
+		for _, k := range a.Keys {
+			if strings.Contains(k, "/ai-documents/") {
+				keys = append(keys, k)
+			}
+		}
+	}
+	if slices.Sort(keys); len(slices.Compact(keys)) != 2 {
+		t.Errorf("of the old and the new file %v are deleted", keys)
+	}
 }
 
 func TestAIFilesAreDeleted(t *testing.T) {

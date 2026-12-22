@@ -155,6 +155,7 @@ func (e AiConnectionState) Valid() bool {
 // Defines values for AiDocumentError.
 const (
 	AiDocumentErrorBudget       AiDocumentError = "budget"
+	AiDocumentErrorCostLimit    AiDocumentError = "cost_limit"
 	AiDocumentErrorNoText       AiDocumentError = "no_text"
 	AiDocumentErrorNotConnected AiDocumentError = "not_connected"
 	AiDocumentErrorPageTooLong  AiDocumentError = "page_too_long"
@@ -167,6 +168,8 @@ const (
 func (e AiDocumentError) Valid() bool {
 	switch e {
 	case AiDocumentErrorBudget:
+		return true
+	case AiDocumentErrorCostLimit:
 		return true
 	case AiDocumentErrorNoText:
 		return true
@@ -10524,7 +10527,11 @@ type AiDocument struct {
 	// Characters The length of the text.
 	Characters int32 `json:"characters"`
 
-	// CostUsd What reading the present PDF cost so far. Only for owners and admins in the panel.
+	// CostLimitUsd The most it may cost, as confirmed. Only for owners and admins in the panel.
+	CostLimitUsd *float64 `json:"cost_limit_usd,omitempty"`
+
+	// CostUsd What reading the present PDF cost so far, a call under way counted with the most it can cost.
+	// Only for owners and admins in the panel.
 	CostUsd   *float64  `json:"cost_usd,omitempty"`
 	CreatedAt time.Time `json:"created_at"`
 
@@ -10596,6 +10603,7 @@ type AiDocumentCreate struct {
 
 // AiDocumentError Why a PDF could not be read:
 // - `budget`: the monthly budget is spent.
+// - `cost_limit`: going on could cost more than was confirmed. Retry with a new `confirm_cost_usd`.
 // - `not_connected`: there is no key any more.
 // - `provider`: the provider refuses the key, or did not answer twice.
 // - `page_too_long`: one page holds more text than a model writes in one answer.
@@ -10608,7 +10616,7 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 }
@@ -10623,6 +10631,12 @@ type AiDocumentPage struct {
 
 	// NextCursor Absent on the last page.
 	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
+// AiDocumentRetry defines model for AiDocumentRetry.
+type AiDocumentRetry struct {
+	// ConfirmCostUsd The most reading the pages that are left may cost, on top of what was spent.
+	ConfirmCostUsd *float64 `json:"confirm_cost_usd,omitempty"`
 }
 
 // AiDocumentState - `reading`: a model is writing out the text of a PDF.
@@ -10659,7 +10673,7 @@ type AiDocumentUpload struct {
 	// - `team`: only for drafts that a member reads first.
 	Audience AiAudience `json:"audience"`
 
-	// ConfirmCostUsd What reading the PDF may cost. Ignored for other files, which cost nothing.
+	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
 
@@ -12524,7 +12538,7 @@ type AnalyticsRangeProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -12553,7 +12567,7 @@ type AnalyticsRangeProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages         *int32              `json:"pages,omitempty"`
 	RawWindowFrom *openapi_types.Date `json:"raw_window_from,omitempty"`
 
@@ -15089,7 +15103,7 @@ type BroadcastProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -15121,7 +15135,7 @@ type BroadcastProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Recipients `audience_changed` only: the audience count now.
@@ -16016,7 +16030,7 @@ type ChangelogConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -16045,7 +16059,7 @@ type ChangelogConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21276,7 +21290,7 @@ type EmailDesignProblem struct {
 	Detail *string             `json:"detail,omitempty"`
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21305,7 +21319,7 @@ type EmailDesignProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -21713,7 +21727,7 @@ type EmailImageProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -21742,7 +21756,7 @@ type EmailImageProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -23237,7 +23251,7 @@ type HelpConflictProblem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -23266,7 +23280,7 @@ type HelpConflictProblem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -27104,7 +27118,7 @@ type MigrationFileProblem struct {
 	// Entry `file_refused` only: the zip entry it is about, when one is.
 	Entry *string `json:"entry,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -27136,7 +27150,7 @@ type MigrationFileProblem struct {
 	// MissingParts `upload_incomplete` only: the first parts that are missing, at most 100.
 	MissingParts *[]int32 `json:"missing_parts,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Reason `file_refused` only.
@@ -28504,7 +28518,7 @@ type Problem struct {
 	Count  *int64  `json:"count,omitempty"`
 	Detail *string `json:"detail,omitempty"`
 
-	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most.
+	// EstimatedCostUsd `confirm_cost_mismatch` on a PDF for the AI agent: what reading them once can cost.
 	EstimatedCostUsd *float64 `json:"estimated_cost_usd,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
@@ -28533,7 +28547,7 @@ type Problem struct {
 	// conversation's id.
 	MergedIntoId *uuid.UUID `json:"merged_into_id,omitempty"`
 
-	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has.
+	// Pages `confirm_cost_mismatch` on a PDF for the AI agent: how many pages are to be read.
 	Pages *int32 `json:"pages,omitempty"`
 
 	// Scope `insufficient_scope` only: the scope the API key lacks.
@@ -39384,6 +39398,9 @@ type ConfirmAiDocumentJSONRequestBody = AiDocumentConfirm
 
 // ReplaceAiDocumentFileMultipartRequestBody defines body for ReplaceAiDocumentFile for multipart/form-data ContentType.
 type ReplaceAiDocumentFileMultipartRequestBody = AiDocumentFileUpload
+
+// RetryAiDocumentJSONRequestBody defines body for RetryAiDocument for application/json ContentType.
+type RetryAiDocumentJSONRequestBody = AiDocumentRetry
 
 // UpdateAiQuestionJSONRequestBody defines body for UpdateAiQuestion for application/json ContentType.
 type UpdateAiQuestionJSONRequestBody = AiQuestionUpdate
@@ -96652,6 +96669,7 @@ func (response ReplaceAiDocumentFile422ApplicationProblemPlusJSONResponse) Visit
 type RetryAiDocumentRequestObject struct {
 	DocumentId AiDocumentId `json:"documentId"`
 	Params     RetryAiDocumentParams
+	Body       *RetryAiDocumentJSONRequestBody
 }
 
 type RetryAiDocumentResponseObject interface {
@@ -96740,6 +96758,20 @@ func (response RetryAiDocument409ApplicationProblemPlusJSONResponse) VisitRetryA
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RetryAiDocument422ApplicationProblemPlusJSONResponse Problem
+
+func (response RetryAiDocument422ApplicationProblemPlusJSONResponse) VisitRetryAiDocumentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(422)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -149246,6 +149278,16 @@ func (sh *strictHandler) RetryAiDocument(w http.ResponseWriter, r *http.Request,
 
 	request.DocumentId = documentId
 	request.Params = params
+
+	var body RetryAiDocumentJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
 
 	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
 		return sh.ssi.RetryAiDocument(ctx, request.(RetryAiDocumentRequestObject))

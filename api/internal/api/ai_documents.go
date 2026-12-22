@@ -84,7 +84,7 @@ func aiDocumentOut(p principal, d store.AiDocument) oas.AiDocument {
 		CreatedByMemberId: d.CreatedByMemberID, CreatedAt: d.CreatedAt, UpdatedAt: d.UpdatedAt,
 	}
 	if d.Kind == string(oas.AiDocumentPdf) && memberSession(p) && requireManager(p) == nil {
-		out.CostUsd = new(float64(d.CostMicros) / aiMicros)
+		out.CostUsd, out.CostLimitUsd = new(float64(d.CostMicros)/aiMicros), new(float64(d.CostLimitMicros)/aiMicros)
 	}
 	return out
 }
@@ -130,7 +130,7 @@ func (s *Server) ListAiDocuments(ctx context.Context, req oas.ListAiDocumentsReq
 	for _, d := range rows {
 		item := aiDocumentOut(p, store.AiDocument{
 			ID: d.ID, InboxID: d.InboxID, Title: d.Title, Locale: d.Locale, Kind: d.Kind, Audience: d.Audience, State: d.State,
-			Filename: d.Filename, SizeBytes: d.SizeBytes, Pages: d.Pages, Error: d.Error, CostMicros: d.CostMicros,
+			Filename: d.Filename, SizeBytes: d.SizeBytes, Pages: d.Pages, Error: d.Error, CostMicros: d.CostMicros, CostLimitMicros: d.CostLimitMicros,
 			ReviewedAt: d.ReviewedAt, ReviewedByMemberID: d.ReviewedByMemberID, CreatedByMemberID: d.CreatedByMemberID, CreatedAt: d.CreatedAt, UpdatedAt: d.UpdatedAt,
 		})
 		item.Body, item.Version, item.Characters = nil, nil, d.Characters
@@ -197,7 +197,7 @@ func (s *Server) addAIDocument(ctx context.Context, p principal, inboxID uuid.UU
 		}
 		arg.Kind, arg.Body, arg.StorageKey, arg.Filename, arg.SizeBytes = string(up.kind), up.text, &up.key, &up.filename, new(int64(len(up.data)))
 		if up.isPDF() {
-			arg.State, arg.Pages, arg.ReadID = aiDocumentReading, new(int32(up.pages)), new(newID())
+			arg.State, arg.Pages, arg.ReadID, arg.CostLimitMicros = aiDocumentReading, new(int32(up.pages)), new(newID()), up.costLimit
 		}
 	}
 	most := s.ai.MaxDocuments
@@ -274,11 +274,16 @@ func visibleAIDocument(ctx context.Context, q *store.Queries, p principal, id uu
 	return d, err
 }
 
-// lockAIDocument locks a document the caller may change, after its inbox's agent as every writer of
-// passages does.
+// lockAIDocument locks a document the caller may change, after its inbox and that inbox's agent as every writer of
+// passages does. Deleting the inbox waits for the share lock and then finds the files stored meanwhile.
 func lockAIDocument(ctx context.Context, q *store.Queries, p principal, id uuid.UUID) (store.AiDocument, error) {
 	d, err := visibleAIDocument(ctx, q, p, id)
 	if err != nil {
+		return d, err
+	}
+	if _, err := q.ShareInboxPurpose(ctx, store.ShareInboxPurposeParams{WorkspaceID: d.WorkspaceID, ID: d.InboxID}); store.IsNotFound(err) {
+		return d, errAIDocumentGone
+	} else if err != nil {
 		return d, err
 	}
 	if _, err := q.LockAiInbox(ctx, store.LockAiInboxParams{WorkspaceID: d.WorkspaceID, InboxID: d.InboxID}); store.IsNotFound(err) {
@@ -475,7 +480,7 @@ func (s *Server) ReplaceAiDocumentFile(ctx context.Context, req oas.ReplaceAiDoc
 			StorageKey: &up.key, Filename: &up.filename, SizeBytes: new(int64(len(up.data))), Now: s.now(),
 		}
 		if up.isPDF() {
-			arg.State, arg.Pages, arg.ReadID = aiDocumentReading, new(int32(up.pages)), new(newID())
+			arg.State, arg.Pages, arg.ReadID, arg.CostLimitMicros = aiDocumentReading, new(int32(up.pages)), new(newID()), up.costLimit
 		}
 		if doc, err = q.ReplaceAiDocumentFile(ctx, arg); err != nil {
 			return err
@@ -504,14 +509,34 @@ func (s *Server) RetryAiDocument(ctx context.Context, req oas.RetryAiDocumentReq
 		if cur.State != string(oas.AiDocumentFailed) {
 			return errAIDocumentNoRetry
 		}
-		if err := s.aiMayRead(ctx, q, cur.WorkspaceID); err != nil {
+		if deref(cur.Error) == string(oas.AiDocumentErrorTooLong) {
+			return errAIFileLong
+		}
+		conn, err := s.aiMayRead(ctx, q, cur.WorkspaceID)
+		if err != nil {
 			return err
 		}
-		if err := q.ResetAiDocumentParts(ctx, store.ResetAiDocumentPartsParams{WorkspaceID: cur.WorkspaceID, DocumentID: cur.ID}); err != nil {
+		parts, err := q.ResetAiDocumentParts(ctx, store.ResetAiDocumentPartsParams{
+			WorkspaceID: cur.WorkspaceID, DocumentID: cur.ID, Again: deref(cur.Error) == string(oas.AiDocumentErrorNoText),
+		})
+		if err != nil {
 			return err
 		}
+		limit := cur.CostLimitMicros
+		var confirmed *float64
+		if req.Body != nil {
+			confirmed = req.Body.ConfirmCostUsd
+		}
+		if confirmed == nil {
+			confirmed = new(max(float64(limit-cur.CostMicros)/aiMicros, 0))
+		}
+		left, err := aiReadLimit(conn.Provider, parts, confirmed)
+		if err != nil {
+			return err
+		}
+		limit = cur.CostMicros + left
 		read := newID()
-		if doc, err = q.RetryAiDocument(ctx, store.RetryAiDocumentParams{WorkspaceID: cur.WorkspaceID, ID: cur.ID, ReadID: read, Now: s.now()}); err != nil {
+		if doc, err = q.RetryAiDocument(ctx, store.RetryAiDocumentParams{WorkspaceID: cur.WorkspaceID, ID: cur.ID, ReadID: read, CostLimitMicros: limit, Now: s.now()}); err != nil {
 			return err
 		}
 		ev.job(AIReadDocumentArgs{WorkspaceID: cur.WorkspaceID, DocumentID: cur.ID, ReadID: read}, nil)
