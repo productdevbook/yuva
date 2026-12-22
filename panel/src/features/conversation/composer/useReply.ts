@@ -5,23 +5,31 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "@/lib/toast"
 import { pickOf, useDesignBlocked } from "@/features/conversation/design"
 import { formatWhen } from "@/lib/format"
-import { clearSendFailure, usePendingReplies, useSendFailure, type SendRequest } from "@/features/conversation/outbox"
+import {
+  clearSendFailure,
+  prepare,
+  restoreDraftOf,
+  setFailure,
+  usePendingReplies,
+  useSendFailure,
+  type SendRequest,
+} from "@/features/conversation/outbox"
 import { EMPTY, useFields, useKeptFields, type Fields } from "@/features/conversation/composer/fields"
 import { savedMailFile } from "@/features/conversation/composer/files"
 import { fromError, useSender } from "@/features/conversation/composer/sender"
 import { useMentions } from "@/features/conversation/composer/useMentions"
-import { readDraft } from "@/features/conversation/drafts"
-import { goneDrafts, withoutDrafts } from "@/features/conversation/ai/taken"
+import { readDraft, useDraftKey, writeDraft } from "@/features/conversation/drafts"
+import { foundDraft, goneDrafts, joined, withoutDrafts } from "@/features/conversation/ai/taken"
 import { useCurrent } from "@/features/conversation/current"
 import { useOwnAddress } from "@/features/conversation/ownAddress"
 import {
   adoptDraft,
   discardSavedDraft,
   draftOf,
+  isLeavingDraft,
   isOwnDraft,
   savedDraftFiles,
   savedDraftId,
-  takeSavedDraft,
   useOwnDrafts,
   useReplyAutosave,
 } from "@/features/conversation/ownDraft"
@@ -58,17 +66,19 @@ export function useReply({
   const qc = useQueryClient()
   const { workspaceId: ws, membership } = useSession()
   const me = membership.member_id
-  const [fields, set] = useFields(c.id)
+  const place = useDraftKey(c.id)
+  const [fields, set] = useFields(place)
   const [editing, setEditing] = useState<Message | null>(null)
   const [answered, setAnswered] = useState<Message>()
   const [mentioned, setMentioned] = useState<{ id: string; label: string }[]>([])
   const [noting, setNoting] = useState(false)
   const [error, setError] = useState<unknown>(null)
   const [restored, setRestored] = useState(false)
-  const [leftId] = useState(() => readDraft(c.id).savedId)
+  const [left] = useState(() => readDraft(place))
+  const leftId = left.savedId
   const [adopting, setAdopting] = useState<{ draft: Message; unsigned: boolean; typed?: boolean } | null>(null)
   const stash = useRef<Fields | null>(null)
-  const sending = useRef(false)
+  const submitted = useRef<Fields | null>(null)
   const typing = useTypingSender(c.id)
   const drafts = useDraftActions()
   const { mode, body, files, savedFiles, articles, macro, design, taken } = fields
@@ -116,7 +126,7 @@ export function useReply({
 
   const signatures = useMySignatures()
   const signature = signatures.data?.find((s) => s.inbox_id === c.inbox_id)?.html
-  const storedFiles = savedDraftFiles(c.id)
+  const storedFiles = savedDraftFiles(place)
   const linkedDraft = suggestion && linked === suggestion.id ? suggestion : undefined
   const draftFrom = (editing ?? linkedDraft ?? adopting?.draft)?.draft_from_address ?? ""
   const sender = useSender(c, mailing, fields.from, draftFrom)
@@ -133,12 +143,13 @@ export function useReply({
   const bare = files.length === 0 && savedFiles.length === 0 && articles.length === 0
   const plain = bare && !macro
   const storable = plain || (kept.length > 0 && bare)
-  const held = !!linkedDraft || taken.some((x) => x.ranges.length > 0)
-  const unread = !!leftId && !restored && !savedDraftId(c.id)
+  const foreignFiles = !!linkedDraft?.attachments.length
+  const unread = !!leftId && !restored && !savedDraftId(place)
   const autosaves =
-    mailed && !blocked && !!to && storable && !problem && !editing && !held && !unread && !sender.blocked
+    mailed && !blocked && !!to && storable && !problem && !editing && !foreignFiles && !unread && !sender.blocked
+  const lasting = gone.length > 0 ? withoutDrafts(body, taken, gone).body : body
   const autosave = useReplyAutosave(c.id, autosaves, {
-    body: markdown ? body : withoutPictures(body, attached.length),
+    body: markdown ? lasting : withoutPictures(lasting, attached.length),
     markdown,
     unsigned,
     design: activeDesign,
@@ -156,37 +167,52 @@ export function useReply({
   const fromFailure =
     sender.offered && !note && !blocked ? (fromError(failure?.error) ?? fromError(autosave.error)) : undefined
 
-  useKeptFields(c.id, fields, {
+  const stored = autosaves && (autosave.state === "saved" || autosave.state === "idle")
+  const asLeft = !restored && !!left.stored && !note && body === left.body
+  useKeptFields(place, fields, {
     paused: !!editing,
-    reloads: !autosaves || (autosave.state !== "saved" && autosave.state !== "idle"),
+    reloads: !stored || taken.some((x) => x.ranges.length > 0),
+    stored: stored || asLeft,
     gone,
-    savedId: savedDraftId(c.id) ?? (restored ? undefined : leftId),
+    savedId: savedDraftId(place) ?? (restored ? undefined : leftId),
   })
 
   const own = useOwnDrafts(c.id, mailing)
   const queued = usePendingReplies(c.id)
-  if (!restored && own.data && !own.isFetching && signatures.data) {
+  if (!restored && items && own.data && !own.isFetching && signatures.data) {
     setRestored(true)
     const typed = !!body.trim()
     const mine = own.data.items
       .map((i) => i.draft)
-      .filter((d) => isOwnDraft(d, me) && !d.scheduled_at && !d.send_error && !queued.some((p) => p.messageId === d.id))
+      .filter(
+        (d) =>
+          isOwnDraft(d, me) &&
+          !d.scheduled_at &&
+          !d.send_error &&
+          !isLeavingDraft(d.id) &&
+          !queued.some((p) => p.messageId === d.id || p.draftId === d.id)
+      )
       .find((d) => !typed || (!note && d.id === leftId))
-    if (mine && !savedDraftId(c.id)) {
+    if (mine && !savedDraftId(place)) {
       const noSignature = !!signature && !mine.signature_html
       const theirs = { design: pickOf(mine), unsigned: noSignature, to: mine.draft_to_address ?? "" }
-      if (typed)
+      if (typed && !asLeft)
         set((f) => ({ ...theirs, design: f.design ?? theirs.design, to: f.to === undefined ? theirs.to : f.to }))
-      else set({ ...theirs, body: mine.body })
-      setAdopting({ draft: mine, unsigned: noSignature, typed })
-    }
+      else
+        set({
+          ...theirs,
+          body: mine.body,
+          ...(typed || !suggestion ? {} : { taken: foundDraft(mine.body, suggestion) }),
+        })
+      setAdopting({ draft: mine, unsigned: noSignature, typed: typed && !asLeft })
+    } else if (asLeft && !savedDraftId(place)) set(EMPTY)
   }
   useEffect(() => {
     if (!adopting) return
     const { draft, unsigned: bare, typed } = adopting
-    adoptDraft(c.id, { ...draftOf(draft), unsigned: bare })
+    adoptDraft(place, { ...draftOf(draft), unsigned: bare })
     if (draft.attachments.length > 0 && !typed) set({ body: draft.body })
-  }, [adopting, c.id, set])
+  }, [adopting, place, set])
 
   const stopTyping = typing.stop
   useEffect(() => {
@@ -237,36 +263,41 @@ export function useReply({
       .catch(setError)
   }
 
-  const send = async (close: boolean, sendAt?: Date) => {
-    if (!hasContent || note || refused || sending.current) return
+  const deliver = async (req: SendRequest) => {
+    if (mailing) {
+      const { id, failure } = await autosave.submit(autosaves)
+      if (id) req.draft = { id, fresh: autosaves && !failure, kept: storedFiles }
+      if (failure && kept.length > 0) {
+        setFailure(place, { error: failure.error, designed: !!req.design })
+        restoreDraftOf(place, req)
+        return
+      }
+    }
+    actions.send(req)?.catch(() =>
+      set((f) => ({
+        ...joined(req, f),
+        files: f.files.length ? f.files : files,
+        savedFiles: f.savedFiles.length ? f.savedFiles : savedFiles,
+        articles: f.articles.length ? f.articles : articles,
+        macro: f.macro ?? macro,
+        design: f.design ?? activeDesign,
+        from: f.from ?? fields.from,
+        to: f.to === undefined ? fields.to : f.to,
+      }))
+    )
+  }
+
+  const send = (close: boolean, sendAt?: Date) => {
+    if (!hasContent || note || refused || submitted.current === fields) return
     if (editing) {
       saveEdit()
       return
     }
-    sending.current = true
+    submitted.current = fields
     typing.stop()
-    clearSendFailure(c.id)
-    let draft: SendRequest["draft"]
-    if (mailing) {
-      let fresh = autosaves
-      if (fresh) {
-        const flushed = await autosave.flush().then(
-          () => undefined,
-          (e: unknown) => ({ error: e })
-        )
-        if (flushed && kept.length > 0) {
-          setError(flushed.error)
-          sending.current = false
-          return
-        }
-        fresh = !flushed
-      }
-      const id = takeSavedDraft(c.id)
-      if (id) draft = { id, fresh, kept: storedFiles }
-      setAdopting(null)
-    }
-    actions
-      .send({
+    clearSendFailure(place)
+    void prepare(
+      deliver({
         body,
         files,
         savedFiles,
@@ -282,27 +313,15 @@ export function useReply({
         format: mailed ? (markdown ? "markdown" : "text") : undefined,
         to: elsewhere || (mailed && fields.to === "" ? contactAddress : "") || undefined,
         toChosen: fields.to,
-        draft,
         sendAt,
         design: activeDesign,
         ...(mailing ? { cc: fields.cc, bcc: fields.bcc.length ? fields.bcc : undefined } : {}),
       })
-      ?.catch(() =>
-        set((f) => ({
-          body: f.body || body,
-          files: f.files.length ? f.files : files,
-          savedFiles: f.savedFiles.length ? f.savedFiles : savedFiles,
-          articles: f.articles.length ? f.articles : articles,
-          macro: f.macro ?? macro,
-          design: f.design ?? activeDesign,
-          from: f.from ?? fields.from,
-          to: f.to === undefined ? fields.to : f.to,
-          taken: f.body ? f.taken : taken,
-        }))
-      )
+    )
+    writeDraft(place, { body: "", mode: "message", files: [], savedFiles: [], articles: [] })
+    setAdopting(null)
     set(EMPTY)
     setError(null)
-    sending.current = false
   }
 
   const addNote = () => {
@@ -334,7 +353,7 @@ export function useReply({
       set((f) => ({ body: `${f.body.trimEnd()}\n\n${m.body}` }))
       drafts.discard.mutate(m)
     } else {
-      adoptDraft(c.id, { ...draftOf(m), unsigned: false })
+      adoptDraft(place, { ...draftOf(m), unsigned: false })
       set({ from: m.draft_from_address ?? null, to: m.draft_to_address ?? "", body: m.body, design: pickOf(m) })
     }
   }
@@ -355,7 +374,7 @@ export function useReply({
     nobody,
     newcomer,
     pickTo: (address: string | null) => {
-      clearSendFailure(c.id)
+      clearSendFailure(place)
       set({ to: address?.toLowerCase() === contactAddress.toLowerCase() ? "" : address })
     },
     gone,
@@ -367,7 +386,7 @@ export function useReply({
     discardStored:
       storedFiles.length > 0 && !editing && !linkedDraft
         ? () => {
-            void discardSavedDraft(c.id)?.catch(setError)
+            void discardSavedDraft(place)?.catch(setError)
             setAdopting(null)
             set(EMPTY)
           }
@@ -384,20 +403,20 @@ export function useReply({
     sender,
     fromFailure,
     changeFrom: (from: string) => {
-      clearSendFailure(c.id)
+      clearSendFailure(place)
       set({ from })
     },
     pickFrom: (address: string) => {
-      clearSendFailure(c.id)
+      clearSendFailure(place)
       sender.pick(address)
     },
-    saveState: autosaves && body.trim() !== "" ? autosave.state : ("idle" as const),
+    saveState: autosaves && gone.length === 0 && body.trim() !== "" ? autosave.state : ("idle" as const),
     goneFile,
     removeSavedFile: (id: string) => {
       set((f) => ({ savedFiles: f.savedFiles.filter((x) => x.id !== id) }))
       if (id !== goneFile) return
       setError(null)
-      clearSendFailure(c.id)
+      clearSendFailure(place)
     },
     error: error ?? (fromFailure ? undefined : failure?.error),
     errorDesigned: !error && !fromFailure && failure?.designed,
