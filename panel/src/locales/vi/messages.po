@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Đã tạo một bản xuất số liệu phân tích"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Đã tạo một bản xuất dữ liệu của một liên hệ"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Tạo bởi"
@@ -6837,10 +6833,6 @@ msgstr "Đã tạo khóa API {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Đã tạo quy tắc tự động hóa {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Đã tạo thẻ liên hệ {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Đã xóa quy tắc tự động hóa {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Đã xóa thẻ liên hệ {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Đã xóa hộp thư đến {name}"
 
@@ -7833,10 +7821,6 @@ msgstr "Tải xuống email gốc (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Tải xuống các dòng bị bỏ qua"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Đã tải xuống một bản xuất dữ liệu của một liên hệ"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

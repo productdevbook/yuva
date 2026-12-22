@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "Izradio/la izvoz analitike"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "Izradio/la izvoz podataka kontakta"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "Izradio/la"
@@ -6837,10 +6833,6 @@ msgstr "Izradio/la API ključ {name}"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "Stvorio/la pravilo automatizacije {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "Stvorio/la tag kontakata {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "Izbrisao/la pravilo automatizacije {name}"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "Izbrisao/la tag kontakata {name}"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "Izbrisao/la sandučić {name}"
 
@@ -7833,10 +7821,6 @@ msgstr "Preuzmi izvornu e-poštu (.eml)"
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "Preuzmi izostavljene retke"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "Preuzeo/la izvoz podataka kontakta"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx

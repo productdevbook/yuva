@@ -6818,10 +6818,6 @@ msgstr "Created {key}"
 msgid "Created an analytics export"
 msgstr "ஒரு பகுப்பாய்வு ஏற்றுமதியை உருவாக்கினார்"
 
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியை உருவாக்கினார்"
-
 #: src/features/broadcasts/Details.tsx
 msgid "Created by"
 msgstr "உருவாக்கியவர்"
@@ -6837,10 +6833,6 @@ msgstr "API விசை {name}-ஐ உருவாக்கினார்"
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ உருவாக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Created the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ உருவாக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Created the DKIM key {selector}"
@@ -7457,10 +7449,6 @@ msgid "Deleted the automation rule {name}"
 msgstr "தானியங்கி விதி {name} ஐ நீக்கினார்"
 
 #: src/features/settings/workspace/auditSentence.ts
-msgid "Deleted the contact tag {name}"
-msgstr "தொடர்புக் குறிச்சொல் {name}-ஐ நீக்கினார்"
-
-#: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the inbox {name}"
 msgstr "இன்பாக்ஸ் {name}-ஐ நீக்கினார்"
 
@@ -7833,10 +7821,6 @@ msgstr "அசல் மின்னஞ்சலைப் பதிவிறக�
 #: src/features/contact/import/ContactImports.tsx
 msgid "Download the rows left out"
 msgstr "விடுபட்ட வரிசைகளைப் பதிவிறக்கு"
-
-#: src/features/settings/workspace/auditSentence.ts
-msgid "Downloaded an export of a contact's data"
-msgstr "ஒரு தொடர்பின் தரவின் ஏற்றுமதியைப் பதிவிறக்கினார்"
 
 #: src/features/compose/MailForm.tsx
 #: src/features/compose/MailSide.tsx
