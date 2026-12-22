@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">无法发送此类文件。</string>
     <string name="yuva_error_generic">出了点问题。</string>
     <string name="yuva_error_network">没有网络连接。请检查网络后重试。</string>
+    <string name="yuva_error_outbox_full">等待发送的消息过多。</string>
     <string name="yuva_error_retry">重试</string>
     <string name="yuva_feedback_allow_email">也请通过电子邮件回复我</string>
     <string name="yuva_feedback_cancel">取消</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">打开状态页面</string>
     <string name="yuva_status_closed">已关闭</string>
     <string name="yuva_thread_attach">添加图片</string>
-    <string name="yuva_thread_failed">未发送。点按重试。</string>
+    <string name="yuva_thread_not_sent">未发送</string>
+    <string name="yuva_thread_waiting">等待发送</string>
+    <string name="yuva_thread_delete">删除</string>
     <string name="yuva_thread_placeholder">输入消息…</string>
     <string name="yuva_thread_seen">已读</string>
     <string name="yuva_thread_send">发送</string>

@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Dieser Dateityp kann nicht gesendet werden.</string>
     <string name="yuva_error_generic">Etwas ist schiefgelaufen.</string>
     <string name="yuva_error_network">Keine Verbindung. Prüfen Sie Ihr Internet und versuchen Sie es erneut.</string>
+    <string name="yuva_error_outbox_full">Zu viele Nachrichten warten auf den Versand.</string>
     <string name="yuva_error_retry">Erneut versuchen</string>
     <string name="yuva_feedback_allow_email">Antworten Sie mir auch per E-Mail</string>
     <string name="yuva_feedback_cancel">Abbrechen</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Öffnet die Statusseite</string>
     <string name="yuva_status_closed">Geschlossen</string>
     <string name="yuva_thread_attach">Bild anhängen</string>
-    <string name="yuva_thread_failed">Nicht gesendet. Zum Wiederholen tippen.</string>
+    <string name="yuva_thread_not_sent">Nicht gesendet</string>
+    <string name="yuva_thread_waiting">Wartet auf Versand</string>
+    <string name="yuva_thread_delete">Löschen</string>
     <string name="yuva_thread_placeholder">Nachricht schreiben…</string>
     <string name="yuva_thread_seen">Gesehen</string>
     <string name="yuva_thread_send">Senden</string>

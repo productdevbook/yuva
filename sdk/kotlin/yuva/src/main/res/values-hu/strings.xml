@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Ez a fájltípus nem küldhető el.</string>
     <string name="yuva_error_generic">Hiba történt.</string>
     <string name="yuva_error_network">Nincs kapcsolat. Ellenőrizze az internetet, és próbálja újra.</string>
+    <string name="yuva_error_outbox_full">Túl sok üzenet vár küldésre.</string>
     <string name="yuva_error_retry">Újra</string>
     <string name="yuva_feedback_allow_email">Válaszoljon e-mailben is</string>
     <string name="yuva_feedback_cancel">Mégse</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Megnyitja az állapotoldalt</string>
     <string name="yuva_status_closed">Lezárva</string>
     <string name="yuva_thread_attach">Kép csatolása</string>
-    <string name="yuva_thread_failed">Nem lett elküldve. Koppintson az újrapróbáláshoz.</string>
+    <string name="yuva_thread_not_sent">Nem lett elküldve</string>
+    <string name="yuva_thread_waiting">Küldésre vár</string>
+    <string name="yuva_thread_delete">Törlés</string>
     <string name="yuva_thread_placeholder">Írjon üzenetet…</string>
     <string name="yuva_thread_seen">Látta</string>
     <string name="yuva_thread_send">Küldés</string>

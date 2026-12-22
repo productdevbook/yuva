@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">無法傳送此類檔案。</string>
     <string name="yuva_error_generic">發生了一些問題。</string>
     <string name="yuva_error_network">沒有網路連線。請檢查網路後再試一次。</string>
+    <string name="yuva_error_outbox_full">等待傳送的訊息過多。</string>
     <string name="yuva_error_retry">重試</string>
     <string name="yuva_feedback_allow_email">也請透過電子郵件回覆我</string>
     <string name="yuva_feedback_cancel">取消</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">開啟狀態頁面</string>
     <string name="yuva_status_closed">已關閉</string>
     <string name="yuva_thread_attach">附加圖片</string>
-    <string name="yuva_thread_failed">未傳送。點一下以重試。</string>
+    <string name="yuva_thread_not_sent">未傳送</string>
+    <string name="yuva_thread_waiting">等待傳送</string>
+    <string name="yuva_thread_delete">刪除</string>
     <string name="yuva_thread_placeholder">輸入訊息…</string>
     <string name="yuva_thread_seen">已讀</string>
     <string name="yuva_thread_send">傳送</string>

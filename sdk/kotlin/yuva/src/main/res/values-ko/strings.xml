@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">이 형식의 파일은 보낼 수 없습니다.</string>
     <string name="yuva_error_generic">문제가 발생했습니다.</string>
     <string name="yuva_error_network">연결되지 않았습니다. 인터넷을 확인하고 다시 시도해 주세요.</string>
+    <string name="yuva_error_outbox_full">전송 대기 중인 메시지가 너무 많습니다.</string>
     <string name="yuva_error_retry">다시 시도</string>
     <string name="yuva_feedback_allow_email">이메일로도 답변해 주세요</string>
     <string name="yuva_feedback_cancel">취소</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">상태 페이지를 엽니다</string>
     <string name="yuva_status_closed">종료됨</string>
     <string name="yuva_thread_attach">이미지 첨부</string>
-    <string name="yuva_thread_failed">전송하지 못했습니다. 탭하여 다시 시도하세요.</string>
+    <string name="yuva_thread_not_sent">전송하지 못했습니다</string>
+    <string name="yuva_thread_waiting">전송 대기 중</string>
+    <string name="yuva_thread_delete">삭제</string>
     <string name="yuva_thread_placeholder">메시지를 입력하세요…</string>
     <string name="yuva_thread_seen">읽음</string>
     <string name="yuva_thread_send">보내기</string>

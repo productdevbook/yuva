@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ไม่สามารถส่งไฟล์ประเภทนี้ได้</string>
     <string name="yuva_error_generic">เกิดข้อผิดพลาดบางอย่าง</string>
     <string name="yuva_error_network">ไม่มีการเชื่อมต่อ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง</string>
+    <string name="yuva_error_outbox_full">มีข้อความรอส่งมากเกินไป</string>
     <string name="yuva_error_retry">ลองอีกครั้ง</string>
     <string name="yuva_feedback_allow_email">ตอบกลับทางอีเมลด้วย</string>
     <string name="yuva_feedback_cancel">ยกเลิก</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">เปิดหน้าสถานะ</string>
     <string name="yuva_status_closed">ปิดแล้ว</string>
     <string name="yuva_thread_attach">แนบรูปภาพ</string>
-    <string name="yuva_thread_failed">ส่งไม่สำเร็จ แตะเพื่อลองอีกครั้ง</string>
+    <string name="yuva_thread_not_sent">ส่งไม่สำเร็จ</string>
+    <string name="yuva_thread_waiting">รอส่ง</string>
+    <string name="yuva_thread_delete">ลบ</string>
     <string name="yuva_thread_placeholder">พิมพ์ข้อความ…</string>
     <string name="yuva_thread_seen">อ่านแล้ว</string>
     <string name="yuva_thread_send">ส่ง</string>

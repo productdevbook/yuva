@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">اس قسم کی فائل نہیں بھیجی جا سکتی۔</string>
     <string name="yuva_error_generic">کچھ غلط ہو گیا۔</string>
     <string name="yuva_error_network">کنکشن نہیں ہے۔ اپنا انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔</string>
+    <string name="yuva_error_outbox_full">بہت زیادہ پیغامات بھیجے جانے کے منتظر ہیں۔</string>
     <string name="yuva_error_retry">دوبارہ کوشش کریں</string>
     <string name="yuva_feedback_allow_email">مجھے ای میل پر بھی جواب دیں</string>
     <string name="yuva_feedback_cancel">منسوخ کریں</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">اسٹیٹس صفحہ کھولتا ہے</string>
     <string name="yuva_status_closed">بند</string>
     <string name="yuva_thread_attach">تصویر منسلک کریں</string>
-    <string name="yuva_thread_failed">بھیجا نہیں گیا۔ دوبارہ کوشش کے لیے ٹیپ کریں۔</string>
+    <string name="yuva_thread_not_sent">بھیجا نہیں گیا</string>
+    <string name="yuva_thread_waiting">بھیجے جانے کا منتظر</string>
+    <string name="yuva_thread_delete">حذف کریں</string>
     <string name="yuva_thread_placeholder">پیغام لکھیں…</string>
     <string name="yuva_thread_seen">دیکھ لیا</string>
     <string name="yuva_thread_send">بھیجیں</string>

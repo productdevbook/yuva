@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Tento typ souboru nelze odeslat.</string>
     <string name="yuva_error_generic">Něco se pokazilo.</string>
     <string name="yuva_error_network">Bez připojení. Zkontrolujte internet a zkuste to znovu.</string>
+    <string name="yuva_error_outbox_full">Na odeslání čeká příliš mnoho zpráv.</string>
     <string name="yuva_error_retry">Zkusit znovu</string>
     <string name="yuva_feedback_allow_email">Odpovězte mi i e-mailem</string>
     <string name="yuva_feedback_cancel">Zrušit</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Otevře stránku stavu</string>
     <string name="yuva_status_closed">Uzavřeno</string>
     <string name="yuva_thread_attach">Připojit obrázek</string>
-    <string name="yuva_thread_failed">Neodesláno. Klepnutím to zkusíte znovu.</string>
+    <string name="yuva_thread_not_sent">Neodesláno</string>
+    <string name="yuva_thread_waiting">Čeká na odeslání</string>
+    <string name="yuva_thread_delete">Smazat</string>
     <string name="yuva_thread_placeholder">Napište zprávu…</string>
     <string name="yuva_thread_seen">Přečteno</string>
     <string name="yuva_thread_send">Odeslat</string>

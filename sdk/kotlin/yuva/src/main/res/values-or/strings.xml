@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ଏହି ପ୍ରକାର ଫାଇଲ୍ ପଠାଯାଇପାରିବ ନାହିଁ।</string>
     <string name="yuva_error_generic">କିଛି ଭୁଲ ହୋଇଗଲା।</string>
     <string name="yuva_error_network">ସଂଯୋଗ ନାହିଁ। ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ୍ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_error_outbox_full">ବହୁତ ଅଧିକ ମେସେଜ୍ ପଠାଇବାକୁ ଅପେକ୍ଷାରତ।</string>
     <string name="yuva_error_retry">ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ</string>
     <string name="yuva_feedback_allow_email">ମୋତେ ଇମେଲ୍‌ରେ ମଧ୍ୟ ଉତ୍ତର ଦିଅନ୍ତୁ</string>
     <string name="yuva_feedback_cancel">ବାତିଲ୍</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">ସ୍ଥିତି ପୃଷ୍ଠା ଖୋଲେ</string>
     <string name="yuva_status_closed">ବନ୍ଦ</string>
     <string name="yuva_thread_attach">ଛବି ସଂଲଗ୍ନ କରନ୍ତୁ</string>
-    <string name="yuva_thread_failed">ପଠାଯାଇନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରିବାକୁ ଟାପ୍ କରନ୍ତୁ।</string>
+    <string name="yuva_thread_not_sent">ପଠାଯାଇନାହିଁ</string>
+    <string name="yuva_thread_waiting">ପଠାଇବାକୁ ଅପେକ୍ଷାରତ</string>
+    <string name="yuva_thread_delete">ଡିଲିଟ୍ କରନ୍ତୁ</string>
     <string name="yuva_thread_placeholder">ଏକ ବାର୍ତ୍ତା ଲେଖନ୍ତୁ…</string>
     <string name="yuva_thread_seen">ଦେଖାଗଲା</string>
     <string name="yuva_thread_send">ପଠାନ୍ତୁ</string>

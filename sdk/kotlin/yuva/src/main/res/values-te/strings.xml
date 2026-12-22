@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">ఈ రకమైన ఫైల్‌ను పంపలేము.</string>
     <string name="yuva_error_generic">ఏదో తప్పు జరిగింది.</string>
     <string name="yuva_error_network">కనెక్షన్ లేదు. మీ ఇంటర్నెట్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_error_outbox_full">చాలా ఎక్కువ సందేశాలు పంపడానికి వేచి ఉన్నాయి.</string>
     <string name="yuva_error_retry">మళ్లీ ప్రయత్నించండి</string>
     <string name="yuva_feedback_allow_email">నాకు ఇమెయిల్‌లో కూడా సమాధానం ఇవ్వండి</string>
     <string name="yuva_feedback_cancel">రద్దు చేయండి</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">స్థితి పేజీని తెరుస్తుంది</string>
     <string name="yuva_status_closed">మూసివేయబడింది</string>
     <string name="yuva_thread_attach">చిత్రాన్ని జోడించండి</string>
-    <string name="yuva_thread_failed">పంపబడలేదు. మళ్లీ ప్రయత్నించడానికి నొక్కండి.</string>
+    <string name="yuva_thread_not_sent">పంపబడలేదు</string>
+    <string name="yuva_thread_waiting">పంపడానికి వేచి ఉంది</string>
+    <string name="yuva_thread_delete">తొలగించు</string>
     <string name="yuva_thread_placeholder">సందేశం రాయండి…</string>
     <string name="yuva_thread_seen">చూశారు</string>
     <string name="yuva_thread_send">పంపండి</string>

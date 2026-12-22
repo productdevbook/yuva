@@ -26,9 +26,8 @@ code and used as is.
    the host may pass a callback that starts its own sign-in.
 6. **[New]** Help articles and What's new entries are sanitized HTML from the server, shown in a system web
    view with JavaScript off. No third-party rendering dependency. Links open in the system browser.
-7. **[Exists]** on iOS, **[New]** on Android (downloaded attachments exist on both). Unsent messages, drafts and
-   downloaded attachments are device data: kept per channel, never in device backups, deleted at sign-out and
-   when another user signs in.
+7. **[Exists]** Unsent messages, drafts and downloaded attachments are device data: kept per channel, never in
+   device backups, deleted at sign-out and when another user signs in.
 8. **[Exists]** `sdk/` stays MIT with no new third-party dependency. Text comes in the 47 languages the SDKs
    already ship; where the widget has the same sentence, the SDKs use the same wording.
 
@@ -168,9 +167,7 @@ the limit.
 Public reads need no session and create no contact; with a stored session the roadmap reads send it, so
 votes show.
 
-### Outbox
-
-**[Exists]** on iOS, **[New]** on Android.
+### Outbox [Exists]
 
 `client.outbox`: `send(conversationId?, body, attachments, helpArticleId?)`, `pending(conversationId?)`,
 `retry(clientId)`, `discard(clientId)`, `draft(conversationId?)`, `setDraft(conversationId?, text)`, and
@@ -194,7 +191,7 @@ throw); the SDK's screens use the outbox.
 - Deleted: `signOut()`, `identify()` as a different user, a conversation's own on
   `conversation.removed`. Anonymous to identified keeps them (the server moves the conversations).
 
-As built (iOS):
+As built:
 
 - Without a `conversationId` the calls mean the conversation that does not exist yet; there is at most one. When
   its first message is sent, the others and its draft move to the new conversation. The same happens when the
@@ -208,6 +205,9 @@ As built (iOS):
   the host returns it, before the server is asked, so it also happens offline.
 - `send` also throws the existing `413` and `415` before anything is stored. The `outbox_full` error has status
   `0`. A stored file that cannot be read makes the message `failed` with `attachment_unreadable`.
+- Android keeps it in `noBackupFilesDir`, at `yuva/<channel key>/outbox`. The app comes to the foreground when its
+  first activity starts, a rotation included. An old client that is still in memory after the host replaced it
+  does not send the messages of the user who came after.
 
 ## Screens and states
 
@@ -217,9 +217,9 @@ Reason: the widget's home shows what else the inbox offers; the app has no way i
 three rows above the list, each only when the session's inbox has it: **Help center** (`help`),
 **What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`). With
 `section` set the host has chosen, and no rows show. `inbox.updated` adds and removes them live. An
-unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]** on iOS).
+unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]**).
 
-As built (iOS): messages for a conversation that does not exist yet have a row of their own, which opens the
+As built: messages for a conversation that does not exist yet have a row of their own, which opens the
 new thread. When the list cannot load, the conversations with unsent messages are shown, so they can be opened
 offline.
 
@@ -274,14 +274,12 @@ As built:
 - Before the inbox's limits are known, and for a server that does not send them, only Photos is offered.
 - An eleventh file is not added and shows "You can attach up to 10 files.".
 
-### Thread: waiting messages
-
-**[Exists]** on iOS, **[New]** on Android.
+### Thread: waiting messages [Exists]
 
 Sending shows "Sending…"; queued "Waiting to send"; failed the reason, **Try again** and **Delete**. The
 composer restores its draft, text only.
 
-As built (iOS): a full outbox shows "Too many messages are waiting to be sent." and leaves the text and files in
+As built: a full outbox shows "Too many messages are waiting to be sent." and leaves the text and files in
 the composer. When the conversation is removed while its thread is open, its unsent messages go too; the text in
 the composer stays.
 

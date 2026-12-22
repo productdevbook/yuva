@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Denne filtype kan ikke sendes.</string>
     <string name="yuva_error_generic">Noget gik galt.</string>
     <string name="yuva_error_network">Ingen forbindelse. Tjek dit internet, og prøv igen.</string>
+    <string name="yuva_error_outbox_full">Der er for mange beskeder, som venter på at blive sendt.</string>
     <string name="yuva_error_retry">Prøv igen</string>
     <string name="yuva_feedback_allow_email">Svar mig også på e-mail</string>
     <string name="yuva_feedback_cancel">Annuller</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Åbner statussiden</string>
     <string name="yuva_status_closed">Lukket</string>
     <string name="yuva_thread_attach">Vedhæft et billede</string>
-    <string name="yuva_thread_failed">Ikke sendt. Tryk for at prøve igen.</string>
+    <string name="yuva_thread_not_sent">Ikke sendt</string>
+    <string name="yuva_thread_waiting">Venter på at blive sendt</string>
+    <string name="yuva_thread_delete">Slet</string>
     <string name="yuva_thread_placeholder">Skriv en besked…</string>
     <string name="yuva_thread_seen">Set</string>
     <string name="yuva_thread_send">Send</string>

@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Αυτός ο τύπος αρχείου δεν μπορεί να σταλεί.</string>
     <string name="yuva_error_generic">Κάτι πήγε στραβά.</string>
     <string name="yuva_error_network">Δεν υπάρχει σύνδεση. Ελέγξτε το διαδίκτυο και δοκιμάστε ξανά.</string>
+    <string name="yuva_error_outbox_full">Υπερβολικά πολλά μηνύματα περιμένουν να σταλούν.</string>
     <string name="yuva_error_retry">Δοκιμή ξανά</string>
     <string name="yuva_feedback_allow_email">Απαντήστε μου και με email</string>
     <string name="yuva_feedback_cancel">Ακύρωση</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Ανοίγει τη σελίδα κατάστασης</string>
     <string name="yuva_status_closed">Έκλεισε</string>
     <string name="yuva_thread_attach">Επισύναψη εικόνας</string>
-    <string name="yuva_thread_failed">Δεν στάλθηκε. Πατήστε για να δοκιμάσετε ξανά.</string>
+    <string name="yuva_thread_not_sent">Δεν στάλθηκε</string>
+    <string name="yuva_thread_waiting">Σε αναμονή αποστολής</string>
+    <string name="yuva_thread_delete">Διαγραφή</string>
     <string name="yuva_thread_placeholder">Γράψτε ένα μήνυμα…</string>
     <string name="yuva_thread_seen">Διαβάστηκε</string>
     <string name="yuva_thread_send">Αποστολή</string>

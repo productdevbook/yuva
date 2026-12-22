@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Jenis file ini tidak dapat dikirim.</string>
     <string name="yuva_error_generic">Terjadi kesalahan.</string>
     <string name="yuva_error_network">Tidak ada koneksi. Periksa internet Anda lalu coba lagi.</string>
+    <string name="yuva_error_outbox_full">Terlalu banyak pesan yang menunggu dikirim.</string>
     <string name="yuva_error_retry">Coba lagi</string>
     <string name="yuva_feedback_allow_email">Balas saya lewat e-mail juga</string>
     <string name="yuva_feedback_cancel">Batal</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Membuka halaman status</string>
     <string name="yuva_status_closed">Ditutup</string>
     <string name="yuva_thread_attach">Lampirkan gambar</string>
-    <string name="yuva_thread_failed">Tidak terkirim. Ketuk untuk mencoba lagi.</string>
+    <string name="yuva_thread_not_sent">Tidak terkirim</string>
+    <string name="yuva_thread_waiting">Menunggu dikirim</string>
+    <string name="yuva_thread_delete">Hapus</string>
     <string name="yuva_thread_placeholder">Tulis pesan…</string>
     <string name="yuva_thread_seen">Dilihat</string>
     <string name="yuva_thread_send">Kirim</string>

@@ -2050,7 +2050,7 @@ inline thread inside a product's own panel.
   attachments in one temporary directory per channel and delete it, with the images in memory, at `signOut()`
   and when `identify()` starts a session for another user.
 - `sdk/kotlin`: the same for Android, Compose UI.
-- Unsent messages (Swift, `client.outbox`): the screens store a message before sending it and keep it until it is
+- Unsent messages (`client.outbox` in both): the screens store a message before sending it and keep it until it is
   sent or the user deletes it. It always goes with the `client_id` it was stored with, so the server stores it
   once, in order within a conversation. Network errors, timeouts, `429` and `5xx` are retried with backoff while
   the app runs; there is no background task. Queue and composer drafts sit in one private directory per channel,

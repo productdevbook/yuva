@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">لا يمكن إرسال هذا النوع من الملفات.</string>
     <string name="yuva_error_generic">حدث خطأ ما.</string>
     <string name="yuva_error_network">لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="yuva_error_outbox_full">هناك عدد كبير جدًا من الرسائل في انتظار الإرسال.</string>
     <string name="yuva_error_retry">إعادة المحاولة</string>
     <string name="yuva_feedback_allow_email">ردّوا عليّ بالبريد الإلكتروني أيضًا</string>
     <string name="yuva_feedback_cancel">إلغاء</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">يفتح صفحة الحالة</string>
     <string name="yuva_status_closed">مغلقة</string>
     <string name="yuva_thread_attach">إرفاق صورة</string>
-    <string name="yuva_thread_failed">لم يتم الإرسال. اضغط لإعادة المحاولة.</string>
+    <string name="yuva_thread_not_sent">لم يتم الإرسال</string>
+    <string name="yuva_thread_waiting">في انتظار الإرسال</string>
+    <string name="yuva_thread_delete">حذف</string>
     <string name="yuva_thread_placeholder">اكتب رسالة…</string>
     <string name="yuva_thread_seen">تمت المشاهدة</string>
     <string name="yuva_thread_send">إرسال</string>

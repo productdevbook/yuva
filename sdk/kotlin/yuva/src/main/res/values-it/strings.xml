@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Questo tipo di file non può essere inviato.</string>
     <string name="yuva_error_generic">Qualcosa è andato storto.</string>
     <string name="yuva_error_network">Nessuna connessione. Controlla internet e riprova.</string>
+    <string name="yuva_error_outbox_full">Troppi messaggi sono in attesa di invio.</string>
     <string name="yuva_error_retry">Riprova</string>
     <string name="yuva_feedback_allow_email">Rispondimi anche via e-mail</string>
     <string name="yuva_feedback_cancel">Annulla</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Apre la pagina di stato</string>
     <string name="yuva_status_closed">Chiusa</string>
     <string name="yuva_thread_attach">Allega un’immagine</string>
-    <string name="yuva_thread_failed">Non inviato. Tocca per riprovare.</string>
+    <string name="yuva_thread_not_sent">Non inviato</string>
+    <string name="yuva_thread_waiting">In attesa di invio</string>
+    <string name="yuva_thread_delete">Elimina</string>
     <string name="yuva_thread_placeholder">Scrivi un messaggio…</string>
     <string name="yuva_thread_seen">Visto</string>
     <string name="yuva_thread_send">Invia</string>

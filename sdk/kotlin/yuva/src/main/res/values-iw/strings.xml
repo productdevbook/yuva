@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">לא ניתן לשלוח סוג קובץ זה.</string>
     <string name="yuva_error_generic">משהו השתבש.</string>
     <string name="yuva_error_network">אין חיבור. בדקו את האינטרנט ונסו שוב.</string>
+    <string name="yuva_error_outbox_full">יותר מדי הודעות ממתינות לשליחה.</string>
     <string name="yuva_error_retry">נסו שוב</string>
     <string name="yuva_feedback_allow_email">השיבו לי גם באימייל</string>
     <string name="yuva_feedback_cancel">ביטול</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">פותח את דף הסטטוס</string>
     <string name="yuva_status_closed">סגורה</string>
     <string name="yuva_thread_attach">צירוף תמונה</string>
-    <string name="yuva_thread_failed">לא נשלחה. הקישו כדי לנסות שוב.</string>
+    <string name="yuva_thread_not_sent">לא נשלחה</string>
+    <string name="yuva_thread_waiting">ממתינה לשליחה</string>
+    <string name="yuva_thread_delete">מחיקה</string>
     <string name="yuva_thread_placeholder">כתבו הודעה…</string>
     <string name="yuva_thread_seen">נקראה</string>
     <string name="yuva_thread_send">שליחה</string>

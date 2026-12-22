@@ -408,6 +408,7 @@ internal fun errorMessage(error: Throwable): Int {
     if (error !is YuvaException) return R.string.yuva_error_generic
     return when {
         error.code == "attachment_too_large" || error.status == 413 -> R.string.yuva_error_attachment_too_large
+        error.code == "outbox_full" -> R.string.yuva_error_outbox_full
         error.code == "attachment_type_mismatch" -> R.string.yuva_error_attachment_mismatch
         error.code == "attachment_type_not_allowed" || error.status == 415 -> R.string.yuva_error_attachment_type
         else -> R.string.yuva_error_generic

@@ -194,7 +194,7 @@ Anzeige-App des Telefons (Android). Geöffnete Dateien und Bilder liegen im temp
 von Geräte-Backups; `signOut()` und ein `identify()`, das eine Sitzung für einen anderen Nutzer beginnt,
 löschen sie.
 
-Unter iOS bleibt eine Nachricht, die der Nutzer ohne Verbindung sendet, auf dem Gerät und wird gesendet, sobald die
+Eine Nachricht, die der Nutzer ohne Verbindung sendet, bleibt auf dem Gerät und wird gesendet, sobald die
 App wieder geöffnet und online ist, auch wenn der Verlauf verlassen oder die App neu gestartet wurde. Im Verlauf und
 in der Liste steht „Wartet auf Versand“; lehnt der Server sie ab, steht dort „Nicht gesendet“, im Verlauf mit dem
 Grund, „Erneut versuchen“ und „Löschen“. Solange die App nicht läuft, wird nichts gesendet. Nicht gesendete
@@ -271,7 +271,7 @@ Enthält Ihr Identitäts-Token `name`, ergänzen Sie **Name** im Manifest und in
 | `start()`, `identify()`, `signOut()` | Sitzung. |
 | `conversations()`, `messages(...)` | Lesen, seitenweise. |
 | `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. |
-| `outbox` (iOS) | Nachrichten, die offline nicht verloren gehen, für eigene Ansichten; `startConversation` und `sendMessage` werfen stattdessen einen Fehler. `send(conversationId:body:attachments:)` speichert und sendet, `pending(conversationId:)` listet noch nicht Gesendetes mit `state` (`sending`, `queued`, `failed`) und `error`, `retry(clientId:)` und `discard(clientId:)` gelten für eine Nachricht, `draft(conversationId:)` und `setDraft(conversationId:text:)` bewahren nicht gesendeten Text 30 Tage auf. Ohne `conversationId` ist die Unterhaltung gemeint, die mit der ersten Nachricht beginnt. `YuvaEvent.outboxChanged(conversationId)` meldet, wann Sie neu lesen sollten. Über 50 Nachrichten oder 100 MiB wirft `send` `outbox_full`. |
+| `outbox` | Nachrichten, die offline nicht verloren gehen, für eigene Ansichten; `startConversation` und `sendMessage` werfen stattdessen einen Fehler. `send(conversationId:body:attachments:)` speichert und sendet, `pending(conversationId:)` listet noch nicht Gesendetes mit `state` (`sending`, `queued`, `failed`) und `error`, `retry(clientId:)` und `discard(clientId:)` gelten für eine Nachricht, `draft(conversationId:)` und `setDraft(conversationId:text:)` bewahren nicht gesendeten Text 30 Tage auf. Ohne `conversationId` ist die Unterhaltung gemeint, die mit der ersten Nachricht beginnt. `YuvaEvent.outboxChanged(conversationId)` (Kotlin `YuvaEvent.OutboxChanged`) meldet, wann Sie neu lesen sollten. Über 50 Nachrichten oder 100 MiB wirft `send` `outbox_full`. |
 | `upload(contentsOf: url)` (Android `upload(uri)`) | Erstellt einen Anhang (`YuvaUpload`) aus einer vom Nutzer gewählten Datei. Prüft zuerst Typ und Größe und wirft, ohne sie zu laden, den Serverfehler `413 attachment_too_large` oder `415 attachment_type_not_allowed`. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | Wenn `canRate` true ist. |

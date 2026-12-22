@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Den här filtypen kan inte skickas.</string>
     <string name="yuva_error_generic">Något gick fel.</string>
     <string name="yuva_error_network">Ingen anslutning. Kontrollera internet och försök igen.</string>
+    <string name="yuva_error_outbox_full">För många meddelanden väntar på att skickas.</string>
     <string name="yuva_error_retry">Försök igen</string>
     <string name="yuva_feedback_allow_email">Svara mig även via e-post</string>
     <string name="yuva_feedback_cancel">Avbryt</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Öppnar statussidan</string>
     <string name="yuva_status_closed">Stängd</string>
     <string name="yuva_thread_attach">Bifoga en bild</string>
-    <string name="yuva_thread_failed">Inte skickat. Tryck för att försöka igen.</string>
+    <string name="yuva_thread_not_sent">Inte skickat</string>
+    <string name="yuva_thread_waiting">Väntar på att skickas</string>
+    <string name="yuva_thread_delete">Radera</string>
     <string name="yuva_thread_placeholder">Skriv ett meddelande…</string>
     <string name="yuva_thread_seen">Sedd</string>
     <string name="yuva_thread_send">Skicka</string>

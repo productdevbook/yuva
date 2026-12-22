@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Tego typu pliku nie można wysłać.</string>
     <string name="yuva_error_generic">Coś poszło nie tak.</string>
     <string name="yuva_error_network">Brak połączenia. Sprawdź internet i spróbuj ponownie.</string>
+    <string name="yuva_error_outbox_full">Zbyt wiele wiadomości oczekuje na wysłanie.</string>
     <string name="yuva_error_retry">Spróbuj ponownie</string>
     <string name="yuva_feedback_allow_email">Odpowiedz mi także e-mailem</string>
     <string name="yuva_feedback_cancel">Anuluj</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Otwiera stronę statusu</string>
     <string name="yuva_status_closed">Zamknięta</string>
     <string name="yuva_thread_attach">Dołącz obraz</string>
-    <string name="yuva_thread_failed">Nie wysłano. Dotknij, aby spróbować ponownie.</string>
+    <string name="yuva_thread_not_sent">Nie wysłano</string>
+    <string name="yuva_thread_waiting">Oczekuje na wysłanie</string>
+    <string name="yuva_thread_delete">Usuń</string>
     <string name="yuva_thread_placeholder">Napisz wiadomość…</string>
     <string name="yuva_thread_seen">Odczytano</string>
     <string name="yuva_thread_send">Wyślij</string>

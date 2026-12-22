@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Файл такого типу не можна надіслати.</string>
     <string name="yuva_error_generic">Щось пішло не так.</string>
     <string name="yuva_error_network">Немає з’єднання. Перевірте інтернет і спробуйте ще раз.</string>
+    <string name="yuva_error_outbox_full">Забагато повідомлень очікує надсилання.</string>
     <string name="yuva_error_retry">Повторити</string>
     <string name="yuva_feedback_allow_email">Відповідайте мені також електронною поштою</string>
     <string name="yuva_feedback_cancel">Скасувати</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Відкриває сторінку статусу</string>
     <string name="yuva_status_closed">Закрито</string>
     <string name="yuva_thread_attach">Додати зображення</string>
-    <string name="yuva_thread_failed">Не надіслано. Торкніться, щоб повторити.</string>
+    <string name="yuva_thread_not_sent">Не надіслано</string>
+    <string name="yuva_thread_waiting">Очікує надсилання</string>
+    <string name="yuva_thread_delete">Видалити</string>
     <string name="yuva_thread_placeholder">Напишіть повідомлення…</string>
     <string name="yuva_thread_seen">Прочитано</string>
     <string name="yuva_thread_send">Надіслати</string>

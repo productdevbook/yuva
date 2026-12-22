@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">この種類のファイルは送信できません。</string>
     <string name="yuva_error_generic">問題が発生しました。</string>
     <string name="yuva_error_network">接続できません。インターネット接続を確認して、もう一度お試しください。</string>
+    <string name="yuva_error_outbox_full">送信待ちのメッセージが多すぎます。</string>
     <string name="yuva_error_retry">再試行</string>
     <string name="yuva_feedback_allow_email">メールでも返信してください</string>
     <string name="yuva_feedback_cancel">キャンセル</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">ステータスページを開きます</string>
     <string name="yuva_status_closed">終了</string>
     <string name="yuva_thread_attach">画像を添付</string>
-    <string name="yuva_thread_failed">送信できませんでした。タップして再試行してください。</string>
+    <string name="yuva_thread_not_sent">送信できませんでした</string>
+    <string name="yuva_thread_waiting">送信待ち</string>
+    <string name="yuva_thread_delete">削除</string>
     <string name="yuva_thread_placeholder">メッセージを入力…</string>
     <string name="yuva_thread_seen">既読</string>
     <string name="yuva_thread_send">送信</string>

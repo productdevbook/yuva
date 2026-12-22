@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Este tipo de ficheiro não pode ser enviado.</string>
     <string name="yuva_error_generic">Algo deu errado.</string>
     <string name="yuva_error_network">Sem ligação. Verifique a sua internet e tente novamente.</string>
+    <string name="yuva_error_outbox_full">Há demasiadas mensagens a aguardar envio.</string>
     <string name="yuva_error_retry">Tentar novamente</string>
     <string name="yuva_feedback_allow_email">Responda-me também por e-mail</string>
     <string name="yuva_feedback_cancel">Cancelar</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Abre a página de estado</string>
     <string name="yuva_status_closed">Encerrada</string>
     <string name="yuva_thread_attach">Anexar uma imagem</string>
-    <string name="yuva_thread_failed">Não enviada. Toque para tentar novamente.</string>
+    <string name="yuva_thread_not_sent">Não enviada</string>
+    <string name="yuva_thread_waiting">A aguardar envio</string>
+    <string name="yuva_thread_delete">Eliminar</string>
     <string name="yuva_thread_placeholder">Escreva uma mensagem…</string>
     <string name="yuva_thread_seen">Visto</string>
     <string name="yuva_thread_send">Enviar</string>

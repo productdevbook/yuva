@@ -417,12 +417,14 @@ sealed interface YuvaEvent {
     data class Presence(val presence: YuvaPresence) : YuvaEvent
     data class InboxUpdated(val inbox: YuvaInbox) : YuvaEvent
     data class ContactUpdated(val contact: YuvaContact) : YuvaEvent
+    data class OutboxChanged(val conversationId: String?) : YuvaEvent
     data object ResyncRequired : YuvaEvent
     data class ConnectionChanged(val connected: Boolean) : YuvaEvent
 }
 
 class YuvaException(val status: Int, val code: String, val detail: String?) : Exception(detail ?: code) {
     internal var refusal: YuvaAttachmentRefusal? = null
+    internal var retryAfter: Long? = null
 }
 
 @Serializable

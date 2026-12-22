@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">This kind of file can\'t be sent.</string>
     <string name="yuva_error_generic">Something went wrong.</string>
     <string name="yuva_error_network">No connection. Check your internet and try again.</string>
+    <string name="yuva_error_outbox_full">Too many messages are waiting to be sent.</string>
     <string name="yuva_error_retry">Try again</string>
     <string name="yuva_feedback_allow_email">Reply to me by e-mail too</string>
     <string name="yuva_feedback_cancel">Cancel</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Opens the status page</string>
     <string name="yuva_status_closed">Closed</string>
     <string name="yuva_thread_attach">Attach an image</string>
-    <string name="yuva_thread_failed">Not sent. Tap to retry.</string>
+    <string name="yuva_thread_not_sent">Not sent</string>
+    <string name="yuva_thread_waiting">Waiting to send</string>
+    <string name="yuva_thread_delete">Delete</string>
     <string name="yuva_thread_placeholder">Write a message…</string>
     <string name="yuva_thread_seen">Seen</string>
     <string name="yuva_thread_send">Send</string>

@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Không thể gửi loại tệp này.</string>
     <string name="yuva_error_generic">Đã xảy ra sự cố.</string>
     <string name="yuva_error_network">Không có kết nối. Hãy kiểm tra internet và thử lại.</string>
+    <string name="yuva_error_outbox_full">Có quá nhiều tin nhắn đang chờ gửi.</string>
     <string name="yuva_error_retry">Thử lại</string>
     <string name="yuva_feedback_allow_email">Trả lời tôi cả qua email</string>
     <string name="yuva_feedback_cancel">Hủy</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Mở trang trạng thái</string>
     <string name="yuva_status_closed">Đã đóng</string>
     <string name="yuva_thread_attach">Đính kèm hình ảnh</string>
-    <string name="yuva_thread_failed">Chưa gửi được. Chạm để thử lại.</string>
+    <string name="yuva_thread_not_sent">Chưa gửi được</string>
+    <string name="yuva_thread_waiting">Đang chờ gửi</string>
+    <string name="yuva_thread_delete">Xóa</string>
     <string name="yuva_thread_placeholder">Nhập tin nhắn…</string>
     <string name="yuva_thread_seen">Đã xem</string>
     <string name="yuva_thread_send">Gửi</string>

@@ -40,6 +40,7 @@ import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -91,6 +92,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import dev.yuva.AttachSource
+import dev.yuva.OutboxDelivery
 import dev.yuva.R
 import dev.yuva.YuvaAttachment
 import dev.yuva.YuvaAuthorType
@@ -105,16 +107,24 @@ import dev.yuva.YuvaException
 import dev.yuva.YuvaInbox
 import dev.yuva.YuvaMessage
 import dev.yuva.YuvaOrder
+import dev.yuva.YuvaOutboxMessage
+import dev.yuva.YuvaOutboxState
 import dev.yuva.YuvaRating
 import dev.yuva.YuvaUpload
 import java.time.Instant
-import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
-internal enum class DeliveryState { SENDING, SENT, FAILED }
+internal enum class DeliveryState { SENDING, QUEUED, SENT, FAILED }
 
 internal data class ThreadItem(
     val id: String,
@@ -123,12 +133,27 @@ internal data class ThreadItem(
     val uploads: List<YuvaUpload>,
     val state: DeliveryState,
     val createdAt: Instant,
+    val failure: Int? = null,
 ) {
     val mine: Boolean get() = message?.author?.type?.let { it == YuvaAuthorType.CONTACT } ?: true
 
     companion object {
         fun of(message: YuvaMessage) =
             ThreadItem(message.id, message, message.body, emptyList(), DeliveryState.SENT, message.createdAt)
+
+        fun of(message: YuvaOutboxMessage) = ThreadItem(
+            message.clientId,
+            null,
+            message.body,
+            message.attachments,
+            when (message.state) {
+                YuvaOutboxState.SENDING -> DeliveryState.SENDING
+                YuvaOutboxState.QUEUED -> DeliveryState.QUEUED
+                YuvaOutboxState.FAILED -> DeliveryState.FAILED
+            },
+            message.createdAt,
+            message.error?.let(::errorMessage),
+        )
     }
 }
 
@@ -151,6 +176,11 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
     var removed by mutableStateOf(false)
     var visible = false
     private var loadingOlder = false
+    private var unloaded = false
+    private val outboxLock = Mutex()
+    private val outboxGeneration = client.outboxQueue.generation
+    private var draftConversationId = conversationId
+    private var draftSave: Job? = null
     private var typingClear: Job? = null
     private var typingIdle: Job? = null
     private var typingSentAt = 0L
@@ -158,23 +188,34 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
     suspend fun load(refresh: Boolean = false) {
         loading = items.isEmpty() && conversationId != null
         try {
+            syncOutbox()
+            loading = items.isEmpty() && conversationId != null
             val refreshed = if (refresh) runCatching { client.refreshSession() }.getOrNull() else null
             val session = refreshed ?: client.start()
             inbox = session.inbox
             email.update(session.contact)
+            unloaded = false
             val id = conversationId ?: return
             conversation = client.conversation(id)
             memberReadAt = conversation?.lastReadByMemberAt
             val page = client.messages(id, YuvaOrder.DESC, limit = 30)
-            val pending = items.filter { it.message == null }
+            if (id != conversationId) return
+            val known = page.items.map { it.id }.toSet()
+            val newest = page.items.firstOrNull()?.createdAt ?: Instant.MIN
+            val kept = items.filter { item ->
+                val message = item.message
+                message == null || message.conversationId == id && message.id !in known && message.createdAt >= newest
+            }
             items.clear()
-            items.addAll(page.items.reversed().map(ThreadItem::of) + pending)
+            items.addAll(page.items.reversed().map { ThreadItem.of(it) } + kept)
             olderCursor = page.nextCursor
             failed = false
+            syncOutbox()
             markRead()
         } catch (error: Exception) {
             failure = errorMessage(error)
             failed = items.isEmpty()
+            unloaded = true
         } finally {
             loading = false
         }
@@ -188,7 +229,7 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
         try {
             val page = client.messages(id, YuvaOrder.DESC, cursor = cursor, limit = 30)
             val known = items.map { it.id }.toSet()
-            items.addAll(0, page.items.reversed().filter { it.id !in known }.map(ThreadItem::of))
+            items.addAll(0, page.items.reversed().filter { it.id !in known }.map { ThreadItem.of(it) })
             olderCursor = page.nextCursor
         } catch (_: Exception) {
         } finally {
@@ -210,7 +251,7 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
                     memberReadAt = null
                     typingName = null
                     ratingChoice = null
-                    items.removeAll { it.message != null }
+                    items.clear()
                     removed = true
                 }
                 is YuvaEvent.ConversationUpdated -> if (event.conversationId == conversationId) {
@@ -245,8 +286,12 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
                 is YuvaEvent.ContactUpdated -> email.update(event.contact)
                 is YuvaEvent.ConnectionChanged -> {
                     connected = event.connected
-                    if (event.connected) client.session?.contact?.let(email::update)
+                    if (event.connected) {
+                        client.session?.contact?.let(email::update)
+                        if (unloaded) load() else syncOutbox()
+                    }
                 }
+                is YuvaEvent.OutboxChanged -> if (event.conversationId == conversationId) syncOutbox()
                 is YuvaEvent.ResyncRequired -> load(refresh = true)
                 else -> Unit
             }
@@ -306,39 +351,90 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
         }
     }
 
-    fun send(text: String, uploads: List<YuvaUpload>) {
+    suspend fun send(text: String, uploads: List<YuvaUpload>): Exception? {
         val body = text.trim()
-        if (body.isEmpty() && uploads.isEmpty()) return
-        val clientId = UUID.randomUUID().toString()
-        items.add(ThreadItem(clientId, null, body, uploads, DeliveryState.SENDING, Instant.now()))
+        if (body.isEmpty() && uploads.isEmpty()) return null
         stopTyping()
-        scope.launch { deliver(clientId) }
-    }
-
-    fun retry(clientId: String) {
-        val index = items.indexOfFirst { it.id == clientId }
-        if (index < 0) return
-        items[index] = items[index].copy(state = DeliveryState.SENDING)
-        scope.launch { deliver(clientId) }
-    }
-
-    private suspend fun deliver(clientId: String) {
-        val item = items.firstOrNull { it.id == clientId } ?: return
-        try {
-            val id = conversationId
-            val message = if (id != null) {
-                client.sendMessage(id, item.body, item.uploads, clientId)
-            } else {
-                val started = client.startConversation(item.body, attachments = item.uploads, clientId = clientId)
-                conversationId = started.conversation.id
-                conversation = started.conversation
-                started.message
+        val id = conversationId
+        val follows = if (id == null) items.lastOrNull()?.id else null
+        val queued = try {
+            withContext(NonCancellable + client.outboxQueue.serial) {
+                client.outboxQueue.enqueue(id, body, uploads, follows = follows)
             }
-            removed = false
-            upsert(message)
-        } catch (_: Exception) {
-            val index = items.indexOfFirst { it.id == clientId }
-            if (index >= 0) items[index] = items[index].copy(state = DeliveryState.FAILED)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            return error
+        }
+        removed = false
+        syncOutbox(queued)
+        return null
+    }
+
+    suspend fun retry(clientId: String) {
+        client.outbox.retry(clientId)
+        syncOutbox()
+    }
+
+    suspend fun discard(clientId: String) {
+        client.outbox.discard(clientId)
+        syncOutbox()
+    }
+
+    suspend fun syncOutbox(queued: YuvaOutboxMessage? = null) = outboxLock.withLock {
+        val unsent = items.filter { it.message == null }
+        val delivered = withContext(Dispatchers.IO) { unsent.mapNotNull { client.outboxQueue.delivery(it.id) } }
+        delivered.forEach {
+            join(it)
+            upsert(it.message)
+        }
+        val id = conversationId
+        val loaded = unsent.associate { it.id to it.uploads } + listOfNotNull(queued).associate { it.clientId to it.attachments }
+        val waiting = withContext(Dispatchers.IO) { client.outboxQueue.waiting(id, loaded) }
+        if (id != conversationId) return@withLock
+        val known = items.mapNotNull { it.message?.clientId }.toSet()
+        val synced = items.filter { it.message != null } +
+            waiting.filter { it.clientId !in known }.map { ThreadItem.of(it) }
+        if (synced != items.toList()) {
+            items.clear()
+            items.addAll(synced)
+        }
+        if (items.isNotEmpty()) failed = false
+    }
+
+    private fun join(delivery: OutboxDelivery) {
+        val id = delivery.message.conversationId
+        if (id == conversationId) return
+        conversationId = id
+        items.removeAll { it.message != null && it.message.conversationId != id }
+        olderCursor = null
+        removed = false
+        conversation = delivery.conversation
+        if (conversation == null) scope.launch {
+            val joined = runCatching { client.conversation(id) }.getOrNull() ?: return@launch
+            if (conversationId == id) conversation = joined
+        }
+    }
+
+    suspend fun restoreDraft(): String? = client.outbox.draft(conversationId)
+
+    fun keepDraft(text: String, now: Boolean = false) {
+        draftSave?.cancel()
+        if (now || text.isEmpty()) return saveDraft(text)
+        draftSave = scope.launch {
+            delay(500)
+            saveDraft(text)
+        }
+    }
+
+    private fun saveDraft(text: String) {
+        val queue = client.outboxQueue
+        val former = draftConversationId
+        val id = conversationId
+        draftConversationId = id
+        client.scope.launch(queue.serial) {
+            if (former != id) queue.setDraft(former, "", outboxGeneration)
+            queue.setDraft(id, text, outboxGeneration)
         }
     }
 
@@ -395,7 +491,7 @@ fun YuvaThreadView(
     val scope = rememberCoroutineScope()
     val state = remember(client, conversationId) { ThreadState(client, conversationId, scope) }
     val context = LocalContext.current
-    var text by remember { mutableStateOf("") }
+    var text by remember(state) { mutableStateOf("") }
     val uploads = remember { mutableStateListOf<YuvaUpload>() }
     val listState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
@@ -420,12 +516,17 @@ fun YuvaThreadView(
 
     LaunchedEffect(state) { state.load() }
     LaunchedEffect(state) { state.listen() }
+    LaunchedEffect(state) {
+        val draft = state.restoreDraft() ?: return@LaunchedEffect
+        if (text.isEmpty()) text = draft
+    }
     DisposableEffect(state) {
         state.visible = true
         scope.launch { state.markRead() }
         onDispose {
             state.visible = false
             state.stopTyping()
+            state.keepDraft(text, now = true)
         }
     }
     val lastItem = state.items.lastOrNull()
@@ -569,7 +670,8 @@ fun YuvaThreadView(
                             last = row.last,
                             seen = item.id == seen,
                             showStatus = item.mine && (item.id == lastMine || item.state != DeliveryState.SENT),
-                            onRetry = { state.retry(item.id) },
+                            onRetry = { scope.launch { state.retry(item.id) } },
+                            onDelete = { scope.launch { state.discard(item.id) } },
                             onOpenImage = { viewing = it },
                             modifier = Modifier.padding(top = if (row.first && !row.startsDay) 12.dp else 2.dp).animateItem(
                                 fadeInSpec = spring(stiffness = Spring.StiffnessMediumLow),
@@ -682,13 +784,24 @@ fun YuvaThreadView(
                 onText = {
                     text = it
                     state.typing(it)
+                    state.keepDraft(it)
                 },
                 onAttach = attach,
                 onSend = {
                     haptics.performHapticFeedback(HapticFeedbackType.Confirm)
-                    state.send(text, uploads.toList())
+                    val message = text
+                    val files = uploads.toList()
                     text = ""
                     uploads.clear()
+                    attachNotice = null
+                    state.keepDraft("")
+                    scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                        val refused = state.send(message, files) ?: return@launch
+                        attachNotice = attachMessage(context, refused)
+                        if (text.isEmpty()) text = message
+                        if (uploads.isEmpty()) uploads.addAll(files)
+                        state.keepDraft(text)
+                    }
                 },
             )
         }
@@ -947,6 +1060,7 @@ private fun MessageRow(
     seen: Boolean,
     showStatus: Boolean,
     onRetry: () -> Unit,
+    onDelete: () -> Unit,
     onOpenImage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -1020,7 +1134,7 @@ private fun MessageRow(
                         color = content,
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier
-                            .alpha(if (item.state == DeliveryState.SENDING) 0.6f else 1f)
+                            .alpha(if (item.state == DeliveryState.SENDING || item.state == DeliveryState.QUEUED) 0.6f else 1f)
                             .clip(shape)
                             .background(if (mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
                             .padding(horizontal = 16.dp, vertical = 10.dp),
@@ -1036,11 +1150,16 @@ private fun MessageRow(
                         when (item.state) {
                             DeliveryState.SENDING ->
                                 Text(" · " + stringResource(R.string.yuva_thread_sending), style = style, color = subtle)
+                            DeliveryState.QUEUED -> Text(
+                                " · " + stringResource(R.string.yuva_thread_waiting),
+                                style = style,
+                                color = subtle,
+                                modifier = Modifier.testTag("yuva.thread.waiting"),
+                            )
                             DeliveryState.FAILED -> Text(
-                                " · " + stringResource(R.string.yuva_thread_failed),
+                                " · " + stringResource(R.string.yuva_thread_not_sent),
                                 style = style,
                                 color = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.clickable(onClick = onRetry),
                             )
                             DeliveryState.SENT -> Text(
                                 " · " + stringResource(if (seen) R.string.yuva_thread_seen else R.string.yuva_thread_sent),
@@ -1052,7 +1171,31 @@ private fun MessageRow(
                     }
                 }
             }
+            if (item.state == DeliveryState.FAILED) FailedActions(item.failure, onRetry, onDelete)
         }
+    }
+}
+
+@Composable
+private fun FailedActions(reason: Int?, onRetry: () -> Unit, onDelete: () -> Unit) {
+    if (reason != null) {
+        Text(
+            stringResource(reason),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.error,
+            textAlign = TextAlign.End,
+            modifier = Modifier.padding(horizontal = 8.dp),
+        )
+    }
+    Row {
+        TextButton(onClick = onRetry, modifier = Modifier.testTag("yuva.thread.retryMessage")) {
+            Text(stringResource(R.string.yuva_error_retry))
+        }
+        TextButton(
+            onClick = onDelete,
+            colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+            modifier = Modifier.testTag("yuva.thread.deleteMessage"),
+        ) { Text(stringResource(R.string.yuva_thread_delete)) }
     }
 }
 

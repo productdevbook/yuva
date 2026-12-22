@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">इस तरह की फ़ाइल नहीं भेजी जा सकती।</string>
     <string name="yuva_error_generic">कुछ गड़बड़ हो गई।</string>
     <string name="yuva_error_network">कनेक्शन नहीं है। अपना इंटरनेट जाँचें और फिर कोशिश करें।</string>
+    <string name="yuva_error_outbox_full">बहुत सारे संदेश भेजे जाने की प्रतीक्षा में हैं।</string>
     <string name="yuva_error_retry">फिर कोशिश करें</string>
     <string name="yuva_feedback_allow_email">मुझे ईमेल पर भी जवाब दें</string>
     <string name="yuva_feedback_cancel">रद्द करें</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">स्टेटस पेज खोलता है</string>
     <string name="yuva_status_closed">बंद</string>
     <string name="yuva_thread_attach">चित्र जोड़ें</string>
-    <string name="yuva_thread_failed">भेजा नहीं गया। दोबारा कोशिश के लिए टैप करें।</string>
+    <string name="yuva_thread_not_sent">भेजा नहीं गया</string>
+    <string name="yuva_thread_waiting">भेजे जाने की प्रतीक्षा में</string>
+    <string name="yuva_thread_delete">हटाएँ</string>
     <string name="yuva_thread_placeholder">संदेश लिखें…</string>
     <string name="yuva_thread_seen">देखा गया</string>
     <string name="yuva_thread_send">भेजें</string>

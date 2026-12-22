@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Ova vrsta datoteke ne može se poslati.</string>
     <string name="yuva_error_generic">Nešto je pošlo po zlu.</string>
     <string name="yuva_error_network">Nema veze. Provjerite internet i pokušajte ponovno.</string>
+    <string name="yuva_error_outbox_full">Previše poruka čeka na slanje.</string>
     <string name="yuva_error_retry">Pokušaj ponovno</string>
     <string name="yuva_feedback_allow_email">Odgovorite mi i e-poštom</string>
     <string name="yuva_feedback_cancel">Odustani</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Otvara stranicu statusa</string>
     <string name="yuva_status_closed">Zatvoreno</string>
     <string name="yuva_thread_attach">Priloži sliku</string>
-    <string name="yuva_thread_failed">Nije poslano. Dodirnite za ponovni pokušaj.</string>
+    <string name="yuva_thread_not_sent">Nije poslano</string>
+    <string name="yuva_thread_waiting">Čeka na slanje</string>
+    <string name="yuva_thread_delete">Izbriši</string>
     <string name="yuva_thread_placeholder">Napišite poruku…</string>
     <string name="yuva_thread_seen">Viđeno</string>
     <string name="yuva_thread_send">Pošalji</string>

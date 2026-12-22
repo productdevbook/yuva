@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Tämän tyyppistä tiedostoa ei voi lähettää.</string>
     <string name="yuva_error_generic">Jokin meni pieleen.</string>
     <string name="yuva_error_network">Ei yhteyttä. Tarkista internetyhteytesi ja yritä uudelleen.</string>
+    <string name="yuva_error_outbox_full">Liian monta viestiä odottaa lähetystä.</string>
     <string name="yuva_error_retry">Yritä uudelleen</string>
     <string name="yuva_feedback_allow_email">Vastaa minulle myös sähköpostilla</string>
     <string name="yuva_feedback_cancel">Peruuta</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Avaa tilasivun</string>
     <string name="yuva_status_closed">Suljettu</string>
     <string name="yuva_thread_attach">Liitä kuva</string>
-    <string name="yuva_thread_failed">Ei lähetetty. Yritä uudelleen napauttamalla.</string>
+    <string name="yuva_thread_not_sent">Ei lähetetty</string>
+    <string name="yuva_thread_waiting">Odottaa lähetystä</string>
+    <string name="yuva_thread_delete">Poista</string>
     <string name="yuva_thread_placeholder">Kirjoita viesti…</string>
     <string name="yuva_thread_seen">Nähty</string>
     <string name="yuva_thread_send">Lähetä</string>

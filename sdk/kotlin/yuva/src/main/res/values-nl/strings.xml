@@ -11,6 +11,7 @@
     <string name="yuva_error_attachment_type">Dit type bestand kan niet worden verzonden.</string>
     <string name="yuva_error_generic">Er is iets misgegaan.</string>
     <string name="yuva_error_network">Geen verbinding. Controleer je internet en probeer het opnieuw.</string>
+    <string name="yuva_error_outbox_full">Er wachten te veel berichten op verzending.</string>
     <string name="yuva_error_retry">Opnieuw proberen</string>
     <string name="yuva_feedback_allow_email">Antwoord mij ook per e-mail</string>
     <string name="yuva_feedback_cancel">Annuleren</string>
@@ -59,7 +60,9 @@
     <string name="yuva_status_open_hint">Opent de statuspagina</string>
     <string name="yuva_status_closed">Gesloten</string>
     <string name="yuva_thread_attach">Afbeelding toevoegen</string>
-    <string name="yuva_thread_failed">Niet verzonden. Tik om opnieuw te proberen.</string>
+    <string name="yuva_thread_not_sent">Niet verzonden</string>
+    <string name="yuva_thread_waiting">Wacht op verzending</string>
+    <string name="yuva_thread_delete">Verwijderen</string>
     <string name="yuva_thread_placeholder">Schrijf een bericht…</string>
     <string name="yuva_thread_seen">Gezien</string>
     <string name="yuva_thread_send">Verstuur</string>
