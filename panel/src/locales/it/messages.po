@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# lista} other {# liste}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# e-mail} other {# e-mail}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# membro ha superato il tempo previsto per la prima risposta} other {# membri hanno superato il tempo previsto per la prima risposta}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# punto} other {# punti}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# post} other {# post}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# prodotto chiede una valutazione quando una conversazione viene chiusa.} other {# prodotti chiedono una valutazione quando una conversazione viene chiusa.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# prodotto} other {# prodotti}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# valutazione} other {# valutazioni}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {I lettori hanno cercato # argomento senza articolo} oth
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {destinatario} other {destinatari}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Soddisfazione sotto l’obiettivo per # membro} other {Soddisfazione sotto l’obiettivo per # membri}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} non è un indirizzo e-mail"
 msgid "{0} left in the last {days} days"
 msgstr "{0} si sono disiscritti negli ultimi {days} giorni"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} membri"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} non è nel team"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} non è aperto a questo team"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} commenti su {1}; i più recenti in alto."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} su {1}; in alto le più recenti e quelle ancora in ritardo."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} segnala un problema"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} impostazioni"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} team"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# da correggere} other {# da correggere}}"
 msgid "{breached} breached"
 msgstr "{breached} fuori tempo"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} conversazioni aperte fuori tempo"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} ti ha invitato come {role}. L’invito è valido fino al {until}; accettandolo aggiungi {workspace} ai tuoi spazi di lavoro."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} oltre"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# evento arriva anche via e-mail.} other {# eventi
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} ti ha invitato in {workspace} su Yuva come {roleName}. Accedi con questo indirizzo e-mail per accettare."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} rispettati, {missedN} superati"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} e-mail al secondo"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} e-mail al secondo · una ogni {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# valutazione} other {# valutazioni}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} su {closedN} concluse"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} delle {closedN} conversazioni concluse hanno ricevuto una valutazione."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# persona} other {# persone}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · scegli un altro file"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} vicine alla scadenza"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> non è tra i siti consentiti; la chat non può avviare con
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> importati · {already} già in Yuva · <1>{skipped} saltati</1> · <2>{failed} non riusciti</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> obiettivi sono stati rispettati in tempo e <1>{breachedText}</1> sono stati superati. Gli obiettivi di prima risposta, risposta successiva e risoluzione vengono contati insieme."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> ha chiesto il {date}, su {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 giorni"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90º percentile"
 
@@ -2283,10 +2208,6 @@ msgstr "Una conversazione non si può chiudere finché questo campo non ha un va
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Una conversazione è cambiata"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Una conversazione conta per il team a cui è affidata in questo momento. Un membro può far parte di più team."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "Una voce pubblicata di Novità è stata eliminata"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Una domanda"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Una valutazione conta per il prodotto della conversazione e per il membro a cui era assegnata."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Una valutazione conta per il prodotto della conversazione e per il membro a cui era assegnata. Si possono valutare solo le conversazioni chiuse dopo che un prodotto ha iniziato a chiedere la valutazione."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "IA"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "Tutti"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Tutti · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Tutti i {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Tutte le policy SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Tutti i team"
 
@@ -4384,23 +4292,6 @@ msgstr "Rispondi al tuo indirizzo di assistenza"
 msgid "Answered"
 msgstr "Con risposta"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "ha risposto in ritardo ({by})"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "ha risposto in ritardo"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Risposto in ritardo"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Risposto in ritardo {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "In risposta"
@@ -4456,10 +4347,6 @@ msgstr "Chiunque apra la pagina può leggere questo. Rimuovi nomi, indirizzi e-m
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Tutto ciò che usa questa chiave smette subito di funzionare. L’azione non si può annullare."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Vuoi aggiungere altro? (facoltativo)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Torna a Da fare"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Cattiva"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Solo negative"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Valutazioni negative"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Negativa, sotto zero"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "Invia un segnale solo se il job è riuscito."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "prima di {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Prima che un obiettivo scada parte un avviso, e quando viene superato parte una notifica: al membro assegnato, o al suo team se nessuno è assegnato."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "Rimbalzate: {bounced}"
 msgid "Brands"
 msgstr "Brand"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Violato"
@@ -5464,18 +5329,6 @@ msgstr "Violato"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "superati {0} volte, prima di {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Obiettivi superati per giorno"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Obiettivi superati per mese"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Obiettivi superati per settimana"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "da {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Per canale"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "per meno conversazioni aperte"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Per etichetta"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "Per lista"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Per membro"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Per prodotto"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "dalla regola {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Per policy SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Per team"
 
@@ -5653,7 +5500,6 @@ msgstr "Dal team"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Arrivate"
 
@@ -5988,7 +5834,6 @@ msgstr "Cambiare il dominio di invio disattiva la firma DKIM finché non la riat
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "Conversazione"
 msgid "Conversation actions"
 msgstr "Azioni della conversazione"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Conversazione chiusa"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Campi della conversazione"
@@ -6963,10 +6804,6 @@ msgstr "Vengono eliminate anche le conversazioni nelle caselle di posta che non 
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Le conversazioni in cui nessuno ha scritto dopo l'importazione vengono eliminate. Nulla cambia in {source}."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Conversazioni fuori tempo"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Conversazioni avviate: {started}"
@@ -6982,10 +6819,6 @@ msgstr "Le conversazioni iniziate su di esso mantengono i loro messaggi."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Le conversazioni restano in attesa senza assegnazione; un membro del team ne prende una."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Conversazioni senza team"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "Impossibile rigenerare il segreto. Riprova."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Impossibile salvare la chiave. Controlla i campi e riprova."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Numero"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "Liste eliminate"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Membro eliminato"
@@ -8011,10 +7839,6 @@ msgstr "Policy eliminata"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Lettore eliminato"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Team eliminato"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "Ogni conversazione viene chiusa dopo la risposta. I clienti la ricevono 
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Ogni conversazione mantiene lo stato che {provider} segnala per essa: aperta, in sospeso o chiusa."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Ogni punto è un membro: più a destra, più risposte; più in alto, prima risposta più tardiva."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Ognuna va nel canale e-mail della sua casella per il suo indirizzo, altrimenti nel canale e-mail più vecchio di quella casella, così le risposte raggiungono il cliente. Una casella senza canale e-mail le conserva solo come cronologia."
@@ -8776,7 +8596,6 @@ msgstr "Economico"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "Termina senza controllare"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Terminato"
 
@@ -9672,16 +9490,12 @@ msgstr "prima risposta"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Prima risposta"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "prima risposta {first}"
@@ -9698,10 +9512,6 @@ msgstr "Prima risposta più lenta del {part}: ora {a}, prima {b}."
 msgid "First reply after {reply}."
 msgstr "Prima risposta dopo {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "La prima risposta conta per il membro che l’ha inviata; la risoluzione per chi ha chiuso; soddisfazione e SLA per il membro assegnato. Il totale conta anche ciò che non è stato attribuito a nessun membro."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "Prima risposta, 90º percentile"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Prima risposta, mediana"
 
@@ -10243,24 +10052,6 @@ msgstr "Va al cliente"
 msgid "Going on could cost more than was confirmed."
 msgstr "Continuare potrebbe costare più di quanto confermato."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Buona"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Valutazioni positive e negative"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Solo positive"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Positiva, sopra zero"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google invia un codice di conferma a quell’indirizzo. Compare in questa pagina: inseriscilo in Gmail, o apri il suo link."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "Gruppo"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Raggruppa per"
 
@@ -10372,6 +10161,7 @@ msgstr "Passata"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "handle"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Handle"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Motivo del passaggio"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "Come vengono trovate le aziende"
 msgid "How did they agree?"
 msgstr "Come hanno accettato?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Come ci siamo comportati?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Come hanno accettato i tuoi iscritti?"
@@ -10690,15 +10480,6 @@ msgstr "Quanto velocemente il team risponde e risolve le conversazioni che ogni 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Come si aprono le e-mail HTML. Puoi comunque cambiare ogni messaggio."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Come viene conteggiato"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Come viene chiesto"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "In Intercom apri Settings › Integrations › Developer Hub, scegli New
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "In Microsoft 365 è l’inoltro della casella o una regola del flusso di posta; un amministratore potrebbe dover prima consentire l’inoltro esterno."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "Nei prodotti"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "Nel testo di un'e-mail"
 msgid "In this browser tab"
 msgstr "In questa scheda del browser"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "In questo periodo"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "In questo periodo sono arrivati sui tuoi siti <0>{visitors}</0> visitatori, il {part} in meno di prima."
@@ -11213,10 +10986,6 @@ msgstr "In questo periodo sono arrivati sui tuoi siti <0>{visitors}</0> visitato
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "In questo periodo sono arrivati sui tuoi siti <0>{visitors}</0> visitatori."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "In questo periodo il team ha dato <0>{replies}</0> risposte e concluso <1>{closed}</1> conversazioni."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "Viene nascosto con ogni altro post del suo autore ancora in attesa di ap
 msgid "It is in another member’s personal mailbox"
 msgstr "È nella casella personale di un altro membro"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "È disattivata in {offNames}; lì non arrivano valutazioni."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Viene rimossa da ogni conversazione."
@@ -11963,7 +11728,6 @@ msgstr "Noto dal {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Etichetta"
@@ -12625,10 +12389,6 @@ msgstr "Live"
 msgid "Live chat"
 msgstr "Live chat"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Caricamento e prima risposta"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Carica immagini"
@@ -12745,10 +12505,6 @@ msgstr "Lettere minuscole, cifre, trattini e trattini bassi; da 2 a 32 caratteri
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Lettere minuscole, cifre, trattini, trattini bassi e punti. Fisso una volta inviato l’invio."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Il più basso tra i membri"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "Media, link e documenti"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "mediana"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "Mediana, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "Membro"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "I membri lo vedono nel menu dell’intestazione, le persone invitate nel
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "I membri vedono gli orari nel proprio fuso; i rapporti contano in questo per tutti."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Membri sotto l’obiettivo"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "Messaggi ai clienti"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Messaggi, note, file ed etichette passano nella conversazione che mantieni; le altre vengono eliminate e i loro link portano a questa. L’azione non si può annullare."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Rispettato"
@@ -13399,16 +13143,6 @@ msgstr "Rispettato"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Rispettato {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Rispettati e superati"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Quota rispettata"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "La mia e-mail con il biglietto non è arrivata; quando arriva?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "risposta successiva"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Risposta successiva"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "risposta successiva {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "Nessuna conferma"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Nessuna conversazione #{number}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Nessuna conversazione ha superato un obiettivo in questo periodo."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "Nessuna notifica push dalle {start} alle {end}; le e-mail aspettano la f
 msgid "No ratings"
 msgstr "Nessuna valutazione"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Nessuna valutazione in questo periodo"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Nessuna valutazione in questo periodo."
@@ -14812,10 +14531,6 @@ msgstr "Ancora nessuna risposta."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Non parte nessuna richiesta che potrebbe superarlo. Un mese è un mese di calendario in UTC."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Nessun obiettivo di tempo di risposta in questo periodo"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "Non c’è ancora nessuna pagina di stato. Creane prima una in Stato."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Senza oggetto"
@@ -14911,22 +14625,10 @@ msgstr "Ancora nessun tag"
 msgid "No target has started yet."
 msgstr "Nessun obiettivo è ancora iniziato."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Nessun obiettivo è stato misurato in questo periodo."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "nessun team"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Nessun team"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Nessun team ha avuto attività in questo periodo."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "Nessuno trovato"
 msgid "Nobody has mentioned you yet"
 msgstr "Nessuno ti ha ancora menzionato"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Nessuno ha risposto o chiuso qualcosa in questo periodo."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Ancora nessuno qui"
@@ -15063,10 +14761,6 @@ msgstr "Nessuno è in attesa."
 msgid "Nobody joined or left in this window."
 msgstr "Nessuno si è unito o è uscito in questo periodo."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "In questo periodo nessuno ha lasciato un commento con una valutazione."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Nessuno sembra un duplicato"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Nessuno ha ancora aperto un link."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Nessuno ha valutato una conversazione in questo periodo."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "Niente da leggere."
 msgid "Nothing waiting"
 msgstr "Niente in attesa"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Nulla è stato concluso o valutato in questo periodo."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "In questo periodo non è stato misurato nulla."
@@ -15649,7 +15334,6 @@ msgstr "Avvisi agli iscritti"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Impostazioni delle notifiche"
 
@@ -15660,7 +15344,6 @@ msgstr "Impostazioni delle notifiche"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "Newsletter di ottobre"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Su {counted} persone conteggiate, {out} sono state saltate alla scadenza della loro e-mail."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Su <0>{rated}</0> valutazioni, <1>{goodPart}</1> erano positive e <2>{badN}</2> negative."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "off"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Sono elencati solo i canali di cui il bot Yuva è membro. In Slack invit
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Solo contatti la cui lingua è una di queste."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Qui contano solo le conversazioni con una policy SLA."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "Apri in Rapporti"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Apri nella casella"
 
@@ -17210,10 +16882,6 @@ msgstr "Le persone si iscrivono dai tuoi moduli, per importazione o tramite l’
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Le persone ne scelgono una quando inviano un feedback dalle app e dalle pagine di {name}."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "I contatti valutano una conversazione con un pollice quando viene chiusa. Prova un periodo più lungo."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG o WebP, al massimo 2 MB; viene ritagliata a quadrato. Senza im
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Punta i record MX su Yuva come descrive la guida e-mail. La sincronizzazione raccoglie la posta che nel frattempo arriva ancora al vecchio server."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Policy"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "Conversazione precedente"
 msgid "Previous language"
 msgstr "Lingua precedente"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Periodo precedente"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "periodo precedente {0}"
@@ -17870,7 +17526,6 @@ msgstr "Messaggi proattivi"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "Citazione"
 msgid "Range"
 msgstr "Intervallo"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Valutata"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Valutata negativa"
@@ -18227,18 +17878,6 @@ msgstr "Valutazione"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Valutazioni"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Valutazioni per giorno"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Valutazioni per mese"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Valutazioni per settimana"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "ha risposto"
 
@@ -19036,8 +18674,6 @@ msgstr "Ha risposto"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Risposte"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "risoluzione"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Risoluzione"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "risoluzione {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "Risolto"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Risolto in"
 
@@ -19547,10 +19176,6 @@ msgstr "Giusta"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Subito dopo l’iscrizione, le persone ricevono una breve e-mail che la conferma, con un link di cancellazione."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "In questo momento"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "La soddisfazione è scesa al {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Soddisfatti"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Soddisfatti {a}; prima {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Soddisfatti, in questo periodo"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "Cerca per nome o indirizzo e-mail"
 msgid "Search by name, e-mail or id"
 msgstr "Cerca per nome, e-mail o ID"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Cerca commenti e persone"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Cerca aziende"
@@ -20220,10 +19834,6 @@ msgstr "Cerca mittenti"
 msgid "Search shortcuts"
 msgstr "Cerca scorciatoie"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Cerca oggetto o persona"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Cerca iscritti"
@@ -20299,6 +19909,10 @@ msgstr "Vedi gli iscritti"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Vedi il registro"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Vedi il report"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Impronta SHA-256 del certificato inviato dal server"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Quota"
 
@@ -21179,10 +20792,6 @@ msgstr "Scorciatoia"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "Mostra un’anteprima delle nuove risposte"
 msgid "Show activity"
 msgstr "Mostra l’attività"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Mostra tutto"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Mostra tutte le conversazioni"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "Mostra tutti i prodotti, non solo {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Mostra come grafico"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Mostra come tabella"
 
@@ -21235,11 +20837,6 @@ msgstr "Mostra come inviato"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Mostra feed, badge e incorporamento"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Mostra meno"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "Mostra i tempi di risposta"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Mostra i giorni"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Mostra gli ultimi 30 giorni"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA rispettato"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA rispettati / violati"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Policy SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "Passaggio {n} di {0}"
 msgid "Steps"
 msgstr "Passaggi"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Ancora in ritardo"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Ancora in ritardo {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "fermato"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Interrotto"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Determinazione dei destinatari: {prepared} finora"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Obiettivo"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Obiettivo {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "Elenco degli obiettivi"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Obiettivi"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Gli obiettivi provengono dalle policy SLA nelle impostazioni. Prova un periodo più lungo o altri filtri."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Gli obiettivi contano nell’orario lavorativo della casella. Il conteggio si ferma finché una conversazione è in sospeso o posticipata e riprende con il tempo rimasto quando si riapre."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Obiettivi rispettati in tempo"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "Controllo TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "Pannello del team"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "Colleghi · conversazioni aperte"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "Da quel momento l’agente risponde ai clienti da solo, senza che un mem
 msgid "The agent was turned off."
 msgstr "L’agente è stato disattivato."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "L’agente IA ha passato una conversazione al team"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "L’agente IA è fermo fino al {day}. Aumenta il budget per farlo ripartire subito."
@@ -23193,6 +22755,7 @@ msgstr "L’agente IA è fermo. Sostituisci la chiave, o provala di nuovo se l�
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "L’agente IA sta rispondendo"
 
@@ -23785,10 +23348,6 @@ msgstr "I file dei messaggi inoltrati superano insieme i 20 MiB. Inoltra senza a
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "La prima risposta inizia con questa frase. Quando l’agente non è sicuro o il cliente chiede una persona, passa la conversazione e il team riceve una notifica."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Si applica la prima policy attiva che corrisponde a una conversazione; un obiettivo rispettato o superato non cambia più dopo."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "La prima riga dell’e-mail viene mostrata qui quando non c’è testo di anteprima."
@@ -24119,16 +23678,11 @@ msgstr "La manutenzione è terminata. Tutto funziona come prima."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Il file mbox è compresso dentro lo zip. Decomprimi l’archivio Takeout e carica il file .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "La prima risposta mediana è stata <0>{median}</0>, contro un obiettivo di {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "La prima risposta mediana è stata <0>{median}</0>; prima era {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "La prima risposta mediana è stata <0>{median}</0>."
 
@@ -24175,14 +23729,6 @@ msgstr "Nome e colore vengono dal passaggio del prodotto. In modalità live comp
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Il nuovo nome compare subito su ogni conversazione e regola che usa l’etichetta."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "In alto i più recenti e quelli ancora in ritardo."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "I più recenti in alto."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "La configurazione è descritta nella documentazione di {name}."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "I passaggi di configurazione e la barra laterale lo seguono. Puoi cambiarlo in seguito in Impostazioni › Generale."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "La quota è data dalle valutazioni positive sul totale delle valutazioni."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "Non è stato possibile caricare questa pagina"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Questa pagina non è ancora pubblica, quindi i visitatori non vedono nulla finché non la pubblichi."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Questo periodo"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "Ha visitato {product} · {pages} pagine"
 msgid "Visited your site · {pages} pages"
 msgstr "Ha visitato il tuo sito · {pages} pagine"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Visitatore"
@@ -27694,10 +27231,6 @@ msgstr "Cosa va dove"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Cosa possono scegliere le persone quando inviano un feedback dalle tue app e pagine"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Cosa hanno scritto le persone"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Cosa ricevi da queste conversazioni si imposta in “{label}”."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Cosa riceve il cliente"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Cosa vede il cliente"
@@ -27798,10 +27330,6 @@ msgstr "Quando una conversazione cambia, le regole etichettano, assegnano, rispo
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Quando una conversazione ti viene assegnata, qualcuno ti menziona o qualcosa ha bisogno di te, compare qui."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Quando una conversazione viene chiusa, il cliente dà un pollice su o giù e può scrivere un commento. I clienti via e-mail ricevono una breve e-mail con due link."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Dove devono scrivere i clienti a {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Dove gli obiettivi sono stati superati"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Dove l’API memorizza il valore. Lettere minuscole, cifre e trattini bassi."
@@ -28148,10 +27672,6 @@ msgstr "Chi invia, e su cosa?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Chi dovrebbe approvarlo"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Tutto il team"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

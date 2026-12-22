@@ -218,11 +218,6 @@ msgstr "{0, plural, other {# danh sách}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# thư}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {# thành viên vượt mục tiêu trả lời đầu tiên}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {# điểm}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# bài đăng}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {# sản phẩm yêu cầu đánh giá khi đóng cuộc trò chuyện.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# sản phẩm}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {# đánh giá}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {Độc giả đã tìm # chủ đề không có bài 
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {người nhận}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {Mức hài lòng thấp hơn mục tiêu ở # thành viên}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} không phải là địa chỉ email"
 msgid "{0} left in the last {days} days"
 msgstr "{0} người đã rời đi trong {days} ngày qua"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} thành viên"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} không thuộc nhóm"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} không mở cho nhóm này"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} / {1} bình luận; mới nhất ở trên cùng."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} / {1}; mới nhất và những mục còn trễ ở trên cùng."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} báo cáo sự cố"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "Cài đặt {0}"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} nhóm"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {# mục cần sửa}}"
 msgid "{breached} breached"
 msgstr "{breached} vi phạm"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} cuộc trò chuyện đang mở quá hạn"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} đã mời bạn làm {role}. Lời mời có hiệu lực đến {until}; khi tham gia, {workspace} sẽ được thêm vào các không gian làm việc của bạn."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "Quá {by}"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {# sự kiện cũng được gửi qua e-mail.}}
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} đã mời bạn vào {workspace} trên Yuva với vai trò {roleName}. Đăng nhập bằng địa chỉ e-mail này để chấp nhận."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "Đạt {metN}, vi phạm {missedN}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} thư mỗi giây"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} thư mỗi giây · cứ {every} một thư"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {# đánh giá}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} trên {closedN} đã hoàn tất"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} trong số {closedN} cuộc trò chuyện đã hoàn tất được đánh giá."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {# người}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · chọn tệp khác"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} sắp đến hạn"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> không nằm trong các trang web được phép; chat kh�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "Đã nhập <0>{imported}</0> · {already} đã có trong Yuva · <1>bỏ qua {skipped}</1> · <2>lỗi {failed}</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> mục tiêu đạt đúng hạn và <1>{breachedText}</1> bị vi phạm. Mục tiêu trả lời đầu tiên, trả lời tiếp theo và giải quyết được tính chung."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> đã hỏi vào {date}, trên {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 ngày"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "Phân vị thứ 90"
 
@@ -2283,10 +2208,6 @@ msgstr "Không thể đóng cuộc trò chuyện cho đến khi trường này c
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Một cuộc trò chuyện đã thay đổi"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Cuộc trò chuyện được tính cho nhóm đang được giao. Một thành viên có thể thuộc nhiều nhóm."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "Một mục đã xuất bản trong Có gì mới đã bị xóa"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Một câu hỏi"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Đánh giá được tính cho sản phẩm của cuộc trò chuyện và thành viên được giao."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Đánh giá được tính cho sản phẩm của cuộc trò chuyện và thành viên được giao. Chỉ các cuộc trò chuyện đóng sau khi sản phẩm bắt đầu hỏi mới được đánh giá."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "Tất cả"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Tất cả · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Tất cả {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Tất cả chính sách SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Tất cả nhóm"
 
@@ -4384,23 +4292,6 @@ msgstr "Trả lời địa chỉ hỗ trợ của bạn"
 msgid "Answered"
 msgstr "Đã trả lời"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} trả lời trễ"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "trả lời trễ"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Trả lời trễ"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Trả lời trễ {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Đang trả lời"
@@ -4456,10 +4347,6 @@ msgstr "Bất kỳ ai mở trang đều có thể đọc nội dung này. Hãy x
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Mọi thứ dùng khóa này sẽ ngừng hoạt động ngay lập tức. Không thể hoàn tác."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Bạn muốn bổ sung điều gì không? (không bắt buộc)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Quay lại Việc cần làm"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Kém"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Chỉ xấu"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Đánh giá tệ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Tệ, dưới không"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "Chỉ gửi tín hiệu khi tác vụ thành công."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "trước {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Trước khi mục tiêu hết hạn sẽ có cảnh báo, và khi vi phạm sẽ có thông báo: đến thành viên được giao, hoặc nhóm của họ nếu chưa giao cho ai."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "Bị trả lại: {bounced}"
 msgid "Brands"
 msgstr "Thương hiệu"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Vi phạm"
@@ -5464,18 +5329,6 @@ msgstr "Vi phạm"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "vi phạm {0} lần, trước {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Mục tiêu vi phạm theo ngày"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Mục tiêu vi phạm theo tháng"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Mục tiêu vi phạm theo tuần"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "bởi {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Theo kênh"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "theo số cuộc trò chuyện đang mở ít nhất"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Theo nhãn"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "Theo danh sách"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Theo thành viên"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Theo sản phẩm"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "bởi quy tắc {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Theo chính sách SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Theo nhóm"
 
@@ -5653,7 +5500,6 @@ msgstr "Bởi nhóm"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Đã đến"
 
@@ -5988,7 +5834,6 @@ msgstr "Đổi tên miền gửi sẽ tắt ký DKIM cho đến khi bạn bật 
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "Cuộc trò chuyện"
 msgid "Conversation actions"
 msgstr "Thao tác với cuộc trò chuyện"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Cuộc trò chuyện đã đóng"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Trường cuộc trò chuyện"
@@ -6963,10 +6804,6 @@ msgstr "Các cuộc trò chuyện trong hộp thư bạn không thể đọc cũ
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Các cuộc trò chuyện không ai viết gì sau khi nhập sẽ bị xóa. Không có gì thay đổi trong {source}."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Cuộc trò chuyện quá mục tiêu"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Cuộc trò chuyện đã bắt đầu: {started}"
@@ -6982,10 +6819,6 @@ msgstr "Các cuộc trò chuyện bắt đầu từ đó vẫn giữ tin nhắn 
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Các cuộc trò chuyện chờ ở trạng thái chưa giao; một thành viên trong nhóm nhận một cuộc."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Cuộc trò chuyện không có nhóm"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "Không thể đổi khóa bí mật. Hãy thử lại."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Không thể lưu khóa. Kiểm tra các trường rồi thử lại."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Số lượng"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "Danh sách đã xóa"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Thành viên đã xóa"
@@ -8011,10 +7839,6 @@ msgstr "Chính sách đã xóa"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Người đọc đã xóa"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Nhóm đã xóa"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "Mỗi cuộc trò chuyện được đóng sau khi trả lời. Khách h
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Mỗi cuộc trò chuyện giữ trạng thái mà {provider} báo cho nó: mở, đang chờ hoặc đã đóng."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Mỗi chấm là một thành viên: càng sang phải là càng nhiều câu trả lời, càng cao là câu trả lời đầu tiên càng trễ."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Mỗi thư đi vào kênh email của hộp thư dành cho địa chỉ của nó, nếu không thì vào kênh email cũ nhất của hộp thư đó, để phản hồi đến được khách hàng. Hộp thư không có kênh email chỉ giữ chúng làm lịch sử."
@@ -8776,7 +8596,6 @@ msgstr "Tiết kiệm"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "Hoàn tất mà không kiểm tra"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Đã hoàn tất"
 
@@ -9672,16 +9490,12 @@ msgstr "phản hồi đầu tiên"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Phản hồi đầu tiên"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "trả lời đầu tiên {first}"
@@ -9698,10 +9512,6 @@ msgstr "Trả lời đầu tiên chậm hơn {part}: hiện {a}, trước {b}."
 msgid "First reply after {reply}."
 msgstr "Phản hồi đầu tiên sau {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Trả lời đầu tiên tính cho thành viên đã gửi; giải quyết tính cho thành viên đã đóng; mức hài lòng và SLA tính cho thành viên được giao. Tổng cũng tính những gì không gán cho thành viên nào."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "Phản hồi đầu tiên, phân vị thứ 90"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Phản hồi đầu tiên, trung vị"
 
@@ -10243,24 +10052,6 @@ msgstr "Gửi đến khách hàng"
 msgid "Going on could cost more than was confirmed."
 msgstr "Đọc tiếp có thể tốn nhiều hơn mức đã xác nhận."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Tốt"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Đánh giá tốt và tệ"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Chỉ tốt"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Tốt, trên không"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google gửi mã xác nhận đến địa chỉ đó. Mã hiện trên trang này: hãy nhập vào Gmail, hoặc mở liên kết của nó."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "Nhóm"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Nhóm theo"
 
@@ -10372,6 +10161,7 @@ msgstr "Đã chuyển giao"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "tên định danh"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Tên định danh"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Lý do chuyển giao"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "Cách tìm công ty"
 msgid "How did they agree?"
 msgstr "Họ đã đồng ý bằng cách nào?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Chúng tôi làm tốt chứ?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Người đăng ký của bạn đã đồng ý bằng cách nào?"
@@ -10690,15 +10480,6 @@ msgstr "Nhóm trả lời và giải quyết nhanh thế nào các cuộc trò c
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Cách email HTML mở ra. Bạn vẫn có thể đổi cho từng tin nhắn."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Cách tính"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Cách hỏi"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "Trong Intercom, mở Settings › Integrations › Developer Hub, chọn
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Trong Microsoft 365 đó là chuyển tiếp hộp thư hoặc quy tắc luồng thư; quản trị viên có thể phải cho phép chuyển tiếp ra ngoài trước."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "Trong sản phẩm"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "Trong nội dung email"
 msgid "In this browser tab"
 msgstr "Trong tab trình duyệt này"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "Trong kỳ này"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "Trong kỳ này có <0>{visitors}</0> khách truy cập các trang web của bạn, ít hơn trước {part}."
@@ -11213,10 +10986,6 @@ msgstr "Trong kỳ này có <0>{visitors}</0> khách truy cập các trang web c
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "Trong kỳ này có <0>{visitors}</0> khách truy cập các trang web của bạn."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "Trong kỳ này nhóm đã trả lời <0>{replies}</0> lần và hoàn tất <1>{closed}</1> cuộc trò chuyện."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "Nó bị ẩn cùng mọi bài khác của tác giả đang chờ duyệ
 msgid "It is in another member’s personal mailbox"
 msgstr "Nó nằm trong hộp thư cá nhân của thành viên khác"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Tắt ở {offNames}; không có đánh giá nào đến từ đó."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Bị gỡ khỏi mọi cuộc trò chuyện."
@@ -11963,7 +11728,6 @@ msgstr "Đã biết từ {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Nhãn"
@@ -12625,10 +12389,6 @@ msgstr "Trực tiếp"
 msgid "Live chat"
 msgstr "Chat trực tiếp"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Tải và trả lời đầu tiên"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Tải hình ảnh"
@@ -12745,10 +12505,6 @@ msgstr "Chữ thường, chữ số, dấu gạch ngang và gạch dưới; 2 đ
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Chữ thường, chữ số, dấu gạch ngang, dấu gạch dưới và dấu chấm. Cố định sau khi thư hàng loạt được gửi."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Thấp nhất trong các thành viên"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "Phương tiện, liên kết và tài liệu"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "trung vị"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "Trung vị, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "Thành viên"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "Thành viên thấy chúng ở menu đầu trang, người được mờ
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Thành viên thấy giờ theo múi giờ của mình; báo cáo tính theo múi giờ này cho mọi người."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Thành viên dưới mục tiêu"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "Tin nhắn gửi khách hàng"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Tin nhắn, ghi chú, tệp và nhãn chuyển vào cuộc trò chuyện bạn giữ; các cuộc khác bị xóa và liên kết của chúng dẫn đến đây. Không thể hoàn tác."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Đạt"
@@ -13399,16 +13143,6 @@ msgstr "Đạt"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Đạt {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Đạt và vi phạm"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Tỷ lệ đạt"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "E-mail vé của tôi chưa đến; khi nào sẽ đến?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "trả lời tiếp theo"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Phản hồi tiếp theo"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "Trả lời tiếp theo {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "Không có xác nhận"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Không có cuộc trò chuyện #{number}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Không có cuộc trò chuyện nào vượt mục tiêu trong kỳ này."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "Không có thông báo đẩy từ {start} đến {end}; e-mail chờ đ
 msgid "No ratings"
 msgstr "Chưa có đánh giá"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Không có đánh giá trong khoảng thời gian này"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Không có đánh giá nào trong khoảng thời gian này."
@@ -14812,10 +14531,6 @@ msgstr "Chưa có phản hồi."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Không yêu cầu nào có thể vượt ngân sách được bắt đầu. Một tháng là tháng dương lịch theo UTC."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Không có mục tiêu thời gian phản hồi trong kỳ này"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "Chưa có trang trạng thái. Hãy tạo một trang trong Trạng thá
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Không có chủ đề"
@@ -14911,22 +14625,10 @@ msgstr "Chưa có thẻ nào"
 msgid "No target has started yet."
 msgstr "Chưa có mục tiêu nào bắt đầu."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Không có mục tiêu nào được đo trong kỳ này."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "không có nhóm"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Không có nhóm"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Không có nhóm nào hoạt động trong kỳ này."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "Không tìm thấy ai"
 msgid "Nobody has mentioned you yet"
 msgstr "Chưa ai nhắc đến bạn"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Không ai trả lời hoặc đóng gì trong khoảng thời gian này."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Chưa có ai ở đây"
@@ -15063,10 +14761,6 @@ msgstr "Không ai đang chờ."
 msgid "Nobody joined or left in this window."
 msgstr "Không ai tham gia hay rời đi trong khoảng thời gian này."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Không ai để lại bình luận kèm đánh giá trong khoảng thời gian này."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Không ai trông giống bản trùng lặp"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Chưa ai mở liên kết."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Không ai đánh giá cuộc trò chuyện nào trong kỳ này."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "Không có gì chưa đọc."
 msgid "Nothing waiting"
 msgstr "Không có gì đang chờ"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Không có gì được hoàn tất hoặc đánh giá trong kỳ này."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Không có gì được đo trong kỳ này."
@@ -15649,7 +15334,6 @@ msgstr "Thông báo gửi người đăng ký"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Cài đặt thông báo"
 
@@ -15660,7 +15344,6 @@ msgstr "Cài đặt thông báo"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "Bản tin tháng Mười"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Trong {counted} người được tính, {out} người bị bỏ qua khi đến hạn gửi thư."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Trong <0>{rated}</0> đánh giá, <1>{goodPart}</1> là tốt và <2>{badN}</2> là tệ."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "tắt"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Chỉ liệt kê các kênh mà bot Yuva là thành viên. Trong Slack, 
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Chỉ các liên hệ có ngôn ngữ là một trong số này."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Chỉ các cuộc trò chuyện thuộc chính sách SLA mới được tính ở đây."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "Mở trong Báo cáo"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Mở trong hộp thư"
 
@@ -17210,10 +16882,6 @@ msgstr "Mọi người tham gia qua biểu mẫu, nhập dữ liệu hoặc API.
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Mọi người chọn một trong số này khi gửi phản hồi từ các ứng dụng và trang của {name}."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Liên hệ đánh giá cuộc trò chuyện bằng biểu tượng ngón tay khi nó được đóng. Hãy thử khoảng thời gian dài hơn."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG hoặc WebP, tối đa 2 MB; được cắt thành hình vuôn
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Trỏ các bản ghi MX về Yuva như hướng dẫn email mô tả. Đồng bộ bắt thư vẫn đến máy chủ cũ trong thời gian đó."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Chính sách"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "Cuộc trò chuyện trước"
 msgid "Previous language"
 msgstr "Ngôn ngữ trước"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Kỳ trước"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "kỳ trước {0}"
@@ -17870,7 +17526,6 @@ msgstr "Tin nhắn chủ động"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "Trích dẫn"
 msgid "Range"
 msgstr "Khoảng"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Đã đánh giá"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Đánh giá không tốt"
@@ -18227,18 +17878,6 @@ msgstr "Đánh giá"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Đánh giá"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Đánh giá theo ngày"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Đánh giá theo tháng"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Đánh giá theo tuần"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "đã trả lời"
 
@@ -19036,8 +18674,6 @@ msgstr "Đã trả lời"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Phản hồi"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "giải quyết"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Giải quyết"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "giải quyết {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "Đã giải quyết"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Giải quyết trong"
 
@@ -19547,10 +19176,6 @@ msgstr "Đúng"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Ngay sau khi đăng ký, mọi người nhận một thư ngắn xác nhận, kèm liên kết hủy đăng ký."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Ngay bây giờ"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Mức hài lòng giảm xuống {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Hài lòng"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Hài lòng {a}; trước {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Hài lòng, kỳ này"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "Tìm theo tên hoặc địa chỉ e-mail"
 msgid "Search by name, e-mail or id"
 msgstr "Tìm theo tên, e-mail hoặc id"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Tìm bình luận và người"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Tìm công ty"
@@ -20220,10 +19834,6 @@ msgstr "Tìm người gửi"
 msgid "Search shortcuts"
 msgstr "Tìm phím tắt"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Tìm tiêu đề hoặc người"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Tìm người đăng ký"
@@ -20299,6 +19909,10 @@ msgstr "Xem người đăng ký"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Xem nhật ký"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Xem báo cáo"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Dấu vân tay SHA-256 của chứng chỉ mà máy chủ đã gửi"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Chia sẻ"
 
@@ -21179,10 +20792,6 @@ msgstr "Phím tắt"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "Hiện bản xem trước của câu trả lời mới"
 msgid "Show activity"
 msgstr "Hiện hoạt động"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Hiện tất cả"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Hiện tất cả cuộc trò chuyện"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "Hiển thị tất cả sản phẩm, không chỉ {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Hiển thị dạng biểu đồ"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Hiển thị dạng bảng"
 
@@ -21235,11 +20837,6 @@ msgstr "Hiện như đã gửi"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Hiện nguồn cấp, huy hiệu và mã nhúng"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Hiện ít hơn"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "Hiện thời gian phản hồi"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Hiển thị các ngày"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Hiện 30 ngày qua"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA đạt"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA đạt / vi phạm"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Chính sách SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "Bước {n} trên {0}"
 msgid "Steps"
 msgstr "Các bước"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Vẫn trễ"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Vẫn trễ {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "đã dừng"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Đã dừng"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Đang lấy người nhận: đến giờ được {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Mục tiêu"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Mục tiêu {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "Danh sách mục tiêu"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Mục tiêu"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Mục tiêu lấy từ chính sách SLA trong cài đặt. Hãy thử kỳ dài hơn hoặc bộ lọc khác."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Mục tiêu tính theo giờ làm việc của hộp thư. Đồng hồ dừng khi cuộc trò chuyện đang chờ hoặc bị hoãn và chạy tiếp với thời gian còn lại khi mở lại."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Mục tiêu đạt đúng hạn"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "Kiểm tra TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "Bảng điều khiển của nhóm"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "Đồng đội · cuộc trò chuyện đang mở"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "Sau đó trợ lý tự trả lời khách hàng mà không có thành v
 msgid "The agent was turned off."
 msgstr "Trợ lý đã bị tắt."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Trợ lý AI đã chuyển giao một cuộc trò chuyện cho nhóm"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Trợ lý AI đã dừng cho đến {day}. Tăng ngân sách để tiếp tục ngay."
@@ -23193,6 +22755,7 @@ msgstr "Trợ lý AI đã dừng. Thay khóa, hoặc kiểm tra lại nếu bạ
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Trợ lý AI đang trả lời"
 
@@ -23785,10 +23348,6 @@ msgstr "Các tệp của tin nhắn được chuyển tiếp cộng lại lớn 
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "Câu trả lời đầu tiên bắt đầu bằng câu này. Khi trợ lý không chắc chắn hoặc khách hàng yêu cầu gặp một người, trợ lý chuyển giao cuộc trò chuyện và nhóm được thông báo."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Chính sách đầu tiên được bật và khớp với một cuộc trò chuyện sẽ được áp dụng; mục tiêu đã đạt hoặc đã vi phạm không đổi sau đó."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "Dòng đầu của thư hiện ở đây khi không có văn bản xem trước."
@@ -24119,16 +23678,11 @@ msgstr "Đã bảo trì xong. Mọi thứ hoạt động như trước."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Tệp mbox bị nén bên trong tệp zip. Hãy giải nén kho lưu trữ Takeout và tải lên tệp .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Thời gian trả lời đầu tiên trung vị là <0>{median}</0>, so với mục tiêu {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Thời gian trả lời đầu tiên trung vị là <0>{median}</0>; trước đó là {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Thời gian trả lời đầu tiên trung vị là <0>{median}</0>."
 
@@ -24175,14 +23729,6 @@ msgstr "Tên và màu lấy từ bước sản phẩm. Ở chế độ trực ti
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Tên mới hiện ngay trên mọi cuộc trò chuyện và quy tắc dùng nhãn này."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Mới nhất và những mục vẫn trễ ở trên cùng."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Mới nhất ở trên."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "Cách thiết lập được mô tả trong tài liệu riêng của {na
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Các bước thiết lập và thanh bên theo lựa chọn này. Bạn có thể đổi sau trong Cài đặt › Chung."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Tỷ lệ là số đánh giá tốt trên tổng số đánh giá."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "Không tải được trang này"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Trang này chưa công khai nên khách truy cập không thấy gì cho đến khi bạn xuất bản trang."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Kỳ này"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "Đã truy cập {product} · {pages} trang"
 msgid "Visited your site · {pages} pages"
 msgstr "Đã truy cập trang web của bạn · {pages} trang"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Khách truy cập"
@@ -27694,10 +27231,6 @@ msgstr "Cái gì chuyển đi đâu"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Những gì mọi người có thể chọn khi gửi phản hồi từ ứng dụng và trang của bạn"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Mọi người đã viết gì"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Những gì được gửi đến bạn được đặt ở mục “{label}”."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Những gì khách hàng nhận được"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Những gì khách hàng thấy"
@@ -27798,10 +27330,6 @@ msgstr "Khi một cuộc trò chuyện thay đổi, quy tắc gắn nhãn, giao,
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Khi một cuộc trò chuyện được giao cho bạn, có người nhắc đến bạn hoặc có việc cần bạn, nó sẽ hiện ở đây."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Khi một cuộc trò chuyện được đóng, khách hàng nhấn thích hoặc không thích và có thể viết bình luận. Khách hàng dùng e-mail nhận một e-mail ngắn với hai liên kết."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Khách hàng nên viết cho {name} ở đâu?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Nơi mục tiêu bị vi phạm"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Nơi API lưu giá trị. Chữ thường, chữ số và gạch dưới."
@@ -28148,10 +27672,6 @@ msgstr "Ai gửi, và về chuyện gì?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Ai nên duyệt"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Cả nhóm"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

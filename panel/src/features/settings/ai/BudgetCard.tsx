@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { useState } from "react"
+import { Link } from "@hamur/adapter-react"
 
 import { SaveCard } from "@/components/SettingsCard"
 import { Progress } from "@/components/ui/progress"
@@ -94,6 +95,9 @@ export function BudgetCard({
             </Trans>
           )}
         </p>
+        <Link to="/reports/ai" className="self-start text-primary hover:underline">
+          <Trans>See the report</Trans>
+        </Link>
       </div>
     </SaveCard>
   )

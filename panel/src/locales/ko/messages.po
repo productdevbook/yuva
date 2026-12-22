@@ -218,11 +218,6 @@ msgstr "{0, plural, other {리스트 #개}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {메일 #통}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {멤버 #명이 첫 답장 목표 시간을 넘겼습니다}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {#점}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {게시물 #개}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {제품 #개가 대화를 종료할 때 평가를 요청합니다.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {제품 #개}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {평가 #개}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {독자가 문서가 없는 주제 #개를 검색했�
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {수신자}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {멤버 #명의 만족도가 목표 미달입니다}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0}은(는) 이메일 주소가 아닙니다"
 msgid "{0} left in the last {days} days"
 msgstr "최근 {days}일 동안 {0}명이 탈퇴했습니다"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "멤버 {0}명"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0}은(는) 팀에 속해 있지 않습니다"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0}은(는) 이 팀에 공개되어 있지 않습니다"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "댓글 {1}개 중 {0}개, 최신순입니다."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1}개 중 {0}개. 최신 항목과 아직 지연 중인 항목이 맨 위에 있습니다."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0}에서 문제가 보고되었습니다"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} 설정"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "팀 {0}개"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {수정할 항목 #개}}"
 msgid "{breached} breached"
 msgstr "{breached} 초과"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "시간을 넘긴 열린 대화 {breachedN}개"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by}님이 {role} 역할로 초대했습니다. 초대는 {until}까지 유효하며, 참여하면 {workspace}이(가) 내 워크스페이스에 추가됩니다."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} 초과"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {이벤트 #개도 이메일로 전달됩니다.}
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me}님이 Yuva의 {workspace}에 {roleName} 역할로 초대했습니다. 수락하려면 이 이메일 주소로 로그인하세요."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "달성 {metN}건, 초과 {missedN}건"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "초당 메일 {rate}통"
 msgid "{rate} mails a second · one every {every}"
 msgstr "초당 메일 {rate}통 · {every}마다 1통"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {평가 #개}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "종료된 {closedN}건 중 {ratedN}건"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "종료된 대화 {closedN}건 중 {ratedPart}건이 평가되었습니다."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {#명}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · 다른 파일 선택"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "시간 임박 {soonN}건"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0>은(는) 허용된 사이트에 없으므로 채팅에서 �
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0>건 가져옴 · 이미 Yuva에 {already}건 · <1>{skipped}건 건너뜀</1> · <2>{failed}건 실패</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "목표 <0>{metText}</0>건은 제때 달성했고 <1>{breachedText}</1>건은 초과했습니다. 첫 답장, 다음 답장, 해결 목표를 합산합니다."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0>님이 {date}에 {page}에서 질문했습니다"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90일"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90번째 백분위수"
 
@@ -2283,10 +2208,6 @@ msgstr "이 필드에 값이 있어야 대화를 닫을 수 있습니다. 스팸
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "대화가 변경되었을 때"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "대화는 현재 배정된 팀의 집계에 포함됩니다. 멤버는 여러 팀에 속할 수 있습니다."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "게시된 '새 소식' 항목이 삭제되었습니다"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "질문"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "평가는 대화의 제품과 배정된 멤버에게 반영됩니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "평가는 대화의 제품과 배정된 멤버에게 반영됩니다. 제품이 평가를 요청하기 시작한 이후에 종료된 대화만 평가할 수 있습니다."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "전체"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "전체 · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "전체 {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "모든 SLA 정책"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "모든 팀"
 
@@ -4384,23 +4292,6 @@ msgstr "지원 주소로 온 메일에 답하기"
 msgid "Answered"
 msgstr "답변함"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by}이(가) 늦게 답변함"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "늦게 답변함"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "늦게 답변함"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "늦게 답변함 {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "답변 중"
@@ -4456,10 +4347,6 @@ msgstr "이 페이지를 여는 누구나 읽을 수 있습니다. 이름, 이�
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "이 키를 사용하는 모든 것이 즉시 작동을 멈춥니다. 이 작업은 되돌릴 수 없습니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "덧붙이고 싶은 말이 있나요? (선택)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "할 일로 돌아가기"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "나쁨"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "나쁨만"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "나쁜 평가"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "나쁨, 0 미만"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "작업이 성공했을 때만 비트를 보냅니다."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "{0} 이전"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "목표가 소진되기 전에 경고가, 초과되면 알림이 배정된 멤버에게 발송되며, 배정된 사람이 없으면 해당 팀에게 발송됩니다."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "반송: {bounced}"
 msgid "Brands"
 msgstr "브랜드"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "위반"
@@ -5464,18 +5329,6 @@ msgstr "위반"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0}회 초과, 이전 {1}회"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "일별 초과 목표"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "월별 초과 목표"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "주별 초과 목표"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0}별"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "채널별"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "열린 대화가 가장 적은 순"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "레이블별"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "리스트별"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "멤버별"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "제품별"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "규칙 {rule}에 의해"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA 정책별"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "팀별"
 
@@ -5653,7 +5500,6 @@ msgstr "팀이"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "들어옴"
 
@@ -5988,7 +5834,6 @@ msgstr "발송 도메인을 바꾸면 새 도메인에서 다시 켤 때까지 D
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "대화"
 msgid "Conversation actions"
 msgstr "대화 작업"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "대화 종료됨"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "대화 필드"
@@ -6963,10 +6804,6 @@ msgstr "읽을 수 없는 메일함의 대화도 함께 삭제됩니다."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "가져온 뒤 아무도 작성하지 않은 대화는 삭제됩니다. {source}은(는) 변경되지 않습니다."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "목표 초과 대화"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "시작된 대화: {started}"
@@ -6982,10 +6819,6 @@ msgstr "이 채널에서 시작된 대화는 메시지가 유지됩니다."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "대화는 배정되지 않은 채 대기하며, 팀 멤버가 가져갑니다."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "팀이 없는 대화"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "시크릿을 교체하지 못했습니다. 다시 시도하세요."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "키를 저장하지 못했습니다. 필드를 확인하고 다시 시도하세요."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "개수"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "삭제된 리스트"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "삭제된 멤버"
@@ -8011,10 +7839,6 @@ msgstr "삭제된 정책"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "삭제된 독자"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "삭제된 팀"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "답장 후 각 대화가 닫힙니다. 고객은 답장을 바로 받으
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "각 대화는 {provider}가 알려 주는 상태(열림, 대기 중, 종료됨)를 그대로 유지합니다."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "점 하나가 멤버 한 명입니다. 오른쪽일수록 답장이 많고, 위쪽일수록 첫 답장이 늦습니다."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "각각 해당 주소의 이메일 채널이 있는 받은 편지함으로 들어가고, 없으면 그 받은 편지함에서 가장 오래된 이메일 채널로 들어가 답장이 고객에게 닿습니다. 이메일 채널이 없는 받은 편지함에는 기록으로만 보관됩니다."
@@ -8776,7 +8596,6 @@ msgstr "경제형"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "확인 없이 마치기"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "완료됨"
 
@@ -9672,16 +9490,12 @@ msgstr "첫 답장"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "첫 답장"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "첫 답장 {first}"
@@ -9698,10 +9512,6 @@ msgstr "첫 답장이 {part} 느려졌습니다. 현재 {a}, 이전 {b}."
 msgid "First reply after {reply}."
 msgstr "{reply} 후 첫 답장."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "첫 답장은 보낸 멤버에게, 해결은 종료한 멤버에게, 만족도와 SLA는 배정된 멤버에게 집계됩니다. 합계에는 멤버에게 기록되지 않은 항목도 포함됩니다."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "첫 답변, 90번째 백분위수"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "첫 답장(중앙값)"
 
@@ -10243,24 +10052,6 @@ msgstr "고객에게 전달됩니다"
 msgid "Going on could cost more than was confirmed."
 msgstr "계속하면 확인한 금액보다 비용이 더 들 수 있습니다."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "좋음"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "좋은 평가와 나쁜 평가"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "좋음만"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "좋음, 0 초과"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google이 그 주소로 확인 코드를 보냅니다. 이 페이지에 표시되니 Gmail에 입력하거나 링크를 여세요."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "그룹"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "그룹 기준"
 
@@ -10372,6 +10161,7 @@ msgstr "넘김"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "핸들"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "핸들"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "넘긴 이유"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "회사를 찾는 방법"
 msgid "How did they agree?"
 msgstr "어떻게 동의했나요?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "어떠셨나요?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "구독자는 어떻게 동의했나요?"
@@ -10690,15 +10480,6 @@ msgstr "각 정책에 해당하는 대화에 팀이 얼마나 빨리 답장하�
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML 이메일을 여는 방식입니다. 메시지마다 바꿀 수도 있습니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "집계 방식"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "질문 방식"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "Intercom에서 Settings › Integrations › Developer Hub를 열고 New
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365에서는 메일함 전달 또는 메일 흐름 규칙에 해당합니다. 먼저 관리자가 외부 전달을 허용해야 할 수 있습니다."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "제품에서"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "이메일 본문에서"
 msgid "In this browser tab"
 msgstr "이 브라우저 탭에서"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "이 기간"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "이 기간에 사이트를 찾은 방문자는 <0>{visitors}</0>명으로, 이전보다 {part} 적습니다."
@@ -11213,10 +10986,6 @@ msgstr "이 기간에 사이트를 찾은 방문자는 <0>{visitors}</0>명으�
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "이 기간에 사이트를 찾은 방문자는 <0>{visitors}</0>명입니다."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "이 기간에 팀은 답장 <0>{replies}</0>건을 보냈고 대화 <1>{closed}</1>건을 마쳤습니다."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "승인을 기다리는 같은 작성자의 다른 모든 게시물과 �
 msgid "It is in another member’s personal mailbox"
 msgstr "다른 멤버의 개인 메일함에 있습니다"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames}에서는 꺼져 있어 평가가 들어오지 않습니다."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "모든 대화에서 제거됩니다."
@@ -11963,7 +11728,6 @@ msgstr "{since}부터 알려진 사람입니다."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "레이블"
@@ -12625,10 +12389,6 @@ msgstr "실시간"
 msgid "Live chat"
 msgstr "실시간 채팅"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "로드와 첫 답장"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "이미지 불러오기"
@@ -12745,10 +12505,6 @@ msgstr "소문자, 숫자, 대시, 밑줄로 2~32자입니다. 비워 두면 팀
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "영문 소문자, 숫자, 하이픈, 밑줄, 점. 일괄 발송이 나가면 변경할 수 없습니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "멤버 중 최저"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "미디어, 링크, 문서"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "중앙값"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "중앙값, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "멤버"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "멤버는 헤더 메뉴에서, 초대받은 사람은 초대 이메일�
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "멤버는 자신의 시간대로 시간을 보며, 보고서는 모두에게 이 시간대로 집계합니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "목표 미달 멤버"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "고객에게 보내는 메시지"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "메시지, 메모, 파일, 레이블이 유지할 대화로 이동하며, 나머지는 삭제되고 그 링크는 유지한 대화로 연결됩니다. 이 작업은 되돌릴 수 없습니다."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "충족"
@@ -13399,16 +13143,6 @@ msgstr "충족"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at}에 충족"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "달성과 초과"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "달성 비율"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "티켓 이메일이 오지 않았습니다. 언제 오나요?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "다음 답장"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "다음 답변"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "다음 답장 {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "확인 없음"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "#{number} 대화가 없습니다"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "이 기간에 목표를 넘긴 대화가 없습니다."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "{start}부터 {end}까지 푸시 알림이 없으며, 이메일은 방�
 msgid "No ratings"
 msgstr "평가 없음"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "이 기간에 평가가 없습니다"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "이 기간에는 평가가 없습니다."
@@ -14812,10 +14531,6 @@ msgstr "아직 답글이 없습니다."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "예산을 넘길 수 있는 요청은 시작되지 않습니다. 한 달은 UTC 기준 달력상의 월입니다."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "이 기간에 응답 시간 목표 없음"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "아직 상태 페이지가 없습니다. 먼저 상태에서 만드세�
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "제목 없음"
@@ -14911,22 +14625,10 @@ msgstr "아직 태그가 없습니다"
 msgid "No target has started yet."
 msgstr "시작된 목표가 아직 없습니다."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "이 기간에 측정된 목표가 없습니다."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "팀 없음"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "팀 없음"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "이 기간에 활동한 팀이 없습니다."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "찾은 사람 없음"
 msgid "Nobody has mentioned you yet"
 msgstr "아직 아무도 회원님을 언급하지 않았습니다"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "이 기간에 답장하거나 종료한 사람이 없습니다."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "아직 아무도 없습니다"
@@ -15063,10 +14761,6 @@ msgstr "기다리는 사람이 없습니다."
 msgid "Nobody joined or left in this window."
 msgstr "이 기간에는 가입하거나 탈퇴한 사람이 없습니다."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "이 기간에 평가와 함께 댓글을 남긴 사람이 없습니다."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "중복으로 보이는 사람이 없습니다"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "아직 링크를 연 사람이 없습니다."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "이 기간에 평가된 대화가 없습니다."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "읽지 않은 항목이 없습니다."
 msgid "Nothing waiting"
 msgstr "대기 중인 항목 없음"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "이 기간에 종료되거나 평가된 항목이 없습니다."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "이 기간에는 측정된 것이 없습니다."
@@ -15649,7 +15334,6 @@ msgstr "구독자 알림"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "알림 설정"
 
@@ -15660,7 +15344,6 @@ msgstr "알림 설정"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "10월 뉴스레터"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "집계된 {counted}명 중 {out}명은 메일이 발송될 시점에 건너뛰었습니다."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "평가 <0>{rated}</0>건 중 좋음 <1>{goodPart}</1>, 나쁨 <2>{badN}</2>건입니다."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "끔"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Yuva 봇이 멤버로 있는 채널만 표시됩니다. Slack에서 /inv
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "언어가 이 중 하나인 연락처만."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "SLA 정책이 적용된 대화만 여기에 집계됩니다."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "보고서에서 열기"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "받은 편지함에서 열기"
 
@@ -17210,10 +16882,6 @@ msgstr "사람들은 양식, 가져오기 또는 API로 가입합니다. 각자�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name}의 앱과 페이지에서 피드백을 보낼 때 이 중 하나를 선택합니다."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "연락처는 대화가 종료되면 엄지로 평가합니다. 더 긴 기간을 선택해 보세요."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG, WebP, 최대 2MB이며 정사각형으로 잘립니다. 없�
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "메일 가이드의 설명대로 MX 레코드를 Yuva로 향하게 하세요. 그동안 예전 서버에 도착하는 메일은 동기화가 놓치지 않고 가져옵니다."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "정책"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "이전 대화"
 msgid "Previous language"
 msgstr "이전 언어"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "이전 기간"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "이전 기간 {0}"
@@ -17870,7 +17526,6 @@ msgstr "선제 메시지"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "인용"
 msgid "Range"
 msgstr "기간"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "평가됨"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "나쁨 평가"
@@ -18227,18 +17878,6 @@ msgstr "평가"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "평가"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "일별 평가"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "월별 평가"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "주별 평가"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "답장함"
 
@@ -19036,8 +18674,6 @@ msgstr "답장함"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "답장"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "해결"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "해결"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "해결 {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "해결됨"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "해결까지 걸린 시간"
 
@@ -19547,10 +19176,6 @@ msgstr "맞음"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "구독 직후 구독 취소 링크가 포함된 확인용 짧은 메일을 받습니다."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "지금"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "만족도가 {percent}(으)로 떨어졌습니다"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "만족"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "만족 {a}, 이전 {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "만족, 이 기간"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "이름 또는 이메일 주소로 검색"
 msgid "Search by name, e-mail or id"
 msgstr "이름, 이메일, ID로 검색"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "댓글과 사람 검색"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "회사 검색"
@@ -20220,10 +19834,6 @@ msgstr "발신자 검색"
 msgid "Search shortcuts"
 msgstr "단축키 검색"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "제목이나 사람 검색"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "구독자 검색"
@@ -20299,6 +19909,10 @@ msgstr "구독자 보기"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "로그 보기"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "보고서 보기"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "서버가 보낸 인증서의 SHA-256 지문"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "공유"
 
@@ -21179,10 +20792,6 @@ msgstr "단축키"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "새 답장 미리보기 표시"
 msgid "Show activity"
 msgstr "활동 표시"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "모두 표시"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "모든 대화 표시"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "{name}뿐 아니라 모든 제품 표시"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "차트로 보기"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "표로 보기"
 
@@ -21235,11 +20837,6 @@ msgstr "발송됨으로 표시"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "피드, 배지, 삽입 표시"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "간단히 표시"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "응답 시간 표시"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "일별로 보기"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "최근 30일 보기"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA 충족"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA 충족 / 위반"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA 정책"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "{0}단계 중 {n}단계"
 msgid "Steps"
 msgstr "단계"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "아직 지연 중"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "아직 지연 중 {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "중지됨"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "중지됨"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "수신자를 확정하는 중: 지금까지 {prepared}명"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "목표"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "목표 {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "목표 목록"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "목표"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "목표는 설정의 SLA 정책에서 가져옵니다. 더 긴 기간이나 다른 필터를 시도해 보세요."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "목표는 받은 편지함의 근무 시간 기준으로 집계됩니다. 대화가 보류되거나 다시 알림 상태이면 시계가 멈추고, 다시 열리면 남은 시간부터 이어집니다."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "제때 달성한 목표"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "TCP 확인"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "팀 패널"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "팀원 · 열린 대화"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "이후 에이전트가 고객에게 직접 답변하며, 멤버가 내�
 msgid "The agent was turned off."
 msgstr "에이전트가 꺼졌습니다."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI 에이전트가 대화를 팀에 넘겼을 때"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "AI 에이전트가 {day}까지 멈췄습니다. 예산을 올리면 바로 계속됩니다."
@@ -23193,6 +22755,7 @@ msgstr "AI 에이전트가 멈췄습니다. 키를 교체하거나, {name}에서
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "AI 에이전트가 답변하고 있습니다"
 
@@ -23785,10 +23348,6 @@ msgstr "전달할 메시지의 파일이 합쳐서 20 MiB를 넘습니다. 첨�
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "첫 답변은 이 문장으로 시작합니다. 에이전트가 확실하지 않거나 고객이 담당자를 요청하면 대화를 넘기고 팀에 알립니다."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "대화와 일치하는 첫 번째 활성 정책이 적용되며, 달성하거나 초과한 목표는 이후 변경되지 않습니다."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "미리 보기 텍스트가 없으면 메일의 첫 줄이 여기에 표시됩니다."
@@ -24119,16 +23678,11 @@ msgstr "점검이 완료되었습니다. 모든 것이 이전처럼 작동합니
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox 파일이 zip 안에서 압축되어 있습니다. Takeout 아카이브의 압축을 풀고 .mbox 파일을 업로드하세요."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "첫 답장 중앙값은 <0>{median}</0>이며, 목표는 {target}입니다."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "첫 답장 중앙값은 <0>{median}</0>이며, 이전에는 {old}였습니다."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "첫 답장 중앙값은 <0>{median}</0>입니다."
 
@@ -24175,14 +23729,6 @@ msgstr "이름과 색상은 제품 단계에서 가져옵니다. 라이브 모�
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "새 이름은 레이블을 사용하는 모든 대화와 규칙에 즉시 표시됩니다."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "최신 항목과 아직 지연 중인 항목이 맨 위에 있습니다."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "최신순입니다."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "설정 방법은 {name}의 자체 문서에 설명되어 있습니다."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "설정 단계와 사이드바가 이를 따릅니다. 나중에 설정 › 일반에서 변경할 수 있습니다."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "비율은 전체 평가 중 좋은 평가의 비중입니다."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "이 페이지를 불러오지 못했습니다"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "이 페이지는 아직 공개되지 않았으므로 게시하기 전까지 방문자에게는 아무것도 보이지 않습니다."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "이 기간"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "{product} 방문 · {pages}페이지"
 msgid "Visited your site · {pages} pages"
 msgstr "사이트 방문 · {pages}페이지"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "방문자"
@@ -27694,10 +27231,6 @@ msgstr "무엇이 어디로 이동하는지"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "앱과 페이지에서 피드백을 보낼 때 사람들이 고를 수 있는 항목"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "사람들이 쓴 내용"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "받을 알림은 ‘{label}’에서 설정합니다."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "고객이 받는 내용"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "고객에게 보이는 내용"
@@ -27798,10 +27330,6 @@ msgstr "대화가 변경되면 규칙이 레이블 지정, 배정, 답장, 다�
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "대화가 나에게 배정되거나, 누군가 나를 멘션하거나, 내가 처리할 일이 생기면 여기에 표시됩니다."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "대화가 종료되면 고객이 좋아요 또는 싫어요를 누르고 댓글을 남길 수 있습니다. 이메일 고객에게는 링크 두 개가 담긴 짧은 이메일이 발송됩니다."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "고객이 {name}에 어디로 문의해야 하나요?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "목표를 초과한 곳"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API가 값을 저장하는 위치입니다. 소문자, 숫자, 밑줄을 사용합니다."
@@ -28148,10 +27672,6 @@ msgstr "누가 보내며 무엇에 대한 것인가요?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "누가 승인해야 하나요"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "전체 팀"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

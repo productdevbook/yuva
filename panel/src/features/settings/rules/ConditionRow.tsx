@@ -6,6 +6,7 @@ import { IconButton } from "@/components/IconButton"
 import { PickSelect } from "@/components/PickSelect"
 import { FieldError } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import { AI_STATES, useAiStateText } from "@/features/settings/ai/reasons"
 import { ManyField } from "@/features/settings/inputs"
 import { blankCondition, type CondDraft } from "@/features/settings/rules/draft"
 import { MAIL_FIELDS, OPERATORS, operatorShape, useAutomationText } from "@/features/settings/rules/text"
@@ -21,6 +22,7 @@ const CHANNELS: ChannelKind[] = ["chat", "email", "app", "api"]
 function useOptions(field: AutomationConditionField): Options {
   const enums = useEnumText()
   const text = useAutomationText()
+  const aiText = useAiStateText()
   const labels = useLabels().data ?? []
   const teams = useTeams().data ?? []
   const categories = useFeedbackCategories().list
@@ -33,6 +35,7 @@ function useOptions(field: AutomationConditionField): Options {
     feedback_category: categories.map((c) => [c.key, c.name]),
     priority: PRIORITIES.map((p) => [p, enums.priority[p]]),
     status: STATUSES.map((s) => [s, enums.status[s]]),
+    ai_state: AI_STATES.map((s) => [s, aiText[s]]),
     label: labels.map((l) => [l.id, l.name]),
     team: teams.map((x) => [x.id, x.name]),
   }

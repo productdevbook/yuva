@@ -1,3 +1,5 @@
+import "@/features/reports/i18n"
+
 import { useLingui } from "@lingui/react/macro"
 import { Suspense } from "react"
 import { Navigate, useRoute } from "@hamur/adapter-react"
@@ -17,12 +19,13 @@ const TeamReport = lazy(() => import("@/features/reports/team/TeamReport").then(
 const Satisfaction = lazy(() =>
   import("@/features/reports/ratings/Satisfaction").then((m) => ({ default: m.Satisfaction }))
 )
+const AiReport = lazy(() => import("@/features/reports/ai/AiReport").then((m) => ({ default: m.AiReport })))
 const SlaAside = lazy(() => import("@/features/reports/sla/SlaAside").then((m) => ({ default: m.SlaAside })))
 const RatingsAside = lazy(() =>
   import("@/features/reports/ratings/RatingsAside").then((m) => ({ default: m.RatingsAside }))
 )
 
-const TABS = ["overview", "sla", "team", "ratings"] as const
+const TABS = ["overview", "sla", "team", "ratings", "ai"] as const
 type Tab = (typeof TABS)[number]
 
 function Body({ tab, period }: { tab: Tab; period: ReportPeriod }) {
@@ -37,8 +40,10 @@ function Body({ tab, period }: { tab: Tab; period: ReportPeriod }) {
         <SlaReport period={period} />
       ) : tab === "team" ? (
         <TeamReport period={period} />
-      ) : (
+      ) : tab === "ratings" ? (
         <Satisfaction period={period} />
+      ) : (
+        <AiReport period={period} />
       )}
     </Suspense>
   )
@@ -61,6 +66,7 @@ export function SupportPage() {
     sla: t`Response times`,
     team: t`Team performance`,
     ratings: t`Satisfaction`,
+    ai: t`AI agent`,
   }
   const aside =
     tab === "sla" ? (
@@ -75,17 +81,17 @@ export function SupportPage() {
   return (
     <ReportPage
       title={titles[tab]}
-      meta={period.valid && <Compared range={period.range} previous={period.previous} />}
+      meta={period.valid && <Compared range={period.range} previous={tab === "ai" ? undefined : period.previous} />}
       actions={
         <>
           <ReportPeriodPicker period={period} />
           <ProductPick />
-          <ReportFilter period={period} split={tab === "overview"} />
+          {tab !== "ai" && <ReportFilter period={period} split={tab === "overview"} />}
         </>
       }
       aside={aside}
     >
-      <ReportChips period={period} />
+      {tab !== "ai" && <ReportChips period={period} />}
       <Body tab={tab} period={period} />
     </ReportPage>
   )

@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# ലിസ്റ്റ്} other {# ലിസ്റ്
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# മെയിൽ} other {# മെയിലുകൾ}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# അംഗം ആദ്യ മറുപടി ലക്ഷ്യത്തിന് മുകളിലായിരുന്നു} other {# അംഗങ്ങൾ ആദ്യ മറുപടി ലക്ഷ്യത്തിന് മുകളിലായിരുന്നു}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# പോയിന്റ്} other {# പോയിന്
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# പോസ്റ്റ്} other {# പോസ്റ്റുകൾ}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# ഉൽപ്പന്നം സംഭാഷണം അടയ്ക്കുമ്പോൾ റേറ്റിംഗ് ചോദിക്കുന്നു.} other {# ഉൽപ്പന്നങ്ങൾ സംഭാഷണം അടയ്ക്കുമ്പോൾ റേറ്റിംഗ് ചോദിക്കുന്നു.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# ഉൽപ്പന്നം} other {# ഉൽപ്പന്നങ്ങൾ}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# റേറ്റിംഗ്} other {# റേറ്റിംഗുകൾ}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {ലേഖനമില്ലാത്ത # വിഷയ�
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {സ്വീകർത്താവ്} other {സ്വീകർത്താക്കൾ}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {# അംഗത്തിന്റെ സംതൃപ്തി ലക്ഷ്യത്തിന് താഴെയാണ്} other {# അംഗങ്ങളുടെ സംതൃപ്തി ലക്ഷ്യത്തിന് താഴെയാണ്}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} ഒരു ഇമെയിൽ വിലാസമല്ല"
 msgid "{0} left in the last {days} days"
 msgstr "കഴിഞ്ഞ {days} ദിവസത്തിൽ {0} പേർ വിട്ടുപോയി"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} അംഗങ്ങൾ"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ടീമിൽ ഇല്ല"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ഈ ടീമിന് തുറന്നിട്ടില്ല"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{1} അഭിപ്രായങ്ങളിൽ {0}; ഏറ്റവും പുതിയത് മുകളിൽ."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{1}-ൽ {0}; ഏറ്റവും പുതിയതും ഇപ്പോഴും വൈകുന്നവയും മുകളിൽ."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} ഒരു പ്രശ്നം റിപ്പോർട്ട് �
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} ക്രമീകരണങ്ങൾ"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} ടീമുകൾ"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# എണ്ണം ശരിയാക്കണം} 
 msgid "{breached} breached"
 msgstr "{breached} ലംഘിച്ചു"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} തുറന്ന സംഭാഷണങ്ങൾ സമയപരിധി കഴിഞ്ഞു"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} നിങ്ങളെ {role} ആയി ക്ഷണിച്ചു. ക്ഷണം {until} വരെ സാധുവാണ്; ചേരുമ്പോൾ {workspace} നിങ്ങളുടെ വർക്ക്സ്പേസുകളിൽ ചേർക്കപ്പെടും."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} കഴിഞ്ഞു"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# ഇവന്റ് ഇ-മെയിലിലൂ�
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} നിങ്ങളെ Yuva-യിലെ {workspace}-ലേക്ക് {roleName} ആയി ക്ഷണിച്ചു. സ്വീകരിക്കാൻ ഈ ഇ-മെയിൽ വിലാസത്തിൽ സൈൻ ഇൻ ചെയ്യുക."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} പാലിച്ചു, {missedN} ലംഘിച്ചു"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "സെക്കൻഡിൽ {rate} മെയിലുകൾ"
 msgid "{rate} mails a second · one every {every}"
 msgstr "സെക്കൻഡിൽ {rate} മെയിലുകൾ · ഓരോ {every}-ലും ഒന്ന്"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# റേറ്റിംഗ്} other {# റേറ്റിംഗുകൾ}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{closedN}-ൽ {ratedN} പൂർത്തിയായി"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "പൂർത്തിയായ {closedN} സംഭാഷണങ്ങളിൽ {ratedPart} റേറ്റ് ചെയ്തു."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# വ്യക്തി} other {# പേർ}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · മറ്റൊരു ഫയൽ തിരഞ്ഞെടുക്കുക"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} സമയപരിധിയോട് അടുത്ത്"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> അനുവദനീയ സൈറ്റുകളിൽ �
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> ഇറക്കുമതി ചെയ്തു · {already} ഇതിനകം Yuva-യിൽ · <1>{skipped} ഒഴിവാക്കി</1> · <2>{failed} പരാജയപ്പെട്ടു</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> ലക്ഷ്യങ്ങൾ സമയത്ത് പാലിച്ചു, <1>{breachedText}</1> ലംഘിച്ചു. ആദ്യ മറുപടി, അടുത്ത മറുപടി, പരിഹാര ലക്ഷ്യങ്ങൾ ഒരുമിച്ച് കണക്കാക്കുന്നു."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> {date}-ന് {page}-ൽ ചോദിച്ചു"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 ദിവസം"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90-ാം പെർസെന്റൈൽ"
 
@@ -2283,10 +2208,6 @@ msgstr "ഈ ഫീൽഡിന് മൂല്യം ഉണ്ടാകുന്
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "ഒരു സംഭാഷണം മാറി"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "സംഭാഷണം ഇപ്പോൾ ഏൽപ്പിച്ചിരിക്കുന്ന ടീമിനായി കണക്കാക്കുന്നു. ഒരു അംഗത്തിന് ഒന്നിലധികം ടീമുകളിൽ ഉണ്ടാകാം."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "പ്രസിദ്ധീകരിച്ച \"പുതിയതെന
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "ഒരു ചോദ്യം"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "റേറ്റിംഗ് സംഭാഷണത്തിന്റെ ഉൽപ്പന്നത്തിനും അത് ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "റേറ്റിംഗ് സംഭാഷണത്തിന്റെ ഉൽപ്പന്നത്തിനും അത് ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു. ഒരു ഉൽപ്പന്നം ചോദിച്ചുതുടങ്ങിയതിന് ശേഷം അടച്ച സംഭാഷണങ്ങൾ മാത്രമേ റേറ്റ് ചെയ്യാനാകൂ."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "എല്ലാം"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "എല്ലാം · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "എല്ലാ {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "എല്ലാ SLA നയങ്ങളും"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "എല്ലാ ടീമുകളും"
 
@@ -4384,23 +4292,6 @@ msgstr "നിങ്ങളുടെ സപ്പോർട്ട് വിലാ�
 msgid "Answered"
 msgstr "മറുപടി നൽകി"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "{by} വൈകി മറുപടി നൽകി"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "വൈകി മറുപടി നൽകി"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "വൈകി മറുപടി നൽകി"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "വൈകി മറുപടി നൽകിയത് {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "ഉത്തരം നൽകുന്നു"
@@ -4456,10 +4347,6 @@ msgstr "പേജ് തുറക്കുന്ന ആർക്കും ഇത
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "ഈ കീ ഉപയോഗിക്കുന്ന എല്ലാം ഉടൻ പ്രവർത്തനം നിർത്തും. ഇത് പഴയപടിയാക്കാനാകില്ല."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "കൂട്ടിച്ചേർക്കാൻ എന്തെങ്കിലും ഉണ്ടോ? (ഐച്ഛികം)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "ചെയ്യാനുള്ളതിലേക്ക് തിരികെ"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "മോശം"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "മോശം മാത്രം"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "മോശം റേറ്റിംഗുകൾ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "മോശം, പൂജ്യത്തിന് താഴെ"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "ജോലി വിജയിക്കുമ്പോൾ മാത്ര�
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "മുമ്പ് {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "ലക്ഷ്യം തീരുന്നതിന് മുമ്പ് ഒരു മുന്നറിയിപ്പും ലംഘിക്കുമ്പോൾ ഒരു അറിയിപ്പും പോകുന്നു: ഏൽപ്പിച്ച അംഗത്തിന്, ആരെയും ഏൽപ്പിച്ചിട്ടില്ലെങ്കിൽ അവരുടെ ടീമിന്."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "ബൗൺസ് ആയത്: {bounced}"
 msgid "Brands"
 msgstr "ബ്രാൻഡുകൾ"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "ലംഘിച്ചു"
@@ -5464,18 +5329,6 @@ msgstr "ലംഘിച്ചു"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "{0} തവണ ലംഘിച്ചു, മുമ്പ് {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "ദിവസം തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "മാസം തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "ആഴ്ച തിരിച്ച് ലംഘിച്ച ലക്ഷ്യങ്ങൾ"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "{0} വഴി"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "ചാനൽ അനുസരിച്ച്"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "ഏറ്റവും കുറച്ച് തുറന്ന സംഭാഷണങ്ങൾ അനുസരിച്ച്"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "ലേബൽ അനുസരിച്ച്"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "ലിസ്റ്റ് പ്രകാരം"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "അംഗം അനുസരിച്ച്"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "ഉൽപ്പന്നം അനുസരിച്ച്"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "നിയമം {rule} വഴി"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "SLA നയം അനുസരിച്ച്"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "ടീം അനുസരിച്ച്"
 
@@ -5653,7 +5500,6 @@ msgstr "ടീം വഴി"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "എത്തിയത്"
 
@@ -5988,7 +5834,6 @@ msgstr "അയയ്ക്കുന്ന ഡൊമെയ്ൻ മാറ്റ�
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "സംഭാഷണം"
 msgid "Conversation actions"
 msgstr "സംഭാഷണ പ്രവർത്തനങ്ങൾ"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "സംഭാഷണം അടച്ചു"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "സംഭാഷണ ഫീൽഡുകൾ"
@@ -6963,10 +6804,6 @@ msgstr "നിങ്ങൾക്ക് വായിക്കാൻ കഴിയ�
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "ഇറക്കുമതിക്ക് ശേഷം ആരും എഴുതാത്ത സംഭാഷണങ്ങൾ ഇല്ലാതാക്കും. {source}-ൽ ഒന്നും മാറില്ല."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "ലക്ഷ്യം കഴിഞ്ഞ സംഭാഷണങ്ങൾ"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "ആരംഭിച്ച സംഭാഷണങ്ങൾ: {started}"
@@ -6982,10 +6819,6 @@ msgstr "അതിൽ ആരംഭിച്ച സംഭാഷണങ്ങൾ അ
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "സംഭാഷണങ്ങൾ ഏൽപ്പിക്കാതെ കാത്തിരിക്കുന്നു; ഒരു ടീം അംഗം ഒന്ന് ഏറ്റെടുക്കുന്നു."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "ടീമില്ലാത്ത സംഭാഷണങ്ങൾ"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "സീക്രട്ട് മാറ്റാനായില്ല. വ
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "കീ സേവ് ചെയ്യാനായില്ല. ഫീൽഡുകൾ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "എണ്ണം"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "ഇല്ലാതാക്കിയ ലിസ്റ്റുകൾ"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "ഇല്ലാതാക്കിയ അംഗം"
@@ -8011,10 +7839,6 @@ msgstr "ഇല്ലാതാക്കിയ നയം"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "ഇല്ലാതാക്കിയ വായനക്കാരൻ"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "ഇല്ലാതാക്കിയ ടീം"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "മറുപടിക്ക് ശേഷം ഓരോ സംഭാഷണ
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "ഓരോ സംഭാഷണവും {provider} റിപ്പോർട്ട് ചെയ്യുന്ന സ്റ്റാറ്റസ് നിലനിർത്തുന്നു: തുറന്നത്, തീർപ്പാക്കാത്തത് അല്ലെങ്കിൽ അടച്ചത്."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "ഓരോ ഡോട്ടും ഒരു അംഗമാണ്: വലത്തേക്ക് എന്നാൽ കൂടുതൽ മറുപടികൾ, മുകളിലേക്ക് എന്നാൽ വൈകിയുള്ള ആദ്യ മറുപടി."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "ഓരോന്നും അതിന്റെ വിലാസത്തിനായുള്ള ഇൻബോക്സിന്റെ ഇമെയിൽ ചാനലിൽ പോകുന്നു, ഇല്ലെങ്കിൽ ആ ഇൻബോക്സിന്റെ ഏറ്റവും പഴയ ഇമെയിൽ ചാനലിൽ, അങ്ങനെ മറുപടികൾ ഉപഭോക്താവിന് എത്തും. ഇമെയിൽ ചാനൽ ഇല്ലാത്ത ഇൻബോക്സ് അവ ചരിത്രമായി മാത്രം സൂക്ഷിക്കുന്നു."
@@ -8776,7 +8596,6 @@ msgstr "ലാഭകരം"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "പരിശോധിക്കാതെ പൂർത്തിയാക�
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "പൂർത്തിയായി"
 
@@ -9672,16 +9490,12 @@ msgstr "ആദ്യ മറുപടി"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "ആദ്യ മറുപടി"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "ആദ്യ മറുപടി {first}"
@@ -9698,10 +9512,6 @@ msgstr "ആദ്യ മറുപടി {part} മന്ദഗതിയിലാ
 msgid "First reply after {reply}."
 msgstr "{reply}-ന് ശേഷമുള്ള ആദ്യ മറുപടി."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "ആദ്യ മറുപടി അത് അയച്ച അംഗത്തിനും, പരിഹാരം അടച്ച അംഗത്തിനും, സംതൃപ്തിയും SLA-യും ഏൽപ്പിച്ച അംഗത്തിനും കണക്കാക്കുന്നു. ഒരു അംഗത്തിന് ആരോപിക്കാത്തതും മൊത്തത്തിൽ കണക്കാക്കും."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "ആദ്യ മറുപടി, 90-ാം പെർസെന്റൈ�
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "ആദ്യ മറുപടി, മീഡിയൻ"
 
@@ -10243,24 +10052,6 @@ msgstr "ഉപഭോക്താവിന് പോകുന്നു"
 msgid "Going on could cost more than was confirmed."
 msgstr "തുടർന്നാൽ സ്ഥിരീകരിച്ചതിലും കൂടുതൽ ചെലവാകാം."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "നല്ലത്"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "നല്ലതും മോശവുമായ റേറ്റിംഗുകൾ"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "നല്ലത് മാത്രം"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "നല്ലത്, പൂജ്യത്തിന് മുകളിൽ"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google ആ വിലാസത്തിലേക്ക് ഒരു സ്ഥിരീകരണ കോഡ് മെയിൽ ചെയ്യുന്നു. ഇത് ഈ പേജിൽ കാണിക്കും: Gmail-ൽ നൽകുക, അല്ലെങ്കിൽ അതിന്റെ ലിങ്ക് തുറക്കുക."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "ഗ്രൂപ്പ്"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "ഗ്രൂപ്പ് ചെയ്യുക"
 
@@ -10372,6 +10161,7 @@ msgstr "കൈമാറി"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "ഹാൻഡിൽ"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "ഹാൻഡിൽ"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "കൈമാറിയതിന്റെ കാരണം"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "കമ്പനികളെ എങ്ങനെ കണ്ടെത്ത�
 msgid "How did they agree?"
 msgstr "അവർ എങ്ങനെ സമ്മതിച്ചു?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "ഞങ്ങൾ എങ്ങനെ ചെയ്തു?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "നിങ്ങളുടെ സബ്സ്ക്രൈബർമാർ എങ്ങനെ സമ്മതിച്ചു?"
@@ -10690,15 +10480,6 @@ msgstr "ഓരോ നയവും യോജിക്കുന്ന സംഭാ
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "HTML ഇമെയിലുകൾ എങ്ങനെ തുറക്കുന്നു. ഓരോ സന്ദേശത്തിനും നിങ്ങൾക്ക് ഇപ്പോഴും മാറ്റാം."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "ഇത് എങ്ങനെ കണക്കാക്കുന്നു"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "ഇത് എങ്ങനെ ചോദിക്കുന്നു"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "Intercom-ൽ Settings › Integrations › Developer Hub തുറക്
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Microsoft 365-ൽ അത് മെയിൽബോക്സ് ഫോർവേഡിംഗ് അല്ലെങ്കിൽ മെയിൽ ഫ്ലോ റൂൾ ആണ്; അഡ്മിൻ ആദ്യം ബാഹ്യ ഫോർവേഡിംഗ് അനുവദിക്കേണ്ടി വന്നേക്കാം."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "ഉൽപ്പന്നങ്ങളിൽ"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "ഒരു ഇമെയിലിന്റെ എഴുത്തിൽ"
 msgid "In this browser tab"
 msgstr "ഈ ബ്രൗസർ ടാബിൽ"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "ഈ കാലയളവിൽ"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ നിങ്ങളുടെ സൈറ്റുകളിൽ വന്നു, മുമ്പത്തേക്കാൾ {part} കുറവ്."
@@ -11213,10 +10986,6 @@ msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ 
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "ഈ കാലയളവിൽ <0>{visitors}</0> സന്ദർശകർ നിങ്ങളുടെ സൈറ്റുകളിൽ വന്നു."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "ഈ കാലയളവിൽ ടീം <0>{replies}</0> മറുപടികൾ നൽകുകയും <1>{closed}</1> സംഭാഷണങ്ങൾ പൂർത്തിയാക്കുകയും ചെയ്തു."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "അംഗീകാരത്തിനായി കാത്തിരി�
 msgid "It is in another member’s personal mailbox"
 msgstr "ഇത് മറ്റൊരു അംഗത്തിന്റെ സ്വകാര്യ മെയിൽബോക്സിലാണ്"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "{offNames}-ൽ ഇത് ഓഫാണ്; അവിടെ റേറ്റിംഗുകൾ വരുന്നില്ല."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "ഇത് എല്ലാ സംഭാഷണങ്ങളിൽ നിന്നും നീക്കം ചെയ്യുന്നു."
@@ -11963,7 +11728,6 @@ msgstr "{since} മുതൽ അറിയാം."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "ലേബൽ"
@@ -12625,10 +12389,6 @@ msgstr "ലൈവ്"
 msgid "Live chat"
 msgstr "ലൈവ് ചാറ്റ്"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "ലോഡും ആദ്യ മറുപടിയും"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "ചിത്രങ്ങൾ ലോഡ് ചെയ്യുക"
@@ -12745,10 +12505,6 @@ msgstr "ചെറിയക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡ�
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "ചെറിയ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, ഡാഷുകൾ, അണ്ടർസ്കോറുകൾ, ഡോട്ടുകൾ. ബ്രോഡ്കാസ്റ്റ് അയച്ച ശേഷം മാറ്റാനാവില്ല."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "അംഗങ്ങളിൽ ഏറ്റവും കുറവ്"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "മീഡിയ, ലിങ്കുകൾ, ഡോക്സ്"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "മീഡിയൻ"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "മീഡിയൻ, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "അംഗം"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "അംഗങ്ങൾ ഹെഡർ മെനുവിൽ അവ കാ�
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "അംഗങ്ങൾ സമയം അവരുടെ സ്വന്തം സോണിൽ കാണുന്നു; റിപ്പോർട്ടുകൾ എല്ലാവർക്കും ഇതിൽ കണക്കാക്കുന്നു."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "ലക്ഷ്യത്തിന് താഴെയുള്ള അംഗങ്ങൾ"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "ഉപഭോക്താക്കൾക്കുള്ള സന്ദ�
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "സന്ദേശങ്ങൾ, കുറിപ്പുകൾ, ഫയലുകൾ, ലേബലുകൾ എന്നിവ നിങ്ങൾ നിലനിർത്തുന്ന സംഭാഷണത്തിലേക്ക് മാറുന്നു; മറ്റുള്ളവ ഇല്ലാതാക്കുകയും അവയുടെ ലിങ്കുകൾ ഇതിലേക്ക് നയിക്കുകയും ചെയ്യുന്നു. ഇത് പഴയപടിയാക്കാനാകില്ല."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "നിറവേറ്റി"
@@ -13399,16 +13143,6 @@ msgstr "നിറവേറ്റി"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "{at}-ന് നിറവേറ്റി"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "പാലിച്ചതും ലംഘിച്ചതും"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "പാലിച്ച പങ്ക്"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "എന്റെ ടിക്കറ്റ് ഇ-മെയിൽ എത�
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "അടുത്ത മറുപടി"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "അടുത്ത മറുപടി"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "അടുത്ത മറുപടി {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "സ്ഥിരീകരണമില്ല"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "#{number} എന്ന നമ്പറിൽ സംഭാഷണമില്ല"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "ഈ കാലയളവിൽ ഒരു സംഭാഷണവും ലക്ഷ്യം കടന്നില്ല."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "{start} മുതൽ {end} വരെ പുഷ് അറിയിപ്�
 msgid "No ratings"
 msgstr "റേറ്റിംഗുകളില്ല"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "ഈ കാലയളവിൽ റേറ്റിംഗുകളൊന്നുമില്ല"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "ഈ ശ്രേണിയിൽ റേറ്റിംഗുകളില്ല."
@@ -14812,10 +14531,6 @@ msgstr "ഇതുവരെ മറുപടികളില്ല."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "ബജറ്റ് കവിയാൻ സാധ്യതയുള്ള ഒരു അഭ്യർത്ഥനയും തുടങ്ങില്ല. മാസം എന്നാൽ UTC പ്രകാരമുള്ള കലണ്ടർ മാസം."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "ഈ കാലയളവിൽ പ്രതികരണ സമയ ലക്ഷ്യങ്ങളില്ല"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "ഇതുവരെ സ്റ്റാറ്റസ് പേജ് ഇല
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "വിഷയമില്ല"
@@ -14911,22 +14625,10 @@ msgstr "ഇതുവരെ ടാഗുകളില്ല"
 msgid "No target has started yet."
 msgstr "ഇതുവരെ ഒരു ലക്ഷ്യവും തുടങ്ങിയിട്ടില്ല."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "ഈ കാലയളവിൽ ഒരു ലക്ഷ്യവും അളന്നില്ല."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "ടീമില്ല"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "ടീമില്ല"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "ഈ കാലയളവിൽ ഒരു ടീമിനും പ്രവർത്തനമുണ്ടായില്ല."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "ആരെയും കണ്ടെത്തിയില്ല"
 msgid "Nobody has mentioned you yet"
 msgstr "ഇതുവരെ ആരും നിങ്ങളെ പരാമർശിച്ചിട്ടില്ല"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "ഈ കാലയളവിൽ ആരും മറുപടി നൽകുകയോ ഒന്നും അടയ്ക്കുകയോ ചെയ്തില്ല."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "ഇവിടെ ഇതുവരെ ആരുമില്ല"
@@ -15063,10 +14761,6 @@ msgstr "ആരും കാത്തിരിക്കുന്നില്ല."
 msgid "Nobody joined or left in this window."
 msgstr "ഈ ശ്രേണിയിൽ ആരും ചേരുകയോ ഒഴിയുകയോ ചെയ്തില്ല."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "ഈ കാലയളവിൽ ആരും റേറ്റിംഗോടെ അഭിപ്രായം രേഖപ്പെടുത്തിയില്ല."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "ഡ്യൂപ്ലിക്കേറ്റ് ആയി തോന്നുന്നവർ ആരുമില്ല"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "ഇതുവരെ ആരും ലിങ്ക് തുറന്നിട്ടില്ല."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "ഈ കാലയളവിൽ ആരും ഒരു സംഭാഷണവും റേറ്റ് ചെയ്തില്ല."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "വായിക്കാത്തതായി ഒന്നുമില�
 msgid "Nothing waiting"
 msgstr "ഒന്നും കാത്തിരിക്കുന്നില്ല"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "ഈ കാലയളവിൽ ഒന്നും പൂർത്തിയാക്കുകയോ റേറ്റ് ചെയ്യുകയോ ചെയ്തില്ല."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "ഈ കാലയളവിൽ ഒന്നും അളന്നിട്ടില്ല."
@@ -15649,7 +15334,6 @@ msgstr "സബ്സ്ക്രൈബർമാർക്കുള്ള അറ�
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "അറിയിപ്പ് ക്രമീകരണങ്ങൾ"
 
@@ -15660,7 +15344,6 @@ msgstr "അറിയിപ്പ് ക്രമീകരണങ്ങൾ"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "ഒക്ടോബർ ന്യൂസ്‌ലെറ്റർ"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "കണക്കാക്കിയ {counted} പേരിൽ {out} പേരെ അവരുടെ മെയിൽ അയയ്ക്കേണ്ട സമയത്ത് ഒഴിവാക്കി."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "<0>{rated}</0> റേറ്റിംഗുകളിൽ <1>{goodPart}</1> നല്ലതും <2>{badN}</2> മോശവുമായിരുന്നു."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "ഓഫ്"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Yuva ബോട്ട് അംഗമായ ചാനലുകൾ മാ�
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "ഭാഷ ഇവയിൽ ഒന്നായ കോൺടാക്റ്റുകൾ മാത്രം."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "SLA നയത്തിന് കീഴിലുള്ള സംഭാഷണങ്ങൾ മാത്രമേ ഇവിടെ കണക്കാക്കൂ."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "റിപ്പോർട്ടുകളിൽ തുറക്കുക"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "ഇൻബോക്സിൽ തുറക്കുക"
 
@@ -17210,10 +16882,6 @@ msgstr "ആളുകൾ നിങ്ങളുടെ ഫോമുകൾ, ഇം�
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "{name}-ന്റെ ആപ്പുകളിൽ നിന്നും പേജുകളിൽ നിന്നും ഫീഡ്ബാക്ക് അയയ്ക്കുമ്പോൾ ആളുകൾ ഇവയിലൊന്ന് തിരഞ്ഞെടുക്കുന്നു."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "സംഭാഷണം അടയ്ക്കുമ്പോൾ കോൺടാക്റ്റുകൾ തള്ളവിരൽ കൊണ്ട് റേറ്റ് ചെയ്യുന്നു. കൂടുതൽ നീണ്ട കാലയളവ് പരീക്ഷിക്കുക."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG അല്ലെങ്കിൽ WebP, പരമാവധി 2 M
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "ഇമെയിൽ ഗൈഡ് വിവരിക്കുന്നതുപോലെ MX റെക്കോർഡുകൾ Yuva-യിലേക്ക് ചൂണ്ടുക. ഇതിനിടയിൽ ഇപ്പോഴും പഴയ സെർവറിൽ എത്തുന്ന മെയിൽ സമന്വയം പിടിക്കുന്നു."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "നയങ്ങൾ"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "മുൻ സംഭാഷണം"
 msgid "Previous language"
 msgstr "മുമ്പത്തെ ഭാഷ"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "മുൻ കാലയളവ്"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "മുൻ കാലയളവ് {0}"
@@ -17870,7 +17526,6 @@ msgstr "മുൻകൂർ സന്ദേശങ്ങൾ"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "ഉദ്ധരണി"
 msgid "Range"
 msgstr "പരിധി"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "റേറ്റ് ചെയ്തത്"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "മോശമെന്ന് റേറ്റ് ചെയ്തു"
@@ -18227,18 +17878,6 @@ msgstr "റേറ്റിംഗ്"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "റേറ്റിംഗുകൾ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "ദിവസം തിരിച്ച് റേറ്റിംഗുകൾ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "മാസം തിരിച്ച് റേറ്റിംഗുകൾ"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "ആഴ്ച തിരിച്ച് റേറ്റിംഗുകൾ"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "മറുപടി നൽകി"
 
@@ -19036,8 +18674,6 @@ msgstr "മറുപടി നൽകി"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "മറുപടികൾ"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "പരിഹാരം"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "പരിഹാരം"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "പരിഹാരം {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "Resolved"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "പരിഹരിക്കാൻ എടുത്ത സമയം"
 
@@ -19547,10 +19176,6 @@ msgstr "ശരി"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "സബ്സ്ക്രൈബ് ചെയ്ത ഉടനെ, ആളുകൾക്ക് അത് സ്ഥിരീകരിക്കുന്ന, അൺസബ്സ്ക്രൈബ് ലിങ്കുള്ള ഒരു ചെറിയ മെയിൽ ലഭിക്കും."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "ഇപ്പോൾ"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "സംതൃപ്തി {percent} ആയി കുറഞ്ഞു"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "സംതൃപ്തർ"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "സംതൃപ്തർ {a}; മുമ്പ് {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "സംതൃപ്തർ, ഈ കാലയളവ്"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "പേരോ ഇ-മെയിൽ വിലാസമോ ഉപയോഗ�
 msgid "Search by name, e-mail or id"
 msgstr "പേര്, ഇ-മെയിൽ അല്ലെങ്കിൽ ഐഡി ഉപയോഗിച്ച് തിരയുക"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "അഭിപ്രായങ്ങളും ആളുകളും തിരയുക"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "കമ്പനികൾ തിരയുക"
@@ -20220,10 +19834,6 @@ msgstr "അയയ്ക്കുന്നവരെ തിരയുക"
 msgid "Search shortcuts"
 msgstr "കുറുക്കുവഴികൾ തിരയുക"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "വിഷയമോ വ്യക്തിയോ തിരയുക"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "സബ്സ്ക്രൈബർമാരെ തിരയുക"
@@ -20299,6 +19909,10 @@ msgstr "സബ്സ്ക്രൈബർമാരെ കാണുക"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "ലോഗ് കാണുക"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "റിപ്പോർട്ട് കാണുക"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "സെർവർ അയച്ച സർട്ടിഫിക്കറ്റിന്റെ SHA-256 ഫിംഗർപ്രിന്റ്"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "പങ്കിടുക"
 
@@ -21179,10 +20792,6 @@ msgstr "കുറുക്കുവഴി"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "പുതിയ മറുപടികളുടെ പ്രിവ്യ�
 msgid "Show activity"
 msgstr "പ്രവർത്തനം കാണിക്കുക"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "എല്ലാം കാണിക്കുക"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "എല്ലാ സംഭാഷണങ്ങളും കാണിക്കുക"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "{name} മാത്രമല്ല, എല്ലാ ഉൽപ്പന്നങ്ങളും കാണിക്കുക"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "ചാർട്ടായി കാണിക്കുക"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "പട്ടികയായി കാണിക്കുക"
 
@@ -21235,11 +20837,6 @@ msgstr "അയച്ചതായി കാണിക്കുക"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "ഫീഡ്, ബാഡ്ജ്, എംബെഡ് എന്നിവ കാണിക്കുക"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "കുറച്ച് കാണിക്കുക"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "പ്രതികരണ സമയങ്ങൾ കാണിക്കു�
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "ദിവസങ്ങൾ കാണിക്കുക"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "കഴിഞ്ഞ 30 ദിവസം കാണിക്കുക"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA നിറവേറ്റി"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA നിറവേറ്റിയത് / ലംഘിച്ചത്"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "SLA നയം"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "ഘട്ടം {0}-ൽ {n}"
 msgid "Steps"
 msgstr "ഘട്ടങ്ങൾ"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "ഇപ്പോഴും വൈകുന്നു"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "ഇപ്പോഴും വൈകുന്നു {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "നിർത്തി"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "നിർത്തി"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "സ്വീകർത്താക്കളെ എടുക്കുന്നു: ഇതുവരെ {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "ലക്ഷ്യം"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "ലക്ഷ്യം {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "ലക്ഷ്യ ലിസ്റ്റ്"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "ലക്ഷ്യങ്ങൾ"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "ലക്ഷ്യങ്ങൾ ക്രമീകരണങ്ങളിലെ SLA നയങ്ങളിൽ നിന്നാണ് വരുന്നത്. ദൈർഘ്യമേറിയ കാലയളവോ മറ്റ് ഫിൽട്ടറുകളോ പരീക്ഷിക്കുക."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "ലക്ഷ്യങ്ങൾ ഇൻബോക്സിന്റെ പ്രവൃത്തി സമയത്ത് കണക്കാക്കുന്നു. സംഭാഷണം തീർച്ചപ്പെടുത്താത്തതോ സ്നൂസ് ചെയ്തതോ ആയിരിക്കുമ്പോൾ ക്ലോക്ക് നിൽക്കുകയും വീണ്ടും തുറക്കുമ്പോൾ ബാക്കിയുണ്ടായിരുന്ന സമയത്തോടെ തുടരുകയും ചെയ്യുന്നു."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "സമയത്ത് പാലിച്ച ലക്ഷ്യങ്ങൾ"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "TCP പരിശോധന"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "ടീം പാനൽ"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "സഹപ്രവർത്തകർ · തുറന്ന സംഭാഷണങ്ങൾ"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "അതിനുശേഷം, ഒരു അംഗം ആദ്യം വ�
 msgid "The agent was turned off."
 msgstr "ഏജന്റ് ഓഫാക്കി."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "AI ഏജന്റ് ഒരു സംഭാഷണം ടീമിന് കൈമാറി"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "AI ഏജന്റ് {day} വരെ നിർത്തിയിരിക്കുന്നു. ഉടൻ തുടരാൻ ബജറ്റ് കൂട്ടുക."
@@ -23193,6 +22755,7 @@ msgstr "AI ഏജന്റ് നിന്നു. കീ മാറ്റുക, 
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "AI ഏജന്റ് ഉത്തരം നൽകുന്നു"
 
@@ -23785,10 +23348,6 @@ msgstr "ഫോർവേഡ് ചെയ്യുന്ന സന്ദേശങ�
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "ആദ്യ ഉത്തരം ഈ വാക്യത്തോടെ തുടങ്ങുന്നു. ഏജന്റിന് ഉറപ്പില്ലാത്തപ്പോഴോ ഉപഭോക്താവ് ഒരു വ്യക്തിയെ ആവശ്യപ്പെടുമ്പോഴോ, അത് സംഭാഷണം കൈമാറുകയും ടീമിനെ അറിയിക്കുകയും ചെയ്യുന്നു."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "ഒരു സംഭാഷണത്തിന് യോജിക്കുന്ന ആദ്യത്തെ പ്രവർത്തനക്ഷമമായ നയം ബാധകമാകുന്നു; പാലിച്ചതോ ലംഘിച്ചതോ ആയ ലക്ഷ്യം പിന്നീട് മാറില്ല."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "പ്രിവ്യൂ ടെക്സ്റ്റ് ഇല്ലാത്തപ്പോൾ മെയിലിന്റെ ആദ്യ വരി ഇവിടെ കാണിക്കുന്നു."
@@ -24119,16 +23678,11 @@ msgstr "അറ്റകുറ്റപ്പണി പൂർത്തിയാ�
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "mbox ഫയൽ zip-നുള്ളിൽ കംപ്രസ് ചെയ്തിരിക്കുന്നു. Takeout ആർക്കൈവ് അൺസിപ്പ് ചെയ്ത് .mbox ഫയൽ അപ്‌ലോഡ് ചെയ്യുക."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു, ലക്ഷ്യം {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു; മുമ്പ് {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "ആദ്യ മറുപടിയുടെ മീഡിയൻ <0>{median}</0> ആയിരുന്നു."
 
@@ -24175,14 +23729,6 @@ msgstr "പേരും നിറവും ഉൽപ്പന്ന ഘട്ട
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "പുതിയ പേര് ആ ലേബൽ ഉപയോഗിക്കുന്ന ഓരോ സംഭാഷണത്തിലും നിയമത്തിലും ഉടൻ കാണിക്കുന്നു."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "ഏറ്റവും പുതിയവയും ഇപ്പോഴും വൈകുന്നവയും മുകളിൽ."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "ഏറ്റവും പുതിയത് മുകളിൽ."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "സജ്ജീകരണം {name}-ന്റെ സ്വന്തം �
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "സജ്ജീകരണ ഘട്ടങ്ങളും സൈഡ്ബാറും ഇത് പിന്തുടരുന്നു. ക്രമീകരണങ്ങൾ › പൊതുവായത് എന്നതിൽ നിങ്ങൾക്ക് ഇത് പിന്നീട് മാറ്റാം."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "പങ്ക് എന്നത് എല്ലാ റേറ്റിംഗുകളിലും നല്ല റേറ്റിംഗുകളുടെ അനുപാതമാണ്."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "ഈ പേജ് ലോഡ് ചെയ്യാനായില്ല"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "ഈ പേജ് ഇതുവരെ പൊതുവായിട്ടില്ല, അതിനാൽ നിങ്ങൾ പേജ് പ്രസിദ്ധീകരിക്കുന്നതുവരെ സന്ദർശകർക്ക് ഒന്നും കാണാനാകില്ല."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "ഈ കാലയളവ്"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "{product} സന്ദർശിച്ചു · {pages} പേജുക�
 msgid "Visited your site · {pages} pages"
 msgstr "നിങ്ങളുടെ സൈറ്റ് സന്ദർശിച്ചു · {pages} പേജുകൾ"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "സന്ദർശകൻ"
@@ -27694,10 +27231,6 @@ msgstr "എന്ത് എവിടേക്ക് നീങ്ങുന്ന�
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "നിങ്ങളുടെ ആപ്പുകളിൽ നിന്നും പേജുകളിൽ നിന്നും ഫീഡ്‌ബാക്ക് അയയ്ക്കുമ്പോൾ ആളുകൾക്ക് തിരഞ്ഞെടുക്കാവുന്നവ"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "ആളുകൾ എഴുതിയത്"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "അവയിൽ നിന്ന് നിങ്ങൾക്ക് എന്ത് ലഭിക്കണമെന്ന് “{label}” എന്നതിൽ സജ്ജമാക്കാം."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "ഉപഭോക്താവിന് ലഭിക്കുന്നത്"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "ഉപഭോക്താവ് കാണുന്നത്"
@@ -27798,10 +27330,6 @@ msgstr "ഒരു സംഭാഷണം മാറുമ്പോൾ, നിയ�
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "ഒരു സംഭാഷണം നിങ്ങൾക്ക് നൽകുമ്പോഴോ, ആരെങ്കിലും നിങ്ങളെ പരാമർശിക്കുമ്പോഴോ, എന്തെങ്കിലും നിങ്ങളുടെ ശ്രദ്ധ ആവശ്യപ്പെടുമ്പോഴോ അത് ഇവിടെ കാണിക്കും."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "സംഭാഷണം അടയ്ക്കുമ്പോൾ ഉപഭോക്താവ് തംബ്സ് അപ്പ് അല്ലെങ്കിൽ ഡൗൺ നൽകുകയും ഒരു അഭിപ്രായം എഴുതുകയും ചെയ്യാം. ഇ-മെയിൽ ഉപഭോക്താക്കൾക്ക് രണ്ട് ലിങ്കുകളുള്ള ഒരു ചെറിയ ഇ-മെയിൽ ലഭിക്കുന്നു."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "ഉപഭോക്താക്കൾ {name}-ന് എവിടെ എഴുതണം?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "ലക്ഷ്യങ്ങൾ ലംഘിച്ചത് എവിടെ"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "API മൂല്യം സൂക്ഷിക്കുന്നിടം. ചെറിയ അക്ഷരങ്ങൾ, അക്കങ്ങൾ, അണ്ടർസ്കോറുകൾ."
@@ -28148,10 +27672,6 @@ msgstr "ആര് അയയ്ക്കുന്നു, എന്തിനെക
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "ആരാണ് അംഗീകരിക്കേണ്ടത്"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "മുഴുവൻ ടീം"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

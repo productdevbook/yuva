@@ -43,6 +43,8 @@ const API_FILTERS = [
   "site",
   "channel_kind",
   "category",
+  "ai_state",
+  "ai_reason",
 ] as const
 const NARROWING = ["kind", "assignee", "unread", "order", ...API_FILTERS] as const
 const PASSING = ["m", "compose", "draft", "new", "contact", "thread"]

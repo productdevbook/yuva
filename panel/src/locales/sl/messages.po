@@ -218,11 +218,6 @@ msgstr "{0, plural, one {# seznam} two {# seznama} few {# seznami} other {# sezn
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, one {# sporočilo} two {# sporočili} few {# sporočila} other {# sporočil}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, one {# član je presegel ciljni čas prvega odgovora} two {# člana sta presegla ciljni čas prvega odgovora} few {# člani so presegli ciljni čas prvega odgovora} other {# članov je preseglo ciljni čas prvega odgovora}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, one {# točka} two {# točki} few {# točke} other {# točk}
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, one {# objava} two {# objavi} few {# objave} other {# objav}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, one {# izdelek ob zaprtju pogovora prosi za oceno.} two {# izdelka ob zaprtju pogovora prosita za oceno.} few {# izdelki ob zaprtju pogovora prosijo za oceno.} other {# izdelkov ob zaprtju pogovora prosi za oceno.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, one {# izdelek} two {# izdelka} few {# izdelki} other {# izdelkov}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, one {# ocena} two {# oceni} few {# ocene} other {# ocen}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, one {Bralci so iskali # temo brez članka} two {Bralci so is
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, one {prejemnik} two {prejemnika} few {prejemniki} other {prejemnikov}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, one {Zadovoljstvo je pod ciljem pri # članu} two {Zadovoljstvo je pod ciljem pri # članih} few {Zadovoljstvo je pod ciljem pri # članih} other {Zadovoljstvo je pod ciljem pri # članih}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} ni e-poštni naslov"
 msgid "{0} left in the last {days} days"
 msgstr "V zadnjih {days} dneh se jih je odjavilo: {0}"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "Članov: {0}"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} ni v ekipi"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} ni odprto tej ekipi"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} od {1} komentarjev; najnovejši so na vrhu."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} od {1}; najnovejši in tisti, ki še zamujajo, so na vrhu."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} poroča o težavi"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "Nastavitve: {0}"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "Ekip: {0}"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, one {# za popraviti} two {# za popraviti} few {# za pop
 msgid "{breached} breached"
 msgstr "prekršeno: {breached}"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "Odprtih pogovorov, ki so presegli čas: {breachedN}"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} vas je povabil(a) kot {role}. Povabilo velja do {until}; s pridružitvijo se {workspace} doda med vaše delovne prostore."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "čez za {by}"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, one {# dogodek prispe tudi po e-pošti.} two {# dogodka
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} vas je povabil(a) v {workspace} na Yuvi kot {roleName}. Prijavite se s tem e-poštnim naslovom, da sprejmete."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "Izpolnjenih: {metN}, prekršenih: {missedN}"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} sporočil na sekundo"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} sporočil na sekundo · eno vsakih {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, one {# ocena} two {# oceni} few {# ocene} other {# ocen}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} od {closedN} zaključenih"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "Ocenjenih je {ratedPart} od {closedN} zaključenih pogovorov."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, one {# oseba} two {# osebi} few {# osebe} other {# oseb}}
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · izberite drugo datoteko"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "Blizu izteka časa: {soonN}"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> ni med dovoljenimi spletnimi mesti; klepet tam ne more za�
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "Uvoženo: <0>{imported}</0> · že v Yuvi: {already} · <1>preskočeno: {skipped}</1> · <2>neuspešno: {failed}</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "Ciljev, izpolnjenih pravočasno: <0>{metText}</0>, prekršenih: <1>{breachedText}</1>. Cilji za prvi odgovor, naslednji odgovor in rešitev se štejejo skupaj."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> je vprašal(a) {date} na strani {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 dni"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "90. percentil"
 
@@ -2283,10 +2208,6 @@ msgstr "Pogovora ni mogoče zapreti, dokler to polje nima vrednosti. Neželena p
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Pogovor se je spremenil"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Pogovor se šteje ekipi, ki ji je trenutno dodeljen. Član je lahko v več ekipah."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "Objavljen vnos v Novostih je bil izbrisan"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Vprašanje"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Ocena se šteje izdelku pogovora in članu, ki mu je bil dodeljen."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Ocena se šteje izdelku pogovora in članu, ki mu je bil dodeljen. Ocenijo se lahko samo pogovori, zaprti, potem ko je izdelek začel prositi za ocene."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "UI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "Vse"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Vse · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Vse: {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Vsa pravila SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Vse ekipe"
 
@@ -4384,23 +4292,6 @@ msgstr "Odgovorite na svoj naslov za podporo"
 msgid "Answered"
 msgstr "Odgovorjeno"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "odgovorjeno z zamudo: {by}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "odgovorjeno z zamudo"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Odgovorjeno z zamudo"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Odgovorjeno z zamudo: {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Odgovarjanje"
@@ -4456,10 +4347,6 @@ msgstr "Kdor koli, ki odpre stran, to lahko prebere. Odstranite imena, e-poštne
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Vse, kar uporablja ta ključ, takoj preneha delovati. Tega ni mogoče razveljaviti."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Bi želeli kaj dodati? (neobvezno)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Nazaj na Za opraviti"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Slabo"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Samo slabe"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Slabe ocene"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Slabo, pod ničlo"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "Pošlje signal le, če je opravilo uspelo."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "prej: {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Pred iztekom cilja se pošlje opozorilo, ob kršitvi pa obvestilo: dodeljenemu članu ali njegovi ekipi, če nihče ni dodeljen."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "Zavrnjeno: {bounced}"
 msgid "Brands"
 msgstr "Znamke"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Kršeno"
@@ -5464,18 +5329,6 @@ msgstr "Kršeno"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "prekršeno {0}-krat, prej {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Prekršeni cilji po dnevih"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Prekršeni cilji po mesecih"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Prekršeni cilji po tednih"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "prek: {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Po kanalu"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "po najmanj odprtih pogovorih"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Po oznaki"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "Po seznamu"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Po članu"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Po izdelku"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "s pravilom {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Po pravilu SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Po ekipi"
 
@@ -5653,7 +5500,6 @@ msgstr "Ekipa"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Prispelo"
 
@@ -5988,7 +5834,6 @@ msgstr "Sprememba domene pošiljanja izklopi podpisovanje DKIM, dokler ga ne vkl
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "Pogovor"
 msgid "Conversation actions"
 msgstr "Dejanja pogovora"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Pogovor zaprt"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Polja pogovora"
@@ -6963,10 +6804,6 @@ msgstr "Pogovori v nabiralnikih, ki jih ne morete brati, so izbrisani tudi."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Pogovori, v katere po uvozu nihče ni pisal, so izbrisani. V {source} se ni spremenilo nič."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Pogovori nad ciljem"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Začeti pogovori: {started}"
@@ -6982,10 +6819,6 @@ msgstr "Pogovori, ki so se začeli na njem, ohranijo svoja sporočila."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Pogovori čakajo nedodeljeni; član ekipe prevzame enega."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Pogovori brez ekipe"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "Skrivnosti ni bilo mogoče zamenjati. Poskusite znova."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Ključa ni bilo mogoče shraniti. Preverite polja in poskusite znova."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Število"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "Izbrisani seznami"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Izbrisan član"
@@ -8011,10 +7839,6 @@ msgstr "Izbrisano pravilo"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Izbrisan bralec"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Izbrisana ekipa"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "Vsak pogovor se po odgovoru zapre. Stranke ga prejmejo takoj in ga ni mo
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Vsak pogovor obdrži stanje, ki ga zanj sporoča {provider}: odprt, na čakanju ali zaprt."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Vsaka pika je član: bolj desno pomeni več odgovorov, više pomeni kasnejši prvi odgovor."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Vsak gre v e-poštni kanal svojega nabiralnika za svoj naslov, sicer v najstarejši e-poštni kanal tistega nabiralnika, da odgovori dosežejo stranko. Nabiralnik brez e-poštnega kanala jih ohrani samo kot zgodovino."
@@ -8776,7 +8596,6 @@ msgstr "Varčni"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "Dokončaj brez preverjanja"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Končano"
 
@@ -9672,16 +9490,12 @@ msgstr "prvi odgovor"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Prvi odgovor"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "prvi odgovor {first}"
@@ -9698,10 +9512,6 @@ msgstr "Prvi odgovor je počasnejši za {part}: zdaj {a}, prej {b}."
 msgid "First reply after {reply}."
 msgstr "Prvi odgovor po {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Prvi odgovor se šteje članu, ki ga je poslal; rešitev članu, ki je zaprl; zadovoljstvo in SLA dodeljenemu članu. Skupno vključuje tudi tisto, kar ni zapisano nobenemu članu."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "Prvi odgovor, 90. percentil"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Prvi odgovor, mediana"
 
@@ -10243,24 +10052,6 @@ msgstr "Gre stranki"
 msgid "Going on could cost more than was confirmed."
 msgstr "Nadaljevanje bi lahko stalo več, kot je bilo potrjeno."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Dobro"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Dobre in slabe ocene"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Samo dobre"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Dobro, nad ničlo"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google pošlje potrditveno kodo na ta naslov. Prikaže se na tej strani: vnesite jo v Gmailu ali odprite njeno povezavo."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "Skupina"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Združi po"
 
@@ -10372,6 +10161,7 @@ msgstr "Predano"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "ime"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Ime"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Razlog predaje"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "Kako se najdejo podjetja"
 msgid "How did they agree?"
 msgstr "Kako so privolili?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Kako smo se odrezali?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Kako so privolili vaši naročniki?"
@@ -10690,15 +10480,6 @@ msgstr "Kako hitro ekipa odgovarja na pogovore, ki jih zajame posamezno pravilo,
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Kako se odpirajo e-pošte HTML. Vsako sporočilo lahko še vedno preklopite."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Kako se šteje"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Kako se vpraša"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "V Intercomu odprite Settings › Integrations › Developer Hub, izberit
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "V Microsoft 365 je to preusmeritev nabiralnika ali pravilo za pretok pošte; skrbnik mora morda najprej dovoliti zunanjo preusmeritev."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "V izdelkih"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "V besedilu e-sporočila"
 msgid "In this browser tab"
 msgstr "V tem zavihku brskalnika"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "V tem obdobju"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "V tem obdobju je na vaša spletna mesta prišlo <0>{visitors}</0> obiskovalcev, za {part} manj kot prej."
@@ -11213,10 +10986,6 @@ msgstr "V tem obdobju je na vaša spletna mesta prišlo <0>{visitors}</0> obisko
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "V tem obdobju je na vaša spletna mesta prišlo <0>{visitors}</0> obiskovalcev."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "V tem obdobju je ekipa podala <0>{replies}</0> odgovorov in zaključila <1>{closed}</1> pogovorov."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "Skrita je skupaj z vsemi drugimi objavami njenega avtorja, ki čakajo na
 msgid "It is in another member’s personal mailbox"
 msgstr "Je v osebnem poštnem predalu drugega člana"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Izklopljeno v {offNames}; tam ocene ne prihajajo."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Odstrani se iz vsakega pogovora."
@@ -11963,7 +11728,6 @@ msgstr "Znan od {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Oznaka"
@@ -12625,10 +12389,6 @@ msgstr "V živo"
 msgid "Live chat"
 msgstr "Klepet v živo"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Obremenitev in prvi odgovor"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Naloži slike"
@@ -12745,10 +12505,6 @@ msgstr "Male črke, števke, vezaji in podčrtaji; od 2 do 32 znakov. Če je pra
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Male črke, številke, vezaji, podčrtaji in pike. Ko je množično sporočilo poslano, je nespremenljivo."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Najnižje med člani"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "Mediji, povezave in dokumenti"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "mediana"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "Mediana, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "Član"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "Člani jih vidijo v meniju glave, povabljeni v e-sporočilu z vabilom."
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Člani vidijo čas v svojem pasu; poročila se za vse štejejo v tem."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Člani pod ciljem"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "Sporočila strankam"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Sporočila, opombe, datoteke in oznake se prenesejo v pogovor, ki ga obdržite; drugi se izbrišejo, njihove povezave pa vodijo v tega. Tega ni mogoče razveljaviti."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Izpolnjeno"
@@ -13399,16 +13143,6 @@ msgstr "Izpolnjeno"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Izpolnjeno {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Izpolnjeno in prekršeno"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Delež izpolnjenih"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "Moje e-sporočilo z vstopnico ni prispelo; kdaj bo?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "naslednji odgovor"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Naslednji odgovor"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "naslednji odgovor {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "Brez potrditve"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Pogovora #{number} ni"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "V tem obdobju noben pogovor ni presegel cilja."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "Brez potisnih obvestil od {start} do {end}; e-sporočila počakajo do ko
 msgid "No ratings"
 msgstr "Ni ocen"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "V tem obdobju ni ocen"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "V tem obdobju ni ocen."
@@ -14812,10 +14531,6 @@ msgstr "Še ni odgovorov."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Zahteva, ki bi ga lahko presegla, se ne začne. Mesec je koledarski mesec po UTC."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "V tem obdobju ni ciljev časa odgovora"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "Strani stanja še ni. Najprej jo ustvarite v razdelku Stanje."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Brez zadeve"
@@ -14911,22 +14625,10 @@ msgstr "Oznak še ni"
 msgid "No target has started yet."
 msgstr "Noben cilj se še ni začel."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "V tem obdobju ni bil izmerjen noben cilj."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "brez ekipe"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Brez ekipe"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "V tem obdobju nobena ekipa ni imela dejavnosti."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "Nihče ni najden"
 msgid "Nobody has mentioned you yet"
 msgstr "Nihče vas še ni omenil"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "V tem obdobju ni nihče odgovoril ali česa zaprl."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Tu še nikogar ni"
@@ -15063,10 +14761,6 @@ msgstr "Nihče ne čaka."
 msgid "Nobody joined or left in this window."
 msgstr "V tem obdobju se nihče ni pridružil ali odšel."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "V tem obdobju nihče ni pustil komentarja z oceno."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Nihče ne izgleda kot dvojnik"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Nihče še ni odprl povezave."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "V tem obdobju nihče ni ocenil pogovora."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "Nič neprebranega."
 msgid "Nothing waiting"
 msgstr "Nič ne čaka"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "V tem obdobju ni bilo nič zaključeno ali ocenjeno."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "V tem obdobju ni bilo nič izmerjeno."
@@ -15649,7 +15334,6 @@ msgstr "Obvestila naročnikom"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Nastavitve obvestil"
 
@@ -15660,7 +15344,6 @@ msgstr "Nastavitve obvestil"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "Oktobrske novice"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Od {counted} upoštetih oseb jih je bilo {out} preskočenih, ko je bilo treba poslati njihovo pošto."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Od <0>{rated}</0> ocen jih je bilo <1>{goodPart}</1> dobrih in <2>{badN}</2> slabih."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "izklopljeno"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Navedeni so samo kanali, katerih član je bot Yuve. V Slacku ga povabite
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Samo stiki, katerih jezik je eden od teh."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Tukaj se štejejo samo pogovori s pravilom SLA."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "Odpri v poročilih"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Odpri v nabiralniku"
 
@@ -17210,10 +16882,6 @@ msgstr "Ljudje se pridružijo prek vaših obrazcev, uvoza ali API-ja. Privolitev
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Osebe izberejo eno od teh, ko pošljejo povratno informacijo iz aplikacij in strani izdelka {name}."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Stiki ocenijo pogovor s palcem, ko je zaprt. Poskusite z daljšim obdobjem."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG ali WebP, največ 2 MB; obreže se v kvadrat. Brez nje se prik
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Usmerite zapise MX na Yuvo, kot opisuje vodnik za e-pošto. Sinhronizacija ujame pošto, ki medtem še vedno prispe na stari strežnik."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Pravila"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "Prejšnji pogovor"
 msgid "Previous language"
 msgstr "Prejšnji jezik"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Prejšnje obdobje"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "prejšnje obdobje: {0}"
@@ -17870,7 +17526,6 @@ msgstr "Proaktivna sporočila"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "Citat"
 msgid "Range"
 msgstr "Obdobje"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Ocenjeno"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Ocenjeno kot slabo"
@@ -18227,18 +17878,6 @@ msgstr "Ocena"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Ocene"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Ocene po dnevih"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Ocene po mesecih"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Ocene po tednih"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "odgovoril(a)"
 
@@ -19036,8 +18674,6 @@ msgstr "Odgovoril(a)"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Odgovori"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "rešitev"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Rešitev"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "rešitev {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "Rešeno"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Rešeno v"
 
@@ -19547,10 +19176,6 @@ msgstr "Pravilno"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Takoj po naročitvi ljudje dobijo kratko sporočilo, ki to potrdi, s povezavo za odjavo."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Prav zdaj"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Zadovoljstvo je padlo na {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Zadovoljni"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Zadovoljnih: {a}; prej {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Zadovoljni, v tem obdobju"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "Išči po imenu ali e-poštnem naslovu"
 msgid "Search by name, e-mail or id"
 msgstr "Išči po imenu, e-pošti ali ID-ju"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Iskanje komentarjev in oseb"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Iskanje podjetij"
@@ -20220,10 +19834,6 @@ msgstr "Iskanje pošiljateljev"
 msgid "Search shortcuts"
 msgstr "Iskanje bližnjic"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Iskanje zadeve ali osebe"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Išči naročnike"
@@ -20299,6 +19909,10 @@ msgstr "Poglej naročnike"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Poglej dnevnik"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Prikaži poročilo"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Prstni odtis SHA-256 potrdila, ki ga je poslal strežnik"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Delež"
 
@@ -21179,10 +20792,6 @@ msgstr "Bližnjica"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "Pokaži predogled novih odgovorov"
 msgid "Show activity"
 msgstr "Pokaži dejavnost"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Pokaži vse"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Pokaži vse pogovore"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "Pokaži vse izdelke, ne samo {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Pokaži kot graf"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Pokaži kot tabelo"
 
@@ -21235,11 +20837,6 @@ msgstr "Pokaži kot poslano"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Pokaži vir, značko in vdelavo"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Pokaži manj"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "Pokaži odzivne čase"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Pokaži dneve"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Prikaži zadnjih 30 dni"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA izpolnjen"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA izpolnjen / kršen"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Pravilo SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "Korak {n} od {0}"
 msgid "Steps"
 msgstr "Koraki"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Še vedno zamuja"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Še vedno zamuja: {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "ustavljeno"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Ustavljeno"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Določanje prejemnikov: doslej {prepared}"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Cilj"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Cilj: {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "Seznam ciljev"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Cilji"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Cilji izhajajo iz pravil SLA v nastavitvah. Poskusite daljše obdobje ali druge filtre."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Cilji se štejejo v delovnem času nabiralnika. Ura se ustavi, ko je pogovor na čakanju ali odložen, in se nadaljuje s preostalim časom, ko se spet odpre."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Pravočasno izpolnjeni cilji"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "Preverjanje TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "Plošča ekipe"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "Sodelavci · odprti pogovori"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "Agent nato strankam odgovarja sam, ne da bi član prej prebral besedilo.
 msgid "The agent was turned off."
 msgstr "Agent je bil izklopljen."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Agent UI je pogovor predal ekipi"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Agent UI je ustavljen do {day}. Povečajte proračun, da takoj nadaljuje."
@@ -23193,6 +22755,7 @@ msgstr "Agent UI je ustavljen. Zamenjajte ključ ali ga znova preizkusite, če s
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Agent UI odgovarja"
 
@@ -23785,10 +23348,6 @@ msgstr "Datoteke posredovanih sporočil so skupaj večje od 20 MiB. Posredujte b
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "Prvi odgovor se začne s tem stavkom. Kadar agent ni prepričan ali stranka zaprosi za človeka, preda pogovor in ekipa dobi obvestilo."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Uporabi se prvo vklopljeno pravilo, ki ustreza pogovoru; cilj, ki je bil izpolnjen ali prekršen, se pozneje ne spremeni."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "Prva vrstica sporočila se tukaj prikaže, kadar ni besedila predogleda."
@@ -24119,16 +23678,11 @@ msgstr "Vzdrževanje je končano. Vse deluje kot prej."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Datoteka mbox je v arhivu zip stisnjena. Razpakirajte arhiv Takeout in naložite datoteko .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Mediana prvega odgovora je bila <0>{median}</0>, ob cilju {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Mediana prvega odgovora je bila <0>{median}</0>; prej je bila {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Mediana prvega odgovora je bila <0>{median}</0>."
 
@@ -24175,14 +23729,6 @@ msgstr "Ime in barva izhajata iz koraka Izdelek. V načinu v živo se prikažejo
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Novo ime se takoj prikaže pri vsakem pogovoru in pravilu, ki uporablja oznako."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Na vrhu so najnovejši in tisti, ki še zamujajo."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Najnovejši so na vrhu."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "Nastavitev je opisana v lastni dokumentaciji izdelka {name}."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Koraki nastavitve in stranska vrstica mu sledijo. Pozneje lahko spremenite v Nastavitve › Splošno."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Delež so dobre ocene od vseh ocen."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "Strani ni bilo mogoče naložiti"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Ta stran še ni javna, zato obiskovalci ne vidijo ničesar, dokler je ne objavite."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "To obdobje"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "Obiskal(a) {product} · strani: {pages}"
 msgid "Visited your site · {pages} pages"
 msgstr "Obiskal(a) vaše spletno mesto · strani: {pages}"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Obiskovalec"
@@ -27694,10 +27231,6 @@ msgstr "Kaj se kam premakne"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Kaj lahko izberejo ljudje, ko pošiljajo povratne informacije iz vaših aplikacij in strani"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Kaj so ljudje napisali"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Kaj od njih prejmete, nastavite pod »{label}«."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Kaj stranka prejme"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Kaj stranka vidi"
@@ -27798,10 +27330,6 @@ msgstr "Ko se pogovor spremeni, pravila dodajo oznake, dodelijo, odgovorijo, odl
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Ko vam je dodeljen pogovor, vas nekdo omeni ali vas nekaj potrebuje, se prikaže tu."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Ko je pogovor zaprt, stranka da palec gor ali dol in lahko napiše komentar. Stranke po e-pošti dobijo kratko e-sporočilo z dvema povezavama."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Kam naj stranke pišejo v {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Kje so bili cilji prekršeni"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Kje API shrani vrednost. Male črke, števke in podčrtaji."
@@ -28148,10 +27672,6 @@ msgstr "Kdo pošilja in o čem?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Kdo naj to potrdi"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Vsa ekipa"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"

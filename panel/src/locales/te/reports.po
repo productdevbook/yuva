@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: te\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {# సభ్యుడు మొదటి జవాబు లక్ష్యాన్ని మించారు} other {# సభ్యులు మొదటి జవాబు లక్ష్యాన్ని మించారు}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {# ఉత్పత్తి సంభాషణ మూసివేసినప్పుడు రేటింగ్ అడుగుతుంది.} other {# ఉత్పత్తులు సంభాషణ మూసివేసినప్పుడు రేటింగ్ అడుగుతాయి.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {# రేటింగ్} other {# రేటింగ్‌లు}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {# సభ్యునికి సంతృప్తి లక్ష్యం కంటే తక్కువ} other {# సభ్యులకు సంతృప్తి లక్ష్యం కంటే తక్కువ}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} సభ్యులు"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{1}లో {0} వ్యాఖ్యలు; కొత్తది పైన."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{1}లో {0}; కొత్తవి మరియు ఇంకా ఆలస్యంగా నడుస్తున్నవి పైన ఉన్నాయి."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} బృందాలు"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} తెరిచిన సంభాషణలు సమయాన్ని మించాయి"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} మించింది"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} చేరుకున్నవి, {missedN} ఉల్లంఘించబడినవి"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, one {# రేటింగ్} other {# రేటింగ్‌లు}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "{closedN}లో {ratedN} పూర్తయినవి"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "పూర్తయిన {closedN} సంభాషణలలో {ratedPart}కు రేటింగ్ వచ్చింది."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} సమయానికి దగ్గరగా ఉన్నాయి"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "జాబితా ధరల నుండి Yuva సొంత లెక్క ప్రకారం {total}. రోజులు UTC ప్రకారం."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "<0>{metText}</0> లక్ష్యాలు సమయానికి చేరుకున్నాయి మరియు <1>{breachedText}</1> ఉల్లంఘించబడ్డాయి. మొదటి జవాబు, తదుపరి జవాబు మరియు పరిష్కార లక్ష్యాలు కలిపి లెక్కించబడతాయి."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "90వ పర్సంటైల్"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "సంభాషణ ప్రస్తుతం ఏ బృందానికి ఇవ్వబడిందో ఆ బృందానికి లెక్కించబడుతుంది. ఒక సభ్యుడు ఒకటి కంటే ఎక్కువ బృందాల్లో ఉండవచ్చు."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "రేటింగ్ సంభాషణ ఉత్పత్తికి మరియు అది కేటాయించిన సభ్యునికి లెక్కించబడుతుంది."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "రేటింగ్ సంభాషణ ఉత్పత్తికి మరియు అది కేటాయించిన సభ్యునికి లెక్కించబడుతుంది. ఉత్పత్తి అడగడం ప్రారంభించిన తర్వాత మూసివేసిన సంభాషణలకు మాత్రమే రేటింగ్ ఇవ్వగలరు."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "సభ్యుడు సమాధానం ఇచ్చి ఉంటే రేటింగ్ బృందానికి, లేకపోతే ఏజెంట్‌కు లెక్కించబడుతుంది."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "AI ఏజెంట్"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "అన్నీ"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "మొత్తం {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "అన్ని బృందాలు"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "{by} ఆలస్యంగా జవాబిచ్చారు"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "ఆలస్యంగా జవాబిచ్చారు"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "ఆలస్యంగా జవాబిచ్చినవి"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "ఆలస్యంగా జవాబిచ్చినవి {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "స్వయంగా పంపిన సమాధానాలు"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "జోడించడానికి ఏమైనా ఉందా? (ఐచ్ఛికం)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "కథనం"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "చెడు"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "చెడ్డవి మాత్రమే"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "చెడు రేటింగ్‌లు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "చెడు, సున్నా కంటే తక్కువ"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "లక్ష్యం ముగిసేలోపు హెచ్చరిక వెళ్తుంది, మరియు అది ఉల్లంఘించబడినప్పుడు నోటీసు: కేటాయించిన సభ్యునికి, ఎవరికీ కేటాయించకపోతే వారి బృందానికి."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "ఉల్లంఘించబడింది"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "రోజు వారీగా ఉల్లంఘించిన లక్ష్యాలు"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "నెల వారీగా ఉల్లంఘించిన లక్ష్యాలు"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "వారం వారీగా ఉల్లంఘించిన లక్ష్యాలు"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "ఛానెల్ వారీగా"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "లేబుల్ వారీగా"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "సభ్యుని వారీగా"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "ఉత్పత్తి వారీగా"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "SLA పాలసీ వారీగా"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "టీమ్ వారీగా"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "వచ్చినవి"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "ఛానెల్"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "వ్యక్తి లేకుండా మూసివేయబడినవి"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "వ్యక్తి లేకుండా మూసివేయబడినవి: ఏ సభ్యుడూ సమాధానం ఇవ్వలేదు, సంభాషణ 72 గంటల పాటు మళ్లీ తెరవబడలేదు. కస్టమర్‌కు సహాయం అందిందని దీని అర్థం కాదు. చివరి 72 గంటలు ఇంకా లెక్కించబడలేదు."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "సంభాషణ మూసివేయబడింది"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "లక్ష్యం మించిన సంభాషణలు"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "AI ఏజెంట్ సమాధానం ఇచ్చిన సంభాషణలు"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "బృందం లేని సంభాషణలు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "ఖర్చు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "రోజు వారీ ఖర్చు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "ఇన్‌బాక్స్ వారీ ఖర్చు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "ఉద్దేశం వారీ ఖర్చు"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "సంఖ్య"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "తొలగించిన ఇన్‌బాక్స్"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "తొలగించిన సభ్యుడు"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "తొలగించిన బృందం"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "విస్మరించిన డ్రాఫ్ట్‌లు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "బృందం కోసం డ్రాఫ్ట్‌లు"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "మార్పు లేకుండా పంపిన డ్రాఫ్ట్‌లు"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "సవరించి పంపిన డ్రాఫ్ట్‌లు"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "ప్రతి చుక్క ఒక సభ్యుడు: కుడివైపు అయితే ఎక్కువ జవాబులు, పైన అయితే మొదటి జవాబు ఆలస్యం."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "సవరించండి"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "ముగిసింది"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "మొదటి జవాబు"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "మొదటి జవాబు {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "మొదటి జవాబు పంపిన సభ్యునికి లెక్కించబడుతుంది; పరిష్కారం మూసివేసిన సభ్యునికి; సంతృప్తి మరియు SLA కేటాయించిన సభ్యునికి. మొత్తం సభ్యునికి కేటాయించని వాటిని కూడా లెక్కిస్తుంది."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "మొదటి జవాబు, మధ్యస్థం"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "మంచిది"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "మంచి మరియు చెడు రేటింగ్‌లు"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "మంచివి మాత్రమే"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "మంచి, సున్నా కంటే ఎక్కువ"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "సమూహపరచండి"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "బృందానికి అప్పగించబడింది"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "అప్పగింత కారణం"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "మేము ఎలా చేశాము?"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "ఎలా లెక్కించబడుతుంది"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "ఎలా అడగబడుతుంది"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "ఉత్పత్తులలో"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "ఈ కాలంలో"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "ఈ కాలంలో బృందం <0>{replies}</0> జవాబులు ఇచ్చి <1>{closed}</1> సంభాషణలను పూర్తి చేసింది."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "ఇది {offNames}లో ఆఫ్‌లో ఉంది; అక్కడ రేటింగ్‌లు రావు."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "లేబుల్"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "లోడ్ మరియు మొదటి జవాబు"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "మరిన్ని లోడ్ చేయండి"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "సభ్యులలో అతి తక్కువ"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "తప్పుగా గుర్తించినవి"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "మధ్యస్థం"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "సభ్యుడు"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "సభ్యులు"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "లక్ష్యం కంటే తక్కువ ఉన్న సభ్యులు"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "నెరవేరింది"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "చేరుకున్నవి మరియు ఉల్లంఘించినవి"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "చేరుకున్న వాటా"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "పేరు"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "తదుపరి సమాధానం"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "తదుపరి జవాబు {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "ఈ కాలంలో ఏ సంభాషణా లక్ష్యాన్ని మించలేదు."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "ఇక్కడ సంభాషణలు లేవు."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "ఈ కాలంలో రేటింగ్‌లు లేవు"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "ఈ కాలంలో జవాబు సమయ లక్ష్యాలు లేవు"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "విషయం లేదు"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "ఈ కాలంలో ఏ లక్ష్యమూ కొలవబడలేదు."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "బృందం లేదు"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "ఈ కాలంలో ఏ బృందానికీ కార్యకలాపం లేదు."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "ఈ కాలంలో ఎవరూ జవాబివ్వలేదు లేదా ఏదీ మూసివేయలేదు."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "ఈ కాలంలో ఎవరూ రేటింగ్‌తో వ్యాఖ్య ఇవ్వలేదు."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "ఈ కాలంలో ఎవరూ ఏ సంభాషణకూ రేటింగ్ ఇవ్వలేదు."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "అప్పగింత తర్వాత గమనికలు"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "ఏజెంట్‌కు తెలిసిన వాటిలో వీటికి సమాధానం లేదు. కాలం ఏదైనా, ఇవి ఇప్పటికీ బృందం వద్ద ఉన్నాయి."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "ఈ కాలంలో ఏదీ పూర్తి కాలేదు లేదా రేటింగ్ పొందలేదు."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "ఈ కాలంలో ఏదీ కొలవబడలేదు."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "నోటిఫికేషన్ సెట్టింగ్‌లు"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "నోటిఫికేషన్‌లు"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "<0>{rated}</0> రేటింగ్‌లలో <1>{goodPart}</1> మంచివి మరియు <2>{badN}</2> చెడ్డవి."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "ఆఫ్"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "SLA పాలసీ కింద ఉన్న సంభాషణలు మాత్రమే ఇక్కడ లెక్కించబడతాయి."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "ఇన్‌బాక్స్‌లో తెరవండి"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "సంభాషణ మూసివేసినప్పుడు కాంటాక్ట్‌లు బొటనవేలుతో రేటింగ్ ఇస్తారు. ఎక్కువ కాలాన్ని ప్రయత్నించండి."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "పాలసీలు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "మునుపటి కాలం"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "మునుపటి కాలం {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "ఉత్పత్తి"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "సమాధానం లేని ప్రశ్నలు"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "రేటింగ్ ఇచ్చారు"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "రేటింగ్‌లు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "రోజు వారీగా రేటింగ్‌లు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "నెల వారీగా రేటింగ్‌లు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "వారం వారీగా రేటింగ్‌లు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "ఫైల్‌లను చదవడం"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "కారణం"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "జవాబిచ్చారు"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "జవాబులు"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "పరిష్కారం"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "పరిష్కారం {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "పరిష్కరించడానికి పట్టిన సమయం"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "ఇప్పుడే"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "సంతృప్తి చెందినవారు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "సంతృప్తి చెందినవారు, ఈ కాలం"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "సేవ్ చేసిన ప్రశ్నలు"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "వ్యాఖ్యలు మరియు వ్యక్తులను శోధించండి"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "సబ్జెక్ట్ లేదా వ్యక్తిని శోధించండి"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "సెట్టింగ్‌లు"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "పంచుకోండి"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "చూపండి"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "అన్నీ చూపండి"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "చార్ట్‌గా చూపండి"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "పట్టికగా చూపండి"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "తక్కువ చూపండి"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "గత 30 రోజులను చూపండి"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA నెరవేరినవి / ఉల్లంఘించినవి"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "SLA పాలసీ"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "ఇంకా ఆలస్యం"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "ఇంకా ఆలస్యం {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "లక్ష్యం"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "లక్ష్యం {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "లక్ష్యాలు"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "లక్ష్యాలు సెట్టింగ్‌లలోని SLA పాలసీల నుండి వస్తాయి. ఎక్కువ కాలం లేదా ఇతర ఫిల్టర్‌లను ప్రయత్నించండి."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "లక్ష్యాలు ఇన్‌బాక్స్ పని వేళల్లో లెక్కించబడతాయి. సంభాషణ పెండింగ్ లేదా స్నూజ్‌లో ఉన్నప్పుడు గడియారం ఆగి, మళ్లీ తెరిచినప్పుడు మిగిలిన సమయంతో కొనసాగుతుంది."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "సమయానికి చేరిన లక్ష్యాలు"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "బృందం"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "బృందం పనితీరు"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "బృందాలు"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "కీ పరీక్షలు"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "టెక్స్ట్"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "ఈ కాలంలో AI ఏజెంట్ ఏమీ చేయలేదు"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "AI ఏజెంట్ సపోర్ట్ ఇన్‌బాక్స్‌లలో మాత్రమే పని చేస్తుంది"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "సంభాషణకు సరిపోలే మొదటి ప్రారంభించిన పాలసీ వర్తిస్తుంది; చేరిన లేదా ఉల్లంఘించిన లక్ష్యం తర్వాత మారదు."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "మధ్యస్థ మొదటి జవాబు <0>{median}</0>, లక్ష్యం {target}కు వ్యతిరేకంగా."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "మధ్యస్థ మొదటి జవాబు <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "కొత్తవి మరియు ఇంకా ఆలస్యంగా నడుస్తున్నవి పైన ఉన్నాయి."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "కొత్తది పైన."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "వాటా అంటే అన్ని రేటింగ్‌లలో మంచి రేటింగ్‌లు."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "ఈ కాలం"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "ప్రయత్నించండి"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "సందర్శకుడు"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "ప్రజలు రాసినవి"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "కస్టమర్‌కు కనిపించేది"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "సంభాషణ మూసివేసినప్పుడు కస్టమర్ థంబ్స్ అప్ లేదా డౌన్ ఇచ్చి వ్యాఖ్య రాయవచ్చు. ఇ-మెయిల్ కస్టమర్‌లకు రెండు లింక్‌లతో చిన్న ఇ-మెయిల్ వస్తుంది."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "లక్ష్యాలు ఎక్కడ ఉల్లంఘించబడ్డాయి"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "మొత్తం బృందం"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "లేని సమాధానాన్ని రాయండి"

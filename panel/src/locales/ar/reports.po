@@ -1,0 +1,828 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 15:59+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ar\n"
+
+#. placeholder {0}: slow.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
+msgstr "{0, plural, one {عضو واحد تجاوز هدف الرد الأول} two {عضوان تجاوزا هدف الرد الأول} few {# أعضاء تجاوزوا هدف الرد الأول} many {# عضوًا تجاوزوا هدف الرد الأول} other {# عضو تجاوزوا هدف الرد الأول}}"
+
+#. placeholder {0}: asking.length
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
+msgstr "{0, plural, one {منتج واحد يطلب تقييمًا عند إغلاق المحادثة.} two {منتجان يطلبان تقييمًا عند إغلاق المحادثة.} few {# منتجات تطلب تقييمًا عند إغلاق المحادثة.} many {# منتجًا يطلب تقييمًا عند إغلاق المحادثة.} other {# منتج يطلب تقييمًا عند إغلاق المحادثة.}}"
+
+#. placeholder {0}: m.rated
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "{0, plural, one {# rating} other {# ratings}}"
+msgstr "{0, plural, one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}"
+
+#. placeholder {0}: unhappy.length
+#: src/features/reports/team/TeamNotes.tsx
+msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
+msgstr "{0, plural, one {الرضا أقل من الهدف لدى عضو واحد} two {الرضا أقل من الهدف لدى عضوين} few {الرضا أقل من الهدف لدى # أعضاء} many {الرضا أقل من الهدف لدى # عضوًا} other {الرضا أقل من الهدف لدى # عضو}}"
+
+#. placeholder {0}: number.format(rows.length)
+#: src/features/reports/team/TeamReport.tsx
+msgid "{0} members"
+msgstr "{0} من الأعضاء"
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/ratings/Comments.tsx
+msgid "{0} of {1} comments; the newest on top."
+msgstr "{0} من {1} تعليقًا؛ الأحدث في الأعلى."
+
+#. placeholder {0}: number.format(SHOWN)
+#. placeholder {1}: number.format(shown.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{0} of {1}; the newest and those still running late are on top."
+msgstr "{0} من {1}؛ الأحدث والمتأخرة حاليًا في الأعلى."
+
+#. placeholder {0}: number.format(teams.length)
+#: src/features/reports/team/TeamTable.tsx
+msgid "{0} teams"
+msgstr "{0} من الفرق"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{breachedN} open conversations over their time"
+msgstr "{breachedN} من المحادثات المفتوحة تجاوزت وقتها"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "{by} over"
+msgstr "{by} فوق"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{metN} met, {missedN} breached"
+msgstr "{metN} تحققت، {missedN} تجاوزت المهلة"
+
+#: src/features/reports/team/columns.tsx
+msgid "{rated, plural, one {# rating} other {# ratings}}"
+msgstr "{rated, plural, zero {# تقييم} one {تقييم واحد} two {تقييمان} few {# تقييمات} many {# تقييمًا} other {# تقييم}}"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "{ratedN} of {closedN} finished"
+msgstr "اكتمل {ratedN} من {closedN}"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "{ratedPart} of the {closedN} finished conversations were rated."
+msgstr "تم تقييم {ratedPart} من {closedN} محادثة منتهية."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "{soonN} close to their time"
+msgstr "{soonN} قريبة من وقتها"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "{total} by Yuva’s own count from the list prices. The days are in UTC."
+msgstr "{total} وفق احتساب Yuva نفسه بالأسعار المعلنة. الأيام بتوقيت UTC."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
+msgstr "تحقق <0>{metText}</0> من الأهداف في الوقت المحدد وتجاوز <1>{breachedText}</1> المهلة. تُحتسب أهداف الرد الأول والرد التالي والحل معًا."
+
+#: src/features/reports/team/columns.tsx
+msgid "90th percentile"
+msgstr "المئين 90"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
+msgstr "تُحتسب المحادثة للفريق المسندة إليه الآن. يمكن أن يكون العضو في أكثر من فريق."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to."
+msgstr "يُحتسب التقييم لمنتج المحادثة وللعضو الذي أُسندت إليه."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
+msgstr "يُحتسب التقييم لمنتج المحادثة وللعضو الذي أُسندت إليه. لا يمكن تقييم إلا المحادثات المغلقة بعد أن بدأ المنتج بالطلب."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "A rating counts for the team when a member had replied, else for the agent."
+msgstr "يُحتسب التقييم للفريق إذا كان أحد الأعضاء قد رد، وإلا فللوكيل."
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "AI agent"
+msgstr "وكيل الذكاء الاصطناعي"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "All"
+msgstr "الكل"
+
+#. placeholder {0}: number.format(items.length)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "All {0}"
+msgstr "كل {0}"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "All teams"
+msgstr "كل الفرق"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered {by} late"
+msgstr "ردّ {by} متأخرًا"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "answered late"
+msgstr "ردّ متأخرًا"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late"
+msgstr "ردّ متأخرًا"
+
+#. placeholder {0}: number.format(items.length - late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Answered late {0}"
+msgstr "ردّ متأخرًا {0}"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Answers it sent by itself"
+msgstr "إجابات أرسلها بنفسه"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Anything you would like to add? (optional)"
+msgstr "هل تود إضافة شيء؟ (اختياري)"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Article"
+msgstr "مقال"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Bad"
+msgstr "سيئة"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Bad only"
+msgstr "السيئة فقط"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "Bad ratings"
+msgstr "التقييمات السيئة"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Bad, below zero"
+msgstr "سيئ، أقل من الصفر"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
+msgstr "قبل انتهاء مهلة الهدف يُرسل تحذير، وعند تجاوزها يُرسل إشعار: إلى العضو المسند إليه، أو إلى فريقه إن لم يكن هناك مسند إليه."
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Breached"
+msgstr "منتهك"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by day"
+msgstr "الأهداف المتجاوزة حسب اليوم"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by month"
+msgstr "الأهداف المتجاوزة حسب الشهر"
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Breached targets by week"
+msgstr "الأهداف المتجاوزة حسب الأسبوع"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By channel"
+msgstr "حسب القناة"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By label"
+msgstr "حسب الوسم"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By member"
+msgstr "حسب العضو"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By product"
+msgstr "حسب المنتج"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By SLA policy"
+msgstr "حسب سياسة SLA"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "By team"
+msgstr "حسب الفريق"
+
+#: src/features/reports/team/columns.tsx
+msgid "Came in"
+msgstr "وارد"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Channel"
+msgstr "القناة"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person"
+msgstr "أُغلقت دون تدخل شخص"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Closed without a person: no member replied, and it was not reopened for 72 hours. This does not say that the customer was helped. The last 72 hours are not counted yet."
+msgstr "أُغلقت دون تدخل شخص: لم يرد أي عضو ولم يُعَد فتح المحادثة خلال 72 ساعة. هذا لا يعني أن العميل حصل على المساعدة. لم تُحتسب آخر 72 ساعة بعد."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Conversation closed"
+msgstr "أُغلقت المحادثة"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Conversations over target"
+msgstr "المحادثات المتجاوزة للهدف"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Conversations the AI agent answered"
+msgstr "محادثات أجاب عنها وكيل الذكاء الاصطناعي"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Conversations without a team"
+msgstr "محادثات بلا فريق"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost"
+msgstr "التكلفة"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by day"
+msgstr "التكلفة حسب اليوم"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by inbox"
+msgstr "التكلفة حسب صندوق الوارد"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Cost by purpose"
+msgstr "التكلفة حسب الغرض"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Count"
+msgstr "العدد"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Deleted inbox"
+msgstr "صندوق وارد محذوف"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Deleted member"
+msgstr "عضو محذوف"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Deleted team"
+msgstr "فريق محذوف"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts discarded"
+msgstr "مسودات أُهملت"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Drafts for the team"
+msgstr "مسودات للفريق"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent unchanged"
+msgstr "مسودات أُرسلت دون تغيير"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Drafts sent with edits"
+msgstr "مسودات أُرسلت بعد تعديلها"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Each dot is a member: further right means more replies, higher means a later first reply."
+msgstr "كل نقطة عضو: كلما اتجهت يمينًا زادت الردود، وكلما ارتفعت تأخر الرد الأول."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Edit"
+msgstr "تعديل"
+
+#: src/features/reports/team/columns.tsx
+msgid "Finished"
+msgstr "انتهى"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/team/columns.tsx
+msgid "First reply"
+msgstr "الرد الأول"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "first reply {first}"
+msgstr "الرد الأول {first}"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
+msgstr "يُحتسب الرد الأول للعضو الذي أرسله؛ والحل للعضو الذي أغلق؛ والرضا واتفاقية مستوى الخدمة للعضو المسند إليه. ويحتسب الإجمالي أيضًا ما لم يُنسب إلى عضو."
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "First reply, median"
+msgstr "وسيط أول رد"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good"
+msgstr "جيدة"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Good and bad ratings"
+msgstr "التقييمات الجيدة والسيئة"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Good only"
+msgstr "الجيدة فقط"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Good, above zero"
+msgstr "جيد، أعلى من الصفر"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Group by"
+msgstr "تجميع حسب"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handed over to the team"
+msgstr "تم التسليم إلى الفريق"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Handover reason"
+msgstr "سبب التسليم"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How did we do?"
+msgstr "كيف كان أداؤنا؟"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+#: src/features/reports/sla/SlaAside.tsx
+msgid "How it counts"
+msgstr "كيف تُحتسب"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "How it is asked"
+msgstr "كيف يُطرح السؤال"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "In products"
+msgstr "في المنتجات"
+
+#: src/features/reports/team/TeamNotes.tsx
+msgid "In this period"
+msgstr "في هذه الفترة"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
+msgstr "في هذه الفترة قدّم الفريق <0>{replies}</0> رد وأنهى <1>{closed}</1> محادثة."
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "It is off in {offNames}; no ratings come in there."
+msgstr "معطل في {offNames}؛ ولا تصل تقييمات هناك."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Label"
+msgstr "الوسم"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Load and first reply"
+msgstr "التحميل والرد الأول"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Load more"
+msgstr "تحميل المزيد"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Lowest among members"
+msgstr "الأدنى بين الأعضاء"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Marked as wrong"
+msgstr "وُسمت بأنها خاطئة"
+
+#: src/features/reports/team/columns.tsx
+msgid "median"
+msgstr "الوسيط"
+
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Member"
+msgstr "عضو"
+
+#: src/features/reports/team/TeamReport.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Members"
+msgstr "الأعضاء"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Members under target"
+msgstr "الأعضاء دون الهدف"
+
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met"
+msgstr "متحقق"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Met and breached"
+msgstr "المتحققة والمتجاوزة"
+
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Met share"
+msgstr "نسبة المتحقق"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Name"
+msgstr "الاسم"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Next reply"
+msgstr "الرد التالي"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "next reply {next}"
+msgstr "الرد التالي {next}"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No conversation went over a target in this period."
+msgstr "لم تتجاوز أي محادثة هدفًا في هذه الفترة."
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "No conversations here."
+msgstr "لا محادثات هنا."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "No ratings in this period"
+msgstr "لا توجد تقييمات في هذه الفترة"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "No response time targets in this period"
+msgstr "لا توجد أهداف لوقت الاستجابة في هذه الفترة"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "No subject"
+msgstr "بلا موضوع"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "No target was measured in this period."
+msgstr "لم يُقَس أي هدف في هذه الفترة."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "no team"
+msgstr "بلا فريق"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "No team had any activity in this period."
+msgstr "لم يكن لأي فريق أي نشاط في هذه الفترة."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Nobody has replied or closed anything in this period."
+msgstr "لم يرد أحد ولم يُغلق شيء في هذه الفترة."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Nobody left a comment with a rating in this period."
+msgstr "لم يترك أحد تعليقًا مع تقييم في هذه الفترة."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Nobody rated a conversation in this period."
+msgstr "لم يقيّم أحد محادثة في هذه الفترة."
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Notes after a handover"
+msgstr "ملاحظات بعد التسليم"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Nothing the agent knows answers these. They are still with the team now, whatever the period."
+msgstr "لا شيء مما يعرفه الوكيل يجيب عن هذه الأسئلة. ما زالت لدى الفريق الآن، أيًا كانت الفترة."
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Nothing was finished or rated in this period."
+msgstr "لم يُنهَ ولم يُقيَّم شيء في هذه الفترة."
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ai/Cost.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Nothing was measured in this period."
+msgstr "لم يُقَس شيء في هذه الفترة."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notification settings"
+msgstr "إعدادات الإشعارات"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Notifications"
+msgstr "الإشعارات"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
+msgstr "من بين <0>{rated}</0> تقييم كان <1>{goodPart}</1> جيدًا و<2>{badN}</2> سيئًا."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Off"
+msgstr "متوقف"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Only conversations under an SLA policy count here."
+msgstr "لا تُحتسب هنا إلا المحادثات الخاضعة لسياسة SLA."
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Open in the inbox"
+msgstr "فتح في صندوق الوارد"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
+msgstr "يقيّم جهات الاتصال المحادثة بإبهام عند إغلاقها. جرّب فترة أطول."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Policies"
+msgstr "السياسات"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+#: src/features/reports/sla/SlaReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Previous period"
+msgstr "الفترة السابقة"
+
+#. placeholder {0}: percent.format(earlier)
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "previous period {0}"
+msgstr "الفترة السابقة {0}"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Product"
+msgstr "المنتج"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Questions without an answer"
+msgstr "أسئلة بلا إجابة"
+
+#: src/features/reports/ratings/RatingsTable.tsx
+msgid "Rated"
+msgstr "مقيَّمة"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Ratings"
+msgstr "التقييمات"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by day"
+msgstr "التقييمات حسب اليوم"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by month"
+msgstr "التقييمات حسب الشهر"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Ratings by week"
+msgstr "التقييمات حسب الأسبوع"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Reading files"
+msgstr "قراءة الملفات"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Reason"
+msgstr "السبب"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "replied"
+msgstr "ردّ"
+
+#: src/features/reports/team/columns.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Replies"
+msgstr "الردود"
+
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Resolution"
+msgstr "الحل"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "resolution {done}"
+msgstr "الحل {done}"
+
+#: src/features/reports/team/columns.tsx
+msgid "Resolved in"
+msgstr "تم الحل خلال"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Right now"
+msgstr "الآن"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/ratings/RatingsTable.tsx
+#: src/features/reports/ratings/Satisfaction.tsx
+#: src/features/reports/team/columns.tsx
+msgid "Satisfied"
+msgstr "راضون"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Satisfied, this period"
+msgstr "الراضون، هذه الفترة"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Saved questions"
+msgstr "الأسئلة المحفوظة"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Search comments and people"
+msgstr "البحث في التعليقات والأشخاص"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Search subject or person"
+msgstr "البحث في الموضوع أو الشخص"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+msgid "Share"
+msgstr "النسبة"
+
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "Show"
+msgstr "إظهار"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show all"
+msgstr "عرض الكل"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a chart"
+msgstr "عرض كمخطط"
+
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Show as a table"
+msgstr "عرض كجدول"
+
+#: src/features/reports/ai/Unanswered.tsx
+#: src/features/reports/ratings/Comments.tsx
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Show fewer"
+msgstr "عرض أقل"
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "Show the last 30 days"
+msgstr "عرض آخر 30 يومًا"
+
+#: src/features/reports/team/columns.tsx
+msgid "SLA met / breached"
+msgstr "SLA متحقق / منتهك"
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "SLA policy"
+msgstr "سياسة SLA"
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late"
+msgstr "لا تزال متأخرة"
+
+#. placeholder {0}: number.format(late)
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "Still late {0}"
+msgstr "لا تزال متأخرة {0}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Target"
+msgstr "الهدف"
+
+#: src/features/reports/ratings/RatingsDaily.tsx
+#: src/features/reports/team/TeamScatter.tsx
+msgid "Target {goalText}"
+msgstr "الهدف {goalText}"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets"
+msgstr "الأهداف"
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
+msgstr "تأتي الأهداف من سياسات SLA في الإعدادات. جرّب فترة أطول أو مرشّحات أخرى."
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
+msgstr "تُحتسب الأهداف ضمن ساعات عمل صندوق الوارد. يتوقف العدّاد أثناء كون المحادثة معلّقة أو في غفوة ويستمر بالوقت المتبقي عند فتحها مجددًا."
+
+#: src/features/reports/sla/SlaReport.tsx
+msgid "Targets met on time"
+msgstr "الأهداف المتحققة في الوقت المحدد"
+
+#: src/features/reports/ai/AiReport.tsx
+#: src/features/reports/sla/SlaWhere.tsx
+#: src/features/reports/team/TeamTable.tsx
+msgid "Team"
+msgstr "الفريق"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "Team performance"
+msgstr "أداء الفريق"
+
+#: src/features/reports/team/TeamTable.tsx
+msgid "Teams"
+msgstr "الفرق"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Tests of the key"
+msgstr "اختبارات المفتاح"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Text"
+msgstr "النص"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent did nothing in this period"
+msgstr "لم يفعل وكيل الذكاء الاصطناعي شيئًا في هذه الفترة"
+
+#: src/features/reports/ai/AiReport.tsx
+msgid "The AI agent works only in support inboxes"
+msgstr "يعمل وكيل الذكاء الاصطناعي في صناديق وارد الدعم فقط"
+
+#: src/features/reports/sla/SlaAside.tsx
+msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
+msgstr "تُطبَّق أول سياسة مفعّلة تطابق المحادثة؛ ولا يتغير هدف تحقق أو تجاوزه بعد ذلك."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>, against a target of {target}."
+msgstr "كان وسيط الرد الأول <0>{median}</0>، مقابل هدف {target}."
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "The median first reply was <0>{median}</0>."
+msgstr "كان وسيط الرد الأول <0>{median}</0>."
+
+#: src/features/reports/sla/SlaConversations.tsx
+msgid "The newest and those still running late are on top."
+msgstr "الأحدث والمتأخرة حاليًا في الأعلى."
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "The newest on top."
+msgstr "الأحدث في الأعلى."
+
+#: src/features/reports/ratings/Satisfaction.tsx
+msgid "The share is good ratings out of all ratings."
+msgstr "النسبة هي التقييمات الجيدة من إجمالي التقييمات."
+
+#: src/features/reports/sla/SlaDaily.tsx
+msgid "This period"
+msgstr "هذه الفترة"
+
+#: src/features/reports/ai/Cost.tsx
+msgid "Try it"
+msgstr "جرّبه"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "Visitor"
+msgstr "زائر"
+
+#: src/features/reports/ratings/Comments.tsx
+msgid "What people wrote"
+msgstr "ما كتبه الناس"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "What the customer sees"
+msgstr "ما يراه العميل"
+
+#: src/features/reports/ratings/RatingsAside.tsx
+msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
+msgstr "عند إغلاق المحادثة يعطي العميل إبهامًا لأعلى أو لأسفل ويمكنه كتابة تعليق. يتلقى عملاء البريد الإلكتروني رسالة قصيرة برابطين."
+
+#: src/features/reports/sla/SlaWhere.tsx
+msgid "Where targets were breached"
+msgstr "أين تم تجاوز الأهداف"
+
+#: src/features/reports/team/TeamReport.tsx
+msgid "Whole team"
+msgstr "الفريق كله"
+
+#: src/features/reports/ai/Unanswered.tsx
+msgid "Write the missing answer"
+msgstr "كتابة الإجابة الناقصة"

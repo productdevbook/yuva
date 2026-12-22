@@ -92,6 +92,7 @@ function matches(
   if (f.label_id && !c.labels.includes(f.label_id)) return false
   if (f.team_id && c.team_id !== f.team_id) return false
   if (f.ai_state?.length && !(c.ai && f.ai_state.includes(c.ai.state))) return false
+  if (f.ai_reason?.length && !(c.ai?.reason && f.ai_reason.includes(c.ai.reason))) return false
   if (f.sla_state?.length && !(c.sla && f.sla_state.includes(c.sla.state))) return false
   if (f.assignee === "unassigned" && c.assignee_id) return false
   if (f.assignee === "me" && c.assignee_id !== memberId) return false

@@ -77,11 +77,9 @@ export function ViewMenuItems({
             <Trans>Select conversations</Trans>
           </DropdownMenuItem>
         )}
-        {views.add && (
-          <DropdownMenuItem onClick={views.add}>
-            <Trans>Save as view</Trans>
-          </DropdownMenuItem>
-        )}
+        <DropdownMenuItem onClick={views.add}>
+          <Trans>Save as view</Trans>
+        </DropdownMenuItem>
         {views.editable && (
           <>
             <DropdownMenuItem onClick={views.edit}>

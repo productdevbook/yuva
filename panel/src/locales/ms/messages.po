@@ -218,11 +218,6 @@ msgstr "{0, plural, other {# senarai}}"
 msgid "{0, plural, one {# mail} other {# mails}}"
 msgstr "{0, plural, other {# mel}}"
 
-#. placeholder {0}: slow.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {# member was over the first reply target} other {# members were over the first reply target}}"
-msgstr "{0, plural, other {# ahli melebihi sasaran balasan pertama}}"
-
 #. placeholder {0}: team.member_ids.length
 #. placeholder {0}: x.member_ids.length
 #: src/features/settings/team/TeamPage.tsx
@@ -266,20 +261,10 @@ msgstr "{0, plural, other {# mata}}"
 msgid "{0, plural, one {# post} other {# posts}}"
 msgstr "{0, plural, other {# siaran}}"
 
-#. placeholder {0}: asking.length
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# product asks for a rating when a conversation is closed.} other {# products ask for a rating when a conversation is closed.}}"
-msgstr "{0, plural, other {# produk meminta penilaian apabila perbualan ditutup.}}"
-
 #. placeholder {0}: m.inbox_count
 #: src/features/account/Workspaces.tsx
 msgid "{0, plural, one {# product} other {# products}}"
 msgstr "{0, plural, other {# produk}}"
-
-#. placeholder {0}: m.rated
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "{0, plural, one {# rating} other {# ratings}}"
-msgstr "{0, plural, other {# penilaian}}"
 
 #. placeholder {0}: Number(drafts?.total ?? 0)
 #: src/features/inbox/TodoDone.tsx
@@ -390,11 +375,6 @@ msgstr "{0, plural, other {Pembaca mencari # topik tanpa artikel}}"
 msgid "{0, plural, one {recipient} other {recipients}}"
 msgstr "{0, plural, other {penerima}}"
 
-#. placeholder {0}: unhappy.length
-#: src/features/reports/team/TeamNotes.tsx
-msgid "{0, plural, one {Satisfaction under target for # member} other {Satisfaction under target for # members}}"
-msgstr "{0, plural, other {Kepuasan di bawah sasaran bagi # ahli}}"
-
 #. placeholder {0}: last.sent
 #: src/features/overview/Sections.tsx
 msgid "{0, plural, one {Sent to #} other {Sent to #}}"
@@ -477,11 +457,6 @@ msgstr "{0} bukan alamat e-mel"
 msgid "{0} left in the last {days} days"
 msgstr "{0} keluar dalam {days} hari lepas"
 
-#. placeholder {0}: number.format(rows.length)
-#: src/features/reports/team/TeamReport.tsx
-msgid "{0} members"
-msgstr "{0} ahli"
-
 #. placeholder {0}: number.format(activity.sla_met)
 #. placeholder {1}: number.format(activity.sla_breached)
 #: src/features/overview/Trend.tsx
@@ -502,18 +477,6 @@ msgstr "{0} tiada dalam pasukan"
 #: src/features/settings/team/TeamPage.tsx
 msgid "{0} not open to this team"
 msgstr "{0} tidak terbuka kepada pasukan ini"
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/ratings/Comments.tsx
-msgid "{0} of {1} comments; the newest on top."
-msgstr "{0} daripada {1} komen; yang terbaharu di atas."
-
-#. placeholder {0}: number.format(SHOWN)
-#. placeholder {1}: number.format(shown.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{0} of {1}; the newest and those still running late are on top."
-msgstr "{0} daripada {1}; yang terbaharu dan yang masih lewat di atas."
 
 #. placeholder {0}: num(leavers.recent.top_broadcast.count)
 #. placeholder {1}: leavers.recent.top_broadcast.broadcast.name
@@ -566,11 +529,6 @@ msgstr "{0} melaporkan masalah"
 #: src/app/ProductItems.tsx
 msgid "{0} settings"
 msgstr "{0} tetapan"
-
-#. placeholder {0}: number.format(teams.length)
-#: src/features/reports/team/TeamTable.tsx
-msgid "{0} teams"
-msgstr "{0} pasukan"
 
 #. placeholder {0}: s.unanswered_threads
 #. placeholder {1}: s.pending_posts
@@ -661,17 +619,9 @@ msgstr "{blocks, plural, other {# untuk dibaiki}}"
 msgid "{breached} breached"
 msgstr "{breached} dilanggar"
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{breachedN} open conversations over their time"
-msgstr "{breachedN} perbualan terbuka melebihi masa"
-
 #: src/features/account/InvitesBox.tsx
 msgid "{by} invited you as {role}. The invite is valid until {until}; joining adds {workspace} to your workspaces."
 msgstr "{by} menjemput anda sebagai {role}. Jemputan sah sehingga {until}; dengan menyertai, {workspace} ditambah ke ruang kerja anda."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "{by} over"
-msgstr "{by} lebih"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "{cached} cached"
@@ -1111,10 +1061,6 @@ msgstr "{mailed, plural, other {# acara juga datang melalui e-mel.}}"
 #: src/features/settings/team/InvitesPage.tsx
 msgid "{me} invited you to {workspace} on Yuva as {roleName}. Sign in with this e-mail address to accept."
 msgstr "{me} menjemput anda ke {workspace} di Yuva sebagai {roleName}. Log masuk dengan alamat e-mel ini untuk menerima."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{metN} met, {missedN} breached"
-msgstr "{metN} dipenuhi, {missedN} dilanggar"
 
 #: src/features/inbox/TodoDone.tsx
 msgid "{mine} of them by you."
@@ -1715,18 +1661,6 @@ msgstr "{rate} mel sesaat"
 msgid "{rate} mails a second · one every {every}"
 msgstr "{rate} mel sesaat · satu setiap {every}"
 
-#: src/features/reports/team/columns.tsx
-msgid "{rated, plural, one {# rating} other {# ratings}}"
-msgstr "{rated, plural, other {# penilaian}}"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "{ratedN} of {closedN} finished"
-msgstr "{ratedN} daripada {closedN} selesai"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "{ratedPart} of the {closedN} finished conversations were rated."
-msgstr "{ratedPart} daripada {closedN} perbualan yang selesai telah dinilai."
-
 #: src/features/broadcasts/sending/Rates.tsx
 #: src/features/overview/Aside.tsx
 msgid "{recipients} recipients"
@@ -1820,10 +1754,6 @@ msgstr "{size, plural, other {# orang}}"
 #: src/features/broadcasts/lists/import/Upload.tsx
 msgid "{size} · pick another file"
 msgstr "{size} · pilih fail lain"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "{soonN} close to their time"
-msgstr "{soonN} hampir tamat masa"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "{spent} of {whole} spent in {month}"
@@ -2033,10 +1963,6 @@ msgstr "<0>{host}</0> tiada dalam tapak yang dibenarkan; sembang tidak dapat mem
 msgid "<0>{imported}</0> imported · {already} already in Yuva · <1>{skipped} skipped</1> · <2>{failed} failed</2>"
 msgstr "<0>{imported}</0> diimport · {already} sudah ada di Yuva · <1>{skipped} dilangkau</1> · <2>{failed} gagal</2>"
 
-#: src/features/reports/sla/SlaReport.tsx
-msgid "<0>{metText}</0> targets were met on time and <1>{breachedText}</1> were breached. First reply, next reply and resolution targets count together."
-msgstr "<0>{metText}</0> sasaran dipenuhi tepat pada masanya dan <1>{breachedText}</1> dilanggar. Sasaran balasan pertama, balasan seterusnya dan penyelesaian dikira bersama."
-
 #: src/features/docs/DiscussionPage.tsx
 msgid "<0>{name}</0> asked on {date}, on {page}"
 msgstr "<0>{name}</0> bertanya pada {date}, di {page}"
@@ -2158,7 +2084,6 @@ msgid "90 days"
 msgstr "90 hari"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/columns.tsx
 msgid "90th percentile"
 msgstr "Persentil ke-90"
 
@@ -2283,10 +2208,6 @@ msgstr "Perbualan tidak boleh ditutup sehingga medan ini mempunyai nilai. Spam d
 #: src/features/settings/connections/apiText.ts
 msgid "A conversation changed"
 msgstr "Perbualan berubah"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "A conversation counts for the team it is given to now. A member can be in more than one team."
-msgstr "Perbualan dikira untuk pasukan yang diberikan kepadanya sekarang. Seorang ahli boleh berada dalam lebih daripada satu pasukan."
 
 #: src/features/settings/you/events.ts
 msgid "A conversation is assigned to me"
@@ -2688,14 +2609,6 @@ msgstr "Entri Apa yang baharu yang telah diterbitkan telah dipadam"
 #: src/features/settings/ai/TryIt.tsx
 msgid "A question"
 msgstr "Soalan"
-
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to."
-msgstr "Penilaian dikira untuk produk perbualan dan ahli yang ditugaskan."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "A rating counts for the conversation’s product and the member it was assigned to. Only conversations closed after a product started asking can be rated."
-msgstr "Penilaian dikira untuk produk perbualan dan ahli yang ditugaskan. Hanya perbualan yang ditutup selepas produk mula meminta penilaian boleh dinilai."
 
 #: src/features/settings/products/ChatSettings.tsx
 msgid "A reader's posts wait for a member until one of theirs is approved. Signed-in users of your app publish at once."
@@ -3643,8 +3556,12 @@ msgstr "Ahmet Yılmaz"
 msgid "AI"
 msgstr "AI"
 
+#: src/app/places.ts
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/inbox/filters/useChoices.ts
 #: src/features/inbox/viewNames.ts
+#: src/features/reports/ReportNav.tsx
+#: src/features/reports/SupportPage.tsx
 #: src/features/settings/ai/AgentPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
@@ -3697,10 +3614,7 @@ msgstr "Alex Morgan"
 #: src/features/product/ProductHelp.tsx
 #: src/features/product/ProductVisitors.tsx
 #: src/features/public/SummaryPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/connections/Deliveries.tsx
 #: src/features/settings/rules/RunsCard.tsx
 #: src/features/settings/team/MembersPage.tsx
@@ -3713,11 +3627,6 @@ msgstr "Semua"
 #: src/features/contact/Companies.tsx
 msgid "All · {count}"
 msgstr "Semua · {count}"
-
-#. placeholder {0}: number.format(items.length)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "All {0}"
-msgstr "Semua {0}"
 
 #: src/features/reports/GroupTable.tsx
 msgid "All channels"
@@ -3826,7 +3735,6 @@ msgid "All SLA policies"
 msgstr "Semua dasar SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamTable.tsx
 msgid "All teams"
 msgstr "Semua pasukan"
 
@@ -4384,23 +4292,6 @@ msgstr "Jawab alamat sokongan anda"
 msgid "Answered"
 msgstr "Dijawab"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered {by} late"
-msgstr "lewat dijawab oleh {by}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "answered late"
-msgstr "dijawab lewat"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late"
-msgstr "Dijawab lewat"
-
-#. placeholder {0}: number.format(items.length - late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Answered late {0}"
-msgstr "Dijawab lewat {0}"
-
 #: src/app/ShortcutSheet.tsx
 msgid "Answering"
 msgstr "Menjawab"
@@ -4456,10 +4347,6 @@ msgstr "Sesiapa yang membuka halaman boleh membaca ini. Alih keluar nama, alamat
 #: src/features/settings/connections/ApiKeysPage.tsx
 msgid "Anything using this key stops working at once. This cannot be undone."
 msgstr "Apa-apa yang menggunakan kunci ini berhenti berfungsi serta-merta. Ini tidak boleh dibuat asal."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Anything you would like to add? (optional)"
-msgstr "Ada apa-apa yang ingin ditambah? (pilihan)"
 
 #: src/features/status/ComponentForms.tsx
 #: src/lib/enums.ts
@@ -5216,24 +5103,9 @@ msgstr "Back to the other workspace"
 msgid "Back to To do"
 msgstr "Kembali ke Untuk dibuat"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Bad"
-msgstr "Buruk"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Bad only"
-msgstr "Hanya buruk"
-
 #: src/features/notifications/feedText.ts
-#: src/features/reports/team/TeamNotes.tsx
 msgid "Bad ratings"
 msgstr "Penilaian buruk"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Bad, below zero"
-msgstr "Buruk, di bawah sifar"
 
 #: src/features/compose/MailFields.tsx
 #: src/features/conversation/composer/RecipientLine.tsx
@@ -5262,10 +5134,6 @@ msgstr "Hanya menghantar isyarat apabila tugas berjaya."
 #: src/features/reports/summary/Tiles.tsx
 msgid "before {0}"
 msgstr "sebelum {0}"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Before a target runs out a warning goes out, and when it is breached a notice: to the assigned member, or to their team when nobody is assigned."
-msgstr "Sebelum sasaran tamat, amaran dihantar, dan apabila dilanggar, notis: kepada ahli yang ditugaskan, atau pasukannya apabila tiada siapa ditugaskan."
 
 #: src/features/settings/products/ChatFields.tsx
 msgid "Before the first message"
@@ -5452,9 +5320,6 @@ msgstr "Melantun: {bounced}"
 msgid "Brands"
 msgstr "Jenama"
 
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Breached"
 msgstr "Dilanggar"
@@ -5464,18 +5329,6 @@ msgstr "Dilanggar"
 #: src/features/reports/summary/Tiles.tsx
 msgid "breached {0} times, before {1}"
 msgstr "dilanggar {0} kali, sebelum {1}"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by day"
-msgstr "Sasaran dilanggar mengikut hari"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by month"
-msgstr "Sasaran dilanggar mengikut bulan"
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "Breached targets by week"
-msgstr "Sasaran dilanggar mengikut minggu"
 
 #: src/features/conversation/details/Sla.tsx
 msgid "Breached, met late at {at}"
@@ -5594,7 +5447,6 @@ msgid "by {0}"
 msgstr "oleh {0}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By channel"
 msgstr "Mengikut saluran"
 
@@ -5607,7 +5459,6 @@ msgid "by fewest open conversations"
 msgstr "mengikut perbualan terbuka paling sedikit"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By label"
 msgstr "Mengikut label"
 
@@ -5621,12 +5472,10 @@ msgid "By list"
 msgstr "Mengikut senarai"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By member"
 msgstr "Mengikut ahli"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By product"
 msgstr "Mengikut produk"
 
@@ -5635,12 +5484,10 @@ msgid "by rule {rule}"
 msgstr "oleh peraturan {rule}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By SLA policy"
 msgstr "Mengikut dasar SLA"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 msgid "By team"
 msgstr "Mengikut pasukan"
 
@@ -5653,7 +5500,6 @@ msgstr "Oleh pasukan"
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Came in"
 msgstr "Masuk"
 
@@ -5988,7 +5834,6 @@ msgstr "Menukar domain penghantaran mematikan penandatanganan DKIM sehingga anda
 #: src/features/compose/NewConversation.tsx
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/products/ChannelPage.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/setup/AddChannelPage.tsx
@@ -6881,10 +6726,6 @@ msgstr "Perbualan"
 msgid "Conversation actions"
 msgstr "Tindakan perbualan"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Conversation closed"
-msgstr "Perbualan ditutup"
-
 #: src/features/settings/inbox/FieldsPage.tsx
 msgid "Conversation fields"
 msgstr "Medan perbualan"
@@ -6963,10 +6804,6 @@ msgstr "Perbualan dalam peti mel yang tidak boleh anda baca turut dipadam."
 msgid "Conversations nobody wrote in after the import are deleted. Nothing changed in {source}."
 msgstr "Perbualan yang tiada sesiapa tulis selepas import dipadam. Tiada apa yang berubah dalam {source}."
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Conversations over target"
-msgstr "Perbualan melebihi sasaran"
-
 #: src/features/settings/products/ProactiveMessages.tsx
 msgid "Conversations started: {started}"
 msgstr "Perbualan dimulakan: {started}"
@@ -6982,10 +6819,6 @@ msgstr "Perbualan yang bermula padanya mengekalkan mesej mereka."
 #: src/features/settings/team/TeamPage.tsx
 msgid "Conversations wait unassigned; a team member takes one."
 msgstr "Perbualan menunggu tanpa penerima tugasan; seorang ahli pasukan mengambilnya."
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Conversations without a team"
-msgstr "Perbualan tanpa pasukan"
 
 #: src/features/migrations/DoneStep.tsx
 msgid "Conversations your team wrote in stay. Nothing changes in {source}."
@@ -7126,10 +6959,6 @@ msgstr "Tidak dapat memutar rahsia. Cuba lagi."
 #: src/features/settings/connections/KeyFields.tsx
 msgid "Could not save the key. Check the fields and try again."
 msgstr "Tidak dapat menyimpan kunci. Semak medan dan cuba lagi."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Count"
-msgstr "Kiraan"
 
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Count clicks"
@@ -7995,7 +7824,6 @@ msgstr "Senarai yang dipadam"
 #: src/features/inbox/authors.ts
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/team/TeamReport.tsx
 #: src/features/settings/connections/ConnectedAppsPage.tsx
 msgid "Deleted member"
 msgstr "Ahli dipadam"
@@ -8011,10 +7839,6 @@ msgstr "Dasar dipadam"
 #: src/features/discussions/text.ts
 msgid "Deleted reader"
 msgstr "Pembaca dipadam"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "Deleted team"
-msgstr "Pasukan dipadam"
 
 #: src/features/settings/workspace/auditSentence.ts
 msgid "Deleted the automation rule {name}"
@@ -8680,10 +8504,6 @@ msgstr "Setiap perbualan ditutup selepas balasan. Pelanggan menerimanya serta-me
 msgid "Each conversation keeps the status {provider} reports for it: open, pending or closed."
 msgstr "Setiap perbualan mengekalkan status yang dilaporkan {provider} untuknya: terbuka, belum selesai atau ditutup."
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Each dot is a member: further right means more replies, higher means a later first reply."
-msgstr "Setiap titik ialah seorang ahli: lebih ke kanan bermakna lebih banyak balasan, lebih tinggi bermakna balasan pertama lebih lewat."
-
 #: src/features/migrations/MapStep.tsx
 msgid "Each goes into its inbox's e-mail channel for its address, else that inbox's oldest e-mail channel, so replies reach the customer. An inbox without an e-mail channel keeps them as history only."
 msgstr "Setiap satu masuk ke saluran e-mel peti masuknya untuk alamatnya, jika tidak ke saluran e-mel tertua peti masuk itu, supaya balasan sampai kepada pelanggan. Peti masuk tanpa saluran e-mel menyimpannya sebagai sejarah sahaja."
@@ -8776,7 +8596,6 @@ msgstr "Jimat"
 #: src/features/conversation/messages/PlannedDraft.tsx
 #: src/features/inbox/drafts/DraftCard.tsx
 #: src/features/oauth/DraftPreview.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/ai/Questions.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
@@ -9632,7 +9451,6 @@ msgstr "Selesai tanpa semakan"
 #: src/features/overview/ActivityChart.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Finished"
 msgstr "Selesai"
 
@@ -9672,16 +9490,12 @@ msgstr "balasan pertama"
 #: src/features/overview/Trend.tsx
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/columns.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "First reply"
 msgstr "Balasan pertama"
 
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "first reply {first}"
 msgstr "balasan pertama {first}"
@@ -9698,10 +9512,6 @@ msgstr "Balasan pertama {part} lebih perlahan: kini {a}, sebelum ini {b}."
 msgid "First reply after {reply}."
 msgstr "Balasan pertama selepas {reply}."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "First reply counts for the member who sent it; resolution for the member who closed; satisfaction and SLA for the assigned member. The total also counts what was not written to a member."
-msgstr "Balasan pertama dikira untuk ahli yang menghantarnya; penyelesaian untuk ahli yang menutup; kepuasan dan SLA untuk ahli yang ditugaskan. Jumlah juga mengira apa yang tidak ditulis kepada seorang ahli."
-
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
 msgid "First reply, 90th percentile"
@@ -9710,7 +9520,6 @@ msgstr "Balasan pertama, persentil ke-90"
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/TeamScatter.tsx
 msgid "First reply, median"
 msgstr "Balasan pertama, median"
 
@@ -10243,24 +10052,6 @@ msgstr "Dihantar kepada pelanggan"
 msgid "Going on could cost more than was confirmed."
 msgstr "Meneruskannya boleh menelan kos lebih daripada yang disahkan."
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good"
-msgstr "Baik"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Good and bad ratings"
-msgstr "Penilaian baik dan buruk"
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "Good only"
-msgstr "Hanya baik"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Good, above zero"
-msgstr "Baik, melebihi sifar"
-
 #: src/features/migrations/ways.ts
 msgid "Google mails a confirmation code to that address. It shows up on this page: enter it in Gmail, or open its link."
 msgstr "Google mengirim kod pengesahan ke alamat itu. Ia muncul pada halaman ini: masukkan dalam Gmail, atau buka pautannya."
@@ -10306,8 +10097,6 @@ msgid "Group"
 msgstr "Kumpulan"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 msgid "Group by"
 msgstr "Kumpulkan mengikut"
 
@@ -10372,6 +10161,7 @@ msgstr "Diserahkan"
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/features/settings/ai/text.ts
 #: src/features/settings/connections/apiText.ts
 #: src/features/settings/rules/text.ts
@@ -10393,6 +10183,10 @@ msgstr "pengendali"
 #: src/features/settings/team/TeamHandle.tsx
 msgid "Handle"
 msgstr "Pengendali"
+
+#: src/features/inbox/filters/useChoices.ts
+msgid "Handover reason"
+msgstr "Sebab penyerahan"
 
 #: src/features/settings/ai/AgentCards.tsx
 msgid "Handover text"
@@ -10667,10 +10461,6 @@ msgstr "Cara syarikat dikesan"
 msgid "How did they agree?"
 msgstr "Bagaimana mereka bersetuju?"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How did we do?"
-msgstr "Bagaimana prestasi kami?"
-
 #: src/features/broadcasts/ApprovalDialog.tsx
 msgid "How did your subscribers agree?"
 msgstr "Bagaimana pelanggan anda bersetuju?"
@@ -10690,15 +10480,6 @@ msgstr "Seberapa pantas pasukan membalas dan menyelesaikan perbualan yang sepada
 #: src/features/settings/you/AppearancePage.tsx
 msgid "How HTML e-mails open. You can still switch each message."
 msgstr "Bagaimana e-mel HTML dibuka. Anda masih boleh menukar setiap mesej."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-#: src/features/reports/sla/SlaAside.tsx
-msgid "How it counts"
-msgstr "Cara ia dikira"
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "How it is asked"
-msgstr "Cara ia ditanya"
 
 #: src/features/settings/team/TeamHandle.tsx
 msgid "How it looks in a conversation note"
@@ -11145,10 +10926,6 @@ msgstr "Dalam Intercom, buka Settings › Integrations › Developer Hub, pilih 
 msgid "In Microsoft 365 that is mailbox forwarding or a mail flow rule; an admin may first have to allow external forwarding."
 msgstr "Dalam Microsoft 365 itu ialah pemajuan peti mel atau peraturan aliran mel; pentadbir mungkin perlu membenarkan pemajuan luaran dahulu."
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "In products"
-msgstr "Dalam produk"
-
 #: src/features/status/text.ts
 #: src/lib/enums.ts
 msgid "In progress"
@@ -11198,10 +10975,6 @@ msgstr "Dalam teks e-mel"
 msgid "In this browser tab"
 msgstr "Dalam tab pelayar ini"
 
-#: src/features/reports/team/TeamNotes.tsx
-msgid "In this period"
-msgstr "Dalam tempoh ini"
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites, {part} fewer than before."
 msgstr "Dalam tempoh ini <0>{visitors}</0> pelawat datang ke tapak anda, {part} lebih sedikit daripada sebelum ini."
@@ -11213,10 +10986,6 @@ msgstr "Dalam tempoh ini <0>{visitors}</0> pelawat datang ke tapak anda, {part} 
 #: src/features/reports/summary/Tiles.tsx
 msgid "In this period <0>{visitors}</0> visitors came to your sites."
 msgstr "Dalam tempoh ini <0>{visitors}</0> pelawat datang ke tapak anda."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "In this period the team gave <0>{replies}</0> replies and finished <1>{closed}</1> conversations."
-msgstr "Dalam tempoh ini pasukan memberikan <0>{replies}</0> balasan dan menyelesaikan <1>{closed}</1> perbualan."
 
 #: src/features/conversation/details/Contents.tsx
 msgid "In this thread"
@@ -11594,10 +11363,6 @@ msgstr "Ia disembunyikan bersama setiap siaran lain penulisnya yang masih menung
 msgid "It is in another member’s personal mailbox"
 msgstr "Ia berada dalam peti mel peribadi ahli lain"
 
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "It is off in {offNames}; no ratings come in there."
-msgstr "Ia dimatikan dalam {offNames}; tiada penilaian masuk di sana."
-
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "It is removed from every conversation."
 msgstr "Ia dikeluarkan daripada setiap perbualan."
@@ -11963,7 +11728,6 @@ msgstr "Dikenali sejak {since}."
 #: src/features/inbox/filters/useChoices.ts
 #: src/features/migrations/text.ts
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "Label"
 msgstr "Label"
@@ -12625,10 +12389,6 @@ msgstr "Langsung"
 msgid "Live chat"
 msgstr "Sembang langsung"
 
-#: src/features/reports/team/TeamScatter.tsx
-msgid "Load and first reply"
-msgstr "Muatan dan balasan pertama"
-
 #: src/features/conversation/messages/Letter.tsx
 msgid "Load images"
 msgstr "Muatkan imej"
@@ -12745,10 +12505,6 @@ msgstr "Huruf kecil, digit, sengkang dan garis bawah; 2 hingga 32 aksara. Jika k
 #: src/features/broadcasts/OptionFields.tsx
 msgid "Lowercase letters, digits, dashes, underscores and dots. Fixed once the broadcast is sent."
 msgstr "Huruf kecil, digit, sengkang, garis bawah dan titik. Ditetapkan setelah siaran dihantar."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Lowest among members"
-msgstr "Paling rendah dalam kalangan ahli"
 
 #: src/features/conversation/messages/Events.tsx
 msgid "Macro"
@@ -13155,7 +12911,6 @@ msgid "Media, links and docs"
 msgstr "Media, pautan dan dokumen"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/team/columns.tsx
 msgid "median"
 msgstr "median"
 
@@ -13176,9 +12931,6 @@ msgid "Median, {current}"
 msgstr "Median, {current}"
 
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/Delegates.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13188,8 +12940,6 @@ msgid "Member"
 msgstr "Ahli"
 
 #: src/features/inbox/drafts/SuggestedDrafts.tsx
-#: src/features/reports/team/TeamReport.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ProductSettingsPage.tsx
 #: src/features/settings/team/MemberPage.tsx
@@ -13213,10 +12963,6 @@ msgstr "Ahli melihatnya dalam menu pengepala, orang yang dijemput dalam e-mel je
 #: src/features/settings/workspace/WorkspaceCards.tsx
 msgid "Members see times in their own zone; reports count in this one for everyone."
 msgstr "Ahli melihat masa dalam zon mereka sendiri; laporan dikira dalam zon ini untuk semua orang."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "Members under target"
-msgstr "Ahli di bawah sasaran"
 
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Members who linked their Slack account answer in a post’s thread like this"
@@ -13390,8 +13136,6 @@ msgstr "Mesej kepada pelanggan"
 msgid "Messages, notes, files and labels move into the conversation you keep; the others are deleted and their links lead to it. This cannot be undone."
 msgstr "Mesej, nota, fail dan label berpindah ke perbualan yang anda kekalkan; yang lain dipadam dan pautannya menuju ke situ. Ini tidak boleh dibuat asal."
 
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/lib/useSla.ts
 msgid "Met"
 msgstr "Dipenuhi"
@@ -13399,16 +13143,6 @@ msgstr "Dipenuhi"
 #: src/features/conversation/details/Sla.tsx
 msgid "Met {at}"
 msgstr "Dipenuhi {at}"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Met and breached"
-msgstr "Dipenuhi dan dilanggar"
-
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Met share"
-msgstr "Bahagian dipenuhi"
 
 #: src/features/settings/workspace/SamlForm.tsx
 msgid "Metadata URL"
@@ -13765,7 +13499,6 @@ msgstr "E-mel tiket saya tidak sampai; bilakah ia sampai?"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
 #: src/features/settings/ai/AgentCards.tsx
 #: src/features/settings/connections/ConnectTracker.tsx
 #: src/features/settings/connections/KeyFields.tsx
@@ -14283,15 +14016,9 @@ msgid "next reply"
 msgstr "balasan seterusnya"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Next reply"
 msgstr "Balasan seterusnya"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "next reply {next}"
-msgstr "balasan seterusnya {next}"
 
 #: src/features/notifications/FeedSnooze.tsx
 msgid "Next week"
@@ -14449,10 +14176,6 @@ msgstr "Tiada pengesahan"
 #: src/features/inbox/EmptyList.tsx
 msgid "No conversation #{number}"
 msgstr "Tiada perbualan #{number}"
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "No conversation went over a target in this period."
-msgstr "Tiada perbualan melebihi sasaran dalam tempoh ini."
 
 #: src/features/contact/Companies.tsx
 msgid "No conversations"
@@ -14793,10 +14516,6 @@ msgstr "Tiada pemberitahuan tolak dari {start} hingga {end}; e-mel menunggu sehi
 msgid "No ratings"
 msgstr "Tiada penilaian"
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "No ratings in this period"
-msgstr "Tiada penilaian dalam tempoh ini"
-
 #: src/features/docs/DocPage.tsx
 msgid "No ratings in this window."
 msgstr "Tiada penilaian dalam tempoh ini."
@@ -14812,10 +14531,6 @@ msgstr "Belum ada balasan."
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "No request starts that could pass it. A month is a calendar month in UTC."
 msgstr "Permintaan yang boleh melebihinya tidak dimulakan. Sebulan ialah bulan kalendar dalam UTC."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "No response time targets in this period"
-msgstr "Tiada sasaran masa respons dalam tempoh ini"
 
 #: src/features/settings/rules/RunsCard.tsx
 msgid "No runs in the last 30 days."
@@ -14878,7 +14593,6 @@ msgstr "Belum ada halaman status. Cipta satu dahulu di bawah Status."
 #: src/features/conversation/details/useLinks.ts
 #: src/features/conversation/merge/MergeDialog.tsx
 #: src/features/inbox/bulk/BulkFailures.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "No subject"
 msgstr "Tiada subjek"
@@ -14911,22 +14625,10 @@ msgstr "Belum ada tag"
 msgid "No target has started yet."
 msgstr "Belum ada sasaran yang bermula."
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "No target was measured in this period."
-msgstr "Tiada sasaran diukur dalam tempoh ini."
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "no team"
-msgstr "tiada pasukan"
-
 #: src/features/inbox/bulk/BulkItems.tsx
 #: src/features/settings/team/MembersPage.tsx
 msgid "No team"
 msgstr "Tiada pasukan"
-
-#: src/features/reports/team/TeamTable.tsx
-msgid "No team had any activity in this period."
-msgstr "Tiada pasukan yang mempunyai aktiviti dalam tempoh ini."
 
 #: src/features/migrations/useMigrationConfirms.tsx
 msgid "No test message has reached Yuva by the new route yet. If you finish now, mail that still goes only to {provider} is not copied. Yuva's token is deleted."
@@ -15018,10 +14720,6 @@ msgstr "Tiada sesiapa ditemui"
 msgid "Nobody has mentioned you yet"
 msgstr "Belum ada sesiapa yang menyebut anda"
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "Nobody has replied or closed anything in this period."
-msgstr "Tiada sesiapa membalas atau menutup apa-apa dalam tempoh ini."
-
 #: src/features/contact/ContactsPage.tsx
 msgid "Nobody here yet"
 msgstr "Belum ada sesiapa di sini"
@@ -15063,10 +14761,6 @@ msgstr "Tiada sesiapa menunggu."
 msgid "Nobody joined or left in this window."
 msgstr "Tiada sesiapa menyertai atau keluar dalam tempoh ini."
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Nobody left a comment with a rating in this period."
-msgstr "Tiada sesiapa meninggalkan komen dengan penilaian dalam tempoh ini."
-
 #: src/features/contact/Duplicates.tsx
 msgid "Nobody looks like a duplicate"
 msgstr "Tiada sesiapa kelihatan seperti pendua"
@@ -15086,10 +14780,6 @@ msgstr "Nobody new is counted, mail not sent yet is skipped, and it cannot start
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Nobody opened a link yet."
 msgstr "Belum ada sesiapa membuka pautan."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Nobody rated a conversation in this period."
-msgstr "Tiada sesiapa menilai perbualan dalam tempoh ini."
 
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "Nobody who signed in before gets it."
@@ -15607,13 +15297,8 @@ msgstr "Tiada yang belum dibaca."
 msgid "Nothing waiting"
 msgstr "Tiada yang menunggu"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Nothing was finished or rated in this period."
-msgstr "Tiada apa diselesaikan atau dinilai dalam tempoh ini."
-
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/HoursCard.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Nothing was measured in this period."
 msgstr "Tiada apa-apa diukur dalam tempoh ini."
@@ -15649,7 +15334,6 @@ msgstr "Notis kepada pelanggan"
 #: src/app/MemberItems.tsx
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
-#: src/features/reports/sla/SlaAside.tsx
 msgid "Notification settings"
 msgstr "Tetapan pemberitahuan"
 
@@ -15660,7 +15344,6 @@ msgstr "Tetapan pemberitahuan"
 #: src/features/conversation/details/Notifications.tsx
 #: src/features/notifications/FeedNav.tsx
 #: src/features/notifications/NotificationsPage.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/products/ChatSettings.tsx
 msgid "Notifications"
@@ -15759,10 +15442,6 @@ msgstr "Surat berita Oktober"
 msgid "Of {counted} people counted, {out} were skipped when their mail was due."
 msgstr "Daripada {counted} orang yang dikira, {out} dilangkau apabila mel mereka tiba masanya."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Of <0>{rated}</0> ratings <1>{goodPart}</1> were good and <2>{badN}</2> bad."
-msgstr "Daripada <0>{rated}</0> penilaian, <1>{goodPart}</1> baik dan <2>{badN}</2> buruk."
-
 #: src/features/broadcasts/BroadcastsPage.tsx
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "off"
@@ -15770,7 +15449,6 @@ msgstr "mati"
 
 #: src/features/broadcasts/Details.tsx
 #: src/features/broadcasts/sending/checks.tsx
-#: src/features/reports/sla/SlaAside.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
 #: src/features/settings/AssignmentFields.tsx
 #: src/features/settings/connections/EndpointStatus.tsx
@@ -16108,10 +15786,6 @@ msgstr "Hanya saluran yang disertai bot Yuva disenaraikan. Dalam Slack, jemputny
 #: src/features/broadcasts/AudienceFields.tsx
 msgid "Only contacts whose language is one of these."
 msgstr "Hanya kenalan yang bahasanya salah satu daripada ini."
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Only conversations under an SLA policy count here."
-msgstr "Hanya perbualan di bawah dasar SLA dikira di sini."
 
 #: src/features/broadcasts/reviewText.ts
 msgid "Only DNS could be checked, not how receiving servers judge the mail."
@@ -16470,8 +16144,6 @@ msgid "Open in Reports"
 msgstr "Buka dalam Laporan"
 
 #: src/features/docs/DocsBottom.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
 msgid "Open in the inbox"
 msgstr "Buka dalam peti masuk"
 
@@ -17210,10 +16882,6 @@ msgstr "Orang menyertai melalui borang anda, import atau API. Persetujuan setiap
 msgid "People pick one of these when they send feedback from the apps and pages of {name}."
 msgstr "Orang memilih salah satu daripada ini apabila menghantar maklum balas daripada apl dan halaman {name}."
 
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "People rate a conversation with a thumb when it is closed. Try a longer period."
-msgstr "Kenalan menilai perbualan dengan ibu jari apabila ia ditutup. Cuba tempoh yang lebih panjang."
-
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
 msgstr "People sign in with a code or a passkey again, and single sign-on stops being required. Your domains stay."
@@ -17684,10 +17352,6 @@ msgstr "PNG, JPEG atau WebP, paling besar 2 MB; ia dipangkas menjadi segi empat 
 msgid "Point the MX records at Yuva as the e-mail guide describes. Sync catches the mail that still reaches the old server meanwhile."
 msgstr "Halakan rekod MX ke Yuva seperti yang diterangkan panduan e-mel. Penyegerakan menangkap mel yang masih sampai ke pelayan lama dalam pada itu."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Policies"
-msgstr "Dasar"
-
 #: src/features/migrations/ImapStep.tsx
 #: src/features/settings/products/SmtpFields.tsx
 #: src/features/status/MonitorForm.tsx
@@ -17786,19 +17450,11 @@ msgstr "Perbualan sebelumnya"
 msgid "Previous language"
 msgstr "Bahasa sebelumnya"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/sla/SlaDaily.tsx
-#: src/features/reports/sla/SlaReport.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/SupportOverview.tsx
 msgid "Previous period"
 msgstr "Tempoh sebelumnya"
 
-#. placeholder {0}: percent.format(earlier)
 #. placeholder {0}: span(earlier)
-#: src/features/reports/ratings/Satisfaction.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/SupportSummary.tsx
 msgid "previous period {0}"
 msgstr "tempoh sebelumnya {0}"
@@ -17870,7 +17526,6 @@ msgstr "Mesej proaktif"
 #: src/features/public/CreatePage.tsx
 #: src/features/public/PageList.tsx
 #: src/features/reports/ReportPage.tsx
-#: src/features/reports/sla/SlaWhere.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/settings/connections/WebhookPage.tsx
 #: src/features/settings/connections/WebhooksPage.tsx
@@ -18179,10 +17834,6 @@ msgstr "Petikan"
 msgid "Range"
 msgstr "Julat"
 
-#: src/features/reports/ratings/RatingsTable.tsx
-msgid "Rated"
-msgstr "Dinilai"
-
 #: src/features/conversation/rating.tsx
 msgid "Rated bad"
 msgstr "Dinilai buruk"
@@ -18227,18 +17878,6 @@ msgstr "Penilaian"
 #: src/features/reports/summary/Changes.tsx
 msgid "Ratings"
 msgstr "Penilaian"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by day"
-msgstr "Penilaian mengikut hari"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by month"
-msgstr "Penilaian mengikut bulan"
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Ratings by week"
-msgstr "Penilaian mengikut minggu"
 
 #: src/features/docs/Pages.tsx
 msgid "Ratings over"
@@ -19016,7 +18655,6 @@ msgstr "Replace the token"
 
 #: src/features/discussions/Post.tsx
 #: src/features/overview/Sections.tsx
-#: src/features/reports/ratings/Comments.tsx
 msgid "replied"
 msgstr "dibalas"
 
@@ -19036,8 +18674,6 @@ msgstr "Dibalas"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
-#: src/features/reports/team/TeamScatter.tsx
 #: src/features/settings/products/EmailSettings.tsx
 msgid "Replies"
 msgstr "Balasan"
@@ -19306,15 +18942,9 @@ msgid "resolution"
 msgstr "penyelesaian"
 
 #: src/features/conversation/details/Sla.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/settings/inbox/policyForm.tsx
 msgid "Resolution"
 msgstr "Penyelesaian"
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "resolution {done}"
-msgstr "penyelesaian {done}"
 
 #: src/features/settings/inbox/policyForm.tsx
 msgid "resolution {resolution}"
@@ -19336,7 +18966,6 @@ msgstr "Selesai"
 #: src/features/reports/GroupTable.tsx
 #: src/features/reports/SupportOverview.tsx
 #: src/features/reports/SupportSummary.tsx
-#: src/features/reports/team/columns.tsx
 msgid "Resolved in"
 msgstr "Diselesaikan dalam"
 
@@ -19547,10 +19176,6 @@ msgstr "Betul"
 msgid "Right after subscribing, people get a short mail that confirms it, with an unsubscribe link."
 msgstr "Sejurus selepas melanggan, orang mendapat mel pendek yang mengesahkannya, dengan pautan nyahlangganan."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Right now"
-msgstr "Sekarang"
-
 #: src/app/places.ts
 #: src/features/overview/Sections.tsx
 #: src/features/public/kinds.ts
@@ -19730,23 +19355,16 @@ msgid "Satisfaction fell to {percent}"
 msgstr "Kepuasan jatuh kepada {percent}"
 
 #: src/features/reports/GroupTable.tsx
-#: src/features/reports/ratings/RatingsTable.tsx
-#: src/features/reports/ratings/Satisfaction.tsx
 #: src/features/reports/summary/ProductsTable.tsx
 #: src/features/reports/summary/Tiles.tsx
 #: src/features/reports/SupportSummary.tsx
 #: src/features/reports/targets/targets.ts
-#: src/features/reports/team/columns.tsx
 msgid "Satisfied"
 msgstr "Berpuas hati"
 
 #: src/features/reports/summary/Changes.tsx
 msgid "Satisfied {a}; before {b}."
 msgstr "Berpuas hati {a}; sebelum ini {b}."
-
-#: src/features/reports/ratings/RatingsDaily.tsx
-msgid "Satisfied, this period"
-msgstr "Berpuas hati, tempoh ini"
 
 #: src/lib/enums.ts
 msgid "Saturday"
@@ -20077,10 +19695,6 @@ msgstr "Cari mengikut nama atau alamat e-mel"
 msgid "Search by name, e-mail or id"
 msgstr "Cari mengikut nama, e-mel atau id"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "Search comments and people"
-msgstr "Cari komen dan orang"
-
 #: src/features/contact/Companies.tsx
 msgid "Search companies"
 msgstr "Cari syarikat"
@@ -20220,10 +19834,6 @@ msgstr "Cari penghantar"
 msgid "Search shortcuts"
 msgstr "Cari pintasan"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Search subject or person"
-msgstr "Cari subjek atau orang"
-
 #: src/features/broadcasts/lists/Subscribers.tsx
 msgid "Search subscribers"
 msgstr "Cari pelanggan"
@@ -20299,6 +19909,10 @@ msgstr "Lihat pelanggan"
 #: src/features/settings/rules/RulesPage.tsx
 msgid "See the log"
 msgstr "Lihat log"
+
+#: src/features/settings/ai/BudgetCard.tsx
+msgid "See the report"
+msgstr "Lihat laporan"
 
 #: src/features/settings/ai/TryIt.tsx
 msgid "See what the agent would answer a customer from what it knows now."
@@ -21113,7 +20727,6 @@ msgid "SHA-256 fingerprint of the certificate the server sent"
 msgstr "Cap jari SHA-256 sijil yang dihantar pelayan"
 
 #: src/features/broadcasts/ReportGoal.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
 msgid "Share"
 msgstr "Kongsi"
 
@@ -21179,10 +20792,6 @@ msgstr "Pintasan"
 #: src/features/migrations/Problems.tsx
 #: src/features/public/SummaryPage.tsx
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/ratings/RatingsDaily.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-#: src/features/reports/sla/SlaDaily.tsx
 #: src/features/settings/products/ProductsPage.tsx
 #: src/features/status/Components.tsx
 #: src/features/status/Incidents.tsx
@@ -21201,11 +20810,6 @@ msgstr "Tunjukkan pratonton balasan baharu"
 msgid "Show activity"
 msgstr "Tunjukkan aktiviti"
 
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show all"
-msgstr "Tunjukkan semua"
-
 #: src/features/contact/ContactPage.tsx
 msgid "Show all conversations"
 msgstr "Tunjukkan semua perbualan"
@@ -21219,12 +20823,10 @@ msgid "Show all products, not only {name}"
 msgstr "Tunjuk semua produk, bukan hanya {name}"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a chart"
 msgstr "Tunjuk sebagai carta"
 
 #: src/components/ChartBlock.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Show as a table"
 msgstr "Tunjuk sebagai jadual"
 
@@ -21235,11 +20837,6 @@ msgstr "Tunjuk sebagai dihantar"
 #: src/features/status/StatusSettings.tsx
 msgid "Show feed, badge and embed"
 msgstr "Tunjukkan suapan, lencana dan benaman"
-
-#: src/features/reports/ratings/Comments.tsx
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Show fewer"
-msgstr "Tunjukkan lebih sedikit"
 
 #: src/features/settings/products/ChannelPage.tsx
 msgid "Show me"
@@ -21301,10 +20898,6 @@ msgstr "Tunjukkan masa tindak balas"
 #: src/features/reports/ReportFilters.tsx
 msgid "Show the days"
 msgstr "Tunjuk hari"
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "Show the last 30 days"
-msgstr "Tunjukkan 30 hari lepas"
 
 #: src/features/status/StatusSettings.tsx
 msgid "Show the name next to the logo"
@@ -21826,14 +21419,6 @@ msgstr "SLA"
 #: src/features/reports/targets/targets.ts
 msgid "SLA met"
 msgstr "SLA dipenuhi"
-
-#: src/features/reports/team/columns.tsx
-msgid "SLA met / breached"
-msgstr "SLA dipenuhi / dilanggar"
-
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "SLA policy"
-msgstr "Dasar SLA"
 
 #: src/features/conversation/details/Sla.tsx
 #: src/features/conversation/useActions.ts
@@ -22443,15 +22028,6 @@ msgstr "Langkah {n} daripada {0}"
 msgid "Steps"
 msgstr "Langkah"
 
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late"
-msgstr "Masih lewat"
-
-#. placeholder {0}: number.format(late)
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "Still late {0}"
-msgstr "Masih lewat {0}"
-
 #: src/features/broadcasts/TriggeredPage.tsx
 #: src/features/migrations/UploadProgress.tsx
 msgid "Stop"
@@ -22475,6 +22051,7 @@ msgstr "dihentikan"
 
 #: src/features/broadcasts/state.ts
 #: src/features/broadcasts/TriggeredListPage.tsx
+#: src/features/settings/ai/reasons.ts
 #: src/lib/useSla.ts
 msgid "Stopped"
 msgstr "Dihentikan"
@@ -22797,13 +22374,10 @@ msgid "Taking the recipients: {prepared} so far"
 msgstr "Mengambil penerima: {prepared} setakat ini"
 
 #: src/features/migrations/FrameSide.tsx
-#: src/features/reports/sla/SlaReport.tsx
 msgid "Target"
 msgstr "Sasaran"
 
-#: src/features/reports/ratings/RatingsDaily.tsx
 #: src/features/reports/SupportOverview.tsx
-#: src/features/reports/team/TeamScatter.tsx
 msgid "Target {goalText}"
 msgstr "Sasaran {goalText}"
 
@@ -22848,23 +22422,10 @@ msgid "Target list"
 msgstr "Senarai sasaran"
 
 #: src/features/overview/Trend.tsx
-#: src/features/reports/sla/SlaReport.tsx
 #: src/features/reports/targets/TargetsCard.tsx
 #: src/features/settings/inbox/PolicyCards.tsx
 msgid "Targets"
 msgstr "Sasaran"
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets come from the SLA policies in settings. Try a longer period or other filters."
-msgstr "Sasaran datang daripada dasar SLA dalam tetapan. Cuba tempoh yang lebih panjang atau penapis lain."
-
-#: src/features/reports/sla/SlaAside.tsx
-msgid "Targets count in the inbox’s working hours. The clock stops while a conversation is pending or snoozed and goes on with the time that was left when it opens again."
-msgstr "Sasaran dikira dalam waktu bekerja peti masuk. Jam berhenti semasa perbualan belum selesai atau ditangguhkan dan diteruskan dengan masa yang tinggal apabila ia dibuka semula."
-
-#: src/features/reports/sla/SlaReport.tsx
-msgid "Targets met on time"
-msgstr "Sasaran dipenuhi tepat pada masanya"
 
 #: src/features/reports/targets/TargetsDialog.tsx
 msgid "Targets saved"
@@ -22890,8 +22451,6 @@ msgstr "Semakan TCP"
 #: src/features/overview/Team.tsx
 #: src/features/product/ProductTeam.tsx
 #: src/features/reports/ReportFilters.tsx
-#: src/features/reports/sla/SlaWhere.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/IssueTrackersPage.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/rules/ActionRow.tsx
@@ -22956,7 +22515,6 @@ msgid "Team panel"
 msgstr "Panel pasukan"
 
 #: src/app/places.ts
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/reports/ReportNav.tsx
 #: src/features/reports/SupportPage.tsx
 msgid "Team performance"
@@ -22971,7 +22529,6 @@ msgid "Teammates · open conversations"
 msgstr "Rakan sepasukan · perbualan terbuka"
 
 #: src/features/conversation/header/AssignList.tsx
-#: src/features/reports/team/TeamTable.tsx
 #: src/features/settings/connections/WebhookEvents.tsx
 #: src/features/settings/pages.ts
 #: src/features/settings/team/MemberPage.tsx
@@ -23170,6 +22727,11 @@ msgstr "Ejen kemudian menjawab pelanggan sendiri, tanpa ahli membaca teksnya dah
 msgid "The agent was turned off."
 msgstr "Ejen telah dimatikan."
 
+#: src/features/settings/connections/apiText.ts
+#: src/features/settings/rules/text.ts
+msgid "The AI agent handed a conversation over to the team"
+msgstr "Ejen AI menyerahkan perbualan kepada pasukan"
+
 #: src/features/settings/ai/Connected.tsx
 msgid "The AI agent has stopped until {day}. Raise the budget to let it go on at once."
 msgstr "Ejen AI berhenti sehingga {day}. Naikkan bajet supaya ia terus berjalan serta-merta."
@@ -23193,6 +22755,7 @@ msgstr "Ejen AI berhenti. Gantikan kunci, atau uji sekali lagi jika anda telah m
 
 #: src/features/conversation/ai/AiBar.tsx
 #: src/features/inbox/ConversationRow.tsx
+#: src/features/settings/ai/reasons.ts
 msgid "The AI agent is answering"
 msgstr "Ejen AI sedang menjawab"
 
@@ -23785,10 +23348,6 @@ msgstr "Fail mesej yang dimajukan melebihi 20 MiB jika digabungkan. Majukan tanp
 msgid "The first answer starts with this sentence. When the agent is unsure or the customer asks for a person, it hands the conversation over and the team is notified."
 msgstr "Jawapan pertama bermula dengan ayat ini. Apabila ejen tidak pasti atau pelanggan meminta seseorang, ejen menyerahkan perbualan dan pasukan dimaklumkan."
 
-#: src/features/reports/sla/SlaAside.tsx
-msgid "The first enabled policy that matches a conversation applies; a target that was met or breached does not change afterwards."
-msgstr "Dasar pertama yang dihidupkan dan sepadan dengan perbualan digunakan; sasaran yang dipenuhi atau dilanggar tidak berubah selepas itu."
-
 #: src/features/broadcasts/MailPreview.tsx
 msgid "The first line of the mail shows here when there is no preview text."
 msgstr "Baris pertama mel ditunjukkan di sini apabila tiada teks pratonton."
@@ -24119,16 +23678,11 @@ msgstr "Penyelenggaraan selesai. Semuanya berfungsi seperti sebelum ini."
 msgid "The mbox file is compressed inside the zip. Unzip the Takeout archive and upload the .mbox file."
 msgstr "Fail mbox dimampatkan dalam zip. Nyahzip arkib Takeout dan muat naik fail .mbox."
 
-#: src/features/reports/team/TeamReport.tsx
-msgid "The median first reply was <0>{median}</0>, against a target of {target}."
-msgstr "Median balasan pertama ialah <0>{median}</0>, berbanding sasaran {target}."
-
 #: src/features/reports/summary/Tiles.tsx
 msgid "The median first reply was <0>{median}</0>; before it was {old}."
 msgstr "Median balasan pertama ialah <0>{median}</0>; sebelum ini {old}."
 
 #: src/features/reports/summary/Tiles.tsx
-#: src/features/reports/team/TeamReport.tsx
 msgid "The median first reply was <0>{median}</0>."
 msgstr "Median balasan pertama ialah <0>{median}</0>."
 
@@ -24175,14 +23729,6 @@ msgstr "Nama dan warna datang daripada langkah produk. Dalam mod langsung, ahli 
 #: src/features/settings/inbox/LabelsPage.tsx
 msgid "The new name shows at once on every conversation and rule that uses the label."
 msgstr "Nama baharu dipaparkan serta-merta pada setiap perbualan dan peraturan yang menggunakan label."
-
-#: src/features/reports/sla/SlaConversations.tsx
-msgid "The newest and those still running late are on top."
-msgstr "Yang terbaharu dan yang masih lewat di atas."
-
-#: src/features/reports/ratings/Comments.tsx
-msgid "The newest on top."
-msgstr "Yang terbaharu di atas."
 
 #: src/lib/errors.ts
 msgid "The number of conversations changed since you looked. Check it and confirm again."
@@ -24653,10 +24199,6 @@ msgstr "Persediaan diterangkan dalam dokumentasi {name} sendiri."
 #: src/features/auth/FocusField.tsx
 msgid "The setup steps and the sidebar follow it. You can change it later in Settings › General."
 msgstr "Langkah persediaan dan bar sisi mengikutinya. Anda boleh mengubahnya kemudian dalam Tetapan › Umum."
-
-#: src/features/reports/ratings/Satisfaction.tsx
-msgid "The share is good ratings out of all ratings."
-msgstr "Bahagian ialah penilaian baik daripada semua penilaian."
 
 #: src/features/settings/products/GeneralCards.tsx
 msgid "The short name shows in addresses and the chat window; at most 64 characters."
@@ -25674,10 +25216,6 @@ msgstr "Halaman ini tidak dapat dimuatkan"
 #: src/features/status/IncidentForm.tsx
 msgid "This page is not public yet, so visitors see nothing until you publish the page."
 msgstr "Halaman ini belum awam, jadi pelawat tidak nampak apa-apa sehingga anda menerbitkan halaman."
-
-#: src/features/reports/sla/SlaDaily.tsx
-msgid "This period"
-msgstr "Tempoh ini"
 
 #: src/features/contact/EditPersonDialog.tsx
 msgid "This person also writes to an inbox you cannot access. Ask an admin to change their e-mail addresses."
@@ -27196,7 +26734,6 @@ msgstr "Melawat {product} · {pages} halaman"
 msgid "Visited your site · {pages} pages"
 msgstr "Melawat tapak anda · {pages} halaman"
 
-#: src/features/reports/ratings/Comments.tsx
 #: src/lib/source.ts
 msgid "Visitor"
 msgstr "Pelawat"
@@ -27694,10 +27231,6 @@ msgstr "Apa yang berpindah ke mana"
 msgid "What people can pick when they send feedback from your apps and pages"
 msgstr "Pilihan yang boleh dibuat orang apabila menghantar maklum balas daripada apl dan halaman anda"
 
-#: src/features/reports/ratings/Comments.tsx
-msgid "What people wrote"
-msgstr "Apa yang orang tulis"
-
 #: src/features/settings/you/FollowCard.tsx
 msgid "What reaches you from them is set under “{label}”."
 msgstr "Perkara yang sampai kepada anda ditetapkan di bawah “{label}”."
@@ -27730,7 +27263,6 @@ msgstr "What starts it, why people get it, its lists, its sender and its name st
 msgid "What the customer receives"
 msgstr "Apa yang diterima pelanggan"
 
-#: src/features/reports/ratings/RatingsAside.tsx
 #: src/features/settings/you/SignaturePage.tsx
 msgid "What the customer sees"
 msgstr "Apa yang dilihat pelanggan"
@@ -27798,10 +27330,6 @@ msgstr "Apabila perbualan berubah, peraturan melabel, menugaskan, membalas, mena
 #: src/features/notifications/NotificationsPage.tsx
 msgid "When a conversation is assigned to you, someone mentions you or something needs you, it shows up here."
 msgstr "Apabila perbualan ditugaskan kepada anda, seseorang menyebut anda atau sesuatu memerlukan anda, ia muncul di sini."
-
-#: src/features/reports/ratings/RatingsAside.tsx
-msgid "When a conversation is closed the customer gives a thumb up or down and can write a comment. E-mail customers get a short e-mail with two links."
-msgstr "Apabila perbualan ditutup, pelanggan memberi ibu jari ke atas atau ke bawah dan boleh menulis komen. Pelanggan e-mel mendapat e-mel ringkas dengan dua pautan."
 
 #: src/features/settings/slack/SlackInboxes.tsx
 msgid "When a conversation misses a reply time target: which one, how late and who has it."
@@ -28015,10 +27543,6 @@ msgstr "Where new issues go when nobody picks a team, as a team key such as ENG.
 msgid "Where should customers write to {name}?"
 msgstr "Di mana pelanggan patut menulis kepada {name}?"
 
-#: src/features/reports/sla/SlaWhere.tsx
-msgid "Where targets were breached"
-msgstr "Tempat sasaran dilanggar"
-
 #: src/features/settings/inbox/FieldEditor.tsx
 msgid "Where the API stores the value. Lowercase letters, digits and underscores."
 msgstr "Tempat API menyimpan nilai. Huruf kecil, digit dan garis bawah."
@@ -28148,10 +27672,6 @@ msgstr "Siapa yang menghantar, dan tentang apa?"
 #: src/features/broadcasts/signoff/RequestFields.tsx
 msgid "Who should approve it"
 msgstr "Siapa yang patut meluluskan"
-
-#: src/features/reports/team/TeamReport.tsx
-msgid "Whole team"
-msgstr "Seluruh pasukan"
 
 #: src/features/broadcasts/sending/Blocked.tsx
 msgid "Why"
