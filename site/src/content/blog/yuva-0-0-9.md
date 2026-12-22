@@ -3,6 +3,7 @@ title: "Yuva 0.0.9: analytics without cookies, newsletters, and moving in"
 description: "Since the first post Yuva has learned to count visits without cookies, send newsletters to consenting lists, and bring your old mail and help-desk history over."
 date: 2026-10-13
 author: productdevbook
+topic: release
 ---
 
 Since [the first post](/blog/introducing-yuva/), we have shipped [version 0.0.9](https://github.com/productdevbook/yuva/releases/tag/v0.0.9). The inbox is still the centre of Yuva, but the same workspace now does three more things that small teams usually buy separately: it counts the visitors of your websites, it sends your newsletters, and it brings your existing mail and support history over so you do not start from an empty room.

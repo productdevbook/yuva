@@ -3,6 +3,7 @@ title: "Introducing Yuva: one inbox for every product you run"
 description: "Why we built an open-source home for support e-mail, live chat and in-app conversations, what is in the first releases, and how to try it."
 date: 2026-10-08
 author: productdevbook
+topic: intro
 ---
 
 Small teams rarely run just one product. There is an app, its website, a side project and the tool that pays the bills, and each one collects messages from its users somewhere else. Support mail is forwarded into someone's personal mailbox, one site has a chat widget on a per-seat plan, and feedback from the mobile apps goes to a third-party SDK or nowhere at all.

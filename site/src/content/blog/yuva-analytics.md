@@ -3,6 +3,7 @@ title: "Yuva Analytics: one set of numbers for your website and your apps"
 description: "Yuva Analytics counts websites, iOS and Android apps and backend events without cookies. Use it on its own, or link it to the inbox and see which pages leave people with questions. A walk through one small product, and a few others."
 date: 2026-10-18
 author: productdevbook
+topic: analytics
 ---
 
 Most teams we talk to are looking for analytics right now. Some want to leave a tool that needs a cookie banner. Some found that their website numbers and their app numbers live in two products that never agree. And some simply want to know why the same questions keep landing in their support inbox.

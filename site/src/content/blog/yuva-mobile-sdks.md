@@ -3,6 +3,7 @@ title: "Support inside your app: Yuva's iOS and Android screens, redesigned"
 description: "The Swift and Kotlin libraries now look like a messaging app on each platform: SwiftUI in the style of Messages on iOS, Material 3 Expressive on Android. Feedback shows where it stands, and a host app can show messages and feedback in two places."
 date: 2026-10-18
 author: productdevbook
+topic: mobile
 ---
 
 Most people who write to a product's team do it from the product. On a phone that means the app, so Yuva ships native libraries for both platforms: [YuvaKit](/docs/mobile/#2-ios) for iOS in SwiftUI and the [Kotlin library](/docs/mobile/#3-android) for Android in Jetpack Compose. Each has a headless client you can drive from your own UI and ready screens on top of it.

@@ -3,6 +3,7 @@ title: "Yuva 0.1.0: teams, reports, single sign-on and five more help desks"
 description: "Yuva 0.1.0 adds teams with assignment and response-time targets, Reports, Slack and issue-tracker links, push sent by Yuva, single sign-on for members and history imports from five more help desks. It also changes four things you must handle when you upgrade."
 date: 2026-10-24
 author: productdevbook
+topic: release
 ---
 
 Yuva is an open-source inbox for every product you run. E-mail, live chat on a website and in-app conversations from iOS and Android land in one place, next to feedback, a help center, roadmap and status pages, newsletters and cookieless analytics. You can use our hosted service or run the same code yourself with Postgres and one container. After the [mobile screens](/blog/yuva-mobile-sdks/) and more than thirty small releases, [0.1.0](https://github.com/productdevbook/yuva/releases/tag/v0.1.0) is the first one we number as a milestone.
