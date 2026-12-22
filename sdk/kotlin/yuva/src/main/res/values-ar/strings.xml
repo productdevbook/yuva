@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">إزالة %1$s</string>
     <string name="yuva_attachment_too_many">يمكنك إرفاق ما يصل إلى %1$d ملفات.</string>
     <string name="yuva_feedback_attachment">مرفق</string>
+    <string name="yuva_help_title">مركز المساعدة</string>
+    <string name="yuva_help_search">ابحث في المساعدة</string>
+    <string name="yuva_help_popular">مقالات شائعة</string>
+    <string name="yuva_help_message_us">راسلنا</string>
+    <string name="yuva_help_still_stuck">لا تزال بحاجة إلى مساعدة؟</string>
+    <string name="yuva_help_no_results">لم يتم العثور على مقالات.</string>
+    <string name="yuva_help_helpful">هل كان هذا مفيدًا؟</string>
+    <string name="yuva_help_yes">نعم</string>
+    <string name="yuva_help_no">لا</string>
+    <string name="yuva_help_thanks">شكرًا على ملاحظاتك</string>
+    <string name="yuva_help_related">مقالات ذات صلة</string>
+    <string name="yuva_help_loading">جارٍ التحميل…</string>
+    <string name="yuva_help_failed">تعذّر التحميل. حاول مرة أخرى.</string>
+    <string name="yuva_help_gone">هذه المقالة لم تعد متاحة.</string>
 </resources>

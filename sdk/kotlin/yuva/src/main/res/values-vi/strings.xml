@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Xóa %1$s</string>
     <string name="yuva_attachment_too_many">Bạn có thể đính kèm tối đa %1$d tệp.</string>
     <string name="yuva_feedback_attachment">Tệp đính kèm</string>
+    <string name="yuva_help_title">Trung tâm trợ giúp</string>
+    <string name="yuva_help_search">Tìm trợ giúp</string>
+    <string name="yuva_help_popular">Bài viết phổ biến</string>
+    <string name="yuva_help_message_us">Nhắn tin cho chúng tôi</string>
+    <string name="yuva_help_still_stuck">Vẫn chưa giải quyết được?</string>
+    <string name="yuva_help_no_results">Không tìm thấy bài viết nào.</string>
+    <string name="yuva_help_helpful">Bài viết này có hữu ích không?</string>
+    <string name="yuva_help_yes">Có</string>
+    <string name="yuva_help_no">Không</string>
+    <string name="yuva_help_thanks">Cảm ơn phản hồi của bạn</string>
+    <string name="yuva_help_related">Bài viết liên quan</string>
+    <string name="yuva_help_loading">Đang tải…</string>
+    <string name="yuva_help_failed">Không thể tải. Hãy thử lại.</string>
+    <string name="yuva_help_gone">Bài viết này không còn khả dụng.</string>
 </resources>

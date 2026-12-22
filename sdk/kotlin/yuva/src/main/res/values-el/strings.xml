@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Αφαίρεση %1$s</string>
     <string name="yuva_attachment_too_many">Μπορείτε να επισυνάψετε έως %1$d αρχεία.</string>
     <string name="yuva_feedback_attachment">Συνημμένο</string>
+    <string name="yuva_help_title">Κέντρο βοήθειας</string>
+    <string name="yuva_help_search">Αναζήτηση βοήθειας</string>
+    <string name="yuva_help_popular">Δημοφιλή άρθρα</string>
+    <string name="yuva_help_message_us">Στείλτε μας μήνυμα</string>
+    <string name="yuva_help_still_stuck">Χρειάζεστε ακόμα βοήθεια;</string>
+    <string name="yuva_help_no_results">Δεν βρέθηκαν άρθρα.</string>
+    <string name="yuva_help_helpful">Ήταν χρήσιμο;</string>
+    <string name="yuva_help_yes">Ναι</string>
+    <string name="yuva_help_no">Όχι</string>
+    <string name="yuva_help_thanks">Ευχαριστούμε για τα σχόλιά σας</string>
+    <string name="yuva_help_related">Σχετικά άρθρα</string>
+    <string name="yuva_help_loading">Φόρτωση…</string>
+    <string name="yuva_help_failed">Δεν ήταν δυνατή η φόρτωση. Δοκιμάστε ξανά.</string>
+    <string name="yuva_help_gone">Αυτό το άρθρο δεν είναι πλέον διαθέσιμο.</string>
 </resources>

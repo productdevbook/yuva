@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s తొలగించండి</string>
     <string name="yuva_attachment_too_many">మీరు గరిష్ఠంగా %1$d ఫైళ్లను జోడించవచ్చు.</string>
     <string name="yuva_feedback_attachment">జోడింపు</string>
+    <string name="yuva_help_title">సహాయ కేంద్రం</string>
+    <string name="yuva_help_search">సహాయం కోసం వెతకండి</string>
+    <string name="yuva_help_popular">ప్రసిద్ధ కథనాలు</string>
+    <string name="yuva_help_message_us">మాకు సందేశం పంపండి</string>
+    <string name="yuva_help_still_stuck">ఇంకా ఇబ్బందిగా ఉందా?</string>
+    <string name="yuva_help_no_results">కథనాలు ఏవీ దొరకలేదు.</string>
+    <string name="yuva_help_helpful">ఇది ఉపయోగకరంగా ఉందా?</string>
+    <string name="yuva_help_yes">అవును</string>
+    <string name="yuva_help_no">లేదు</string>
+    <string name="yuva_help_thanks">మీ అభిప్రాయానికి ధన్యవాదాలు</string>
+    <string name="yuva_help_related">సంబంధిత కథనాలు</string>
+    <string name="yuva_help_loading">లోడ్ అవుతోంది…</string>
+    <string name="yuva_help_failed">లోడ్ చేయలేకపోయాం. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="yuva_help_gone">ఈ కథనం ఇకపై అందుబాటులో లేదు.</string>
 </resources>

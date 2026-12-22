@@ -220,6 +220,7 @@ data class YuvaInbox(
     val status: YuvaInboxStatus? = null,
     @Serializable(LossyAttachmentLimitsSerializer::class) val attachments: YuvaAttachmentLimits? = null,
     @Serializable(LossyAppUpdateSerializer::class) val appUpdate: YuvaAppUpdate? = null,
+    @Serializable(LossyInboxHelpSerializer::class) val help: YuvaInboxHelp? = null,
     @SerialName("feedback_categories") internal val feedbackCategoryNames: List<String> = emptyList(),
     val feedbackCategoryItems: List<YuvaFeedbackCategoryItem> = emptyList(),
     val askForRating: Boolean = false,
@@ -363,6 +364,7 @@ data class YuvaMessage(
     val html: String? = null,
     val clientId: String? = null,
     val attachments: List<YuvaAttachment> = emptyList(),
+    @Serializable(LossyCardsSerializer::class) val cards: List<YuvaMessageCard> = emptyList(),
     val redacted: Boolean = false,
     @Serializable(InstantSerializer::class) val createdAt: Instant,
 )

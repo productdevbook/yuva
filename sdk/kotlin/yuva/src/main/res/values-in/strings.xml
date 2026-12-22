@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Hapus %1$s</string>
     <string name="yuva_attachment_too_many">Anda dapat melampirkan hingga %1$d file.</string>
     <string name="yuva_feedback_attachment">Lampiran</string>
+    <string name="yuva_help_title">Pusat bantuan</string>
+    <string name="yuva_help_search">Cari bantuan</string>
+    <string name="yuva_help_popular">Artikel populer</string>
+    <string name="yuva_help_message_us">Kirim pesan kepada kami</string>
+    <string name="yuva_help_still_stuck">Masih kesulitan?</string>
+    <string name="yuva_help_no_results">Artikel tidak ditemukan.</string>
+    <string name="yuva_help_helpful">Apakah ini membantu?</string>
+    <string name="yuva_help_yes">Ya</string>
+    <string name="yuva_help_no">Tidak</string>
+    <string name="yuva_help_thanks">Terima kasih atas masukan Anda</string>
+    <string name="yuva_help_related">Artikel terkait</string>
+    <string name="yuva_help_loading">Memuat…</string>
+    <string name="yuva_help_failed">Tidak dapat dimuat. Coba lagi.</string>
+    <string name="yuva_help_gone">Artikel ini sudah tidak tersedia.</string>
 </resources>

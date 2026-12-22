@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s kaldır</string>
     <string name="yuva_attachment_too_many">En fazla %1$d dosya ekleyebilirsiniz.</string>
     <string name="yuva_feedback_attachment">Ek</string>
+    <string name="yuva_help_title">Yardım merkezi</string>
+    <string name="yuva_help_search">Yardım ara</string>
+    <string name="yuva_help_popular">Popüler makaleler</string>
+    <string name="yuva_help_message_us">Bize yazın</string>
+    <string name="yuva_help_still_stuck">Hâlâ çözemediniz mi?</string>
+    <string name="yuva_help_no_results">Makale bulunamadı.</string>
+    <string name="yuva_help_helpful">Bu yararlı oldu mu?</string>
+    <string name="yuva_help_yes">Evet</string>
+    <string name="yuva_help_no">Hayır</string>
+    <string name="yuva_help_thanks">Geri bildiriminiz için teşekkürler</string>
+    <string name="yuva_help_related">İlgili makaleler</string>
+    <string name="yuva_help_loading">Yükleniyor…</string>
+    <string name="yuva_help_failed">Yüklenemedi. Tekrar deneyin.</string>
+    <string name="yuva_help_gone">Bu makale artık mevcut değil.</string>
 </resources>

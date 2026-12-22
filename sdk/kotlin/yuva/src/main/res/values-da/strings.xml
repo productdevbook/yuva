@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Fjern %1$s</string>
     <string name="yuva_attachment_too_many">Du kan vedhæfte op til %1$d filer.</string>
     <string name="yuva_feedback_attachment">Vedhæftet fil</string>
+    <string name="yuva_help_title">Hjælpecenter</string>
+    <string name="yuva_help_search">Søg efter hjælp</string>
+    <string name="yuva_help_popular">Populære artikler</string>
+    <string name="yuva_help_message_us">Skriv til os</string>
+    <string name="yuva_help_still_stuck">Har du stadig brug for hjælp?</string>
+    <string name="yuva_help_no_results">Ingen artikler fundet.</string>
+    <string name="yuva_help_helpful">Var dette nyttigt?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nej</string>
+    <string name="yuva_help_thanks">Tak for din feedback</string>
+    <string name="yuva_help_related">Relaterede artikler</string>
+    <string name="yuva_help_loading">Indlæser…</string>
+    <string name="yuva_help_failed">Kunne ikke indlæses. Prøv igen.</string>
+    <string name="yuva_help_gone">Denne artikel er ikke længere tilgængelig.</string>
 </resources>

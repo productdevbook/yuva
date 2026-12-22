@@ -182,7 +182,7 @@ Gut zu wissen:
 |---|---|
 | `YuvaConversationsView` | Die Unterhaltungen des Nutzers; öffnet und beginnt Verläufe. |
 | `YuvaThreadView` (iOS) | Einen Verlauf. |
-| `YuvaHelpView` (iOS) | Das [Hilfecenter](help-center.md) des Posteingangs: Suche, Sammlungen und Artikel. Öffnet mit `article` (der ID) einen Artikel oder mit `query` eine Suche. Braucht keinen angemeldeten Nutzer. |
+| `YuvaHelpView` | Das [Hilfecenter](help-center.md) des Posteingangs: Suche, Sammlungen und Artikel. Öffnet mit `article` (der ID) einen Artikel oder mit `query` eine Suche. Braucht keinen angemeldeten Nutzer. Unter Android fügt `onClose` eine Schaltfläche zum Schließen hinzu. |
 | `YuvaFeedbackView` | Feedback mit Kategorie, optionalen Screenshots oder Dateien und Gerätedaten. Nimmt `screen` und `onDone`. |
 
 Geschlossene Unterhaltungen zeigen eine Bewertungskarte, wenn der Posteingang um Bewertungen bittet.
@@ -208,7 +208,7 @@ auch per E-Mail. Die Karte zeigt danach, ob der Link gesendet, nicht zustellbar 
 Nutzer die Adresse ändern oder den Link erneut senden. Nutzer mit Identitätstoken werden nie gefragt: Geben Sie
 deren `email` im [Token](identity.md) mit.
 
-Unter iOS zeigt `YuvaConversationsView` über den Unterhaltungen eine Zeile „Hilfecenter“, wenn der Posteingang ein
+`YuvaConversationsView` zeigt über den Unterhaltungen eine Zeile „Hilfecenter“, wenn der Posteingang ein
 veröffentlichtes [Hilfecenter](help-center.md) hat und kein `section` gesetzt ist. Nutzer suchen und lesen Artikel
 in der Sprache ihres Geräts, oder in der des Centers, wenn es diese nicht anbietet, und geben an, ob ein Artikel
 hilfreich war. Die Schaltfläche zum Schreiben unter einem Artikel beginnt eine Unterhaltung, die Ihrem Team zeigt,
@@ -278,16 +278,16 @@ Enthält Ihr Identitäts-Token `name`, ergänzen Sie **Name** im Manifest und in
 | `sendsClientInfo` | Standard `true`: App-Version und Build, Betriebssystem, Gerät, Sprachen und Zeitzone gehen mit der Sitzung und jeder Nachricht als [App- und Geräteangaben](headless.md) mit; Ihr Team sieht sie an Konversation und Kontakt. `false` sendet nichts. |
 | `start()`, `identify()`, `signOut()` | Sitzung. |
 | `conversations()`, `messages(...)` | Lesen, seitenweise. |
-| `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. Unter iOS nimmt `startConversation` auch `helpArticleId`, den Artikel, von dem der Nutzer kommt. |
+| `startConversation(...)`, `sendMessage(...)` | Schreiben, mit optionalen Anhängen. `startConversation` nimmt auch `helpArticleId`, den Artikel, von dem der Nutzer kommt. |
 | `outbox` | Nachrichten, die offline nicht verloren gehen, für eigene Ansichten; `startConversation` und `sendMessage` werfen stattdessen einen Fehler. `send(conversationId:body:attachments:)` speichert und sendet, `pending(conversationId:)` listet noch nicht Gesendetes mit `state` (`sending`, `queued`, `failed`) und `error`, `retry(clientId:)` und `discard(clientId:)` gelten für eine Nachricht, `draft(conversationId:)` und `setDraft(conversationId:text:)` bewahren nicht gesendeten Text 30 Tage auf. Ohne `conversationId` ist die Unterhaltung gemeint, die mit der ersten Nachricht beginnt. `YuvaEvent.outboxChanged(conversationId)` (Kotlin `YuvaEvent.OutboxChanged`) meldet, wann Sie neu lesen sollten. Über 50 Nachrichten oder 100 MiB wirft `send` `outbox_full`. |
 | `upload(contentsOf: url)` (Android `upload(uri)`) | Erstellt einen Anhang (`YuvaUpload`) aus einer vom Nutzer gewählten Datei. Prüft zuerst Typ und Größe und wirft, ohne sie zu laden, den Serverfehler `413 attachment_too_large` oder `415 attachment_type_not_allowed`. |
 | `sendFeedback(YuvaFeedback(...))` | Feedback. |
 | `rate(conversationId, rating, comment)` | Wenn `canRate` true ist. |
 | `setContactEmail(email)` | Hinterlässt eine Adresse für Antworten und verschickt den Bestätigungslink, für eigene Ansichten: Fragen Sie, wenn `YuvaInbox.askEmailOffline` true ist. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) sagt, wie es um den Link steht, und `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) meldet Änderungen. Fehler: `400` bei ungültiger Adresse, `403`, wenn der Kanal nicht fragt, `429` bei zu vielen Versuchen. |
-| `publicInbox()` (iOS) | Die Einstellungen des Posteingangs ohne Sitzung; `help` ist gesetzt, wenn er ein veröffentlichtes Hilfecenter hat. |
-| `help()`, `searchHelp(query:)`, `helpCollection(id:)`, `helpArticle(id:)` (iOS) | Lesen das Hilfecenter ohne Sitzung, für eigene Ansichten. Ohne `locale` gilt die Sprache des Geräts. Übergeben Sie `searchHelp` `final: true`, sobald der Nutzer fertig getippt hat, damit die Suche im Bericht zählt. Ohne veröffentlichtes Center werfen sie `help_off`. |
-| `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` (iOS) | Senden Ja oder Nein, bei einer Änderung mit der früheren Antwort als `previous`, und den Treffer, den ein Nutzer geöffnet hat. Übergeben Sie das `locale` des Artikels. |
-| `YuvaMessage.cards` (iOS) | Die mit einer Nachricht gesendeten Artikel: `title`, `excerpt`, `url` und `articleId`. |
+| `publicInbox()` | Die Einstellungen des Posteingangs ohne Sitzung; `help` ist gesetzt, wenn er ein veröffentlichtes Hilfecenter hat. |
+| `help()`, `searchHelp(query:)`, `helpCollection(id:)`, `helpArticle(id:)` | Lesen das Hilfecenter ohne Sitzung, für eigene Ansichten. Ohne `locale` gilt die Sprache des Geräts. Übergeben Sie `searchHelp` `final: true`, sobald der Nutzer fertig getippt hat, damit die Suche im Bericht zählt. Ohne veröffentlichtes Center werfen sie `help_off`. |
+| `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` | Senden Ja oder Nein, bei einer Änderung mit der früheren Antwort als `previous`, und den Treffer, den ein Nutzer geöffnet hat. Übergeben Sie das `locale` des Artikels. |
+| `YuvaMessage.cards` | Die mit einer Nachricht gesendeten Artikel: `title`, `excerpt`, `url` und `articleId`. |
 | `events()` | Live-Updates (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Newsletter-Abonnements des angemeldeten Nutzers. |
 

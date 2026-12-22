@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Elimină %1$s</string>
     <string name="yuva_attachment_too_many">Poți atașa cel mult %1$d fișiere.</string>
     <string name="yuva_feedback_attachment">Atașament</string>
+    <string name="yuva_help_title">Centru de ajutor</string>
+    <string name="yuva_help_search">Caută ajutor</string>
+    <string name="yuva_help_popular">Articole populare</string>
+    <string name="yuva_help_message_us">Scrie-ne</string>
+    <string name="yuva_help_still_stuck">Încă ai probleme?</string>
+    <string name="yuva_help_no_results">Nu s-a găsit niciun articol.</string>
+    <string name="yuva_help_helpful">A fost de ajutor?</string>
+    <string name="yuva_help_yes">Da</string>
+    <string name="yuva_help_no">Nu</string>
+    <string name="yuva_help_thanks">Mulțumim pentru feedback</string>
+    <string name="yuva_help_related">Articole conexe</string>
+    <string name="yuva_help_loading">Se încarcă…</string>
+    <string name="yuva_help_failed">Nu s-a putut încărca. Încearcă din nou.</string>
+    <string name="yuva_help_gone">Acest articol nu mai este disponibil.</string>
 </resources>

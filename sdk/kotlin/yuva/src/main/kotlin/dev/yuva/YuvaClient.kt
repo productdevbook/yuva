@@ -9,6 +9,7 @@ import java.io.IOException
 import java.time.Instant
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
@@ -106,9 +107,7 @@ class YuvaClient internal constructor(
     private val pushLock = Any()
 
     val updates: YuvaUpdates = YuvaUpdates(context, scope, clock) {
-        decode<ChannelSettings>(
-            send("GET", "client/v1/channels/${configuration.channelKey}", emptyList(), null, null),
-        ).appUpdate
+        decode<ChannelSettings>(publicRequest("GET", "")).appUpdate
     }
 
     internal val outboxQueue = OutboxQueue(
@@ -127,6 +126,7 @@ class YuvaClient internal constructor(
     private val token: String? get() = access?.token
     @Volatile private var identityEnabled = true
     @Volatile private var lastEventId = 0L
+    private val helpRatings = ConcurrentHashMap<String, YuvaHelpRating>()
     @Volatile private var pushToken: String? = null
     @Volatile private var pushPaused = false
     @Volatile private var pushDirty = false
@@ -186,6 +186,7 @@ class YuvaClient internal constructor(
             sessionLanguage = null
             lastEventId = 0
             files.clear()
+            helpRatings.clear()
             outboxQueue.signedOut()
             store.save(StoredSession(pendingRevoke = pending))
             revoke(pending)
@@ -225,11 +226,16 @@ class YuvaClient internal constructor(
         body: String,
         subject: String? = null,
         attachments: List<YuvaUpload> = emptyList(),
+        helpArticleId: String? = null,
         clientId: String = UUID.randomUUID().toString(),
     ): YuvaConversationStarted = request(
         "POST",
         "client/v1/conversations",
-        body = Body(mapOf("body" to body, "client_id" to clientId, "subject" to subject), attachments, clientInfo = clientInfo()),
+        body = Body(
+            mapOf("body" to body, "client_id" to clientId, "subject" to subject, "help_article_id" to helpArticleId),
+            attachments,
+            clientInfo = clientInfo(),
+        ),
     )
 
     suspend fun sendMessage(
@@ -329,6 +335,58 @@ class YuvaClient internal constructor(
             Body(fields + ("allow_email" to feedback.allowEmail.toString()), feedback.screenshots)
         }
         return request("POST", "client/v1/feedback", body = body)
+    }
+
+    // Help center
+
+    suspend fun publicInbox(): YuvaInbox = decode(publicRequest("GET", ""))
+
+    suspend fun help(locale: String? = null): YuvaHelp = decode(publicRequest("GET", "/help", helpLocale(locale)))
+
+    suspend fun searchHelp(
+        query: String,
+        locale: String? = null,
+        limit: Int? = null,
+        final: Boolean = false,
+    ): YuvaHelpSearchResults {
+        val options = listOfNotNull(limit?.let { "limit" to it.toString() }, if (final) "final" to "true" else null)
+        return decode(publicRequest("GET", "/help/search", listOf("q" to query) + helpLocale(locale) + options))
+    }
+
+    suspend fun helpCollection(id: String, locale: String? = null): YuvaHelpCollectionDetail =
+        decode(publicRequest("GET", "/help/collections/$id", helpLocale(locale)))
+
+    suspend fun helpArticle(id: String, locale: String? = null): YuvaHelpArticle =
+        decode(publicRequest("GET", "/help/articles/$id", helpLocale(locale)))
+
+    suspend fun rateHelpArticle(
+        id: String,
+        rating: YuvaHelpRating,
+        previous: YuvaHelpRating? = null,
+        locale: String,
+        search: String? = null,
+    ) {
+        val fields = mapOf("rating" to rating.value, "previous" to previous?.value, "locale" to locale, "search" to search)
+        publicRequest("POST", "/help/articles/$id/reactions", body = Body(fields))
+    }
+
+    suspend fun helpSearchClicked(query: String, locale: String, articleId: String) {
+        val fields = mapOf("q" to query, "locale" to locale, "article_id" to articleId)
+        publicRequest("POST", "/help/searches/click", body = Body(fields))
+    }
+
+    private fun helpLocale(locale: String?) = listOf("locale" to (locale ?: Locale.getDefault().toLanguageTag()))
+
+    internal fun helpRating(article: YuvaHelpArticle): YuvaHelpRating? = helpRatings[ratingKey(article)]
+
+    internal fun keepHelpRating(rating: YuvaHelpRating, article: YuvaHelpArticle) {
+        helpRatings[ratingKey(article)] = rating
+    }
+
+    private fun ratingKey(article: YuvaHelpArticle) = article.id + " " + article.locale
+
+    internal suspend fun refreshAfterHelpWentOff() {
+        if (session != null) refetchInbox()
     }
 
     // Outbox
@@ -445,7 +503,10 @@ class YuvaClient internal constructor(
 
     private fun apply(info: YuvaSession, newToken: String, subject: String?, stored: StoredSession) {
         if (token != newToken) lastEventId = 0
-        if (stored.isAnotherUser(subject)) files.clear()
+        if (stored.isAnotherUser(subject)) {
+            files.clear()
+            helpRatings.clear()
+        }
         outboxQueue.adopt(subject)
         access = Access(newToken, subject)
         session = info
@@ -593,6 +654,13 @@ class YuvaClient internal constructor(
             send(method, path, query, body, renewed)
         }
     }
+
+    private suspend fun publicRequest(
+        method: String,
+        path: String,
+        query: List<Pair<String, String>> = emptyList(),
+        body: Body? = null,
+    ): ByteArray = send(method, "client/v1/channels/${configuration.channelKey}$path", query, body, null)
 
     private suspend fun send(
         method: String,

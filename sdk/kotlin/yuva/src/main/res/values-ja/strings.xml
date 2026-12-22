@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$sを削除</string>
     <string name="yuva_attachment_too_many">添付できるファイルは%1$d個までです。</string>
     <string name="yuva_feedback_attachment">添付ファイル</string>
+    <string name="yuva_help_title">ヘルプセンター</string>
+    <string name="yuva_help_search">ヘルプを検索</string>
+    <string name="yuva_help_popular">人気の記事</string>
+    <string name="yuva_help_message_us">メッセージを送る</string>
+    <string name="yuva_help_still_stuck">まだ解決しませんか？</string>
+    <string name="yuva_help_no_results">記事が見つかりませんでした。</string>
+    <string name="yuva_help_helpful">この記事は役に立ちましたか？</string>
+    <string name="yuva_help_yes">はい</string>
+    <string name="yuva_help_no">いいえ</string>
+    <string name="yuva_help_thanks">フィードバックありがとうございます</string>
+    <string name="yuva_help_related">関連記事</string>
+    <string name="yuva_help_loading">読み込み中…</string>
+    <string name="yuva_help_failed">読み込めませんでした。もう一度お試しください。</string>
+    <string name="yuva_help_gone">この記事は利用できなくなりました。</string>
 </resources>

@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Usuń %1$s</string>
     <string name="yuva_attachment_too_many">Możesz załączyć maksymalnie %1$d plików.</string>
     <string name="yuva_feedback_attachment">Załącznik</string>
+    <string name="yuva_help_title">Centrum pomocy</string>
+    <string name="yuva_help_search">Szukaj pomocy</string>
+    <string name="yuva_help_popular">Popularne artykuły</string>
+    <string name="yuva_help_message_us">Napisz do nas</string>
+    <string name="yuva_help_still_stuck">Nadal masz problem?</string>
+    <string name="yuva_help_no_results">Nie znaleziono artykułów.</string>
+    <string name="yuva_help_helpful">Czy to było pomocne?</string>
+    <string name="yuva_help_yes">Tak</string>
+    <string name="yuva_help_no">Nie</string>
+    <string name="yuva_help_thanks">Dziękujemy za opinię</string>
+    <string name="yuva_help_related">Powiązane artykuły</string>
+    <string name="yuva_help_loading">Ładowanie…</string>
+    <string name="yuva_help_failed">Nie udało się załadować. Spróbuj ponownie.</string>
+    <string name="yuva_help_gone">Ten artykuł nie jest już dostępny.</string>
 </resources>

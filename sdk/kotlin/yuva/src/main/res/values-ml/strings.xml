@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s നീക്കം ചെയ്യുക</string>
     <string name="yuva_attachment_too_many">നിങ്ങൾക്ക് പരമാവധി %1$d ഫയലുകൾ അറ്റാച്ച് ചെയ്യാം.</string>
     <string name="yuva_feedback_attachment">അറ്റാച്ച്മെന്റ്</string>
+    <string name="yuva_help_title">സഹായ കേന്ദ്രം</string>
+    <string name="yuva_help_search">സഹായം തിരയുക</string>
+    <string name="yuva_help_popular">ജനപ്രിയ ലേഖനങ്ങൾ</string>
+    <string name="yuva_help_message_us">ഞങ്ങൾക്ക് സന്ദേശം അയയ്ക്കൂ</string>
+    <string name="yuva_help_still_stuck">ഇനിയും പ്രശ്നമുണ്ടോ?</string>
+    <string name="yuva_help_no_results">ലേഖനങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</string>
+    <string name="yuva_help_helpful">ഇത് സഹായകമായിരുന്നോ?</string>
+    <string name="yuva_help_yes">അതെ</string>
+    <string name="yuva_help_no">ഇല്ല</string>
+    <string name="yuva_help_thanks">നിങ്ങളുടെ അഭിപ്രായത്തിന് നന്ദി</string>
+    <string name="yuva_help_related">ബന്ധപ്പെട്ട ലേഖനങ്ങൾ</string>
+    <string name="yuva_help_loading">ലോഡ് ചെയ്യുന്നു…</string>
+    <string name="yuva_help_failed">ലോഡ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="yuva_help_gone">ഈ ലേഖനം ഇപ്പോൾ ലഭ്യമല്ല.</string>
 </resources>

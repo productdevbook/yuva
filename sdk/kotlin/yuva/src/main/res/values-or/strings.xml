@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ହଟାନ୍ତୁ</string>
     <string name="yuva_attachment_too_many">ଆପଣ ସର୍ବାଧିକ %1$dଟି ଫାଇଲ୍ ସଂଲଗ୍ନ କରିପାରିବେ।</string>
     <string name="yuva_feedback_attachment">ସଂଲଗ୍ନକ</string>
+    <string name="yuva_help_title">ସହାୟତା କେନ୍ଦ୍ର</string>
+    <string name="yuva_help_search">ସହାୟତା ଖୋଜନ୍ତୁ</string>
+    <string name="yuva_help_popular">ଲୋକପ୍ରିୟ ଲେଖା</string>
+    <string name="yuva_help_message_us">ଆମକୁ ବାର୍ତ୍ତା ପଠାନ୍ତୁ</string>
+    <string name="yuva_help_still_stuck">ଏବେ ବି ଅଟକିଛନ୍ତି?</string>
+    <string name="yuva_help_no_results">କୌଣସି ଲେଖା ମିଳିଲା ନାହିଁ।</string>
+    <string name="yuva_help_helpful">ଏହା ସହାୟକ ଥିଲା କି?</string>
+    <string name="yuva_help_yes">ହଁ</string>
+    <string name="yuva_help_no">ନା</string>
+    <string name="yuva_help_thanks">ଆପଣଙ୍କ ମତାମତ ପାଇଁ ଧନ୍ୟବାଦ</string>
+    <string name="yuva_help_related">ସମ୍ବନ୍ଧିତ ଲେଖା</string>
+    <string name="yuva_help_loading">ଲୋଡ୍ ହେଉଛି…</string>
+    <string name="yuva_help_failed">ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପୁନର୍ବାର ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="yuva_help_gone">ଏହି ଲେଖା ଆଉ ଉପଲବ୍ଧ ନାହିଁ।</string>
 </resources>

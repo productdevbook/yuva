@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ہٹائیں</string>
     <string name="yuva_attachment_too_many">آپ زیادہ سے زیادہ %1$d فائلیں منسلک کر سکتے ہیں۔</string>
     <string name="yuva_feedback_attachment">منسلکہ</string>
+    <string name="yuva_help_title">مدد کا مرکز</string>
+    <string name="yuva_help_search">مدد تلاش کریں</string>
+    <string name="yuva_help_popular">مقبول مضامین</string>
+    <string name="yuva_help_message_us">ہمیں پیغام بھیجیں</string>
+    <string name="yuva_help_still_stuck">کیا ابھی بھی مسئلہ ہے؟</string>
+    <string name="yuva_help_no_results">کوئی مضمون نہیں ملا۔</string>
+    <string name="yuva_help_helpful">کیا یہ مفید تھا؟</string>
+    <string name="yuva_help_yes">ہاں</string>
+    <string name="yuva_help_no">نہیں</string>
+    <string name="yuva_help_thanks">آپ کی رائے کا شکریہ</string>
+    <string name="yuva_help_related">متعلقہ مضامین</string>
+    <string name="yuva_help_loading">لوڈ ہو رہا ہے…</string>
+    <string name="yuva_help_failed">لوڈ نہیں ہو سکا۔ دوبارہ کوشش کریں۔</string>
+    <string name="yuva_help_gone">یہ مضمون اب دستیاب نہیں ہے۔</string>
 </resources>

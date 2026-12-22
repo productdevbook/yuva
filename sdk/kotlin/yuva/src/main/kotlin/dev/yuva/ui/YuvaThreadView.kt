@@ -2,10 +2,15 @@ package dev.yuva.ui
 
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -82,13 +87,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import dev.yuva.AttachSource
@@ -106,11 +115,14 @@ import dev.yuva.isFeedback
 import dev.yuva.YuvaException
 import dev.yuva.YuvaInbox
 import dev.yuva.YuvaMessage
+import dev.yuva.YuvaMessageCard
 import dev.yuva.YuvaOrder
 import dev.yuva.YuvaOutboxMessage
 import dev.yuva.YuvaOutboxState
 import dev.yuva.YuvaRating
 import dev.yuva.YuvaUpload
+import dev.yuva.bodyWithoutCards
+import dev.yuva.opensInApp
 import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -139,7 +151,7 @@ internal data class ThreadItem(
 
     companion object {
         fun of(message: YuvaMessage) =
-            ThreadItem(message.id, message, message.body, emptyList(), DeliveryState.SENT, message.createdAt)
+            ThreadItem(message.id, message, message.bodyWithoutCards, emptyList(), DeliveryState.SENT, message.createdAt)
 
         fun of(message: YuvaOutboxMessage) = ThreadItem(
             message.clientId,
@@ -157,7 +169,12 @@ internal data class ThreadItem(
     }
 }
 
-internal class ThreadState(val client: YuvaClient, conversationId: String?, private val scope: CoroutineScope) {
+internal class ThreadState(
+    val client: YuvaClient,
+    conversationId: String?,
+    private val scope: CoroutineScope,
+    private var helpArticleId: String? = null,
+) {
     val email = EmailCapture(client, scope)
     var conversationId by mutableStateOf(conversationId)
     val items = mutableStateListOf<ThreadItem>()
@@ -357,9 +374,10 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
         stopTyping()
         val id = conversationId
         val follows = if (id == null) items.lastOrNull()?.id else null
+        val article = if (id == null) helpArticleId else null
         val queued = try {
             withContext(NonCancellable + client.outboxQueue.serial) {
-                client.outboxQueue.enqueue(id, body, uploads, follows = follows)
+                client.outboxQueue.enqueue(id, body, uploads, helpArticleId = article, follows = follows)
             }
         } catch (error: CancellationException) {
             throw error
@@ -418,6 +436,7 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
         val id = delivery.message.conversationId
         if (id == conversationId) return
         conversationId = id
+        helpArticleId = null
         items.removeAll { it.message != null && it.message.conversationId != id }
         olderCursor = null
         removed = false
@@ -491,17 +510,71 @@ internal class ThreadState(val client: YuvaClient, conversationId: String?, priv
         }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun YuvaThreadView(
     client: YuvaClient,
     conversationId: String?,
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)? = null,
+) = ThreadScreen(client, conversationId, modifier, onBack, helpArticleId = null)
+
+@Composable
+internal fun ThreadScreen(
+    client: YuvaClient,
+    conversationId: String?,
+    modifier: Modifier,
+    onBack: (() -> Unit)?,
+    helpArticleId: String?,
+) {
+    var reading by remember(client, conversationId) { mutableStateOf<String?>(null) }
+    val focus = LocalFocusManager.current
+    Box(modifier) {
+        ThreadContent(
+            client,
+            conversationId,
+            helpArticleId,
+            if (reading == null) Modifier else Modifier.clearAndSetSemantics {},
+            onBack,
+            onRead = {
+                focus.clearFocus()
+                reading = it
+            },
+        )
+        AnimatedContent(
+            targetState = reading,
+            transitionSpec = {
+                val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
+                ContentTransform(
+                    slideInVertically(motion) { it / 4 } + fadeIn(),
+                    slideOutVertically(motion) { it / 4 } + fadeOut(),
+                    sizeTransform = null,
+                )
+            },
+            modifier = Modifier.fillMaxSize(),
+            label = "reading",
+        ) { article ->
+            if (article != null) {
+                BackHandler { reading = null }
+                HelpNavigator(client, article = article, leave = { CloseButton { reading = null } })
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ThreadContent(
+    client: YuvaClient,
+    conversationId: String?,
+    helpArticleId: String?,
+    modifier: Modifier,
+    onBack: (() -> Unit)?,
+    onRead: (String) -> Unit,
 ) {
     YuvaUpdatePrompt(client)
     val scope = rememberCoroutineScope()
-    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope) }
+    val links = LocalUriHandler.current
+    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId) }
     val context = LocalContext.current
     var text by remember(state) { mutableStateOf("") }
     val uploads = remember { mutableStateListOf<YuvaUpload>() }
@@ -685,6 +758,10 @@ fun YuvaThreadView(
                             onRetry = { scope.launch { state.retry(item.id) } },
                             onDelete = { scope.launch { state.discard(item.id) } },
                             onOpenImage = { viewing = it },
+                            onOpenCard = { card ->
+                                val article = card.articleId
+                                if (article != null && card.opensInApp(state.inbox)) onRead(article) else links.openLink(card.url)
+                            },
                             modifier = Modifier.padding(top = if (row.first && !row.startsDay) 12.dp else 2.dp).animateItem(
                                 fadeInSpec = spring(stiffness = Spring.StiffnessMediumLow),
                                 placementSpec = spring(dampingRatio = 0.8f, stiffness = Spring.StiffnessMediumLow),
@@ -1074,6 +1151,7 @@ private fun MessageRow(
     onRetry: () -> Unit,
     onDelete: () -> Unit,
     onOpenImage: (String) -> Unit,
+    onOpenCard: (YuvaMessageCard) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -1151,6 +1229,12 @@ private fun MessageRow(
                             .background(if (mine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh)
                             .padding(horizontal = 16.dp, vertical = 10.dp),
                     )
+                }
+            }
+            if (message?.redacted == false) {
+                message.cards.forEach { card ->
+                    Spacer(Modifier.size(4.dp))
+                    MessageCard(card) { onOpenCard(card) }
                 }
             }
             if (last || item.state != DeliveryState.SENT) {

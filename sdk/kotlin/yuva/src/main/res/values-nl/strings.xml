@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s verwijderen</string>
     <string name="yuva_attachment_too_many">U kunt maximaal %1$d bestanden bijvoegen.</string>
     <string name="yuva_feedback_attachment">Bijlage</string>
+    <string name="yuva_help_title">Helpcentrum</string>
+    <string name="yuva_help_search">Zoek hulp</string>
+    <string name="yuva_help_popular">Populaire artikelen</string>
+    <string name="yuva_help_message_us">Stuur ons een bericht</string>
+    <string name="yuva_help_still_stuck">Nog steeds vast?</string>
+    <string name="yuva_help_no_results">Geen artikelen gevonden.</string>
+    <string name="yuva_help_helpful">Was dit nuttig?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nee</string>
+    <string name="yuva_help_thanks">Bedankt voor je feedback</string>
+    <string name="yuva_help_related">Gerelateerde artikelen</string>
+    <string name="yuva_help_loading">Laden…</string>
+    <string name="yuva_help_failed">Laden mislukt. Probeer het opnieuw.</string>
+    <string name="yuva_help_gone">Dit artikel is niet meer beschikbaar.</string>
 </resources>

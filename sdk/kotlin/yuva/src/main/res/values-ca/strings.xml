@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Elimina %1$s</string>
     <string name="yuva_attachment_too_many">Podeu adjuntar fins a %1$d fitxers.</string>
     <string name="yuva_feedback_attachment">Adjunt</string>
+    <string name="yuva_help_title">Centre d\'ajuda</string>
+    <string name="yuva_help_search">Cerca ajuda</string>
+    <string name="yuva_help_popular">Articles populars</string>
+    <string name="yuva_help_message_us">Escriu-nos</string>
+    <string name="yuva_help_still_stuck">Encara no ho tens resolt?</string>
+    <string name="yuva_help_no_results">No s\'ha trobat cap article.</string>
+    <string name="yuva_help_helpful">Ha estat útil?</string>
+    <string name="yuva_help_yes">Sí</string>
+    <string name="yuva_help_no">No</string>
+    <string name="yuva_help_thanks">Gràcies pels teus comentaris</string>
+    <string name="yuva_help_related">Articles relacionats</string>
+    <string name="yuva_help_loading">Carregant…</string>
+    <string name="yuva_help_failed">No s\'ha pogut carregar. Torna-ho a provar.</string>
+    <string name="yuva_help_gone">Aquest article ja no està disponible.</string>
 </resources>

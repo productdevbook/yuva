@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s eltávolítása</string>
     <string name="yuva_attachment_too_many">Legfeljebb %1$d fájlt csatolhat.</string>
     <string name="yuva_feedback_attachment">Melléklet</string>
+    <string name="yuva_help_title">Súgóközpont</string>
+    <string name="yuva_help_search">Súgó keresése</string>
+    <string name="yuva_help_popular">Népszerű cikkek</string>
+    <string name="yuva_help_message_us">Írjon nekünk</string>
+    <string name="yuva_help_still_stuck">Még mindig elakadt?</string>
+    <string name="yuva_help_no_results">Nem található cikk.</string>
+    <string name="yuva_help_helpful">Hasznos volt?</string>
+    <string name="yuva_help_yes">Igen</string>
+    <string name="yuva_help_no">Nem</string>
+    <string name="yuva_help_thanks">Köszönjük a visszajelzését</string>
+    <string name="yuva_help_related">Kapcsolódó cikkek</string>
+    <string name="yuva_help_loading">Betöltés…</string>
+    <string name="yuva_help_failed">Nem sikerült betölteni. Próbálja újra.</string>
+    <string name="yuva_help_gone">Ez a cikk már nem érhető el.</string>
 </resources>

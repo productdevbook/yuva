@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Alih keluar %1$s</string>
     <string name="yuva_attachment_too_many">Anda boleh melampirkan sehingga %1$d fail.</string>
     <string name="yuva_feedback_attachment">Lampiran</string>
+    <string name="yuva_help_title">Pusat bantuan</string>
+    <string name="yuva_help_search">Cari bantuan</string>
+    <string name="yuva_help_popular">Artikel popular</string>
+    <string name="yuva_help_message_us">Hantar mesej kepada kami</string>
+    <string name="yuva_help_still_stuck">Masih tersekat?</string>
+    <string name="yuva_help_no_results">Tiada artikel ditemui.</string>
+    <string name="yuva_help_helpful">Adakah ini membantu?</string>
+    <string name="yuva_help_yes">Ya</string>
+    <string name="yuva_help_no">Tidak</string>
+    <string name="yuva_help_thanks">Terima kasih atas maklum balas anda</string>
+    <string name="yuva_help_related">Artikel berkaitan</string>
+    <string name="yuva_help_loading">Memuatkan…</string>
+    <string name="yuva_help_failed">Tidak dapat dimuatkan. Cuba lagi.</string>
+    <string name="yuva_help_gone">Artikel ini tidak lagi tersedia.</string>
 </resources>

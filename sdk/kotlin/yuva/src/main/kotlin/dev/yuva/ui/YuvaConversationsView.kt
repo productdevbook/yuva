@@ -83,13 +83,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.foundation.background
 import dev.yuva.OutboxPreview
 import dev.yuva.R
@@ -131,6 +127,8 @@ internal class ConversationsState(private val client: YuvaClient) {
     class Removal(val id: String)
 
     val hasFeedback: Boolean get() = feedback.isNotEmpty()
+
+    fun showsHelp(section: YuvaConversationsSection?): Boolean = section == null && session?.inbox?.help != null
 
     fun rows(tab: ConversationsTab): List<YuvaConversation> {
         if (tab == ConversationsTab.FEEDBACK) return feedback
@@ -235,6 +233,7 @@ internal class ConversationsState(private val client: YuvaClient) {
 private sealed interface Route {
     data class Thread(val id: String?) : Route
     data object FeedbackForm : Route
+    data object Help : Route
 
     companion object {
         fun to(conversation: YuvaConversation) = Thread(conversation.id.ifEmpty { null })
@@ -271,14 +270,7 @@ fun YuvaConversationsView(
 
     AnimatedContent(
         targetState = route,
-        transitionSpec = {
-            val forward = initialState == null
-            val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
-            (slideInHorizontally(motion) { if (forward) it / 4 else -it / 4 } + fadeIn(spring(stiffness = Spring.StiffnessMediumLow)))
-                .togetherWith(
-                    slideOutHorizontally(motion) { if (forward) -it / 4 else it / 4 } + fadeOut(spring(stiffness = Spring.StiffnessMedium)),
-                )
-        },
+        transitionSpec = { routeTransition(forward = initialState == null) },
         label = "route",
     ) { current ->
         when (current) {
@@ -300,6 +292,10 @@ fun YuvaConversationsView(
                         scope.launch { state.load() }
                     },
                 )
+            }
+            Route.Help -> {
+                BackHandler { route = null }
+                HelpNavigator(client, modifier, leave = { BackButton { route = null } })
             }
             null -> ConversationsList(
                 state = state,
@@ -336,12 +332,12 @@ private fun ConversationsList(
     }
     val listState = rememberLazyListState()
     val expanded by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 } }
-    val dark = isDarkSurface()
     val showsFeedback = section == YuvaConversationsSection.FEEDBACK ||
         section == null && tab == ConversationsTab.FEEDBACK
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
-    val background = if (dark) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerHigh
-    val tileColor = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLowest
+    val background = pageColor
+    val tileColor = tileColor
+    val showsHelp = state.showsHelp(section)
     val messages = state.rows(ConversationsTab.MESSAGES)
     val failed = state.failed && state.rows(tab).isEmpty()
     val showsList = !state.loading && !failed &&
@@ -404,6 +400,9 @@ private fun ConversationsList(
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             YuvaStatusLine(state.session?.inbox?.status)
+            if (showsHelp && !showsList && !state.loading) {
+                HelpCenterRow(Modifier.padding(horizontal = 16.dp)) { onRoute(Route.Help) }
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 when {
                     state.loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
@@ -455,6 +454,11 @@ private fun ConversationsList(
                                     )
                                 }
                             }
+                            if (showsHelp) {
+                                item(key = "help") {
+                                    HelpCenterRow(Modifier.padding(bottom = 12.dp)) { onRoute(Route.Help) }
+                                }
+                            }
                             itemsIndexed(items, key = { _, it -> it.id }) { index, conversation ->
                                 val shape = groupShape(index, items.size)
                                 val tile = Modifier.animateItem(
@@ -498,6 +502,7 @@ internal fun <T> ConnectedToggleGroup(
     label: @Composable (T) -> String,
     tag: (T) -> String,
     modifier: Modifier = Modifier,
+    role: Role = Role.Tab,
 ) {
     Row(modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
         options.forEachIndexed { index, option ->
@@ -524,7 +529,7 @@ internal fun <T> ConnectedToggleGroup(
                 color = container,
                 contentColor = content,
                 modifier = Modifier.weight(1f).heightIn(min = 52.dp)
-                    .selectable(selected = isSelected, role = Role.Tab, onClick = { onSelect(option) })
+                    .selectable(selected = isSelected, role = role, onClick = { onSelect(option) })
                     .testTag(tag(option)),
             ) {
                 Row(
@@ -568,6 +573,7 @@ private fun PresenceLine(inbox: YuvaInbox, modifier: Modifier = Modifier) {
 @Composable
 internal fun Placeholder(
     title: String,
+    modifier: Modifier = Modifier,
     icon: ImageVector? = null,
     hint: String? = null,
     action: String? = null,
@@ -576,7 +582,7 @@ internal fun Placeholder(
     onSecondaryAction: () -> Unit = {},
 ) {
     Column(
-        Modifier.fillMaxSize().padding(32.dp),
+        modifier.fillMaxSize().padding(32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Fjern %1$s</string>
     <string name="yuva_attachment_too_many">Du kan legge ved opptil %1$d filer.</string>
     <string name="yuva_feedback_attachment">Vedlegg</string>
+    <string name="yuva_help_title">Hjelpesenter</string>
+    <string name="yuva_help_search">Søk etter hjelp</string>
+    <string name="yuva_help_popular">Populære artikler</string>
+    <string name="yuva_help_message_us">Send oss en melding</string>
+    <string name="yuva_help_still_stuck">Trenger du mer hjelp?</string>
+    <string name="yuva_help_no_results">Ingen artikler funnet.</string>
+    <string name="yuva_help_helpful">Var dette nyttig?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nei</string>
+    <string name="yuva_help_thanks">Takk for tilbakemeldingen</string>
+    <string name="yuva_help_related">Relaterte artikler</string>
+    <string name="yuva_help_loading">Laster…</string>
+    <string name="yuva_help_failed">Kunne ikke lastes. Prøv igjen.</string>
+    <string name="yuva_help_gone">Denne artikkelen er ikke lenger tilgjengelig.</string>
 </resources>

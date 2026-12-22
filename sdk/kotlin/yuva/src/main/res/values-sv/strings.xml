@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Ta bort %1$s</string>
     <string name="yuva_attachment_too_many">Du kan bifoga högst %1$d filer.</string>
     <string name="yuva_feedback_attachment">Bilaga</string>
+    <string name="yuva_help_title">Hjälpcenter</string>
+    <string name="yuva_help_search">Sök hjälp</string>
+    <string name="yuva_help_popular">Populära artiklar</string>
+    <string name="yuva_help_message_us">Skriv till oss</string>
+    <string name="yuva_help_still_stuck">Behöver du mer hjälp?</string>
+    <string name="yuva_help_no_results">Inga artiklar hittades.</string>
+    <string name="yuva_help_helpful">Var detta användbart?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nej</string>
+    <string name="yuva_help_thanks">Tack för din feedback</string>
+    <string name="yuva_help_related">Relaterade artiklar</string>
+    <string name="yuva_help_loading">Laddar…</string>
+    <string name="yuva_help_failed">Det gick inte att ladda. Försök igen.</string>
+    <string name="yuva_help_gone">Den här artikeln är inte längre tillgänglig.</string>
 </resources>

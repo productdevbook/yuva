@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Видалити %1$s</string>
     <string name="yuva_attachment_too_many">Можна прикріпити не більше %1$d файлів.</string>
     <string name="yuva_feedback_attachment">Вкладення</string>
+    <string name="yuva_help_title">Довідковий центр</string>
+    <string name="yuva_help_search">Пошук у довідці</string>
+    <string name="yuva_help_popular">Популярні статті</string>
+    <string name="yuva_help_message_us">Написати нам</string>
+    <string name="yuva_help_still_stuck">Лишилися питання?</string>
+    <string name="yuva_help_no_results">Статей не знайдено.</string>
+    <string name="yuva_help_helpful">Це було корисно?</string>
+    <string name="yuva_help_yes">Так</string>
+    <string name="yuva_help_no">Ні</string>
+    <string name="yuva_help_thanks">Дякуємо за відгук</string>
+    <string name="yuva_help_related">Схожі статті</string>
+    <string name="yuva_help_loading">Завантаження…</string>
+    <string name="yuva_help_failed">Не вдалося завантажити. Спробуйте ще раз.</string>
+    <string name="yuva_help_gone">Ця стаття більше недоступна.</string>
 </resources>

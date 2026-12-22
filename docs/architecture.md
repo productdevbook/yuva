@@ -2056,7 +2056,7 @@ inline thread inside a product's own panel.
   the app runs; there is no background task. Queue and composer drafts sit in one private directory per channel,
   outside backups, that names its user: `signOut()` and another user's token delete it, and a message is never
   sent with another user's session.
-- Help center (iOS so far): `YuvaHelpView` and the client's help calls use the public
+- Help center (both): `YuvaHelpView` and the client's help calls use the public
   `/client/v1/channels/{channel_key}/help` endpoints without a session, so reading creates no contact. Article HTML
   is shown in a system web view with JavaScript off, and its links open in the browser. A thread started from an
   article sends its `help_article_id`. A message's article cards open in the app, or their public page when the

@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">移除 %1$s</string>
     <string name="yuva_attachment_too_many">最多可添加 %1$d 个文件。</string>
     <string name="yuva_feedback_attachment">附件</string>
+    <string name="yuva_help_title">帮助中心</string>
+    <string name="yuva_help_search">搜索帮助</string>
+    <string name="yuva_help_popular">热门文章</string>
+    <string name="yuva_help_message_us">给我们留言</string>
+    <string name="yuva_help_still_stuck">还是没解决？</string>
+    <string name="yuva_help_no_results">未找到文章。</string>
+    <string name="yuva_help_helpful">这对您有帮助吗？</string>
+    <string name="yuva_help_yes">是</string>
+    <string name="yuva_help_no">否</string>
+    <string name="yuva_help_thanks">感谢您的反馈</string>
+    <string name="yuva_help_related">相关文章</string>
+    <string name="yuva_help_loading">加载中…</string>
+    <string name="yuva_help_failed">无法加载，请重试。</string>
+    <string name="yuva_help_gone">此文章已不可用。</string>
 </resources>

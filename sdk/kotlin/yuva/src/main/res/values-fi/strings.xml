@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Poista %1$s</string>
     <string name="yuva_attachment_too_many">Voit liittää enintään %1$d tiedostoa.</string>
     <string name="yuva_feedback_attachment">Liite</string>
+    <string name="yuva_help_title">Ohjekeskus</string>
+    <string name="yuva_help_search">Hae ohjeita</string>
+    <string name="yuva_help_popular">Suositut artikkelit</string>
+    <string name="yuva_help_message_us">Lähetä meille viesti</string>
+    <string name="yuva_help_still_stuck">Tarvitsetko vielä apua?</string>
+    <string name="yuva_help_no_results">Artikkeleita ei löytynyt.</string>
+    <string name="yuva_help_helpful">Oliko tämä hyödyllinen?</string>
+    <string name="yuva_help_yes">Kyllä</string>
+    <string name="yuva_help_no">Ei</string>
+    <string name="yuva_help_thanks">Kiitos palautteestasi</string>
+    <string name="yuva_help_related">Aiheeseen liittyvät artikkelit</string>
+    <string name="yuva_help_loading">Ladataan…</string>
+    <string name="yuva_help_failed">Lataus epäonnistui. Yritä uudelleen.</string>
+    <string name="yuva_help_gone">Tämä artikkeli ei ole enää saatavilla.</string>
 </resources>

@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import kotlin.math.PI
 import kotlin.math.cos
@@ -66,7 +67,15 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.keyframes
@@ -230,6 +239,21 @@ internal data class TonalColors(val container: Color, val content: Color)
 
 @Composable
 internal fun isDarkSurface(): Boolean = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
+internal val pageColor: Color
+    @Composable get() = if (isDarkSurface()) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerHigh
+
+internal val tileColor: Color
+    @Composable get() =
+        if (isDarkSurface()) MaterialTheme.colorScheme.surfaceContainerHigh else MaterialTheme.colorScheme.surfaceContainerLowest
+
+internal fun routeTransition(forward: Boolean): ContentTransform {
+    val motion = spring<IntOffset>(dampingRatio = 0.9f, stiffness = Spring.StiffnessMediumLow)
+    return (slideInHorizontally(motion) { if (forward) it / 4 else -it / 4 } + fadeIn(spring(stiffness = Spring.StiffnessMediumLow)))
+        .togetherWith(
+            slideOutHorizontally(motion) { if (forward) -it / 4 else it / 4 } + fadeOut(spring(stiffness = Spring.StiffnessMedium)),
+        )
+}
 
 @Composable
 internal fun categoryColors(key: String?): TonalColors {

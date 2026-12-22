@@ -2,7 +2,7 @@
 
 A help center answers common questions in writing, where customers look first: public pages for your
 product with collections and articles in several languages, searchable from the page, from the home
-screen of the [web widget](widget.md), in your [iOS app](mobile.md) and from the reply box of your team. It belongs to an inbox, so
+screen of the [web widget](widget.md), in your [app](mobile.md) and from the reply box of your team. It belongs to an inbox, so
 a customer who still needs help writes to the same inbox, and the searches that found nothing tell you
 which article to write next.
 
@@ -166,19 +166,19 @@ For your own interface, the [shadcn components](https://useyuva.com/shadcn) `yuv
 `yuva-help-search`, `yuva-help-article` and the hooks in `use-yuva-help` use the same
 `/client/v1/channels/{channel_key}/help` endpoints of the [headless client](headless.md).
 
-## In your iOS app
+## In your app
 
-The [iOS SDK](mobile.md#views) shows a Help center row above the conversations when the inbox has a published
+The [iOS and Android SDKs](mobile.md#views) show a Help center row above the conversations when the inbox has a published
 center, and `YuvaHelpView` opens it from any place in your app. It has the same search, popular articles, collections
 and "Was this helpful?" as the widget, without best matches, since an app has no page paths. "Message us" under an
-article records it as `help_article_id`. The Android SDK does not show the help center yet.
+article records it as `help_article_id`.
 
 ## Article cards in conversations
 
 In a conversation, the Help button of the reply box and the `/` search find published articles. Pick
 up to three and send: the customer gets a card with the title and an excerpt in their language (the
 contact's, else the inbox's, else the center's default). In the chat the card opens the article inside
-the widget or your iOS app; by e-mail the text part has "Title - URL" and the HTML part a block with a link, without
+the widget or your app; by e-mail the text part has "Title - URL" and the HTML part a block with a link, without
 tracking. Over the API, `POST /v1/conversations/{id}/messages` takes `article_ids`, up to 3 published
 articles of the inbox's center. If you unpublish an article later, old messages stay readable and the
 link shows the center's not-found page.

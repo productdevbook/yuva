@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Odstrani %1$s</string>
     <string name="yuva_attachment_too_many">Priložite lahko največ %1$d datotek.</string>
     <string name="yuva_feedback_attachment">Priloga</string>
+    <string name="yuva_help_title">Središče za pomoč</string>
+    <string name="yuva_help_search">Poišči pomoč</string>
+    <string name="yuva_help_popular">Priljubljeni članki</string>
+    <string name="yuva_help_message_us">Pišite nam</string>
+    <string name="yuva_help_still_stuck">Še vedno ne gre?</string>
+    <string name="yuva_help_no_results">Ni najdenih člankov.</string>
+    <string name="yuva_help_helpful">Ali vam je bilo to v pomoč?</string>
+    <string name="yuva_help_yes">Da</string>
+    <string name="yuva_help_no">Ne</string>
+    <string name="yuva_help_thanks">Hvala za povratne informacije</string>
+    <string name="yuva_help_related">Sorodni članki</string>
+    <string name="yuva_help_loading">Nalaganje …</string>
+    <string name="yuva_help_failed">Nalaganje ni uspelo. Poskusite znova.</string>
+    <string name="yuva_help_gone">Ta članek ni več na voljo.</string>
 </resources>

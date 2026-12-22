@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s entfernen</string>
     <string name="yuva_attachment_too_many">Sie können bis zu %1$d Dateien anhängen.</string>
     <string name="yuva_feedback_attachment">Anhang</string>
+    <string name="yuva_help_title">Hilfecenter</string>
+    <string name="yuva_help_search">Hilfe durchsuchen</string>
+    <string name="yuva_help_popular">Beliebte Artikel</string>
+    <string name="yuva_help_message_us">Schreiben Sie uns</string>
+    <string name="yuva_help_still_stuck">Noch Fragen?</string>
+    <string name="yuva_help_no_results">Keine Artikel gefunden.</string>
+    <string name="yuva_help_helpful">War das hilfreich?</string>
+    <string name="yuva_help_yes">Ja</string>
+    <string name="yuva_help_no">Nein</string>
+    <string name="yuva_help_thanks">Danke für Ihr Feedback</string>
+    <string name="yuva_help_related">Ähnliche Artikel</string>
+    <string name="yuva_help_loading">Wird geladen…</string>
+    <string name="yuva_help_failed">Konnte nicht geladen werden. Versuchen Sie es erneut.</string>
+    <string name="yuva_help_gone">Dieser Artikel ist nicht mehr verfügbar.</string>
 </resources>

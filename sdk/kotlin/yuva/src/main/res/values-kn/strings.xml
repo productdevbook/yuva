@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
     <string name="yuva_attachment_too_many">ನೀವು ಗರಿಷ್ಠ %1$d ಫೈಲ್‌ಗಳನ್ನು ಲಗತ್ತಿಸಬಹುದು.</string>
     <string name="yuva_feedback_attachment">ಲಗತ್ತು</string>
+    <string name="yuva_help_title">ಸಹಾಯ ಕೇಂದ್ರ</string>
+    <string name="yuva_help_search">ಸಹಾಯಕ್ಕಾಗಿ ಹುಡುಕಿ</string>
+    <string name="yuva_help_popular">ಜನಪ್ರಿಯ ಲೇಖನಗಳು</string>
+    <string name="yuva_help_message_us">ನಮಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ</string>
+    <string name="yuva_help_still_stuck">ಇನ್ನೂ ತೊಂದರೆಯೇ?</string>
+    <string name="yuva_help_no_results">ಯಾವುದೇ ಲೇಖನಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="yuva_help_helpful">ಇದು ಸಹಾಯಕವಾಗಿತ್ತೇ?</string>
+    <string name="yuva_help_yes">ಹೌದು</string>
+    <string name="yuva_help_no">ಇಲ್ಲ</string>
+    <string name="yuva_help_thanks">ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆಗೆ ಧನ್ಯವಾದಗಳು</string>
+    <string name="yuva_help_related">ಸಂಬಂಧಿತ ಲೇಖನಗಳು</string>
+    <string name="yuva_help_loading">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="yuva_help_failed">ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="yuva_help_gone">ಈ ಲೇಖನ ಇನ್ನು ಲಭ್ಯವಿಲ್ಲ.</string>
 </resources>

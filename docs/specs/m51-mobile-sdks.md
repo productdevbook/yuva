@@ -24,7 +24,7 @@ code and used as is.
 5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
    There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
    the host may pass a callback that starts its own sign-in.
-6. **[New]** Help articles (**[Exists]** on iOS) and What's new entries are sanitized HTML from the server, shown
+6. **[New]** Help articles (**[Exists]**) and What's new entries are sanitized HTML from the server, shown
    in a system web view with JavaScript off. No third-party rendering dependency. Links open in the system
    browser, links between articles too.
 7. **[Exists]** Unsent messages, drafts and downloaded attachments are device data: kept per channel, never in
@@ -126,7 +126,7 @@ simply hides the feature.
 `state` the SDK does not know decodes as no confirmation. The client keeps `session.contact` current from
 `setContactEmail` and `contact.updated`.
 
-**[Exists]** on iOS: `YuvaInbox.help` and `YuvaMessage.cards`. As built: a card has a `kind` (`article`, anything
+**[Exists]** `YuvaInbox.help` and `YuvaMessage.cards`. As built: a card has a `kind` (`article`, anything
 else is `unknown`), `articleId`, `locale`, `title`, `excerpt` and `url`; one that cannot be read is left out
 without losing the message.
 
@@ -172,7 +172,7 @@ the limit.
 Public reads need no session and create no contact; with a stored session the roadmap reads send it, so
 votes show.
 
-**[Exists]** on iOS: `publicInbox()`, the help members and `startConversation(..., helpArticleId:)`. As built:
+**[Exists]** `publicInbox()`, the help members and `startConversation(..., helpArticleId:)`. As built:
 `helpCollection` and `helpArticle` take a `locale` too. Without one, reads and `searchHelp` send the device's
 first language.
 
@@ -227,13 +227,13 @@ three rows above the list, each only when the session's inbox has it: **Help cen
 **What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`). With
 `section` set the host has chosen, and no rows show. `inbox.updated` adds and removes them live. An
 unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]**). The Help center row
-**[Exists]** on iOS.
+**[Exists]**.
 
 As built: messages for a conversation that does not exist yet have a row of their own, which opens the
 new thread. When the list cannot load, the conversations with unsent messages are shown, so they can be opened
 offline. The Help center row also stands above the empty list and the one that could not load.
 
-Each screen also opens on its own: `YuvaHelpView(client, article:, query:)` (**[Exists]** on iOS),
+Each screen also opens on its own: `YuvaHelpView(client, article:, query:)` (**[Exists]**),
 `YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
 
 ### Thread: e-mail card [Exists]
@@ -293,7 +293,7 @@ As built: a full outbox shows "Too many messages are waiting to be sent." and le
 the composer. When the conversation is removed while its thread is open, its unsent messages go too; the text in
 the composer stays.
 
-### Help [Exists on iOS, New on Android]
+### Help [Exists]
 
 | Screen | Content |
 |---|---|
@@ -313,7 +313,7 @@ the composer stays.
 - A message's `cards` show as article cards; the body's trailing "title - url" lines that repeat them are
   removed. A card opens the article in the app, or its `url` in the browser when the app cannot.
 
-As built (iOS):
+As built:
 
 - Search starts at 2 characters and asks 250 ms after the last one. `final=true` goes once per query. A search
   refused with `rate_limited` keeps the results already shown.
@@ -325,6 +325,9 @@ As built (iOS):
 - A card opens the article in a sheet over the thread. A card of an unknown kind, or one in an inbox without a
   published center, opens its `url`. The conversation list's preview is the server's text and keeps the
   "title - url" line.
+- Android: `YuvaHelpView` also takes `modifier` and `onClose`, as the other views do. The article of a card covers
+  the thread instead of a sheet, and Back returns to it. Yes and No are the connected buttons of the other
+  two-way switches. The page takes its colours from the host's `MaterialTheme`, not from the system's dark mode.
 
 ### What's new [New]
 

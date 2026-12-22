@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s সরান</string>
     <string name="yuva_attachment_too_many">আপনি সর্বোচ্চ %1$dটি ফাইল সংযুক্ত করতে পারেন।</string>
     <string name="yuva_feedback_attachment">সংযুক্তি</string>
+    <string name="yuva_help_title">সহায়তা কেন্দ্র</string>
+    <string name="yuva_help_search">সহায়তা খুঁজুন</string>
+    <string name="yuva_help_popular">জনপ্রিয় নিবন্ধ</string>
+    <string name="yuva_help_message_us">আমাদের বার্তা পাঠান</string>
+    <string name="yuva_help_still_stuck">এখনও সমস্যা?</string>
+    <string name="yuva_help_no_results">কোনো নিবন্ধ পাওয়া যায়নি।</string>
+    <string name="yuva_help_helpful">এটি কি সহায়ক ছিল?</string>
+    <string name="yuva_help_yes">হ্যাঁ</string>
+    <string name="yuva_help_no">না</string>
+    <string name="yuva_help_thanks">আপনার মতামতের জন্য ধন্যবাদ</string>
+    <string name="yuva_help_related">সম্পর্কিত নিবন্ধ</string>
+    <string name="yuva_help_loading">লোড হচ্ছে…</string>
+    <string name="yuva_help_failed">লোড করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="yuva_help_gone">এই নিবন্ধটি আর উপলব্ধ নেই।</string>
 </resources>

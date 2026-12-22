@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">%1$s हटाएँ</string>
     <string name="yuva_attachment_too_many">आप ज़्यादा से ज़्यादा %1$d फ़ाइलें जोड़ सकते हैं।</string>
     <string name="yuva_feedback_attachment">अटैचमेंट</string>
+    <string name="yuva_help_title">सहायता केंद्र</string>
+    <string name="yuva_help_search">सहायता खोजें</string>
+    <string name="yuva_help_popular">लोकप्रिय लेख</string>
+    <string name="yuva_help_message_us">हमें संदेश भेजें</string>
+    <string name="yuva_help_still_stuck">अब भी अटके हैं?</string>
+    <string name="yuva_help_no_results">कोई लेख नहीं मिला।</string>
+    <string name="yuva_help_helpful">क्या यह उपयोगी था?</string>
+    <string name="yuva_help_yes">हाँ</string>
+    <string name="yuva_help_no">नहीं</string>
+    <string name="yuva_help_thanks">आपकी प्रतिक्रिया के लिए धन्यवाद</string>
+    <string name="yuva_help_related">संबंधित लेख</string>
+    <string name="yuva_help_loading">लोड हो रहा है…</string>
+    <string name="yuva_help_failed">लोड नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="yuva_help_gone">यह लेख अब उपलब्ध नहीं है।</string>
 </resources>

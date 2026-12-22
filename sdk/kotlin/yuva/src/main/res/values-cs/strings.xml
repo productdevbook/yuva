@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Odebrat %1$s</string>
     <string name="yuva_attachment_too_many">Přiložit můžete nejvýše %1$d souborů.</string>
     <string name="yuva_feedback_attachment">Příloha</string>
+    <string name="yuva_help_title">Centrum nápovědy</string>
+    <string name="yuva_help_search">Hledat v nápovědě</string>
+    <string name="yuva_help_popular">Oblíbené články</string>
+    <string name="yuva_help_message_us">Napište nám</string>
+    <string name="yuva_help_still_stuck">Stále si nevíte rady?</string>
+    <string name="yuva_help_no_results">Nenalezeny žádné články.</string>
+    <string name="yuva_help_helpful">Pomohlo vám to?</string>
+    <string name="yuva_help_yes">Ano</string>
+    <string name="yuva_help_no">Ne</string>
+    <string name="yuva_help_thanks">Děkujeme za zpětnou vazbu</string>
+    <string name="yuva_help_related">Související články</string>
+    <string name="yuva_help_loading">Načítání…</string>
+    <string name="yuva_help_failed">Nepodařilo se načíst. Zkuste to znovu.</string>
+    <string name="yuva_help_gone">Tento článek již není k dispozici.</string>
 </resources>

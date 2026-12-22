@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">Retirer %1$s</string>
     <string name="yuva_attachment_too_many">Vous pouvez joindre jusqu’à %1$d fichiers.</string>
     <string name="yuva_feedback_attachment">Pièce jointe</string>
+    <string name="yuva_help_title">Centre d\'aide</string>
+    <string name="yuva_help_search">Rechercher de l\'aide</string>
+    <string name="yuva_help_popular">Articles populaires</string>
+    <string name="yuva_help_message_us">Écrivez-nous</string>
+    <string name="yuva_help_still_stuck">Toujours coincé ?</string>
+    <string name="yuva_help_no_results">Aucun article trouvé.</string>
+    <string name="yuva_help_helpful">Cet article vous a-t-il été utile ?</string>
+    <string name="yuva_help_yes">Oui</string>
+    <string name="yuva_help_no">Non</string>
+    <string name="yuva_help_thanks">Merci pour votre avis</string>
+    <string name="yuva_help_related">Articles associés</string>
+    <string name="yuva_help_loading">Chargement…</string>
+    <string name="yuva_help_failed">Chargement impossible. Réessayez.</string>
+    <string name="yuva_help_gone">Cet article n\'est plus disponible.</string>
 </resources>

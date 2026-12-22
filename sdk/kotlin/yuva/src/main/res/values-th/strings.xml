@@ -126,4 +126,18 @@
     <string name="yuva_attachment_remove">ลบ %1$s</string>
     <string name="yuva_attachment_too_many">แนบไฟล์ได้สูงสุด %1$d ไฟล์</string>
     <string name="yuva_feedback_attachment">ไฟล์แนบ</string>
+    <string name="yuva_help_title">ศูนย์ช่วยเหลือ</string>
+    <string name="yuva_help_search">ค้นหาความช่วยเหลือ</string>
+    <string name="yuva_help_popular">บทความยอดนิยม</string>
+    <string name="yuva_help_message_us">ส่งข้อความถึงเรา</string>
+    <string name="yuva_help_still_stuck">ยังติดปัญหาอยู่ใช่ไหม</string>
+    <string name="yuva_help_no_results">ไม่พบบทความ</string>
+    <string name="yuva_help_helpful">บทความนี้มีประโยชน์ไหม</string>
+    <string name="yuva_help_yes">ใช่</string>
+    <string name="yuva_help_no">ไม่</string>
+    <string name="yuva_help_thanks">ขอบคุณสำหรับความคิดเห็นของคุณ</string>
+    <string name="yuva_help_related">บทความที่เกี่ยวข้อง</string>
+    <string name="yuva_help_loading">กำลังโหลด…</string>
+    <string name="yuva_help_failed">โหลดไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="yuva_help_gone">บทความนี้ไม่พร้อมใช้งานอีกต่อไป</string>
 </resources>
