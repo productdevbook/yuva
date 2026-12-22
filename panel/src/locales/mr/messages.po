@@ -2560,6 +2560,10 @@ msgstr "एक पासकी"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF मध्ये जास्तीत जास्त 100 पाने असू शकतात."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "या नियमातील व्यक्तीचा एक टॅग हटवला गेला आहे. तुम्ही टॅग किंवा नियम काढेपर्यंत प्राप्तकर्ते जतन होत नाहीत आणि हे पाठवता, पुन्हा सुरू करता किंवा प्रेक्षक म्हणून जतन करता येत नाही."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "किमान एक परवानगी निवडा."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "प्रत्येक परवानगी स्वतः निवडा."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“संपादित करा” निवडा, नियम बदला किंवा काढा, मग पुन्हा सुरू करा."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "हे फक्त मसुदे लिहू शकते. एक �
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "ते फक्त मसुदे लिहू शकते. तुम्ही किंवा तुमची टीम ते तपासून पाठवता."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "अट काढा"
 msgid "Remove condition {n}"
 msgstr "अट {n} काढा"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "हटवलेले टॅग काढा"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "डोमेन काढा"
@@ -19268,6 +19280,8 @@ msgstr "आलटून पालटून"
 msgid "Row actions"
 msgstr "ओळीच्या क्रिया"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "प्राप्तकर्ते तेव्हाच ठरता�
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "प्राप्तकर्ते पाठवणे सुरू झाल्यावर घेतले जातात: जे नंतर सबस्क्राइब करतात त्यांना मिळत नाही, आणि ज्यांचा मेल जाण्यापूर्वी जे अनसबस्क्राइब करतात त्यांना वगळले जाते. पाठवत असताना तुम्ही थांबवू किंवा रद्द करू शकता."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "इथे आता प्राप्तकर्ते बदलता येत नाहीत. या ब्रॉडकास्टची प्रत बनवा, प्रतीमध्ये नियम बदला, मग हे रद्द करा."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

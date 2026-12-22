@@ -2560,6 +2560,10 @@ msgstr "passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF ima lahko največ 100 strani."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Oznaka oseb v tem pravilu je bila izbrisana. Dokler ne odstranite oznake ali pravila, se prejemniki ne shranijo in tega ni mogoče poslati, nadaljevati ali shraniti kot občinstvo."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Izberite vsaj eno dovoljenje."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Vsako dovoljenje izberite sami."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Izberite »Uredi«, spremenite ali odstranite pravilo in nato nadaljujte."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Lahko piše samo osnutke. Član jih pregleda in pošlje; ta delovni pros
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Piše lahko samo osnutke. Vi ali vaša ekipa jih pregledate in pošljete."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Odstrani pogoj"
 msgid "Remove condition {n}"
 msgstr "Odstrani pogoj {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Odstrani izbrisane oznake"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Odstrani domeno"
@@ -19268,6 +19280,8 @@ msgstr "Izmenično"
 msgid "Row actions"
 msgstr "Dejanja vrstice"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Prejemniki se določijo takrat; do začetka se lahko vrnete na osnutek."
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Prejemniki se določijo ob začetku pošiljanja: ljudje, ki se naročijo pozneje, ga ne dobijo, in kdor se odjavi, preden njegovo sporočilo odide, je preskočen. Med pošiljanjem lahko ustavite ali prekličete."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Prejemnikov tukaj ni več mogoče spremeniti. Podvojite to množično sporočilo, spremenite pravilo v kopiji in nato prekličite to."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

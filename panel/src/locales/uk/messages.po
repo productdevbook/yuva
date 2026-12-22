@@ -2560,6 +2560,10 @@ msgstr "passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF може мати не більше ніж 100 сторінок."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Тег людей у цьому правилі видалено. Доки ви не приберете тег або правило, отримувачі не зберігаються, а надіслати, відновити чи зберегти це як аудиторію не можна."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Виберіть принаймні один дозвіл."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Виберіть кожен дозвіл самостійно."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Виберіть «Змінити», змініть або приберіть правило, а потім відновіть."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Воно може лише писати чернетки. Учасник
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Він може писати лише чернетки. Ви або ваша команда перевіряєте й надсилаєте їх."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Прибрати умову"
 msgid "Remove condition {n}"
 msgstr "Видалити умову {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Прибрати видалені теги"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Видалити домен"
@@ -19268,6 +19280,8 @@ msgstr "По черзі"
 msgid "Row actions"
 msgstr "Дії рядка"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Одержувачів визначають у цей момент; до
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Отримувачі визначаються в момент початку надсилання: підписані пізніше його не отримають, а тих, хто відпишеться до відправлення їхнього листа, пропустять. Під час надсилання його можна призупинити чи скасувати."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Отримувачів тут уже не можна змінити. Дублюйте цю розсилку, змініть правило в копії, а потім скасуйте цю."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

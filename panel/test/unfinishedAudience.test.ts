@@ -17,6 +17,8 @@ const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query
 const { SessionProvider } = await import("@/lib/session")
 const { keys } = await import("@/lib/keys")
 const { DraftPage } = await import("@/features/broadcasts/DraftPage")
+const { ActionProblem } = await import("@/features/broadcasts/ActionProblem")
+const { ApiError } = await import("@/lib/api")
 const { SavedList } = await import("@/features/broadcasts/SavedAudiences")
 
 const none: BroadcastAudience = { list_ids: ["ls_1"], conditions: [], rules: [], locales: [] }
@@ -25,6 +27,8 @@ async function render(node: unknown) {
   const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
   const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
   qc.setQueryData(["ws", ws, "inboxes"], [])
+  qc.setQueryData(keys.contactTags(ws), [{ id: "tg_1", name: "VIP club", color: "#22c55e", created_at: "" }])
+  qc.setQueryData([...keys.broadcasts(ws), "click-sources", "ib_1"], [])
   qc.setQueryData(
     [...keys.broadcasts(ws), "saved-audiences", "ib_1"],
     [
@@ -122,4 +126,50 @@ test("an e-mail without lists does not take a saved audience that has them, and 
   const open = await list(false)
   assert.deepEqual(buttons(open, "Use"), [false, false])
   assert.doesNotMatch(open, /Its lists would be lost/)
+})
+
+const goneTag: BroadcastAudience = {
+  ...none,
+  rules: [
+    { type: "last_active", op: "in_last_days", value: "30" },
+    { type: "tag", op: "has", tag_ids: ["tg_1", "tg_gone"] },
+  ],
+}
+
+test("a deleted tag is named by its rule and can be removed, and nothing is sent or saved until then", async () => {
+  const html = await page(goneTag)
+  assert.match(html, /Rule 2: People tags[^<]*VIP club, Unknown/)
+  assert.doesNotMatch(html, /Rule 1: /)
+  assert.match(html, /data-gone-tag="true"[\s\S]*Remove deleted tags/)
+  assert.deepEqual(buttons(html, "Review and send"), [true])
+  assert.deepEqual(buttons(html, "Save this audience"), [true])
+  assert.doesNotMatch(html, /Draft saved/)
+  const known = await page({ ...none, rules: [{ type: "tag", op: "has", tag_ids: ["tg_1"] }] })
+  assert.doesNotMatch(known, /Remove deleted tags|was deleted/)
+  assert.deepEqual(buttons(known, "Save this audience"), [false])
+})
+
+test("a refused resume names the rule and says where to change it", async () => {
+  const refused = (kind: Broadcast["kind"], problem: object) =>
+    render(
+      h(ActionProblem, {
+        b: { id: "bc_1", inbox_id: "ib_1", kind, state: "paused", audience: goneTag, counts: {} } as Broadcast,
+        error: new ApiError(409, { code: "review_failed", ...problem } as never),
+      })
+    )
+  const items = [
+    {
+      key: "audience_rules",
+      status: "blocking",
+      detail: "rule 2 (has) names a tag that was deleted: change or remove the rule",
+    },
+  ]
+  const oneOff = await refused("one_off", { items })
+  assert.match(oneOff, /Rule 2: People tags[^<]*VIP club, Unknown/)
+  assert.match(oneOff, /Duplicate this broadcast, change the rule in the copy/)
+  assert.doesNotMatch(oneOff, /red items/)
+  const triggered = await refused("triggered", { items })
+  assert.match(triggered, /Choose Edit, change or remove the rule/)
+  assert.doesNotMatch(triggered, /Duplicate this broadcast/)
+  assert.match(await refused("one_off", {}), /role="alert"/)
 })

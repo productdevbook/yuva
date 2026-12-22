@@ -2560,6 +2560,10 @@ msgstr "una passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "Un PDF può avere al massimo 100 pagine."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Un tag delle persone in questa regola è stato eliminato. Finché non rimuove il tag o la regola, i destinatari non vengono salvati e non è possibile inviare, riprendere o salvare come pubblico."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Scegli almeno un’autorizzazione."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Scegli tu ogni autorizzazione."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Scelga «Modifica», cambi o rimuova la regola, poi riprenda."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Può solo scrivere bozze. Un membro le rivede e le invia; questo spazio 
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Può scrivere solo bozze. Tu o il tuo team le rivedete e le inviate."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Rimuovi condizione"
 msgid "Remove condition {n}"
 msgstr "Rimuovi la condizione {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Rimuovi i tag eliminati"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Rimuovi dominio"
@@ -19268,6 +19280,8 @@ msgstr "A rotazione"
 msgid "Row actions"
 msgstr "Azioni della riga"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "I destinatari vengono presi allora; puoi tornare alla bozza fino all’i
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "I destinatari vengono presi quando l’invio parte: chi si iscrive dopo non lo riceve, e chi si cancella prima che la sua e-mail parta viene saltato. Puoi mettere in pausa o annullare mentre invia."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Qui i destinatari non si possono più cambiare. Duplichi questo invio, cambi la regola nella copia, poi annulli questo."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

@@ -9,6 +9,7 @@ import type {
   BroadcastCondition,
   BroadcastConditionOp,
 } from "@/lib/api"
+import { useContactTags } from "@/lib/workspace"
 
 const DAY_OPS = ["before", "after", "in_last_days", "not_in_last_days"] as const
 export const OPS: BroadcastConditionOp[] = [
@@ -142,6 +143,13 @@ export function splitValues(raw: string) {
     .map((v) => v.trim())
     .filter(Boolean)
     .slice(0, 50)
+}
+
+export function useGoneTagRules(enabled: boolean) {
+  const tags = useContactTags(enabled).data
+  const gone = (id: string) => !tags?.some((tag) => tag.id === id)
+  return (rules: BroadcastAudienceRule[]) =>
+    enabled && tags ? rules.flatMap((r, i) => (r.type === "tag" && r.tag_ids?.some(gone) ? [i] : [])) : []
 }
 
 export function audienceComplete(a: BroadcastAudience) {

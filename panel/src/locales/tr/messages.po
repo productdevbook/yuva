@@ -2560,6 +2560,10 @@ msgstr "geçiş anahtarı"
 msgid "A PDF can have at most 100 pages."
 msgstr "Bir PDF en çok 100 sayfa olabilir."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Bu kuraldaki bir kişi etiketi silindi. Etiketi ya da kuralı kaldırana kadar alıcılar kaydedilmez; bu e-posta gönderilemez, sürdürülemez ve hedef kitle olarak kaydedilemez."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "En az bir izin seçin."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Her izni kendiniz seçin."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "“Düzenle” düğmesine basın, kuralı değiştirin ya da kaldırın, sonra sürdürün."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Yalnızca taslak yazabilir. Bir üye inceleyip gönderir; bu çalışma 
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Yalnızca taslak yazabilir. Bunları siz ya da ekibiniz gözden geçirip gönderirsiniz."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "Henüz devam ettirilemiyor:"
 
@@ -18386,6 +18394,10 @@ msgstr "Koşulu kaldır"
 msgid "Remove condition {n}"
 msgstr "{n}. koşulu kaldır"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Silinmiş etiketleri kaldır"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Alan adını kaldır"
@@ -19268,6 +19280,8 @@ msgstr "Sırayla"
 msgid "Row actions"
 msgstr "Satır eylemleri"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Alıcılar o anda belirlenir; başlayana kadar taslağa dönebilirsiniz.
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Alıcılar gönderim başladığında belirlenir: sonradan abone olanlar almaz, e-postası gitmeden ayrılan atlanır. Gönderim sürerken duraklatabilir ya da iptal edebilirsiniz."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Alıcılar artık burada değiştirilemez. Bu bülteni çoğaltın, kopyada kuralı değiştirin, sonra bunu iptal edin."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

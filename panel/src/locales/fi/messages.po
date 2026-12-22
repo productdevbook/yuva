@@ -2560,6 +2560,10 @@ msgstr "pääsyavain"
 msgid "A PDF can have at most 100 pages."
 msgstr "PDF:ssä voi olla enintään 100 sivua."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "Tämän säännön henkilötunniste on poistettu. Kunnes poistat tunnisteen tai säännön, vastaanottajia ei tallenneta eikä tätä voi lähettää, jatkaa tai tallentaa kohdeyleisöksi."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Valitse vähintään yksi oikeus."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Valitse jokainen oikeus itse."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Valitse ”Muokkaa”, muuta sääntöä tai poista se ja jatka sitten."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Se voi vain kirjoittaa luonnoksia. Jäsen tarkistaa ja lähettää ne; t
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Se voi kirjoittaa vain luonnoksia. Sinä tai tiimisi tarkistatte ja lähetätte ne."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Poista ehto"
 msgid "Remove condition {n}"
 msgstr "Poista ehto {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Poista poistetut tunnisteet säännöstä"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Poista verkkotunnus"
@@ -19268,6 +19280,8 @@ msgstr "Vuorotellen"
 msgid "Row actions"
 msgstr "Rivin toiminnot"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Vastaanottajat poimitaan silloin; voit palata luonnokseen aloitukseen as
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Vastaanottajat poimitaan, kun lähetys alkaa: myöhemmin tilaavat eivät saa sitä, ja ennen viestinsä lähtöä tilauksen perineet ohitetaan. Voit keskeyttää tai peruuttaa lähetyksen aikana."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Vastaanottajia ei voi enää muuttaa täällä. Monista tämä joukkolähetys, muuta sääntöä kopiossa ja peruuta sitten tämä."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."

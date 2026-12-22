@@ -6,7 +6,14 @@ import { LanguagePicker } from "@/components/LanguagePicker"
 import { RemovableChip } from "@/components/RemovableChip"
 import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
-import { audienceComplete, blankRule, MAX_CONDITIONS, MAX_RULES, ruleValid } from "@/features/broadcasts/audience"
+import {
+  audienceComplete,
+  blankRule,
+  MAX_CONDITIONS,
+  MAX_RULES,
+  ruleValid,
+  useGoneTagRules,
+} from "@/features/broadcasts/audience"
 import { ConditionRow } from "@/features/broadcasts/ConditionRow"
 import { ListChecks } from "@/features/broadcasts/ListChecks"
 import { useLists } from "@/features/broadcasts/listQueries"
@@ -42,6 +49,7 @@ export function AudienceFields({
   const { t } = useLingui()
   const language = useLanguageName()
   const { conditions, locales, rules } = value
+  const goneTags = useGoneTagRules(rules.some((r) => r.type === "tag"))(rules).length > 0
   const [dialog, setDialog] = useState<"use" | "save" | null>(null)
   const [copies, setCopies] = useState(0)
   const lists = useLists(inboxId, false)
@@ -67,7 +75,7 @@ export function AudienceFields({
             type="button"
             variant="outline"
             size="sm"
-            disabled={empty || !audienceComplete(value)}
+            disabled={empty || goneTags || !audienceComplete(value)}
             onClick={() => setDialog("save")}
           >
             <Trans>Save this audience</Trans>

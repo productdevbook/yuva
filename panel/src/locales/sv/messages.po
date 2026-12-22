@@ -2560,6 +2560,10 @@ msgstr "en passkey"
 msgid "A PDF can have at most 100 pages."
 msgstr "En PDF kan ha högst 100 sidor."
 
+#: src/features/broadcasts/Incomplete.tsx
+msgid "A people tag in this rule was deleted. Until you remove the tag or the rule, the recipients are not saved and this cannot be sent, resumed or saved as an audience."
+msgstr "En persontagg i den här regeln har raderats. Tills du tar bort taggen eller regeln sparas inte mottagarna, och det här kan inte skickas, återupptas eller sparas som målgrupp."
+
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
 #: src/features/settings/rules/text.ts
@@ -6067,6 +6071,10 @@ msgstr "Välj minst en behörighet."
 #: src/features/settings/connections/ApiKeyNewPage.tsx
 msgid "Choose each permission yourself."
 msgstr "Välj varje behörighet själv."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "Choose Edit, change or remove the rule, then resume."
+msgstr "Välj ”Redigera”, ändra eller ta bort regeln och återuppta sedan."
 
 #: src/features/overview/Headline.tsx
 msgid "Choose how customers reach you."
@@ -11303,7 +11311,7 @@ msgstr "Den kan bara skriva utkast. En medlem granskar och skickar dem; det här
 msgid "It can write drafts only. You or your team review and send them."
 msgstr "Den kan bara skriva utkast. Du eller ditt team granskar och skickar dem."
 
-#: src/features/broadcasts/TriggeredPage.tsx
+#: src/features/broadcasts/ActionProblem.tsx
 msgid "It cannot resume yet:"
 msgstr "It cannot resume yet:"
 
@@ -18386,6 +18394,10 @@ msgstr "Ta bort villkor"
 msgid "Remove condition {n}"
 msgstr "Ta bort villkor {n}"
 
+#: src/features/broadcasts/RuleRow.tsx
+msgid "Remove deleted tags"
+msgstr "Ta bort raderade taggar"
+
 #: src/features/public/OwnDomain.tsx
 msgid "Remove domain"
 msgstr "Ta bort domän"
@@ -19268,6 +19280,8 @@ msgstr "I tur och ordning"
 msgid "Row actions"
 msgstr "Radåtgärder"
 
+#: src/features/broadcasts/ActionProblem.tsx
+#: src/features/broadcasts/Incomplete.tsx
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/conversation/messages/context.ts
 msgid "Rule {rule}"
@@ -24006,6 +24020,10 @@ msgstr "Mottagarna tas då; du kan gå tillbaka till utkastet tills det startar.
 #: src/features/broadcasts/ConfirmSend.tsx
 msgid "The recipients are taken when sending starts: people who subscribe later do not get it, and anyone who unsubscribes before their mail goes out is skipped. You can pause or cancel while it sends."
 msgstr "Mottagarna fastställs när utskicket startar: personer som prenumererar senare får det inte, och den som avregistrerar sig innan hens mejl skickas hoppas över. Du kan pausa eller avbryta medan det skickas."
+
+#: src/features/broadcasts/ActionProblem.tsx
+msgid "The recipients can no longer be changed here. Duplicate this broadcast, change the rule in the copy, then cancel this one."
+msgstr "Mottagarna kan inte längre ändras här. Duplicera utskicket, ändra regeln i kopian och avbryt sedan det här."
 
 #: src/features/settings/products/deliverabilityLines.ts
 msgid "The record at {name} is published."
