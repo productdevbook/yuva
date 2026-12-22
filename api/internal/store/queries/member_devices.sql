@@ -26,7 +26,7 @@ RETURNING *;
 SELECT * FROM member_devices WHERE workspace_id = @workspace_id AND member_id = @member_id ORDER BY created_at DESC, id DESC;
 
 -- name: GetMemberDeviceClient :one
-SELECT cl.client_id FROM member_devices d
+SELECT cl.client_id AS client_key, g.scopes FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE d.workspace_id = @workspace_id AND d.member_id = @member_id AND d.id = @id;
@@ -35,7 +35,7 @@ WHERE d.workspace_id = @workspace_id AND d.member_id = @member_id AND d.id = @id
 DELETE FROM member_devices WHERE workspace_id = @workspace_id AND member_id = @member_id AND id = @id;
 
 -- name: ListPushableDevices :many
-SELECT d.id, cl.client_id AS client_key FROM member_devices d
+SELECT d.id, cl.client_id AS client_key, g.scopes FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id AND g.revoked_at IS NULL
 JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE d.workspace_id = @workspace_id AND d.member_id = @member_id
@@ -44,7 +44,7 @@ ORDER BY d.created_at, d.id;
 -- name: GetLiveMemberDevice :one
 -- The device while its app could still sign requests: what GetOAuthAccess asks of a grant, and a refresh token.
 SELECT d.id, d.platform, d.environment, d.token, d.app_id, d.key, d.member_id, m.person_id, m.role,
-       g.resource, g.sso_settings_id, g.drafts_only, g.inbox_limited, cl.client_id AS client_key
+       g.resource, g.scopes, g.sso_settings_id, g.drafts_only, g.inbox_limited, cl.client_id AS client_key
 FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id AND g.revoked_at IS NULL
 JOIN oauth_clients cl ON cl.id = g.client_id

@@ -190,7 +190,7 @@ Built with #365.
   broadcast replies, monitors) asks `pushTargetsFor` for browsers and devices, so a server without VAPID keys
   pushes to apps. Migrations tell their owner by e-mail only and push to neither. Event preferences, inbox overrides,
   away, viewing, pause and quiet hours apply unchanged **[Exists]**.
-- **[Exists]** Job `push_device_send` (outbound queue, 5 attempts, 30 s), args `{workspace_id,
+- **[Exists]** Job `push_device_send` (outbound queue, 5 attempts, 30 s for each relay request), args `{workspace_id,
   device_id, payload, ttl, urgency, collapse_id, message_id?}`. Before each attempt: grant live,
   member still sees the inbox (`pushStillAllowed`), `ssoGate` passes, apps on.
 - **[Exists]** `dropPushes` on redaction covers the new kind.
@@ -200,8 +200,9 @@ Built with #365.
 - **[Exists]** `YUVA_PUSH_RELAY`: URL (default `https://push.useyuva.com`), or `off`. https, no private
   address unless webhooks allow private ones. Nothing is contacted until a device exists.
 - **[Exists]** The key is fetched by the first send (`POST {relay}/v1/servers`), one row per relay URL.
-  `401 invalid_key`: drop, fetch once more. `410`: delete the device. `429`, `5xx`, network: retry.
-  Other `4xx`: record `last_error`, no retry. Registration never waits on the relay.
+  `401 invalid_key`: drop, fetch once more. `410`: delete the device. `429`, `5xx`, network: retry,
+  after `Retry-After` when given, which costs no attempt and never outlasts the TTL.
+  Other `4xx`: record `last_error` (our words, never the relay's), no retry. Registration never waits on the relay.
 
 ### Relay
 

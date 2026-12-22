@@ -331,7 +331,7 @@ func New(d Deps) *Server {
 	}
 	var relay *pushRelay
 	if d.Push.Relay != "" {
-		relay = &pushRelay{url: d.Push.Relay, client: hooks, fetching: make(chan struct{}, 1)}
+		relay = &pushRelay{url: d.Push.Relay, client: webhook.NewClientTimeout(d.Webhooks.AllowPrivate, d.Webhooks.Resolver, relayTimeout).WithRootCAs(d.Webhooks.RootCAs), fetching: make(chan struct{}, 1)}
 		if d.Push.RelayClient != nil {
 			relay.client = d.Push.RelayClient
 		}

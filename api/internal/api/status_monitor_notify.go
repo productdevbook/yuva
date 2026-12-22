@@ -223,7 +223,7 @@ func (s *Server) pushStatusMonitor(ctx context.Context, member, person uuid.UUID
 	}
 	_, err = s.jobs.InsertMany(ctx, pushJobs(targets, PushArgs{
 		WorkspaceID: &ws, Payload: mustJSON(payload), TTL: int(liveNotificationTTL / time.Second), Urgency: "high",
-		Topic: strings.ReplaceAll(m.ID.String(), "-", ""),
+		Topic: strings.ReplaceAll(m.ID.String(), "-", ""), Scope: oas.StatusRead,
 	}))
 	return err
 }

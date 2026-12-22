@@ -3015,9 +3015,13 @@ caller, because the phone changed hands. `pushTargetsFor` answers the browsers a
 to, so every source (messages, SLA, scheduled and failed sends, forwarded mail, broadcast replies, status
 monitors) follows the same settings, viewing, away, pause and quiet hours for both, and either works without the
 other: a server without VAPID keys still pushes to apps. One `push_device_send` job sends each, with the same
-TTL, urgency and collapse id. Before every attempt it asks what the app's own request would be asked: a grant
-that is not revoked, with an unexpired refresh token and for the whole API, single sign-on, `YUVA_MEMBER_APPS`,
-and the member's access to the inbox. Redaction deletes the jobs that quote the message. Whatever revokes a
+TTL, urgency and collapse id. On every attempt, after it has the relay's key and again after a `401`, it asks what the app's own request
+would be asked: a grant that is not revoked, with an unexpired refresh token, for the whole API and with
+`conversations:read` (a monitor's push to a listed client also needs `status:read`), single sign-on and
+`YUVA_MEMBER_APPS`. Last before the text is sent, to browsers and devices alike (`pushStillShown`), it reads the
+message and the conversation again, without a lock, and drops the push when the message is redacted, deleted or in
+another conversation, the conversation is trashed, deleted or merged away, or the member cannot read the inbox it
+is in now. Redaction deletes the jobs that quote the message. Whatever revokes a
 grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
 misses the other.
 
@@ -3029,7 +3033,10 @@ with the text of the device id as additional data, from at most 2,500 bytes (the
 title), since APNs takes 4 KB. The first send asks the relay for this server's key (`POST /v1/servers`), kept
 sealed in `push_relay_keys`, one for each relay URL. That column is not re-sealed on a master key rotation: a
 key that no longer opens, or that the relay answers `401`, is dropped and asked for once more. `410` deletes the
-device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device.
+device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device. A
+`Retry-After` postpones the job without costing an attempt, and a push whose TTL ends before then is given up.
+What a relay writes in an answer is never stored or logged, only our own words for its status and known code. The
+server waits 30 seconds for an answer, longer than the relay waits for APNs and FCM.
 Registration never waits for the relay.
 
 While the panel is open, each browser can also alert in the tab itself (Settings ›
