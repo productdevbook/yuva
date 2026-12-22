@@ -156,7 +156,7 @@ no history. A change of URL sends `conversation.updated` (realtime and webhook);
 not. A merge keeps the newer of the two. Trash, deletion and retention remove it with the
 conversation. Never returned on `/client/v1`.
 
-As built: migration 00187, without a backfill: a conversation from before has no `latest_page` until a message
+As built: migration 00187 (00188 validates its checks outside the lock), without a backfill: a conversation from before has no `latest_page` until a message
 carries a page. `title` is empty again when the last kept page came without one, also on the same URL. A title that is
 too long or holds a NUL character is dropped alone and the URL stays, at the start too. Page feedback sets it as a
 start does. A message into a trashed conversation: the new conversation keeps the trashed one's start `page`, and its

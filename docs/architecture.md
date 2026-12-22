@@ -90,7 +90,7 @@ broken client shows up in its own error log instead of as a silently wrong devic
 keep their own copy: the conversation's latest value with `client_info_at` answers what support asks,
 and the integrator guide is `docs/headless.md` ("App and device details").
 
-Latest page (migration 00187). A visitor's message (JSON or multipart) takes `page_url` and `page_title` by the rule
+Latest page (migrations 00187 and 00188). A visitor's message (JSON or multipart) takes `page_url` and `page_title` by the rule
 of a conversation's start: origin and path, only on a chat channel that allows the origin, dropped otherwise, never a
 refusal. `conversations.latest_page_url`, `latest_page_title` and `latest_page_at` hold the page of the last message
 that carried one, set at the start too (page feedback included) and shown to members as `Conversation.latest_page`
