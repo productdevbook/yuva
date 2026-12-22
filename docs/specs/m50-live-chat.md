@@ -145,7 +145,7 @@ handshake's `Accept-Language` in every localized text of the frames, and a value
 `400 validation_failed` (`locale must be a language tag such as en or tr`). A change that leaves a connection's own
 text as it was sends it no `inbox.updated`.
 
-### 2.5 Latest page **[New]**
+### 2.5 Latest page **[Exists]**
 
 `ClientMessageCreate` and its multipart form: `page_url`, `page_title` with the limits and the rule of
 conversation start **[Exists]** (origin and path, chat channel with an allowed origin, else dropped;
@@ -155,6 +155,14 @@ each contact message that carries a kept page. Columns `conversations.latest_pag
 no history. A change of URL sends `conversation.updated` (realtime and webhook); the same URL does
 not. A merge keeps the newer of the two. Trash, deletion and retention remove it with the
 conversation. Never returned on `/client/v1`.
+
+As built: migration 00187, without a backfill: a conversation from before has no `latest_page` until a message
+carries a page. `title` is empty again when the last kept page came without one, also on the same URL. A title that is
+too long or holds a NUL character is dropped alone and the URL stays, at the start too. Page feedback sets it as a
+start does. A message into a trashed conversation: the new conversation keeps the trashed one's start `page`, and its
+`latest_page` is the message's page, else the trashed one's latest with its own `seen_at`. List items carry it as
+well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
+`client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
 
 ### 2.6 Proactive messages **[New]**
 
@@ -215,7 +223,7 @@ MCP: `list_proactive_messages`, `create_proactive_message`, `update_proactive_me
 ## 3. Jobs and events
 
 No new jobs. No new realtime types. `inbox.updated` **[Exists]** carries every new setting.
-`conversation.updated` gains `latest_page`. Widget DOM events are in 5.
+`conversation.updated` gains `latest_page` **[Exists]**. Widget DOM events are in 5.
 
 ## 4. Widget screens and states
 

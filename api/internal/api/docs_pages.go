@@ -186,6 +186,13 @@ func conversationPage(c store.Conversation) *oas.SourcePage {
 	return &oas.SourcePage{PageUrl: *c.PageUrl, PageTitle: c.PageTitle}
 }
 
+func latestPage(c store.Conversation) *oas.ConversationLatestPage {
+	if c.LatestPageUrl == nil || c.LatestPageAt == nil {
+		return nil
+	}
+	return &oas.ConversationLatestPage{Url: *c.LatestPageUrl, Title: c.LatestPageTitle, SeenAt: *c.LatestPageAt}
+}
+
 func docsSince(s *Server, days *int32) (time.Time, error) {
 	d := int32(defaultDocsDays)
 	if days != nil {

@@ -140,6 +140,7 @@ WHERE d.workspace_id = @workspace_id AND d.id = (
 
 -- name: SetMergedConversationTimes :one
 UPDATE conversations c SET last_message_at = sqlc.narg(last_message_at), last_activity_at = greatest(c.last_activity_at, @last_activity_at::timestamptz),
+    latest_page_url = sqlc.narg(latest_page_url), latest_page_title = sqlc.narg(latest_page_title), latest_page_at = sqlc.narg(latest_page_at),
     updated_at = @now
 WHERE c.workspace_id = @workspace_id AND c.id = @id
 RETURNING *;

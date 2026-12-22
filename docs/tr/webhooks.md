@@ -41,7 +41,7 @@ göre sıralayın.
 | Tür | Ne zaman | `data` |
 |---|---|---|
 | `conversation.created` | Bir konuşma başladı, geri bildirimler dahil | `conversation`, `contact` |
-| `conversation.updated` | Durum, atanan kişi, öncelik, etiketler, konu ya da spam işareti değişti veya konuşma taşındı | `conversation`, `contact` |
+| `conversation.updated` | Durum, atanan kişi, öncelik, etiketler, konu ya da spam işareti değişti, konuşma taşındı veya ziyaretçi başka bir sayfadan yazdı (`latest_page`) | `conversation`, `contact` |
 | `conversation.rated` | Kişi konuşmayı değerlendirdi (`conversation.rating`) | `conversation`, `contact` |
 | `conversation.trashed`, `conversation.restored` | Bir konuşma [Çöp kutusuna](headless.md#konuşmaları-silme) taşındı veya geri alındı | `conversation`, `contact` |
 | `conversation.deleted` | Çöp kutusu onu, taşındıktan 30 gün sonra kalıcı olarak sildi | yalnızca `id`, `inbox_id`, `contact_id` içeren `conversation` |

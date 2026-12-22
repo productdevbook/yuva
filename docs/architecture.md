@@ -90,6 +90,16 @@ broken client shows up in its own error log instead of as a silently wrong devic
 keep their own copy: the conversation's latest value with `client_info_at` answers what support asks,
 and the integrator guide is `docs/headless.md` ("App and device details").
 
+Latest page (migration 00187). A visitor's message (JSON or multipart) takes `page_url` and `page_title` by the rule
+of a conversation's start: origin and path, only on a chat channel that allows the origin, dropped otherwise, never a
+refusal. `conversations.latest_page_url`, `latest_page_title` and `latest_page_at` hold the page of the last message
+that carried one, set at the start too (page feedback included) and shown to members as `Conversation.latest_page`
+`{url, title?, seen_at}`; `page` stays where the conversation started, and pages, sites and reports still count that
+one. Only the last page is kept, no history: the conversation answers "where is the visitor now" without becoming a
+record of their browsing, and it goes with the row. `conversation.updated` (realtime and webhook) is sent when the URL
+changes, not for a new title or time. A conversation merge keeps the newer of the two; the conversation that replaces
+a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
+
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it
 is called change. Decisions:

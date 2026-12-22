@@ -291,9 +291,11 @@ func (s *Server) createFeedbackConversation(ctx context.Context, q *store.Querie
 		subj = *subject
 	}
 	kind := string(oas.ConversationKindFeedback)
+	now := s.now()
 	c, err := q.CreateConversation(ctx, store.CreateConversationParams{
 		ID: newID(), WorkspaceID: ws, InboxID: inboxID, ContactID: contactID, ChannelID: &channelID,
-		Subject: subj, Priority: string(oas.Normal), Kind: &kind, Feedback: mustJSON(fb), PageUrl: fb.PageUrl, PageTitle: fb.PageTitle, Now: s.now(),
+		Subject: subj, Priority: string(oas.Normal), Kind: &kind, Feedback: mustJSON(fb), PageUrl: fb.PageUrl, PageTitle: fb.PageTitle,
+		LatestPageUrl: fb.PageUrl, LatestPageTitle: fb.PageTitle, LatestPageAt: pageSeenAt(fb.PageUrl, now), Now: now,
 	})
 	return c, err
 }

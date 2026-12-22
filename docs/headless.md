@@ -168,6 +168,23 @@ return it inside `customer_content`. `/client/v1` never returns it. The server k
 nothing, pass `clientInfo: false` to `createYuvaClient()`, set `client-info="off"` on the widget, or
 `sendsClientInfo: false` in the Swift and Kotlin configuration.
 
+### The page the visitor is on
+
+`POST /client/v1/conversations` and `POST /client/v1/conversations/{id}/messages` (JSON or multipart) take
+`page_url` and `page_title`:
+
+```json
+{"body": "Is VAT included?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Pricing"}
+```
+
+The server keeps the address without query and fragment, and only on a `chat` channel that allows its origin.
+Anything else is dropped, also a title over 300 characters: the page never refuses a message. Members read the page
+of the visitor's latest message that carried one as `latest_page` (`url`, `title`, `seen_at`) on the conversation,
+next to `page`, where it started. Only the last page is kept, no history, and it goes with the conversation; a merge
+keeps the newer one. `conversation.updated` is sent when the address changes, not for another message from the same
+page. `/client/v1` never returns it. The widget and `createYuvaClient()` send the page when a conversation starts, not
+with later messages yet.
+
 Outside a browser, use an `app` channel's key; `chat` channels accept only their allowed origins.
 React hooks are in `useyuva/react`; every option is in the [SDK README](../sdk/js/README.md).
 

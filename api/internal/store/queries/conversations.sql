@@ -1,11 +1,13 @@
 -- name: CreateConversation :one
 INSERT INTO conversations (id, workspace_id, inbox_id, contact_id, channel_id, subject, priority,
                            assignee_id, spam, email_token, related_conversation_id, kind, feedback,
-                           email_address, page_url, page_title, help_article_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
+                           email_address, page_url, page_title, latest_page_url, latest_page_title, latest_page_at,
+                           help_article_id, channel_kind, automatic, last_activity_at, created_at, updated_at)
 VALUES (@id, @workspace_id, @inbox_id, @contact_id, @channel_id, @subject, @priority,
         @assignee_id, @spam, sqlc.narg(email_token), sqlc.narg(related_conversation_id),
         coalesce(sqlc.narg(kind)::text, 'conversation'), sqlc.narg(feedback), sqlc.narg(email_address),
-        sqlc.narg(page_url), sqlc.narg(page_title), sqlc.narg(help_article_id),
+        sqlc.narg(page_url), sqlc.narg(page_title), sqlc.narg(latest_page_url), sqlc.narg(latest_page_title), sqlc.narg(latest_page_at),
+        sqlc.narg(help_article_id),
         (SELECT ch.kind FROM channels ch WHERE ch.workspace_id = @workspace_id AND ch.id = @channel_id),
         @automatic::bool AND EXISTS (SELECT 1 FROM inboxes mi WHERE mi.workspace_id = @workspace_id AND mi.id = @inbox_id AND mi.purpose = 'mail'),
         @now, @now, @now)
@@ -34,6 +36,11 @@ UPDATE conversations SET subject = @subject, status = @status, snooze_until = @s
         WHEN status = 'snoozed' AND snooze_until IS NOT DISTINCT FROM @snooze_until THEN snoozed_by_member_id
         ELSE sqlc.narg(snoozed_by)::uuid END,
     snooze_returned_at = CASE WHEN status <> @status THEN sqlc.narg(snooze_returned_at)::timestamptz ELSE snooze_returned_at END
+WHERE workspace_id = @workspace_id AND id = @id
+RETURNING *;
+
+-- name: SetConversationLatestPage :one
+UPDATE conversations SET latest_page_url = @url::text, latest_page_title = sqlc.narg(title), latest_page_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;
 

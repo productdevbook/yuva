@@ -176,6 +176,23 @@ seine Konversationen) sowie in den Ereignissen und Webhooks, die sie tragen; `ge
 was er bekommt: Um nichts zu senden, übergeben Sie `clientInfo: false` an `createYuvaClient()`, setzen
 `client-info="off"` am Widget oder `sendsClientInfo: false` in der Swift- und Kotlin-Konfiguration.
 
+### Die Seite, auf der der Besucher ist
+
+`POST /client/v1/conversations` und `POST /client/v1/conversations/{id}/messages` (JSON oder Multipart) nehmen
+`page_url` und `page_title`:
+
+```json
+{"body": "Ist die MwSt. enthalten?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Preise"}
+```
+
+Der Server speichert die Adresse ohne Query und Fragment, und nur bei einem `chat`-Kanal, der ihren Origin erlaubt.
+Alles andere wird verworfen, auch ein Titel über 300 Zeichen: Die Seite führt nie zur Ablehnung einer Nachricht.
+Mitglieder lesen die Seite der neuesten Nachricht des Besuchers, die eine trug, als `latest_page` (`url`, `title`,
+`seen_at`) an der Konversation, neben `page`, wo sie begann. Nur die letzte Seite wird gespeichert, kein Verlauf, und
+sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere. `conversation.updated` wird gesendet,
+wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
+Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
+
 Außerhalb eines Browsers verwenden Sie den Schlüssel eines `app`-Kanals; `chat`-Kanäle akzeptieren
 nur ihre erlaubten Origins. React-Hooks liegen in `useyuva/react`; alle Optionen stehen in der
 [SDK-README](../../sdk/js/README.md).

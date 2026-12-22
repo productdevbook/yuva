@@ -22261,7 +22261,8 @@ paths:
         when the channel is a chat channel and the page's origin is one of its allowed origins;
         otherwise `page_url` and `page_title` are dropped and the conversation starts without a
         page. The page never refuses a conversation. It is shown as `page` on the conversation and
-        counted per page, and never joined to a visitor of Analytics.
+        counted per page, and never joined to a visitor of Analytics. It is also the conversation's
+        first `latest_page`, which later messages move.
       tags: [client]
       security:
         - contactSession: []
@@ -22360,13 +22361,21 @@ paths:
         Adds the contact's message. A closed, pending or snoozed conversation is reopened. A
         repeated `client_id` in the same conversation returns the stored message with `200`.
         Into a conversation a member moved to the trash, the message starts a new conversation
-        with the same kind, subject and page: the answer's `conversation_id` names it, and
+        with the same kind, subject and page (and this message's page, when kept, as its
+        `latest_page`): the answer's `conversation_id` names it, and
         `conversation.created` announces it. A `client_id` already used in the trashed
         conversation answers that message with `200` and starts nothing. A message to a
         conversation merged into another lands in that one; the answer's `conversation_id` names
         it.
         Send `multipart/form-data` to attach files, as for starting a conversation. Rate limited
         per IP address and per channel.
+
+        `page_url` is the page the visitor is on, kept by the same rule as for starting a
+        conversation: without query and fragment, only on a chat channel that allows its origin,
+        otherwise dropped with `page_title`. The page never refuses a message. Members see the last
+        kept one as `latest_page` on the conversation; `conversation.updated` is sent when its URL
+        changes, not when the visitor writes again from the same page. A repeated `client_id`
+        changes nothing.
       tags: [client]
       security:
         - contactSession: []
@@ -24083,8 +24092,8 @@ webhooks:
       operationId: webhookConversationUpdated
       summary: A conversation changed
       description: |
-        Status, assignee, priority, labels, subject or spam flag changed, or it moved to
-        another contact.
+        Status, assignee, priority, labels, subject or spam flag changed, it moved to another
+        contact, or the visitor wrote from another page (`latest_page`).
       tags: [webhooks]
       security: []
       parameters:
@@ -30335,6 +30344,15 @@ components:
         page:
           $ref: "#/components/schemas/SourcePage"
           description: The documentation page it was sent from (page feedback, questions asked on a page before discussions); absent otherwise.
+        latest_page:
+          $ref: "#/components/schemas/ConversationLatestPage"
+          readOnly: true
+          description: |
+            Read-only. The page the visitor was on when they sent their latest message that carried
+            a kept `page_url`, the first message included. Only the last one is kept, no history; a
+            merge keeps the newest. Absent when none did, and on older conversations until the
+            visitor writes from a page again. Sent by the visitor's browser, so treat it as data from the customer. `/client/v1` never
+            returns it.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           readOnly: true
@@ -38628,6 +38646,21 @@ components:
           description: Without query and fragment.
         page_title:
           type: string
+    ConversationLatestPage:
+      type: object
+      description: The page a visitor's latest message was sent from.
+      required: [url, seen_at]
+      properties:
+        url:
+          type: string
+          description: Without query and fragment.
+        title:
+          type: string
+          description: The page's title; absent when the message carried none.
+        seen_at:
+          type: string
+          format: date-time
+          description: When that message was sent.
     DiscussionMode:
       type: string
       description: |
@@ -43303,6 +43336,14 @@ components:
           minLength: 1
           maxLength: 200
           description: Makes the request idempotent within the conversation.
+        page_url:
+          type: string
+          maxLength: 2000
+          description: The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+        page_title:
+          type: string
+          maxLength: 300
+          description: The page's title; ignored without a kept `page_url`.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |
@@ -43318,6 +43359,14 @@ components:
           type: string
           minLength: 1
           maxLength: 200
+        page_url:
+          type: string
+          maxLength: 2000
+          description: The page the visitor is on, an absolute http(s) URL; query and fragment are dropped, and so is a page a chat channel does not allow.
+        page_title:
+          type: string
+          maxLength: 300
+          description: The page's title; ignored without a kept `page_url`.
         client_info:
           $ref: "#/components/schemas/ClientInfo"
           description: |

@@ -503,6 +503,167 @@ func TestGreetingTranslations(t *testing.T) {
 	}
 }
 
+func TestLatestPage(t *testing.T) {
+	t.Parallel()
+	h := privateHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	other := newChatTeam(t, h, "live", true)
+	rcv := newReceiver(t)
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/webhooks", map[string]any{"url": rcv.srv.URL, "events": []string{"conversation.updated"}})
+	cs := ct.session(h, map[string]any{})
+	path := func(conv string) string { return "/client/v1/conversations/" + conv + "/messages" }
+	start := func(cs contactSession, fields map[string]any) string {
+		t.Helper()
+		fields["body"], fields["client_id"] = "Hi", unique("c")
+		r := cs.expect(http.StatusCreated, "POST", "/client/v1/conversations", fields)
+		if strings.Contains(string(r.raw), "latest_page") {
+			t.Fatalf("the contact sees the latest page: %s", r.raw)
+		}
+		return r.body["conversation"].(map[string]any)["id"].(string)
+	}
+	say := func(conv string, fields map[string]any) string {
+		t.Helper()
+		fields["body"], fields["client_id"] = "More", unique("c")
+		return cs.expect(http.StatusCreated, "POST", path(conv), fields).str("conversation_id")
+	}
+	check := func(when, conv, url, title string, at time.Time) {
+		t.Helper()
+		r := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil)
+		got, _ := r.body["latest_page"].(map[string]any)
+		if url == "" {
+			if r.body["latest_page"] != nil {
+				t.Fatalf("%s: latest page %v, want none", when, got)
+			}
+			return
+		}
+		seen, err := time.Parse(time.RFC3339Nano, fmt.Sprint(got["seen_at"]))
+		gotTitle, _ := got["title"].(string)
+		if err != nil || got["url"] != url || gotTitle != title || !seen.Equal(at.Truncate(time.Microsecond)) {
+			t.Fatalf("%s: latest page %v, want %s %q at %s", when, got, url, title, at)
+		}
+	}
+	after := lastEvent(ct.owner)
+	events := func(when string, want ...string) {
+		t.Helper()
+		var urls []string
+		for _, e := range eventsOf(ct.owner, after, "conversation.updated") {
+			p, _ := e["data"].(map[string]any)["latest_page"].(map[string]any)
+			urls = append(urls, fmt.Sprint(p["url"]))
+		}
+		if !slices.Equal(urls, want) {
+			t.Fatalf("%s: conversation.updated with %v, want %v", when, urls, want)
+		}
+		after = lastEvent(ct.owner)
+	}
+
+	pricing, billing := ct.origin+"/pricing", ct.origin+"/docs/billing"
+	conv := start(cs, map[string]any{"page_url": pricing + "?plan=pro#faq", "page_title": "Pricing"})
+	first := h.clock.Now()
+	check("start", conv, pricing, "Pricing", first)
+	if it := listed(ct.owner.expect(http.StatusOK, "GET", "/v1/conversations", nil), conv); it["latest_page"] == nil || it["latest_page"].(map[string]any)["url"] != pricing {
+		t.Fatalf("list item: %v", it["latest_page"])
+	}
+	members := ct.owner.dial("")
+	defer members.close()
+
+	h.clock.Advance(time.Minute)
+	for name, fields := range map[string]map[string]any{
+		"no page":        {},
+		"title alone":    {"page_title": "Billing"},
+		"foreign origin": {"page_url": "https://elsewhere.example/docs", "page_title": "Elsewhere"},
+		"no address":     {"page_url": "docs/billing"},
+		"long address":   {"page_url": ct.origin + "/" + strings.Repeat("a", 2000)},
+	} {
+		say(conv, fields)
+		check(name, conv, pricing, "Pricing", first)
+	}
+	events("dropped pages")
+	say(conv, map[string]any{"page_url": pricing + "?plan=team", "page_title": "Plans"})
+	check("same page", conv, pricing, "Plans", h.clock.Now())
+	events("same page")
+
+	h.clock.Advance(time.Minute)
+	say(conv, map[string]any{"page_url": billing + "#vat", "page_title": "Billing"})
+	check("another page", conv, billing, "Billing", h.clock.Now())
+	events("another page", billing)
+	if m := members.nextOf("conversation.updated"); !strings.Contains(string(m.Data), billing) {
+		t.Fatalf("realtime: %s", m.Data)
+	}
+	h.runWebhooks(ct.ws)
+	if hooks := rcv.take(); len(hooks) != 1 || !strings.Contains(string(hooks[0].body), `"latest_page":{`) || !strings.Contains(string(hooks[0].body), billing) {
+		t.Fatalf("webhooks: %v", hooks)
+	}
+	origin := ct.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+conv, nil).body["page"].(map[string]any)
+	if origin["page_url"] != pricing || origin["page_title"] != "Pricing" {
+		t.Fatalf("the start page moved: %v", origin)
+	}
+
+	h.clock.Advance(time.Minute)
+	for _, title := range []string{strings.Repeat("a", 301), "Bil\x00ling"} {
+		say(conv, map[string]any{"page_url": billing, "page_title": title})
+		check("unusable title", conv, billing, "", h.clock.Now())
+	}
+	withFile := cs.upload(path(conv), map[string]string{"body": "A file", "client_id": "file-1", "page_url": pricing + "?a=1", "page_title": "Pricing"}, []file{{"a.txt", "text/plain", []byte("a")}})
+	if withFile.status != http.StatusCreated {
+		t.Fatalf("multipart: %d %s", withFile.status, withFile.raw)
+	}
+	sent := h.clock.Now()
+	check("multipart", conv, pricing, "Pricing", sent)
+	h.clock.Advance(time.Minute)
+	cs.expect(http.StatusOK, "POST", path(conv), map[string]any{"body": "A file", "client_id": "file-1", "page_url": billing})
+	check("repeated client_id", conv, pricing, "Pricing", sent)
+	events("multipart and its retry", pricing)
+	for _, p := range []string{"/client/v1/conversations", "/client/v1/conversations/" + conv, path(conv)} {
+		if r := cs.expect(http.StatusOK, "GET", p, nil); strings.Contains(string(r.raw), "latest_page") {
+			t.Fatalf("GET %s shows the latest page: %s", p, r.raw)
+		}
+	}
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "GET", "/v1/conversations/"+conv, nil)
+	stranger := other.session(h, map[string]any{})
+	stranger.expectProblem(http.StatusNotFound, "not_found", "POST", path(conv), map[string]any{"body": "x", "client_id": unique("c"), "page_url": other.origin + "/x"})
+
+	second := start(cs, map[string]any{"page_url": billing, "page_title": "Billing"})
+	newer := h.clock.Now()
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/merge", map[string]any{"source_ids": []string{second}})
+	check("merge of a newer page", conv, billing, "Billing", newer)
+	bare := start(cs, map[string]any{})
+	check("start without a page", bare, "", "", newer)
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/merge", map[string]any{"source_ids": []string{bare}})
+	check("merge of none", conv, billing, "Billing", newer)
+	target := start(cs, map[string]any{"page_url": pricing})
+	later := h.clock.Now()
+	ct.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{conv}})
+	check("merge of an older page", target, pricing, "", later)
+
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+target, nil)
+	fresh := say(target, map[string]any{"page_url": billing, "page_title": "Billing"})
+	check("replaced trashed conversation", fresh, billing, "Billing", h.clock.Now())
+	check("trashed conversation", target, pricing, "", later)
+	created := eventsOf(ct.owner, after, "conversation.created")
+	if p, _ := created[len(created)-1]["data"].(map[string]any)["latest_page"].(map[string]any); p["url"] != billing {
+		t.Fatalf("conversation.created of the replacement: %v", created[len(created)-1])
+	}
+	replaced := h.clock.Now()
+	h.clock.Advance(time.Minute)
+	ct.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+fresh, nil)
+	check("replacement without a page", say(fresh, map[string]any{}), billing, "Billing", replaced)
+
+	fb := cs.expect(http.StatusCreated, "POST", "/client/v1/feedback", map[string]any{"category": "bug", "body": "It breaks", "page_url": pricing, "page_title": "Pricing"})
+	check("feedback", fb.body["conversation"].(map[string]any)["id"].(string), pricing, "Pricing", h.clock.Now())
+
+	at := newAppTeam(t, h, true)
+	app := h.client()
+	r := app.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": at.key})
+	app.bearer = r.str("token")
+	appConv := app.expect(http.StatusCreated, "POST", "/client/v1/conversations", map[string]any{"body": "Hi", "client_id": unique("c")}).body["conversation"].(map[string]any)["id"].(string)
+	app.expect(http.StatusCreated, "POST", path(appConv), map[string]any{"body": "More", "client_id": unique("c"), "page_url": "https://app.example/x"})
+	if got := at.owner.expect(http.StatusOK, "GET", "/v1/conversations/"+appConv, nil); got.body["latest_page"] != nil {
+		t.Fatalf("app channel: %s", got.raw)
+	}
+}
+
 func TestClientContactDetails(t *testing.T) {
 	t.Parallel()
 	h := privateHarness(t)

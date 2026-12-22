@@ -171,6 +171,23 @@ taşıyan olaylarda ve webhook'larda okur; MCP'nin `get_conversation` ve `get_co
 şey göndermemek için `createYuvaClient()`'a `clientInfo: false` verin, widget'ta `client-info="off"`
 kullanın ya da Swift ve Kotlin yapılandırmasında `sendsClientInfo: false` ayarlayın.
 
+### Ziyaretçinin bulunduğu sayfa
+
+`POST /client/v1/conversations` ve `POST /client/v1/conversations/{id}/messages` (JSON ya da multipart)
+`page_url` ve `page_title` alır:
+
+```json
+{"body": "KDV dahil mi?", "page_url": "https://www.example.com/pricing?plan=pro", "page_title": "Fiyatlar"}
+```
+
+Sunucu adresi sorgu ve parça (fragment) olmadan, yalnızca o origin'e izin veren bir `chat` kanalında saklar. Geri
+kalan her şey, 300 karakterden uzun bir başlık da, atılır: sayfa bir mesajı asla reddettirmez. Üyeler, ziyaretçinin
+sayfa taşıyan en son mesajının sayfasını konuşmada `latest_page` (`url`, `title`, `seen_at`) olarak okur; konuşmanın
+başladığı sayfa yanındaki `page` alanındadır. Yalnızca son sayfa saklanır, geçmiş tutulmaz ve konuşmayla birlikte
+silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres değiştiğinde gönderilir, aynı sayfadan gelen
+başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
+başlarken gönderir, sonraki mesajlarla henüz göndermez.
+
 Tarayıcı dışında bir `app` kanalının anahtarını kullanın; `chat` kanalları yalnızca izin verilen
 origin'leri kabul eder. React hook'ları `useyuva/react` içinde; tüm seçenekler
 [SDK README](../../sdk/js/README.md)'sinde.

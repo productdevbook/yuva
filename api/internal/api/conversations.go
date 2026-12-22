@@ -223,7 +223,7 @@ func (s *Server) listItems(ctx context.Context, p principal, rows []store.Conver
 	for i, r := range rows {
 		c := bodies[i]
 		out[i] = oas.ConversationListItem{
-			Id: c.Id, Number: c.Number, InboxId: c.InboxId, InboxPurpose: c.InboxPurpose, ContactId: c.ContactId, ChannelId: c.ChannelId, ChannelKind: c.ChannelKind, Kind: c.Kind, Feedback: c.Feedback, Page: c.Page, Subject: c.Subject,
+			Id: c.Id, Number: c.Number, InboxId: c.InboxId, InboxPurpose: c.InboxPurpose, ContactId: c.ContactId, ChannelId: c.ChannelId, ChannelKind: c.ChannelKind, Kind: c.Kind, Feedback: c.Feedback, Page: c.Page, LatestPage: c.LatestPage, Subject: c.Subject,
 			Status: c.Status, SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: c.Priority, Spam: c.Spam, Automatic: c.Automatic, AssigneeId: c.AssigneeId, TeamId: c.TeamId, FollowerIds: c.FollowerIds, AssignWaitingSince: c.AssignWaitingSince, Labels: c.Labels,
 			LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt, CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, Starred: starredFor(p, starred[r.ID]),
 			RelatedConversationId: c.RelatedConversationId, ClosedAt: c.ClosedAt, Rating: c.Rating, LastReadByContactAt: c.LastReadByContactAt, BroadcastId: c.BroadcastId,
@@ -240,7 +240,7 @@ func conversationFields(c store.Conversation, labels []uuid.UUID) oas.Conversati
 	}
 	out := oas.Conversation{
 		Id: c.ID, Number: c.Number, InboxId: c.InboxID, ContactId: c.ContactID, ChannelId: c.ChannelID, ChannelKind: (*oas.ChannelKind)(c.ChannelKind), Subject: c.Subject,
-		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
+		Kind: oas.ConversationKind(c.Kind), Feedback: conversationFeedback(c), Page: conversationPage(c), LatestPage: latestPage(c), Status: oas.ConversationStatus(c.Status), SnoozeUntil: c.SnoozeUntil, SnoozeReturnedAt: c.SnoozeReturnedAt, Priority: oas.Priority(c.Priority), Spam: c.Spam, Automatic: c.Automatic,
 		AssigneeId: c.AssigneeID, TeamId: c.TeamID, FollowerIds: []uuid.UUID{}, Labels: labels, LastMessageAt: c.LastMessageAt, LastActivityAt: c.LastActivityAt,
 		CreatedAt: c.CreatedAt, UpdatedAt: c.UpdatedAt, RelatedConversationId: c.RelatedConversationID, BroadcastId: c.BroadcastID,
 		ClosedAt: c.ClosedAt, Rating: conversationRating(c), LastReadByContactAt: c.LastReadByContactAt, Imported: conversationImport(c),
