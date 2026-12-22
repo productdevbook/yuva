@@ -1,0 +1,9 @@
+{{.Workspace}} yapay zekâ temsilcisi bütçesinin %80’ini kullandı
+
+{{.Workspace}} çalışma alanının yapay zekâ temsilcisi bu ay harcayabileceği {{.Budget}} tutarın {{.Spent}} kadarını kullandı.
+
+Bütçe bitince yapay zekâ temsilcisi yeni ay başlayana kadar durur ve mesajlar ekibinize her zamanki gibi ulaşır. Bütçeyi yükseltirseniz hemen devam eder.
+
+Tutarları Yuva liste fiyatlarından hesaplar; geçerli olan sağlayıcınızın faturasıdır.
+
+Ayarları açın: {{.URL}}

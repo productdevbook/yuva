@@ -203,6 +203,11 @@ var operationAccess = map[string]access{
 
 	"DeleteWorkspace": accessMember,
 
+	"UpdateAi":           accessMember,
+	"SetAiConnection":    accessMember,
+	"DeleteAiConnection": accessMember,
+	"TestAiConnection":   accessMember,
+
 	"GetSsoSettings":        accessMember,
 	"UpdateSsoSettings":     accessMember,
 	"SetSsoOidcProvider":    accessMember,
@@ -349,6 +354,9 @@ func workspaceFromQuery(r *http.Request) error {
 func (s *Server) authenticate(next oas.StrictHandlerFunc, operationID string) oas.StrictHandlerFunc {
 	return func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
 		ctx = context.WithValue(ctx, requestKey, r)
+		if s.ai.Off && aiOperations[operationID] {
+			return nil, errNotFound
+		}
 		kind := operationAccess[operationID]
 		if kind == accessPublic {
 			return next(ctx, w, r, request)

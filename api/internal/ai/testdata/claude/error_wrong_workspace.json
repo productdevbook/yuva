@@ -1,0 +1,8 @@
+{
+  "type": "error",
+  "error": {
+    "type": "not_found_error",
+    "message": "Workspace `6f1c2a52-7d1e-4d0f-9d35-0a4c3f1f2b11` not found."
+  },
+  "request_id": "req_011CSHoEeqs5C35K2UUqR7Fy"
+}

@@ -1,0 +1,9 @@
+Acme Support yapay zekâ temsilcisi durdu
+
+Acme Support çalışma alanının yapay zekâ temsilcisi Claude anahtarını kullanamıyor, bu yüzden yanıt vermiyor. Mesajlar ekibinize her zamanki gibi ulaşıyor.
+
+Claude hesabında kredi yok ya da harcama sınırına ulaşıldı. Kredi ekleyin veya sınırı oradan yükseltin.
+
+Yuva anahtarı 3 gün boyunca 30 dakikada bir yeniden dener ve çalıştığında yapay zekâ temsilcisini kendiliğinden açar. Sonrasında anahtarı ayarlardan sınayın.
+
+Ayarları açın: https://yuva.example.com/settings/ai?workspace=1

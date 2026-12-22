@@ -1,0 +1,5 @@
+{{template "heading" "The AI agent has used today's share"}}
+<p style="margin:0 0 16px 0;">Customers’ messages have used up what the AI agent of <strong>{{.Workspace}}</strong> may spend on them in one day: {{.Share}}, a fifth of the monthly budget of {{.Budget}}.</p>
+<p style="margin:0 0 16px 0;">Until midnight UTC messages reach your team as usual, without the AI agent. What your team starts itself, such as a draft, still works.</p>
+<p style="margin:0 0 16px 0;">If you raise the budget, the AI agent goes on at once.</p>
+{{template "button" (button .URL "Open the settings")}}

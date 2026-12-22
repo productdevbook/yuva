@@ -153,6 +153,9 @@ func TestMasterKeyRotation(t *testing.T) {
 		seal("issue_integrations.token", `SELECT token FROM issue_integrations WHERE workspace_id = $1 AND id = $2`, ws, issue, issueTokenContext(ws, issue)),
 		seal("issue_integrations.webhook_secret", `SELECT webhook_secret FROM issue_integrations WHERE workspace_id = $1 AND id = $2`, ws, issue, issueSecretContext(ws, issue)))
 
+	exec(`INSERT INTO ai_connections (workspace_id, provider, sealed_key, key_hint, has_stronger, checked_at, connected_at, created_at, updated_at) VALUES ($1, 'anthropic', $2, 'abcd', true, now(), now(), now(), now())`,
+		ws, seal("ai_connections.sealed_key", `SELECT sealed_key FROM ai_connections WHERE workspace_id = $1 AND $2::uuid IS NOT NULL`, ws, ws, aiKeyContext(ws)))
+
 	if err := onlyA.rememberOptOuts(ctx, st.Queries, ws, []string{"Gone@example.com"}, optOutErasure); err != nil {
 		t.Fatal(err)
 	}

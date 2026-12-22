@@ -74,6 +74,123 @@ func (e ActivityTargetType) Valid() bool {
 	}
 }
 
+// Defines values for AiBudgetState.
+const (
+	AiBudgetOk      AiBudgetState = "ok"
+	AiBudgetSpent   AiBudgetState = "spent"
+	AiBudgetWarning AiBudgetState = "warning"
+)
+
+// Valid indicates whether the value is a known member of the AiBudgetState enum.
+func (e AiBudgetState) Valid() bool {
+	switch e {
+	case AiBudgetOk:
+		return true
+	case AiBudgetSpent:
+		return true
+	case AiBudgetWarning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionError.
+const (
+	AiConnectionErrorCredit AiConnectionError = "credit"
+	AiConnectionErrorKey    AiConnectionError = "key"
+	AiConnectionErrorModel  AiConnectionError = "model"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionError enum.
+func (e AiConnectionError) Valid() bool {
+	switch e {
+	case AiConnectionErrorCredit:
+		return true
+	case AiConnectionErrorKey:
+		return true
+	case AiConnectionErrorModel:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiConnectionState.
+const (
+	AiConnectionFailing AiConnectionState = "failing"
+	AiConnectionOk      AiConnectionState = "ok"
+)
+
+// Valid indicates whether the value is a known member of the AiConnectionState enum.
+func (e AiConnectionState) Valid() bool {
+	switch e {
+	case AiConnectionFailing:
+		return true
+	case AiConnectionOk:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiModelChoice.
+const (
+	AiModelEconomy  AiModelChoice = "economy"
+	AiModelStronger AiModelChoice = "stronger"
+)
+
+// Valid indicates whether the value is a known member of the AiModelChoice enum.
+func (e AiModelChoice) Valid() bool {
+	switch e {
+	case AiModelEconomy:
+		return true
+	case AiModelStronger:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiProvider.
+const (
+	AiProviderAnthropic AiProvider = "anthropic"
+	AiProviderOpenai    AiProvider = "openai"
+)
+
+// Valid indicates whether the value is a known member of the AiProvider enum.
+func (e AiProvider) Valid() bool {
+	switch e {
+	case AiProviderAnthropic:
+		return true
+	case AiProviderOpenai:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AiRegion.
+const (
+	AiRegionEu     AiRegion = "eu"
+	AiRegionGlobal AiRegion = "global"
+	AiRegionUs     AiRegion = "us"
+)
+
+// Valid indicates whether the value is a known member of the AiRegion enum.
+func (e AiRegion) Valid() bool {
+	switch e {
+	case AiRegionEu:
+		return true
+	case AiRegionGlobal:
+		return true
+	case AiRegionUs:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AlertmanagerAlertStatus.
 const (
 	AlertmanagerAlertStatusFiring   AlertmanagerAlertStatus = "firing"
@@ -1192,6 +1309,10 @@ func (e AssignmentMode) Valid() bool {
 
 // Defines values for AuditAction.
 const (
+	AuditAiBudgetChanged                         AuditAction = "ai.budget_changed"
+	AuditAiConnected                             AuditAction = "ai.connected"
+	AuditAiDisconnected                          AuditAction = "ai.disconnected"
+	AuditAiKeyReplaced                           AuditAction = "ai.key_replaced"
 	AuditAnalyticsExportCreated                  AuditAction = "analytics_export.created"
 	AuditApiKeyCreated                           AuditAction = "api_key.created"
 	AuditApiKeyRevoked                           AuditAction = "api_key.revoked"
@@ -1304,6 +1425,14 @@ const (
 // Valid indicates whether the value is a known member of the AuditAction enum.
 func (e AuditAction) Valid() bool {
 	switch e {
+	case AuditAiBudgetChanged:
+		return true
+	case AuditAiConnected:
+		return true
+	case AuditAiDisconnected:
+		return true
+	case AuditAiKeyReplaced:
+		return true
 	case AuditAnalyticsExportCreated:
 		return true
 	case AuditApiKeyCreated:
@@ -9635,6 +9764,165 @@ type ActivityTarget struct {
 // ActivityTargetType defines model for ActivityTarget.Type.
 type ActivityTargetType string
 
+// Ai defines model for Ai.
+type Ai struct {
+	// Connection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+	// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+	// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+	Connection *AiConnection `json:"connection,omitempty"`
+
+	// MonthlyBudgetUsd Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+	// admins signed in to the panel.
+	MonthlyBudgetUsd *int32 `json:"monthly_budget_usd,omitempty"`
+
+	// PricesReadOn The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+	PricesReadOn *openapi_types.Date `json:"prices_read_on,omitempty"`
+
+	// Providers The providers a workspace can connect, with the two models of each.
+	Providers []AiProviderModels `json:"providers"`
+
+	// Spending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+	// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+	// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+	// connection, for owners and admins signed in to the panel.
+	Spending *AiSpending `json:"spending,omitempty"`
+}
+
+// AiBudgetState - `ok`: less than 80% of the monthly budget is spent.
+//   - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+//   - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+//     ends or the budget is raised.
+type AiBudgetState string
+
+// AiConnection Absent when no key is connected. It is `failing` once the provider refuses the key, the
+// account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+// again every 30 minutes for 3 days; a test that passes makes it `ok`.
+type AiConnection struct {
+	// CheckedAt When the key was last tested, also when the provider did not answer or the monthly budget
+	// left nothing for the test.
+	CheckedAt time.Time `json:"checked_at"`
+
+	// ConnectedAt When the present key was stored.
+	ConnectedAt time.Time `json:"connected_at"`
+
+	// ConnectedByMemberId The member who stored the present key; absent once they left.
+	ConnectedByMemberId *uuid.UUID `json:"connected_by_member_id,omitempty"`
+
+	// FailingSince Only while `failing`.
+	FailingSince *time.Time `json:"failing_since,omitempty"`
+
+	// KeyHint The key's last 4 characters. For owners and admins signed in to the panel.
+	KeyHint *string `json:"key_hint,omitempty"`
+
+	// LastError Only while `failing`.
+	LastError *AiConnectionError `json:"last_error,omitempty"`
+
+	// LastErrorAt Only while `failing`.
+	LastErrorAt *time.Time `json:"last_error_at,omitempty"`
+
+	// Models The model choices the key could use at the last test that passed.
+	Models   []AiModelChoice `json:"models"`
+	Provider AiProvider      `json:"provider"`
+
+	// ProviderWorkspaceId The Claude workspace a key of a whole organization works in. For owners and admins signed
+	// in to the panel.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`.
+	Region *AiRegion         `json:"region,omitempty"`
+	State  AiConnectionState `json:"state"`
+}
+
+// AiConnectionError - `key`: the provider refuses the key.
+// - `credit`: the account has no credit or reached its spend limit.
+// - `model`: the key has no access to the model.
+type AiConnectionError string
+
+// AiConnectionInput defines model for AiConnectionInput.
+type AiConnectionInput struct {
+	// Key An API key of the workspace's own account at the provider; not an admin key.
+	Key      string     `json:"key"`
+	Provider AiProvider `json:"provider"`
+
+	// ProviderWorkspaceId Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+	// organization.
+	ProviderWorkspaceId *string `json:"provider_workspace_id,omitempty"`
+
+	// Region Only for `openai`; `global` without it.
+	Region *AiRegion `json:"region,omitempty"`
+}
+
+// AiConnectionState defines model for AiConnectionState.
+type AiConnectionState string
+
+// AiModel defines model for AiModel.
+type AiModel struct {
+	Choice AiModelChoice `json:"choice"`
+
+	// Id The provider's name of the model.
+	//
+	// Examples: claude-haiku-5-5
+	Id string `json:"id"`
+
+	// Prices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+	Prices *AiModelPrices `json:"prices,omitempty"`
+}
+
+// AiModelChoice defines model for AiModelChoice.
+type AiModelChoice string
+
+// AiModelPrices List prices in US dollars for a million tokens. For owners and admins signed in to the panel.
+type AiModelPrices struct {
+	CacheRead  float64 `json:"cache_read"`
+	CacheWrite float64 `json:"cache_write"`
+	Input      float64 `json:"input"`
+	Output     float64 `json:"output"`
+}
+
+// AiProvider defines model for AiProvider.
+type AiProvider string
+
+// AiProviderModels defines model for AiProviderModels.
+type AiProviderModels struct {
+	Models   []AiModel  `json:"models"`
+	Provider AiProvider `json:"provider"`
+}
+
+// AiRegion Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+// region and cost 10% more.
+type AiRegion string
+
+// AiSpending What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+// the provider's invoice counts. A call is counted with the most it can cost while it runs and
+// with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+// connection, for owners and admins signed in to the panel.
+type AiSpending struct {
+	// CustomerDayLimitUsd What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+	CustomerDayLimitUsd float64 `json:"customer_day_limit_usd"`
+
+	// CustomerDaySpentUsd What they cost today (UTC).
+	CustomerDaySpentUsd float64 `json:"customer_day_spent_usd"`
+
+	// CustomerRestUntil Set when today's share is spent: customers' messages start no run until then. What members
+	// start themselves goes on.
+	CustomerRestUntil *time.Time `json:"customer_rest_until,omitempty"`
+
+	// Month The first day of the calendar month (UTC).
+	Month    openapi_types.Date `json:"month"`
+	SpentUsd float64            `json:"spent_usd"`
+
+	// State - `ok`: less than 80% of the monthly budget is spent.
+	// - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+	// - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+	//   ends or the budget is raised.
+	State AiBudgetState `json:"state"`
+}
+
+// AiUpdate defines model for AiUpdate.
+type AiUpdate struct {
+	MonthlyBudgetUsd int32 `json:"monthly_budget_usd"`
+}
+
 // AlertmanagerAlert defines model for AlertmanagerAlert.
 type AlertmanagerAlert struct {
 	Annotations  *map[string]string       `json:"annotations,omitempty"`
@@ -10884,7 +11172,8 @@ type AnalyticsRangeProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -12004,6 +12293,9 @@ type Attributes map[string]interface{}
 //   - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 //     when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 //     parameters used, never their values. The target is the broadcast.
+//   - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+//     last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+//     `to`, in US dollars a month. The target is the workspace.
 //
 // Details never make an action fail: when they would be too long, lists are replaced by
 // `<name>_count` and `truncated` is `true`.
@@ -12177,6 +12469,9 @@ type AuditEntry struct {
 	// - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
 	//   when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
 	//   parameters used, never their values. The target is the broadcast.
+	// - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+	//   last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+	//   `to`, in US dollars a month. The target is the workspace.
 	//
 	// Details never make an action fail: when they would be too long, lists are replaced by
 	// `<name>_count` and `truncated` is `true`.
@@ -13306,7 +13601,8 @@ type BroadcastProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -14208,7 +14504,8 @@ type ChangelogConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19301,7 +19598,8 @@ type EmailDesignProblem struct {
 	Errors *[]EmailDesignIssue `json:"errors,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -19730,7 +20028,8 @@ type EmailImageProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -21166,7 +21465,8 @@ type HelpConflictProblem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -24924,7 +25224,8 @@ type MigrationFileProblem struct {
 	Entry *string `json:"entry,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -26299,7 +26600,8 @@ type Problem struct {
 	Detail *string `json:"detail,omitempty"`
 
 	// Field `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-	// on saved views: the filter parameter refused.
+	// on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+	// the key needs it.
 	//
 	//
 	// Examples: order_id
@@ -31218,6 +31520,36 @@ type ListActivityParams struct {
 	// Limit Page size, 1 to 50; 20 by default.
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetAiParams defines parameters for GetAi.
+type GetAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateAiParams defines parameters for UpdateAi.
+type UpdateAiParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteAiConnectionParams defines parameters for DeleteAiConnection.
+type DeleteAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// SetAiConnectionParams defines parameters for SetAiConnection.
+type SetAiConnectionParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// TestAiConnectionParams defines parameters for TestAiConnection.
+type TestAiConnectionParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -36691,6 +37023,12 @@ type MarkReaderNotificationsReadJSONRequestBody = ReaderNotificationsRead
 // CreateReaderTokenJSONRequestBody defines body for CreateReaderToken for application/json ContentType.
 type CreateReaderTokenJSONRequestBody = ReaderTokenCreate
 
+// UpdateAiJSONRequestBody defines body for UpdateAi for application/json ContentType.
+type UpdateAiJSONRequestBody = AiUpdate
+
+// SetAiConnectionJSONRequestBody defines body for SetAiConnection for application/json ContentType.
+type SetAiConnectionJSONRequestBody = AiConnectionInput
+
 // CreateAnalyticsPropertyJSONRequestBody defines body for CreateAnalyticsProperty for application/json ContentType.
 type CreateAnalyticsPropertyJSONRequestBody = AnalyticsPropertyCreate
 
@@ -41907,6 +42245,21 @@ type ServerInterface interface {
 	// ListActivity What the team did lately
 	// (GET /v1/activity)
 	ListActivity(w http.ResponseWriter, r *http.Request, params ListActivityParams)
+	// GetAi The AI agent's connection
+	// (GET /v1/ai)
+	GetAi(w http.ResponseWriter, r *http.Request, params GetAiParams)
+	// UpdateAi Change the AI agent's monthly budget
+	// (PATCH /v1/ai)
+	UpdateAi(w http.ResponseWriter, r *http.Request, params UpdateAiParams)
+	// DeleteAiConnection Disconnect the AI provider
+	// (DELETE /v1/ai/connection)
+	DeleteAiConnection(w http.ResponseWriter, r *http.Request, params DeleteAiConnectionParams)
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	// (PUT /v1/ai/connection)
+	SetAiConnection(w http.ResponseWriter, r *http.Request, params SetAiConnectionParams)
+	// TestAiConnection Test the connected key
+	// (POST /v1/ai/connection/test)
+	TestAiConnection(w http.ResponseWriter, r *http.Request, params TestAiConnectionParams)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(w http.ResponseWriter, r *http.Request, params ListAnalyticsPropertiesParams)
@@ -45767,6 +46120,211 @@ func (siw *ServerInterfaceWrapper) ListActivity(w http.ResponseWriter, r *http.R
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListActivity(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetAi operation middleware
+func (siw *ServerInterfaceWrapper) GetAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetAi(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateAi operation middleware
+func (siw *ServerInterfaceWrapper) UpdateAi(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateAiParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateAi(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) DeleteAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteAiConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// SetAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) SetAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params SetAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.SetAiConnection(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// TestAiConnection operation middleware
+func (siw *ServerInterfaceWrapper) TestAiConnection(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params TestAiConnectionParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.TestAiConnection(w, r, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -80781,6 +81339,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/analytics-shares/{token}/query", wrapper.QuerySharedAnalytics)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/analytics-shares/{token}/realtime", wrapper.GetSharedAnalyticsRealtime)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/status/{slug}", wrapper.GetClientStatusPage)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/ai", wrapper.GetAi)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/ai", wrapper.UpdateAi)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/ai/connection", wrapper.DeleteAiConnection)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/v1/ai/connection", wrapper.SetAiConnection)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/ai/connection/test", wrapper.TestAiConnection)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/slack", wrapper.DisconnectSlack)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/slack", wrapper.GetSlack)
 	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/slack", wrapper.UpdateSlack)
@@ -89746,6 +90309,472 @@ func (response ListActivity404ApplicationProblemPlusJSONResponse) VisitListActiv
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAiRequestObject struct {
+	Params GetAiParams
+}
+
+type GetAiResponseObject interface {
+	VisitGetAiResponse(w http.ResponseWriter) error
+}
+
+type GetAi200JSONResponse Ai
+
+func (response GetAi200JSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetAi401ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAi403ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetAi404ApplicationProblemPlusJSONResponse) VisitGetAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAiRequestObject struct {
+	Params UpdateAiParams
+	Body   *UpdateAiJSONRequestBody
+}
+
+type UpdateAiResponseObject interface {
+	VisitUpdateAiResponse(w http.ResponseWriter) error
+}
+
+type UpdateAi200JSONResponse Ai
+
+func (response UpdateAi200JSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateAi400ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi401ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi403ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi404ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateAi409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateAi409ApplicationProblemPlusJSONResponse) VisitUpdateAiResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnectionRequestObject struct {
+	Params DeleteAiConnectionParams
+}
+
+type DeleteAiConnectionResponseObject interface {
+	VisitDeleteAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type DeleteAiConnection204Response struct {
+}
+
+func (response DeleteAiConnection204Response) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteAiConnection401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteAiConnection401ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection403ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection404ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteAiConnection409ApplicationProblemPlusJSONResponse) VisitDeleteAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnectionRequestObject struct {
+	Params SetAiConnectionParams
+	Body   *SetAiConnectionJSONRequestBody
+}
+
+type SetAiConnectionResponseObject interface {
+	VisitSetAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type SetAiConnection200JSONResponse Ai
+
+func (response SetAiConnection200JSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response SetAiConnection400ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection401ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection401ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection403ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection404ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection409ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection429ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type SetAiConnection502ApplicationProblemPlusJSONResponse Problem
+
+func (response SetAiConnection502ApplicationProblemPlusJSONResponse) VisitSetAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(502)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnectionRequestObject struct {
+	Params TestAiConnectionParams
+}
+
+type TestAiConnectionResponseObject interface {
+	VisitTestAiConnectionResponse(w http.ResponseWriter) error
+}
+
+type TestAiConnection200JSONResponse Ai
+
+func (response TestAiConnection200JSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response TestAiConnection401ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection403ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection403ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection404ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection404ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection409ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection409ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection429ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection429ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type TestAiConnection502ApplicationProblemPlusJSONResponse Problem
+
+func (response TestAiConnection502ApplicationProblemPlusJSONResponse) VisitTestAiConnectionResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(502)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -134945,6 +135974,21 @@ type StrictServerInterface interface {
 	// ListActivity What the team did lately
 	// (GET /v1/activity)
 	ListActivity(ctx context.Context, request ListActivityRequestObject) (ListActivityResponseObject, error)
+	// GetAi The AI agent's connection
+	// (GET /v1/ai)
+	GetAi(ctx context.Context, request GetAiRequestObject) (GetAiResponseObject, error)
+	// UpdateAi Change the AI agent's monthly budget
+	// (PATCH /v1/ai)
+	UpdateAi(ctx context.Context, request UpdateAiRequestObject) (UpdateAiResponseObject, error)
+	// DeleteAiConnection Disconnect the AI provider
+	// (DELETE /v1/ai/connection)
+	DeleteAiConnection(ctx context.Context, request DeleteAiConnectionRequestObject) (DeleteAiConnectionResponseObject, error)
+	// SetAiConnection Connect Claude or OpenAI, or replace the key
+	// (PUT /v1/ai/connection)
+	SetAiConnection(ctx context.Context, request SetAiConnectionRequestObject) (SetAiConnectionResponseObject, error)
+	// TestAiConnection Test the connected key
+	// (POST /v1/ai/connection/test)
+	TestAiConnection(ctx context.Context, request TestAiConnectionRequestObject) (TestAiConnectionResponseObject, error)
 	// ListAnalyticsProperties List analytics properties
 	// (GET /v1/analytics/properties)
 	ListAnalyticsProperties(ctx context.Context, request ListAnalyticsPropertiesRequestObject) (ListAnalyticsPropertiesResponseObject, error)
@@ -138515,6 +139559,150 @@ func (sh *strictHandler) ListActivity(w http.ResponseWriter, r *http.Request, pa
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListActivityResponseObject); ok {
 		if err := validResponse.VisitListActivityResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetAi operation middleware
+func (sh *strictHandler) GetAi(w http.ResponseWriter, r *http.Request, params GetAiParams) {
+	var request GetAiRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetAi(ctx, request.(GetAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetAiResponseObject); ok {
+		if err := validResponse.VisitGetAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateAi operation middleware
+func (sh *strictHandler) UpdateAi(w http.ResponseWriter, r *http.Request, params UpdateAiParams) {
+	var request UpdateAiRequestObject
+
+	request.Params = params
+
+	var body UpdateAiJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateAi(ctx, request.(UpdateAiRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateAi")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateAiResponseObject); ok {
+		if err := validResponse.VisitUpdateAiResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteAiConnection operation middleware
+func (sh *strictHandler) DeleteAiConnection(w http.ResponseWriter, r *http.Request, params DeleteAiConnectionParams) {
+	var request DeleteAiConnectionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteAiConnection(ctx, request.(DeleteAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteAiConnectionResponseObject); ok {
+		if err := validResponse.VisitDeleteAiConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// SetAiConnection operation middleware
+func (sh *strictHandler) SetAiConnection(w http.ResponseWriter, r *http.Request, params SetAiConnectionParams) {
+	var request SetAiConnectionRequestObject
+
+	request.Params = params
+
+	var body SetAiConnectionJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.SetAiConnection(ctx, request.(SetAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "SetAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(SetAiConnectionResponseObject); ok {
+		if err := validResponse.VisitSetAiConnectionResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// TestAiConnection operation middleware
+func (sh *strictHandler) TestAiConnection(w http.ResponseWriter, r *http.Request, params TestAiConnectionParams) {
+	var request TestAiConnectionRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.TestAiConnection(ctx, request.(TestAiConnectionRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "TestAiConnection")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(TestAiConnectionResponseObject); ok {
+		if err := validResponse.VisitTestAiConnectionResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

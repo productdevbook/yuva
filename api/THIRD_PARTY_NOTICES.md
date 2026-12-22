@@ -3,6 +3,16 @@
 Data that the server embeds or downloads, with its source and license. Go modules the server
 depends on keep their own licenses in their own repositories.
 
+## Model provider SDKs
+
+`internal/ai` calls Claude and OpenAI through their official Go modules, compiled into the binary unchanged.
+Both are licensed under the Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0) and ship no
+NOTICE file:
+
+- `github.com/anthropics/anthropic-sdk-go/v2` (https://github.com/anthropics/anthropic-sdk-go). Its
+  `LICENSE-MIT` also covers earlier contributions, Copyright 2023 Anthropic, PBC.
+- `github.com/openai/openai-go/v4` (https://github.com/openai/openai-go).
+
 ## Embedded in the binary
 
 `internal/analytics/lists/` holds lists that analytics matches requests against; `update.go` in that

@@ -11,6 +11,53 @@ import (
 	"uuid"
 )
 
+type AiBudget struct {
+	WorkspaceID       uuid.UUID
+	Month             time.Time
+	SpentMicros       int64
+	Day               time.Time
+	DayCustomerMicros int64
+	WarnedAt          *time.Time
+	StoppedAt         *time.Time
+	DayStoppedAt      *time.Time
+}
+
+type AiConnection struct {
+	WorkspaceID         uuid.UUID
+	Provider            string
+	Region              string
+	PriceFactor         *int16
+	SealedKey           []byte
+	KeyHint             string
+	ProviderWorkspaceID *string
+	HasStronger         bool
+	State               string
+	FailingSince        *time.Time
+	FailingNotifiedAt   *time.Time
+	LastError           *string
+	LastErrorAt         *time.Time
+	CheckedAt           time.Time
+	MonthlyBudgetUsd    int32
+	ConnectedByMemberID *uuid.UUID
+	ConnectedAt         time.Time
+	CreatedAt           time.Time
+	UpdatedAt           time.Time
+}
+
+type AiUsageDaily struct {
+	WorkspaceID      uuid.UUID
+	Day              time.Time
+	InboxID          *uuid.UUID
+	Purpose          string
+	Model            string
+	Calls            int64
+	InputTokens      int64
+	CacheReadTokens  int64
+	CacheWriteTokens int64
+	OutputTokens     int64
+	CostMicros       int64
+}
+
 type AnalyticsAlert struct {
 	ID           uuid.UUID
 	WorkspaceID  uuid.UUID

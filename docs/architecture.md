@@ -729,7 +729,10 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   never waits for a second pool connection; all other checks run before any transaction opens. Keys
   are HMAC-SHA256 (derived from the master key) of the limit name and its subject, truncated to 16
   bytes, so no address or e-mail address is stored. The 4 concurrent analytics queries per workspace
-  are leases in `rate_slots` (2 × the query timeout + 30 s, so a crashed process frees them). A River
+  are leases in `rate_slots` (2 × the query timeout + 30 s, so a crashed process frees them). So are the
+  AI agent's slots (M55): 3 answers at once per workspace and 1 for files, tries, saved questions and
+  indexing together. Those never wait, a job without one is snoozed for 2 seconds, and unlike the other
+  checks a database error refuses them, because the work costs the workspace money. A River
   job every minute deletes ended windows and leases. `rate_limits` and `rate_slots` are the written
   exception to the `workspace_id` rule: most limits are per address or token before any workspace is
   known, and the key is a hash. Sign-ups, migration connection tests and list imports count their
@@ -6056,8 +6059,25 @@ they belong to no channel. (#136, migration 00095)
   query and day (kept 90 days; queries shaped like an e-mail address, a URL or a number are stored as
   `(scrubbed)`), with no address, cookie, session or id. Articles and their revisions are the
   workspace's content: workspace deletion takes them, and retention days do not apply.
-- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks);
-  the monthly GeoIP download from DB-IP fetches a file and sends nothing about anyone.
+- Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks) and
+  what the AI agent (M55) sends to the workspace's chosen model provider, Claude or OpenAI, under the
+  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered; for
+  the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
+  fetches a file and sends nothing about anyone.
+- The provider key is sealed in `ai_connections` under a context of its own (`ai-key:` and the workspace
+  id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
+  it; owners and admins signed in to the panel see its last 4 characters. Only they connect, test,
+  replace or remove it: API keys, OAuth tokens and MCP get `403 member_session_required`. Removing it
+  deletes the row. A person may have 30 keys tested an hour, a workspace too (`takeEvery`), so the server
+  cannot be used to sort stolen keys; the tests of a failing connection by the job do not count.
+  `YUVA_AI=off` makes every AI endpoint answer `404` and stops the tests.
+- No AI call passes the workspace's monthly budget (10 USD by default, calendar month in UTC) by Yuva's
+  own count. Before each call, retries and key tests included, one statement adds the most it can cost to
+  `ai_budgets` and fails above the budget or, for runs a customer's message starts, above a fifth of it a
+  day; afterwards the difference to the real cost is given back. A call whose outcome is unknown stays
+  counted in full. The key test before a first connection is counted without a limit. Owners and admins
+  get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
+  and cost by day, inbox, purpose and model, without people or text.
 
 ## Hosting for others later
 
@@ -6114,6 +6134,8 @@ they belong to no channel. (#136, migration 00095)
     they returned.
   - App updates (M47): the App Store sweep lists the `app` channels of every workspace that are due for a
     lookup; everything after it is scoped by the workspace of the channel.
+  - AI agent (M55): the sweep of failing connections lists the workspaces whose key is due for a test;
+    everything after it is scoped by the workspace.
   - The person-level identity tables `people`, `sessions`, `login_codes`, `passkeys`,
     `webauthn_ceremonies` and `push_subscriptions` (a browser's subscription follows the person
     into every workspace; the send job finds it by its id). A person signs in once and can be a member of several workspaces, so

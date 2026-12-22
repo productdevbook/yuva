@@ -1,0 +1,5 @@
+{{template "heading" "The AI agent has used 80% of its budget"}}
+<p style="margin:0 0 16px 0;">The AI agent of <strong>{{.Workspace}}</strong> has used {{.Spent}} of the {{.Budget}} it may spend this month.</p>
+<p style="margin:0 0 16px 0;">When the budget is spent, the AI agent stops until the next month begins, and messages reach your team as usual. If you raise the budget, it goes on at once.</p>
+<p style="margin:0 0 16px 0;">The figures are calculated by Yuva from list prices; the invoice of your provider counts.</p>
+{{template "button" (button .URL "Open the settings")}}

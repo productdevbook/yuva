@@ -1,0 +1,9 @@
+Der KI-Agent von Acme Support hat 80 % seines Budgets verbraucht
+
+Der KI-Agent von Acme Support hat $8.02 von $10 verbraucht, die er in diesem Monat ausgeben darf.
+
+Ist das Budget verbraucht, steht der KI-Agent bis zum Beginn des nächsten Monats still, und Nachrichten erreichen Ihr Team wie gewohnt. Wenn Sie das Budget erhöhen, macht er sofort weiter.
+
+Yuva berechnet die Beträge aus den Listenpreisen; maßgeblich ist die Rechnung Ihres Anbieters.
+
+Einstellungen öffnen: https://yuva.example.com/settings/ai?workspace=1

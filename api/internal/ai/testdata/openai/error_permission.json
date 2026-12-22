@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "You have insufficient permissions for this operation. Missing scopes: model.request.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": null
+  }
+}

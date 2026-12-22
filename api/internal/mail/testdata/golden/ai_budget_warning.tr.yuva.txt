@@ -1,0 +1,9 @@
+Acme Support yapay zekâ temsilcisi bütçesinin %80’ini kullandı
+
+Acme Support çalışma alanının yapay zekâ temsilcisi bu ay harcayabileceği $10 tutarın $8.02 kadarını kullandı.
+
+Bütçe bitince yapay zekâ temsilcisi yeni ay başlayana kadar durur ve mesajlar ekibinize her zamanki gibi ulaşır. Bütçeyi yükseltirseniz hemen devam eder.
+
+Tutarları Yuva liste fiyatlarından hesaplar; geçerli olan sağlayıcınızın faturasıdır.
+
+Ayarları açın: https://yuva.example.com/settings/ai?workspace=1

@@ -14148,6 +14148,100 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/ai": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The AI agent's connection
+         * @description The workspace's connection to Claude or OpenAI and the models the AI agent can use. The key
+         *     is never returned. Owners and admins signed in to the panel also get the key's last
+         *     characters, the monthly budget, what is spent of it and the models' prices; agents, API keys
+         *     and OAuth tokens do not. Scope: `inboxes:read`.
+         */
+        get: operations["getAi"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change the AI agent's monthly budget
+         * @description What the AI agent may spend at the provider in a calendar month (UTC), by Yuva's own
+         *     calculation from the list prices. No call to the provider starts that could pass it, and runs
+         *     that customers' messages start may use a fifth of it in one day (UTC). Raising it lets the
+         *     agent go on at once. `409 ai_not_connected` without a connection. Owners and
+         *     admins with a member session; recorded as `ai.budget_changed`.
+         */
+        patch: operations["updateAi"];
+        trace?: never;
+    };
+    "/v1/ai/connection": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Connect Claude or OpenAI, or replace the key
+         * @description Tests the key at the provider and stores it, encrypted, only when it passes: a refused key
+         *     leaves the present connection as it was. The test lists the models and asks the Economy
+         *     model for one answer of a few tokens, which the provider bills (under $0.0001); it can take
+         *     about a minute when the provider is slow. The other provider may replace the present one;
+         *     the monthly budget stays.
+         *
+         *     `400 ai_key_refused`: the provider refused the key, it is an admin key, it has no access to
+         *     the Economy model, or it belongs to a whole Claude organization and needs
+         *     `provider_workspace_id` (`field` is then `provider_workspace_id`). `400 ai_no_credit`: the
+         *     account has no credit or reached its spend limit. `409 ai_paused`: the monthly budget of the
+         *     present connection is spent, so the key cannot be tested; raise it first. `502
+         *     ai_provider_error`: the provider did not answer. At most 30 key tests an hour per workspace and
+         *     per person, `POST /v1/ai/connection/test` included (`429 rate_limited`). Owners and admins with
+         *     a member session; recorded as `ai.connected` or `ai.key_replaced`.
+         */
+        put: operations["setAiConnection"];
+        post?: never;
+        /**
+         * Disconnect the AI provider
+         * @description Deletes the key at once, and the monthly budget with it. `409 ai_not_connected` without a
+         *     connection. Owners and admins with a member session; recorded as `ai.disconnected`.
+         */
+        delete: operations["deleteAiConnection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai/connection/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Test the connected key
+         * @description Tests the stored key as `PUT /v1/ai/connection` does and stores what it found: the answer's
+         *     `connection.state` is `ok` or `failing`. `409 ai_not_connected` without a connection;
+         *     `409 ai_paused` when the monthly budget is spent, as the test costs a little too;
+         *     `502 ai_provider_error` when the provider did not answer, which leaves the state as it was.
+         *     It counts as a key test of `PUT /v1/ai/connection` (`429 rate_limited`). Owners and admins with
+         *     a member session.
+         */
+        post: operations["testAiConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/slack": {
         parameters: {
             query?: never;
@@ -16014,6 +16108,9 @@ export interface components {
          *     - `broadcast.recipients_exported` (`GET /v1/broadcasts/{broadcastId}/deliveries/export`, written
          *       when it is complete): `count`, the recipients the file holds, and `filters`, the names of the
          *       parameters used, never their values. The target is the broadcast.
+         *     - `ai.connected`, `ai.key_replaced`: `provider`, `region` for OpenAI, and `key_hint` (the key's
+         *       last 4 characters, never the key). `ai.disconnected`: `provider`. `ai.budget_changed`: `from`,
+         *       `to`, in US dollars a month. The target is the workspace.
          *
          *     Details never make an action fail: when they would be too long, lists are replaced by
          *     `<name>_count` and `truncated` is `true`.
@@ -16023,7 +16120,7 @@ export interface components {
          *     More actions are added over time; show an unknown one by its name.
          * @enum {string}
          */
-        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported";
+        AuditAction: "member.joined" | "member.role_changed" | "member.removed" | "member.inbox_access_granted" | "member.inbox_access_revoked" | "invite.created" | "invite.deleted" | "invite.declined" | "api_key.created" | "api_key.revoked" | "oauth_grant.created" | "oauth_grant.revoked" | "webhook.created" | "webhook.updated" | "webhook.deleted" | "webhook.disabled" | "webhook.secret_rotated" | "channel.credentials_changed" | "channel.minimum_version_changed" | "channel.key_rotated" | "channel.forwarding_address_rotated" | "channel.address_verified" | "channel.address_lost" | "channel.address_proven" | "channel.dkim_key_created" | "channel.dkim_key_deleted" | "channel.proactive_message_created" | "channel.proactive_message_updated" | "channel.proactive_message_deleted" | "inbox.identity_secret_rotated" | "inbox.created" | "inbox.deleted" | "inbox.purpose_changed" | "mailbox.delegate_granted" | "mailbox.delegate_revoked" | "mailbox.handed_over" | "mailbox.deleted_on_leave" | "mailbox.orphaned" | "conversation.trashed" | "conversation.restored" | "conversation.deleted" | "conversations.deleted" | "conversation.merged" | "conversation.split" | "trash.emptied" | "message.redacted" | "contact.deleted" | "contact.merged" | "contact.consent_exported" | "contact.data_export_created" | "contact.data_downloaded" | "contacts.exported" | "contact_tag.created" | "contact_tag.deleted" | "list.consent_exported" | "analytics_export.created" | "workspace.retention_changed" | "workspace.bots_may_send_changed" | "workspace.broadcasts_by_keys_changed" | "workspace.focus_changed" | "workspace.broadcast_approval_requested" | "workspace.broadcasts_approved" | "workspace.broadcasts_denied" | "workspace.broadcasts_suspended" | "workspace.broadcast_limit_changed" | "team.created" | "team.deleted" | "team.member_added" | "team.member_removed" | "team.inbox_access_granted" | "team.inbox_access_revoked" | "workspace.slack_connected" | "workspace.slack_disconnected" | "member.slack_linked" | "member.slack_unlinked" | "sso.provider_created" | "sso.provider_updated" | "sso.provider_deleted" | "sso.settings_changed" | "sso.signed_in" | "sso.sign_in_refused" | "sso_domain.added" | "sso_domain.verified" | "sso_domain.deleted" | "sso_domain.lapsed" | "sso_domain.join_changed" | "issue_integration.connected" | "issue_integration.updated" | "issue_integration.disconnected" | "issue_integration.secret_rotated" | "automation_rule.created" | "automation_rule.updated" | "automation_rule.deleted" | "member_address.added" | "member_address.verified" | "member_address.removed" | "email_design.updated" | "broadcast.scheduled" | "workspace.renamed" | "workspace.join_role_changed" | "audit_log.exported" | "broadcast.signoff_requested" | "broadcast.signoff_approved" | "broadcast.signoff_changes_requested" | "broadcast.signoff_withdrawn" | "workspace.broadcasts_signoff_policy_changed" | "broadcast.recipients_exported" | "ai.connected" | "ai.key_replaced" | "ai.disconnected" | "ai.budget_changed";
         /**
          * @description `conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's.
          * @enum {string}
@@ -33547,7 +33644,8 @@ export interface components {
             scope?: string;
             /**
              * @description `field_invalid` and `field_required`: the key of the custom field. `validation_failed`
-             *     on saved views: the filter parameter refused.
+             *     on saved views: the filter parameter refused. `ai_key_refused`: `provider_workspace_id` when
+             *     the key needs it.
              * @example order_id
              */
             field?: string;
@@ -33577,6 +33675,170 @@ export interface components {
              */
             merged_into_id?: string;
             detail?: string;
+        };
+        Ai: {
+            connection?: components["schemas"]["AiConnection"];
+            /** @description The providers a workspace can connect, with the two models of each. */
+            providers: components["schemas"]["AiProviderModels"][];
+            /**
+             * Format: date
+             * @description The day the prices were read on the providers' pages. For owners and admins signed in to the panel.
+             */
+            prices_read_on?: string;
+            /**
+             * Format: int32
+             * @description Whole US dollars for a calendar month (UTC). Only with a connection, for owners and
+             *     admins signed in to the panel.
+             */
+            monthly_budget_usd?: number;
+            spending?: components["schemas"]["AiSpending"];
+        };
+        /**
+         * @description What this month's calls to the provider cost by Yuva's own calculation from the list prices;
+         *     the provider's invoice counts. A call is counted with the most it can cost while it runs and
+         *     with its real cost afterwards; one whose outcome is unknown stays counted in full. Only with a
+         *     connection, for owners and admins signed in to the panel.
+         */
+        AiSpending: {
+            /**
+             * Format: date
+             * @description The first day of the calendar month (UTC).
+             */
+            month: string;
+            state: components["schemas"]["AiBudgetState"];
+            /** Format: double */
+            spent_usd: number;
+            /**
+             * Format: double
+             * @description What runs that customers' messages start may cost in one day (UTC), a fifth of the budget.
+             */
+            customer_day_limit_usd: number;
+            /**
+             * Format: double
+             * @description What they cost today (UTC).
+             */
+            customer_day_spent_usd: number;
+            /**
+             * Format: date-time
+             * @description Set when today's share is spent: customers' messages start no run until then. What members
+             *     start themselves goes on.
+             */
+            customer_rest_until?: string;
+        };
+        /**
+         * @description - `ok`: less than 80% of the monthly budget is spent.
+         *     - `warning`: 80% or more is spent. Owners and admins get one e-mail a month about it.
+         *     - `spent`: the rest does not cover the next call, so the AI agent has stopped until the month
+         *       ends or the budget is raised.
+         * @enum {string}
+         */
+        AiBudgetState: "ok" | "warning" | "spent";
+        /** @enum {string} */
+        AiProvider: "anthropic" | "openai";
+        /**
+         * @description Where OpenAI processes the requests. `us` and `eu` need a key of a project made for that
+         *     region and cost 10% more.
+         * @enum {string}
+         */
+        AiRegion: "global" | "us" | "eu";
+        /** @enum {string} */
+        AiModelChoice: "economy" | "stronger";
+        /** @enum {string} */
+        AiConnectionState: "ok" | "failing";
+        /**
+         * @description - `key`: the provider refuses the key.
+         *     - `credit`: the account has no credit or reached its spend limit.
+         *     - `model`: the key has no access to the model.
+         * @enum {string}
+         */
+        AiConnectionError: "key" | "credit" | "model";
+        /**
+         * @description Absent when no key is connected. It is `failing` once the provider refuses the key, the
+         *     account's credit or the model. Yuva then sends owners and admins one e-mail and tests the key
+         *     again every 30 minutes for 3 days; a test that passes makes it `ok`.
+         */
+        AiConnection: {
+            provider: components["schemas"]["AiProvider"];
+            /** @description Only for `openai`. */
+            region?: components["schemas"]["AiRegion"];
+            /** @description The model choices the key could use at the last test that passed. */
+            models: components["schemas"]["AiModelChoice"][];
+            state: components["schemas"]["AiConnectionState"];
+            /**
+             * Format: date-time
+             * @description Only while `failing`.
+             */
+            failing_since?: string;
+            /** @description Only while `failing`. */
+            last_error?: components["schemas"]["AiConnectionError"];
+            /**
+             * Format: date-time
+             * @description Only while `failing`.
+             */
+            last_error_at?: string;
+            /**
+             * Format: date-time
+             * @description When the key was last tested, also when the provider did not answer or the monthly budget
+             *     left nothing for the test.
+             */
+            checked_at: string;
+            /**
+             * Format: date-time
+             * @description When the present key was stored.
+             */
+            connected_at: string;
+            /**
+             * Format: uuid
+             * @description The member who stored the present key; absent once they left.
+             */
+            connected_by_member_id?: string;
+            /** @description The key's last 4 characters. For owners and admins signed in to the panel. */
+            key_hint?: string;
+            /**
+             * @description The Claude workspace a key of a whole organization works in. For owners and admins signed
+             *     in to the panel.
+             */
+            provider_workspace_id?: string;
+        };
+        AiProviderModels: {
+            provider: components["schemas"]["AiProvider"];
+            models: components["schemas"]["AiModel"][];
+        };
+        AiModel: {
+            choice: components["schemas"]["AiModelChoice"];
+            /**
+             * @description The provider's name of the model.
+             * @example claude-haiku-5-5
+             */
+            id: string;
+            prices?: components["schemas"]["AiModelPrices"];
+        };
+        /** @description List prices in US dollars for a million tokens. For owners and admins signed in to the panel. */
+        AiModelPrices: {
+            /** Format: double */
+            input: number;
+            /** Format: double */
+            cache_read: number;
+            /** Format: double */
+            cache_write: number;
+            /** Format: double */
+            output: number;
+        };
+        AiUpdate: {
+            /** Format: int32 */
+            monthly_budget_usd: number;
+        };
+        AiConnectionInput: {
+            provider: components["schemas"]["AiProvider"];
+            /** @description An API key of the workspace's own account at the provider; not an admin key. */
+            key: string;
+            /** @description Only for `openai`; `global` without it. */
+            region?: components["schemas"]["AiRegion"];
+            /**
+             * @description Only for `anthropic`: the Claude workspace to work in, for a key that belongs to a whole
+             *     organization.
+             */
+            provider_workspace_id?: string;
         };
         SlackConnection: {
             /** @description `false` when the server has no Slack app configured; every other Slack endpoint then answers `409 slack_not_configured`. */
@@ -53727,6 +53989,152 @@ export interface operations {
             403: components["responses"]["Problem"];
             429: components["responses"]["Problem"];
             503: components["responses"]["Problem"];
+        };
+    };
+    getAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The AI agent's connection. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ai"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateAi: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiUpdate"];
+            };
+        };
+        responses: {
+            /** @description The AI agent's connection. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ai"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    setAiConnection: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiConnectionInput"];
+            };
+        };
+        responses: {
+            /** @description The AI agent's connection. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ai"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+            502: components["responses"]["Problem"];
+        };
+    };
+    deleteAiConnection: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Disconnected. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    testAiConnection: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The AI agent's connection. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ai"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+            429: components["responses"]["Problem"];
+            502: components["responses"]["Problem"];
         };
     };
     getSlack: {
