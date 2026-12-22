@@ -127,21 +127,6 @@ Status: done in `v0.0.4`; plan in issue #17, decisions in `architecture.md` › 
 Accept: Claude Code and claude.ai triage an inbox and draft replies a member sends from the panel;
 a prompt-injection e-mail sends nothing; a headless chat works with the panel turned off.
 
-## M10 — Native apps for members
-
-Status: planned as M54; iOS in issue #18, Android in issue #19.
-
-- iOS 27 (Swift 6.4, SwiftUI) and Android 16+ (Compose, Material 3 Expressive) apps for members,
-  on the App Store and Google Play. One build signs in to any Yuva server: the member picks
-  useyuva.com or enters their own server's URL, and signs in through OAuth (M9) with a code or a
-  passkey on the server's own page.
-- Push through a relay we run, with end-to-end encrypted payloads so the relay never sees content;
-  self-hosted servers use it without setup. Quick reply from the notification.
-- Offline cache and outbox, tablet and foldable layouts, English, Turkish and German.
-
-Accept: the same store build works against useyuva.com and a self-hosted server; a push reaches a
-real phone through the relay within seconds and the relay holds no message text.
-
 ## M11 — Feedback and questions on documentation pages
 
 Status: done in `v0.0.7`; questions and published answers were replaced by discussions in M12. Plan in
@@ -958,10 +943,21 @@ Accept: every item of the milestone is closed with its acceptance shown on a run
 
 Status: in progress. Design `docs/specs/m54-member-apps.md`; 18 items in `backlog.md`, GitHub milestone "M54 · Member apps".
 
-Members work from native iOS and Android apps with any Yuva server (M10): the server parts first, then the
-apps.
+Members work from native iOS and Android apps with any Yuva server (planned as M10; issues #18 and #19): the server
+parts first, then the apps.
 
-Accept: every item of the milestone is closed with its acceptance shown on a running instance (#379).
+- **Member access.** Built-in OAuth clients, so a server needs no setup, `YUVA_MEMBER_APPS` to turn them off, a sign-in
+  per device and lost-phone sign-out from the panel.
+- **Native push.** Encrypted notifications through a relay (`yuva push-relay`, `YUVA_PUSH_RELAY`) that never sees
+  content; self-hosted servers use ours without setup. Quick reply from the notification.
+- **iOS and Android apps.** iOS 27 (Swift 6.4, SwiftUI) and Android 16+ (Compose, Material 3 Expressive) apps, for the
+  App Store and Google Play. One build signs in to any Yuva server: useyuva.com or the member's own server URL, with the
+  sign-in on the server's own page. Offline cache and outbox, tablet and foldable layouts, English, Turkish and German.
+- **Guides.** [Member apps](member-apps.md) and their [privacy text](member-apps-privacy.md).
+
+Accept: every item of the milestone is closed with its acceptance shown on a running instance (#379); the same store
+build works against useyuva.com and a self-hosted server, and a push reaches a real phone through the relay within
+seconds while the relay holds no message text.
 
 ## M55 — AI agent
 

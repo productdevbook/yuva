@@ -17,6 +17,8 @@ const groups = [
       "team-mail",
       "widget",
       "mobile",
+      "member-apps",
+      "member-apps-privacy",
       "documentation-pages",
       "status-pages",
       "help-center",
