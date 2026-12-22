@@ -27068,3 +27068,7 @@ msgstr "Yuva は、24 時間すべての試行が失敗した、または 410 Go
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自身のメモは変更できません。"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "連絡先のメールアドレス"

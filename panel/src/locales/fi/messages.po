@@ -27068,3 +27068,7 @@ msgstr "Yuva poistaa käytöstä päätepisteen, joka epäonnistui jokaisella yr
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvan omia muistiinpanoja ei voi muuttaa."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kontaktin sähköposti"

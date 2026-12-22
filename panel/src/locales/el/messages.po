@@ -27068,3 +27068,7 @@ msgstr "Το Yuva απενεργοποιεί ένα endpoint που απέτυχ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Οι δικές του σημειώσεις του Yuva δεν αλλάζουν."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail επαφής"

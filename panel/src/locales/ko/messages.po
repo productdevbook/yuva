@@ -27068,3 +27068,7 @@ msgstr "Yuva는 24시간 동안 모든 시도가 실패했거나 410 Gone으로 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 자체의 메모는 변경할 수 없습니다."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "연락처 이메일"

@@ -27068,3 +27068,7 @@ msgstr "A Yuva kikapcsolja azt a végpontot, amely 24 órán át minden próbál
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "A Yuva saját jegyzetei nem módosíthatók."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kapcsolattartó e-mail-címe"

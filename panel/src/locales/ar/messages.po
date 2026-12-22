@@ -27068,3 +27068,7 @@ msgstr "توقف Yuva نقطة النهاية التي فشلت كل محاول�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "لا يمكن تغيير ملاحظات Yuva نفسها."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "البريد الإلكتروني لجهة الاتصال"

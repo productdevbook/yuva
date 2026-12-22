@@ -27068,3 +27068,7 @@ msgstr "Yuva ปิดเอนด์พอยต์ที่ล้มเหล�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "เปลี่ยนบันทึกของ Yuva เองไม่ได้"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "อีเมลของผู้ติดต่อ"

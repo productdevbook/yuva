@@ -27068,3 +27068,7 @@ msgstr "Yuva désactive un point de terminaison dont toutes les tentatives ont �
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Les notes propres à Yuva ne peuvent pas être modifiées."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail du contact"

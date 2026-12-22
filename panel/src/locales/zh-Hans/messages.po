@@ -27068,3 +27068,7 @@ msgstr "对连续 24 小时每次尝试都失败或返回 410 Gone 的端点，Y
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva 自带的备注无法更改。"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "联系人电子邮件"

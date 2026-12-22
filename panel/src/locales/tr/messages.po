@@ -27068,3 +27068,7 @@ msgstr "Yuva, 24 saat boyunca her denemede başarısız olan ya da 410 Gone yan�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva'nın kendi notları değiştirilemez."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Kişinin e-postası"

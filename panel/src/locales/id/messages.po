@@ -27068,3 +27068,7 @@ msgstr "Yuva menonaktifkan endpoint yang gagal di setiap percobaan selama 24 jam
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Catatan milik Yuva sendiri tidak dapat diubah."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Email kontak"

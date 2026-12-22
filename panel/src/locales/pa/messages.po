@@ -27068,3 +27068,7 @@ msgstr "Yuva ਉਹ ਐਂਡਪੁਆਇੰਟ ਬੰਦ ਕਰ ਦਿੰਦਾ
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ਦੇ ਆਪਣੇ ਨੋਟ ਬਦਲੇ ਨਹੀਂ ਜਾ ਸਕਦੇ।"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "ਸੰਪਰਕ ਦੀ ਈ-ਮੇਲ"

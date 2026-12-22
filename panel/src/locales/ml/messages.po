@@ -27068,3 +27068,7 @@ msgstr "24 മണിക്കൂർ എല്ലാ ശ്രമവും പര
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva-യുടെ സ്വന്തം കുറിപ്പുകൾ മാറ്റാൻ കഴിയില്ല."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "കോൺടാക്റ്റിന്റെ ഇമെയിൽ"

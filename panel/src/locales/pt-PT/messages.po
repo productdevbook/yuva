@@ -27068,3 +27068,7 @@ msgstr "O Yuva desativa um endpoint que falhou todas as tentativas durante 24 ho
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "As notas do próprio Yuva não podem ser alteradas."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail do contacto"

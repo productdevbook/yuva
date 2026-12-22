@@ -27062,3 +27062,7 @@ msgstr "Yuva turns off an endpoint that failed every attempt for 24 hours or ans
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva's own notes cannot be changed."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Contact e-mail"

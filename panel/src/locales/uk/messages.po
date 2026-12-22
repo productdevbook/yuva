@@ -27068,3 +27068,7 @@ msgstr "Yuva вимикає кінцеву точку, на якій усі сп
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Власні нотатки Yuva змінити не можна."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Електронна пошта контакту"

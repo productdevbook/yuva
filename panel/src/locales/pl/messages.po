@@ -27068,3 +27068,7 @@ msgstr "Yuva wyłącza punkt końcowy, który zawodził przy każdej próbie prz
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Własnych notatek Yuva nie można zmieniać."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail kontaktu"

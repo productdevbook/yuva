@@ -27068,3 +27068,7 @@ msgstr "जो एंडपॉइंट 24 घंटे तक हर प्र�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva के अपने नोट बदले नहीं जा सकते।"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "कॉन्टैक्ट का ई-मेल"

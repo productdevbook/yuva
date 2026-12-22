@@ -36812,6 +36812,12 @@ components:
           `not_contains`, `is_set`, `is_not_set`) with `key`: a contact attribute, or a conversation
           custom field (`CustomField.key`). Numbers, checkboxes and dates compare as their JSON
           text (`42`, `true`, `2026-01-31`).
+        - `contact_email` (`contains`, `not_contains`, `equals`; case-insensitive, a value of 3 to
+          200 characters without spaces or commas): any of the contact's addresses (`Contact.emails`;
+          a typed, unconfirmed one does not count). `equals` takes a whole address
+          (`jane@example.com`) or an exact domain (`@example.com` or `example.com`, not its
+          subdomains). `not_contains` holds when none contains the value, also without an address.
+          Every trigger but `mail_received`, which has `from` (`400 validation_failed`).
         - `label` (`in`: has any of the labels, `not_in`: has none of them), `team` (`in`, `not_in`
           with team ids, `is_set`, `is_not_set`), `assignee` (`is_set`, `is_not_set`).
         - `business_hours` (`equals` `inside` or `outside`): the inbox's business hours now; an
@@ -36822,8 +36828,8 @@ components:
           characters (no spaces or commas for addresses); `has_attachment` (`equals` `true` or
           `false`): it carries a file that is not shown inline. Other triggers refuse them (`400
           validation_failed`).
-      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id]
-      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId]
+      enum: [channel_kind, kind, feedback_category, priority, status, subject, body, contact_attribute, contact_email, custom_field, label, team, assignee, business_hours, from, to, cc, has_attachment, list_id]
+      x-enum-varnames: [AutomationFieldChannelKind, AutomationFieldKind, AutomationFieldFeedbackCategory, AutomationFieldPriority, AutomationFieldStatus, AutomationFieldSubject, AutomationFieldBody, AutomationFieldContactAttribute, AutomationFieldContactEmail, AutomationFieldCustomField, AutomationFieldLabel, AutomationFieldTeam, AutomationFieldAssignee, AutomationFieldBusinessHours, AutomationFieldFrom, AutomationFieldTo, AutomationFieldCc, AutomationFieldHasAttachment, AutomationFieldListId]
     AutomationConditionOperator:
       type: string
       enum: [in, not_in, equals, not_equals, contains, not_contains, is_set, is_not_set]

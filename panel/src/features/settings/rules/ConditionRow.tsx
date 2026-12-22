@@ -121,7 +121,9 @@ export function ConditionRow({
         shape === "value" && (
           <Input
             aria-label={t`Text`}
-            placeholder={MAIL_FIELDS.includes(c.field) ? t`At least 3 characters` : t`Text`}
+            placeholder={
+              c.field === "contact_email" || MAIL_FIELDS.includes(c.field) ? t`At least 3 characters` : t`Text`
+            }
             maxLength={500}
             value={c.value}
             onChange={(e) => onChange({ ...c, value: e.target.value })}

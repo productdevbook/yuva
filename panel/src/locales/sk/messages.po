@@ -27068,3 +27068,7 @@ msgstr "Yuva vypne koncový bod, ktorý 24 hodín neuspel pri každom pokuse ale
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Vlastné poznámky Yuvy sa nedajú meniť."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail kontaktu"

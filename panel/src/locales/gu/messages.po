@@ -27068,3 +27068,7 @@ msgstr "24 કલાક સુધી દરેક પ્રયાસ નિષ�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva ની પોતાની નોંધો બદલી શકાતી નથી."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "સંપર્કનો ઇમેઇલ"

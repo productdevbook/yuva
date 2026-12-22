@@ -27068,3 +27068,7 @@ msgstr "Yuva מכבה נקודת קצה שכל הניסיונות שלה נכש�
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "אי אפשר לשנות את ההערות של Yuva עצמה."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "אימייל של איש הקשר"

@@ -27068,3 +27068,7 @@ msgstr "Yuva tắt điểm cuối thất bại mọi lần thử trong 24 giờ 
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Không thể thay đổi ghi chú của chính Yuva."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Email của liên hệ"

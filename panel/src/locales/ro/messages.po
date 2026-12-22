@@ -27068,3 +27068,7 @@ msgstr "Yuva oprește un endpoint care a eșuat la toate încercările timp de 2
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Notele proprii ale Yuva nu pot fi schimbate."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mailul contactului"

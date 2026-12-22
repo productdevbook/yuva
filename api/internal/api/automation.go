@@ -530,6 +530,7 @@ type ruleState struct {
 	a      AutomationRunArgs
 	labels []uuid.UUID
 	attrs  map[string]any
+	emails []string
 	fields map[string]any
 	body   *string
 	loaded map[oas.AutomationConditionField]bool
@@ -552,6 +553,14 @@ func (st *ruleState) load(ctx context.Context, f oas.AutomationConditionField) e
 			return err
 		}
 		_ = json.Unmarshal(ct.Attributes, &st.attrs)
+	case oas.AutomationFieldContactEmail:
+		rows, err := q.ListContactEmails(ctx, store.ListContactEmailsParams{WorkspaceID: ws, ContactIds: []uuid.UUID{st.c.ContactID}})
+		if err != nil {
+			return err
+		}
+		for _, r := range rows {
+			st.emails = append(st.emails, r.Email)
+		}
 	case oas.AutomationFieldCustomField:
 		_ = json.Unmarshal(st.c.Fields, &st.fields)
 	case oas.AutomationFieldBody:
@@ -654,6 +663,8 @@ func (s *Server) ruleMatches(ctx context.Context, q *store.Queries, c store.Conv
 		case oas.AutomationFieldContactAttribute:
 			got, set := valueText(st.attrs, *cond.Key)
 			ok = matchText(cond.Operator, got, set, cond.Value)
+		case oas.AutomationFieldContactEmail:
+			ok = contactEmailMatches(st.emails, cond)
 		case oas.AutomationFieldCustomField:
 			got, set := valueText(st.fields, *cond.Key)
 			ok = matchText(cond.Operator, got, set, cond.Value)

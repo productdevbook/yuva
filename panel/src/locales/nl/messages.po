@@ -27068,3 +27068,7 @@ msgstr "Yuva schakelt een eindpunt uit dat 24 uur lang bij elke poging faalde of
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "De eigen notities van Yuva kunnen niet worden gewijzigd."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mail van contact"

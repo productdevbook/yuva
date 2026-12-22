@@ -27068,3 +27068,7 @@ msgstr "Yuva isključuje krajnju točku na kojoj su svi pokušaji neuspješni 24
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuvine vlastite bilješke ne mogu se mijenjati."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-pošta kontakta"

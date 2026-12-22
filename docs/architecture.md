@@ -501,6 +501,15 @@ client that does not know the field cannot erase it. `/client/v1` gets the days 
   `dropped_at` get the time they had left as `remaining_s`, so the old due time is never read on the new calendar.
 - The conversations are locked before the inbox, the order SLA writers take.
 
+**Contact e-mail in rules (M49, #269).** The condition `contact_email` (`contains`, `not_contains`, `equals`; 3 to 200
+characters without spaces or commas) tests every address in `contact_emails`, case-insensitive. `equals` with a local
+part is a whole address; `@example.com` or `example.com` is that exact domain, never its subdomains. `not_contains`
+holds when no address contains the value, also without one. An unconfirmed typed address is not in `contact_emails`, so
+a visitor cannot reach a rule by typing someone's domain.
+
+- It goes with every trigger but `mail_received`, which tests the sender of the arriving e-mail with `from`.
+- SLA policy conditions stay without e-mail: a rule sets a priority or label for the address, and the policy matches it.
+
 **Settings objects (M45 API, package K).** `Label.description`, `Inbox.description`, `Inbox.languages` and
 `Inbox.channel_counts` (email, chat, app, api; one grouped read). Canned replies, macros and custom
 fields take `inbox_ids`: empty means every inbox, the writer must see each one, lists take `inbox_id` for

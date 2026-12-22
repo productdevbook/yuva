@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"log/slog"
 	"net/http"
+	"slices"
 	"strings"
 	"unicode/utf8"
 	"uuid"
@@ -64,7 +65,7 @@ func checkMailCondition(c *oas.AutomationCondition, at string) error {
 	if err != nil {
 		return err
 	}
-	address := c.Field == oas.AutomationFieldFrom || c.Field == oas.AutomationFieldTo || c.Field == oas.AutomationFieldCc
+	address := c.Field == oas.AutomationFieldFrom || c.Field == oas.AutomationFieldTo || c.Field == oas.AutomationFieldCc || c.Field == oas.AutomationFieldContactEmail
 	if address && !validAddressValue(v) {
 		return errValidation(at + ".value of " + string(c.Field) + " has no spaces or commas")
 	}
@@ -87,6 +88,19 @@ func mailMatches(m store.MailFactsOfRow, cond oas.AutomationCondition) bool {
 		got = m.ListID
 	}
 	found := strings.Contains(strings.ToLower(got), strings.ToLower(*cond.Value))
+	return found == (cond.Operator == oas.AutomationOpContains)
+}
+
+func contactEmailMatches(emails []string, cond oas.AutomationCondition) bool {
+	want := strings.ToLower(*cond.Value)
+	if cond.Operator == oas.AutomationOpEquals {
+		if strings.Index(want, "@") > 0 {
+			return slices.Contains(emails, want)
+		}
+		domain := "@" + strings.TrimPrefix(want, "@")
+		return slices.ContainsFunc(emails, func(e string) bool { return strings.HasSuffix(e, domain) })
+	}
+	found := slices.ContainsFunc(emails, func(e string) bool { return strings.Contains(e, want) })
 	return found == (cond.Operator == oas.AutomationOpContains)
 }
 

@@ -137,12 +137,15 @@ Per-inbox overrides, quiet hours, pause and the e-mail fallback work as for othe
 
 ### 2.6 Rule conditions and SLA recipients
 
-- [New] `AutomationConditionField.contact_email` with `contains`, `not_contains`, `equals`; value 3 to
+- [Exists] `AutomationConditionField.contact_email` with `contains`, `not_contains`, `equals`; value 3 to
   200 characters. `equals` with a local part is a whole address; `@example.com` or `example.com` is the
   exact domain (not its subdomains). Any of the contact's addresses counts, case ignored;
   `not_contains` holds when none contains it, also with no address. All triggers but
   `mail_received` (it has `from`): `400 validation_failed` "contact_email is not for mail_received;
-  use from". SLA policy conditions are unchanged: a rule sets priority or a label they match.
+  use from". SLA policy conditions are unchanged: a rule sets priority or a label they match. As built
+  (#269): the value has no spaces or commas, as for `from`; the detail starts with the condition's place
+  (`conditions[0]: `); a typed address counts once confirmed. The panel's rule editor already lists the
+  field, because it drops conditions it does not list when it saves a rule; the rest of its form is #284.
 - [New] `SlaPolicy.notify_member_ids` (array, at most 50; create and update). `400 validation_failed`
   "notify_member_ids must be members of the workspace". A removed member is stripped.
 

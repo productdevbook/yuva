@@ -27068,3 +27068,7 @@ msgstr "Yuva отключает конечную точку, на которой
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Собственные заметки Yuva изменить нельзя."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "Электронная почта контакта"

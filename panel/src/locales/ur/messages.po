@@ -27068,3 +27068,7 @@ msgstr "Yuva وہ اینڈ پوائنٹ بند کر دیتا ہے جس کی ہر
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Yuva کے اپنے نوٹس بدلے نہیں جا سکتے۔"
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "رابطے کی ای میل"

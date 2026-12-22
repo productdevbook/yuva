@@ -27068,3 +27068,7 @@ msgstr "Yuva mematikan titik akhir yang gagal pada setiap percubaan selama 24 ja
 #: src/lib/errors.ts
 msgid "Yuva's own notes cannot be changed."
 msgstr "Nota Yuva sendiri tidak boleh diubah."
+
+#: src/features/settings/rules/text.ts
+msgid "Contact e-mail"
+msgstr "E-mel kenalan"
