@@ -49,7 +49,8 @@ var (
 	errAIKeyRefused   = func(detail string) *apiError { return problem(http.StatusBadRequest, "ai_key_refused", detail) }
 )
 
-var aiAdminKeyPrefixes = map[string]string{ai.Anthropic: "sk-ant-admin", ai.OpenAI: "sk-admin-"}
+// Both are refused for either provider: a key sent to the wrong one is a leaked key.
+var aiAdminKeyPrefixes = []string{"sk-ant-admin", "sk-admin-"}
 
 func aiKeyContext(ws uuid.UUID) []byte { return append([]byte("ai-key:"), ws[:]...) }
 
@@ -136,7 +137,7 @@ func (s *Server) UpdateAi(ctx context.Context, req oas.UpdateAiRequestObject) (o
 	if budget < 1 || budget > aiBudgetMax {
 		return nil, errValidation("monthly_budget_usd must be 1 to 10000")
 	}
-	err := s.st.InTx(ctx, func(q *store.Queries) error {
+	err := s.inTx(ctx, p.workspaceID, func(q *store.Queries, events *eventBatch) error {
 		cur, err := q.LockAiConnection(ctx, p.workspaceID)
 		if store.IsNotFound(err) {
 			return errAINotConnected
@@ -147,11 +148,14 @@ func (s *Server) UpdateAi(ctx context.Context, req oas.UpdateAiRequestObject) (o
 		if err := q.SetAiBudget(ctx, store.SetAiBudgetParams{WorkspaceID: p.workspaceID, MonthlyBudgetUsd: budget, Now: s.now()}); err != nil {
 			return err
 		}
+		month, _ := aiPeriod(s.now())
 		if budget > cur.MonthlyBudgetUsd {
-			month, _ := aiPeriod(s.now())
-			if err := q.ResumeAiBudget(ctx, store.ResumeAiBudgetParams{WorkspaceID: p.workspaceID, Month: month}); err != nil {
-				return err
-			}
+			err = q.ResumeAiBudget(ctx, store.ResumeAiBudgetParams{WorkspaceID: p.workspaceID, Month: month})
+		} else {
+			err = s.warnAI(ctx, q, events, p.workspaceID, month)
+		}
+		if err != nil {
+			return err
 		}
 		return s.audit(ctx, q, p, oas.AuditAiBudgetChanged, oas.AuditTargetWorkspace, p.workspaceID, auditDetails{"from": cur.MonthlyBudgetUsd, "to": budget})
 	})
@@ -191,7 +195,7 @@ func aiCredInput(b *oas.AiConnectionInput) (ai.Cred, error) {
 			return c, errValidation("provider_workspace_id must be 1 to 100 characters")
 		}
 	}
-	if strings.HasPrefix(c.Key, aiAdminKeyPrefixes[c.Provider]) {
+	if slices.ContainsFunc(aiAdminKeyPrefixes, func(prefix string) bool { return strings.HasPrefix(c.Key, prefix) }) {
 		return c, errAIKeyRefused("this is an admin key; create a normal API key")
 	}
 	return c, nil
