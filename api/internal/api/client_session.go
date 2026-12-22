@@ -339,7 +339,13 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	if err != nil {
 		return contactRow{}, err
 	}
+	var visitorName string
 	if visitorContact != nil && *visitorContact != id {
+		v, err := q.LockContact(ctx, store.LockContactParams{WorkspaceID: ws, ID: *visitorContact})
+		if err != nil && !store.IsNotFound(err) {
+			return contactRow{}, err
+		}
+		visitorName = v.Name
 		if err := s.mergeContact(ctx, q, events, ws, *visitorContact, id); err != nil {
 			return contactRow{}, err
 		}
@@ -375,6 +381,9 @@ func (s *Server) identifyContact(ctx context.Context, q *store.Queries, events *
 	name, locale, attrs := cur.Name, cur.Locale, cur.Attributes
 	if c.name != nil && *c.name != "" && (!fillOnly || name == "") {
 		name = *c.name
+	}
+	if name == "" {
+		name = visitorName
 	}
 	if c.locale != nil && (!fillOnly || locale == nil) {
 		locale = c.locale

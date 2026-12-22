@@ -777,6 +777,26 @@ func TestClientContactDetails(t *testing.T) {
 		t.Fatalf("an identified contact's address: %s", r.raw)
 	}
 
+	for _, tc := range []struct {
+		sub, has, token, want string
+	}{
+		{"known-1", "", "", "Typed"},
+		{"known-2", "", "Token", "Token"},
+		{"known-3", "Member", "", "Member"},
+	} {
+		known := ct.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": tc.has, "external_ids": []map[string]any{{"inbox_id": ct.chatInbox, "external_id": tc.sub}}}).str("id")
+		visitor := ct.session(h, map[string]any{})
+		visitor.expect(http.StatusOK, "PUT", put, map[string]any{"name": "Typed"})
+		claims := map[string]any{"sub": tc.sub}
+		if tc.token != "" {
+			claims["name"] = tc.token
+		}
+		signed := ct.session(h, map[string]any{"identity_token": ct.token(h, claims), "visitor_id": visitor.visitor})
+		if got := stored(known).str("name"); signed.contactID != known || got != tc.want {
+			t.Fatalf("%s: contact %s of %s is named %q, want %q", tc.sub, signed.contactID, known, got, tc.want)
+		}
+	}
+
 	app := ct.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+ct.chatInbox+"/channels", map[string]any{"kind": "app", "name": "App", "app": map[string]any{"allow_anonymous": true}})
 	mobile := h.client()
 	mobile.bearer = mobile.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": app.body["app"].(map[string]any)["public_key"]}).str("token")

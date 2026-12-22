@@ -1339,7 +1339,8 @@ their addresses only when someone opens the confirmation link Yuva mails to it a
 A name an anonymous visitor types (`PUT /client/v1/contact`, only when the channel's `pre_chat.name` is not `off`) is
 kept in `contacts.typed_name` (migration 00185) and becomes the contact's `name` only while that is empty or still
 equals it; any other change of the name empties `typed_name`, so a name a member or an identity token gave is not
-overwritten. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
+overwritten. When the visitor signs in to an existing contact, the visitor's name fills that contact's name only if
+it is empty and the token has none. Sessions with an identity token are refused (`403`). The confirmation mail never quotes it.
 The link (`/email/confirm?token=…`, valid 24 hours, not sent for an address a contact already has)
 is limited (#185) to 3 rows per contact and hour and, taken all or nothing after the transaction
 commits when a mail is due, 3 a day per normalized address and caller network (IPv4 /24, IPv6 /48),

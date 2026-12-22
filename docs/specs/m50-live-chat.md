@@ -102,7 +102,8 @@ As built: migration 00185 (`contacts.typed_name`, `chat_channels.pre_chat_name`,
 stored is no error: the answer is `200` with the name that holds, and no event is sent when nothing changed. White
 space and control characters collapse to one space. A disallowed field answers `403` before the limits and the
 other checks. A contact named by a token keeps that name also against the browser's earlier anonymous session, unless
-the token's name is the very text the visitor typed. An `app` channel has no `pre_chat`: it is absent in
+the token's name is the very text the visitor typed. A sign-in that merges the visitor into an existing contact gives
+that contact the visitor's name only when it has none and the token has none. An `app` channel has no `pre_chat`: it is absent in
 `ClientChatSettings` and a name answers `403`, while `email` follows `ask_email_offline`. The MCP channel tools
 return `pre_chat` and take it whole.
 
