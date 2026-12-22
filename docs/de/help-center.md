@@ -2,7 +2,7 @@
 
 Ein Hilfecenter beantwortet häufige Fragen schriftlich, dort, wo Kunden zuerst suchen: öffentliche Seiten
 für Ihr Produkt mit Sammlungen und Artikeln in mehreren Sprachen. Sie sind durchsuchbar auf der Seite
-selbst, auf der Startseite des [Web-Widgets](widget.md) und im Antwortfeld Ihres Teams. Ein Hilfecenter
+selbst, auf der Startseite des [Web-Widgets](widget.md), in Ihrer [iOS-App](mobile.md) und im Antwortfeld Ihres Teams. Ein Hilfecenter
 gehört zu einem Posteingang: Ein Kunde, der trotzdem Hilfe braucht, schreibt an denselben Posteingang,
 und die Suchen ohne Treffer zeigen, welchen Artikel Sie als Nächstes schreiben sollten.
 
@@ -175,12 +175,20 @@ Für eine eigene Oberfläche nutzen die [shadcn-Komponenten](https://useyuva.com
 `yuva-help-search`, `yuva-help-article` und die Hooks in `use-yuva-help` dieselben Endpunkte
 `/client/v1/channels/{channel_key}/help` wie der [Headless-Client](headless.md).
 
+## In Ihrer iOS-App
+
+Das [iOS-SDK](mobile.md#views) zeigt über den Unterhaltungen eine Zeile „Hilfecenter“, wenn der Posteingang ein
+veröffentlichtes Center hat, und `YuvaHelpView` öffnet es an jeder Stelle Ihrer App. Suche, beliebte Artikel,
+Sammlungen und die Frage, ob ein Artikel hilfreich war, sind dieselben wie im Widget; beste Treffer gibt es nicht,
+weil eine App keine Seitenpfade hat. Wer unter einem Artikel schreibt, dessen Unterhaltung hält ihn als
+`help_article_id` fest. Das Android-SDK zeigt das Hilfecenter noch nicht.
+
 ## Artikelkarten in Unterhaltungen
 
 In einer Unterhaltung finden die Hilfe-Schaltfläche des Antwortfelds und die Suche mit `/` veröffentlichte
 Artikel. Wählen Sie bis zu drei und senden Sie: Der Kunde bekommt eine Karte mit Titel und Auszug in seiner
 Sprache (die des Kontakts, sonst die des Posteingangs, sonst die Standardsprache des Centers). Im Chat
-öffnet die Karte den Artikel im Widget; per E-Mail steht im Textteil „Titel - URL“ und im HTML-Teil ein
+öffnet die Karte den Artikel im Widget oder in Ihrer iOS-App; per E-Mail steht im Textteil „Titel - URL“ und im HTML-Teil ein
 Block mit Link, ohne Tracking. Per API nimmt `POST /v1/conversations/{id}/messages` mit `article_ids` bis
 zu 3 veröffentlichte Artikel des Centers des Posteingangs. Ziehen Sie einen Artikel später zurück, bleiben
 alte Nachrichten lesbar, und der Link zeigt die Nicht-gefunden-Seite des Centers.

@@ -34,6 +34,8 @@ final class ConversationsModel {
 
     var hasFeedback: Bool { !feedback.isEmpty }
 
+    func showsHelp(in section: YuvaConversationsSection?) -> Bool { section == nil && session?.inbox.help != nil }
+
     func items(_ tab: ConversationsTab) -> [YuvaConversation] {
         tab == .messages ? messages : feedback
     }
@@ -156,6 +158,8 @@ final class ConversationsModel {
 enum ThreadRoute: Hashable {
     case new
     case conversation(String)
+    case asking(article: String)
+    case help(HelpRoute)
 
     var id: String? {
         if case .conversation(let id) = self { return id }
@@ -217,7 +221,7 @@ public struct YuvaConversationsView: View {
                     }
                 }
                 .navigationDestination(for: ThreadRoute.self) { route in
-                    YuvaThreadView(client: client, conversationId: route.id)
+                    RouteView(client: client, route: route, path: $path)
                 }
         }
         .sheet(isPresented: $sendingFeedback) {
@@ -266,6 +270,19 @@ public struct YuvaConversationsView: View {
         }
     }
 
+    private var showsHelp: Bool { model.showsHelp(in: section) }
+
+    private var helpRow: some View {
+        HelpCenterRow { path.append(.help(.home)) }
+    }
+
+    private func belowHelp(_ content: some View) -> some View {
+        VStack(spacing: 0) {
+            if showsHelp { helpRow.padding(.horizontal, 16).padding(.vertical, 10) }
+            content
+        }
+    }
+
     private var showsFeedback: Bool { section == .feedback || section == nil && tab == .feedback }
 
     private var navigationTitle: String {
@@ -292,11 +309,11 @@ public struct YuvaConversationsView: View {
         if model.loading {
             ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if model.failed && model.rows(tab).isEmpty {
-            ContentUnavailableView {
+            belowHelp(ContentUnavailableView {
                 Label(L.t("error.generic"), systemImage: "wifi.exclamationmark")
             } actions: {
                 Button(L.t("error.retry")) { Task { await model.load() } }
-            }
+            })
         } else if section == .feedback && model.feedback.isEmpty {
             ContentUnavailableView {
                 Label(L.t("feedback.kind"), systemImage: "lightbulb.fill")
@@ -306,14 +323,14 @@ public struct YuvaConversationsView: View {
             }
         } else if section == .messages && model.rows(.messages).isEmpty
             || section == nil && model.rows(.messages).isEmpty && !model.hasFeedback {
-            ContentUnavailableView {
+            belowHelp(ContentUnavailableView {
                 Label(L.t("conversations.empty"), systemImage: "bubble.left.and.bubble.right.fill")
             } description: {
                 Text(L.t("conversations.emptyHint"))
             } actions: {
                 Button(L.t("conversations.new")) { path.append(.new) }
                     .buttonStyle(.borderedProminent)
-            }
+            })
         } else {
             let items = model.rows(tab)
             VStack(spacing: 0) {
@@ -327,22 +344,29 @@ public struct YuvaConversationsView: View {
                     .padding(.horizontal, 16).padding(.bottom, 8)
                     .accessibilityIdentifier("yuva.conversations.tabs")
                 }
-                List(items) { conversation in
-                    Button {
-                        path.append(.to(conversation))
-                    } label: {
-                        if conversation.isFeedback {
-                            FeedbackRow(conversation: conversation, waiting: model.waiting(conversation))
-                        } else {
-                            ConversationRow(
-                                conversation: conversation, inbox: model.session?.inbox, waiting: model.waiting(conversation))
-                        }
+                List {
+                    if showsHelp {
+                        helpRow
+                            .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+                            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + ConversationRowMetrics.separatorInset }
                     }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
-                    .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + ConversationRowMetrics.separatorInset }
-                    .onAppear {
-                        if conversation.id == items.last?.id { Task { await model.loadMore(tab) } }
+                    ForEach(items) { conversation in
+                        Button {
+                            path.append(.to(conversation))
+                        } label: {
+                            if conversation.isFeedback {
+                                FeedbackRow(conversation: conversation, waiting: model.waiting(conversation))
+                            } else {
+                                ConversationRow(
+                                    conversation: conversation, inbox: model.session?.inbox, waiting: model.waiting(conversation))
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+                        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] + ConversationRowMetrics.separatorInset }
+                        .onAppear {
+                            if conversation.id == items.last?.id { Task { await model.loadMore(tab) } }
+                        }
                     }
                 }
                 .listStyle(.plain)

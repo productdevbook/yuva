@@ -179,6 +179,7 @@ Bilmeniz gerekenler:
 |---|---|
 | `YuvaConversationsView` | Kullanıcının konuşmaları; akışları açar ve yenisini başlatır. |
 | `YuvaThreadView` (iOS) | Tek bir konuşma akışı. |
+| `YuvaHelpView` (iOS) | Gelen kutusunun [yardım merkezi](help-center.md): arama, koleksiyonlar ve makaleler. `article` (makalenin id'si) ile tek bir makaleyi, `query` ile bir aramayı açar. Oturum açmış kullanıcı gerekmez. |
 | `YuvaFeedbackView` | Kategori, isteğe bağlı ekran görüntüleri ya da dosyalar ve cihaz bilgileriyle geri bildirim. `screen` ve `onDone` alır. |
 
 Gelen kutusu değerlendirme istiyorsa kapalı konuşmalarda bir değerlendirme kartı görünür.
@@ -202,6 +203,13 @@ adrese bir onay bağlantısı gönderir; adres onaylanınca kullanıcının okum
 Kart daha sonra bağlantının gönderildiğini, teslim edilemediğini ya da onaylandığını gösterir; kullanıcı adresi
 değiştirebilir veya bağlantıyı tekrar gönderebilir. Kimlik token'ı olan kullanıcılara hiç sorulmaz: onların
 `email` değerini [token'a](identity.md) koyun.
+
+iOS'ta, gelen kutusunun yayımlanmış bir [yardım merkezi](help-center.md) varsa ve `section` verilmemişse
+`YuvaConversationsView` konuşmaların üstünde bir Yardım merkezi satırı gösterir. Kullanıcılar makaleleri cihazın
+dilinde, merkez o dili sunmuyorsa merkezin dilinde arar ve okur, makalenin yararlı olup olmadığını yanıtlar.
+Makalenin altındaki "Bize yazın", ekibinize hangi makalenin okunduğunu bildiren bir konuşma başlatır. Ekibinizin
+kart olarak gönderdiği makaleler uygulamanın içinde açılır. Makaledeki bağlantılar tarayıcıda açılır, içindeki
+betikler hiçbir zaman çalışmaz.
 
 Bir üyenin kaldırdığı mesaj, konuşmada ve liste önizlemesinde "Bu mesaj kaldırıldı" olarak görünür. `redacted`
 değeri true, metin boştur; `events()` `YuvaEvent.messageRedacted(message)` gönderir (Kotlin
@@ -263,12 +271,16 @@ Kimlik token'ınız `name` taşıyorsa uygulamanızın kendi manifestosuna ve ya
 | `sendsClientInfo` | Varsayılan `true`: uygulama sürümü ve derlemesi, işletim sistemi, cihaz, diller ve saat dilimi oturumla ve her mesajla [uygulama ve cihaz bilgileri](headless.md) olarak gider; ekibiniz bunları konuşmada ve kişide görür. `false` hiçbirini göndermez. |
 | `start()`, `identify()`, `signOut()` | Oturum. |
 | `conversations()`, `messages(...)` | Sayfalı okuma. |
-| `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. |
+| `startConversation(...)`, `sendMessage(...)` | İsteğe bağlı eklerle yazma. iOS'ta `startConversation`, kullanıcının geldiği makaleyi `helpArticleId` ile de alır. |
 | `outbox` | Çevrimdışıyken kaybolmayan mesajlar; kendi ekranlarınız içindir, `startConversation` ve `sendMessage` ise hata fırlatır. `send(conversationId:body:attachments:)` saklar ve gönderir, `pending(conversationId:)` henüz gönderilmeyenleri `state` (`sending`, `queued`, `failed`) ve `error` değerleriyle listeler, `retry(clientId:)` ve `discard(clientId:)` tek bir mesaj içindir, `draft(conversationId:)` ve `setDraft(conversationId:text:)` gönderilmemiş metni 30 gün tutar. `conversationId` verilmezse ilk mesajın başlatacağı konuşma kastedilir. `YuvaEvent.outboxChanged(conversationId)` (Kotlin `YuvaEvent.OutboxChanged`) ne zaman yeniden okuyacağınızı bildirir. 50 mesajın ya da 100 MiB'ın üzerinde `send` `outbox_full` fırlatır. |
 | `upload(contentsOf: url)` (Android `upload(uri)`) | Kullanıcının seçtiği bir dosyadan ek (`YuvaUpload`) oluşturur. Önce türüne ve boyutuna bakar; uygun değilse dosyayı yüklemeden sunucunun `413 attachment_too_large` ya da `415 attachment_type_not_allowed` hatasını fırlatır. |
 | `sendFeedback(YuvaFeedback(...))` | Geri bildirim. |
 | `rate(conversationId, rating, comment)` | `canRate` true olduğunda. |
 | `setContactEmail(email)` | Yanıtlar için bir adres bırakır ve onay bağlantısını gönderir; kendi ekranlarınız içindir: `YuvaInbox.askEmailOffline` true ise sorun. `YuvaContact.emailConfirmation` (`email`, `state`, `expiresAt`) bağlantının durumunu, `YuvaEvent.contactUpdated(contact)` (Kotlin `YuvaEvent.ContactUpdated`) bu durumun değiştiğini bildirir. Hatalar: geçersiz adreste `400`, kanal adres istemiyorsa `403`, çok fazla denemede `429`. |
+| `publicInbox()` (iOS) | Oturum olmadan gelen kutusunun ayarları; yayımlanmış bir yardım merkezi varsa `help` doludur. |
+| `help()`, `searchHelp(query:)`, `helpCollection(id:)`, `helpArticle(id:)` (iOS) | Kendi ekranlarınız için yardım merkezini oturum olmadan okur. `locale` verilmezse cihazın dili kullanılır. Aramanın raporda sayılması için kullanıcı yazmayı bitirdiğinde `searchHelp`'e `final: true` verin. Yayımlanmış merkez yoksa `help_off` fırlatırlar. |
+| `rateHelpArticle(id:rating:)`, `helpSearchClicked(query:articleId:)` (iOS) | Evet ya da Hayır yanıtını (değişiyorsa önceki yanıt `previous` ile) ve kullanıcının açtığı sonucu gönderir. Makalenin kendi `locale` değerini verin. |
+| `YuvaMessage.cards` (iOS) | Mesajla gönderilen makaleler: `title`, `excerpt`, `url` ve `articleId`. |
 | `events()` | Canlı güncellemeler (`AsyncStream` / `SharedFlow`). |
 | `subscriptions()`, `subscribe(listId, consentText)`, `unsubscribe(listId)` | Oturum açmış kullanıcının bülten abonelikleri. |
 

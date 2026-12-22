@@ -38,14 +38,16 @@ final class ThreadModel {
     private var unloaded = false
     private var outboxGeneration = 0
     private var draftConversationId: String?
+    private var helpArticleId: String?
     private var draftSave: Task<Void, Never>?
     private var typingClear: Task<Void, Never>?
     private var typingSentAt: Date?
     private var typingIdle: Task<Void, Never>?
     var visible = false
 
-    init(client: YuvaClient, conversationId: String?) {
+    init(client: YuvaClient, conversationId: String?, helpArticleId: String? = nil) {
         self.client = client
+        self.helpArticleId = helpArticleId
         email = EmailCapture(client: client)
         self.conversationId = conversationId
         draftConversationId = conversationId
@@ -210,6 +212,7 @@ final class ThreadModel {
         do {
             _ = try await client.enqueue(
                 conversationId: conversationId, body: body, attachments: uploads,
+                helpArticleId: conversationId == nil ? helpArticleId : nil,
                 follows: conversationId == nil ? items.last?.id : nil)
             removed = false
             await syncOutbox()
@@ -248,6 +251,7 @@ final class ThreadModel {
         let id = delivery.message.conversationId
         guard id != conversationId else { return }
         conversationId = id
+        helpArticleId = nil
         items.removeAll { $0.message != nil && $0.message?.conversationId != id }
         olderCursor = nil
         removed = false
@@ -285,7 +289,7 @@ final class ThreadModel {
 
     private static func item(_ message: YuvaMessage) -> ThreadItem {
         ThreadItem(
-            id: message.id, message: message, body: message.body, uploads: [], state: .sent, createdAt: message.createdAt)
+            id: message.id, message: message, body: message.bodyWithoutCards, uploads: [], state: .sent, createdAt: message.createdAt)
     }
 
     private static func item(_ message: YuvaOutboxMessage) -> ThreadItem {
@@ -338,6 +342,8 @@ public struct YuvaThreadView: View {
     @State private var uploads: [YuvaUpload] = []
     @State private var attachNotice: String?
     @State private var viewing: YuvaAttachment?
+    @State private var reading: YuvaMessageCard?
+    @Environment(\.openURL) private var openURL
     @State private var bottomY: CGFloat = 0
     @State private var viewport: CGFloat = 0
     @State private var unseen = false
@@ -345,7 +351,12 @@ public struct YuvaThreadView: View {
     @State private var restored: String?
 
     public init(client: YuvaClient, conversationId: String?) {
-        _model = State(initialValue: ThreadModel(client: client, conversationId: conversationId))
+        self.init(client: client, conversationId: conversationId, helpArticleId: nil)
+    }
+
+    init(client: YuvaClient, conversationId: String?, helpArticleId: String?) {
+        _model = State(
+            initialValue: ThreadModel(client: client, conversationId: conversationId, helpArticleId: helpArticleId))
     }
 
     public var body: some View {
@@ -372,6 +383,7 @@ public struct YuvaThreadView: View {
         #else
         .sheet(item: $viewing) { ImageViewer(client: model.client, attachment: $0).frame(minWidth: 480, minHeight: 360) }
         #endif
+        .sheet(item: $reading) { YuvaHelpView(client: model.client, article: $0.articleId, closes: true) }
         .navigationTitle(title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -432,7 +444,7 @@ public struct YuvaThreadView: View {
                             first: row.first, last: row.last,
                             retry: { Task { await model.retry(row.item.id) } },
                             discard: { Task { await model.discard(row.item.id) } },
-                            openImage: { viewing = $0 }
+                            openImage: { viewing = $0 }, openCard: open
                         )
                         .padding(.top, row.first && !row.startsDay ? 10 : 2)
                         .id(row.item.id)
@@ -526,6 +538,14 @@ public struct YuvaThreadView: View {
             .onChange(of: model.typingName) { _, name in
                 if name != nil, atBottom { withAnimation { proxy.scrollTo("typing", anchor: .bottom) } }
             }
+        }
+    }
+
+    private func open(_ card: YuvaMessageCard) {
+        if card.opensInApp(model.inbox) {
+            reading = card
+        } else if let url = URL(string: card.url), HTMLPage.opens(url) {
+            openURL(url)
         }
     }
 
@@ -789,6 +809,7 @@ struct MessageRow: View {
     let retry: () -> Void
     let discard: () -> Void
     var openImage: (YuvaAttachment) -> Void = { _ in }
+    var openCard: (YuvaMessageCard) -> Void = { _ in }
 
     private let avatarSize: CGFloat = 28
     private static let radius: CGFloat = 18
@@ -829,6 +850,11 @@ struct MessageRow: View {
                         .background(
                             UnevenRoundedRectangle(cornerRadii: corners, style: .continuous)
                                 .fill(item.mine ? Color.accentColor : Color.secondary.opacity(0.18)))
+                }
+                if let message = item.message, !message.redacted {
+                    ForEach(message.cards) { card in
+                        MessageCardView(card: card) { openCard(card) }
+                    }
                 }
                 if last || item.state != .sent { footer }
             }

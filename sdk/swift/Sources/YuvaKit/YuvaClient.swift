@@ -60,6 +60,7 @@ public actor YuvaClient {
     private var pushTask: Task<Void, Never>?
     public private(set) var session: YuvaSession?
     private(set) var sessionLanguage: String?
+    var helpRatings: [String: YuvaHelpRating] = [:]
 
     public init(configuration: YuvaConfiguration, urlSession: URLSession = .shared) {
         self.init(configuration: configuration, urlSession: urlSession, store: SessionStore(channelKey: configuration.channelKey))
@@ -131,6 +132,7 @@ public actor YuvaClient {
         sessionLanguage = nil
         lastEventId = 0
         files.clear()
+        helpRatings = [:]
         clearOutbox()
         outboxRuntime.subject = .some(nil)
         store.save(StoredSession(pendingRevoke: pending))
@@ -172,10 +174,12 @@ public actor YuvaClient {
     }
 
     public func startConversation(
-        body: String, subject: String? = nil, attachments: [YuvaUpload] = [], clientId: String = UUID().uuidString
+        body: String, subject: String? = nil, attachments: [YuvaUpload] = [], helpArticleId: String? = nil,
+        clientId: String = UUID().uuidString
     ) async throws -> YuvaConversationStarted {
         var fields = ["body": body, "client_id": clientId]
         fields["subject"] = subject
+        fields["help_article_id"] = helpArticleId
         return try await request(
             "POST", "client/v1/conversations",
             body: Body(fields: fields, files: attachments, clientInfo: await clientInfoData()))
@@ -419,7 +423,10 @@ public actor YuvaClient {
 
     private func apply(_ info: YuvaSession, token: String, subject: String?, stored: inout StoredSession) {
         if self.token != token { lastEventId = 0 }
-        if stored.isAnotherUser(subject) { files.clear() }
+        if stored.isAnotherUser(subject) {
+            files.clear()
+            helpRatings = [:]
+        }
         adoptOutbox(subject)
         self.token = token
         tokenSubject = subject
@@ -557,6 +564,14 @@ public actor YuvaClient {
         _ method: String, _ path: String, query: [URLQueryItem] = [], body: Body? = nil
     ) async throws -> T {
         try decode(try await raw(method, path, query: query, body: body))
+    }
+
+    func publicRequest<T: Decodable>(
+        _ method: String, _ path: String, query: [URLQueryItem] = [], fields: [String: String]? = nil
+    ) async throws -> T {
+        let body = fields.map { Body(fields: $0, files: []) }
+        return try decode(
+            try await raw(method, "client/v1/channels/\(configuration.channelKey)" + path, query: query, body: body, token: nil))
     }
 
     private func raw(_ method: String, _ path: String, query: [URLQueryItem], body: Body?) async throws -> (Data, Int) {
@@ -728,6 +743,10 @@ public actor YuvaClient {
     private func refetchInbox() async {
         guard let info = try? await refreshSession() else { return }
         broadcast(.inboxUpdated(info.inbox))
+    }
+
+    func refreshAfterHelpWentOff() async {
+        if session != nil { await refetchInbox() }
     }
 
     private struct Envelope: Decodable {

@@ -24,8 +24,9 @@ code and used as is.
 5. **[New]** Voting, suggesting and replying on the roadmap need an identified session (`identityToken`).
    There is no reader sign-in window in the SDKs. An anonymous user reads and is told to sign in to the app;
    the host may pass a callback that starts its own sign-in.
-6. **[New]** Help articles and What's new entries are sanitized HTML from the server, shown in a system web
-   view with JavaScript off. No third-party rendering dependency. Links open in the system browser.
+6. **[New]** Help articles (**[Exists]** on iOS) and What's new entries are sanitized HTML from the server, shown
+   in a system web view with JavaScript off. No third-party rendering dependency. Links open in the system
+   browser, links between articles too.
 7. **[Exists]** Unsent messages, drafts and downloaded attachments are device data: kept per channel, never in
    device backups, deleted at sign-out and when another user signs in.
 8. **[Exists]** `sdk/` stays MIT with no new third-party dependency. Text comes in the 47 languages the SDKs
@@ -125,6 +126,10 @@ simply hides the feature.
 `state` the SDK does not know decodes as no confirmation. The client keeps `session.contact` current from
 `setContactEmail` and `contact.updated`.
 
+**[Exists]** on iOS: `YuvaInbox.help` and `YuvaMessage.cards`. As built: a card has a `kind` (`article`, anything
+else is `unknown`), `articleId`, `locale`, `title`, `excerpt` and `url`; one that cannot be read is left out
+without losing the message.
+
 ### Unread [New]
 
 - iOS: `client.unread`, a `@MainActor` observable like `client.updates`, with `messages: Int`,
@@ -166,6 +171,10 @@ the limit.
 
 Public reads need no session and create no contact; with a stored session the roadmap reads send it, so
 votes show.
+
+**[Exists]** on iOS: `publicInbox()`, the help members and `startConversation(..., helpArticleId:)`. As built:
+`helpCollection` and `helpArticle` take a `locale` too. Without one, reads and `searchHelp` send the device's
+first language.
 
 ### Outbox [Exists]
 
@@ -217,13 +226,14 @@ Reason: the widget's home shows what else the inbox offers; the app has no way i
 three rows above the list, each only when the session's inbox has it: **Help center** (`help`),
 **What's new** with its unread number (`whats_new`), **Roadmap** (`roadmap`). With
 `section` set the host has chosen, and no rows show. `inbox.updated` adds and removes them live. An
-unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]**).
+unsent message shows as the preview, marked "Waiting to send" or "Not sent" (**[Exists]**). The Help center row
+**[Exists]** on iOS.
 
 As built: messages for a conversation that does not exist yet have a row of their own, which opens the
 new thread. When the list cannot load, the conversations with unsent messages are shown, so they can be opened
-offline.
+offline. The Help center row also stands above the empty list and the one that could not load.
 
-Each screen also opens on its own: `YuvaHelpView(client, article:, query:)`,
+Each screen also opens on its own: `YuvaHelpView(client, article:, query:)` (**[Exists]** on iOS),
 `YuvaWhatsNewView(client, entry:)`, `YuvaRoadmapView(client, idea:, onSignInRequired:)`.
 
 ### Thread: e-mail card [Exists]
@@ -283,7 +293,7 @@ As built: a full outbox shows "Too many messages are waiting to be sent." and le
 the composer. When the conversation is removed while its thread is open, its unsent messages go too; the text in
 the composer stays.
 
-### Help [New]
+### Help [Exists on iOS, New on Android]
 
 | Screen | Content |
 |---|---|
@@ -302,6 +312,19 @@ the composer stays.
   thread without sending forgets it.
 - A message's `cards` show as article cards; the body's trailing "title - url" lines that repeat them are
   removed. A card opens the article in the app, or its `url` in the browser when the app cannot.
+
+As built (iOS):
+
+- Search starts at 2 characters and asks 250 ms after the last one. `final=true` goes once per query. A search
+  refused with `rate_limited` keeps the results already shown.
+- Yes/No and clicks send the article's own locale, not the device's: the server refuses a locale the center does
+  not offer. The answer is remembered in memory, for `previous`, until `signOut()`, another user or the end of the
+  app. If sending fails the choice goes back to what it was.
+- `help_off` reads the inbox again only when there is a session, and that removes the list row. A collection that
+  no longer exists shows the general failure.
+- A card opens the article in a sheet over the thread. A card of an unknown kind, or one in an inbox without a
+  published center, opens its `url`. The conversation list's preview is the server's text and keeps the
+  "title - url" line.
 
 ### What's new [New]
 

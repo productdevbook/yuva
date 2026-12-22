@@ -22,6 +22,7 @@ struct Recorded: Sendable {
     let body: [String: String]
     var language: String?
     var raw = ""
+    var query: [String: String] = [:]
 
     func field(_ name: String) -> String {
         if let value = body[name] { return value }
@@ -44,6 +45,7 @@ final class FakeServer: @unchecked Sendable {
     var emailReply = (404, "")
     var acceptsMessages = false
     var failMessages = false
+    private var helpReplies: [String: (Int, String)] = [:]
     var refusals: [(status: Int, code: String, retryAfter: String?)] = []
     private var stored: [(conversationId: String, clientId: String, body: String, bearer: String)] = []
 
@@ -56,6 +58,10 @@ final class FakeServer: @unchecked Sendable {
     func stopRefusing() { lock.withLock { refusals = [] } }
 
     var requests: [Recorded] { lock.withLock { log } }
+
+    func replyHelp(_ call: String, _ status: Int = 200, _ body: String = "") {
+        lock.withLock { helpReplies[call] = (status, body) }
+    }
 
     func setOffline(_ value: Bool) { lock.withLock { offline = value } }
 
@@ -111,6 +117,11 @@ final class FakeServer: @unchecked Sendable {
             if request.path.hasPrefix("/client/v1/conversations") {
                 if request.method == "POST" { return receive(request) }
                 if request.method == "GET", acceptsMessages { return read(request.path) }
+            }
+            let help = "/client/v1/channels/pk/help"
+            if request.path.hasPrefix(help) {
+                let reply = helpReplies[request.method + " " + request.path.dropFirst(help.count)]
+                return (reply?.0 ?? 404, Data((reply?.1 ?? #"{"status":404,"code":"not_found"}"#).utf8))
             }
             switch (request.method, request.path) {
             case ("DELETE", "/client/v1/session"):
@@ -203,7 +214,7 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             method: request.httpMethod ?? "GET", path: url.path,
             bearer: request.value(forHTTPHeaderField: "Authorization")?.replacingOccurrences(of: "Bearer ", with: ""),
             body: Self.fields(body), language: request.value(forHTTPHeaderField: "Accept-Language"),
-            raw: String(decoding: body, as: UTF8.self))
+            raw: String(decoding: body, as: UTF8.self), query: Self.query(url))
         do {
             let headers = server.headers(recorded)
             let (status, data) = try server.respond(recorded)
@@ -229,6 +240,11 @@ final class StubProtocol: URLProtocol, @unchecked Sendable {
             }
         }
         return data
+    }
+
+    private static func query(_ url: URL) -> [String: String] {
+        let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+        return Dictionary(items.map { ($0.name, $0.value ?? "") }, uniquingKeysWith: { $1 })
     }
 
     private static func fields(_ data: Data) -> [String: String] {
