@@ -16,6 +16,7 @@ export function aiIntro(
   { ask_consent, privacy_url }: NonNullable<ClientInbox["ai"]>,
   choice: AiChoice | null,
   t: Translate,
+  busy: boolean,
   choose: (choice: AiChoice) => void
 ): Node[] {
   const line = el("p", "", t(msg`An AI agent answers first.`))
@@ -32,6 +33,7 @@ export function aiIntro(
   const option = (value: AiChoice, label: string) => {
     const button = textButton(label, "quiet", () => choose(value))
     button.setAttribute("aria-pressed", String(choice === value))
+    button.disabled = busy
     return button
   }
   choices.append(option("agent", t(msg`Ask the AI agent`)), option("person", t(msg`Talk to a person`)))

@@ -24,11 +24,19 @@ export interface YuvaChatAiConsentProps {
   chat: YuvaChatState
   labels?: Partial<YuvaChatLabels>
   lineId?: string
+  disabled?: boolean
   onChoose?: (choice: YuvaChatAiChoice) => void
   className?: string
 }
 
-export function YuvaChatAiConsent({ chat, labels: custom, lineId, onChoose, className }: YuvaChatAiConsentProps) {
+export function YuvaChatAiConsent({
+  chat,
+  labels: custom,
+  lineId,
+  disabled,
+  onChoose,
+  className,
+}: YuvaChatAiConsentProps) {
   const labels = React.useMemo(() => ({ ...defaultYuvaChatLabels, ...custom }), [custom])
   const ownId = React.useId()
   const id = lineId ?? ownId
@@ -53,6 +61,7 @@ export function YuvaChatAiConsent({ chat, labels: custom, lineId, onChoose, clas
       type="button"
       variant="outline"
       size="sm"
+      disabled={disabled}
       aria-pressed={chat.aiChoice === choice}
       className="h-auto min-h-8 flex-auto whitespace-normal aria-pressed:border-primary aria-pressed:ring-1 aria-pressed:ring-primary"
       onClick={() => {

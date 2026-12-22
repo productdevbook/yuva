@@ -57,7 +57,6 @@ export interface YuvaChatMessage {
   createdAt: string
   status: YuvaChatMessageStatus
   askPerson?: boolean
-  aiConsent?: boolean
 }
 
 export interface YuvaChatDraft {
@@ -112,6 +111,20 @@ export interface YuvaChatState {
   canAskPerson: boolean
   askPerson(body: string): Promise<void>
 }
+
+interface Thread {
+  id: string | null
+  choice: YuvaChatAiChoice | null
+  creating: Promise<void> | null
+}
+
+interface Outgoing {
+  local: YuvaChatMessage
+  files: File[]
+  thread: Thread
+}
+
+const threadOf = (id: string | null): Thread => ({ id, choice: null, creating: null })
 
 const NEW_DRAFT = ""
 const emptyDraft: YuvaChatDraft = { body: "", files: [], name: "", email: "" }
@@ -234,7 +247,13 @@ export function useYuvaChat({
   React.useEffect(() => {
     listed.current = conversations
   }, [conversations])
-  const files = React.useRef(new Map<string, File[]>())
+  const visit = React.useRef(0)
+  const fresh = React.useRef<Thread>(threadOf(null))
+  const outbox = React.useRef(new Map<string, Outgoing>())
+  const known = React.useRef(contact)
+  React.useEffect(() => {
+    known.current = contact
+  }, [contact])
   const typingShown = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const typingOut = React.useRef({ on: false, at: 0, idle: null as ReturnType<typeof setTimeout> | null })
 
@@ -243,16 +262,28 @@ export function useYuvaChat({
     typingShown.current = null
   }
 
+  const unsent = (id: string | null) =>
+    [...outbox.current.values()].filter((item) => item.thread.id === id).map((item) => item.local)
+
   const forget = React.useCallback(() => {
     generation.current++
     active.current = null
     setActiveId(null)
-    setMessages([])
+    setMessages(unsent(null))
+    setAiChoice(null)
     setMessageCursor(undefined)
     setThreadLoading(false)
     clearTypingShown()
     setTypingAuthor(null)
   }, [])
+
+  const leave = React.useCallback(() => {
+    visit.current++
+    fresh.current = threadOf(null)
+    outbox.current.clear()
+    forget()
+    setConversations([])
+  }, [forget])
 
   const loadConversations = React.useCallback(async (target: YuvaClient) => {
     const page = await target.listConversations({ limit: 20 })
@@ -272,7 +303,7 @@ export function useYuvaChat({
       active.current = id
       setActiveId(id)
       setThreadLoading(true)
-      setMessages([])
+      setMessages(unsent(id))
       setMessageCursor(undefined)
       clearTypingShown()
       setTypingAuthor(null)
@@ -322,6 +353,7 @@ export function useYuvaChat({
         const { id } = event.data
         setConversations((list) => list.filter((item) => item.id !== id))
         setDrafts((all) => moveDraft(all, id, NEW_DRAFT))
+        for (const [key, item] of outbox.current) if (item.thread.id === id) outbox.current.delete(key)
         if (active.current === id) {
           forget()
           setRemoved(true)
@@ -396,6 +428,13 @@ export function useYuvaChat({
       client.on("event", apply),
       client.on("connection", ({ state }) => setConnection(state)),
       client.on("session", ({ session }) => {
+        const before = known.current
+        if (before && before.id !== session.contact.id) {
+          leave()
+          if (before.identified) setDrafts({})
+          void loadConversations(client).catch(() => undefined)
+        }
+        known.current = session.contact
         setInbox(session.inbox)
         setContact(session.contact)
       }),
@@ -425,12 +464,11 @@ export function useYuvaChat({
       for (const off of offs) off()
       client.disconnect()
       clearTypingShown()
-      forget()
-      setConversations([])
+      known.current = null
+      leave()
       setDrafts({})
-      setAiChoice(null)
     }
-  }, [client, loadConversations, loadThread, forget])
+  }, [client, loadConversations, loadThread, forget, leave])
 
   const openNow = inbox?.open_now
   const opensAt = inbox?.opens_at
@@ -499,50 +537,72 @@ export function useYuvaChat({
   }, [client, messageCursor])
 
   const deliver = React.useCallback(
-    async (local: YuvaChatMessage) => {
+    async (item: Outgoing) => {
       if (!client || owner.current !== client) return
-      const clientId = local.clientId!
+      const mine = visit.current
+      const { local, thread } = item
+      const mark = (status: YuvaChatMessageStatus) => {
+        item.local = { ...item.local, status }
+        if (active.current === thread.id) setMessages((list) => merge(list, item.local))
+      }
+      mark("sending")
+      if (thread.creating) {
+        await thread.creating
+        if (visit.current !== mine) return
+        if (thread.id === null) return mark("error")
+      }
+      const { id } = thread
+      const choice = id === null ? thread.choice : null
       const input = {
         body: local.body || undefined,
-        files: files.current.get(clientId),
-        client_id: clientId,
-        ask_person: local.askPerson,
-        ai_consent: local.aiConsent,
+        files: item.files,
+        client_id: local.clientId,
+        ask_person: local.askPerson || choice === "person" || undefined,
+        ai_consent: choice === "agent" || undefined,
       }
-      setMessages((list) => merge(list, { ...local, status: "sending" }))
+      let created: () => void = () => undefined
+      if (id === null) thread.creating = new Promise((resolve) => (created = resolve))
       try {
-        const id = active.current
         let sent: ClientMessage
         if (id) {
           sent = await client.sendMessage(id, input)
-          if (owner.current !== client) return
+          if (visit.current !== mine) return
           if (local.askPerson)
-            setConversations((list) => list.map((item) => (item.id === id ? { ...item, ai_handling: false } : item)))
+            setConversations((list) => list.map((row) => (row.id === id ? { ...row, ai_handling: false } : row)))
         } else {
-          const created = await client.startConversation({ ...input, help_article_id: helpArticle.current })
-          if (owner.current !== client) return
-          sent = created.message
+          const { conversation, message } = await client.startConversation({
+            ...input,
+            help_article_id: helpArticle.current,
+          })
+          if (visit.current !== mine) return
+          sent = message
+          thread.id = conversation.id
+          fresh.current = threadOf(null)
           setAiChoice(null)
-          active.current = created.conversation.id
-          setActiveId(created.conversation.id)
-          setConversations((list) => upsertConversation(list, created.conversation))
-          setDrafts((all) => moveDraft(all, NEW_DRAFT, created.conversation.id))
+          if (active.current === null) {
+            active.current = conversation.id
+            setActiveId(conversation.id)
+          }
+          setConversations((list) => upsertConversation(list, conversation))
+          setDrafts((all) => moveDraft(all, NEW_DRAFT, conversation.id))
         }
-        files.current.delete(clientId)
+        outbox.current.delete(local.id)
         if (sent.conversation_id === active.current) setMessages((list) => merge(list, fromServer(sent)))
       } catch (failure) {
+        if (visit.current !== mine) return
+        mark("error")
         if (!(failure instanceof ApiError)) throw failure
-        if (owner.current !== client) return
-        setMessages((list) => merge(list, { ...local, status: "error" }))
+      } finally {
+        if (id === null) thread.creating = null
+        created()
       }
     },
     [client]
   )
 
   const post = React.useCallback(
-    async (text: string, picked: File[], choices: Pick<YuvaChatMessage, "askPerson" | "aiConsent">) => {
+    async (text: string, files: File[], thread: Thread, askPerson?: boolean) => {
       const clientId = newId()
-      files.current.set(clientId, picked)
       const local: YuvaChatMessage = {
         id: `local:${clientId}`,
         clientId,
@@ -551,14 +611,16 @@ export function useYuvaChat({
         body: text,
         attachments: [],
         redacted: false,
-        files: picked.map((file) => ({ name: file.name, size: file.size, type: file.type })),
+        files: files.map((file) => ({ name: file.name, size: file.size, type: file.type })),
         createdAt: new Date().toISOString(),
         status: "sending",
-        ...choices,
+        askPerson,
       }
       typingOut.current.on = false
       if (typingOut.current.idle) clearTimeout(typingOut.current.idle)
-      await deliver(local)
+      const item = { local, files, thread }
+      outbox.current.set(local.id, item)
+      await deliver(item)
     },
     [deliver]
   )
@@ -566,37 +628,36 @@ export function useYuvaChat({
   const send = React.useCallback(
     async ({ body, files: picked = [] }: YuvaChatSendInput) => {
       const text = body?.trim() ?? ""
-      if (!client || (!text && picked.length === 0)) return
-      const choice = active.current ? null : aiChoice
-      await post(text, picked, {
-        askPerson: choice === "person" || undefined,
-        aiConsent: choice === "agent" || undefined,
-      })
+      if (!client || owner.current !== client || (!text && picked.length === 0)) return
+      if (active.current) return post(text, picked, threadOf(active.current))
+      const thread = fresh.current
+      const first = unsent(null).length === 0
+      if (first) thread.choice = aiChoice
+      await post(text, picked, thread, (first && aiChoice === "person") || undefined)
     },
     [client, post, aiChoice]
   )
 
   const askPerson = React.useCallback(
     async (body: string) => {
-      if (client && active.current) await post(body, [], { askPerson: true })
+      if (client && owner.current === client && active.current) await post(body, [], threadOf(active.current), true)
     },
     [client, post]
   )
 
   const retry = React.useCallback(
     async (id: string) => {
-      const local = messages.find((item) => item.id === id && item.status === "error")
-      if (local) await deliver({ ...local, createdAt: new Date().toISOString() })
+      const item = outbox.current.get(id)
+      if (item?.local.status !== "error") return
+      item.local = { ...item.local, createdAt: new Date().toISOString() }
+      await deliver(item)
     },
-    [messages, deliver]
+    [deliver]
   )
 
   const discard = React.useCallback((id: string) => {
-    setMessages((list) => {
-      const gone = list.find((item) => item.id === id)
-      if (gone?.clientId) files.current.delete(gone.clientId)
-      return list.filter((item) => item.id !== id)
-    })
+    outbox.current.delete(id)
+    setMessages((list) => list.filter((item) => item.id !== id))
   }, [])
 
   const setDraft = React.useCallback(

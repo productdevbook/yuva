@@ -149,6 +149,7 @@ export class Chat implements PanelController {
   #typing = new Map<string, { author: ClientMessage["author"]; timer: ReturnType<typeof setTimeout> }>()
   #view: View | null = null
   #run = 0
+  #visit = 0
   #destroyed = false
   #sub: string | null | undefined
   #tab: TabState | null = null
@@ -198,6 +199,7 @@ export class Chat implements PanelController {
   #menuOpen = false
   #preChatOff = false
   #aiChoice: AiChoice | null = null
+  #creating: Pending | null = null
   #missed = 0
   #loaded = ""
   ready: Promise<void>
@@ -524,6 +526,7 @@ export class Chat implements PanelController {
     this.#threads.clear()
     this.#drafts = this.#unsent()
     this.#pending = []
+    this.#creating = null
     this.#ratings.clear()
     this.#rateKey = ""
     this.#menuOpen = false
@@ -563,6 +566,7 @@ export class Chat implements PanelController {
   }
 
   #forget(): void {
+    this.#visit++
     this.#clearUnsent()
     clearTab(this.#client.channel)
   }
@@ -1418,10 +1422,11 @@ export class Chat implements PanelController {
     const body = this.#textarea.value.trim()
     const files = this.#files
     if (!body && files.length === 0) return
-    if (id === null && this.#pending.some((p) => p.conversation === null)) return
+    if (id === null && (this.#creating || this.#pending.some((p) => p.conversation === null))) return
     this.#stopTyping()
     const article = id === null ? this.#helpArticle : null
     const proactive = id === null ? this.#proactive : null
+    const choice = id === null ? this.#aiChoice : null
     const ask = this.#ask()
     if (ask && (ask.before || ask.required) && !(await this.#saveDetails(ask))) return
     this.#dropSuggestions()
@@ -1431,8 +1436,8 @@ export class Chat implements PanelController {
     const pending: Pending = { client_id: randomId(), conversation: id, body, files, state: "sending" }
     if (article) pending.help_article_id = article
     if (proactive) pending.proactive = proactive
-    if (id === null && this.#aiChoice === "agent") pending.ai_consent = true
-    if (id === null && this.#aiChoice === "person") pending.ask_person = true
+    if (choice === "agent") pending.ai_consent = true
+    if (choice === "person") pending.ask_person = true
     delete this.#drafts[draftKey(id)]
     if (this.#view?.kind === "thread" && this.#view.id === id) this.#textarea.value = ""
     this.#autosize()
@@ -1458,7 +1463,9 @@ export class Chat implements PanelController {
 
   async #deliver(pending: Pending): Promise<void> {
     const run = this.#run
+    const visit = this.#visit
     pending.state = "sending"
+    if (pending.conversation === null) this.#creating = pending
     this.#render()
     const { body, files, client_id, ask_person, ai_consent } = pending
     const input = { body, files, client_id, ask_person, ai_consent }
@@ -1471,6 +1478,7 @@ export class Chat implements PanelController {
           proactive_message_id: proactive?.id,
         })
         const id = created.conversation.id
+        if (run !== this.#run) return void this.#settleEarlier(pending, id, visit)
         this.#aiChoice = null
         if (!this.#conversations.has(id)) this.#conversations.set(id, created.conversation)
         if (!this.#threads.has(id)) {
@@ -1478,17 +1486,16 @@ export class Chat implements PanelController {
           this.#threads.set(id, { messages, complete: true, loading: false })
         }
         if (this.#view?.kind === "thread" && this.#view.id === null) this.#view = { kind: "thread", id }
-        if (run === this.#run) {
-          if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
-          delete this.#drafts.new
-          this.#suggestOff = false
-          this.#proactive = null
-          if (proactive) void this.#loadOpener(id)
-        }
+        if (this.#drafts.new) this.#drafts[id] = this.#drafts.new
+        delete this.#drafts.new
+        this.#suggestOff = false
+        this.#proactive = null
+        if (proactive) void this.#loadOpener(id)
         this.#upsertMessage(created.message, false)
         this.#report(pending, id)
       } else {
         const message = await this.#client.sendMessage(pending.conversation, input)
+        if (run !== this.#run) return void this.#settleEarlier(pending, message.conversation_id, visit)
         this.#upsertMessage(message, true)
         const conversation = this.#conversations.get(message.conversation_id)
         if (ask_person && conversation?.ai_handling)
@@ -1496,15 +1503,27 @@ export class Chat implements PanelController {
         this.#report(pending, message.conversation_id)
       }
       this.#pending = this.#pending.filter((p) => p !== pending)
-      if (run !== this.#run) this.#dropDelivered(pending)
       this.#save(false)
     } catch (error) {
+      if (run !== this.#run) return
       const status = error instanceof ApiError ? error.status : 0
       pending.state = status === 413 || status === 415 ? "refused" : "failed"
       pending.status = status
+    } finally {
+      if (this.#creating === pending) this.#creating = null
     }
     this.#render()
     this.#scrollToEnd()
+  }
+
+  async #settleEarlier(pending: Pending, conversationId: string, visit: number): Promise<void> {
+    await this.#starting
+    if (visit !== this.#visit || this.#destroyed) return
+    this.#dropDelivered(pending)
+    if (pending.conversation === null) this.#aiChoice = null
+    this.#report(pending, conversationId)
+    this.#save(false)
+    if (this.#phase === "ready" && this.#client.token) await this.#reload().catch(() => undefined)
   }
 
   async #loadOpener(id: string): Promise<void> {
@@ -1747,6 +1766,7 @@ export class Chat implements PanelController {
     this.#stopTyping()
     this.#clearFlash()
     if (view.kind !== "thread" || view.id !== null) this.#helpArticle = this.#proactive = null
+    if (view.kind !== "thread" && !(view.kind === "app" && this.#toComposer)) this.#aiChoice = null
     this.#menuOpen = false
     this.#transcript.close()
     if (view.kind !== "app") this.#closeApp()
@@ -1779,6 +1799,7 @@ export class Chat implements PanelController {
   async #mountApp(kind: AppKind, params: AppParams = {}): Promise<void> {
     this.#closeApp()
     const load = this.#appLoad
+    const run = this.#run
     this.#render()
     try {
       const apps = await loadApps()
@@ -1799,6 +1820,7 @@ export class Chat implements PanelController {
           this.#helpArticle = articleId ?? null
         },
         created: (result) => {
+          if (run !== this.#run) return
           const id = result.conversation.id
           if (!this.#conversations.has(id)) this.#conversations.set(id, result.conversation)
           if (!this.#threads.has(id)) this.#threads.set(id, { messages: [], complete: true, loading: false })
@@ -2075,6 +2097,7 @@ export class Chat implements PanelController {
     this.#clearFlash()
     this.#closeApp()
     this.#proactive = null
+    this.#aiChoice = null
     this.#menuOpen = false
     this.#transcript.close()
     this.#view = { kind: "thread", id }
@@ -2301,7 +2324,7 @@ export class Chat implements PanelController {
     this.#aiIntro.className = shown?.ask_consent ? "card ai-intro" : "ai-intro"
     this.#aiIntro.replaceChildren(
       ...(shown
-        ? aiIntro(shown, this.#aiChoice, this.#t, (choice) => {
+        ? aiIntro(shown, this.#aiChoice, this.#t, this.#details.busy, (choice) => {
             this.#aiChoice = choice
             this.#save()
             this.#render()

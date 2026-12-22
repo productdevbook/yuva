@@ -171,7 +171,13 @@ export function YuvaChatComposer({
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      <YuvaChatAiConsent chat={chat} labels={labels} lineId={aiLine} onChoose={() => field.current?.focus()} />
+      <YuvaChatAiConsent
+        chat={chat}
+        labels={labels}
+        lineId={aiLine}
+        disabled={details.busy}
+        onChoose={() => field.current?.focus()}
+      />
       <YuvaChatDetails
         chat={chat}
         details={details}

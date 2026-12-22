@@ -2980,6 +2980,116 @@ describe("<yuva-chat> realtime", () => {
       expect(sent[1]).toMatchObject({ ask_person: true })
     })
 
+    const token = (sub: string) => `h.${btoa(JSON.stringify({ sub }))}.s`
+    const hold = (path: string) => {
+      const answer = Promise.withResolvers<void>()
+      const rest = globalThis.fetch
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const response = await rest(input, init)
+        if (init?.method !== "GET" && String(input).endsWith(path)) await answer.promise
+        return response
+      }) as typeof fetch
+      return answer.resolve
+    }
+    const press = (element: YuvaChatElement, label: string) =>
+      [...panel(element).querySelectorAll<HTMLElement>("button")]
+        .find((button) => (button.getAttribute("aria-label") ?? button.textContent)?.includes(label))!
+        .click()
+
+    test("a first message answered after another visitor came does not land in their chat", async () => {
+      serve({ ...ai, ask_consent: true })
+      const element = mount({
+        layout: "embedded",
+        channel: "pk_test",
+        server: "http://yuva.test",
+        locale: "en",
+        "identity-token": token("ada"),
+      })
+      const started: string[] = []
+      element.addEventListener("yuva-conversation-started", () => started.push("c1"))
+      await compose(element)
+      const release = hold("/conversations")
+      choice(element, "Ask the AI agent").click()
+      await send(element, "From Ada")
+      element.setIdentityToken(async () => token("grace"))
+      await until(() => find(element, ".home") !== null)
+      await compose(element)
+      choice(element, "Talk to a person").click()
+      release()
+      await settled()
+      expect(panel(element).textContent).not.toContain("From Ada")
+      expect(field(element).value).toBe("")
+      expect(choice(element, "Talk to a person").getAttribute("aria-pressed")).toBe("true")
+      expect(started).toEqual([])
+      await send(element, "From Grace")
+      expect(sent).toHaveLength(2)
+      expect(sent[1]).toMatchObject({ body: "From Grace", ask_person: true })
+    })
+
+    test("a second message waits until the first one has made the conversation", async () => {
+      serve({ ...ai, ask_consent: true })
+      const element = await open()
+      const release = hold("/conversations")
+      choice(element, "Ask the AI agent").click()
+      await send(element, "Hello")
+      sockets.at(-1)?.receive({
+        id: 1,
+        type: "message.created",
+        conversation_id: "c1",
+        created_at: at,
+        data: message("s1", "Hello", "contact", String(sent[0]!.client_id)),
+      })
+      field(element).value = "And more"
+      field(element).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+      await settled()
+      expect(sent).toHaveLength(1)
+      expect(field(element).value).toBe("And more")
+      release()
+      await settled()
+      await send(element, "And more")
+      expect(sent[1]).not.toHaveProperty("ai_consent")
+      expect(panel(element).querySelectorAll(".mine .bubble")).toHaveLength(2)
+    })
+
+    test("the choice cannot change while the details of the first message are saved", async () => {
+      serve({ ...ai, ask_consent: true })
+      const rest = globalThis.fetch
+      const pre_chat = { name: "required", email: "off", timing: "before_first_message" } as const
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const response = await rest(input, init)
+        if (!/\/(channels\/pk_test|session)$/.test(String(input))) return response
+        const body = (await response.json()) as { inbox?: ClientInbox; chat?: object }
+        if (body.inbox) body.inbox = { ...body.inbox, chat: { ...body.inbox.chat, pre_chat } }
+        else body.chat = { ...body.chat, pre_chat }
+        return new Response(JSON.stringify(body), { status: response.status })
+      }) as typeof fetch
+      const release = hold("/contact")
+      const element = await open()
+      choice(element, "Ask the AI agent").click()
+      const name = find<HTMLInputElement>(element, "input[autocomplete=name]")!
+      name.value = "Ada"
+      name.dispatchEvent(new Event("input", { bubbles: true }))
+      field(element).value = "Hello"
+      field(element).dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }))
+      await settled()
+      expect(sent).toEqual([])
+      expect(choice(element, "Talk to a person")).toHaveProperty("disabled", true)
+      release()
+      await until(() => sent.length > 0)
+      expect(sent[0]).toMatchObject({ ai_consent: true })
+    })
+
+    test("a choice left behind does not count for a new conversation", async () => {
+      serve({ ...ai, ask_consent: true })
+      const element = await open()
+      choice(element, "Ask the AI agent").click()
+      press(element, "Back")
+      await compose(element)
+      expect(choice(element, "Ask the AI agent").getAttribute("aria-pressed")).toBe("false")
+      await send(element, "Hello")
+      expect(sent[0]).not.toHaveProperty("ai_consent")
+    })
+
     test("the button follows ai_handling, and a server without the field shows none", async () => {
       serve(ai, {})
       const element = await openThread()

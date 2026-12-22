@@ -267,6 +267,7 @@ export class YuvaClient {
   #session: ClientSessionInfo | null = null
   #starting: Promise<ClientSessionInfo> | null = null
   #renewing: Promise<void> | null = null
+  #visit = 0
   #realtime: Realtime | null = null
   #answers = new Set<ClientRealtimeMessage[]>()
   #reader: ReaderSession | null | undefined
@@ -414,6 +415,7 @@ export class YuvaClient {
   }
 
   reset(): void {
+    this.#visit++
     this.#realtime?.stop()
     this.#realtime?.reset()
     this.#starting = null
@@ -792,12 +794,17 @@ export class YuvaClient {
   }
 
   async #authed<T>(path: string, request: Request = {}, retry = true): Promise<T> {
+    const visit = this.#visit
+    // What one visitor wrote is never sent with the token of the next one.
+    const left = () => !!request.method && visit !== this.#visit
     if (!this.#token) await this.start()
+    if (left()) throw new ApiError(0, "visitor_changed")
     try {
       return await this.#call<T>(path, { ...request, token: this.#token })
     } catch (error) {
-      if (!retry || !(error instanceof ApiError) || error.status !== 401) throw error
+      if (!retry || !(error instanceof ApiError) || error.status !== 401 || left()) throw error
       await this.#renew()
+      if (left()) throw error
       return this.#authed<T>(path, request, false)
     }
   }

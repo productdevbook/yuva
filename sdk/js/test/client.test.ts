@@ -262,3 +262,31 @@ describe("language and page", () => {
       expect(JSON.parse(requests[1]!.body)).toMatchObject({ page_url: "https://shop.example.com/pricing" })
     }))
 })
+
+test("a message refused after the visitor changed is not sent as the next visitor", async () => {
+  const refused = Promise.withResolvers<void>()
+  const sent: string[] = []
+  let sessions = 0
+  const answer = (status: number, body: object) => new Response(JSON.stringify(body), { status })
+  const client = createYuvaClient({
+    server: "http://yuva.test",
+    channel: "pk_test",
+    fetch: async (url, init) => {
+      if (String(url).endsWith("/session")) {
+        const expires_at = new Date(Date.now() + 3_600_000).toISOString()
+        return answer(201, { token: `t${++sessions}`, expires_at, inbox: {}, contact: { id: `p${sessions}` } })
+      }
+      sent.push(new Headers(init?.headers).get("authorization") ?? "")
+      await refused.promise
+      return answer(401, { code: "unauthorized" })
+    },
+  })
+  await client.start()
+  const message = client.sendMessage("c1", { body: "From Ada", ask_person: true }).catch((error: unknown) => error)
+  while (sent.length === 0) await new Promise((resolve) => setTimeout(resolve, 1))
+  client.setIdentityToken(() => null)
+  await client.start()
+  refused.resolve()
+  expect(await message).toMatchObject({ status: 401 })
+  expect(sent).toEqual(["Bearer t1"])
+})
