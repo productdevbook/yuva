@@ -1,15 +1,21 @@
 package dev.yuva.sample
 
+import android.Manifest
 import android.app.Application
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -122,6 +128,11 @@ class MainActivity : ComponentActivity() {
 
 private class Server(val url: String, val channelKey: String)
 
+// Android 17 drops an app's connections to the emulator's host until this permission is granted.
+private fun needsLocalNetwork(context: Context, server: Server) =
+    Build.VERSION.SDK_INT >= 37 && Uri.parse(server.url).host == "10.0.2.2" &&
+        context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED
+
 private class Request(
     val conversation: String?,
     val screen: String?,
@@ -174,6 +185,12 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                 yuva = client(context, server, identified, userId)
             }
         }
+    }
+
+    var asksLocalNetwork by remember { mutableStateOf(needsLocalNetwork(context, server)) }
+    val localNetwork = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        asksLocalNetwork = !granted
+        if (granted) replaceClient(false)
     }
 
     val currentScreen by rememberUpdatedState(screen)
@@ -244,6 +261,11 @@ private fun Sample(context: Context, server: Server, request: Request?) {
                 identified = identified,
                 userId = userId,
                 client = current,
+                onLocalNetwork = if (asksLocalNetwork) {
+                    { localNetwork.launch(Manifest.permission.ACCESS_LOCAL_NETWORK) }
+                } else {
+                    null
+                },
                 onIdentified = { value ->
                     val signOut = identified && !value
                     identified = value
@@ -269,6 +291,7 @@ private fun Home(
     identified: Boolean,
     userId: String,
     client: YuvaClient?,
+    onLocalNetwork: (() -> Unit)?,
     onIdentified: (Boolean) -> Unit,
     onUserId: (String) -> Unit,
     onOpen: (String) -> Unit,
@@ -278,6 +301,19 @@ private fun Home(
     val unread = client?.unread?.messages?.collectAsState()?.value ?: 0
     val unreadNews = client?.unread?.whatsNew?.collectAsState()?.value ?: 0
     SamplePage("Yuva Sample") {
+        if (onLocalNetwork != null) {
+            item {
+                Tile(
+                    "Allow local network access",
+                    groupShape(0, 1),
+                    supporting = "Android blocks this server until you do",
+                    icon = Icons.Default.Info,
+                    tint = colors.error,
+                    onClick = onLocalNetwork,
+                    modifier = Modifier.testTag("sample.localNetwork"),
+                )
+            }
+        }
         item { SectionLabel("Mode") }
         item {
             ConnectedToggle(

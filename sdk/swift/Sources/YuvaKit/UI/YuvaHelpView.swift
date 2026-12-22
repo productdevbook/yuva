@@ -392,8 +392,7 @@ struct InboxPageRow: View {
     var body: some View {
         HelpRow(action: action) {
             HelpIcon(symbol: page.symbol, size: ConversationRowMetrics.avatar)
-            Text(L.t(page.title)).font(.headline)
-            Spacer(minLength: 0)
+            Text(L.t(page.title)).font(.headline).frame(maxWidth: .infinity, alignment: .leading)
             if unread > 0 {
                 Text(unread, format: .number)
                     .font(.footnote.weight(.semibold).monospacedDigit())

@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 import YuvaKit
 
 enum Screen: Identifiable {
@@ -114,6 +115,7 @@ struct ContentView: View {
                     NewsletterSection(client: client)
                         .id(ObjectIdentifier(client))
                 }
+                NotificationsSection()
                 Section("Server") {
                     LabeledContent("URL", value: config.serverURL.absoluteString)
                     LabeledContent("YuvaKit", value: Yuva.version)
@@ -263,6 +265,34 @@ struct SettingsIcon: View {
             .foregroundStyle(.white)
             .frame(width: 30, height: 30)
             .background(tint.gradient, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+    }
+}
+
+struct NotificationsSection: View {
+    @State private var status: UNAuthorizationStatus?
+
+    var body: some View {
+        Section("Notifications") {
+            if status == .notDetermined {
+                ScreenRow("Turn on notifications", systemImage: "bell.badge.fill", tint: .red, opensScreen: false) {
+                    Task { await ask() }
+                }
+                .accessibilityIdentifier("example.notifications")
+            } else if let status {
+                LabeledContent("Push", value: status == .denied ? "Off in Settings" : "On")
+            }
+        }
+        .task { await load() }
+    }
+
+    private func ask() async {
+        let granted = try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound])
+        if granted == true { UIApplication.shared.registerForRemoteNotifications() }
+        await load()
+    }
+
+    private func load() async {
+        status = await UNUserNotificationCenter.current().notificationSettings().authorizationStatus
     }
 }
 
