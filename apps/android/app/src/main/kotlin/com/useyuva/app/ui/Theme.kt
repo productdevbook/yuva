@@ -7,6 +7,7 @@ import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import kotlin.math.PI
 import kotlin.math.cos
@@ -20,6 +21,14 @@ fun YuvaTheme(content: @Composable () -> Unit) {
         motionScheme = MotionScheme.expressive(),
         content = content,
     )
+}
+
+/** Colours that mean something and do not follow the wallpaper. */
+object Tints {
+    val star @Composable get() = if (isSystemInDarkTheme()) Color(0xFFF2C14E) else Color(0xFF9A6B00)
+    val warning @Composable get() = if (isSystemInDarkTheme()) Color(0xFFFFB77C) else Color(0xFF9A4A00)
+    val note @Composable get() = if (isSystemInDarkTheme()) Color(0xFF453A12) else Color(0xFFFFEFB8)
+    val onNote @Composable get() = if (isSystemInDarkTheme()) Color(0xFFF7E7B0) else Color(0xFF2C2300)
 }
 
 /** A circle with nine soft waves. */

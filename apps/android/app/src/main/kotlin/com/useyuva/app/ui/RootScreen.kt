@@ -35,23 +35,33 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.SaveableStateHolder
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.withResumed
 import com.useyuva.app.R
 import com.useyuva.app.accounts.Account
 import com.useyuva.app.accounts.Accounts
 import com.useyuva.app.signin.SignIn
+import com.useyuva.app.ui.inbox.InboxScreen
+import com.useyuva.app.ui.thread.ThreadScreen
+import com.useyuva.app.workspace.Workspace
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.launch
 
@@ -65,8 +75,12 @@ fun RootScreen(accounts: Accounts, signIn: SignIn) {
 
     OpenBrowser(signIn)
     LifecycleStartEffect(accounts) {
+        accounts.sendWaiting()
         val refresh = scope.launch { accounts.refreshAll() }
-        onStopOrDispose { refresh.cancel() }
+        onStopOrDispose {
+            refresh.cancel()
+            accounts.saveDrafts()
+        }
     }
     LaunchedEffect(signIn.isDone) {
         if (!signIn.isDone) return@LaunchedEffect
@@ -123,73 +137,229 @@ private fun OpenBrowser(signIn: SignIn) {
     }
 }
 
+/** What is opened from the inbox of a workspace. */
+enum class Page { Activity, Account, Outbox }
+
+/** Where the member is in the open workspace. */
+private data class Place(val workspace: String?, val page: Page? = null, val conversation: String? = null) {
+    companion object {
+        val saver = listSaver<Place, String?>(
+            save = { listOf(it.workspace, it.page?.name, it.conversation) },
+            restore = { (workspace, page, conversation) -> Place(workspace, page?.let(Page::valueOf), conversation) },
+        )
+    }
+}
+
+private sealed interface Route {
+    val depth: Int
+
+    data object Workspaces : Route {
+        override val depth = 0
+    }
+
+    data class Inbox(val workspace: String) : Route {
+        override val depth = 1
+    }
+
+    data class Opened(val workspace: String, val page: Page) : Route {
+        override val depth = 2
+    }
+
+    data class Thread(val workspace: String, val conversation: String) : Route {
+        override val depth = 3
+    }
+}
+
 @Composable
 private fun Workspaces(accounts: Accounts, signIn: SignIn, onAddServer: () -> Unit) {
     val scope = rememberCoroutineScope()
     var signingOut by remember { mutableStateOf<Account?>(null) }
+    val selection = accounts.account(accounts.selection)
+    var saved by rememberSaveable(stateSaver = Place.saver) { mutableStateOf(Place(selection?.id)) }
+    val isActive = selection?.state == Account.State.Active
+    val place = if (isActive && saved.workspace == selection.id) saved else Place(selection?.id)
+    if (isActive) accounts.workspace(selection.id)?.let { StayLive(it) }
+
+    val screens = Screens(
+        accounts, signIn,
+        onAddServer = onAddServer,
+        onSignOut = { signingOut = it },
+        onRemove = { if (accounts.unsent(it.id) > 0) signingOut = it else scope.launch { accounts.signOut(it.id) } },
+        onPlace = { saved = it },
+        onLeave = { if (saved.conversation == it) saved = saved.copy(conversation = null) },
+    )
+    val routes = rememberSaveableStateHolder()
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val hasTwoPanes = maxWidth >= TwoPanes
-        val listWidth = (maxWidth * 0.4f).coerceIn(280.dp, 400.dp)
-
-        @Composable
-        fun List(modifier: Modifier = Modifier) = WorkspaceList(
-            accounts, signIn, showsSelection = hasTwoPanes, onAddServer = onAddServer, onSignOut = { signingOut = it }, modifier = modifier,
-        )
-
-        @Composable
-        fun Detail(id: String?) {
-            // A workspace that was just signed out stays on the screen until the list has covered it.
-            val last = remember(id) { mutableStateOf<Account?>(null) }
-            val account = accounts.account(id)?.also { last.value = it } ?: last.value
-            if (account == null) {
-                StateMessage(Icons.Inbox, stringResource(R.string.choose_workspace))
-            } else {
-                key(account.id) {
-                    WorkspaceScreen(
-                        account, accounts, signIn,
-                        onBack = if (hasTwoPanes) null else ({ accounts.selection = null }),
-                        onSignOut = { signingOut = account },
-                        onRemove = { scope.launch { accounts.signOut(account.id) } },
-                    )
+        if (maxWidth >= TwoPanes) {
+            TwoPanes((maxWidth * 0.4f).coerceIn(280.dp, 400.dp), selection, place, screens, routes)
+        } else {
+            val stack = buildList {
+                add(Route.Workspaces)
+                val id = place.workspace ?: return@buildList
+                add(Route.Inbox(id))
+                place.page?.let { add(Route.Opened(id, it)) }
+                place.conversation?.let { add(Route.Thread(id, it)) }
+            }
+            OnePane(
+                stack,
+                onBack = {
+                    when {
+                        place.conversation != null -> saved = place.copy(conversation = null)
+                        place.page != null -> saved = place.copy(page = null)
+                        else -> accounts.selection = null
+                    }
+                },
+            ) { route ->
+                routes.SaveableStateProvider(route.toString()) {
+                    when (route) {
+                        Route.Workspaces -> screens.List(showsSelection = false)
+                        is Route.Inbox -> screens.Main(route.workspace, place, onBack = { accounts.selection = null })
+                        is Route.Opened -> screens.Opened(route.workspace, route.page, place)
+                        is Route.Thread -> screens.Thread(route.workspace, route.conversation, place, isAlone = true)
+                    }
                 }
             }
-        }
-
-        if (hasTwoPanes) {
-            Row(Modifier.fillMaxSize()) {
-                Box(
-                    Modifier.width(listWidth).fillMaxHeight()
-                        .consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.End)),
-                ) { List() }
-                Box(
-                    Modifier.weight(1f).fillMaxHeight()
-                        .consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)),
-                ) { Detail(accounts.selection) }
-            }
-        } else {
-            OnePane(accounts, list = { List() }, detail = { Detail(it) })
         }
     }
 
     signingOut?.let { account ->
-        SignOutDialog(account.workspaceName, onClose = { signingOut = null }) { scope.launch { accounts.signOut(account.id) } }
+        SignOutDialog(account.workspaceName, accounts.unsent(account.id), onClose = { signingOut = null }) { scope.launch { accounts.signOut(account.id) } }
     }
 }
 
-/** The list, or the chosen workspace over it. The back gesture moves between them under the finger. */
+/** The live connection of the open workspace, and what every screen of it shows. */
 @Composable
-private fun OnePane(accounts: Accounts, list: @Composable () -> Unit, detail: @Composable (String) -> Unit) {
+private fun StayLive(workspace: Workspace) {
+    LaunchedEffect(workspace) { workspace.conversations.follow() }
+    LaunchedEffect(workspace) { workspace.loadDirectory() }
+    LaunchedEffect(workspace) { workspace.loadUnreadActivity() }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(workspace, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            workspace.isOnScreen = true
+            try {
+                workspace.stayLive()
+            } finally {
+                workspace.isOnScreen = false
+            }
+        }
+    }
+}
+
+private class Screens(
+    private val accounts: Accounts,
+    private val signIn: SignIn,
+    private val onAddServer: () -> Unit,
+    private val onSignOut: (Account) -> Unit,
+    private val onRemove: (Account) -> Unit,
+    private val onPlace: (Place) -> Unit,
+    private val onLeave: (String) -> Unit,
+) {
+    fun closePage(place: Place) = onPlace(place.copy(page = null))
+
+    fun closeWorkspace() {
+        accounts.selection = null
+    }
+
+    @Composable
+    fun List(showsSelection: Boolean) =
+        WorkspaceList(accounts, signIn, showsSelection = showsSelection, onAddServer = onAddServer, onSignOut = onSignOut)
+
+    /** The inbox of a workspace, or why it cannot be used. */
+    @Composable
+    fun Main(id: String, place: Place, onBack: (() -> Unit)?) = Account(id) { account, workspace ->
+        if (workspace == null) {
+            BlockedScreen(account, accounts, signIn, onBack, onSignOut = { onSignOut(account) }, onRemove = { onRemove(account) })
+        } else {
+            InboxScreen(
+                workspace, account.workspaceName, place.conversation,
+                onBack = { accounts.selection = null },
+                onOpen = { onPlace(place.copy(conversation = it)) },
+                onPage = { onPlace(place.copy(page = it)) },
+            )
+        }
+    }
+
+    @Composable
+    fun Opened(id: String, page: Page, place: Place) = Account(id) { account, workspace ->
+        val close = { closePage(place) }
+        when (page) {
+            Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
+            Page.Account -> AccountScreen(account, accounts, close) { onSignOut(account) }
+            Page.Outbox -> workspace?.let { open -> OutboxScreen(open.outbox, close) { onPlace(place.copy(conversation = it)) } }
+        }
+    }
+
+    @Composable
+    fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
+        if (workspace == null) return@Account
+        ThreadScreen(
+            workspace, conversation,
+            onBack = if (isAlone) ({ onPlace(place.copy(conversation = null)) }) else null,
+            onLeave = { onLeave(conversation) },
+            onOpen = { onPlace(place.copy(conversation = it)) },
+        )
+    }
+
+    /** What was just signed out stays on the screen until another has covered it. */
+    @Composable
+    private fun Account(id: String, content: @Composable (Account, Workspace?) -> Unit) = key(id) {
+        val last = remember { mutableStateOf<Pair<Account, Workspace?>?>(null) }
+        val now = accounts.account(id)?.let { account ->
+            account to if (account.state == Account.State.Active) accounts.workspace(id) else null
+        }
+        now?.let { last.value = it }
+        (now ?: last.value)?.let { (account, workspace) -> content(account, workspace) }
+    }
+}
+
+@Composable
+private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: Screens, routes: SaveableStateHolder) {
+    val isActive = selection?.state == Account.State.Active
+    Row(Modifier.fillMaxSize()) {
+        Box(Modifier.width(listWidth).fillMaxHeight().consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
+            val page = place.page
+            when {
+                selection == null || !isActive -> screens.List(showsSelection = true)
+                page != null -> {
+                    BackHandler { screens.closePage(place) }
+                    screens.Opened(selection.id, page, place)
+                }
+                else -> {
+                    BackHandler { screens.closeWorkspace() }
+                    routes.SaveableStateProvider(Route.Inbox(selection.id).toString()) { screens.Main(selection.id, place, onBack = null) }
+                }
+            }
+        }
+        Box(Modifier.weight(1f).fillMaxHeight().consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start))) {
+            val conversation = place.conversation
+            when {
+                selection == null -> StateMessage(Icons.Inbox, stringResource(R.string.choose_workspace))
+                !isActive -> screens.Main(selection.id, place, onBack = null)
+                conversation == null -> StateMessage(Icons.Bubble, stringResource(R.string.no_conversation))
+                else -> routes.SaveableStateProvider(Route.Thread(selection.id, conversation).toString()) {
+                    screens.Thread(selection.id, conversation, place, isAlone = false)
+                }
+            }
+        }
+    }
+}
+
+/** The last of the stack over the others. The back gesture moves between them under the finger. */
+@Composable
+private fun OnePane(stack: List<Route>, onBack: () -> Unit, content: @Composable (Route) -> Unit) {
     val scope = rememberCoroutineScope()
-    val selection = accounts.selection?.takeIf { accounts.account(it) != null }
-    val shown = remember { SeekableTransitionState(selection) }
-    LaunchedEffect(selection) { shown.animateTo(selection) }
-    PredictiveBackHandler(enabled = selection != null) { progress ->
+    val top = stack.last()
+    val shown = remember { SeekableTransitionState(top) }
+    val back by rememberUpdatedState(onBack)
+    LaunchedEffect(top) { shown.animateTo(top) }
+    PredictiveBackHandler(enabled = stack.size > 1) { progress ->
         try {
-            progress.collect { shown.seekTo(it.progress, targetState = null) }
-            accounts.selection = null
+            progress.collect { shown.seekTo(it.progress, targetState = stack[stack.lastIndex - 1]) }
+            back()
         } catch (cancelled: CancellationException) {
-            scope.launch { shown.animateTo(selection) }
+            scope.launch { shown.animateTo(top) }
             throw cancelled
         }
     }
@@ -197,8 +367,8 @@ private fun OnePane(accounts: Accounts, list: @Composable () -> Unit, detail: @C
     rememberTransition(shown).AnimatedContent(
         Modifier.fillMaxSize(),
         transitionSpec = {
-            val way = if (targetState != null) towards else -towards
+            val way = if (targetState.depth >= initialState.depth) towards else -towards
             (slideInHorizontally { it / 4 * way } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 * way } + fadeOut())
         },
-    ) { id -> if (id == null) list() else detail(id) }
+    ) { content(it) }
 }

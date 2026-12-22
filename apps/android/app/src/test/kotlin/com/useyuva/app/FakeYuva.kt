@@ -1,6 +1,9 @@
 package com.useyuva.app
 
 import com.useyuva.app.api.Answer
+import com.useyuva.app.api.ApiException
+import com.useyuva.app.api.AppJson
+import com.useyuva.app.api.Socket
 import com.useyuva.app.api.Transport
 import com.useyuva.app.session.Clock
 import com.useyuva.app.session.SecretStore
@@ -12,10 +15,17 @@ import java.net.SocketException
 import java.net.UnknownHostException
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.time.Duration
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.getOrElse
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
+import kotlinx.serialization.json.JsonElement
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okio.Buffer
 
 /** A Yuva server as the app sees it: sign-in, one-time refresh tokens with the 60-second repeat, /v1/me and sign-out. */
@@ -33,6 +43,15 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     private var issued = 0
     private var code: Pair<String, Member>? = null
 
+    private val requests = mutableListOf<Request>()
+
+    /** What the rest of `/v1` answers, by method and path. */
+    val answers = ConcurrentHashMap<String, Answer>()
+
+    /** Takes the next requests to the rest of `/v1`, but no answer reaches the app. */
+    @Volatile var lostAnswers = 0
+    val sockets = CopyOnWriteArrayList<FakeSocket>()
+
     @Volatile var members = listOf(Member("w1", "m1", "Acme", unread = 3), Member("w2", "m2", "Globex"))
     @Volatile var versionBody = """{"version":"0.8.0","signup":"invite","member_apps":{"api":1,"push":false}}"""
     @Volatile var metadataIssuer = issuer
@@ -47,6 +66,15 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     @Volatile var meProblem: Pair<Int, String>? = null
     @Volatile var refreshDelay = Duration.ZERO
     @Volatile var meDelay = Duration.ZERO
+
+    @Synchronized fun sent(call: String): List<Request> = requests.filter { "${it.method} ${it.url.encodedPath}" == call }
+
+    /** The bodies sent to one path, in order. */
+    fun bodies(call: String): List<JsonElement> = sent(call).map { AppJson.parseToJsonElement(it.text) }
+
+    fun answer(call: String, body: String, status: Int = 200) {
+        answers[call] = Answer(status, body)
+    }
 
     val liveGrants: Int @Synchronized get() = grants.size
 
@@ -73,10 +101,13 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
             refused--
             throw UnknownHostException("offline")
         }
-        val form = Buffer().also { request.body?.writeTo(it) }.readUtf8()
         val path = request.url.encodedPath
-        val values = OAuthClient.parameters("form:/?$form")
-        synchronized(this) { sent += Sent(path, values) }
+        val values = if (path.startsWith("/oauth/")) OAuthClient.parameters("form:/?${request.text}") else emptyMap()
+        synchronized(this) {
+            sent += Sent(path, values)
+            // As it was sent: the files in it may be gone later.
+            requests += request.newBuilder().method(request.method, request.body?.let { request.text.toRequestBody() }).build()
+        }
         return when (path) {
             "/v1/version" -> Answer(200, versionBody)
             "/.well-known/oauth-authorization-server" -> Answer(200, """{"issuer":"$metadataIssuer"}""")
@@ -88,10 +119,33 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
                 synchronized(this) { grants.removeAll { it.refresh == values["token"] || values["token"] in it.used } }
                 Answer(200, "")
             }
-            "/v1/me" -> me(request.header("Authorization")).also { delay(meDelay) }
-            else -> Answer(404, "<html>")
+            "/v1/me" -> me(request).also { delay(meDelay) }
+            else -> workspace(request)
         }
     }
+
+    @Synchronized private fun workspace(request: Request): Answer {
+        val answer = answers["${request.method} ${request.url.encodedPath}"] ?: return Answer(404, "<html>")
+        if (!isSignedIn(request)) return expired
+        if (lostAnswers > 0) {
+            lostAnswers--
+            throw SocketException("connection reset")
+        }
+        return answer
+    }
+
+    override suspend fun connect(request: Request): Socket {
+        if (offline) throw UnknownHostException("offline")
+        synchronized(this) {
+            requests += request
+            if (!isSignedIn(request)) throw ApiException.Unreadable(401)
+        }
+        return FakeSocket().also { sockets += it }
+    }
+
+    private fun isSignedIn(request: Request) = grants.any { "Bearer ${it.access}" == request.header("Authorization") }
+
+    private val expired = Answer(401, """{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}""")
 
     @Synchronized private fun token(form: Map<String, String>): Answer {
         if (appsOff) {
@@ -126,10 +180,8 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         return answer(grant)
     }
 
-    @Synchronized private fun me(authorization: String?): Answer {
-        if (grants.none { "Bearer ${it.access}" == authorization }) {
-            return Answer(401, """{"status":401,"code":"token_expired","detail":"the access token has expired; refresh it"}""")
-        }
+    @Synchronized private fun me(request: Request): Answer {
+        if (!isSignedIn(request)) return expired
         meProblem?.let { (status, code) -> return Answer(status, """{"status":$status,"code":"$code","detail":"no"}""") }
         val memberships = members.joinToString(",") {
             """{"workspace":{"id":"${it.workspace}","name":"${it.name}"},"member_id":"${it.id}","role":"auditor","unread":${it.unread}}"""
@@ -142,6 +194,33 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
         """{"access_token":"${grant.access}","token_type":"Bearer","expires_in":3600,"refresh_token":"${grant.refresh}",""" +
             """"scope":"","workspace_id":"${grant.member.workspace}","member_id":"${grant.member.id}"}""",
     )
+}
+
+val Request.text: String get() = Buffer().also { body?.writeTo(it) }.readUtf8()
+
+/** The server's end of a live connection. */
+class FakeSocket : Socket {
+    private val frames = Channel<String>(Channel.UNLIMITED)
+    val sent = CopyOnWriteArrayList<String>()
+
+    fun push(frame: String) {
+        frames.trySend(frame)
+    }
+
+    fun drop() {
+        frames.close()
+    }
+
+    override suspend fun receive(): String = frames.receiveCatching().getOrElse { throw SocketException("connection reset") }
+
+    override fun send(text: String) {
+        sent += text
+    }
+
+    override fun close(last: String) {
+        sent += last
+        frames.close()
+    }
 }
 
 class MemoryStore : SecretStore {
@@ -175,7 +254,16 @@ class TestClock {
         now = now.plusSeconds(seconds)
     }
 
-    val session = Clock(now = { now }, pause = { now = now.plusMillis(it.inWholeMilliseconds) })
+    val session = Clock(
+        now = { now },
+        pause = {
+            now = now.plusMillis(it.inWholeMilliseconds)
+            yield()
+        },
+    )
+
+    /** Its pauses last until they are interrupted. */
+    val still = Clock(now = { now }, pause = { awaitCancellation() })
 }
 
 suspend fun until(condition: suspend () -> Boolean) = withTimeout(10_000) { while (!condition()) delay(5) }

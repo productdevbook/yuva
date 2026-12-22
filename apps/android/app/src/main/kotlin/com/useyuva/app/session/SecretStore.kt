@@ -2,9 +2,9 @@ package com.useyuva.app.session
 
 import com.useyuva.app.api.AppJson
 import com.useyuva.app.api.decodeOrNull
+import com.useyuva.app.sha256
 import com.useyuva.app.writeAtomically
 import java.io.File
-import java.security.MessageDigest
 import java.util.Base64
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
@@ -61,10 +61,7 @@ class FileSecretStore(private val folder: File, private val sealer: Sealer) : Se
 
     private fun context(key: String) = "${folder.name}/$key".toByteArray()
 
-    private fun file(key: String): File {
-        val name = MessageDigest.getInstance("SHA-256").digest(key.toByteArray()).toHexString()
-        return File(folder, "$name.$EXTENSION")
-    }
+    private fun file(key: String) = File(folder, "${key.sha256()}.$EXTENSION")
 
     private inline fun <T> guarded(done: String, work: () -> T): T = try {
         work()

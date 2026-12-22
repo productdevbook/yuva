@@ -4,6 +4,10 @@ import java.io.File
 import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.security.MessageDigest
+
+/** A name for a file of what the text names. */
+fun String.sha256(): String = MessageDigest.getInstance("SHA-256").digest(toByteArray()).toHexString()
 
 /** Returns once the content is on the disk; the file never holds half of it. */
 fun File.writeAtomically(data: ByteArray) {
