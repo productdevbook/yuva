@@ -265,6 +265,53 @@ func TestSavedFileWhoseOwnerMovedDuringTheUpload(t *testing.T) {
 	}
 }
 
+func TestSavedReplyThatMovedBeforeItsWrite(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	second := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")}).body["inbox"].(map[string]any)["id"].(string)
+	key := h.client()
+	key.bearer = tm.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "limited", "inbox_ids": []string{tm.inbox}, "scopes": []string{"conversations:read", "canned_replies:write"}}).str("secret")
+	canned, macro := cannedPath(tm.owner, map[string]any{"inbox_ids": []string{tm.inbox}}), macroPath(tm.owner, "shared")
+	tm.owner.expect(http.StatusOK, "PATCH", macro, map[string]any{"inbox_ids": []string{tm.inbox}})
+	for table, path := range map[string]string{"canned_replies": canned, "macros": macro} {
+		id := path[strings.LastIndex(path, "/")+1:]
+		tm.owner.savedFile(path, "kept.txt")
+		moved := func(to string, do func() response) response {
+			tx := h.begin()
+			execTx(t, tx, "move", "UPDATE "+table+" SET inbox_ids = $3::uuid[] WHERE workspace_id = $1 AND id = $2", tm.ws, id, to)
+			done := behind(h, tx, do)
+			commitTx(t, tx)
+			return <-done
+		}
+		for name, do := range map[string]func() response{
+			"update": func() response { return key.do("PATCH", path, map[string]any{"body": "Taken over"}) },
+			"scope":  func() response { return key.do("PATCH", path, map[string]any{"inbox_ids": []string{tm.inbox}}) },
+			"delete": func() response { return key.do("DELETE", path, nil) },
+		} {
+			if r := moved("{"+second+"}", do); r.status != http.StatusNotFound {
+				t.Errorf("%s in %s: %d %s", name, table, r.status, r.raw)
+			}
+			if n := h.count("SELECT count(*) FROM "+table+" WHERE workspace_id = $1 AND id = $2 AND inbox_ids = ARRAY[$3::uuid] AND body <> 'Taken over'", tm.ws, id, second); n != 1 {
+				t.Errorf("%s in %s changed it", name, table)
+			}
+			tm.owner.expect(http.StatusOK, "PATCH", path, map[string]any{"inbox_ids": []string{tm.inbox}})
+		}
+		r := moved("{"+tm.inbox+","+second+"}", func() response {
+			return key.do("PATCH", path, map[string]any{"inbox_ids": []string{tm.inbox}})
+		})
+		if r.status != http.StatusOK || strings.Contains(string(r.raw), second) {
+			t.Errorf("scope of %s: %d %s", table, r.status, r.raw)
+		}
+		if n := h.count("SELECT count(*) FROM "+table+" WHERE workspace_id = $1 AND id = $2 AND $3::uuid = ANY (inbox_ids)", tm.ws, id, second); n != 1 {
+			t.Errorf("%s lost the inbox its writer does not see", table)
+		}
+	}
+	if n := len(h.savedKeys(tm.ws)); n != 2 {
+		t.Errorf("%d files left", n)
+	}
+}
+
 func TestSavedFilesOfMacro(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

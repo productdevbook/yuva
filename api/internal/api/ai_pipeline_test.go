@@ -403,6 +403,51 @@ func TestAISendsNoWithdrawnKnowledgeAgain(t *testing.T) {
 	}
 }
 
+func TestAISendsNoWithdrawnTitleAgain(t *testing.T) {
+	t.Parallel()
+	fake := newStepAI()
+	h := stepHarness(t, fake)
+	tm := newTeam(t, h)
+	tm.connectAI()
+	for i := range 6 {
+		tm.aiDocument(tm.owner, fmt.Sprintf("Guide %d", i), "customers", sentences(60, "settings"))
+	}
+	ask := func(meanwhile func()) response {
+		fake.script(func(step string, _ ai.Request) (any, error) {
+			if step == "understand" && len(fake.requests()) == 1 {
+				meanwhile()
+				return nil, &ai.Error{Kind: ai.ErrBusy, Status: 429}
+			}
+			switch step {
+			case "understand":
+				return map[string]any{"intent": "question", "language": "en", "question": "Where are the settings?",
+					"concepts": []any{map[string]any{"forms": []string{"settings"}}}, "picks": []any{}}, nil
+			case "answer":
+				return answers("In the menu.", "1"), nil
+			}
+			return checkPasses, nil
+		})
+		return tm.try(map[string]any{"question": "Where are the settings?", "model": "stronger"})
+	}
+	for name, withdraw := range map[string]func(id string){
+		"deleted": func(id string) { tm.owner.expect(http.StatusNoContent, "DELETE", "/v1/ai/documents/"+id, nil) },
+		"team only": func(id string) {
+			tm.owner.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "team"})
+		},
+	} {
+		id := tm.aiDocument(tm.owner, "Secret "+name, "customers", "Not for long.")
+		h.runAIIndex(tm.ws)
+		r := ask(func() { withdraw(id) })
+		reqs := fake.requests()
+		if r.body["outcome"] != "hand_over" || r.body["reason"] != "unsure" || len(reqs) != 1 || !strings.Contains(reqs[0].Stable, "Secret "+name) {
+			t.Errorf("%s: %d calls, %s", name, len(reqs), r.raw)
+		}
+	}
+	if r := ask(func() {}); r.body["outcome"] != "answer" || r.body["knowledge"] != "search" {
+		t.Errorf("a retry with the same titles: %s", r.raw)
+	}
+}
+
 func TestAIHandsOverWhatTheCheckRefuses(t *testing.T) {
 	t.Parallel()
 	raw, err := os.ReadFile("testdata/ai/another_platform.json")

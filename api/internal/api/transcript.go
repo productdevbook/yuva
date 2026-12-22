@@ -248,15 +248,18 @@ func (s *Server) QueueConfirmedTranscript(ctx context.Context, a ConfirmedTransc
 		return err
 	}
 	err = s.inTx(ctx, ws, func(q *store.Queries, events *eventBatch) error {
-		id, merged, err := mergedInto(ctx, q, ws, a.ConversationID)
-		if err != nil {
-			return err
-		}
-		if !merged {
-			id = a.ConversationID
-		}
+		id := a.ConversationID
 		c, err := q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id})
-		if store.IsNotFound(err) || (err == nil && (c.ContactID != confirmed.ContactID || c.TrashedAt != nil || c.DraftOf != nil)) {
+		// A merge can take the conversation away while its lock is waited for, the one it went into as well.
+		for store.IsNotFound(err) {
+			to, merged, rerr := mergedInto(ctx, q, ws, id)
+			if rerr != nil || !merged {
+				return rerr
+			}
+			id = to
+			c, err = q.LockConversation(ctx, store.LockConversationParams{WorkspaceID: ws, ID: id})
+		}
+		if err == nil && (c.ContactID != confirmed.ContactID || c.TrashedAt != nil || c.DraftOf != nil) {
 			return nil
 		}
 		if err != nil {
@@ -426,6 +429,9 @@ func (s *Server) SendTranscript(ctx context.Context, a TranscriptArgs, lastAttem
 	if err != nil {
 		return err
 	}
+	if me.RelayMessageID != nil {
+		return nil
+	}
 	skip := func(reason string) error {
 		s.log.InfoContext(ctx, "transcript not sent", slog.String("conversation_id", msg.ConversationID.String()), slog.String("reason", mail.RedactAddresses(reason)))
 		return nil
@@ -517,10 +523,12 @@ func (s *Server) SendTranscript(ctx context.Context, a TranscriptArgs, lastAttem
 		}
 		return mail.RedactError(err)
 	}
+	// The id also says that the mail is out: a job that runs again sends no second one. A relay that keeps our id
+	// gives none, and a server that stops now still records it.
 	if relayID == "" {
-		return nil
+		relayID = me.HeaderMessageID
 	}
-	if err := s.st.SetRelayMessageID(ctx, store.SetRelayMessageIDParams{WorkspaceID: ws, MessageID: a.MessageID, RelayMessageID: &relayID}); err != nil {
+	if err := s.st.SetRelayMessageID(context.WithoutCancel(ctx), store.SetRelayMessageIDParams{WorkspaceID: ws, MessageID: a.MessageID, RelayMessageID: &relayID}); err != nil {
 		s.log.WarnContext(ctx, "transcript relay id", slog.Any("error", err))
 	}
 	return nil

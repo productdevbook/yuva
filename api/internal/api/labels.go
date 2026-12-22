@@ -290,30 +290,36 @@ func (s *Server) UpdateCannedReply(ctx context.Context, req oas.UpdateCannedRepl
 	if err := requireManagerOrKey(p); err != nil {
 		return nil, err
 	}
-	c, seen, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId)
-	if err != nil {
+	if _, _, err := s.cannedFor(ctx, s.st.Queries, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
-	if err := s.refuseDraftsOnlyCanned(ctx, p, c.ID); err != nil {
+	if err := s.refuseDraftsOnlyCanned(ctx, p, req.CannedReplyId); err != nil {
 		return nil, err
 	}
 	var out store.CannedReply
+	var seen map[uuid.UUID]bool
 	var files map[uuid.UUID][]oas.SavedFile
-	err = s.st.InTx(ctx, func(q *store.Queries) error {
+	err := s.st.InTx(ctx, func(q *store.Queries) error {
 		var inboxIDs []uuid.UUID
 		if req.Body.InboxIds != nil {
-			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, c.InboxIds)
+			ids, err := scopedInboxes(ctx, q, p, *req.Body.InboxIds, nil)
 			if err != nil {
 				return err
 			}
 			inboxIDs = ids
 		}
-		if _, err := q.LockCannedReply(ctx, store.LockCannedReplyParams{WorkspaceID: p.workspaceID, ID: c.ID}); err != nil {
+		if _, err := q.LockCannedReply(ctx, store.LockCannedReplyParams{WorkspaceID: p.workspaceID, ID: req.CannedReplyId}); err != nil {
 			return err
 		}
-		c, err := q.GetCannedReply(ctx, store.GetCannedReplyParams{WorkspaceID: p.workspaceID, ID: c.ID})
+		c, sees, err := s.cannedFor(ctx, q, p, req.CannedReplyId)
 		if err != nil {
 			return err
+		}
+		seen = sees
+		if inboxIDs != nil {
+			if inboxIDs, err = keepUnseen(inboxIDs, c.InboxIds, seen); err != nil {
+				return err
+			}
 		}
 		before := c.Body
 		if req.Body.Shortcut != nil {
@@ -375,6 +381,9 @@ func (s *Server) DeleteCannedReply(ctx context.Context, req oas.DeleteCannedRepl
 			return errCannedReplyGone
 		}
 		if err != nil {
+			return err
+		}
+		if _, _, err := s.cannedFor(ctx, q, p, req.CannedReplyId); err != nil {
 			return err
 		}
 		keys, err := q.DeleteSavedFilesOf(ctx, store.DeleteSavedFilesOfParams{WorkspaceID: p.workspaceID, OwnerIds: []uuid.UUID{req.CannedReplyId}})
