@@ -156,6 +156,10 @@ func (s *Server) NotifyReplyFailed(ctx context.Context, a ReplyFailedArgs) error
 		}
 	}
 	return s.st.InTxRaw(ctx, func(tx pgx.Tx, q *store.Queries) error {
+		// Before the message, as a merge does: the feed item's foreign key locks the conversation after it.
+		if err := q.KeepConversation(ctx, store.KeepConversationParams{WorkspaceID: ws, ID: c.ID}); err != nil {
+			return err
+		}
 		lm, err := q.LockMessage(ctx, store.LockMessageParams{WorkspaceID: ws, ID: m.ID})
 		if store.IsNotFound(err) {
 			return nil

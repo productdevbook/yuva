@@ -218,6 +218,53 @@ func TestReplyFailedSMTP(t *testing.T) {
 	}
 }
 
+// A merge locks the conversation and then moves its messages.
+func TestReplyFailedWaitsForTheConversationFirst(t *testing.T) {
+	t.Parallel()
+	ft := newFailTeam(t)
+	ctx := context.Background()
+	conv, _ := ft.opened(nil)
+	id := post(ft.agent, conv, map[string]any{"kind": "message", "body": "A."})
+	if _, err := ft.h.st.Pool.Exec(ctx, "UPDATE messages SET delivery_state = 'failed', delivery_error = 'refused' WHERE workspace_id = $1 AND id = $2", ft.ws, id); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := ft.h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ft.ws, conv); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		done <- ft.h.srv.NotifyReplyFailed(ctx, api.ReplyFailedArgs{WorkspaceID: uuid.MustParse(ft.ws), MessageID: uuid.MustParse(id), At: ft.h.clock.Now()})
+	}()
+	waiting := false
+	for range 200 {
+		if err := ft.h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !waiting {
+		t.Fatal("the job does not wait for the conversation")
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM messages WHERE workspace_id = $1 AND id = $2 FOR UPDATE NOWAIT", ft.ws, id); err != nil {
+		t.Fatalf("the job holds the message while it waits for the conversation: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	ft.expectItems(id, 0, 1)
+}
+
 func TestReplyFailedBounce(t *testing.T) {
 	t.Parallel()
 	ft := newFailTeam(t)
