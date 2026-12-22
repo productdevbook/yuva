@@ -9,14 +9,15 @@ import {
   cancel,
   draftToSend,
   dropPending,
+  failSend,
   hold,
   inLine,
   restoreDraftOf,
   sentBody,
-  setFailure,
   type PendingReply,
   type SendRequest,
 } from "@/features/conversation/outbox"
+import { aiDraftOf } from "@/features/conversation/ai/source"
 import { useIsChat, useIsLive } from "@/features/conversation/liveness"
 import { macroAssigns, macroSetsStatus, macroThen } from "@/features/conversation/macros"
 import { designFields, designPatch } from "@/features/conversation/design"
@@ -88,6 +89,7 @@ export function useConversationActions(
       format,
       to,
       suggestion,
+      source,
       articles = [],
       macro,
       close,
@@ -148,6 +150,7 @@ export function useConversationActions(
         signature,
         from_address: fromAddress,
         send_at,
+        ai_draft_id: aiDraftOf(source),
         ...designFields(design),
         // oxlint-disable-next-line unicorn/no-thenable -- the API names this field `then`
         then,
@@ -177,8 +180,7 @@ export function useConversationActions(
     return Object.keys(change).length > 0 ? change : undefined
   }
   const notSent = (req: SendRequest, err: unknown) => {
-    setFailure(place, { error: err, designed: !!req.design })
-    restoreDraftOf(place, req)
+    restoreDraftOf(place, failSend(place, req, err))
     toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
   }
 
@@ -221,16 +223,15 @@ export function useConversationActions(
         saved_file_ids: savedFiles.length ? savedFiles.map((f) => f.id) : undefined,
         mentions: mentions.length ? mentions : undefined,
       }).then(addMessage),
-    send: (req: SendRequest): Promise<void> | undefined => {
+    send: (req: SendRequest): Promise<SendRequest | undefined> | undefined => {
       const { close } = req
       const settled = !!req.macro && (close || macroSetsStatus(req.macro))
       if (live && !close) {
         return inLine(place, () => deliver(req, undefined, undefined, answered(req)))
           .then(() => undefined)
           .catch((err) => {
-            setFailure(place, { error: err, designed: !!req.design })
             toast(t`Your reply to ${first} was not sent. ${errorText(err, !!req.design)}`)
-            throw err
+            return failSend(place, req, err)
           })
       }
       if (live) {
@@ -296,7 +297,7 @@ export function useConversationActions(
                   ...req,
                   files: [],
                   savedFiles: [],
-                  draft: { id: draft.id, fresh: true, kept: draft.attachments },
+                  draft: { id: draft.id, fresh: true, kept: draft.attachments, source: draft.ai_draft_id ?? "" },
                   sendAt: undefined,
                 })
               },

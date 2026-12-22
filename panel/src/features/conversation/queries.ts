@@ -1,6 +1,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 
 import { designPatch, type DesignPick } from "@/features/conversation/design"
+import { isLost } from "@/features/conversation/ai/source"
 import { messageForm } from "@/features/conversation/messageForm"
 import { patchConversation } from "@/features/conversation/patch"
 import { withRequiredFields } from "@/features/fields/required"
@@ -249,7 +250,15 @@ export function useDraftActions() {
   const live = useLiveContext()
   const path = (m: Message) => ({ params: { path: { messageId: m.id } } })
   const send = useMutation({
-    mutationFn: (m: Message) => unwrap(api.POST("/v1/messages/{messageId}/send", path(m))),
+    mutationFn: (m: Message) =>
+      unwrap(api.POST("/v1/messages/{messageId}/send", path(m))).catch(async (error: unknown) => {
+        if (m.ai_draft_id && isLost(error))
+          await unwrap(api.PATCH("/v1/messages/{messageId}", { ...path(m), body: { ai_draft_id: null } })).then(
+            (data) => applyEvent(qc, live, { type: "draft.updated", data }),
+            () => undefined
+          )
+        throw error
+      }),
     onSuccess: (data) => applyEvent(qc, live, { type: "message.created", data }),
   })
   const save = useMutation({
@@ -288,7 +297,15 @@ export function useDraftActions() {
   })
   const reschedule = useMutation({
     mutationFn: ({ m, at }: { m: Message; at: Date }) =>
-      unwrap(api.PATCH("/v1/messages/{messageId}", { ...path(m), body: { send_at: at.toISOString() } })),
+      unwrap(
+        api.PATCH("/v1/messages/{messageId}", {
+          ...path(m),
+          body: {
+            send_at: at.toISOString(),
+            ...(m.send_error?.code === "ai_draft_sent" ? { ai_draft_id: null } : {}),
+          },
+        })
+      ),
     onSuccess: (data) => applyEvent(qc, live, { type: "draft.updated", data }),
   })
   const unschedule = useMutation({

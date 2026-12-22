@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import { isLost } from "@/features/conversation/ai/source"
 import { designFields, designPatch, pickKey, pickOf, type DesignPick } from "@/features/conversation/design"
 import { useDraftKey } from "@/features/conversation/drafts"
 import { useLatest } from "@/hooks/use-latest"
@@ -22,11 +23,16 @@ export function isShownDraft(m: Message, memberId: string) {
   return isOwnDraft(m, memberId) && (!!m.scheduled_at || !!m.send_error)
 }
 
-type Draft = { body: string; markdown: boolean; design: string; from: string; to: string }
+type Draft = { body: string; markdown: boolean; design: string; from: string; to: string; source: string }
 type Saved = Draft & { id: string; unsigned: boolean; kept: Attachment[] }
 
 const same = (a: Draft, b: Draft) =>
-  a.body === b.body && a.markdown === b.markdown && a.design === b.design && a.from === b.from && a.to === b.to
+  a.body === b.body &&
+  a.markdown === b.markdown &&
+  a.design === b.design &&
+  a.from === b.from &&
+  a.to === b.to &&
+  a.source === b.source
 
 const NO_FILES: Attachment[] = []
 
@@ -74,6 +80,7 @@ export function draftOf(m: Message): Omit<Saved, "unsigned"> {
     design: pickKey(pickOf(m)),
     from: m.draft_from_address ?? "",
     to: m.draft_to_address ?? "",
+    source: m.ai_draft_id ?? "",
     kept: m.attachments,
   }
 }
@@ -132,21 +139,33 @@ export function useReplyAutosave(
     design,
     from,
     to,
-  }: { body: string; markdown: boolean; unsigned: boolean; design?: DesignPick; from: string; to: string }
+    source,
+    onLost,
+  }: {
+    body: string
+    markdown: boolean
+    unsigned: boolean
+    design?: DesignPick
+    from: string
+    to: string
+    source: string
+    onLost: (error: unknown) => void
+  }
 ) {
   const [state, setState] = useState<SaveState>("idle")
   const [error, setError] = useState<unknown>(null)
   const [saves, setSaves] = useState(0)
   const key = useDraftKey(conversationId)
   const designId = pickKey(design)
-  const latest = useLatest({ body, markdown, unsigned, conversationId, key, design, from, to })
+  const latest = useLatest({ body, markdown, unsigned, conversationId, key, design, from, to, source })
   const allowed = useLatest(enabled)
+  const lost = useLatest(onLost)
   const chain = useRef<Promise<unknown>>(Promise.resolve())
 
   const run = useCallback(
     async (text = latest.current, slot = slotOf(text.key)) => {
-      const { unsigned: noSig, conversationId: id, design: pick, markdown, from, to } = text
-      const now: Draft = { body: text.body.trim(), markdown, design: pickKey(pick), from, to }
+      const { unsigned: noSig, conversationId: id, design: pick, markdown, from, to, source } = text
+      const now: Draft = { body: text.body.trim(), markdown, design: pickKey(pick), from, to, source }
       const format = now.markdown ? "markdown" : "text"
       const rec = slot.rec
       if (now.body === "" && !rec?.kept.length) {
@@ -166,6 +185,7 @@ export function useReplyAutosave(
               ...(rec.design === now.design ? {} : designPatch(pick)),
               ...(rec.from === now.from ? {} : { from_address: now.from || null }),
               ...(rec.to === now.to ? {} : { to: now.to ? [now.to] : [] }),
+              ...(rec.source === now.source ? {} : { ai_draft_id: now.source || null }),
             },
           })
         )
@@ -184,6 +204,7 @@ export function useReplyAutosave(
             signature: noSig ? false : undefined,
             from_address: now.from || undefined,
             to: now.to ? [now.to] : undefined,
+            ai_draft_id: now.source || undefined,
             ...designFields(pick),
           },
         })
@@ -194,8 +215,20 @@ export function useReplyAutosave(
     [latest]
   )
 
+  const store = useCallback(async () => {
+    if (!allowed.current) return
+    const text = latest.current
+    try {
+      await run(text)
+    } catch (error) {
+      if (!text.source || !isLost(error)) throw error
+      lost.current(error)
+      await run({ ...text, source: "" })
+    }
+  }, [run, latest, allowed, lost])
+
   const save = useCallback(
-    (work: () => Promise<void> | undefined) => {
+    (work: () => Promise<void>) => {
       setState("saving")
       const next = chain.current
         .catch(() => undefined)
@@ -225,16 +258,16 @@ export function useReplyAutosave(
     }
     const rec = slots.get(key)?.rec
     if (body.trim() === "" && !rec) return
-    const now = { body: body.trim(), markdown, design: designId, from, to }
+    const now = { body: body.trim(), markdown, design: designId, from, to, source }
     if (rec && (rec.unsigned === unsigned || rec.kept.length > 0) && same(rec, now)) return
     const fire = () => {
       waiting.delete(key)
-      void save(() => (allowed.current ? run() : undefined)).catch(() => undefined)
+      void save(store).catch(() => undefined)
     }
     const timer = setTimeout(fire, AUTOSAVE_MS)
     waiting.set(key, { timer, fire })
     return () => clearTimeout(timer)
-  }, [key, enabled, body, markdown, unsigned, designId, from, to, save, run, allowed, saves])
+  }, [key, enabled, body, markdown, unsigned, designId, from, to, source, save, store, saves])
 
   useEffect(() => () => fireWaiting(key), [key])
 
@@ -254,14 +287,14 @@ export function useReplyAutosave(
         })
       else await chain.current.catch(() => undefined)
       leaving.delete(slot)
-      return { id: slot.rec?.id, failure }
+      return { id: slot.rec?.id, source: slot.rec?.source ?? "", failure }
     },
     [save, run, latest]
   )
 
   const rec = slots.get(key)?.rec
   const stored = !!rec && (rec.unsigned === unsigned || rec.kept.length > 0)
-  const current = stored && same(rec, { body: body.trim(), markdown, design: designId, from, to })
+  const current = stored && same(rec, { body: body.trim(), markdown, design: designId, from, to, source })
   const behind = !current && (state === "saved" || state === "idle")
   return { state: behind ? ("waiting" as const) : state, error, submit }
 }

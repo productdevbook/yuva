@@ -7,6 +7,7 @@ import { pickOf, useDesignBlocked } from "@/features/conversation/design"
 import { formatWhen } from "@/lib/format"
 import {
   clearSendFailure,
+  failSend,
   prepare,
   restoreDraftOf,
   setFailure,
@@ -14,12 +15,13 @@ import {
   useSendFailure,
   type SendRequest,
 } from "@/features/conversation/outbox"
-import { EMPTY, useFields, useKeptFields, type Fields } from "@/features/conversation/composer/fields"
+import { EMPTY, useFields, useKeptFields, withDraft, type Fields } from "@/features/conversation/composer/fields"
 import { savedMailFile } from "@/features/conversation/composer/files"
 import { fromError, useSender } from "@/features/conversation/composer/sender"
 import { useMentions } from "@/features/conversation/composer/useMentions"
 import { readDraft, useDraftKey, writeDraft } from "@/features/conversation/drafts"
-import { foundDraft, goneDrafts, joined, withoutDrafts } from "@/features/conversation/ai/taken"
+import { aiDraftOf, isLost, isUsed, replyFrom, sourceOf, storedSource } from "@/features/conversation/ai/source"
+import { asOwn, goneDrafts, joined, withoutDrafts } from "@/features/conversation/ai/taken"
 import { useCurrent } from "@/features/conversation/current"
 import { useOwnAddress } from "@/features/conversation/ownAddress"
 import {
@@ -81,8 +83,7 @@ export function useReply({
   const submitted = useRef<Fields | null>(null)
   const typing = useTypingSender(c.id)
   const drafts = useDraftActions()
-  const { mode, body, files, savedFiles, articles, macro, design, taken } = fields
-  const linked = taken.at(-1)?.id
+  const { mode, body, files, savedFiles, articles, macro, design, taken, source } = fields
   const gone = goneDrafts(taken, editing || !body.trim() ? undefined : items)
   const note = mode === "note"
   const mailing = channel?.kind === "email" && !actions.chat
@@ -127,11 +128,12 @@ export function useReply({
   const signatures = useMySignatures()
   const signature = signatures.data?.find((s) => s.inbox_id === c.inbox_id)?.html
   const storedFiles = savedDraftFiles(place)
-  const linkedDraft = suggestion && linked === suggestion.id ? suggestion : undefined
+  const linkedDraft = suggestion && source?.id === suggestion.id ? suggestion : undefined
+  const sharedDraft = source?.ai ? undefined : linkedDraft
   const draftFrom = (editing ?? linkedDraft ?? adopting?.draft)?.draft_from_address ?? ""
   const sender = useSender(c, mailing, fields.from, draftFrom)
 
-  const kept = (editing ?? linkedDraft)?.attachments ?? storedFiles
+  const kept = (editing ?? sharedDraft)?.attachments ?? storedFiles
   const signed = mailed && !blocked && !!signature && kept.length === 0
   const unsigned = signed && fields.unsigned
   const formats = mailed && !activeDesign
@@ -143,7 +145,7 @@ export function useReply({
   const bare = files.length === 0 && savedFiles.length === 0 && articles.length === 0
   const plain = bare && !macro
   const storable = plain || (kept.length > 0 && bare)
-  const foreignFiles = !!linkedDraft?.attachments.length
+  const foreignFiles = !!sharedDraft?.attachments.length
   const unread = !!leftId && !restored && !savedDraftId(place)
   const autosaves =
     mailed && !blocked && !!to && storable && !problem && !editing && !foreignFiles && !unread && !sender.blocked
@@ -155,6 +157,11 @@ export function useReply({
     design: activeDesign,
     from: sender.kept,
     to: elsewhere,
+    source: gone.some((x) => x.id === source?.id) ? "" : (aiDraftOf(source) ?? ""),
+    onLost: (lost) => {
+      setFailure(place, { error: lost, designed: false, source })
+      set(asOwn)
+    },
   })
   const failure = useSendFailure(c.id)
   const failed = error ?? failure?.error
@@ -202,7 +209,7 @@ export function useReply({
         set({
           ...theirs,
           body: mine.body,
-          ...(typed || !suggestion ? {} : { taken: foundDraft(mine.body, suggestion) }),
+          source: storedSource(mine, items),
         })
       setAdopting({ draft: mine, unsigned: noSignature, typed: typed && !asLeft })
     } else if (asLeft && !savedDraftId(place)) set(EMPTY)
@@ -265,17 +272,17 @@ export function useReply({
 
   const deliver = async (req: SendRequest) => {
     if (mailing) {
-      const { id, failure } = await autosave.submit(autosaves)
-      if (id) req.draft = { id, fresh: autosaves && !failure, kept: storedFiles }
-      if (failure && kept.length > 0) {
-        setFailure(place, { error: failure.error, designed: !!req.design })
-        restoreDraftOf(place, req)
+      const { id, source: storedFrom, failure } = await autosave.submit(autosaves)
+      if (id) req.draft = { id, fresh: autosaves && !failure, kept: storedFiles, source: storedFrom }
+      if (failure && (kept.length > 0 || isLost(failure.error))) {
+        restoreDraftOf(place, failSend(place, req, failure.error))
         return
       }
     }
-    actions.send(req)?.catch(() =>
+    void actions.send(req)?.then((back) => {
+      if (!back) return
       set((f) => ({
-        ...joined(req, f),
+        ...joined(back, f),
         files: f.files.length ? f.files : files,
         savedFiles: f.savedFiles.length ? f.savedFiles : savedFiles,
         articles: f.articles.length ? f.articles : articles,
@@ -284,7 +291,7 @@ export function useReply({
         from: f.from ?? fields.from,
         to: f.to === undefined ? fields.to : f.to,
       }))
-    )
+    })
   }
 
   const send = (close: boolean, sendAt?: Date) => {
@@ -302,8 +309,9 @@ export function useReply({
         files,
         savedFiles,
         close: close && !sendAt,
-        suggestion: linkedDraft,
+        suggestion: sharedDraft,
         taken,
+        source,
         articles,
         macro,
         signature: unsigned ? false : undefined,
@@ -342,6 +350,7 @@ export function useReply({
           files: f.files.length ? f.files : files,
           savedFiles: f.savedFiles.length ? f.savedFiles : savedFiles,
           taken: f.body ? f.taken : taken,
+          source: f.body ? f.source : source,
         }))
         setError(e)
       })
@@ -350,12 +359,29 @@ export function useReply({
 
   const adopt = (m: Message) => {
     if (body.trim()) {
-      set((f) => ({ body: `${f.body.trimEnd()}\n\n${m.body}` }))
+      set((f) => ({ body: `${f.body.trimEnd()}\n\n${m.body}`, source: f.source ?? storedSource(m, items) }))
       drafts.discard.mutate(m)
     } else {
       adoptDraft(place, { ...draftOf(m), unsigned: false })
-      set({ from: m.draft_from_address ?? null, to: m.draft_to_address ?? "", body: m.body, design: pickOf(m) })
+      set({
+        from: m.draft_from_address ?? null,
+        to: m.draft_to_address ?? "",
+        body: m.body,
+        design: pickOf(m),
+        source: storedSource(m, items),
+      })
     }
+  }
+
+  const accept = (m: Message) => {
+    const next = withDraft(body, taken, m)
+    set({
+      mode: "message",
+      body: next.body,
+      taken: next.taken,
+      source: sourceOf(m),
+      ...(next.own ? {} : { to: m.draft_to_address }),
+    })
   }
 
   return {
@@ -378,13 +404,18 @@ export function useReply({
       set({ to: address?.toLowerCase() === contactAddress.toLowerCase() ? "" : address })
     },
     gone,
+    goneTo: gone.length > 0 ? replyFrom(source, items) : undefined,
+    usedBy: isUsed(failed) ? replyFrom(failure?.source, items) : undefined,
     settleGone: (keep: boolean) =>
-      set((f) =>
-        keep ? { taken: f.taken.filter((x) => !gone.some((g) => g.id === x.id)) } : withoutDrafts(f.body, f.taken, gone)
-      ),
+      set((f) => ({
+        ...(keep
+          ? { taken: f.taken.filter((x) => !gone.some((g) => g.id === x.id)) }
+          : withoutDrafts(f.body, f.taken, gone)),
+        source: gone.some((g) => g.id === f.source?.id) ? undefined : f.source,
+      })),
     kept,
     discardStored:
-      storedFiles.length > 0 && !editing && !linkedDraft
+      storedFiles.length > 0 && !editing && !sharedDraft
         ? () => {
             void discardSavedDraft(place)?.catch(setError)
             setAdopting(null)
@@ -431,8 +462,12 @@ export function useReply({
     send,
     addNote,
     adopt,
+    accept,
     discard: (m: Message) => {
-      set((f) => ({ taken: f.taken.filter((x) => x.id !== m.id) }))
+      set((f) => ({
+        taken: f.taken.filter((x) => x.id !== m.id),
+        source: f.source?.id === m.id ? undefined : f.source,
+      }))
       drafts.discard.mutate(m, { onSuccess: () => toast(t`Suggestion discarded`), onError: setError })
     },
   }
