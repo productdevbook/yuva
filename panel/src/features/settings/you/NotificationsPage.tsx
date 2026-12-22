@@ -10,7 +10,7 @@ import { SettingsPage } from "@/features/settings/SettingsPage"
 import { EVENTS } from "@/features/settings/you/events"
 import { FollowCard } from "@/features/settings/you/FollowCard"
 import { When } from "@/features/settings/you/NotificationEvents"
-import { useNotificationSettings } from "@/features/settings/you/notificationQueries"
+import { useMemberDevices, useNotificationSettings } from "@/features/settings/you/notificationQueries"
 import { ReportMailCard } from "@/features/settings/you/ReportMail"
 import { PauseCard, QuietHoursCard } from "@/features/settings/you/QuietHours"
 import { PushDevices } from "@/features/settings/you/PushDevices"
@@ -77,11 +77,13 @@ function TabAlerts() {
 
 function Summary() {
   const settings = useNotificationSettings().data
-  const devices = useQuery({
+  const browsers = useQuery({
     queryKey: pushKeys.subscriptions,
     queryFn: () => unwrap(api.GET("/v1/me/push-subscriptions")).then((r) => r.items),
     enabled: false,
   }).data?.length
+  const phones = useMemberDevices().data?.length
+  const devices = (browsers ?? 0) + (phones ?? 0)
   if (!settings) return null
   const mailed = EVENTS.filter((e) => settings.events[e].email).length
   return (

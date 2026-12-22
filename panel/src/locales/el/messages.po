@@ -11500,6 +11500,10 @@ msgstr "Σταματά οριστικά. Ό,τι εισήχθη παραμένε
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Σταματά οριστικά. Ό,τι εισήχθη παραμένει και το διακριτικό του Yuva διαγράφεται. Τίποτα δεν αλλάζει στο {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Δεν θα λαμβάνει ειδοποιήσεις μέχρι να ανοίξει ξανά η εφαρμογή. Για να σταματήσουν οριστικά, αποσυνδέστε την εφαρμογή από το «Προφίλ»."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Σταματά σε λίγο. Οι συνδρομητές που έχει ήδη προσθέσει παραμένουν στη λίστα."
@@ -14213,6 +14217,10 @@ msgstr "Καμία μαζική αποστολή αυτών των εισερχ�
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Καμία μαζική αποστολή ακόμη"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Κανένα πρόγραμμα περιήγησης ή τηλέφωνο δεν λαμβάνει ακόμη ειδοποιήσεις push."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "Αφαίρεση του {0};"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Αφαίρεση του {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Αφαίρεση του {dn};"
 
@@ -18438,6 +18444,7 @@ msgstr "Αφαίρεση του {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Αφαίρεση του/της {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "Αφαίρεση του/της {name} από τον χώρο εργασ�
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Αφαίρεση του {name};"
 
@@ -25324,6 +25332,10 @@ msgstr "Αυτός ο διακομιστής δεν προσφέρει εισα�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Αυτός ο διακομιστής δεν προσφέρει δικά σας domain. Ζητήστε από τον διαχειριστή του να τα ενεργοποιήσει."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Αυτός ο διακομιστής δεν στέλνει ειδοποιήσεις push σε προγράμματα περιήγησης."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

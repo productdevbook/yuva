@@ -11500,6 +11500,10 @@ msgstr "완전히 중지됩니다. 가져온 항목은 유지되고 메일함의
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "완전히 중지됩니다. 가져온 항목은 유지되고 Yuva의 토큰은 삭제됩니다. {provider}에는 변경이 없습니다."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "앱을 다시 열 때까지 알림을 받지 않습니다. 완전히 중지하려면 프로필에서 앱을 로그아웃하세요."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "곧 중지됩니다. 이미 추가된 구독자는 리스트에 남습니다."
@@ -14213,6 +14217,10 @@ msgstr "이 받은편지함에서 클릭 추적을 켜고 보낸 일괄 발송�
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "아직 일괄 발송이 없습니다"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "아직 푸시 알림을 받는 브라우저나 휴대전화가 없습니다."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "{0}을(를) 제거할까요?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} 제거"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn}을(를) 제거할까요?"
 
@@ -18438,6 +18444,7 @@ msgstr "{first} 제거…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} 제거"
 
@@ -18448,6 +18455,7 @@ msgstr "{name}님을 워크스페이스에서 제거할까요?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name}님을 제거할까요?"
 
@@ -25324,6 +25332,10 @@ msgstr "이 서버는 이런 종류의 메일함에서 가져오기를 지원하
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "이 서버는 자체 도메인을 제공하지 않습니다. 운영자에게 켜 달라고 요청하세요."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "이 서버는 브라우저로 푸시 알림을 보내지 않습니다."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

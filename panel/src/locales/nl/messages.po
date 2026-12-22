@@ -11500,6 +11500,10 @@ msgstr "Hij stopt definitief. Wat is geïmporteerd, blijft en de inloggegevens v
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Hij stopt definitief. Wat is geïmporteerd, blijft en het token van Yuva wordt verwijderd. In {provider} verandert niets."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Het ontvangt geen meldingen totdat de app weer wordt geopend. Wil je ze voorgoed stoppen, meld de app dan af bij Profiel."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Hij stopt over een ogenblik. Abonnees die hij al heeft toegevoegd, blijven op de lijst."
@@ -14213,6 +14217,10 @@ msgstr "Er is nog geen mailing van deze inbox met klikregistratie verstuurd, dus
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Nog geen mailings"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Nog geen browser of telefoon krijgt pushmeldingen."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "{0} verwijderen?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} verwijderen"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} verwijderen?"
 
@@ -18438,6 +18444,7 @@ msgstr "{first} verwijderen…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} verwijderen"
 
@@ -18448,6 +18455,7 @@ msgstr "{name} uit de werkruimte verwijderen?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} verwijderen?"
 
@@ -25324,6 +25332,10 @@ msgstr "Deze server biedt geen imports van dit soort mailbox aan."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Deze server biedt geen eigen domeinen aan. Vraag de beheerder ze in te schakelen."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Deze server stuurt geen pushmeldingen naar browsers."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

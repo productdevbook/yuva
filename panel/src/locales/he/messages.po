@@ -11500,6 +11500,10 @@ msgstr "הוא נעצר סופית. מה שיובא נשאר, ופרטי הגי�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "הוא נעצר סופית. מה שיובא נשאר, והאסימון של Yuva נמחק. דבר לא משתנה ב-{provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "הוא לא יקבל התראות עד שהאפליקציה תיפתח שוב. כדי להפסיק אותן לתמיד, נתקו את האפליקציה בעמוד „פרופיל”."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "הוא נעצר תוך רגע. מנויים שכבר הוסיף נשארים ברשימה."
@@ -14213,6 +14217,10 @@ msgstr "עדיין לא נשלחה מהתיבה הזאת שליחה המונית
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "עדיין אין שליחות המוניות"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "עדיין אף דפדפן או טלפון לא מקבל התראות דחיפה."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "להסיר את {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "הסרת {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "להסיר את {dn}?"
 
@@ -18438,6 +18444,7 @@ msgstr "הסרת {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "הסרת {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "להסיר את {name} מסביבת העבודה?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "להסיר את {name}?"
 
@@ -25324,6 +25332,10 @@ msgstr "השרת הזה לא מציע ייבוא מסוג תיבת הדואר ה
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "השרת הזה אינו מציע דומיינים עצמאיים. בקשו מהמפעיל להפעיל אותם."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "השרת הזה לא שולח התראות דחיפה לדפדפנים."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

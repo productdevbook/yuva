@@ -146,6 +146,7 @@ export const keys = {
   passkeys: ["me", "passkeys"] as const,
   sessions: ["me", "sessions"] as const,
   myApps: ["me", "apps"] as const,
+  myDevices: (ws: string) => ["ws", ws, "my-devices"] as const,
   notifications: (ws: string) => ["ws", ws, "notifications"] as const,
   mentions: (ws: string) => ["ws", ws, "mentions"] as const,
   feed: (ws: string) => ["ws", ws, "feed"] as const,

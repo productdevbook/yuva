@@ -11500,6 +11500,10 @@ msgstr "Se pysähtyy lopullisesti. Tuotu säilyy ja postilaatikon tunnukset pois
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Se pysähtyy lopullisesti. Tuotu säilyy ja Yuvan token poistetaan. Palvelussa {provider} ei muutu mikään."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Se ei saa ilmoituksia ennen kuin sovellus avataan uudelleen. Jos haluat lopettaa ne kokonaan, kirjaa sovellus ulos Profiili-sivulla."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Se pysähtyy hetkessä. Jo lisätyt tilaajat pysyvät listalla."
@@ -14213,6 +14217,10 @@ msgstr "Tästä postilaatikosta ei ole vielä lähetetty joukkolähetystä napsa
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Ei vielä joukkolähetyksiä"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Mikään selain tai puhelin ei vielä saa push-ilmoituksia."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "Poistetaanko {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Poista {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Poistetaanko {dn}?"
 
@@ -18438,6 +18444,7 @@ msgstr "Poista {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Poista {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "Poistetaanko {name} työtilasta?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Poistetaanko {name}?"
 
@@ -25324,6 +25332,10 @@ msgstr "Tämä palvelin ei tarjoa tuontia tämäntyyppisestä postilaatikosta."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Tämä palvelin ei tarjoa omia verkkotunnuksia. Pyydä ylläpitäjää ottamaan ne käyttöön."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Tämä palvelin ei lähetä push-ilmoituksia selaimiin."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

@@ -11500,6 +11500,10 @@ msgstr "Nó dừng hẳn. Những gì đã nhập vẫn còn, và thông tin xá
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Nó dừng hẳn. Những gì đã nhập vẫn còn, và token của Yuva bị xóa. Không có gì thay đổi trong {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Thiết bị sẽ không nhận thông báo cho đến khi ứng dụng được mở lại. Để dừng hẳn, hãy đăng xuất ứng dụng trong Hồ sơ."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Nó dừng trong giây lát. Những người đăng ký nó đã thêm vẫn ở trong danh sách."
@@ -14213,6 +14217,10 @@ msgstr "Chưa có thư hàng loạt nào của hộp thư này được gửi k�
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Chưa có thư hàng loạt"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Chưa có trình duyệt hay điện thoại nào nhận thông báo đẩy."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "Xóa {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Gỡ {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Gỡ {dn}?"
 
@@ -18438,6 +18444,7 @@ msgstr "Gỡ {first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Gỡ {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "Xóa {name} khỏi không gian làm việc?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Xóa {name}?"
 
@@ -25324,6 +25332,10 @@ msgstr "Máy chủ này không hỗ trợ nhập từ loại hộp thư này."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Máy chủ này không cung cấp tên miền riêng. Hãy nhờ quản trị viên bật lên."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Máy chủ này không gửi thông báo đẩy đến trình duyệt."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

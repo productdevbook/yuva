@@ -11500,6 +11500,10 @@ msgstr "它會永久停止。已匯入的內容保留,信箱的憑證會被刪�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "它會永久停止。已匯入的內容保留,Yuva 的權杖會被刪除。{provider} 不會有任何更改。"
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "在再次開啟應用程式之前，它不會收到通知。若要徹底停止，請在「個人資料」中將該應用程式登出。"
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "它會很快停止。已經新增的訂閱者仍留在列表中。"
@@ -14213,6 +14217,10 @@ msgstr "此收件匣還沒有開啟點選跟蹤傳送過群發，因此無從得
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "還沒有群發"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "尚無瀏覽器或手機接收推送通知。"
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "移除 {0}？"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "移除 {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "移除 {dn}？"
 
@@ -18438,6 +18444,7 @@ msgstr "移除{first}…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "移除 {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "將 {name} 從工作區中移除?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "移除 {name}？"
 
@@ -25324,6 +25332,10 @@ msgstr "此伺服器不提供從這類信箱匯入。"
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "此伺服器不提供自有網域。請讓其營運者開啟。"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "此伺服器不向瀏覽器傳送推送通知。"
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

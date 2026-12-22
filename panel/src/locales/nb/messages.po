@@ -11500,6 +11500,10 @@ msgstr "Den stopper for godt. Det som er importert blir værende, og påloggings
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "Den stopper for godt. Det som er importert blir værende, og Yuvas token slettes. Ingenting endres i {provider}."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "Den får ingen varsler før appen åpnes igjen. For å stoppe dem helt, logg ut appen under Profil."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "Den stopper om et øyeblikk. Abonnenter den allerede har lagt til, blir værende på listen."
@@ -14213,6 +14217,10 @@ msgstr "Ingen utsendelse fra denne innboksen er sendt med klikksporing ennå, s�
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "Ingen utsendelser ennå"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "Ingen nettleser eller telefon får push-varsler ennå."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "Fjerne {0}?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "Fjern {dn}"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "Fjerne {dn}?"
 
@@ -18438,6 +18444,7 @@ msgstr "Fjern {first} …"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "Fjern {name}"
 
@@ -18448,6 +18455,7 @@ msgstr "Fjerne {name} fra arbeidsområdet?"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "Fjerne {name}?"
 
@@ -25324,6 +25332,10 @@ msgstr "Denne serveren tilbyr ikke import fra denne typen postboks."
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "Denne serveren tilbyr ikke egne domener. Be operatøren slå dem på."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "Denne serveren sender ikke push-varsler til nettlesere."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

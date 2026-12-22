@@ -282,7 +282,10 @@ webhook: devices and grants are private to the person.
   scopes other clients must tick themselves. Under the access it says what every member app's token may do
   without a scope (`memberAppOperations`): the person's profile, availability and notifications, and reading their
   workspaces, signatures, addresses and signed-in apps; for the Yuva app also signing the other apps out.
-- **[New]** Settings → Notifications lists member devices beside browsers (test, remove).
+- **[Exists]** Settings → Notifications lists member devices beside browsers (test, remove). As built: in the one
+  push card, also where the browser cannot receive push or the server has no VAPID keys. Removing a phone lasts
+  until its app is opened again, which registers it anew; the confirmation says so and points to signing the
+  app out under Profile.
 - **[Exists]** Settings → Profile (where the sessions are) and the account page list signed-in apps with
   "Sign out"; "Sign out everywhere else" says apps are signed out too, and shows also when only apps are
   signed in. Connected apps shows the device name and does not count member apps as assistants.

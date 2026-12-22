@@ -11500,6 +11500,10 @@ msgstr "ಅದು ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲುತ್ತದ�
 msgid "It stops for good. What was imported stays, and Yuva's token is deleted. Nothing changes in {provider}."
 msgstr "ಅದು ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲುತ್ತದೆ. ಆಮದು ಮಾಡಿದ್ದು ಉಳಿಯುತ್ತದೆ, ಮತ್ತು Yuva ದ ಟೋಕನ್ ಅಳಿಸಲಾಗುತ್ತದೆ. {provider} ನಲ್ಲಿ ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ."
 
+#: src/features/settings/you/PushDevices.tsx
+msgid "It stops getting notifications until the app is opened again. To stop it for good, sign the app out under Profile."
+msgstr "ಆ್ಯಪ್ ಮತ್ತೆ ತೆರೆಯುವವರೆಗೆ ಇದಕ್ಕೆ ಅಧಿಸೂಚನೆಗಳು ಬರುವುದಿಲ್ಲ. ಶಾಶ್ವತವಾಗಿ ನಿಲ್ಲಿಸಲು, ಪ್ರೊಫೈಲ್‌ನಲ್ಲಿ ಆ್ಯಪ್ ಅನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಿ."
+
 #: src/features/broadcasts/lists/import/Imports.tsx
 msgid "It stops within a moment. Subscribers it already added stay on the list."
 msgstr "ಅದು ಕ್ಷಣದಲ್ಲಿ ನಿಲ್ಲುತ್ತದೆ. ಅದು ಈಗಾಗಲೇ ಸೇರಿಸಿದ ಚಂದಾದಾರರು ಪಟ್ಟಿಯಲ್ಲಿ ಉಳಿಯುತ್ತಾರೆ."
@@ -14213,6 +14217,10 @@ msgstr "ಈ ಇನ್‌ಬಾಕ್ಸ್‌ನ ಯಾವ ಬ್ರಾಡ್‌
 #: src/features/broadcasts/BroadcastsPage.tsx
 msgid "No broadcasts yet"
 msgstr "ಇನ್ನೂ ಬ್ರಾಡ್‌ಕಾಸ್ಟ್‌ಗಳಿಲ್ಲ"
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "No browser or phone gets push notifications yet."
+msgstr "ಇನ್ನೂ ಯಾವುದೇ ಬ್ರೌಸರ್ ಅಥವಾ ಫೋನ್‌ಗೆ ಪುಶ್ ಅಧಿಸೂಚನೆಗಳು ಸಿಗುವುದಿಲ್ಲ."
 
 #: src/features/conversation/composer/InsertMenu.tsx
 msgid "No canned replies yet. Add them in settings."
@@ -18405,12 +18413,10 @@ msgid "Remove {0}?"
 msgstr "{0} ತೆಗೆಯಬೇಕೆ?"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}"
 msgstr "{dn} ತೆಗೆಯಿರಿ"
 
 #: src/features/settings/workspace/SsoDomains.tsx
-#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {dn}?"
 msgstr "{dn} ತೆಗೆಯಬೇಕೇ?"
 
@@ -18438,6 +18444,7 @@ msgstr "{first} ತೆಗೆಯಿರಿ…"
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/team/RemoveMember.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}"
 msgstr "{name} ತೆಗೆದುಹಾಕಿ"
 
@@ -18448,6 +18455,7 @@ msgstr "{name} ಅವರನ್ನು ವರ್ಕ್‌ಸ್ಪೇಸ್‌ನ�
 #: src/features/settings/inbox/SavedFiles.tsx
 #: src/features/settings/products/FeedbackCategories.tsx
 #: src/features/settings/you/AddressesPage.tsx
+#: src/features/settings/you/PushDevices.tsx
 msgid "Remove {name}?"
 msgstr "{name} ಅವರನ್ನು ತೆಗೆದುಹಾಕಬೇಕೆ?"
 
@@ -25324,6 +25332,10 @@ msgstr "ಈ ಸರ್ವರ್ ಈ ರೀತಿಯ ಮೇಲ್‌ಬಾಕ್�
 #: src/features/public/OwnDomain.tsx
 msgid "This server does not offer own domains. Ask its operator to turn them on."
 msgstr "ಈ ಸರ್ವರ್ ಸ್ವಂತ ಡೊಮೇನ್‌ಗಳನ್ನು ಒದಗಿಸುವುದಿಲ್ಲ. ಅದರ ಆಪರೇಟರ್‌ಗೆ ಆನ್ ಮಾಡಲು ಕೇಳಿ."
+
+#: src/features/settings/you/PushDevices.tsx
+msgid "This server does not send push notifications to browsers."
+msgstr "ಈ ಸರ್ವರ್ ಬ್ರೌಸರ್‌ಗಳಿಗೆ ಪುಶ್ ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ."
 
 #: src/features/migrations/SwitchStep.tsx
 msgid "This server has no forwarding address, so the mail reaches Yuva through an MX change."

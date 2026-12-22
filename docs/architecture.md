@@ -3019,7 +3019,8 @@ TTL, urgency and collapse id. Before every attempt it asks what the app's own re
 that is not revoked, with an unexpired refresh token and for the whole API, single sign-on, `YUVA_MEMBER_APPS`,
 and the member's access to the inbox. Redaction deletes the jobs that quote the message. Whatever revokes a
 grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
-misses the other.
+misses the other. Settings, Notifications in the panel lists the member's devices beside their browsers, to test
+or remove; a removed one is back when its app next registers.
 
 The push goes to a relay, because APNs and FCM accept only the publisher of the store app: `YUVA_PUSH_RELAY`
 (`https://push.useyuva.com`, or `off`), checked like a webhook address and always `https`. The relay sees the
