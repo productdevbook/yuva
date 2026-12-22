@@ -38,7 +38,7 @@ func writeAudit(ctx context.Context, q *store.Queries, p principal, now time.Tim
 	case p.isKey():
 		arg.ActorKind, arg.ActorID = string(oas.AuditActorApiKey), new(p.keyID)
 	case p.isGrant():
-		arg.ActorKind, arg.ActorID, arg.ActorMemberID, arg.Via = string(oas.AuditActorOAuthGrant), new(p.grantID), new(p.memberID), p.viaClient()
+		arg.ActorKind, arg.ActorID, arg.ActorMemberID, arg.Via = string(oas.AuditActorOAuthGrant), new(p.grantID), new(p.memberID), nonEmpty(p.client)
 	default:
 		arg.ActorKind, arg.ActorID, arg.ActorMemberID = string(oas.AuditActorMember), new(p.memberID), new(p.memberID)
 	}

@@ -202,6 +202,17 @@ them by e-mail too. The card then shows whether the link was sent, could not be 
 and lets them change the address or send the link again. Users with an identity token are never asked: put
 their `email` in the [token](identity.md).
 
+Asking is on for every app channel. To turn it off, set `ask_email_offline` to false on the channel, through the
+API or the [MCP tool](mcp.md) `update_app_channel`:
+
+```sh
+curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"app": {"ask_email_offline": false}}'
+```
+
+The key needs the scope `inboxes:manage`. While it is off, `setContactEmail` fails with `403`.
+
 `YuvaConversationsView` shows a Help center row above the conversations when the inbox has a published
 [help center](help-center.md) and no `section` is set. People search and read articles in their device's language,
 or in the center's when it does not offer that one, and answer "Was this helpful?". "Message us" under an article

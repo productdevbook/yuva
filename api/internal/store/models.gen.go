@@ -2447,6 +2447,8 @@ type OauthGrant struct {
 	SsoSettingsID *uuid.UUID
 	DraftsOnly    bool
 	InboxLimited  bool
+	PerDevice     bool
+	DeviceName    *string
 }
 
 type OauthGrantInbox struct {
@@ -2466,6 +2468,8 @@ type OauthRequest struct {
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 	RedirectUriSent bool
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 }
 
 type OauthToken struct {
@@ -2477,6 +2481,7 @@ type OauthToken struct {
 	CreatedAt   time.Time
 	ExpiresAt   time.Time
 	UsedAt      *time.Time
+	SuccessorID *uuid.UUID
 }
 
 type OperatorNotice struct {

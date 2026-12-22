@@ -105,19 +105,27 @@ func utcDay(t time.Time) time.Time {
 	return time.Date(t.Year(), t.Month(), t.Day(), 0, 0, 0, 0, time.UTC)
 }
 
-// docsChannel finds a chat channel by its public key for the session-less page endpoints and
-// checks the browser's origin against it.
-func (s *Server) docsChannel(ctx context.Context, key string, perChannel *budget) (store.FindChatChannelByKeyRow, error) {
+func (s *Server) keyChannel(ctx context.Context, key string) (store.FindChatChannelByKeyRow, error) {
 	key = strings.TrimSpace(key)
 	if key == "" || len(key) > 200 {
 		return store.FindChatChannelByKeyRow{}, errUnknownChannelKey
 	}
 	ch, err := s.st.FindChatChannelByKey(ctx, key)
-	if store.IsNotFound(err) || (err == nil && ch.Kind != string(oas.ChannelKindChat)) {
+	if store.IsNotFound(err) {
 		return ch, errUnknownChannelKey
 	}
+	return ch, err
+}
+
+// docsChannel finds a chat channel by its public key for the session-less page endpoints and
+// checks the browser's origin against it.
+func (s *Server) docsChannel(ctx context.Context, key string, perChannel *budget) (store.FindChatChannelByKeyRow, error) {
+	ch, err := s.keyChannel(ctx, key)
 	if err != nil {
 		return ch, err
+	}
+	if ch.Kind != string(oas.ChannelKindChat) {
+		return ch, errUnknownChannelKey
 	}
 	if perChannel != nil {
 		if err := s.rateLimit(ctx, sharedChecks(s.clientIP(requestFrom(ctx)), "page-rating:channel:"+ch.ChannelID.String(), *perChannel)...); err != nil {

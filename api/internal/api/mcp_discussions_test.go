@@ -123,7 +123,7 @@ func TestMCPDiscussionReplyAndAnswer(t *testing.T) {
 	agent := h.client()
 	agent.bearer = h.oauthToken(ct.agent, ct.ws, "Raycast", testOrigin, scopes)
 	nested := agent.expect(http.StatusCreated, "POST", "/v1/discussions/"+id+"/posts", map[string]any{"body": "Thanks!", "parent_post_id": answerID})
-	if a := nested.body["author"].(map[string]any); a["via"] != "Raycast" || a["member_id"] != ct.agentID {
+	if a := nested.body["author"].(map[string]any); a["via"] != nil || a["member_id"] != ct.agentID {
 		t.Fatalf("a member app's post author: %s", nested.raw)
 	}
 	posts := ct.owner.expect(http.StatusOK, "GET", "/v1/discussions/"+id, nil).body["posts"].([]any)

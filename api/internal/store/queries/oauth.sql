@@ -14,11 +14,12 @@ RETURNING *;
 SELECT * FROM oauth_clients WHERE client_id = $1;
 
 -- name: CreateOAuthRequest :exec
-INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, created_at, expires_at)
-VALUES (@id, @client_id, @redirect_uri, @redirect_uri_sent, sqlc.narg(state), @code_challenge, sqlc.narg(scopes), @resource, @created_at, @expires_at);
+INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, device_name, workspace_hint, created_at, expires_at)
+VALUES (@id, @client_id, @redirect_uri, @redirect_uri_sent, sqlc.narg(state), @code_challenge, sqlc.narg(scopes), @resource, sqlc.narg(device_name),
+        sqlc.narg(workspace_hint), @created_at, @expires_at);
 
 -- name: GetOAuthRequest :one
-SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.created_at, r.expires_at,
+SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.device_name, r.workspace_hint, r.created_at, r.expires_at,
        c.id AS client_ref, c.client_id AS client_key, c.name AS client_name, c.client_uri
 FROM oauth_requests r JOIN oauth_clients c ON c.id = r.client_id
 WHERE r.id = @id AND r.expires_at > @now::timestamptz;
@@ -29,10 +30,45 @@ DELETE FROM oauth_requests WHERE id = $1;
 -- name: UpsertOAuthGrant :one
 INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only, inbox_limited)
 VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id), @drafts_only, @inbox_limited)
-ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
+ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL AND NOT per_device
 DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
     drafts_only = EXCLUDED.drafts_only, inbox_limited = EXCLUDED.inbox_limited
 RETURNING *;
+
+-- name: LockDeviceGrants :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_device_grants:' || sqlc.arg(member_id)::uuid::text, 0));
+
+-- name: CreateDeviceGrant :one
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, per_device, device_name)
+VALUES (@workspace_id, @id, @member_id, @client_id, @scopes, @resource, @created_at, sqlc.narg(sso_settings_id), true, @device_name::text)
+RETURNING *;
+
+-- name: ListDeviceGrantsPast :many
+-- The live device grants of a member other than keep, past the first most recently used ones.
+SELECT g.id, g.device_name, cl.name AS client_name
+FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
+WHERE g.workspace_id = @workspace_id AND g.member_id = @member_id AND g.per_device AND g.revoked_at IS NULL AND g.id <> @keep
+ORDER BY COALESCE(g.last_used_at, g.created_at) DESC, g.created_at DESC, g.id DESC
+OFFSET @first::int;
+
+-- name: ListPersonGrants :many
+-- Every live grant of a person across workspaces, or in one workspace, most recently used first.
+SELECT g.workspace_id, g.id, g.member_id, g.per_device, g.device_name, g.created_at, g.last_used_at,
+       cl.client_id AS client_key, cl.name AS client_name, w.name AS workspace_name
+FROM members m
+JOIN oauth_grants g ON g.workspace_id = m.workspace_id AND g.member_id = m.id AND g.revoked_at IS NULL
+JOIN oauth_clients cl ON cl.id = g.client_id
+JOIN workspaces w ON w.id = m.workspace_id AND w.deleted_at IS NULL
+WHERE m.person_id = @person_id AND (sqlc.narg(workspace_id)::uuid IS NULL OR m.workspace_id = sqlc.narg(workspace_id)::uuid)
+ORDER BY COALESCE(g.last_used_at, g.created_at) DESC, g.created_at DESC, g.id DESC;
+
+-- name: RevokeDeadDeviceGrants :execrows
+-- Device grants nobody can refresh any more; before spares a sign-in whose code is not exchanged yet.
+UPDATE oauth_grants g SET revoked_at = @now::timestamptz
+WHERE g.workspace_id = @workspace_id AND g.per_device AND g.revoked_at IS NULL AND g.created_at < @before::timestamptz
+  AND NOT EXISTS (
+      SELECT 1 FROM oauth_tokens t
+      WHERE t.workspace_id = g.workspace_id AND t.grant_id = g.id AND t.kind = 'refresh' AND t.expires_at > @now::timestamptz);
 
 -- name: ClearOAuthGrantInboxes :exec
 DELETE FROM oauth_grant_inboxes WHERE workspace_id = @workspace_id AND grant_id = @grant_id;
@@ -64,7 +100,7 @@ VALUES (@workspace_id, @id, @grant_id, @code_hash, @redirect_uri, @redirect_uri_
 
 -- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -78,8 +114,15 @@ UPDATE oauth_codes SET used_at = @now::timestamptz WHERE workspace_id = @workspa
 INSERT INTO oauth_tokens (workspace_id, id, grant_id, kind, token_hash, created_at, expires_at)
 VALUES (@workspace_id, @id, @grant_id, @kind, @token_hash, @created_at, @expires_at);
 
+-- name: LockOAuthRefreshGrant :exec
+-- Taken before the token, the order a revocation locks in.
+SELECT g.id FROM oauth_grants g
+WHERE (g.workspace_id, g.id) IN (SELECT t.workspace_id, t.grant_id FROM oauth_tokens t WHERE t.token_hash = $1 AND t.kind = 'refresh')
+  AND g.revoked_at IS NULL
+FOR NO KEY UPDATE OF g;
+
 -- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -88,6 +131,16 @@ FOR UPDATE OF t;
 
 -- name: MarkOAuthTokenUsed :exec
 UPDATE oauth_tokens SET used_at = @now::timestamptz WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: SetOAuthTokenSuccessor :exec
+UPDATE oauth_tokens SET successor_id = @successor_id::uuid WHERE workspace_id = @workspace_id AND id = @id;
+
+-- name: DeleteUnusedTokenPair :execrows
+-- An unused refresh token and the access token issued with it, in the same instant.
+DELETE FROM oauth_tokens t USING oauth_tokens s
+WHERE s.workspace_id = @workspace_id AND s.id = @refresh_id AND s.used_at IS NULL
+  AND t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id
+  AND (t.id = s.id OR (t.kind = 'access' AND t.created_at = s.created_at));
 
 -- name: GetOAuthTokenByHash :one
 SELECT t.workspace_id, t.id, t.grant_id, t.kind, cl.client_id AS client_key
@@ -127,7 +180,7 @@ UPDATE oauth_grants SET last_used_at = @now::timestamptz,
 WHERE workspace_id = @workspace_id AND id = @id;
 
 -- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.device_name, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = @workspace_id AND g.revoked_at IS NULL
@@ -148,7 +201,7 @@ DELETE FROM oauth_requests WHERE expires_at < @before::timestamptz;
 
 -- name: DeleteUnusedOAuthClients :execrows
 DELETE FROM oauth_clients c
-WHERE c.created_at < @before::timestamptz
+WHERE c.created_at < @before::timestamptz AND c.kind <> 'builtin'
   AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM oauth_requests r WHERE r.client_id = c.id);
 

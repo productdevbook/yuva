@@ -61,6 +61,12 @@ await yuva.connect();
 const { conversation } = await yuva.startConversation({ body: "Hello" });
 ```
 
+Für ein Badge antwortet `GET /client/v1/unread` mit der Sitzung des Kontakts `{"conversations": 2}`: wie viele
+seiner Unterhaltungen in diesem Posteingang, Feedback eingeschlossen, eine ungelesene Antwort haben. Mehrere
+Antworten in einer Unterhaltung zählen einmal. Fragen Sie erneut, nachdem Sie eine Unterhaltung als gelesen
+markiert haben, wenn der Stream `message.created`, `conversation.created` oder `conversation.removed` sendet, und
+nach einer neuen Verbindung. Der Frame `read` des Streams sagt, was Ihr Team gelesen hat, und ändert die Zahl nicht.
+
 Eine Unterhaltung, die ein Mitglied gelöscht hat, verschwindet aus `/client/v1`, und der Realtime-Stream sendet
 einen `conversation.removed`-Frame (`data: { id }`): Entfernen Sie sie aus Ihrer Liste und schließen Sie sie,
 wenn sie offen ist. Eine Nachricht an diese ID startet eine neue Unterhaltung; die `conversation_id` der
@@ -274,9 +280,7 @@ Entwürfe. Ändern kann sie nur ein im Panel angemeldeter Inhaber oder Admin (`b
 
 Die Einstellung gilt für jeden Assistenten, nicht nur für Schlüssel: Das Token einer verbundenen App (eines
 [OAuth](mcp.md#oauth)-Clients) liefert als Entwurf, solange sie aus ist, egal für welche Ressource das Token
-ausgestellt wurde. Nur die eigenen Mitglieds-Apps des Servers senden als das Mitglied, was auch immer sie
-sagt; der Operator listet sie in [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server), und die Liste ist
-standardmäßig leer.
+ausgestellt wurde. Nur [Mitglieds-Apps](#mitglieds-apps) senden als das Mitglied, was auch immer sie sagt.
 
 [Automatisierungsregeln](automation.md) antworten Kunden mit einer Textvorlage. Eine Textvorlage hat `saved_by`: wer
 ihren Text zuletzt gesetzt hat. Solange **Bots may send** aus ist, sendet eine Regel sie nur, wenn ein Inhaber oder
@@ -661,18 +665,43 @@ Ein Aufruf ohne den nötigen Scope antwortet mit `403 insufficient_scope`.
 | `redirect_uri` | Trug die Autorisierungsanfrage eine mit, muss die Token-Anfrage sie exakt wiederholen, sonst `400 invalid_grant`. |
 | Präsenz | Ein Mitglied zählt (für die automatische Zuweisung und die Präsenz) nur über die eigene Sitzung oder eine Mitglieds-App als online, nie über einen API-Schlüssel oder einen Assistenten. |
 
+### Mitglieds-Apps
+
+Eine Mitglieds-App meldet sich als Mitglied an und handelt als dieses: mit seiner Rolle und seinen Posteingängen,
+und nichts, was sie schreibt, trägt `via`. Yuvas eigene iOS- und Android-Apps sind auf jedem Server ohne
+Einrichtung Mitglieds-Apps; [`YUVA_MEMBER_APPS=off`](configuration.md#server) weist sie ab. Weitere kann der
+Operator in [`YUVA_OAUTH_FIRST_PARTY_CLIENTS`](configuration.md#server) listen.
+
+| Regel | Detail |
+|---|---|
+| Können sich die Apps anmelden? | `GET /v1/version` enthält `member_apps` (`api`, die Vertragsversion, und `push`), solange die Apps an sind und das Panel ausgeliefert wird. |
+| Eingebaute Clients | `yuva_client_ios` und `yuva_client_android`, Weiterleitung `yuva://oauth/callback`. Was auch immer `scope` anfordert, sie bekommen `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`, `notes:write`, `contacts:read`, `contacts:write` und `inboxes:read`. Ein gelisteter Client behält die bei der Zustimmung gewählten Scopes. |
+| `GET /oauth/authorize` | Nimmt auch `device_name` (1 bis 100 Zeichen, auf der Zustimmungsseite gezeigt) und `workspace_id` (dort vorausgewählt; ignoriert, wenn die Person kein Mitglied ist). |
+| Keine Grenzen | Eine Zustimmung mit `drafts_only` oder `inbox_ids` wird mit `400 validation_failed` abgelehnt. |
+| Token-Antwort | Enthält auch `workspace_id` und `member_id`: die Mitgliedschaft in `GET /v1/me`, als die das Token handelt. Ein Token gilt nur in diesem Workspace; ein anderer in `Yuva-Workspace` ergibt `403 workspace_mismatch`. |
+| Mehr als ein Schlüssel | Die angemeldete Person (`GET` und `PATCH /v1/me`, Avatare, Workspace-Logos), gelesen und ungelesen, Anheften, Stern, Tippanzeige, Versand planen, verschieben und abbrechen (`send_at`), Erwähnungen, der Benachrichtigungs-Feed, Benachrichtigungseinstellungen und Signaturen das Auflisten der eigenen Adressen sowie die [angemeldeten Apps](#anmeldesitzungen) der Person. Was Unterhaltungen zeigt, braucht `conversations:read`. |
+| Nie | Mitglieder, Einladungen, API-Schlüssel, Single Sign-on, Passkeys, Sitzungen, andere verbundene Apps und das Löschen des Kontos oder Workspace: `403 member_session_required`. |
+| Single Sign-on | Eine aus einer Single-Sign-on-Sitzung freigegebene App sieht in `GET /v1/me` nur diesen Workspace und kann nichts ändern, was der Person überall gehört (`403 sso_session_scope`). |
+| Eine Freigabe je Gerät | Jede Anmeldung ist eine eigene Freigabe mit dem Namen aus `device_name`: Wird eine widerrufen, bleiben die anderen Geräte des Mitglieds angemeldet. Ein Mitglied hat höchstens 20 je Workspace; die nächste meldet das am längsten nicht benutzte Gerät ab. Über jede neue wird die Person per E-Mail informiert. |
+| Refresh-Tokens | 90 Tage gültig, mit jeder Erneuerung verlängert (30 Tage bei anderen Clients). Ging die Antwort verloren, darf dasselbe Refresh-Token innerhalb von 60 Sekunden noch einmal gesendet werden, solange sein Nachfolger unbenutzt ist: Die App bekommt ein neues Paar, das verlorene gilt nicht mehr. Jede spätere Wiederverwendung ergibt `400 invalid_grant` und meldet das Gerät ab. |
+| `Idempotency-Key` | Gehört dem Mitglied, nicht der Freigabe: Ein erneuter Versuch nach einer neuen Anmeldung sendet nicht zweimal. |
+
 ### Anmeldesitzungen
 
 Ein Mitglied sieht und beendet seine eigenen Sitzungen; dafür ist eine Mitgliedssitzung nötig (Schlüssel und
-verbundene Apps bekommen `403 member_session_required`).
+verbundene Apps bekommen `403 member_session_required`). Die Aufrufe unter `/v1/me/apps` nehmen auch das Token
+einer Mitglieds-App an.
 
 | Aufruf | Bewirkt |
 |---|---|
 | `GET /v1/me/sessions` | `{"items": [...]}`, zuletzt gesehene zuerst. Jede hat `id`, `method` (`code`, `passkey` oder `sso`), `current`, `device` (etwa `Firefox on Linux`, fehlt, wenn unbekannt), `user_agent`, `created_at`, `last_seen_at` (höchstens einmal pro Minute aktualisiert) und `expires_at`. |
-| `DELETE /v1/me/sessions` | Beendet alle anderen Sitzungen der Person samt Push-Abonnements und Reader-Tokens und antwortet `{"revoked": n}`. Ihre Live-Updates schließen sich innerhalb einer Minute. |
+| `DELETE /v1/me/sessions` | Beendet alle anderen Sitzungen der Person samt Push-Abonnements und Reader-Tokens, meldet ihre Mitglieds-Apps in jedem Workspace ab und antwortet `{"revoked": n, "apps_revoked": n}`. Live-Updates schließen sich innerhalb einer Minute. |
+| `GET /v1/me/apps` | `{"items": [...]}`: die angemeldeten Mitglieds-Apps der Person in jedem Workspace, zuletzt benutzte zuerst. Jede hat `id`, `client_name`, `device_name`, `workspace_id`, `workspace_name`, `created_at`, `last_used_at` (fehlt vor der ersten Anfrage) und `current`. |
+| `DELETE /v1/me/apps/{grantId}` | Meldet eine App ab: `204`, oder `404 not_found`, wenn sie nicht der Person gehört oder schon abgemeldet ist. |
 
-Das Entfernen eines Passkeys (`DELETE /v1/me/passkeys/{passkeyId}`) beendet auch die anderen Sitzungen. Eine Sitzung
-über Single Sign-on listet nur sich selbst und kann die anderen nicht beenden (`403 sso_session_scope`).
+Das Entfernen eines Passkeys (`DELETE /v1/me/passkeys/{passkeyId}`) beendet auch die anderen Sitzungen und
+meldet die Apps ab. Eine Sitzung über Single Sign-on listet nur sich selbst und die Apps ihres Workspace und kann
+die anderen Sitzungen nicht beenden (`403 sso_session_scope`).
 
 ### Schlüssel
 

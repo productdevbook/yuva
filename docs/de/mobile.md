@@ -208,6 +208,17 @@ auch per E-Mail. Die Karte zeigt danach, ob der Link gesendet, nicht zustellbar 
 Nutzer die Adresse ändern oder den Link erneut senden. Nutzer mit Identitätstoken werden nie gefragt: Geben Sie
 deren `email` im [Token](identity.md) mit.
 
+Das Fragen ist für jeden App-Kanal eingeschaltet. Zum Ausschalten setzen Sie `ask_email_offline` am Kanal auf
+false, über die API oder das [MCP-Werkzeug](mcp.md) `update_app_channel`:
+
+```sh
+curl -X PATCH https://support.example.com/v1/channels/$CHANNEL_ID \
+  -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"app": {"ask_email_offline": false}}'
+```
+
+Der Schlüssel braucht den Scope `inboxes:manage`. Solange es aus ist, schlägt `setContactEmail` mit `403` fehl.
+
 `YuvaConversationsView` zeigt über den Unterhaltungen eine Zeile „Hilfecenter“, wenn der Posteingang ein
 veröffentlichtes [Hilfecenter](help-center.md) hat und kein `section` gesetzt ist. Nutzer suchen und lesen Artikel
 in der Sprache ihres Geräts, oder in der des Centers, wenn es diese nicht anbietet, und geben an, ob ein Artikel

@@ -230,7 +230,7 @@ func TestMCPAppChannelTools(t *testing.T) {
 	if errText != "" {
 		t.Fatal(errText)
 	}
-	if ch["kind"] != "app" || !strings.HasPrefix(ch["public_key"].(string), "yuva_pk_") || fmt.Sprint(ch["platforms"]) != "[ios]" || ch["allow_anonymous"] != true {
+	if ch["kind"] != "app" || !strings.HasPrefix(ch["public_key"].(string), "yuva_pk_") || fmt.Sprint(ch["platforms"]) != "[ios]" || ch["allow_anonymous"] != true || ch["ask_email_offline"] != true {
 		t.Fatalf("create_app_channel: %v", ch)
 	}
 	id := ch["id"].(string)
@@ -245,6 +245,16 @@ func TestMCPAppChannelTools(t *testing.T) {
 	api := tm.owner.expect(http.StatusOK, "GET", "/v1/channels/"+id, nil).body["app"].(map[string]any)
 	if fmt.Sprint(api["platforms"]) != "[ios android]" || api["allow_anonymous"] != true {
 		t.Fatalf("channel in /v1: %v", api)
+	}
+	for _, args := range []map[string]any{{"ask_email_offline": false}, {"name": "Phones"}} {
+		args["channel_id"] = id
+		if up, errText = callTool(t, cs, "update_app_channel", args); errText != "" || up["ask_email_offline"] != false {
+			t.Fatalf("update_app_channel %v: %v %s", args, up, errText)
+		}
+	}
+	silent, errText := callTool(t, cs, "create_app_channel", map[string]any{"inbox_id": tm.inbox, "name": "Silent", "ask_email_offline": false})
+	if errText != "" || silent["ask_email_offline"] != false {
+		t.Fatalf("create_app_channel without asking: %v %s", silent, errText)
 	}
 
 	chat := tm.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+tm.inbox+"/channels", map[string]any{

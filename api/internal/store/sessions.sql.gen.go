@@ -186,6 +186,22 @@ func (q *Queries) RevokeSessionsOutsideSso(ctx context.Context, arg RevokeSessio
 	return result.RowsAffected(), nil
 }
 
+const sessionExists = `-- name: SessionExists :one
+SELECT EXISTS (SELECT 1 FROM sessions WHERE id = $1 AND person_id = $2)
+`
+
+type SessionExistsParams struct {
+	ID       uuid.UUID
+	PersonID uuid.UUID
+}
+
+func (q *Queries) SessionExists(ctx context.Context, arg SessionExistsParams) (bool, error) {
+	row := q.db.QueryRow(ctx, sessionExists, arg.ID, arg.PersonID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
+}
+
 const touchSession = `-- name: TouchSession :exec
 UPDATE sessions SET last_seen_at = $1::timestamptz
 WHERE id = $2 AND last_seen_at < $3::timestamptz

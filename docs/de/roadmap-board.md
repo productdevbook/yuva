@@ -184,6 +184,22 @@ Für Ihre eigene Oberfläche nutzen die [shadcn-Komponenten](https://useyuva.com
 `yuva-roadmap`, `yuva-idea` und `yuva-idea-suggest` den Endpunkt `GET /client/v1/channels/{channel_key}/roadmap`
 und die Diskussions-Endpunkte mit `kind=idea` des [Headless-Clients](headless.md).
 
+## In Ihrer App
+
+Der öffentliche Schlüssel eines [App-Kanals](mobile.md) liest das öffentliche Board seines Posteingangs, ohne Sitzung
+und ohne `Origin`-Header:
+
+| Anfrage | Antwort |
+|---|---|
+| `GET /client/v1/channels/{channel_key}/roadmap` | Das Board mit der Zahl seiner Ideen je Phase |
+| `GET /client/v1/channels/{channel_key}/discussions?kind=idea` | Ideen; `stage`, `q`, `sort` (`top`, `new`), `cursor` und `limit` grenzen sie ein und blättern |
+| `GET /client/v1/channels/{channel_key}/discussions/{discussionId}` | Eine Idee mit ihren Antworten |
+
+Senden Sie die Kontaktsitzung desselben Kanals als `Authorization: Bearer`, dann sind `mine`, `voted` und
+`following` ausgefüllt, und die eigenen Ideen und Antworten der Person, die auf Freigabe warten, sind enthalten.
+Abstimmen, Vorschlagen und Antworten brauchen eine Sitzung mit [Identitäts-Token](identity.md); alle anderen erhalten
+`403 sign_in_required`. Ohne öffentliches Board lautet die Antwort `404 roadmap_off`.
+
 ## Aus einem Assistenten
 
 Mit [MCP](mcp.md#roadmap-aus-einem-assistenten) listet ein Assistent Ideen, verknüpft Feedback mit ihnen und

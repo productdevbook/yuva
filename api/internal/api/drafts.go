@@ -95,6 +95,9 @@ func (s *Server) UpdateMessage(ctx context.Context, req oas.UpdateMessageRequest
 		if sendAt, err = s.checkSendAt(p, *b.SendAt); err != nil {
 			return nil, err
 		}
+		if err := requireScope(p, oas.DraftsSend); err != nil {
+			return nil, err
+		}
 	}
 	var subject *string
 	if b.Subject != nil {
@@ -403,7 +406,7 @@ func seesDraftBcc(p principal, m oas.Message) bool {
 	if p.isKey() {
 		return m.Author.ApiKeyId != nil && *m.Author.ApiKeyId == p.keyID
 	}
-	return !p.isGrant()
+	return !p.isGrant() || p.memberApp()
 }
 
 func withRecipients(m oas.Message, p principal, to, cc, bcc []string) oas.Message {

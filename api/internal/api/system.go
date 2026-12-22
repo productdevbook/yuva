@@ -32,6 +32,9 @@ func (s *Server) GetVersion(context.Context, oas.GetVersionRequestObject) (oas.G
 	if s.auth.LocaleCookieDomain != "" {
 		out.LocaleCookieDomain = &s.auth.LocaleCookieDomain
 	}
+	if !s.auth.MemberAppsOff && !s.noPanel {
+		out.MemberApps = &oas.MemberAppsSupport{Api: memberAppsAPI}
+	}
 	if s.analytics != nil && !s.noWidget {
 		out.AnalyticsScripts = &oas.AnalyticsScripts{
 			Script:        widget.HashedPath(widget.AnalyticsScript),

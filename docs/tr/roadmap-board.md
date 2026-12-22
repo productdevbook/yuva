@@ -177,6 +177,22 @@ Kendi arayüzünüz için [shadcn bileşenleri](https://useyuva.com/shadcn) `use
 `yuva-idea` ve `yuva-idea-suggest`, [headless istemcinin](headless.md)
 `GET /client/v1/channels/{channel_key}/roadmap` uç noktasını ve `kind=idea` ile tartışma uç noktalarını kullanır.
 
+## Uygulamanızda
+
+Bir [uygulama kanalının](mobile.md) açık anahtarı, gelen kutusunun herkese açık panosunu oturum ve `Origin` başlığı
+olmadan okur:
+
+| İstek | Yanıt |
+|---|---|
+| `GET /client/v1/channels/{channel_key}/roadmap` | Pano ve aşama başına fikir sayıları |
+| `GET /client/v1/channels/{channel_key}/discussions?kind=idea` | Fikirler; `stage`, `q`, `sort` (`top`, `new`), `cursor` ve `limit` ile daraltılır ve sayfalanır |
+| `GET /client/v1/channels/{channel_key}/discussions/{discussionId}` | Yanıtlarıyla bir fikir |
+
+Aynı kanalın kişi oturumunu `Authorization: Bearer` olarak gönderirseniz `mine`, `voted` ve `following` doldurulur,
+kişinin onay bekleyen kendi fikirleri ve yanıtları da gelir. Oy vermek, öneri yazmak ve yanıtlamak için
+[kimlik token'ı](identity.md) ile başlatılmış bir oturum gerekir; diğerleri `403 sign_in_required` alır. Herkese
+açık bir pano yoksa yanıt `404 roadmap_off` olur.
+
 ## Bir asistandan
 
 [MCP](mcp.md#yol-haritasını-bir-asistanla-kullanın) ile bir asistan fikirleri listeler, geri bildirimleri onlara

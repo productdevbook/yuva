@@ -389,6 +389,7 @@ func (q *Queries) ListMemberships(ctx context.Context, personID uuid.UUID) ([]Li
 const listPersonMembers = `-- name: ListPersonMembers :many
 SELECT m.workspace_id, m.id FROM members m JOIN workspaces w ON w.id = m.workspace_id
 WHERE m.person_id = $1 AND w.deleted_at IS NULL
+ORDER BY m.workspace_id
 `
 
 type ListPersonMembersRow struct {

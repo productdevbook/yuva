@@ -223,7 +223,7 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `assign`, `set_status`, `snooze`, `add_labels`, `remove_labels`, `move_conversation`, `bulk_update` | `conversations:write` |
 | `merge_contacts` (sahipler, yöneticiler, gelen kutusu sınırı olmayan anahtarlar) | `contacts:write` |
 | `list_channels`, `get_install_snippet` (`html`, `react`, `nextjs`, `nuxt`, `vue`, `astro`, `shadcn`, `docs-` varyantlarıyla dokümantasyon siteleri ve `list_ids` alan `subscribe-html`, `subscribe-react`, `subscribe-nuxt` ve `subscribe-shadcn` ile abonelik formları için kod) | `inboxes:read` |
-| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (sahipler ve yöneticiler; sohbet kanalı araçları `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` ve `pre_chat` da alır) | `inboxes:manage` |
+| `create_inbox`, `create_chat_channel`, `update_chat_channel`, `create_app_channel`, `update_app_channel` (sahipler ve yöneticiler; sohbet kanalı araçları `greeting_translations`, `reply_preview`, `reply_sound`, `transcript` ve `pre_chat`, uygulama kanalı araçları `ask_email_offline` da alır) | `inboxes:manage` |
 | `list_proactive_messages` ([Proaktif mesajlar](widget.md#proaktif-mesajlar)) | `inboxes:read` |
 | `create_proactive_message`, `update_proactive_message`, `delete_proactive_message` (sahipler ve yöneticiler) | `inboxes:manage` |
 | `list_properties`, `analytics_overview`, `analytics_query` (`dataset: support` ve `insights` dahil), `analytics_realtime`, `analytics_support_report`, `list_goals`, `funnel_report`, `get_analytics_snippet`, `add_annotation` | `analytics:read` |

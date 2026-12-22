@@ -1,0 +1,4 @@
+{{template "heading" "Yeni bir cihaz giriş yaptı"}}
+<p style="margin:0 0 16px 0;">{{if .Device}}<strong>{{.Device}}</strong> cihazı{{else}}Bir cihaz{{end}}, {{.App}} ile <strong>{{.Workspace}}</strong> çalışma alanına Yuva hesabınızla (<strong>{{.Email}}</strong>) giriş yaptı. Çıkış yapılana kadar konuşmaları sizin adınıza okur ve yanıtlar.</p>
+<p style="margin:0 0 8px 0;">Bunu siz yapmadıysanız profilinizi açın, diğer cihazlardan çıkış yapın (uygulamalardan da çıkış yapılır) ve geçiş anahtarlarınıza bakın.</p>
+{{template "button" (button .URL "Cihazlarınızı açın")}}

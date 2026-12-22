@@ -11,17 +11,15 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
   sign-on) in a system browser sheet, one grant is one member of one workspace, and
   `/v1/realtime` counts a first-party token as presence.
 - **[Change]** M10 was "later, not scheduled". It is scheduled as M54.
-- **[Change]** A first-party `/v1` token may call a fixed list of member operations. Today every
-  token gets `403 member_session_required` outside `accessMemberOrKey`, so an app cannot read its
-  own profile, mark read, type, star, pin, open the activity feed or set notifications.
+- **[Exists]** A first-party `/v1` token may call a fixed list of member operations (#364).
   Credentials, members, invites, API keys, SSO, consent and workspace deletion stay session-only.
-- **[Change]** The two official apps are built-in clients, on by default. Today no client is
-  first-party until the operator sets `YUVA_OAUTH_FIRST_PARTY_CLIENTS`, and self-hosters must
+- **[Exists]** The two official apps are built-in clients, on by default (#364): self-hosters
   configure nothing.
-- **[Change]** First-party grants are per device. Today `(workspace, member, client)` is unique, so
-  a phone and a tablet share one grant: signing out on one, or one refresh race, signs out both.
-- **[Change]** A first-party app writes no `via`. Today every grant stamps the client name, so each
-  reply from a member's phone would read "via Yuva for iOS" as if an assistant had written it.
+- **[Exists]** First-party grants are per device (#365): signing out on a phone, or a refresh race there,
+  leaves the tablet signed in.
+- **[Exists]** A first-party app writes no `via` (#364), so a reply from a member's phone does not read
+  as if an assistant had written it. As built: the audit log and a subscription's consent proof still
+  name the app.
 - **[New]** Another workspace is added by authorizing again (the browser session makes it one tap).
   No endpoint trades one workspace's token for another's: a stolen token stays in one workspace.
 - **[New]** `yuva://oauth/callback`. PKCE stops another app that claims the scheme from using an
@@ -41,34 +39,41 @@ changes), **[Exists]** (read in the code, used as it is). Migrations are named b
 
 ### Built-in clients
 
-- **[New]** `yuva_client_ios` ("Yuva for iOS") and `yuva_client_android` ("Yuva for Android"),
+- **[Exists]** `yuva_client_ios` ("Yuva for iOS") and `yuva_client_android` ("Yuva for Android"),
   inserted by migration `member_app_clients` with `oauth_clients.kind = 'builtin'` and redirect
   `yuva://oauth/callback`. `oauthClient` accepts `builtin` like `registered`;
   `DeleteUnusedOAuthClients` skips it.
-- **[New]** `YUVA_MEMBER_APPS` (`on` default, `off`). Off: authorize with a built-in id answers
+- **[Exists]** `YUVA_MEMBER_APPS` (`on` default, `off`). Off: authorize with a built-in id answers
   `invalid_client: member apps are turned off on this server`, their tokens get
-  `403 member_apps_disabled` ("member apps are turned off on this server"), pushes stop.
+  `403 member_apps_disabled` ("member apps are turned off on this server"). As built: `/oauth/token`
+  answers the same `invalid_client` without spending the refresh token, and approving a request that was
+  pending is `403 member_apps_disabled`. **[New]** Pushes stop.
 - **[Exists]** Clients in `YUVA_OAUTH_FIRST_PARTY_CLIENTS` stay first-party and get the same rules,
   except that they keep the scopes chosen at consent.
 - **[Exists]** `YUVA_PANEL=false` cannot ask for consent (`temporarily_unavailable`).
 
 ### Authorize and consent
 
-- **[New]** `GET /oauth/authorize` takes `device_name` (1 to 100 characters, default the client name)
+- **[Exists]** `GET /oauth/authorize` takes `device_name` (1 to 100 characters, default the client name)
   and `workspace_id` (preselects; ignored if the person is not a member). Both are kept on
-  `oauth_requests` and returned by `GET /v1/oauth/requests/{id}`.
-- **[Change]** For a built-in client the server ignores `scope` and grants `memberAppScopes`:
-  `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`,
+  `oauth_requests` and returned by `GET /v1/oauth/requests/{id}`. As built: `workspace_id` is returned
+  only to a member of it, and a malformed value of either is `invalid_request` on the redirect.
+- **[Exists]** For a built-in client the server ignores `scope` (and the approval's `scopes`) and grants
+  `memberAppScopes`: `conversations:read`, `conversations:write`, `messages:write`, `messages:redact`, `drafts:send`,
   `notes:write`, `contacts:read`, `contacts:write`, `inboxes:read`. None is a manager
   scope, so a phone token never holds owner or admin configuration rights.
-- **[Change]** Approving a first-party request with `drafts_only` or `inbox_ids` answers
+- **[Exists]** Approving a first-party request with `drafts_only` or `inbox_ids` answers
   `400 validation_failed` "a member app signs in as you; it cannot be limited to inboxes or to
   drafts". The app acts with the member's role and inbox access, nothing more.
 
 ### Operations
 
 A first-party token (`resource` = public URL, not drafts-only, not inbox-limited) may call the
-operations in `operationScopes` under its scopes **[Exists]**, plus `memberAppOperations` **[New]**:
+operations in `operationScopes` under its scopes, plus `memberAppOperations` (both **[Exists]**, but for the
+device operations). As built: the conversation and activity operations need `conversations:read` and
+`UnscheduleMessage` needs `messages:write`, so a listed client cannot read past the scopes chosen at consent;
+the built-in clients hold both. `send_at` works as in a session, on `UpdateMessage` with `drafts:send` too,
+and the member's drafts show their `bcc`.
 
 - Person: `GetMe`, `UpdateMe`, `SetMyAvatar`, `DeleteMyAvatar`, `GetPersonAvatar`, `GetWorkspaceLogo`.
 - Conversations: `MarkConversationRead`, `MarkConversationUnread`, `Pin`/`UnpinConversation`,
@@ -78,53 +83,62 @@ operations in `operationScopes` under its scopes **[Exists]**, plus `memberAppOp
 - Settings: `GetNotificationSettings`, `UpdateNotificationSettings`, `SetInboxNotifications`,
   `DeleteInboxNotifications`, `ListMySignatures`, `SetMySignature`, `DeleteMySignature`,
   `ListMyAddresses`.
-- Devices: the `/v1/me/devices` and `/v1/me/apps` operations below.
+- Signed-in apps: `ListMyApps`, `RevokeMyApp` (#365).
+- **[New]** Devices: the `/v1/me/devices` operations below.
 
 The principal of such a token carries the person id and the grant's SSO settings, so the existing
 handlers and `ssoScope` apply unchanged; a grant made through single sign-on sees only its workspace
-in `GET /v1/me`. Anything else stays `403 member_session_required`. API keys, `/mcp`-only tokens and
-third-party grants get the same `403` on every operation above, as today. Owner, admin and agent
+in `GET /v1/me`. Anything else stays `403 member_session_required`. API keys and third-party grants get the
+same `403` on every operation above; a `/mcp`-only token gets `401 token_wrong_resource`, as everywhere on
+`/v1`. Owner, admin and agent
 differ only as they do in a session. Another workspace's ids stay `404`; another workspace in
 `Yuva-Workspace` stays `403 workspace_mismatch`. Idempotency keys of a first-party token are claimed
 as the member (`callerMember`), so a retry after signing in again does not send twice.
 
 ### Token, discovery, session life
 
-- **[New]** `OAuthTokenResponse` gains `workspace_id` and `member_id` (first-party only): without
+- **[Exists]** `OAuthTokenResponse` has `workspace_id` and `member_id` (first-party only): without
   them the app cannot tell which membership of `GET /v1/me` the token is for.
-- **[New]** `GET /v1/version` gains `member_apps: {api: 1, push: bool}`, omitted when the apps are
-  off or the panel is not served. An app refuses a server without it: "This server does not accept
+- **[Exists]** `GET /v1/version` has `member_apps: {api: 1, push: bool}` (`push` is false until native
+  push), omitted when the apps are off or the panel is not served. An app refuses a server without it: "This server does not accept
   the Yuva app. Ask its administrator to update Yuva or to turn member apps on."
-- **[Change]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
-  stays signed in. Others are unchanged.
-- **[Change]** First-party only: reusing a refresh token within 60 seconds of its use, while its
-  successor is unused, deletes the successor pair and issues a new one. Today any reuse revokes the
-  grant, so one lost response on a mobile network, or the notification extension refreshing beside
-  the app, signs the member out. Later reuse still revokes.
-- **[Change]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
-  `oauth_requests.device_name`, `workspace_hint`; `oauth_tokens.successor_id`; the unique index
+- **[Exists]** First-party refresh tokens live 90 days (rolling), not 30: an agent who is on leave
+  stays signed in. Others are unchanged (#365).
+- **[Exists]** First-party only: reusing a refresh token within 60 seconds of its use, while its
+  successor is unused, deletes the successor pair and issues a new one, so one lost response on a mobile
+  network, or the notification extension refreshing beside the app, does not sign the member out. Later
+  reuse still revokes (#365). As built: the window runs from the first use, however often it is repeated,
+  and a repeat with another `resource` is `invalid_target` and changes nothing.
+- **[Exists]** Migration `member_app_grants`: `oauth_grants.per_device`, `device_name`;
+  `oauth_tokens.successor_id` (`oauth_requests.device_name` and `workspace_hint` came with
+  `member_app_clients`); the unique index
   becomes `WHERE revoked_at IS NULL AND NOT per_device`. At most 20 live device grants per member
-  and workspace; the 21st revokes the least recently used.
-- **[Change]** The hourly retention job revokes a device grant with no unexpired refresh token and
-  deletes its devices, so Connected apps does not collect dead rows.
+  and workspace; the 21st revokes the least recently used (#365). As built: a listed client's grant from
+  before the migration stays shared until it is revoked, and counts in `GET /v1/me/apps`, not in the 20.
+- **[Exists]** The hourly retention job revokes a device grant with no unexpired refresh token, so
+  Connected apps does not collect dead rows (#365). As built: only grants older than an hour, so a sign-in
+  whose code is not exchanged yet survives; no audit entry. **[New]** It deletes the grant's devices.
 
 ### Lost phone
 
-Today "sign out other sessions" and removing a passkey leave OAuth grants alive.
+Built with #365.
 
-- **[New]** `GET /v1/me/apps` → `{items: [MemberApp]}`, `MemberApp {id, client_name, device_name,
+- **[Exists]** `GET /v1/me/apps` → `{items: [MemberApp]}`, `MemberApp {id, client_name, device_name,
   workspace_id, workspace_name, created_at, last_used_at?, current}`, first-party grants of the
   person in every workspace. `DELETE /v1/me/apps/{grantId}` → 204, `404 not_found` "no such
   connected app". Session or first-party token; an SSO session or grant sees and revokes only its
-  workspace.
-- **[Change]** `DELETE /v1/me/sessions` and `DELETE /v1/me/passkeys/{id}` also revoke the person's
+  workspace. As built: most recently used first, and a device grant stays listed (and is signed out with the
+  others) when the operator no longer lists its client.
+- **[Exists]** `DELETE /v1/me/sessions` and `DELETE /v1/me/passkeys/{id}` also revoke the person's
   first-party grants; the former answers `{revoked, apps_revoked}`.
-- **[New]** E-mail `member_app_connected` (en, tr, de; device, workspace, link to sessions) on each
-  new device grant.
+- **[Exists]** E-mail `member_app_connected` (en, tr, de; device, workspace, link to sessions) on each
+  new device grant. As built: sent at approval; the link is the profile page, which lists the sessions.
 - **[Exists]** Owners and admins see and revoke every grant in Connected apps; removing a member,
   deleting the account or the workspace removes grants by cascade.
-- **[Exists]** Audit `oauth_grant.created` and `oauth_grant.revoked`; **[New]** `details.device`, and
-  one revoked entry per workspace for person-level revocation.
+- **[Exists]** Audit `oauth_grant.created` and `oauth_grant.revoked`, `details.device`, and
+  one revoked entry per workspace for person-level revocation. As built: that entry names the most
+  recently used app, with `grants_revoked` and `devices` when there were several. `OAuthGrant` has
+  `device_name` for Connected apps.
 
 ## Native push
 
@@ -257,10 +271,10 @@ webhook: devices and grants are private to the person.
 
 ## Tests
 
-- `api/internal/api/member_app_test.go`: session, built-in token, listed first-party, third-party
+- **[Exists]** `api/internal/api/member_app_test.go`: session, built-in token, listed first-party, third-party
   `/v1`, `/mcp` token and API key against every operation class; SSO grant; other workspace; no
   `via`; idempotency across grants.
-- `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
+- **[Exists]** `member_app_grants_test.go`: two devices, grace window, revocation, sessions and passkey removal.
 - `member_devices_test.go`: register errors, preferences and quiet hours, no VAPID keys, redaction,
   lost access, a fake relay that decrypts.
 - `api/internal/pushrelay/relay_test.go`: keys, limits, blocking, fake APNs and FCM, no payload in logs.

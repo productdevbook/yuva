@@ -12556,6 +12556,10 @@ type AppChannel struct {
 	// AllowAnonymous Users without an identity token may write.
 	AllowAnonymous bool `json:"allow_anonymous"`
 
+	// AskEmailOffline The app asks users without an identity token for an e-mail address when nobody is
+	// available. While it is off, `PUT /client/v1/contact/email` answers `403 forbidden`.
+	AskEmailOffline bool `json:"ask_email_offline"`
+
 	// Platforms The platforms the app ships on, for the panel.
 	Platforms []AppPlatform `json:"platforms"`
 
@@ -12581,6 +12585,9 @@ type AppChannel struct {
 type AppChannelInput struct {
 	// AllowAnonymous Defaults to false.
 	AllowAnonymous *bool `json:"allow_anonymous,omitempty"`
+
+	// AskEmailOffline Defaults to true; absent on an update keeps the stored value.
+	AskEmailOffline *bool `json:"ask_email_offline,omitempty"`
 
 	// Platforms Defaults to both.
 	Platforms *[]AppPlatform `json:"platforms,omitempty"`
@@ -12871,7 +12878,11 @@ type Attributes map[string]interface{}
 //     since the person is not a member): `email`.
 //   - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 //     `api_key.revoked`: `name`, `prefix`.
-//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+//   - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+//     `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+//     member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+//     it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+//     there were several.
 //   - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 //     `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 //     `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -13054,7 +13065,11 @@ type AuditEntry struct {
 	//   since the person is not a member): `email`.
 	// - `api_key.created`: `name`, `prefix`, `scopes`, `inbox_count` when limited, `expires_at` when set.
 	//   `api_key.revoked`: `name`, `prefix`.
-	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`. `oauth_grant.revoked`: `client`.
+	// - `oauth_grant.created`: `client`, `scopes`, `drafts_only`, and `device` for a member app.
+	//   `oauth_grant.revoked`: `client`, and `device` for a member app. When a person signs all their
+	//   member apps out (`DELETE /v1/me/sessions`, removing a passkey) each workspace gets one entry:
+	//   it names the most recently used app, with `grants_revoked` (how many) and `devices` when
+	//   there were several.
 	// - `webhook.created`, `webhook.deleted`: `host` (never the URL), `events`.
 	//   `webhook.updated`: `fields` among `url`, `events`, `enabled` and `include_notes`, and `host`.
 	//   `webhook.disabled` (by `system`, after 24 hours of failures or a `410 Gone`): `host`, `reason`.
@@ -17367,6 +17382,12 @@ type ClientTypingEvent struct {
 // ClientTypingEventType defines model for ClientTypingEvent.Type.
 type ClientTypingEventType string
 
+// ClientUnread defines model for ClientUnread.
+type ClientUnread struct {
+	// Conversations The contact's conversations with `unread` set, conversations and feedback together.
+	Conversations int32 `json:"conversations"`
+}
+
 // ClientWhatsNew defines model for ClientWhatsNew.
 type ClientWhatsNew struct {
 	Changelog ClientChangelog       `json:"changelog"`
@@ -17452,7 +17473,7 @@ type ComposeMail struct {
 	Html    *string   `json:"html,omitempty"`
 	InboxId uuid.UUID `json:"inbox_id"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -20097,7 +20118,7 @@ type DraftPage struct {
 // DraftRecipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 // stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 // answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-// than the one that wrote the draft and for OAuth tokens.
+// than the one that wrote the draft and for OAuth tokens other than a member app's.
 type DraftRecipients struct {
 	Bcc []Email `json:"bcc"`
 	Cc  []Email `json:"cc"`
@@ -24800,6 +24821,39 @@ type MemberAddressVerify struct {
 	Code string `json:"code"`
 }
 
+// MemberApp A member app signed in on one device to one workspace.
+type MemberApp struct {
+	// ClientName The app, such as `Yuva for iOS`.
+	ClientName string    `json:"client_name"`
+	CreatedAt  time.Time `json:"created_at"`
+
+	// Current The app making this request.
+	Current bool `json:"current"`
+
+	// DeviceName The device the app named when it signed in; the app's name when it named none.
+	DeviceName string    `json:"device_name"`
+	Id         uuid.UUID `json:"id"`
+
+	// LastUsedAt Absent when the app has made no request yet.
+	LastUsedAt    *time.Time `json:"last_used_at,omitempty"`
+	WorkspaceId   uuid.UUID  `json:"workspace_id"`
+	WorkspaceName string     `json:"workspace_name"`
+}
+
+// MemberAppList defines model for MemberAppList.
+type MemberAppList struct {
+	Items []MemberApp `json:"items"`
+}
+
+// MemberAppsSupport What this server offers Yuva's own iOS and Android apps.
+type MemberAppsSupport struct {
+	// Api The version of the member app contract, 1.
+	Api int `json:"api"`
+
+	// Push Whether the server sends push notifications to the apps.
+	Push bool `json:"push"`
+}
+
 // MemberList defines model for MemberList.
 type MemberList struct {
 	Items []Member `json:"items"`
@@ -25025,7 +25079,7 @@ type Message struct {
 	// Recipients The To, Cc and Bcc a new mail draft (`POST /v1/conversations/mail` with `draft: true`) is
 	// stored with, changed with `PATCH /v1/messages/{id}`. Only on composed drafts, and only in
 	// answers to `/v1` requests: never in events or webhooks. `bcc` is empty for API keys other
-	// than the one that wrote the draft and for OAuth tokens.
+	// than the one that wrote the draft and for OAuth tokens other than a member app's.
 	Recipients *DraftRecipients `json:"recipients,omitempty"`
 
 	// RedactedAt When its content was removed (`POST /v1/messages/{id}/redact`); absent otherwise. A
@@ -25162,7 +25216,7 @@ type MessageCreate struct {
 	// see `createMessage`.
 	SavedFileIds *[]uuid.UUID `json:"saved_file_ids,omitempty"`
 
-	// SendAt Member sessions only: store as a draft and send it at this time, at least 1 minute and
+	// SendAt Member sessions and member apps only: store as a draft and send it at this time, at least 1 minute and
 	// at most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -25544,7 +25598,7 @@ type MessageSend struct {
 	// in the conversation's inbox answers `409 macro_inbox`.
 	MacroId *uuid.UUID `json:"macro_id,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft instead of sending it now, at least 1 minute
+	// SendAt Member sessions and member apps only: schedule the draft instead of sending it now, at least 1 minute
 	// and at most 366 days ahead (`400 invalid_send_at`); `to`, `cc`, `bcc` and `from_address` are
 	// kept for then. For a new mail draft `cc` and `bcc` replace its stored `recipients`.
 	SendAt *time.Time `json:"send_at,omitempty"`
@@ -25610,7 +25664,7 @@ type MessageUpdate struct {
 	// Html Sanitized before it is stored; `null` removes it.
 	Html nullable.Nullable[string] `json:"html,omitempty"`
 
-	// SendAt Member sessions only: schedule the draft or move its time, at least 1 minute and at
+	// SendAt Member sessions and member apps only: schedule the draft or move its time, at least 1 minute and at
 	// most 366 days ahead (`400 invalid_send_at`). See `sendMessage`.
 	SendAt *time.Time `json:"send_at,omitempty"`
 
@@ -27117,6 +27171,9 @@ type OAuthGrant struct {
 	Client    OAuthClient `json:"client"`
 	CreatedAt time.Time   `json:"created_at"`
 
+	// DeviceName The device of a member app's sign-in; each device has its own grant. Absent for other clients.
+	DeviceName *string `json:"device_name,omitempty"`
+
 	// DraftsOnly The client only writes drafts (`OAuthApproval.drafts_only`).
 	DraftsOnly bool      `json:"drafts_only"`
 	Id         uuid.UUID `json:"id"`
@@ -27156,10 +27213,15 @@ type OAuthRedirect struct {
 
 // OAuthRequest defines model for OAuthRequest.
 type OAuthRequest struct {
-	Client    OAuthClient `json:"client"`
-	ExpiresAt time.Time   `json:"expires_at"`
+	Client OAuthClient `json:"client"`
 
-	// FirstParty The client is one of the server's own member apps, which the operator lists; every other client is an assistant or integration.
+	// DeviceName The device named by the authorization request, or the client's name.
+	//
+	// Examples: Ayşe's iPhone
+	DeviceName string    `json:"device_name"`
+	ExpiresAt  time.Time `json:"expires_at"`
+
+	// FirstParty The client is a member app: one of Yuva's own apps (built in) or one the operator lists. It signs in as the person and takes neither `drafts_only` nor `inbox_ids`. Every other client is an assistant or integration.
 	FirstParty bool      `json:"first_party"`
 	Id         uuid.UUID `json:"id"`
 
@@ -27172,6 +27234,9 @@ type OAuthRequest struct {
 
 	// Resource `mcp` for a `<public URL>/mcp` token, `api` for a `<public URL>` token (`/v1`, `/v1/realtime` and `/mcp`), which only the server's own member apps may ask for.
 	Resource OAuthResource `json:"resource"`
+
+	// WorkspaceId The workspace to preselect, named by the authorization request; absent when it is none of `workspaces`.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 
 	// Workspaces The person's workspaces; for a session made through single sign-on only the workspace
 	// that made it.
@@ -27227,12 +27292,18 @@ type OAuthTokenResponse struct {
 	AccessToken string `json:"access_token"`
 	ExpiresIn   int    `json:"expires_in"`
 
-	// RefreshToken `yuva_rt_<secret>`, valid 30 days and once.
+	// MemberId The membership in `GET /v1/me` the tokens act as. Member apps only.
+	MemberId *uuid.UUID `json:"member_id,omitempty"`
+
+	// RefreshToken `yuva_rt_<secret>`, valid 30 days (90 for member apps) and once.
 	RefreshToken string `json:"refresh_token"`
 
 	// Scope The granted scopes, space-separated.
 	Scope     string                      `json:"scope"`
 	TokenType OAuthTokenResponseTokenType `json:"token_type"`
+
+	// WorkspaceId The grant's workspace. Member apps only.
+	WorkspaceId *uuid.UUID `json:"workspace_id,omitempty"`
 }
 
 // OAuthTokenResponseTokenType defines model for OAuthTokenResponse.TokenType.
@@ -28625,6 +28696,9 @@ type SessionList struct {
 
 // SessionsRevoked defines model for SessionsRevoked.
 type SessionsRevoked struct {
+	// AppsRevoked How many member apps were signed out, in every workspace.
+	AppsRevoked int `json:"apps_revoked"`
+
 	// Revoked How many sessions ended.
 	Revoked int `json:"revoked"`
 }
@@ -31132,6 +31206,9 @@ type Version struct {
 	// Examples: example.com
 	LocaleCookieDomain *string `json:"locale_cookie_domain,omitempty"`
 
+	// MemberApps Present only while Yuva's own apps can sign in, so not with `YUVA_MEMBER_APPS=off` or `YUVA_PANEL=off`.
+	MemberApps *MemberAppsSupport `json:"member_apps,omitempty"`
+
 	// Signup `invite`: only people with an invite (or an existing account) can sign in to the panel.
 	// `open`: anyone can sign in with an e-mailed code and create a workspace
 	// (`POST /v1/workspaces`). Set with `YUVA_SIGNUP`.
@@ -32116,6 +32193,9 @@ type DocsDays = int32
 
 // DocsSiteFilter Examples: https://docs.example.com
 type DocsSiteFilter = string
+
+// GrantId defines model for GrantId.
+type GrantId = uuid.UUID
 
 // HelpArticleId defines model for HelpArticleId.
 type HelpArticleId = uuid.UUID
@@ -43468,6 +43548,9 @@ type ServerInterface interface {
 	// SubscribeClient Subscribe the session contact
 	// (PUT /client/v1/subscriptions/{listId})
 	SubscribeClient(w http.ResponseWriter, r *http.Request, listId ListId, params SubscribeClientParams)
+	// GetClientUnread Count the contact's unread conversations
+	// (GET /client/v1/unread)
+	GetClientUnread(w http.ResponseWriter, r *http.Request)
 	// GetHealthz Liveness
 	// (GET /healthz)
 	GetHealthz(w http.ResponseWriter, r *http.Request)
@@ -44698,6 +44781,12 @@ type ServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(w http.ResponseWriter, r *http.Request, memberAddressId MemberAddressId, params VerifyMyAddressParams)
+	// ListMyApps List signed-in member apps
+	// (GET /v1/me/apps)
+	ListMyApps(w http.ResponseWriter, r *http.Request)
+	// RevokeMyApp Sign a member app out
+	// (DELETE /v1/me/apps/{grantId})
+	RevokeMyApp(w http.ResponseWriter, r *http.Request, grantId GrantId)
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	// (DELETE /v1/me/avatar)
 	DeleteMyAvatar(w http.ResponseWriter, r *http.Request)
@@ -47133,6 +47222,20 @@ func (siw *ServerInterfaceWrapper) SubscribeClient(w http.ResponseWriter, r *htt
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.SubscribeClient(w, r, listId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetClientUnread operation middleware
+func (siw *ServerInterfaceWrapper) GetClientUnread(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetClientUnread(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -72453,6 +72556,46 @@ func (siw *ServerInterfaceWrapper) VerifyMyAddress(w http.ResponseWriter, r *htt
 	handler.ServeHTTP(w, r)
 }
 
+// ListMyApps operation middleware
+func (siw *ServerInterfaceWrapper) ListMyApps(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListMyApps(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// RevokeMyApp operation middleware
+func (siw *ServerInterfaceWrapper) RevokeMyApp(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "grantId" -------------
+	var grantId GrantId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "grantId", r.PathValue("grantId"), &grantId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "grantId", Err: err})
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.RevokeMyApp(w, r, grantId)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // DeleteMyAvatar operation middleware
 func (siw *ServerInterfaceWrapper) DeleteMyAvatar(w http.ResponseWriter, r *http.Request) {
 
@@ -83661,6 +83804,8 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions", wrapper.DeleteOtherSessions)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/sessions", wrapper.ListSessions)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/sessions/{sessionId}", wrapper.DeleteSession)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/apps", wrapper.ListMyApps)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/me/apps/{grantId}", wrapper.RevokeMyApp)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/me/invites", wrapper.ListMyInvites)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/accept", wrapper.AcceptMyInvite)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/me/invites/{inviteId}/decline", wrapper.DeclineMyInvite)
@@ -84257,6 +84402,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/client/v1/subscriptions/{listId}", wrapper.SubscribeClient)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations", wrapper.ListClientConversations)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations", wrapper.CreateClientConversation)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/unread", wrapper.GetClientUnread)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations/{conversationId}", wrapper.GetClientConversation)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.ListClientMessages)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/client/v1/conversations/{conversationId}/messages", wrapper.CreateClientMessage)
@@ -92745,6 +92891,57 @@ func (response SubscribeClient409ApplicationProblemPlusJSONResponse) VisitSubscr
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnreadRequestObject struct {
+}
+
+type GetClientUnreadResponseObject interface {
+	VisitGetClientUnreadResponse(w http.ResponseWriter) error
+}
+
+type GetClientUnread200JSONResponse ClientUnread
+
+func (response GetClientUnread200JSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnread401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetClientUnread401ApplicationProblemPlusJSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetClientUnread403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetClientUnread403ApplicationProblemPlusJSONResponse) VisitGetClientUnreadResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -126152,6 +126349,117 @@ func (response VerifyMyAddress409ApplicationProblemPlusJSONResponse) VisitVerify
 	return err
 }
 
+type ListMyAppsRequestObject struct {
+}
+
+type ListMyAppsResponseObject interface {
+	VisitListMyAppsResponse(w http.ResponseWriter) error
+}
+
+type ListMyApps200JSONResponse MemberAppList
+
+func (response ListMyApps200JSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyApps401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListMyApps401ApplicationProblemPlusJSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListMyApps403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListMyApps403ApplicationProblemPlusJSONResponse) VisitListMyAppsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyAppRequestObject struct {
+	GrantId GrantId `json:"grantId"`
+}
+
+type RevokeMyAppResponseObject interface {
+	VisitRevokeMyAppResponse(w http.ResponseWriter) error
+}
+
+type RevokeMyApp204Response struct {
+}
+
+func (response RevokeMyApp204Response) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type RevokeMyApp401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response RevokeMyApp401ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyApp403ApplicationProblemPlusJSONResponse Problem
+
+func (response RevokeMyApp403ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type RevokeMyApp404ApplicationProblemPlusJSONResponse Problem
+
+func (response RevokeMyApp404ApplicationProblemPlusJSONResponse) VisitRevokeMyAppResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type DeleteMyAvatarRequestObject struct {
 }
 
@@ -141306,6 +141614,9 @@ type StrictServerInterface interface {
 	// SubscribeClient Subscribe the session contact
 	// (PUT /client/v1/subscriptions/{listId})
 	SubscribeClient(ctx context.Context, request SubscribeClientRequestObject) (SubscribeClientResponseObject, error)
+	// GetClientUnread Count the contact's unread conversations
+	// (GET /client/v1/unread)
+	GetClientUnread(ctx context.Context, request GetClientUnreadRequestObject) (GetClientUnreadResponseObject, error)
 	// GetHealthz Liveness
 	// (GET /healthz)
 	GetHealthz(ctx context.Context, request GetHealthzRequestObject) (GetHealthzResponseObject, error)
@@ -142536,6 +142847,12 @@ type StrictServerInterface interface {
 	// VerifyMyAddress Verify one of your addresses
 	// (POST /v1/me/addresses/{memberAddressId}/verify)
 	VerifyMyAddress(ctx context.Context, request VerifyMyAddressRequestObject) (VerifyMyAddressResponseObject, error)
+	// ListMyApps List signed-in member apps
+	// (GET /v1/me/apps)
+	ListMyApps(ctx context.Context, request ListMyAppsRequestObject) (ListMyAppsResponseObject, error)
+	// RevokeMyApp Sign a member app out
+	// (DELETE /v1/me/apps/{grantId})
+	RevokeMyApp(ctx context.Context, request RevokeMyAppRequestObject) (RevokeMyAppResponseObject, error)
 	// DeleteMyAvatar Remove the signed-in person's avatar
 	// (DELETE /v1/me/avatar)
 	DeleteMyAvatar(ctx context.Context, request DeleteMyAvatarRequestObject) (DeleteMyAvatarResponseObject, error)
@@ -144721,6 +145038,30 @@ func (sh *strictHandler) SubscribeClient(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(SubscribeClientResponseObject); ok {
 		if err := validResponse.VisitSubscribeClientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetClientUnread operation middleware
+func (sh *strictHandler) GetClientUnread(w http.ResponseWriter, r *http.Request) {
+	var request GetClientUnreadRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetClientUnread(ctx, request.(GetClientUnreadRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetClientUnread")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetClientUnreadResponseObject); ok {
+		if err := validResponse.VisitGetClientUnreadResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -156917,6 +157258,56 @@ func (sh *strictHandler) VerifyMyAddress(w http.ResponseWriter, r *http.Request,
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(VerifyMyAddressResponseObject); ok {
 		if err := validResponse.VisitVerifyMyAddressResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListMyApps operation middleware
+func (sh *strictHandler) ListMyApps(w http.ResponseWriter, r *http.Request) {
+	var request ListMyAppsRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListMyApps(ctx, request.(ListMyAppsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListMyApps")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListMyAppsResponseObject); ok {
+		if err := validResponse.VisitListMyAppsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// RevokeMyApp operation middleware
+func (sh *strictHandler) RevokeMyApp(w http.ResponseWriter, r *http.Request, grantId GrantId) {
+	var request RevokeMyAppRequestObject
+
+	request.GrantId = grantId
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.RevokeMyApp(ctx, request.(RevokeMyAppRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "RevokeMyApp")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(RevokeMyAppResponseObject); ok {
+		if err := validResponse.VisitRevokeMyAppResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

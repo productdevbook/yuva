@@ -1,0 +1,9 @@
+Ein Gerät hat sich mit Yuva for iOS bei Acme Support angemeldet
+
+Das Gerät „Hello, my invoice is wrong.“ hat sich mit Yuva for iOS beim Arbeitsbereich Acme Support angemeldet, mit Ihrem
+Yuva-Konto ayse@example.com. Es liest und beantwortet Unterhaltungen in Ihrem Namen, bis es abgemeldet wird.
+
+Wenn Sie das nicht waren, öffnen Sie Ihr Profil, melden Sie die anderen Geräte ab (damit auch die
+Apps) und prüfen Sie Ihre Passkeys.
+
+https://yuva.example.com/settings/profile?workspace=1

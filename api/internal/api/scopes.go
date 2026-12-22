@@ -547,6 +547,55 @@ var operationScopes = map[string][]oas.ApiKeyScope{
 	"UnlinkIdeaIssue":          {oas.IssuesWrite, oas.ConversationsRead},
 }
 
+// memberAppScopes are what a built-in client is granted, whatever it asks for: no manager scope, so a
+// phone's token never holds configuration rights.
+var memberAppScopes = []oas.ApiKeyScope{
+	oas.ConversationsRead, oas.ConversationsWrite, oas.MessagesWrite, oas.MessagesRedact, oas.DraftsSend, oas.NotesWrite,
+	oas.ContactsRead, oas.ContactsWrite, oas.InboxesRead,
+}
+
+// memberAppOperations are the member session operations a member app's token may call too, with the
+// scopes they need. Credentials, members, invites, single sign-on, consent and account or workspace
+// deletion are left out on purpose.
+var memberAppOperations = map[string][]oas.ApiKeyScope{
+	"GetMe":            nil,
+	"UpdateMe":         nil,
+	"SetMyAvatar":      nil,
+	"DeleteMyAvatar":   nil,
+	"GetPersonAvatar":  nil,
+	"GetWorkspaceLogo": nil,
+
+	"MarkConversationRead":   {oas.ConversationsRead},
+	"MarkConversationUnread": {oas.ConversationsRead},
+	"PinConversation":        {oas.ConversationsRead},
+	"UnpinConversation":      {oas.ConversationsRead},
+	"StarConversation":       {oas.ConversationsRead},
+	"UnstarConversation":     {oas.ConversationsRead},
+	"SetMemberTyping":        {oas.ConversationsRead},
+	"UnscheduleMessage":      {oas.MessagesWrite},
+
+	"ListMentions":     {oas.ConversationsRead},
+	"MarkMentionSeen":  {oas.ConversationsRead},
+	"MarkMentionsSeen": {oas.ConversationsRead},
+	"ListFeed":         {oas.ConversationsRead},
+	"MarkFeedRead":     {oas.ConversationsRead},
+	"SnoozeFeed":       {oas.ConversationsRead},
+	"MarkFeedDone":     {oas.ConversationsRead},
+	"GetFeedCounts":    {oas.ConversationsRead},
+
+	"GetNotificationSettings":    nil,
+	"UpdateNotificationSettings": nil,
+	"SetInboxNotifications":      nil,
+	"DeleteInboxNotifications":   nil,
+	"ListMySignatures":           nil,
+	"SetMySignature":             nil,
+	"DeleteMySignature":          nil,
+	"ListMyAddresses":            nil,
+
+	"ListMyApps":  nil,
+	"RevokeMyApp": nil,
+}
+
 func errInsufficientScope(scope oas.ApiKeyScope) *apiError {
 	e := problem(http.StatusForbidden, "insufficient_scope", "the API key or token lacks the scope "+string(scope))
 	e.Scope = string(scope)
@@ -560,9 +609,14 @@ func errInsufficientScope(scope oas.ApiKeyScope) *apiError {
 // conversations:write for any other change, BulkChangeHelpArticles (nil) help:publish to publish or
 // unpublish and help:write otherwise, BulkChangeChangelogEntries (nil) changelog:publish to publish
 // and changelog:write otherwise, all three checked once the body is read; the custom field reads
-// (nil) conversations:read or contacts:read.
+// (nil) conversations:read or contacts:read. An operation of member sessions is open to a member app
+// only, as memberAppOperations says.
 func keyMayCall(p principal, operationID string) error {
 	scopes, ok := operationScopes[operationID]
+	if operationAccess[operationID] != accessMemberOrKey {
+		scopes, ok = memberAppOperations[operationID]
+		ok = ok && p.memberApp()
+	}
 	if !ok {
 		return errMemberSessionRequired
 	}

@@ -66,6 +66,58 @@ func (q *Queries) CountOAuthGrantRequest(ctx context.Context, arg CountOAuthGran
 	return err
 }
 
+const createDeviceGrant = `-- name: CreateDeviceGrant :one
+INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, per_device, device_name)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true, $9::text)
+RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited, per_device, device_name
+`
+
+type CreateDeviceGrantParams struct {
+	WorkspaceID   uuid.UUID
+	ID            uuid.UUID
+	MemberID      uuid.UUID
+	ClientID      uuid.UUID
+	Scopes        []string
+	Resource      string
+	CreatedAt     time.Time
+	SsoSettingsID *uuid.UUID
+	DeviceName    string
+}
+
+func (q *Queries) CreateDeviceGrant(ctx context.Context, arg CreateDeviceGrantParams) (OauthGrant, error) {
+	row := q.db.QueryRow(ctx, createDeviceGrant,
+		arg.WorkspaceID,
+		arg.ID,
+		arg.MemberID,
+		arg.ClientID,
+		arg.Scopes,
+		arg.Resource,
+		arg.CreatedAt,
+		arg.SsoSettingsID,
+		arg.DeviceName,
+	)
+	var i OauthGrant
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ID,
+		&i.MemberID,
+		&i.ClientID,
+		&i.Scopes,
+		&i.Resource,
+		&i.CreatedAt,
+		&i.LastUsedAt,
+		&i.RequestMonth,
+		&i.RequestCount,
+		&i.RevokedAt,
+		&i.SsoSettingsID,
+		&i.DraftsOnly,
+		&i.InboxLimited,
+		&i.PerDevice,
+		&i.DeviceName,
+	)
+	return i, err
+}
+
 const createOAuthClient = `-- name: CreateOAuthClient :one
 INSERT INTO oauth_clients (id, client_id, kind, name, client_uri, redirect_uris, created_at, fetched_at)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
@@ -141,8 +193,9 @@ func (q *Queries) CreateOAuthCode(ctx context.Context, arg CreateOAuthCodeParams
 }
 
 const createOAuthRequest = `-- name: CreateOAuthRequest :exec
-INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, created_at, expires_at)
-VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+INSERT INTO oauth_requests (id, client_id, redirect_uri, redirect_uri_sent, state, code_challenge, scopes, resource, device_name, workspace_hint, created_at, expires_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9,
+        $10, $11, $12)
 `
 
 type CreateOAuthRequestParams struct {
@@ -154,6 +207,8 @@ type CreateOAuthRequestParams struct {
 	CodeChallenge   string
 	Scopes          []string
 	Resource        string
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 }
@@ -168,6 +223,8 @@ func (q *Queries) CreateOAuthRequest(ctx context.Context, arg CreateOAuthRequest
 		arg.CodeChallenge,
 		arg.Scopes,
 		arg.Resource,
+		arg.DeviceName,
+		arg.WorkspaceHint,
 		arg.CreatedAt,
 		arg.ExpiresAt,
 	)
@@ -304,13 +361,34 @@ func (q *Queries) DeleteOAuthToken(ctx context.Context, arg DeleteOAuthTokenPara
 
 const deleteUnusedOAuthClients = `-- name: DeleteUnusedOAuthClients :execrows
 DELETE FROM oauth_clients c
-WHERE c.created_at < $1::timestamptz
+WHERE c.created_at < $1::timestamptz AND c.kind <> 'builtin'
   AND NOT EXISTS (SELECT 1 FROM oauth_grants g WHERE g.client_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM oauth_requests r WHERE r.client_id = c.id)
 `
 
 func (q *Queries) DeleteUnusedOAuthClients(ctx context.Context, before time.Time) (int64, error) {
 	result, err := q.db.Exec(ctx, deleteUnusedOAuthClients, before)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const deleteUnusedTokenPair = `-- name: DeleteUnusedTokenPair :execrows
+DELETE FROM oauth_tokens t USING oauth_tokens s
+WHERE s.workspace_id = $1 AND s.id = $2 AND s.used_at IS NULL
+  AND t.workspace_id = s.workspace_id AND t.grant_id = s.grant_id
+  AND (t.id = s.id OR (t.kind = 'access' AND t.created_at = s.created_at))
+`
+
+type DeleteUnusedTokenPairParams struct {
+	WorkspaceID uuid.UUID
+	RefreshID   uuid.UUID
+}
+
+// An unused refresh token and the access token issued with it, in the same instant.
+func (q *Queries) DeleteUnusedTokenPair(ctx context.Context, arg DeleteUnusedTokenPairParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteUnusedTokenPair, arg.WorkspaceID, arg.RefreshID)
 	if err != nil {
 		return 0, err
 	}
@@ -393,7 +471,7 @@ func (q *Queries) GetOAuthClientByClientID(ctx context.Context, clientID string)
 }
 
 const getOAuthGrant = `-- name: GetOAuthGrant :one
-SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
+SELECT workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited, per_device, device_name FROM oauth_grants WHERE workspace_id = $1 AND id = $2 AND revoked_at IS NULL
 `
 
 type GetOAuthGrantParams struct {
@@ -419,6 +497,8 @@ func (q *Queries) GetOAuthGrant(ctx context.Context, arg GetOAuthGrantParams) (O
 		&i.SsoSettingsID,
 		&i.DraftsOnly,
 		&i.InboxLimited,
+		&i.PerDevice,
+		&i.DeviceName,
 	)
 	return i, err
 }
@@ -458,7 +538,7 @@ func (q *Queries) GetOAuthGrantClientName(ctx context.Context, arg GetOAuthGrant
 }
 
 const getOAuthRequest = `-- name: GetOAuthRequest :one
-SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.created_at, r.expires_at,
+SELECT r.id, r.redirect_uri, r.redirect_uri_sent, r.state, r.code_challenge, r.scopes, r.resource, r.device_name, r.workspace_hint, r.created_at, r.expires_at,
        c.id AS client_ref, c.client_id AS client_key, c.name AS client_name, c.client_uri
 FROM oauth_requests r JOIN oauth_clients c ON c.id = r.client_id
 WHERE r.id = $1 AND r.expires_at > $2::timestamptz
@@ -477,6 +557,8 @@ type GetOAuthRequestRow struct {
 	CodeChallenge   string
 	Scopes          []string
 	Resource        string
+	DeviceName      *string
+	WorkspaceHint   *uuid.UUID
 	CreatedAt       time.Time
 	ExpiresAt       time.Time
 	ClientRef       uuid.UUID
@@ -496,6 +578,8 @@ func (q *Queries) GetOAuthRequest(ctx context.Context, arg GetOAuthRequestParams
 		&i.CodeChallenge,
 		&i.Scopes,
 		&i.Resource,
+		&i.DeviceName,
+		&i.WorkspaceHint,
 		&i.CreatedAt,
 		&i.ExpiresAt,
 		&i.ClientRef,
@@ -533,6 +617,53 @@ func (q *Queries) GetOAuthTokenByHash(ctx context.Context, tokenHash []byte) (Ge
 		&i.ClientKey,
 	)
 	return i, err
+}
+
+const listDeviceGrantsPast = `-- name: ListDeviceGrantsPast :many
+SELECT g.id, g.device_name, cl.name AS client_name
+FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
+WHERE g.workspace_id = $1 AND g.member_id = $2 AND g.per_device AND g.revoked_at IS NULL AND g.id <> $3
+ORDER BY COALESCE(g.last_used_at, g.created_at) DESC, g.created_at DESC, g.id DESC
+OFFSET $4::int
+`
+
+type ListDeviceGrantsPastParams struct {
+	WorkspaceID uuid.UUID
+	MemberID    uuid.UUID
+	Keep        uuid.UUID
+	First       int32
+}
+
+type ListDeviceGrantsPastRow struct {
+	ID         uuid.UUID
+	DeviceName *string
+	ClientName string
+}
+
+// The live device grants of a member other than keep, past the first most recently used ones.
+func (q *Queries) ListDeviceGrantsPast(ctx context.Context, arg ListDeviceGrantsPastParams) ([]ListDeviceGrantsPastRow, error) {
+	rows, err := q.db.Query(ctx, listDeviceGrantsPast,
+		arg.WorkspaceID,
+		arg.MemberID,
+		arg.Keep,
+		arg.First,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListDeviceGrantsPastRow
+	for rows.Next() {
+		var i ListDeviceGrantsPastRow
+		if err := rows.Scan(&i.ID, &i.DeviceName, &i.ClientName); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listGrantableInboxes = `-- name: ListGrantableInboxes :many
@@ -616,7 +747,7 @@ func (q *Queries) ListOAuthGrantInboxes(ctx context.Context, arg ListOAuthGrantI
 }
 
 const listOAuthGrants = `-- name: ListOAuthGrants :many
-SELECT g.id, g.member_id, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
+SELECT g.id, g.member_id, g.device_name, g.scopes, g.resource, g.drafts_only, g.inbox_limited, g.created_at, g.last_used_at, g.request_month, g.request_count,
        cl.client_id AS client_key, cl.name AS client_name, cl.client_uri
 FROM oauth_grants g JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE g.workspace_id = $1 AND g.revoked_at IS NULL
@@ -632,6 +763,7 @@ type ListOAuthGrantsParams struct {
 type ListOAuthGrantsRow struct {
 	ID           uuid.UUID
 	MemberID     uuid.UUID
+	DeviceName   *string
 	Scopes       []string
 	Resource     string
 	DraftsOnly   bool
@@ -657,6 +789,7 @@ func (q *Queries) ListOAuthGrants(ctx context.Context, arg ListOAuthGrantsParams
 		if err := rows.Scan(
 			&i.ID,
 			&i.MemberID,
+			&i.DeviceName,
 			&i.Scopes,
 			&i.Resource,
 			&i.DraftsOnly,
@@ -679,9 +812,79 @@ func (q *Queries) ListOAuthGrants(ctx context.Context, arg ListOAuthGrantsParams
 	return items, nil
 }
 
+const listPersonGrants = `-- name: ListPersonGrants :many
+SELECT g.workspace_id, g.id, g.member_id, g.per_device, g.device_name, g.created_at, g.last_used_at,
+       cl.client_id AS client_key, cl.name AS client_name, w.name AS workspace_name
+FROM members m
+JOIN oauth_grants g ON g.workspace_id = m.workspace_id AND g.member_id = m.id AND g.revoked_at IS NULL
+JOIN oauth_clients cl ON cl.id = g.client_id
+JOIN workspaces w ON w.id = m.workspace_id AND w.deleted_at IS NULL
+WHERE m.person_id = $1 AND ($2::uuid IS NULL OR m.workspace_id = $2::uuid)
+ORDER BY COALESCE(g.last_used_at, g.created_at) DESC, g.created_at DESC, g.id DESC
+`
+
+type ListPersonGrantsParams struct {
+	PersonID    uuid.UUID
+	WorkspaceID *uuid.UUID
+}
+
+type ListPersonGrantsRow struct {
+	WorkspaceID   uuid.UUID
+	ID            uuid.UUID
+	MemberID      uuid.UUID
+	PerDevice     bool
+	DeviceName    *string
+	CreatedAt     time.Time
+	LastUsedAt    *time.Time
+	ClientKey     string
+	ClientName    string
+	WorkspaceName string
+}
+
+// Every live grant of a person across workspaces, or in one workspace, most recently used first.
+func (q *Queries) ListPersonGrants(ctx context.Context, arg ListPersonGrantsParams) ([]ListPersonGrantsRow, error) {
+	rows, err := q.db.Query(ctx, listPersonGrants, arg.PersonID, arg.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListPersonGrantsRow
+	for rows.Next() {
+		var i ListPersonGrantsRow
+		if err := rows.Scan(
+			&i.WorkspaceID,
+			&i.ID,
+			&i.MemberID,
+			&i.PerDevice,
+			&i.DeviceName,
+			&i.CreatedAt,
+			&i.LastUsedAt,
+			&i.ClientKey,
+			&i.ClientName,
+			&i.WorkspaceName,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const lockDeviceGrants = `-- name: LockDeviceGrants :exec
+SELECT pg_advisory_xact_lock(hashtextextended('yuva_device_grants:' || $1::uuid::text, 0))
+`
+
+func (q *Queries) LockDeviceGrants(ctx context.Context, memberID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, lockDeviceGrants, memberID)
+	return err
+}
+
 const lockOAuthCode = `-- name: LockOAuthCode :one
 SELECT oc.workspace_id, oc.id, oc.grant_id, oc.redirect_uri, oc.redirect_uri_sent, oc.code_challenge, oc.expires_at, oc.used_at,
-       g.scopes, g.resource, cl.client_id AS client_key
+       g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_codes oc
 JOIN oauth_grants g ON g.workspace_id = oc.workspace_id AND g.id = oc.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -700,6 +903,7 @@ type LockOAuthCodeRow struct {
 	UsedAt          *time.Time
 	Scopes          []string
 	Resource        string
+	MemberID        uuid.UUID
 	ClientKey       string
 }
 
@@ -717,13 +921,27 @@ func (q *Queries) LockOAuthCode(ctx context.Context, codeHash []byte) (LockOAuth
 		&i.UsedAt,
 		&i.Scopes,
 		&i.Resource,
+		&i.MemberID,
 		&i.ClientKey,
 	)
 	return i, err
 }
 
+const lockOAuthRefreshGrant = `-- name: LockOAuthRefreshGrant :exec
+SELECT g.id FROM oauth_grants g
+WHERE (g.workspace_id, g.id) IN (SELECT t.workspace_id, t.grant_id FROM oauth_tokens t WHERE t.token_hash = $1 AND t.kind = 'refresh')
+  AND g.revoked_at IS NULL
+FOR NO KEY UPDATE OF g
+`
+
+// Taken before the token, the order a revocation locks in.
+func (q *Queries) LockOAuthRefreshGrant(ctx context.Context, tokenHash []byte) error {
+	_, err := q.db.Exec(ctx, lockOAuthRefreshGrant, tokenHash)
+	return err
+}
+
 const lockOAuthRefreshToken = `-- name: LockOAuthRefreshToken :one
-SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, g.scopes, g.resource, cl.client_id AS client_key
+SELECT t.workspace_id, t.id, t.grant_id, t.expires_at, t.used_at, t.successor_id, g.scopes, g.resource, g.member_id, cl.client_id AS client_key
 FROM oauth_tokens t
 JOIN oauth_grants g ON g.workspace_id = t.workspace_id AND g.id = t.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -737,8 +955,10 @@ type LockOAuthRefreshTokenRow struct {
 	GrantID     uuid.UUID
 	ExpiresAt   time.Time
 	UsedAt      *time.Time
+	SuccessorID *uuid.UUID
 	Scopes      []string
 	Resource    string
+	MemberID    uuid.UUID
 	ClientKey   string
 }
 
@@ -751,8 +971,10 @@ func (q *Queries) LockOAuthRefreshToken(ctx context.Context, tokenHash []byte) (
 		&i.GrantID,
 		&i.ExpiresAt,
 		&i.UsedAt,
+		&i.SuccessorID,
 		&i.Scopes,
 		&i.Resource,
+		&i.MemberID,
 		&i.ClientKey,
 	)
 	return i, err
@@ -786,6 +1008,29 @@ type MarkOAuthTokenUsedParams struct {
 func (q *Queries) MarkOAuthTokenUsed(ctx context.Context, arg MarkOAuthTokenUsedParams) error {
 	_, err := q.db.Exec(ctx, markOAuthTokenUsed, arg.Now, arg.WorkspaceID, arg.ID)
 	return err
+}
+
+const revokeDeadDeviceGrants = `-- name: RevokeDeadDeviceGrants :execrows
+UPDATE oauth_grants g SET revoked_at = $1::timestamptz
+WHERE g.workspace_id = $2 AND g.per_device AND g.revoked_at IS NULL AND g.created_at < $3::timestamptz
+  AND NOT EXISTS (
+      SELECT 1 FROM oauth_tokens t
+      WHERE t.workspace_id = g.workspace_id AND t.grant_id = g.id AND t.kind = 'refresh' AND t.expires_at > $1::timestamptz)
+`
+
+type RevokeDeadDeviceGrantsParams struct {
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	Before      time.Time
+}
+
+// Device grants nobody can refresh any more; before spares a sign-in whose code is not exchanged yet.
+func (q *Queries) RevokeDeadDeviceGrants(ctx context.Context, arg RevokeDeadDeviceGrantsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, revokeDeadDeviceGrants, arg.Now, arg.WorkspaceID, arg.Before)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const revokeOAuthGrant = `-- name: RevokeOAuthGrant :execrows
@@ -847,13 +1092,28 @@ func (q *Queries) SaveMetadataClient(ctx context.Context, arg SaveMetadataClient
 	return i, err
 }
 
+const setOAuthTokenSuccessor = `-- name: SetOAuthTokenSuccessor :exec
+UPDATE oauth_tokens SET successor_id = $1::uuid WHERE workspace_id = $2 AND id = $3
+`
+
+type SetOAuthTokenSuccessorParams struct {
+	SuccessorID uuid.UUID
+	WorkspaceID uuid.UUID
+	ID          uuid.UUID
+}
+
+func (q *Queries) SetOAuthTokenSuccessor(ctx context.Context, arg SetOAuthTokenSuccessorParams) error {
+	_, err := q.db.Exec(ctx, setOAuthTokenSuccessor, arg.SuccessorID, arg.WorkspaceID, arg.ID)
+	return err
+}
+
 const upsertOAuthGrant = `-- name: UpsertOAuthGrant :one
 INSERT INTO oauth_grants (workspace_id, id, member_id, client_id, scopes, resource, created_at, sso_settings_id, drafts_only, inbox_limited)
 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
-ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL
+ON CONFLICT (workspace_id, member_id, client_id) WHERE revoked_at IS NULL AND NOT per_device
 DO UPDATE SET scopes = EXCLUDED.scopes, resource = EXCLUDED.resource, sso_settings_id = EXCLUDED.sso_settings_id,
     drafts_only = EXCLUDED.drafts_only, inbox_limited = EXCLUDED.inbox_limited
-RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited
+RETURNING workspace_id, id, member_id, client_id, scopes, resource, created_at, last_used_at, request_month, request_count, revoked_at, sso_settings_id, drafts_only, inbox_limited, per_device, device_name
 `
 
 type UpsertOAuthGrantParams struct {
@@ -898,6 +1158,8 @@ func (q *Queries) UpsertOAuthGrant(ctx context.Context, arg UpsertOAuthGrantPara
 		&i.SsoSettingsID,
 		&i.DraftsOnly,
 		&i.InboxLimited,
+		&i.PerDevice,
+		&i.DeviceName,
 	)
 	return i, err
 }

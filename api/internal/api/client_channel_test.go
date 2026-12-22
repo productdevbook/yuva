@@ -237,3 +237,71 @@ func TestClientInboxUpdatedFrame(t *testing.T) {
 		break
 	}
 }
+
+func TestAppChannelAskEmailOffline(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	at := newAppTeam(t, h, true)
+	path := "/v1/channels/" + at.channel
+	asks := func(when string, want bool) {
+		t.Helper()
+		r := at.owner.expect(http.StatusOK, "GET", path, nil)
+		if got := r.body["app"].(map[string]any)["ask_email_offline"]; got != want {
+			t.Fatalf("%s: the channel has %v, want %v: %s", when, got, want, r.raw)
+		}
+		r = h.client().expect(http.StatusOK, "GET", "/client/v1/channels/"+at.key, nil)
+		if got := r.body["chat"].(map[string]any)["ask_email_offline"]; got != want {
+			t.Fatalf("%s: the app is told %v, want %v: %s", when, got, want, r.raw)
+		}
+	}
+	set := func(c *client, app map[string]any) {
+		t.Helper()
+		c.expect(http.StatusOK, "PATCH", path, map[string]any{"app": app})
+	}
+	cs := h.client()
+	cs.bearer = cs.expect(http.StatusCreated, "POST", "/client/v1/session", map[string]any{"channel_key": at.key}).str("token")
+	addr := func() map[string]any { return map[string]any{"email": unique("user") + "@example.com"} }
+
+	asks("a new channel", true)
+	cs.expect(http.StatusOK, "PUT", "/client/v1/contact/email", addr())
+
+	set(at.owner, map[string]any{"ask_email_offline": false})
+	asks("turned off", false)
+	for _, put := range []string{"/client/v1/contact/email", "/client/v1/contact"} {
+		if r := cs.do("PUT", put, addr()); r.status != http.StatusForbidden || r.str("code") != "forbidden" || r.str("detail") != "this channel does not ask for an e-mail address" {
+			t.Fatalf("%s while off: %d %s", put, r.status, r.raw)
+		}
+	}
+	set(at.owner, map[string]any{"platforms": []string{"ios"}})
+	asks("after the platforms changed", false)
+	at.owner.expect(http.StatusOK, "PATCH", path, map[string]any{"name": "Renamed"})
+	asks("after a new name", false)
+
+	other := newAppTeam(t, h, true)
+	on := map[string]any{"app": map[string]any{"ask_email_offline": true}}
+	at.agent.expectProblem(http.StatusForbidden, "forbidden", "PATCH", path, on)
+	other.owner.expectProblem(http.StatusNotFound, "not_found", "PATCH", path, on)
+	key := func(scopes ...string) *client {
+		t.Helper()
+		c := h.client()
+		c.bearer = at.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": unique("key"), "scopes": scopes}).str("secret")
+		return c
+	}
+	key("inboxes:read").expectProblem(http.StatusForbidden, "insufficient_scope", "PATCH", path, on)
+	asks("after refused changes", false)
+	set(key("inboxes:manage"), map[string]any{"ask_email_offline": true})
+	asks("turned on by a key", true)
+	cs.expect(http.StatusOK, "PUT", "/client/v1/contact/email", addr())
+
+	chat := at.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+at.appInbox+"/channels", map[string]any{
+		"kind": "chat", "name": "Site", "chat": map[string]any{"allowed_origins": []string{"https://example.com"}},
+	}).str("id")
+	at.owner.expectProblem(http.StatusBadRequest, "validation_failed", "PATCH", "/v1/channels/"+chat, on)
+
+	silent := at.owner.expect(http.StatusCreated, "POST", "/v1/inboxes/"+at.appInbox+"/channels", map[string]any{
+		"kind": "app", "name": "Silent", "app": map[string]any{"ask_email_offline": false},
+	})
+	if silent.body["app"].(map[string]any)["ask_email_offline"] != false {
+		t.Fatalf("created without asking: %s", silent.raw)
+	}
+}
