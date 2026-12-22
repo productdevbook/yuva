@@ -188,7 +188,8 @@ function merge(list: YuvaChatMessage[], incoming: YuvaChatMessage): YuvaChatMess
 }
 
 function byTime(a: YuvaChatMessage, b: YuvaChatMessage): number {
-  return Date.parse(a.createdAt) - Date.parse(b.createdAt)
+  const unsent = Number(a.status !== "sent") - Number(b.status !== "sent")
+  return unsent || Date.parse(a.createdAt) - Date.parse(b.createdAt)
 }
 
 function upsertConversation(list: ClientConversation[], next: ClientConversation): ClientConversation[] {
@@ -649,7 +650,6 @@ export function useYuvaChat({
     async (id: string) => {
       const item = outbox.current.get(id)
       if (item?.local.status !== "error") return
-      item.local = { ...item.local, createdAt: new Date().toISOString() }
       await deliver(item)
     },
     [deliver]

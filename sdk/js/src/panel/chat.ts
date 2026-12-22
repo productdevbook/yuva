@@ -2256,6 +2256,9 @@ export class Chat implements PanelController {
           for (const file of item.files) files.append(this.#pendingFile(file, item))
           group.stack.append(files)
         }
+        const next = entries[i + 1]
+        if (next?.kind === "pending" && !(item.state === "sending" && next.pending.state === "sending"))
+          group.stack.append(this.#pendingMeta(item))
       }
     })
     flush(true)
@@ -2340,20 +2343,7 @@ export class Chat implements PanelController {
   #groupMeta(entries: Entry[], last: boolean, mine: boolean, at: string, id: string | null): HTMLElement | null {
     const tail = entries[entries.length - 1]
     if (!mine) return el("div", "meta", this.#formatTime(at))
-    if (last && tail?.kind === "pending") {
-      const item = tail.pending
-      if (item.state === "failed") {
-        const line = el("div", "meta failed", `${this.#t(msg`Not sent.`)} `)
-        line.append(textButton(this.#t(msg`Retry`), "link", () => void this.#deliver(item)))
-        return line
-      }
-      if (item.state === "refused") {
-        const reason =
-          item.status === 413 ? this.#t(msg`The file is too large.`) : this.#t(msg`This file type is not accepted.`)
-        return el("div", "meta failed", `${this.#t(msg`Not sent.`)} ${reason}`)
-      }
-      return el("div", "meta", this.#t(msg`Sending…`))
-    }
+    if (last && tail?.kind === "pending") return this.#pendingMeta(tail.pending)
     const meta = el("div", "meta", this.#formatTime(at))
     if (last && tail?.kind === "message") {
       const readAt = id ? this.#conversations.get(id)?.last_read_by_member_at : undefined
@@ -2365,6 +2355,22 @@ export class Chat implements PanelController {
       }
     }
     return meta
+  }
+
+  #pendingMeta(item: Pending): HTMLElement {
+    if (item.state === "failed") {
+      const line = el("div", "meta failed", `${this.#t(msg`Not sent.`)} `)
+      const retry = textButton(this.#t(msg`Retry`), "link", () => void this.#deliver(item))
+      retry.dataset.key = `retry ${item.client_id}`
+      line.append(retry)
+      return line
+    }
+    if (item.state === "refused") {
+      const reason =
+        item.status === 413 ? this.#t(msg`The file is too large.`) : this.#t(msg`This file type is not accepted.`)
+      return el("div", "meta failed", `${this.#t(msg`Not sent.`)} ${reason}`)
+    }
+    return el("div", "meta", this.#t(msg`Sending…`))
   }
 
   #pendingFile(file: File, item: Pending): HTMLElement {

@@ -2117,6 +2117,53 @@ describe("<yuva-chat> realtime", () => {
       expect(field(element)?.value).toBe("Is anyone there?\n\nHello?")
     })
 
+    test("every message that failed shows its own state and is sent again on its own, in its place", async () => {
+      serve([billing])
+      returning()
+      const posts: { body: string; client_id: string }[] = []
+      const rest = globalThis.fetch
+      let offline = false
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        if (init?.method !== "POST" || !String(input).endsWith("/messages")) return rest(input, init)
+        const sent = JSON.parse(String(init.body)) as { body: string; client_id: string }
+        posts.push(sent)
+        if (offline) throw new TypeError("offline")
+        const id = `s${posts.length}`
+        return new Response(JSON.stringify(message(id, sent.body, "contact", sent.client_id)), { status: 201 })
+      }) as typeof fetch
+      const element = await home()
+      click(element, "Continue conversation")
+      await until(() => find(element, ".bubble:not(.greeting)") !== null)
+      const say = async (text: string, state: string) => {
+        type(element, text)
+        send(element)
+        await until(() => lines().at(-1)?.startsWith(state) ?? false)
+      }
+      const lines = () =>
+        [...panel(element).querySelectorAll(".mine > *")].map((node) => node.textContent!.replace(/ \d.*/, ""))
+      const retries = () => [...panel(element).querySelectorAll<HTMLElement>(".mine .failed button")]
+
+      await say("one", "Sent")
+      offline = true
+      await say("lost A", "Not sent.")
+      await say("lost B", "Not sent.")
+      const failed = "Not sent. Retry"
+      expect(lines()).toEqual(["one", "lost A", failed, "lost B", failed])
+
+      offline = false
+      retries()[0]!.focus()
+      retries()[0]!.click()
+      expect(lines()).toEqual(["one", "lost A", "Sending…", "lost B", failed])
+      expect(shadow(element).activeElement).not.toBe(retries()[0]!)
+      await until(() => retries().length === 1 && !lines().includes("Sending…"))
+      expect(lines()).toEqual(["one", "lost A", "lost B", failed])
+      retries()[0]!.click()
+      await until(() => retries().length === 0 && !lines().includes("Sending…"))
+      expect(lines()).toEqual(["one", "lost A", "lost B", "Sent"])
+      expect(posts.map((post) => post.body)).toEqual(["one", "lost A", "lost B", "lost A", "lost B"])
+      expect(posts.slice(3)).toEqual(posts.slice(1, 3))
+    })
+
     test("a message delivered while the identity token is renewed does not come back as a draft", async () => {
       serve([billing])
       returning()
