@@ -114,23 +114,24 @@ final class Composer {
     var fileCount: Int { reply.files.count + reply.savedFiles.count }
     var canAttach: Bool { fileCount < Reply.mostFiles }
 
-    func attach(_ data: Data, name: String, type: UTType) async throws {
-        try await attach(name, data.count) { try await self.outbox.attach(data, name: name, contentType: Self.contentType(type)) }
+    // The kind is the one the files were chosen for: another may be written by the time they are here.
+    func attach(_ data: Data, name: String, type: UTType, to kind: Reply.Kind) async throws {
+        try await attach(name, data.count, to: kind) { try await self.outbox.attach(data, name: name, contentType: Self.contentType(type)) }
     }
 
-    func attach(contentsOf url: URL, name: String, type: UTType) async throws {
+    func attach(contentsOf url: URL, name: String, type: UTType, to kind: Reply.Kind) async throws {
         guard let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize else { throw CocoaError(.fileReadUnknown) }
-        try await attach(name, size) { try await self.outbox.attach(contentsOf: url, name: name, contentType: Self.contentType(type)) }
+        try await attach(name, size, to: kind) { try await self.outbox.attach(contentsOf: url, name: name, contentType: Self.contentType(type)) }
     }
 
     private static func contentType(_ type: UTType) -> String { type.preferredMIMEType ?? "application/octet-stream" }
 
-    private func attach(_ name: String, _ size: Int, keep: () async throws -> Reply.File) async throws {
-        guard canAttach else { return }
+    private func attach(_ name: String, _ size: Int, to kind: Reply.Kind, keep: () async throws -> Reply.File) async throws {
+        let reply = outbox.draft(for: timeline.id).reply(of: kind)
+        guard reply.files.count + reply.savedFiles.count < Reply.mostFiles else { return }
         guard reply.files.reduce(size, { $0 + $1.size }) <= Reply.largestFiles else {
             throw Failure.refused(String(localized: "“\(name)” is too large to send from this app."))
         }
-        let kind = reply.kind
         let file = try await keep()
         change { $0.add(file, to: kind) }
     }

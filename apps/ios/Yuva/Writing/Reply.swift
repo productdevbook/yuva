@@ -59,13 +59,17 @@ struct Draft: Codable, Hashable, Sendable {
     var replies: [Reply] { [current] + (other.map { [$0] } ?? []) }
     var isEmpty: Bool { replies.allSatisfy(\.isEmpty) }
 
-    /// Goes on with the other kind: with what was set aside, or else with the same text.
+    /// Goes on with the other kind: with what was set aside, or else with the same text. Only a reply becomes a note
+    /// that way: what was written for the team must not reach the customer.
     mutating func turn(to kind: Reply.Kind) {
         guard kind != current.kind else { return }
-        guard let aside = other else { return current.kind = kind }
+        if other == nil, kind == .note { return current.kind = .note }
+        let aside = other ?? Reply(kind: kind)
         other = current.isEmpty ? nil : current
         current = aside
     }
+
+    func reply(of kind: Reply.Kind) -> Reply { replies.first { $0.kind == kind } ?? Reply(kind: kind) }
 
     mutating func take(back reply: Reply) {
         if reply.kind != current.kind, !(current.isEmpty && other == nil) {

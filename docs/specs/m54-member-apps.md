@@ -270,6 +270,7 @@ Every list has loading, empty, error with retry, and offline (cached, with the t
   server's `detail`. Delegates who only read get no composer.
   As built: undo works for 6 seconds, in which the reply has not left the device; "Edit" puts one that waits or was
   refused back into the composer; a reply and a note never mix, the one being written waits until the other is sent.
+  Unlike in the panel, only the text of a reply goes along when switching to a note; a note stays a note.
   A draft the server keeps is changed in place, so it keeps its recipients, sender, design and files; one with HTML of
   its own is edited in the panel. Files of one message are at most 100 MiB together, whatever the server allows.
   A mentioned team is sent as its members. The signature is offered where the

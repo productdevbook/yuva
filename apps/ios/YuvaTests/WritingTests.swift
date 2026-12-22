@@ -44,7 +44,8 @@ struct OutboxTests {
         let desk = try await desk()
         write("Hello", in: desk)
         pass(5, in: desk.outbox)
-        #expect(desk.outbox.takeBack(desk.outbox.items[0].id)?.text == "Hello")
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(desk.outbox.items.isEmpty && desk.outbox.draft(for: "a").current.text == "Hello")
         pass(5, in: desk.outbox)
         write("Later", in: desk)
         pass(6, in: desk.outbox)
@@ -59,7 +60,7 @@ struct OutboxTests {
         desk.outbox.add(Reply(text: "Hello", files: [file]), to: "a", recipient: "Grace")
         pass(6, in: desk.outbox)
         #expect(await eventually { desk.outbox.isInterrupted })
-        #expect(desk.outbox.takeBack(desk.outbox.items[0].id) == nil)
+        #expect(!desk.outbox.canTakeBack(desk.outbox.items[0]))
         desk.outbox.start()
         #expect(await eventually { desk.outbox.items.isEmpty })
         let requests = await desk.yuva.sent(path)
@@ -113,7 +114,51 @@ struct OutboxTests {
         write("Next", in: desk)
         pass(6, in: desk.outbox)
         #expect(await eventually { desk.outbox.items.count == 1 })
-        #expect(desk.outbox.takeBack(desk.outbox.items[0].id)?.text == "Hello")
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(desk.outbox.items.isEmpty && desk.outbox.draft(for: "a").current.text == "Hello")
+    }
+
+    @Test(arguments: [false, true])
+    func aRefusalAfterALostAnswerDoesNotAllowANewText(fileIsGone: Bool) async throws {
+        let desk = try await desk()
+        await desk.yuva.change { $0.lostAnswers = 1 }
+        let file = try await desk.outbox.attach(Data("hello".utf8), name: "a.txt", contentType: "text/plain")
+        desk.outbox.add(Reply(text: "Hello", files: [file]), to: "a", recipient: "Grace")
+        pass(6, in: desk.outbox)
+        #expect(await eventually { desk.outbox.isInterrupted && desk.outbox.sending == nil })
+        if fileIsGone {
+            desk.outbox.remove([file])
+        } else {
+            await desk.answer(path, .init(status: 403, body: #"{"status":403,"code":"forbidden","detail":"No"}"#))
+        }
+        desk.outbox.start()
+        #expect(await eventually { desk.outbox.items[0].state == .refused(fileIsGone ? nil : "No") })
+        #expect(!desk.outbox.canTakeBack(desk.outbox.items[0]))
+        desk.outbox.edit(desk.outbox.items[0].id)
+        #expect(desk.outbox.items.count == 1 && desk.outbox.draft(for: "a").isEmpty)
+    }
+
+    @Test func whatIsTakenBackIsSavedAtOnce() async throws {
+        let desk = try await desk()
+        write("Hello", in: desk)
+        desk.outbox.edit(desk.outbox.items[0].id)
+        let (accounts, workspace) = desk.restarted()
+        #expect(workspace.outbox.items.isEmpty && workspace.outbox.draft(for: "a").current.text == "Hello")
+        withExtendedLifetime(accounts) {}
+    }
+
+    @Test func aFileStaysWithWhatItWasChosenFor() async throws {
+        let desk = try await desk()
+        let composer = Composer(timeline: Timeline("a", workspace: desk.workspace))
+        composer.reply.text = "Public"
+        composer.send()
+        composer.kind = .note
+        let chosenFor = composer.kind
+        desk.outbox.edit(desk.outbox.items[0].id)
+        try await composer.attach(Data("secret".utf8), name: "a.txt", type: .plainText, to: chosenFor)
+        #expect(composer.reply == Reply(text: "Public"))
+        composer.kind = .note
+        #expect(composer.reply.files.map(\.name) == ["a.txt"])
     }
 
     @Test(arguments: [(500, "internal"), (429, "rate_limited"), (409, "idempotency_key_in_use")])
@@ -201,13 +246,13 @@ struct OutboxTests {
         let composer = Composer(timeline: Timeline("a", workspace: desk.workspace))
         let source = URL.temporaryDirectory.appending(path: "\(UUID().uuidString).txt")
         try Data("hello".utf8).write(to: source)
-        try await composer.attach(contentsOf: source, name: "a.txt", type: .plainText)
+        try await composer.attach(contentsOf: source, name: "a.txt", type: .plainText, to: .message)
         #expect(composer.reply.files.map(\.size) == [5] && FileManager.default.fileExists(atPath: source.path()))
         #expect(try Data(contentsOf: desk.outbox.url(of: composer.reply.files[0])) == Data("hello".utf8))
         let handle = try FileHandle(forWritingTo: source)
         try handle.truncate(atOffset: UInt64(Reply.largestFiles))
         try handle.close()
-        await #expect(throws: Failure.self) { try await composer.attach(contentsOf: source, name: "b.txt", type: .plainText) }
+        await #expect(throws: Failure.self) { try await composer.attach(contentsOf: source, name: "b.txt", type: .plainText, to: .message) }
         #expect(composer.reply.files.count == 1)
     }
 
@@ -262,6 +307,8 @@ struct ReplyTests {
         var draft = Draft(current: Reply(text: "One"))
         draft.turn(to: .note)
         #expect(draft.current == Reply(kind: .note, text: "One") && draft.other == nil)
+        draft.turn(to: .message)
+        #expect(draft.current == Reply() && draft.other == Reply(kind: .note, text: "One"))
         draft.take(back: Reply(text: "Two"))
         draft.turn(to: .note)
         draft.take(back: Reply(text: "Three"))
@@ -360,13 +407,13 @@ struct CacheTests {
     }
 
     @Test func aFileThatArrivesAfterTheSignOutIsNotKept() async throws {
-        let desk = try await desk()
         let id = UUID().uuidString
-        let file = Attachment(id: id, filename: "a.txt", contentType: "text/plain", size: 1, inline: false)
-        let url = try await desk.workspace.cache.keep(Data("x".utf8), for: file)
+        let cache = ConversationCache(folder: .temporaryDirectory.appending(path: id), attachments: AttachmentFiles(account: id))
+        let file = Attachment(id: "1", filename: "a.txt", contentType: "text/plain", size: 1, inline: false)
+        let url = try await cache.keep(Data("x".utf8), for: file)
         #expect(FileManager.default.fileExists(atPath: url.path()))
-        await desk.accounts.signOut(desk.workspace.account.id)
-        await #expect(throws: CancellationError.self) { try await desk.workspace.cache.keep(Data("x".utf8), for: file) }
+        cache.close()
+        await #expect(throws: CancellationError.self) { try await cache.keep(Data("x".utf8), for: file) }
         #expect(!FileManager.default.fileExists(atPath: url.path()))
     }
 

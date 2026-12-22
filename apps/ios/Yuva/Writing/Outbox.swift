@@ -128,25 +128,19 @@ final class Outbox {
     /// Whether taking it back is sure to stop it. What the server may have can only be sent again as it is: written
     /// anew it would be a second message.
     func canTakeBack(_ item: Outgoing) -> Bool {
-        if case .refused = item.state { return item.id != sending }
-        return item.id != sending && !item.mayHaveArrived
-    }
-
-    /// Takes one out of the outbox to go on writing it.
-    func takeBack(_ id: Outgoing.ID) -> Reply? {
-        guard let index = items.firstIndex(where: { $0.id == id }), canTakeBack(items[index]) else { return nil }
-        let reply = items.remove(at: index).reply
-        wake()
-        save()
-        return reply
+        item.id != sending && !item.mayHaveArrived
     }
 
     /// Goes on writing something that was not sent.
     func edit(_ id: Outgoing.ID) {
-        guard let item = items.first(where: { $0.id == id }), let reply = takeBack(id) else { return }
+        guard let index = items.firstIndex(where: { $0.id == id }), canTakeBack(items[index]) else { return }
+        let item = items.remove(at: index)
         var draft = draft(for: item.conversationID)
-        draft.take(back: reply)
+        draft.take(back: item.reply)
         setDraft(draft, for: item.conversationID)
+        wake()
+        // Both at once: the text is always in one of the two.
+        save()
     }
 
     func delete(_ id: Outgoing.ID) {
@@ -254,6 +248,7 @@ final class Outbox {
             if Self.neverLeft.contains(error.code) { change(item.id) { $0.mayHaveArrived = item.mayHaveArrived } }
             return .tryLater
         } catch let error where Accounts.concernsTheSignIn(error) {
+            change(item.id) { $0.mayHaveArrived = item.mayHaveArrived }
             return .signInNeeded
         } catch let error as APIError where Self.isPassing(error) {
             return .tryLater
@@ -262,7 +257,11 @@ final class Outbox {
         } catch {
             var detail: String?
             if case APIError.problem(let problem) = error { detail = problem.detail }
-            change(item.id) { $0.state = .refused(detail) }
+            change(item.id) {
+                $0.state = .refused(detail)
+                // This request stored nothing, but one before it may have.
+                $0.mayHaveArrived = item.mayHaveArrived
+            }
             return .done
         }
     }

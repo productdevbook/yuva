@@ -44,9 +44,9 @@ struct ComposerView: View {
         .fileImporter(isPresented: $isPickingFiles, allowedContentTypes: [.item], allowsMultipleSelection: true, onCompletion: attachFiles)
         .fullScreenCover(isPresented: $isTakingPhoto) {
             CameraView { image in
-                attach {
+                attach { kind in
                     guard let data = await Self.jpeg(image) else { return }
-                    try await composer.attach(data, name: "photo.jpg", type: .jpeg)
+                    try await composer.attach(data, name: "photo.jpg", type: .jpeg, to: kind)
                 }
             }
             .ignoresSafeArea()
@@ -205,33 +205,34 @@ struct ComposerView: View {
         let picked = photos
         guard !picked.isEmpty else { return }
         photos = []
-        attach {
+        attach { kind in
             for (index, photo) in picked.enumerated() {
                 guard let file = try await photo.loadTransferable(type: PickedFile.self) else { continue }
                 defer { file.delete() }
                 let type = UTType(filenameExtension: file.url.pathExtension) ?? .jpeg
                 let name = "\(type.conforms(to: .image) ? "photo" : "video")-\(index + 1).\(type.preferredFilenameExtension ?? "jpg")"
-                try await composer.attach(contentsOf: file.url, name: name, type: type)
+                try await composer.attach(contentsOf: file.url, name: name, type: type, to: kind)
             }
         }
     }
 
     private func attachFiles(_ result: Result<[URL], any Error>) {
-        attach {
+        attach { kind in
             for url in try result.get() {
                 let isOpen = url.startAccessingSecurityScopedResource()
                 defer { if isOpen { url.stopAccessingSecurityScopedResource() } }
                 let type = UTType(filenameExtension: url.pathExtension) ?? .data
-                try await composer.attach(contentsOf: url, name: url.lastPathComponent, type: type)
+                try await composer.attach(contentsOf: url, name: url.lastPathComponent, type: type, to: kind)
             }
         }
     }
 
-    private func attach(_ work: @escaping @MainActor () async throws -> Void) {
+    private func attach(_ work: @escaping @MainActor (Reply.Kind) async throws -> Void) {
+        let kind = composer.kind
         isAttaching = true
         $refusal.run {
             defer { isAttaching = false }
-            try await work()
+            try await work(kind)
         }
     }
 
