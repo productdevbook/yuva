@@ -1476,7 +1476,7 @@ func TestAIPDFForCustomersIsReviewed(t *testing.T) {
 	old := h.text("SELECT storage_key FROM ai_documents WHERE id = $1", id)
 	replace := func(c *client, cost string) response {
 		t.Helper()
-		return c.uploadAs(one+"/file", "file", map[string]string{"confirm_cost_usd": cost}, []file{{"new.pdf", "application/pdf", testPDF(4)}})
+		return c.uploadAs(one+"/file", "file", map[string]string{"confirm_cost_usd": cost, "base_version": tm.documentVersion(id)}, []file{{"new.pdf", "application/pdf", testPDF(4)}})
 	}
 	if r := replace(tm.owner, "0.001"); r.status != http.StatusConflict || r.str("code") != "confirm_cost_mismatch" || tm.passages("audience = 'customers'") == 0 {
 		t.Errorf("a new file at another price: %d %s", r.status, r.raw)
@@ -1536,7 +1536,7 @@ func TestAIWhoMayAddFiles(t *testing.T) {
 		if r := tm.aiFile(tc.c, "customers", text, nil); r.status != tc.public || tc.code != "" && r.str("code") != tc.code {
 			t.Errorf("%s, for customers: %d %s", name, r.status, r.raw)
 		}
-		r := tc.c.uploadAs("/v1/ai/documents/"+open.str("id")+"/file", "file", nil, []file{text})
+		r := tc.c.uploadAs("/v1/ai/documents/"+open.str("id")+"/file", "file", map[string]string{"base_version": tm.documentVersion(open.str("id"))}, []file{text})
 		if want := map[bool]int{true: 200, false: 403}[tc.public == 201]; r.status != want {
 			t.Errorf("%s replaces the file: %d %s", name, r.status, r.raw)
 		}
@@ -1556,6 +1556,30 @@ func (h *harness) text(query string, args ...any) string {
 func (h *harness) storageDeleted(ws, key string) bool {
 	h.t.Helper()
 	return slices.ContainsFunc(h.jobs("storage_delete", ws), func(j riverJob) bool { return strings.Contains(string(j.args), key) })
+}
+
+func TestAIFileReplacesTheDocumentItsSenderSaw(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm := newTeam(t, h)
+	id := tm.aiFile(tm.owner, "team", file{"a.md", "text/markdown", []byte("Open.")}, nil).str("id")
+	one := "/v1/ai/documents/" + id
+	secret := []file{{"b.md", "text/markdown", []byte("Only for us.")}}
+	seen := tm.documentVersion(id)
+	if r := tm.owner.uploadAs(one+"/file", "file", nil, secret); r.status != http.StatusBadRequest || r.str("code") != "validation_failed" {
+		t.Errorf("without a version: %d %s", r.status, r.raw)
+	}
+	tm.owner.expect(http.StatusOK, "PATCH", one, map[string]any{"audience": "customers", "base_version": seen})
+	r := tm.owner.uploadAs(one+"/file", "file", map[string]string{"base_version": seen}, secret)
+	if theirs, _ := r.body["document"].(map[string]any); r.status != http.StatusConflict || r.str("code") != "version_conflict" || theirs["audience"] != "customers" {
+		t.Errorf("a document opened to customers since: %d %s", r.status, r.raw)
+	}
+	if r := tm.owner.expect(http.StatusOK, "GET", one, nil); r.str("body") != "Open." || r.str("filename") != "a.md" {
+		t.Errorf("the file was replaced all the same: %s", r.raw)
+	}
+	if r := tm.owner.uploadAs(one+"/file", "file", map[string]string{"base_version": tm.documentVersion(id)}, secret); r.status != http.StatusOK || r.str("body") != "Only for us." {
+		t.Errorf("the version of now: %d %s", r.status, r.raw)
+	}
 }
 
 func TestAIFileReplacedWhileItsInboxIsDeleted(t *testing.T) {
@@ -1591,9 +1615,10 @@ func TestAIFileReplacedWhileItsInboxIsDeleted(t *testing.T) {
 		t.Fatal("nothing waits")
 		return 0
 	}
+	version := map[string]string{"base_version": tm.documentVersion(id)}
 	replaced, deleted := make(chan response, 1), make(chan response, 1)
 	go func() {
-		replaced <- tm.owner.uploadAs("/v1/ai/documents/"+id+"/file", "file", nil, []file{{"b.md", "text/markdown", []byte("Newer.")}})
+		replaced <- tm.owner.uploadAs("/v1/ai/documents/"+id+"/file", "file", version, []file{{"b.md", "text/markdown", []byte("Newer.")}})
 	}()
 	replacing := waiting(int32(tx.Conn().PgConn().PID()))
 	go func() { deleted <- tm.owner.do("DELETE", "/v1/inboxes/"+tm.inbox, nil) }()

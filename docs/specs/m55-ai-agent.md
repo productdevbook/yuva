@@ -232,7 +232,8 @@ As built (Y-416), files:
 - The kind of a file is `pdf`, `docx`, `html` or `markdown`; Markdown and plain text cannot be told apart and are both kept
   as they are. A file that is not accepted answers `422 document_unreadable` and is not stored; one over 10 MiB
   `413 file_too_large`. Text has to be UTF-8, or UTF-16 with its mark; HTML also in the encoding it names.
-- Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`.
+- Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`,
+  which takes the `base_version` the sender saw: a file never lands under an audience that was changed meanwhile.
   Replacing takes the passages of the old file out at once and discards drafts made from it, unlike a corrected text: the
   old text is gone, so nobody could look up what the agent still says.
 - The dialog cannot count the pages of a PDF, so the server does: without a `confirm_cost_usd` that covers the longest

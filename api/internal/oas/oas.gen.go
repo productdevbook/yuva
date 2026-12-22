@@ -10616,6 +10616,9 @@ type AiDocumentError string
 
 // AiDocumentFileUpload defines model for AiDocumentFileUpload.
 type AiDocumentFileUpload struct {
+	// BaseVersion The `version` of the document that gets the file.
+	BaseVersion string `json:"base_version"`
+
 	// ConfirmCostUsd The most reading the PDF may cost. Ignored for other files, which cost nothing.
 	ConfirmCostUsd *float64           `json:"confirm_cost_usd,omitempty"`
 	File           openapi_types.File `json:"file"`
