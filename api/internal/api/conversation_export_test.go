@@ -603,6 +603,58 @@ func TestConversationExportTooLargeAndExpiry(t *testing.T) {
 	}
 }
 
+func TestConversationExportWithoutItsJobIsFailed(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	tm, other := newTeam(t, h), newTeam(t, h)
+	body := map[string]any{"format": "json"}
+	lose := func(c *client, ws, state string) string {
+		t.Helper()
+		id := c.expect(http.StatusAccepted, "POST", bulkExports, body).str("id")
+		for _, j := range h.jobs("conversation_export", ws) {
+			h.dropJob(j.id)
+		}
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE conversation_exports SET state = $2 WHERE id = $1", id, state); err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	clean := func() {
+		t.Helper()
+		if err := h.srv.CleanWorkspaceConversationExports(context.Background(), uuid.MustParse(tm.ws)); err != nil {
+			t.Fatal(err)
+		}
+		h.runStorageDeletes(tm.ws)
+	}
+	theirs := lose(other.owner, other.ws, "pending")
+	for _, state := range []string{"pending", "running"} {
+		id := lose(tm.owner, tm.ws, state)
+		file := conversationExportFile(h, id)
+		if err := h.storage.Put(context.Background(), file, strings.NewReader("zip"), 3, "application/zip"); err != nil {
+			t.Fatal(err)
+		}
+		h.clock.Advance(11 * time.Hour)
+		clean()
+		if r := tm.owner.expect(http.StatusOK, "GET", bulkExports+"/"+id, nil); r.str("state") != state || !h.stored(file) {
+			t.Fatalf("a job may still run: %s", r.raw)
+		}
+		tm.owner.expectProblem(http.StatusTooManyRequests, "rate_limited", "POST", bulkExports, body)
+		h.clock.Advance(time.Hour + time.Minute)
+		clean()
+		if r := tm.owner.expect(http.StatusOK, "GET", bulkExports+"/"+id, nil); r.str("state") != "failed" || r.str("error") != "internal" || r.body["finished_at"] == nil || h.stored(file) {
+			t.Fatalf("after 12 hours: %s", r.raw)
+		}
+	}
+	if r := other.owner.expect(http.StatusOK, "GET", bulkExports+"/"+theirs, nil); r.str("state") != "pending" {
+		t.Fatalf("another workspace's export: %s", r.raw)
+	}
+
+	id := conversationExport(h, tm.owner, tm.ws, body)
+	h.clock.Advance(13 * time.Hour)
+	clean()
+	openConversationExport(t, tm.owner, tm.ws, id)
+}
+
 func TestConversationExportReadsNoPersonalMail(t *testing.T) {
 	t.Parallel()
 	h := newHarness(t)

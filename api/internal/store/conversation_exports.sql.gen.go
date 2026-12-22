@@ -271,6 +271,39 @@ func (q *Queries) FailConversationExport(ctx context.Context, arg FailConversati
 	return result.RowsAffected(), nil
 }
 
+const failStuckConversationExports = `-- name: FailStuckConversationExports :many
+UPDATE conversation_exports SET state = 'failed', error = 'internal', finished_at = $1::timestamptz
+WHERE workspace_id = $2 AND state IN ('pending', 'running') AND created_at <= $3
+RETURNING storage_key
+`
+
+type FailStuckConversationExportsParams struct {
+	Now           time.Time
+	WorkspaceID   uuid.UUID
+	CreatedBefore time.Time
+}
+
+// A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+func (q *Queries) FailStuckConversationExports(ctx context.Context, arg FailStuckConversationExportsParams) ([]string, error) {
+	rows, err := q.db.Query(ctx, failStuckConversationExports, arg.Now, arg.WorkspaceID, arg.CreatedBefore)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var storage_key string
+		if err := rows.Scan(&storage_key); err != nil {
+			return nil, err
+		}
+		items = append(items, storage_key)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const finishConversationExport = `-- name: FinishConversationExport :execrows
 UPDATE conversation_exports SET state = 'done', conversations = $1, messages = $2, size_bytes = $3,
     finished_at = $4::timestamptz, expires_at = $5

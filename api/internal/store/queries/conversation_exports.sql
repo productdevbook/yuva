@@ -51,6 +51,12 @@ WHERE workspace_id = @workspace_id AND id = @id AND state = 'running' AND genera
 UPDATE conversation_exports SET state = 'failed', error = sqlc.arg(error)::text, finished_at = sqlc.arg(now)::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND state IN ('pending', 'running');
 
+-- A job that was discarded by an older server or killed on its last attempt leaves its export unfinished.
+-- name: FailStuckConversationExports :many
+UPDATE conversation_exports SET state = 'failed', error = 'internal', finished_at = sqlc.arg(now)::timestamptz
+WHERE workspace_id = @workspace_id AND state IN ('pending', 'running') AND created_at <= @created_before
+RETURNING storage_key;
+
 -- name: DeleteConversationExport :one
 DELETE FROM conversation_exports WHERE workspace_id = @workspace_id AND id = @id
 RETURNING *;

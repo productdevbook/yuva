@@ -6092,7 +6092,8 @@ they belong to no channel. (#136, migration 00095)
   address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
   `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
   copied as written, and tags are in `contact.json` by name. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
-  file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
+  file. One unfinished 12 hours after it was asked for lost its job (an older server discarded it, or a kill on the
+  last attempt) and is marked failed by the same job, so it stops counting. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
   delete the exports of the conversation's contact and of everyone who wrote in it, in the same
   transaction; a contact's deletion counts for other people's conversations they wrote in too, since their
   messages there go with them; workspace deletion deletes all. The row is the export's right to exist: a job that
@@ -6112,7 +6113,7 @@ they belong to no channel. (#136, migration 00095)
   conversations are chosen by a message in the period, else by their creation. Left out: spam, trash, personal
   mailboxes (they belong to their member), drafts, events, redacted content, and notes and forwards unless asked for;
   attachments are references, so the file stays small and access to them stays checked. Table
-  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days. Its filters have
+  `conversation_exports` (migration 00202), one unfinished per workspace and 5 a day, kept 7 days, failed after 12 unfinished hours as above. Its filters have
   no foreign keys, so an export never widens because its contact or inbox went. Deleting a contact, deleting a
   conversation for good or redacting a message deletes every finished export of the workspace with its file, in the
   same transaction, whatever it was filtered by: checking what a ZIP holds would cost more than making it again. One
