@@ -7871,7 +7871,8 @@ export interface paths {
          * @description A CSV file with one row per refused row of the file: `row` (the line the row starts on,
          *     the header being line 1), `email` as written in the file and `reason`: `invalid_email`,
          *     `no_mail_domain`, `role_address`, `duplicate`, `suppressed`, `opted_out` or `unsubscribed`.
-         *     Cells are quoted and formula-like values defused as in the consent export. Filled while
+         *     A row with `not_tagged` was imported, but its tags were left out: whoever started the import
+         *     does not see its contact. Cells are quoted and formula-like values defused as in the consent export. Filled while
          *     the import runs; `404` once it is 7 days past its end.
          *
          *     Scope: `lists:read`.
@@ -8520,7 +8521,9 @@ export interface paths {
          *     `409 invalid_state` once it finished); a change applies to the next mail, and
          *     `409 pace_too_slow` (with `days`, the estimate, which counts the sending hours) refuses a
          *     change under which the mail still to go out would take more than 365 days. Changing
-         *     `timezone` never moves `scheduled_at`. While the workspace's `broadcasts.require_signoff`
+         *     `timezone` never moves `scheduled_at`; once a one-off broadcast has started it cannot change until
+         *     its audience is complete (`409 invalid_state`), also while paused, since the audience's days are
+         *     counted in it. While the workspace's `broadcasts.require_signoff`
          *     is on, a scheduled one-off broadcast that has not started keeps what was approved:
          *     `409 signoff_required` (unschedule it, change it and ask for a sign-off again).
          *
@@ -27865,7 +27868,9 @@ export interface components {
          *     it. `tags` holds names of contact tags, separated by `;` and matched ignoring case: they are
          *     added to new and existing contacts and none is removed; a name no tag has is ignored and
          *     counted in `unknown_tags`, and a contact gets no more once it has 20. `attribute` fills the
-         *     contact attribute named by `attribute`; `skip` ignores the column.
+         *     contact attribute named by `attribute`; `skip` ignores the column. A `tags` column needs the
+         *     scope `contacts:write` when the import is made, mapped and started (`403 insufficient_scope`),
+         *     and tags only the contacts that whoever starts it sees (`not_tagged` counts the others).
          * @enum {string}
          */
         ListImportField: "email" | "name" | "first_name" | "last_name" | "locale" | "external_id" | "tags" | "attribute" | "skip";
@@ -27914,7 +27919,8 @@ export interface components {
          *     importing, `added` and `created_contacts`. In a contact import `valid` counts new
          *     contacts, `existing` addresses that already belong to a contact, and `added` and
          *     `created_contacts` the contacts created; `suppressed`, `opted_out` and `unsubscribed`
-         *     stay 0. `unknown_tags` counts names, not rows.
+         *     stay 0. `unknown_tags` counts names, not rows. `not_tagged` counts rows that were imported
+         *     without their tags, so they are in the other counts too.
          */
         ListImportCounts: {
             /** Format: int64 */
@@ -27957,6 +27963,12 @@ export interface components {
              *     validation and counted again when the import ends.
              */
             unknown_tags: number;
+            /**
+             * Format: int64
+             * @description Rows whose contact existed and is outside the inboxes of whoever started the import: like
+             *     `POST /v1/contacts/tags`, the import puts no tags on it. Counted while importing.
+             */
+            not_tagged: number;
         };
         ListImport: {
             /** Format: uuid */

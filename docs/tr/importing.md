@@ -103,6 +103,7 @@ iptal edilir.
 | `suppressed` | Daha önce geri döndü ya da spam olarak bildirildi. |
 | `opted_out` | Her şeyden ayrıldı ya da silinmeyi istedi. |
 | `unsubscribed` | Bu listeden ayrıldı. |
+| `not_tagged` | Satır içe aktarıldı ama etiketleri dışarıda kaldı: içe aktarmayı başlatan kişiyi görmüyor. |
 
 Metin olmayan bir dosya `415 not_csv`, boyut sınırını aşan `413 file_too_large` yanıtı alır. Satır sınırını
 aşan dosya başarısız olur ve hiçbir şey eklenmez.
@@ -111,7 +112,8 @@ aşan dosya başarısız olur ve hiçbir şey eklenmez.
 
 Bir seferde birkaç kişi ya da kayıt olurken eklenenler için
 [`POST /v1/lists/{listId}/subscriptions`](lists.md#5-arka-uçtan-abone-ekleyin) kullanın. Bir dosya için içe
-aktarmanın aynı adımları API ile de vardır. Anahtarın `lists:write` kapsamı olmalıdır.
+aktarmanın aynı adımları API ile de vardır. Anahtarın `lists:write` kapsamı olmalıdır;
+bir sütun [etiket](contacts.md#9-etiketler) taşıyorsa `contacts:write` da gerekir.
 
 ```sh
 curl -X POST https://support.example.com/v1/lists/LIST-ID/imports \

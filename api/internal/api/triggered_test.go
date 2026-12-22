@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/textproto"
 	"net/url"
 	"strings"
 	"testing"
@@ -716,5 +717,34 @@ func TestTriggeredAttributeChanged(t *testing.T) {
 	}).str("id")
 	if enrollmentOf(t, bt.owner, id, foreign) != nil {
 		t.Fatal("a contact of another workspace enrolled")
+	}
+}
+
+func TestMergeKeepsAContactOffTheWaitingList(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	t0 := time.Date(2026, 9, 1, 8, 0, 0, 0, time.UTC)
+	setClock(h.clock, t0)
+	bt := newBroadcastTeam(t, h, bs)
+	id := bt.triggered(t, "service", 60, nil)
+	bt.start(t, id, map[string]any{"confirm_service": true})
+	queued := bt.identify(t, unique("a"), unique("a")+"@example.org", "")
+	removed := bt.identify(t, unique("b"), unique("b")+"@example.org", "")
+	bt.owner.expect(http.StatusNoContent, "DELETE", "/v1/broadcasts/"+id+"/enrollments/"+removed, nil)
+	bs.refuse = func(string) error { return &textproto.Error{Code: 451, Msg: "4.3.0 try again later"} }
+	setClock(h.clock, t0.Add(61*time.Minute))
+	bt.due(t, id)
+	if e := enrollmentOf(t, bt.owner, id, queued); e["state"] != "queued" {
+		t.Fatalf("before the merge: %v", e)
+	}
+	bt.owner.expect(http.StatusOK, "POST", "/v1/contacts/"+removed+"/merge", map[string]any{"source_id": queued})
+	bs.refuse = nil
+	setClock(h.clock, t0.Add(3*time.Hour))
+	bt.due(t, id)
+	if n := bs.count(); n != 0 {
+		t.Fatalf("a contact taken off the waiting list was sent %d mails", n)
+	}
+	if e := enrollmentOf(t, bt.owner, id, removed); e["skip_reason"] != "removed" {
+		t.Fatalf("enrollment: %v", e)
 	}
 }

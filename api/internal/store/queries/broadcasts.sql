@@ -125,13 +125,14 @@ WHERE b.workspace_id = @workspace_id AND b.started_at > @since;
 
 -- One mail per contact: the subscription of the first list in the broadcast's order. A contact
 -- matches when every condition, every rule and one of the languages match; suppressed and blocked rows are
--- returned so they can be counted.
+-- returned so they can be counted. An attribute's days end on the day measured from. What a contact did counts up to
+-- now, so who was active after that day is never taken for inactive.
 -- name: BroadcastAudiencePage :many
 SELECT DISTINCT ON (s.contact_id)
     s.contact_id, s.email, s.list_id, c.name, c.attributes, c.blocked, c.locale,
     EXISTS (SELECT 1 FROM email_suppressions x WHERE x.workspace_id = s.workspace_id AND x.email = s.email AND x.scope <> 'confirmations')::bool AS suppressed,
     (count(*) OVER (PARTITION BY s.contact_id))::bigint AS subscriptions,
-    (broadcast_audience_matches_at(c.attributes, c.locale, @conditions::jsonb, @locales::text[], @timezone::text, @measured_at::timestamptz, @now::timestamptz)
+    (broadcast_audience_matches_at(c.attributes, c.locale, @conditions::jsonb, @locales::text[], @timezone::text, @measured_at::timestamptz, @measured_at::timestamptz)
      AND broadcast_rules_match(c.workspace_id, c.id, c.created_at, c.last_active_at, @rules::jsonb, @timezone::text, @measured_at::timestamptz, @now::timestamptz))::bool AS matches
 FROM list_subscriptions s
 JOIN contacts c ON c.workspace_id = s.workspace_id AND c.id = s.contact_id
@@ -347,7 +348,8 @@ UPDATE broadcast_deliveries SET clicked_at = @now::timestamptz
 WHERE workspace_id = @workspace_id AND id = @id AND clicked_at IS NULL;
 
 -- A merge moves the source's deliveries to the target. Where both were on a broadcast, the target's stays and
--- learns that the person was sent it and clicked.
+-- learns that the person was sent it and clicked. A mail still queued moves only with its enrollment: it is dropped
+-- where the target's own enrollment stays, waiting or removed.
 -- name: MoveContactBroadcastDeliveries :exec
 WITH known AS (
     UPDATE broadcast_deliveries t SET sent_at = coalesce(t.sent_at, f.sent_at), clicked_at = coalesce(t.clicked_at, f.clicked_at)
@@ -357,7 +359,11 @@ WITH known AS (
 UPDATE broadcast_deliveries d SET contact_id = @to_contact
 WHERE d.workspace_id = @workspace_id AND d.contact_id = @from_contact
   AND NOT EXISTS (SELECT 1 FROM broadcast_deliveries o
-                  WHERE o.workspace_id = d.workspace_id AND o.broadcast_id = d.broadcast_id AND o.contact_id = @to_contact);
+                  WHERE o.workspace_id = d.workspace_id AND o.broadcast_id = d.broadcast_id AND o.contact_id = @to_contact)
+  AND NOT (d.state = 'queued' AND EXISTS (
+      SELECT 1 FROM triggered_enrollments t
+      WHERE t.workspace_id = d.workspace_id AND t.broadcast_id = d.broadcast_id AND t.contact_id = @to_contact
+        AND t.delivery_id IS DISTINCT FROM d.id));
 
 -- name: ListBroadcastDeliveries :many
 SELECT d.*, c.name AS contact_name FROM broadcast_deliveries d

@@ -3711,11 +3711,14 @@ Decisions:
   condition with the op `has_rules`, to which its function answers false: it mails nobody instead of everyone the lists
   and conditions match. Reading takes the marker out, and no answer shows it. A marker without rules is a copy an older
   server made; it matches nobody and `audience_rules` blocks until the audience is saved again. Days are whole
-  days in the broadcast's zone, counted back from `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day, and
+  days in the broadcast's zone, counted back from `broadcasts.audience_at`, set with the first page of the audience so that one taken across midnight keeps one day (`in_last_days` on an
+  attribute also ends there, while activity after it still counts as recent), and
   for a triggered e-mail from the contact's due time. A click rule can be answered while its source exists and finished
   at most 400 days ago, as deliveries are purged by finish. The review's `audience_rules` item, listed when there are
   rules, blocks otherwise. A contact merge, also of a visitor who signs in, moves the source's deliveries to the target;
-  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. Taking the audience checks again after reading each page, in its transaction and without
+  where both were on a broadcast the target's stays and takes over `sent_at` and `clicked_at` it lacks. A mail
+  still queued moves only with its enrollment, so a contact taken off a waiting list gets none through a merge. The zone cannot
+  change from the start until the audience is complete (`409 invalid_state`). Taking the audience checks again after reading each page, in its transaction and without
   locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
   as `excluded.filtered` and `not_matching`. No open tracking.
   A `tag` rule (`has` any of 1 to 10 contact tags, `has_not` none) follows the same path: deleting a tag does not touch
@@ -3812,7 +3815,9 @@ have an open conversation, with search over names, addresses and external ids.
   visitor's merge locks both contacts before it writes or copies anything.
   Automation rules add and remove tags through the same code. A
   CSV import's `tags` column adds the existing tags it names, ignoring case, up to 20 on a contact and without events;
-  `counts.unknown_tags` counts the different names no tag has.
+  `counts.unknown_tags` counts the different names no tag has. It follows direct tagging: a `tags` column needs
+  `contacts:write`, also in a list import, and an existing contact that whoever started the import does not see gets none
+  (`counts.not_tagged`, and `not_tagged` in the errors file); the job carries who started it.
 - Contact notes (`/v1/contacts/{id}/notes`) are team-only notes about the person, not tied to a
   conversation: a `contact_notes` row with the author (a member or an API key) and the text.
   Whoever can see the contact reads and adds them, under the same rule as the contact itself; only

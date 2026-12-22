@@ -423,6 +423,9 @@ func (s *Server) CreateListImport(ctx context.Context, req oas.CreateListImportR
 	if err != nil {
 		return nil, err
 	}
+	if err := requireImportTags(p, columns); err != nil {
+		return nil, err
+	}
 	if err := checkConstantFields(ctx, s.st.Queries, p.workspaceID, constants); err != nil {
 		return nil, err
 	}
@@ -484,7 +487,7 @@ func (s *Server) UpdateListImport(ctx context.Context, req oas.UpdateListImportR
 		if cur.State != importReady {
 			return errImportNotReady
 		}
-		imp, err = s.remapImport(ctx, q, events, cur, *req.Body)
+		imp, err = s.remapImport(ctx, q, events, p, cur, *req.Body)
 		return err
 	})
 	if err != nil {
@@ -495,7 +498,7 @@ func (s *Server) UpdateListImport(ctx context.Context, req oas.UpdateListImportR
 
 // remapImport changes a ready import's mapping and validates the file again; new constants with
 // the same columns are saved without a new validation, as they change no counts.
-func (s *Server) remapImport(ctx context.Context, q *store.Queries, events *eventBatch, cur store.ListImport, b oas.ListImportMappingUpdate) (store.ListImport, error) {
+func (s *Server) remapImport(ctx context.Context, q *store.Queries, events *eventBatch, p principal, cur store.ListImport, b oas.ListImportMappingUpdate) (store.ListImport, error) {
 	existing := importColumns(cur.Columns)
 	header := make([]string, len(existing))
 	for i, c := range existing {
@@ -507,6 +510,9 @@ func (s *Server) remapImport(ctx context.Context, q *store.Queries, events *even
 	}
 	columns, err := checkImportMapping(b.Columns, constants, header)
 	if err != nil {
+		return cur, err
+	}
+	if err := requireImportTags(p, columns); err != nil {
 		return cur, err
 	}
 	if err := checkConstantFields(ctx, q, cur.WorkspaceID, constants); err != nil {
@@ -553,6 +559,9 @@ func (s *Server) startListImport(ctx context.Context, req oas.StartListImportReq
 		if importColumn(importColumns(cur.Columns), oas.ListImportFieldEmail) < 0 {
 			return errEmailColumnRequired
 		}
+		if err := requireImportTags(p, importColumns(cur.Columns)); err != nil {
+			return err
+		}
 		checked := importCounts(cur.Counts)
 		counts := oas.ListImportCounts{Valid: checked.Valid, UnknownTags: checked.UnknownTags}
 		if expectValid != nil && counts.Valid != *expectValid {
@@ -565,7 +574,7 @@ func (s *Server) startListImport(ctx context.Context, req oas.StartListImportReq
 		if err != nil {
 			return err
 		}
-		events.job(ListImportArgs{WorkspaceID: p.workspaceID, ImportID: cur.ID}, listImportOpts())
+		events.job(ListImportArgs{WorkspaceID: p.workspaceID, ImportID: cur.ID, StartedBy: importStarterOf(p)}, listImportOpts())
 		return nil
 	})
 	if err != nil {
