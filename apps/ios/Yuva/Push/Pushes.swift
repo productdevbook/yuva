@@ -48,7 +48,7 @@ final class Pushes {
         isExplained = dependencies.defaults.bool(forKey: Self.explained)
         sweep()
         accounts.onSignIn = { [weak self] in self?.signInChanged($0, $1) }
-        accounts.onGone = { [weak self] id in self?.center.remove { shown, _ in shown == Self.unsent(id) } }
+        accounts.onGone = { [weak self] id in self?.removeUnsent(id) }
     }
 
     // MARK: Permission
@@ -190,7 +190,11 @@ final class Pushes {
         guard let left = await outbox.outcome(of: id, within: dependencies.patience) else { return }
         let title = left.state == .waiting ? String(localized: "Reply Not Sent Yet") : String(localized: "Reply Not Sent")
         await center.show(unsent(text, id: id, title: title, about: message.title, Route(account: account, conversation: conversation)))
+        // It may have been sent while the notification was on its way to the screen.
+        if !outbox.items.contains(where: { $0.id == id }) { removeUnsent(id) }
     }
+
+    private func removeUnsent(_ id: Outgoing.ID) { center.remove { shown, _ in shown == Self.unsent(id) } }
 
     nonisolated private static func unsent(_ id: Outgoing.ID) -> String { "unsent-\(id)" }
 

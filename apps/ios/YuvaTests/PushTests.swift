@@ -111,6 +111,7 @@ private final class FakeSystem {
     var isRegistered = false
     var badge = 0
     var shown: [UNNotificationRequest] = []
+    var beforeShowing: () async -> Void = {}
 
     var center: SystemNotifications {
         SystemNotifications(
@@ -118,7 +119,10 @@ private final class FakeSystem {
             ask: { self.asked += 1; self.permission = .allowed },
             register: { self.isRegistered = true },
             unregister: { self.isRegistered = false },
-            show: { self.shown.append($0) },
+            show: {
+                await self.beforeShowing()
+                self.shown.append($0)
+            },
             remove: { matches in self.shown.removeAll { matches($0.identifier, $0.content.userInfo) } },
             setBadge: { self.badge = $0 }
         )
@@ -345,6 +349,20 @@ struct PushesTests {
         desk.outbox.start()
         #expect(await eventually { desk.outbox.items.isEmpty })
         #expect(system.shown.isEmpty)
+    }
+
+    @Test func aQuickReplySentWhileItsNoticeAppearsLeavesNoNotice() async throws {
+        let desk = try await Desk(clock: TestClock().still)
+        let pushes = await registered(desk, patience: .milliseconds(400))
+        await desk.answer(messages, .init(status: 201, body: Fixture.message("r", in: "c")))
+        await desk.yuva.change { $0.offline = true }
+        system.beforeShowing = {
+            await desk.yuva.change { $0.offline = false }
+            desk.outbox.start()
+            #expect(await eventually { desk.outbox.items.isEmpty })
+        }
+        await pushes.reply("On its way", to: try push())
+        #expect(desk.outbox.items.isEmpty && system.shown.isEmpty)
     }
 
     @Test func aRefusedQuickReplyKeepsItsText() async throws {
