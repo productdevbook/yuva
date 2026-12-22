@@ -5,8 +5,8 @@ import { useRouter } from "@hamur/adapter-react"
 
 import { Button } from "@/components/ui/button"
 import { TypedConfirm } from "@/features/settings/TypedConfirm"
-import { api, ApiError, setWorkspace, unwrap } from "@/lib/api"
-import { meKey } from "@/lib/session"
+import { api, ApiError, unwrap } from "@/lib/api"
+import { forgetMember } from "@/lib/session"
 
 export function DeleteAccount({
   email,
@@ -26,9 +26,7 @@ export function DeleteAccount({
   const remove = useMutation({
     mutationFn: () => unwrap(api.DELETE("/v1/me", { body: { email } })),
     onSuccess: () => {
-      setWorkspace(null)
-      qc.clear()
-      qc.setQueryData(meKey, null)
+      forgetMember(qc)
       void replace(redirect, { block: false })
     },
   })

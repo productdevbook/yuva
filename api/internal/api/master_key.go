@@ -46,6 +46,7 @@ var sealedColumns = []sealedColumn{
 	sealedIn("issue_integrations", "webhook_secret", "id", issueSecretContext),
 	sealedIn("app_push_settings", "apns_key", "channel_id", apnsSecretContext),
 	sealedIn("app_push_settings", "fcm_credentials", "channel_id", fcmSecretContext),
+	sealedIn("member_devices", "key", "id", deviceKeyContext),
 	sealedIn("ai_connections", "sealed_key", "workspace_id", perWorkspace(aiKeyContext)),
 	sealedIn("workspace_keys", "optout_key", "workspace_id", perWorkspace(optOutKeyContext)),
 }

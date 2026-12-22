@@ -997,6 +997,7 @@ type SlackPostArgs struct {
 	WorkspaceID uuid.UUID `json:"workspace_id"`
 	MessageID   uuid.UUID `json:"message_id"`
 	Event       string    `json:"event"`
+	Handover    bool      `json:"handover,omitempty"`
 }
 
 func (SlackPostArgs) Kind() string { return "slack_post" }
@@ -1025,7 +1026,7 @@ func (w *slackPostWorker) Timeout(*river.Job[SlackPostArgs]) time.Duration { ret
 
 // queueSlack queues the Slack post a notification causes when the inbox sends that event to a
 // channel.
-func (s *Server) queueSlack(ctx context.Context, ws, inboxID, messageID uuid.UUID, ev notificationEvent) error {
+func (s *Server) queueSlack(ctx context.Context, ws, inboxID, messageID uuid.UUID, ev notificationEvent, handover bool) error {
 	if !s.slack.on() {
 		return nil
 	}
@@ -1048,7 +1049,7 @@ func (s *Server) queueSlack(ctx context.Context, ws, inboxID, messageID uuid.UUI
 	if slackChannelFor(set, event) == "" {
 		return nil
 	}
-	_, err = s.jobs.Insert(ctx, SlackPostArgs{WorkspaceID: ws, MessageID: messageID, Event: event}, &river.InsertOpts{
+	_, err = s.jobs.Insert(ctx, SlackPostArgs{WorkspaceID: ws, MessageID: messageID, Event: event, Handover: handover}, &river.InsertOpts{
 		MaxAttempts: slackPostAttempts, UniqueOpts: river.UniqueOpts{ByArgs: true},
 	})
 	return err
@@ -1075,11 +1076,8 @@ func (s *Server) PostToSlack(ctx context.Context, a SlackPostArgs) (time.Duratio
 	if err != nil {
 		return 0, err
 	}
-	m, err := s.st.GetMessage(ctx, store.GetMessageParams{WorkspaceID: ws, ID: a.MessageID})
-	if store.IsNotFound(err) || (err == nil && m.RedactedAt != nil) {
-		return 0, nil
-	}
-	if err != nil {
+	m, tells, err := s.messageToTell(ctx, ws, a.MessageID, a.Handover)
+	if err != nil || !tells {
 		return 0, err
 	}
 	c, err := s.st.GetConversation(ctx, store.GetConversationParams{WorkspaceID: ws, ID: m.ConversationID})

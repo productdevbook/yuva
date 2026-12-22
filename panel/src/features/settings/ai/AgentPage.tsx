@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro"
 import { PlusIcon } from "lucide-react"
+import { useState } from "react"
 import { useRoute } from "@hamur/adapter-react"
 
 import { LineTabs } from "@/components/LineTabs"
@@ -11,6 +12,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { AgentCards, AgentFacts } from "@/features/settings/ai/AgentCards"
 import { Knowledge } from "@/features/settings/ai/Knowledge"
 import { useInboxAi, useSaveInboxAi } from "@/features/settings/ai/queries"
+import { QuestionDialog } from "@/features/settings/ai/QuestionDialog"
+import { Questions } from "@/features/settings/ai/Questions"
 import { textLink, useAiError } from "@/features/settings/ai/text"
 import { TryIt } from "@/features/settings/ai/TryIt"
 import { Loaded } from "@/features/settings/Loaded"
@@ -20,7 +23,7 @@ import type { AiInbox, Inbox } from "@/lib/api"
 import { useSession } from "@/lib/session"
 import { useInboxes } from "@/lib/workspace"
 
-type Tab = "settings" | "knowledge" | "try"
+type Tab = "settings" | "knowledge" | "try" | "questions"
 
 function SetUp({ inboxId }: { inboxId: string }) {
   const { canManage } = useSession()
@@ -56,10 +59,11 @@ function SetUp({ inboxId }: { inboxId: string }) {
   )
 }
 
-function Body({ tab, inbox, agent }: { tab: Tab; inbox: Inbox; agent: AiInbox }) {
+function Body({ tab, inbox, agent, onAdd }: { tab: Tab; inbox: Inbox; agent: AiInbox; onAdd: () => void }) {
   const { canManage } = useSession()
   if (tab === "knowledge") return <Knowledge agent={agent} />
   if (tab === "try") return <TryIt inbox={inbox} agent={agent} />
+  if (tab === "questions") return <Questions inboxId={inbox.id} onAdd={onAdd} />
   return canManage ? <AgentCards inbox={inbox} agent={agent} /> : <AgentFacts agent={agent} />
 }
 
@@ -71,13 +75,16 @@ export function AgentPage() {
   const inboxes = useInboxes()
   const inbox = inboxes.data?.find((i) => i.id === inboxId)
   const agent = useInboxAi(inboxId)
+  const [adding, setAdding] = useState(false)
   const wanted = params.get("tab")
-  const tab: Tab = wanted === "knowledge" || (wanted === "try" && canManage) ? wanted : "settings"
+  const tab: Tab =
+    wanted === "knowledge" || wanted === "questions" || (wanted === "try" && canManage) ? wanted : "settings"
   const tabs: [Tab, React.ReactNode][] = [
     ["settings", t`Settings`],
     ["knowledge", t`Knowledge`],
   ]
   if (canManage) tabs.push(["try", t`Try it`])
+  tabs.push(["questions", t`Saved questions`])
   const ready = agent.data?.set_up
   return (
     <SettingsPage
@@ -88,12 +95,19 @@ export function AgentPage() {
       actions={
         ready &&
         canManage &&
-        tab === "knowledge" && (
+        (tab === "knowledge" ? (
           <LinkButton size="sm" to={textLink(inboxId, "new")}>
             <PlusIcon data-icon="inline-start" />
             <Trans>Add text</Trans>
           </LinkButton>
-        )
+        ) : (
+          tab === "questions" && (
+            <Button size="sm" onClick={() => setAdding(true)}>
+              <PlusIcon data-icon="inline-start" />
+              <Trans>Add question</Trans>
+            </Button>
+          )
+        ))
       }
       nav={
         ready && (
@@ -111,12 +125,18 @@ export function AgentPage() {
           {(data) => (
             <Loaded query={inboxes}>
               {() =>
-                inbox && (data.set_up ? <Body tab={tab} inbox={inbox} agent={data} /> : <SetUp inboxId={inboxId} />)
+                inbox &&
+                (data.set_up ? (
+                  <Body tab={tab} inbox={inbox} agent={data} onAdd={() => setAdding(true)} />
+                ) : (
+                  <SetUp inboxId={inboxId} />
+                ))
               }
             </Loaded>
           )}
         </Loaded>
       </CardStack>
+      {adding && <QuestionDialog inboxId={inboxId} onClose={() => setAdding(false)} />}
     </SettingsPage>
   )
 }

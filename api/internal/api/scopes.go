@@ -588,6 +588,10 @@ var memberAppOperations = map[string][]oas.ApiKeyScope{
 	"MarkFeedDone":     {oas.ConversationsRead},
 	"GetFeedCounts":    {oas.ConversationsRead},
 
+	"ListMyDevices":              nil,
+	"CreateMyDevice":             nil,
+	"DeleteMyDevice":             nil,
+	"TestMyDevice":               nil,
 	"GetNotificationSettings":    nil,
 	"UpdateNotificationSettings": nil,
 	"SetInboxNotifications":      nil,

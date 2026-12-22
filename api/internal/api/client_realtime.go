@@ -254,7 +254,7 @@ func (s *Server) clientStream(conn *websocket.Conn, r *http.Request, cp contactP
 		return finish(err)
 	}
 
-	tick := time.NewTicker(realtimeHeartbeat)
+	tick := time.NewTicker(s.realtimeHeartbeat)
 	defer tick.Stop()
 	for {
 		select {

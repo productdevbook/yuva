@@ -736,6 +736,85 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/devices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List member app devices
+         * @description The calling member's phones and tablets that get push notifications in this workspace, newest
+         *     first. With a member session or a member app's token; `current` marks the device of the app
+         *     making this request. API keys and other connected apps get `403 member_session_required`.
+         */
+        get: operations["listMyDevices"];
+        put?: never;
+        /**
+         * Register a member app device
+         * @description Registers the device a member app runs on, for push notifications in the token's workspace.
+         *     Only with a member app's token: a member session gets `403 member_app_required`. Each sign-in
+         *     of the app has one device: calling this again replaces its token and key and keeps its id, so
+         *     call it on every start. A device token registered elsewhere in the workspace moves to the
+         *     caller. Signing the app out removes the device. `404 push_disabled` when the server sends no
+         *     push to member apps (`YUVA_PUSH_RELAY=off`).
+         *
+         *     Every notification is encrypted for the device before it leaves the server. The app gets
+         *     `y`, base64 of `nonce (12 bytes) || ciphertext || tag`, and `d`, the device's id. Open it with
+         *     AES-256-GCM, `key`, and the text of `d` as additional data: the plaintext is a
+         *     `PushNotification` with `badge`, the member's unread feed items in the workspace.
+         */
+        post: operations["createMyDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{deviceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove a member app device
+         * @description Stops push notifications to one of the calling member's devices; the app stays signed in. With a
+         *     member session or a member app's token.
+         */
+        delete: operations["deleteMyDevice"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/devices/{deviceId}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a test notification to a device
+         * @description Queues a test notification to one of the calling member's devices and returns it. The outcome
+         *     shows up as `last_success_at` or `last_error` on the device. With a member session or a member
+         *     app's token. `404 push_disabled` when the server sends no push to the device's app.
+         */
+        post: operations["testMyDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/notifications": {
         parameters: {
             query?: never;
@@ -5035,6 +5114,13 @@ export interface paths {
          *     behalf of the conversation's contact and is allowed with an API key only. Messages and notes
          *     posted with an API key have a `bot` author unless they are `in`.
          *
+         *     `reopen` says what an `in` message does to a closed, pending or snoozed conversation. `true` reopens
+         *     it, as a message by chat, app or e-mail does: `conversation.updated`, a `status_changed` timeline
+         *     event, the rules of that trigger, automatic assignment and the next-reply target follow. `false`
+         *     keeps the message as history: the status stays and the AI agent never takes it for the question.
+         *     Without the field the status stays, except in a channel whose AI mode (`mode` or `closed_mode`) is
+         *     `automatic`: there the message reopens. Send `false` when copying old messages into Yuva.
+         *
          *     Scope for API keys: `notes:write` for a note, `messages:write` for a message. While the
          *     workspace's `bots_may_send` is off, a key's outgoing message must be a draft
          *     (`403 bot_sending_disabled`).
@@ -5081,6 +5167,19 @@ export interface paths {
          *
          *     A repeated `client_id` in the same conversation returns the stored message with `200`
          *     instead of writing it again.
+         *
+         *     `ai_draft_id` says that a member's outgoing message was written from a draft of the AI agent
+         *     that waits in this conversation. The message goes exactly as given, with the member as
+         *     author; in the same transaction it gets `ai_draft: true`, the agent's run
+         *     (`GET /v1/conversations/{id}/ai-runs`) gets it as `reply_message_id`, with `draft_edited`
+         *     when the text differs in more than white space and formatting, and the agent's draft is deleted
+         *     (`draft.deleted` with an empty body). With `draft: true` or `send_at` the member's draft only
+         *     keeps it and the agent's draft goes on waiting for everyone. A draft of the agent from before
+         *     the customer's newest message can be used while it waits. When another reply was already sent
+         *     from it the answer is `409 ai_draft_sent`; when it was discarded, replaced after the
+         *     customer wrote again, or is not in this conversation, `409 ai_draft_gone`. Nothing is
+         *     stored then; without `ai_draft_id` the text goes as the member's own reply. Notes, `in`
+         *     messages and API keys answer `400 validation_failed`.
          *
          *     A message or note posted by a member moves that member's read cursor to it in the same
          *     transaction, with the same `conversation.read` event as `POST .../read`.
@@ -5830,6 +5929,10 @@ export interface paths {
          *     scheduled send goes from. Forwards and other drafts that are not e-mailed replies answer
          *     `400 validation_failed`.
          *
+         *     `ai_draft_id` sets or, with `null`, clears the draft of the AI agent a member's own reply draft
+         *     was written from; edits without it keep it. A new one must wait in the conversation
+         *     (`409 ai_draft_sent`, `409 ai_draft_gone`, as on `createMessage`, and nothing is changed).
+         *
          *     In a Markdown draft (`format`) `attachment:n` in `body` names the draft's `attachments` by
          *     index, from 0; a picture no longer named is sent as an ordinary file.
          *
@@ -5875,6 +5978,15 @@ export interface paths {
          *     is no longer offered). A draft with the card of a help article that is internal by now is
          *     refused, also when it is scheduled (`400 validation_failed`, `article_ids: {id} is internal and
          *     cannot be sent to a customer`).
+         *
+         *     A member's draft with `ai_draft_id` goes as that member wrote it and uses the AI agent's
+         *     draft up in the same transaction, as on `createMessage`. When another reply was already sent
+         *     from the agent's draft it answers `409 ai_draft_sent`, when the agent's draft no longer waits
+         *     `409 ai_draft_gone`, and the member's draft stays; `ai_draft_id: null` on
+         *     `PATCH /v1/messages/{id}` lets it go as the member's own reply, sent with a new
+         *     `Idempotency-Key`, since a kept key repeats the refusal. A scheduled draft whose
+         *     agent's draft no longer waits goes as the member's own reply at its time; one whose
+         *     agent's draft was sent by then stays a draft with `send_error`.
          *
          *     Members always may, their own drafts and those written with an API key (another member's
          *     draft answers `404`). An API key needs `drafts:send` and `messages:write`, and the
@@ -14895,6 +15007,9 @@ export interface paths {
          * @description Saves a question with what should come of it. It is typed (`question`), or comes from a
          *     conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
          *     (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+         *     `message_id` names the message of the conversation that was shown, so that a newer or older one is
+         *     never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+         *     (`409 ai_question_source_gone`).
          *     E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
          *     and the question is deleted when a message it was made from is redacted or deleted or its
          *     conversation moves to another inbox.
@@ -14980,6 +15095,10 @@ export interface paths {
          *     provider turns every channel `off`. Conversations the agent is handling go to the team when it no
          *     longer answers by itself. Owners and admins with a member session.
          *     Recorded as `ai.mode_changed`.
+         *
+         *     `seen` guards against a change made meanwhile (`409 ai_mode_changed`, nothing changes), and
+         *     `other_languages` stores the inbox's setting together with the modes: both or neither
+         *     (recorded as `ai.settings_changed` when it changes).
          */
         put: operations["setChannelAi"];
         post?: never;
@@ -17731,6 +17850,50 @@ export interface components {
         MemberAppList: {
             items: components["schemas"]["MemberApp"][];
         };
+        MemberDeviceCreate: {
+            platform: components["schemas"]["AppPlatform"];
+            /** @description The APNs environment the token is for. Android apps send `production`. */
+            environment: components["schemas"]["AppPushEnvironment"];
+            /** @description The APNs device token (hex) or the FCM registration token. Never returned. */
+            token: string;
+            /** @description The app's bundle id or package name. */
+            app_id: string;
+            /**
+             * @description 32 random bytes, base64, made on the device for this registration: notifications are encrypted
+             *     with it. Never returned.
+             */
+            key: string;
+            /** @description Default the device name the app signed in with. */
+            name?: string;
+        };
+        MemberDevice: {
+            /** Format: uuid */
+            id: string;
+            platform: components["schemas"]["AppPlatform"];
+            app_id: string;
+            name: string;
+            /** @description The device of the app making this request; always false for a member session. */
+            current: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /**
+             * Format: date-time
+             * @description When the app last registered it.
+             */
+            updated_at: string;
+            /**
+             * Format: date-time
+             * @description When APNs or FCM last accepted a push to it.
+             */
+            last_success_at?: string;
+            /** Format: date-time */
+            last_failure_at?: string;
+            /** @description Why the last failed push failed. */
+            last_error?: string;
+        };
+        MemberDeviceList: {
+            items: components["schemas"]["MemberDevice"][];
+        };
         VapidPublicKey: {
             /** @description Uncompressed P-256 public key, base64url without padding. */
             public_key: string;
@@ -17771,7 +17934,10 @@ export interface components {
             items: components["schemas"]["PushSubscription"][];
         };
         NotificationChannels: {
-            /** @description Web Push to every subscribed browser of the person. */
+            /**
+             * @description Web Push to every subscribed browser of the person, and a push to every device a member app
+             *     registered in the workspace.
+             */
             push: boolean;
             /** @description An e-mail when it is still unread after `email_delay_minutes`. */
             email: boolean;
@@ -17849,7 +18015,7 @@ export interface components {
         };
         /**
          * @description The JSON a push delivers to the service worker (`event.data.json()`), encrypted per
-         *     RFC 8291 (`aes128gcm`). Show it with `registration.showNotification(title, {body, tag,
+         *     RFC 8291 (`aes128gcm`), and, with `badge`, to a member app (`POST /v1/me/devices`). Show it with `registration.showNotification(title, {body, tag,
          *     data})` and open `url` on click. Pushes of one conversation share `tag` (and the push
          *     `Topic`), so a newer one replaces the older.
          */
@@ -21675,6 +21841,13 @@ export interface components {
              *     Absent otherwise, and never shown to customers.
              */
             ai_draft?: boolean;
+            /**
+             * Format: uuid
+             * @description On a member's own draft: the draft of the AI agent it was written from, as set on
+             *     `createMessage` or `updateMessage`. It stays when that draft is gone. Absent when unset
+             *     and on sent messages (`ai_draft`).
+             */
+            ai_draft_id?: string;
             /** @description Members a note mentions (notes only; absent when it mentions nobody). */
             mentions?: string[];
             /**
@@ -21933,6 +22106,12 @@ export interface components {
             /** @description Stores an outgoing message as a draft instead of delivering it. */
             draft?: boolean;
             /**
+             * @description `in` messages only (`400 validation_failed` otherwise). `true` reopens the conversation; `false`
+             *     keeps the message as history: the status stays and the AI agent does not answer it. Absent, the
+             *     message reopens only in a channel where the AI agent answers by itself (AI mode `automatic`).
+             */
+            reopen?: boolean;
+            /**
              * @description Files of canned replies and macros the caller sees (`files`), copied onto the message;
              *     see `createMessage`.
              */
@@ -22001,6 +22180,12 @@ export interface components {
             design_id?: string;
             /** @description One of the design's versions to send instead of the contact's; needs `design_id`. */
             design_locale?: components["schemas"]["LanguageTag"];
+            /**
+             * Format: uuid
+             * @description A member's outgoing messages only: the waiting draft of the AI agent in this conversation
+             *     the text was written from. See `createMessage`.
+             */
+            ai_draft_id?: string;
         };
         ConversationForward: {
             to: components["schemas"]["Email"][];
@@ -22155,6 +22340,8 @@ export interface components {
             html?: string;
             client_id?: string;
             draft?: boolean;
+            /** @description `true` reopens the conversation with an `in` message, `false` keeps it as history; see `MessageCreate`. */
+            reopen?: boolean;
             /** @description `false` sends an e-mailed reply without the author's signature; see `MessageCreate`. */
             signature?: boolean;
             /** @description Notes only; repeat the field once per member id. */
@@ -22182,6 +22369,8 @@ export interface components {
             /** Format: uuid */
             design_id?: string;
             design_locale?: components["schemas"]["LanguageTag"];
+            /** Format: uuid */
+            ai_draft_id?: string;
             files?: string[];
         };
         /** @description Only the fields sent change. */
@@ -22226,6 +22415,13 @@ export interface components {
             design_id?: string | null;
             /** @description One of the design's versions; `null` goes back to the contact's. Absent keeps it, unless `design_id` names another design. */
             design_locale?: string | null;
+            /**
+             * Format: uuid
+             * @description A member's own reply draft only: the waiting draft of the AI agent the text was written
+             *     from, checked as on `createMessage` when it changes; `null` makes the draft the
+             *     member's own again. Absent keeps it.
+             */
+            ai_draft_id?: string | null;
         };
         MessagePage: {
             items: components["schemas"]["Message"][];
@@ -22528,8 +22724,8 @@ export interface components {
          * @description Query parameters of `GET /v1/conversations` (of `GET /v1/contacts` for a contact view), by
          *     name, each with its value as it would appear in the query string (lists
          *     comma-separated), e.g. `{"status": "open,pending", "label_id": "…", "field.plan": "pro"}`
-         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor` and `limit`
-         *     are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
+         *     or `{"kind": "known", "attribute.plan": "pro"}`. `cursor`, `limit`
+         *     and `ai_state` are not filters. Ids are kept, so a renamed label, team or field changes nothing; a
          *     deleted label, team, contact tag or conversation field drops out of every view's filters.
          */
         SavedViewFilters: {
@@ -34479,6 +34675,11 @@ export interface components {
              * @description Articles or collections that could not be written (a body the center refuses, or the 200 collections a center holds).
              */
             failed: number;
+            /**
+             * Format: int32
+             * @description Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+             */
+            internal: number;
         };
         HelpImport: {
             /** Format: uuid */
@@ -35261,6 +35462,13 @@ export interface components {
              * @example claude-haiku-5-5
              */
             id: string;
+            /** @description Languages the agent may answer in by itself with this model, as it passed Yuva's test in them. */
+            passed_languages: components["schemas"]["LanguageTag"][];
+            /**
+             * @description Languages this model failed the test in: the agent writes a draft and hands over, whatever
+             *     `other_languages` says. A language in neither list was not tested and needs `other_languages`.
+             */
+            failed_languages: components["schemas"]["LanguageTag"][];
             prices?: components["schemas"]["AiModelPrices"];
         };
         /** @description List prices in US dollars for a million tokens. For owners and admins signed in to the panel. */
@@ -35321,6 +35529,28 @@ export interface components {
             knowledge: components["schemas"]["AiKnowledge"];
             /** @description What the agent does in each of the inbox's channels. */
             channels: components["schemas"]["AiChannel"][];
+            /**
+             * @description What answers the agent sent by itself in this inbox really cost, for each model that wrote at least
+             *     50 of them. For owners and admins signed in to the panel; absent for others.
+             */
+            measured?: components["schemas"]["AiMeasuredCost"][];
+        };
+        AiMeasuredCost: {
+            /**
+             * @description The provider's name of the model, as `AiModel.id`.
+             * @example claude-haiku-5-5
+             */
+            model: string;
+            /**
+             * Format: int64
+             * @description The answers the average is made of. Questions back, greetings and handovers do not count.
+             */
+            answers: number;
+            /**
+             * Format: double
+             * @description The average of one answer in US dollars, every call for it included.
+             */
+            average_cost_usd: number;
         };
         /**
          * @description What the agent has read. An article counts in one language, the center's default or the first it
@@ -35522,6 +35752,21 @@ export interface components {
             mode: components["schemas"]["AiMode"];
             /** @description Outside the inbox's business hours; as `mode` when absent. */
             closed_mode?: components["schemas"]["AiMode"];
+            /**
+             * @description The channel's modes the caller read before. When they are others now, nothing changes
+             *     (`409 ai_mode_changed`). Absent, the modes are set whatever they were.
+             */
+            seen?: components["schemas"]["AiChannelModes"];
+            /**
+             * @description Also sets `AiInbox.other_languages`, in the same transaction. It holds for every channel of the
+             *     inbox. Absent, it stays as it is.
+             */
+            other_languages?: boolean;
+        };
+        AiChannelModes: {
+            mode: components["schemas"]["AiMode"];
+            /** @description Absent when it is as `mode`, as in `AiChannel`. */
+            closed_mode?: components["schemas"]["AiMode"];
         };
         AiChannel: {
             /** Format: uuid */
@@ -35650,9 +35895,14 @@ export interface components {
             question?: string;
             /**
              * Format: uuid
-             * @description Takes the customer's last message.
+             * @description Takes the customer's last message, or the one `message_id` names.
              */
             conversation_id?: string;
+            /**
+             * Format: uuid
+             * @description The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+             */
+            message_id?: string;
             /**
              * Format: uuid
              * @description A run with the verdict `wrong`; takes the message it answered.
@@ -36092,6 +36342,7 @@ export interface components {
         OAuthGrantId: string;
         MemberAddressId: string;
         PasskeyId: string;
+        DeviceId: string;
         PushSubscriptionId: string;
         InboxId: string;
         ChannelId: string;
@@ -36199,6 +36450,12 @@ export interface components {
          *     give a comma-separated list. Without it, every priority.
          */
         PriorityFilter: components["schemas"]["Priority"][];
+        /**
+         * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+         *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+         *     last closed has none and never matches. Not a filter of saved views.
+         */
+        AiStateFilter: components["schemas"]["AiState"][];
         /**
          * @description Only conversations of these kinds, e.g. `feedback` for the feedback view. Repeat the
          *     parameter (`kind=feedback&kind=conversation`) or give a comma-separated list
@@ -37084,6 +37341,116 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Queued; the push carries this payload. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PushNotification"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    listMyDevices: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The devices. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberDeviceList"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+        };
+    };
+    createMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberDeviceCreate"];
+            };
+        };
+        responses: {
+            /** @description The registered device. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MemberDevice"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                deviceId: components["parameters"]["DeviceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Removed. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    testMyDevice: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                deviceId: components["parameters"]["DeviceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Queued; the push carries this notification, encrypted. */
             202: {
                 headers: {
                     [name: string]: unknown;
@@ -41987,6 +42354,12 @@ export interface operations {
                  *     give a comma-separated list. Without it, every priority.
                  */
                 priority?: components["parameters"]["PriorityFilter"];
+                /**
+                 * @description Only conversations whose AI agent is in one of these states (`ai.state`), e.g. `ai_state=handling`. Repeat
+                 *     the parameter or give a comma-separated list. A conversation the agent never took part in since it was
+                 *     last closed has none and never matches. Not a filter of saved views.
+                 */
+                ai_state?: components["parameters"]["AiStateFilter"];
                 /** @description A member id, `me` (member sessions only) or `unassigned` (no member, whatever the team). */
                 assignee?: string;
                 /** @description Only conversations assigned to this team. */

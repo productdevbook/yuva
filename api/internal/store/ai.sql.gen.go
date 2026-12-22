@@ -173,6 +173,28 @@ func (q *Queries) AiAsked(ctx context.Context, arg AiAskedParams) (bool, error) 
 	return asked, err
 }
 
+const aiDraftSent = `-- name: AiDraftSent :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND ai_draft_id = $2::uuid AND ai_draft AND NOT draft
+      AND ($3::uuid IS NULL OR conversation_id = $3::uuid)
+) AS sent
+`
+
+type AiDraftSentParams struct {
+	WorkspaceID    uuid.UUID
+	AiDraftID      uuid.UUID
+	ConversationID *uuid.UUID
+}
+
+// AiDraftSent says whether a member's reply written from the draft was sent, in one conversation or in any.
+func (q *Queries) AiDraftSent(ctx context.Context, arg AiDraftSentParams) (bool, error) {
+	row := q.db.QueryRow(ctx, aiDraftSent, arg.WorkspaceID, arg.AiDraftID, arg.ConversationID)
+	var sent bool
+	err := row.Scan(&sent)
+	return sent, err
+}
+
 const aiMessageAnswered = `-- name: AiMessageAnswered :one
 SELECT EXISTS (
     SELECT 1 FROM messages q JOIN messages r ON r.workspace_id = q.workspace_id AND r.conversation_id = $1
@@ -624,6 +646,25 @@ func (q *Queries) ClearAiHeld(ctx context.Context, arg ClearAiHeldParams) (Conve
 		&i.AiHeld,
 	)
 	return i, err
+}
+
+const conversationWasAssigned = `-- name: ConversationWasAssigned :one
+SELECT EXISTS (
+    SELECT 1 FROM messages
+    WHERE workspace_id = $1 AND conversation_id = $2 AND kind = 'event' AND event->>'type' IN ('assigned', 'unassigned')
+) AS was
+`
+
+type ConversationWasAssignedParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+}
+
+func (q *Queries) ConversationWasAssigned(ctx context.Context, arg ConversationWasAssignedParams) (bool, error) {
+	row := q.db.QueryRow(ctx, conversationWasAssigned, arg.WorkspaceID, arg.ConversationID)
+	var was bool
+	err := row.Scan(&was)
+	return was, err
 }
 
 const countAiAnswersSinceClose = `-- name: CountAiAnswersSinceClose :one
@@ -1526,7 +1567,7 @@ func (q *Queries) HasAiRun(ctx context.Context, arg HasAiRunParams) (bool, error
 
 const lastWaitingMessage = `-- name: LastWaitingMessage :one
 SELECT m.id FROM messages m JOIN conversations c ON c.workspace_id = m.workspace_id AND c.id = m.conversation_id
-WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'in'
+WHERE m.workspace_id = $1 AND m.conversation_id = $2 AND m.kind = 'message' AND m.direction = 'in' AND NOT m.history
   AND c.status IN ('open', 'pending') AND NOT c.spam AND NOT c.automatic AND c.trashed_at IS NULL
   AND m.created_at > coalesce((
       SELECT max(r.created_at) FROM messages r
@@ -2287,7 +2328,7 @@ const listAiTurns = `-- name: ListAiTurns :many
 WITH asked AS (
     SELECT q.created_at, q.id FROM messages q
     WHERE q.workspace_id = $2 AND q.conversation_id = $3 AND q.kind = 'message' AND q.direction = 'in'
-      AND NOT q.draft AND q.redacted_at IS NULL AND q.body ~ '\S'
+      AND NOT q.draft AND NOT q.history AND q.redacted_at IS NULL AND q.body ~ '\S'
     ORDER BY q.created_at DESC, q.id DESC LIMIT 1
 )
 SELECT m.id, (m.direction = 'out')::boolean AS team, left(m.body, $1::integer)::text AS body
@@ -2338,9 +2379,45 @@ func (q *Queries) ListAiTurns(ctx context.Context, arg ListAiTurnsParams) ([]Lis
 	return items, nil
 }
 
+const listDeletedDraftsFrom = `-- name: ListDeletedDraftsFrom :many
+SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND e.payload->>'ai_draft_id' = $3::text
+  AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
+ORDER BY 1
+`
+
+type ListDeletedDraftsFromParams struct {
+	WorkspaceID    uuid.UUID
+	ConversationID uuid.UUID
+	AiDraftID      string
+}
+
+// ListDeletedDraftsFrom are the drafts members wrote from one of the agent's and deleted, of which only events are left.
+func (q *Queries) ListDeletedDraftsFrom(ctx context.Context, arg ListDeletedDraftsFromParams) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listDeletedDraftsFrom, arg.WorkspaceID, arg.ConversationID, arg.AiDraftID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var id uuid.UUID
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		items = append(items, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLaterAiDraftCopies = `-- name: ListLaterAiDraftCopies :many
 SELECT DISTINCT (e.payload->>'id')::uuid AS id FROM events e
-WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%' AND e.payload->'author'->>'ai' = 'true'
+WHERE e.workspace_id = $1 AND e.conversation_id = $2::uuid AND e.type LIKE 'draft.%'
+  AND (e.payload->'author'->>'ai' = 'true' OR e.payload->>'ai_draft_id' IS NOT NULL)
   AND ((e.payload->>'created_at')::timestamptz, (e.payload->>'id')::uuid) > ($3::timestamptz, $4::uuid)
   AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.workspace_id = e.workspace_id AND m.id = (e.payload->>'id')::uuid)
 ORDER BY 1
@@ -2353,7 +2430,8 @@ type ListLaterAiDraftCopiesParams struct {
 	AfterID        uuid.UUID
 }
 
-// ListLaterAiDraftCopies are the agent's drafts from after a message that are gone, of which only events are left.
+// ListLaterAiDraftCopies are the drafts of the agent, and those members wrote from one, from after a message that are
+// gone, of which only events are left.
 func (q *Queries) ListLaterAiDraftCopies(ctx context.Context, arg ListLaterAiDraftCopiesParams) ([]uuid.UUID, error) {
 	rows, err := q.db.Query(ctx, listLaterAiDraftCopies,
 		arg.WorkspaceID,
@@ -2538,6 +2616,28 @@ func (q *Queries) ListPublishedHelpTexts(ctx context.Context, arg ListPublishedH
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAiChannel = `-- name: LockAiChannel :one
+SELECT workspace_id, channel_id, mode, closed_mode, updated_at FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2 FOR UPDATE
+`
+
+type LockAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) LockAiChannel(ctx context.Context, arg LockAiChannelParams) (AiChannel, error) {
+	row := q.db.QueryRow(ctx, lockAiChannel, arg.WorkspaceID, arg.ChannelID)
+	var i AiChannel
+	err := row.Scan(
+		&i.WorkspaceID,
+		&i.ChannelID,
+		&i.Mode,
+		&i.ClosedMode,
+		&i.UpdatedAt,
+	)
+	return i, err
 }
 
 const lockAiConnection = `-- name: LockAiConnection :one
@@ -2742,6 +2842,46 @@ type MarkAiSourceWithdrawnParams struct {
 func (q *Queries) MarkAiSourceWithdrawn(ctx context.Context, arg MarkAiSourceWithdrawnParams) error {
 	_, err := q.db.Exec(ctx, markAiSourceWithdrawn, arg.Now, arg.WorkspaceID, arg.MessageID)
 	return err
+}
+
+const measureAiAnswers = `-- name: MeasureAiAnswers :many
+SELECT model::text AS model, count(*) AS answers, avg(cost_micros)::float8 AS average_micros FROM ai_runs
+WHERE workspace_id = $1 AND inbox_id = $2 AND purpose = 'answer' AND outcome = 'answer' AND model IS NOT NULL
+GROUP BY model HAVING count(*) >= $3::bigint
+ORDER BY model
+`
+
+type MeasureAiAnswersParams struct {
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Least       int64
+}
+
+type MeasureAiAnswersRow struct {
+	Model         string
+	Answers       int64
+	AverageMicros float64
+}
+
+// What an answer the agent sent by itself cost on average, for the models with enough of them.
+func (q *Queries) MeasureAiAnswers(ctx context.Context, arg MeasureAiAnswersParams) ([]MeasureAiAnswersRow, error) {
+	rows, err := q.db.Query(ctx, measureAiAnswers, arg.WorkspaceID, arg.InboxID, arg.Least)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []MeasureAiAnswersRow
+	for rows.Next() {
+		var i MeasureAiAnswersRow
+		if err := rows.Scan(&i.Model, &i.Answers, &i.AverageMicros); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const moveMergedAiRuns = `-- name: MoveMergedAiRuns :exec
@@ -3686,6 +3826,20 @@ func (q *Queries) ShareHelpCenter(ctx context.Context, arg ShareHelpCenterParams
 	return i, err
 }
 
+const shareLockAiChannel = `-- name: ShareLockAiChannel :exec
+SELECT 1 FROM ai_channels WHERE workspace_id = $1 AND channel_id = $2 FOR SHARE
+`
+
+type ShareLockAiChannelParams struct {
+	WorkspaceID uuid.UUID
+	ChannelID   uuid.UUID
+}
+
+func (q *Queries) ShareLockAiChannel(ctx context.Context, arg ShareLockAiChannelParams) error {
+	_, err := q.db.Exec(ctx, shareLockAiChannel, arg.WorkspaceID, arg.ChannelID)
+	return err
+}
+
 const shareLockAiConnection = `-- name: ShareLockAiConnection :one
 SELECT workspace_id, provider, region, price_factor, sealed_key, key_hint, provider_workspace_id, has_stronger, state, failing_since, failing_notified_at, last_error, last_error_at, checked_at, monthly_budget_usd, connected_by_member_id, connected_at, created_at, updated_at FROM ai_connections WHERE workspace_id = $1 FOR SHARE
 `
@@ -4076,4 +4230,30 @@ func (q *Queries) UpdateAiQuestion(ctx context.Context, arg UpdateAiQuestionPara
 		&i.PreviousRanAt,
 	)
 	return i, err
+}
+
+const useAiDraft = `-- name: UseAiDraft :exec
+UPDATE ai_runs SET reply_message_id = $1::uuid,
+    draft_edited_at = CASE WHEN $2::boolean THEN coalesce(draft_edited_at, $3::timestamptz) ELSE draft_edited_at END
+WHERE workspace_id = $4 AND reply_message_id = $5::uuid
+`
+
+type UseAiDraftParams struct {
+	ReplyID     uuid.UUID
+	Edited      bool
+	Now         time.Time
+	WorkspaceID uuid.UUID
+	AiDraftID   uuid.UUID
+}
+
+// UseAiDraft gives the draft's run the reply that was sent from it.
+func (q *Queries) UseAiDraft(ctx context.Context, arg UseAiDraftParams) error {
+	_, err := q.db.Exec(ctx, useAiDraft,
+		arg.ReplyID,
+		arg.Edited,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.AiDraftID,
+	)
+	return err
 }

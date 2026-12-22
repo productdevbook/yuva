@@ -80,6 +80,7 @@ type Server struct {
 	hooks    *webhook.Client
 	sso      *ssoState
 	push     *push.Sender
+	relay    *pushRelay
 	appPush  *apppush.Client
 	appStore *appstore.Client
 	slack    SlackSettings
@@ -188,11 +189,16 @@ type Deps struct {
 	RealtimeHeartbeat time.Duration
 }
 
-// PushSettings holds the VAPID keys; push is off without them.
+// PushSettings holds the VAPID keys, without which Web Push is off, and the relay that pushes to member
+// apps go through, without which those are off.
 type PushSettings struct {
 	Keys push.Keys
+	// Relay is the push relay's base URL (YUVA_PUSH_RELAY), empty for none.
+	Relay string
 	// HTTPClient replaces the client that refuses private addresses; for tests.
 	HTTPClient webpush.HTTPClient
+	// RelayClient does the same for the relay.
+	RelayClient webpush.HTTPClient
 }
 
 type ChatSettings struct {
@@ -323,11 +329,18 @@ func New(d Deps) *Server {
 			pusher.Client = d.Push.HTTPClient
 		}
 	}
+	var relay *pushRelay
+	if d.Push.Relay != "" {
+		relay = &pushRelay{url: d.Push.Relay, client: webhook.NewClientTimeout(d.Webhooks.AllowPrivate, d.Webhooks.Resolver, relayTimeout).WithRootCAs(d.Webhooks.RootCAs), fetching: make(chan struct{}, 1)}
+		if d.Push.RelayClient != nil {
+			relay.client = d.Push.RelayClient
+		}
+	}
 	srv := &Server{
 		log: d.Log, st: d.Store, version: d.Version, mailer: d.Mailer, webauthn: d.WebAuthn, auth: d.Auth, now: now, sleep: sleep,
 		secrets: d.Secrets, objects: d.Storage, attach: d.Attachments, sanitize: htmlPolicy(), original: originalHTMLPolicy(),
 		hub: d.Hub, sockets: newClientSockets(), jobs: jobs, ingress: d.Ingress, ingestQ: make(chan struct{}, ingestSlots), sender: sender, smtpPriv: d.SMTPAllowPrivate, snsCerts: newCertCache(fetch), fetch: fetch,
-		chat: chat, limits: newRateLimiter(d.Store, d.Secrets, d.Log, d.RateLimitClock, sleep), webhooks: d.Webhooks, hooks: hooks, sso: newSSOState(d.Webhooks), push: pusher, appPush: newAppPushClient(d.AppPush), appStore: newAppStoreClient(d.AppStore), issueTrackers: d.IssueTrackers,
+		chat: chat, limits: newRateLimiter(d.Store, d.Secrets, d.Log, d.RateLimitClock, sleep), webhooks: d.Webhooks, hooks: hooks, sso: newSSOState(d.Webhooks), push: pusher, relay: relay, appPush: newAppPushClient(d.AppPush), appStore: newAppStoreClient(d.AppStore), issueTrackers: d.IssueTrackers,
 		slack: d.Slack, slackAPI: newSlackClient(d.Slack, sleep),
 		noPanel: d.DisablePanel, panelKey: d.PanelAnalyticsKey, noWidget: d.DisableWidget, operator: d.OperatorEmails, imagesMax: d.EmailImagesMaxBytes,
 		broadcasts: d.Broadcasts, imports: importSettings(d.Imports), migrations: migrationSettings(d.Migrations), ses: d.SES,

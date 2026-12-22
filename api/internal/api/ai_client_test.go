@@ -229,10 +229,12 @@ func TestClientAsksForPerson(t *testing.T) {
 	}
 	handed("while the answer is due", conv)
 
-	for name, fields := range map[string]map[string]string{"ask_person": {"body": "x", "ask_person": "maybe"}, "ai_consent": {"body": "x", "ai_consent": "maybe"}} {
-		for _, path := range []string{"/client/v1/conversations", "/client/v1/conversations/" + conv + "/messages"} {
-			if r := cs.upload(path, fields, nil); r.status != http.StatusBadRequest || !strings.Contains(string(r.raw), name) {
-				t.Errorf("%s: %d %s", name, r.status, r.raw)
+	for _, name := range []string{"ask_person", "ai_consent"} {
+		for _, value := range []string{"maybe", "1", "t", "TRUE", ""} {
+			for _, path := range []string{"/client/v1/conversations", "/client/v1/conversations/" + conv + "/messages"} {
+				if r := cs.upload(path, map[string]string{"body": "x", name: value}, nil); r.status != http.StatusBadRequest || !strings.Contains(string(r.raw), name) {
+					t.Errorf("%s=%s: %d %s", name, value, r.status, r.raw)
+				}
 			}
 		}
 	}

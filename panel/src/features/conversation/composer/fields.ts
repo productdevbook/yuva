@@ -62,9 +62,9 @@ export function patched(f: Fields, patch: Patch): Fields {
   return change.taken ? next : { ...next, taken: followEdit(f.taken, f.body, next.body) }
 }
 
-export function useFields(id: string) {
+export function useFields(key: string) {
   const [fields, setFields] = useState<Fields>(() => {
-    const { taken, from, bcc, ...d } = readDraft(id)
+    const { taken, from, bcc, ...d } = readDraft(key)
     return { ...EMPTY, ...d, from: from ?? null, bcc: bcc ?? [], taken: taken ?? [] }
   })
   const set = useCallback((patch: Patch) => setFields((f) => patched(f, patch)), [])
@@ -74,15 +74,21 @@ export function useFields(id: string) {
 export type SetFields = (patch: Patch) => void
 
 export function useKeptFields(
-  id: string,
+  key: string,
   fields: Fields,
-  { paused, reloads, gone, savedId }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string }
+  {
+    paused,
+    reloads,
+    gone,
+    savedId,
+    stored,
+  }: { paused: boolean; reloads: boolean; gone: Taken[]; savedId?: string; stored: boolean }
 ) {
   useEffect(() => {
     if (paused) return
     const { mode, body, files, savedFiles, articles, macro, to, cc, bcc, design, from, taken } = fields
     writeDraft(
-      id,
+      key,
       {
         mode,
         body,
@@ -107,12 +113,13 @@ export function useKeptFields(
             design,
             from: from ?? undefined,
             savedId,
+            stored,
           }
         : undefined
     )
-  }, [id, fields, paused, reloads, gone, savedId])
+  }, [key, fields, paused, reloads, gone, savedId, stored])
   const empty = !fields.body.trim()
   useEffect(() => {
-    if (empty) clearSendFailure(id)
-  }, [id, empty])
+    if (empty) clearSendFailure(key)
+  }, [key, empty])
 }
