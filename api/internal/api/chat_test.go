@@ -1243,3 +1243,47 @@ func TestContactReadReceipt(t *testing.T) {
 	cs.expect(http.StatusOK, "POST", "/client/v1/conversations/"+conv+"/read", nil)
 	members.quiet(300*time.Millisecond, "presence", "member.presence", "contact.presence", "viewing")
 }
+
+// A message locks its conversation and then, through its foreign key, the contact who wrote it.
+func TestSignInWaitsForTheConversationFirst(t *testing.T) {
+	t.Parallel()
+	h := newHarness(t)
+	ct := newChatTeam(t, h, "live", true)
+	ctx := context.Background()
+	ct.owner.expect(http.StatusCreated, "POST", "/v1/contacts", map[string]any{"name": "Known", "external_ids": []map[string]any{{"inbox_id": ct.chatInbox, "external_id": "known"}}})
+	visitor := ct.session(h, map[string]any{})
+	conv := visitor.start("before signing in")
+	tx, err := h.st.Pool.Begin(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = tx.Rollback(ctx) }()
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM conversations WHERE workspace_id = $1 AND id = $2 FOR UPDATE", ct.ws, conv); err != nil {
+		t.Fatal(err)
+	}
+	signIn := map[string]any{"identity_token": ct.token(h, map[string]any{"sub": "known"}), "visitor_id": visitor.visitor}
+	done := make(chan response, 1)
+	go func() { done <- ct.sessionStatus(h, ct.origin, signIn) }()
+	waiting := false
+	for range 200 {
+		if err := h.st.Pool.QueryRow(ctx, "SELECT EXISTS (SELECT 1 FROM pg_locks WHERE NOT granted AND $1 = ANY(pg_blocking_pids(pid)))", int32(tx.Conn().PgConn().PID())).Scan(&waiting); err != nil {
+			t.Fatal(err)
+		}
+		if waiting {
+			break
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	if !waiting {
+		t.Fatal("signing in does not wait for the conversation")
+	}
+	if _, err := tx.Exec(ctx, "SELECT 1 FROM contacts WHERE workspace_id = $1 AND id = $2 FOR KEY SHARE NOWAIT", ct.ws, visitor.contactID); err != nil {
+		t.Fatalf("signing in holds the visitor while it waits for the conversation: %v", err)
+	}
+	if err := tx.Commit(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if r := <-done; r.status != http.StatusCreated {
+		t.Fatalf("sign-in: %d %s", r.status, r.raw)
+	}
+}
