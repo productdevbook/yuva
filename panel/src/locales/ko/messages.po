@@ -4279,6 +4279,10 @@ msgstr "매크로로 메시지를 보낼 때 대화에 적용되며, 상담원�
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "선택하는 즉시 적용되며, 이 브라우저에만 저장됩니다."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "바로 적용되며, 이전 대화는 그대로 유지됩니다."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "모든 워크스페이스와 모든 기기, 로그인 및 알림 이메일에 적용됩니다."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "뒤로"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "다시 알림에서 돌아옴"
@@ -9084,6 +9088,15 @@ msgstr "선택하지 않았거나 읽지 않은 폴더"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml 파일 폴더, Maildir 또는 Proton Mail 내보내기: 폴더를 .zip으로 묶어 업로드하세요. 폴더는 레이블이 됩니다."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "팔로우"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "대화 자동 팔로우"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "리디렉션 따라가기"
@@ -9096,8 +9109,17 @@ msgstr "시스템 모양 따르기"
 msgid "Followed conversations"
 msgstr "팔로우 중인 대화"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "팔로워"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "팔로우 중"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "팔로우 중"
 
@@ -13975,6 +13997,10 @@ msgstr "이 메일함을 읽는 사람은 아무도 없습니다."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "다른 사람은 볼 수 없습니다."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "이 대화를 팔로우하는 사람이 없습니다"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "앱과 페이지에서 피드백을 보낼 때 사람들이 고를 수 �
 msgid "What people wrote"
 msgstr "사람들이 쓴 내용"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "받을 알림은 ‘{label}’에서 설정합니다."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "독자가 검색하는 내용"
@@ -25815,6 +25845,10 @@ msgstr "언제 동의했나요?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "토론이 다시 열리면 같은 버튼으로 연결할 수 있습니다."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "내가 답장하거나 메모를 쓸 때"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "필수가 되면 해당 멤버는 다시 로그인하고 연결된 앱을 다시 승인해야 합니다."
@@ -25867,6 +25901,10 @@ msgstr "다른 사람이 나에게 배정했을 때."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "누군가 메모에서 나를 멘션할 때"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "예, 문서에서"
 msgid "Yesterday"
 msgstr "어제"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "다시 묻지 않습니다"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "아직 워크스페이스에 속해 있지 않습니다"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "이 대화를 팔로우하고 있어 메시지, 답장, 메모를 알림으로 받습니다."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "이전에 이 브라우저에서 이 사이트에 연결했으며, 창�
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "팔로우하는 토론이 없습니다. 내가 시작했거나 답글을 단 토론을 팔로우합니다."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "이 대화를 팔로우합니다"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "새 시크릿은 한 번만 발급됩니다. 24시간 동안 모든 전송에는 새 시크릿과 이전 시크릿으로 만든 서명 두 개가 붙으므로, 이벤트를 잃지 않고 수신 측을 업데이트할 수 있습니다."
@@ -26627,6 +26674,10 @@ msgstr "{name}에서 나갔습니다"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "대화에 대한 접근 권한이 즉시 사라지고 그곳의 비공개 초안이 삭제됩니다. 누군가 다시 초대해야만 돌아올 수 있습니다."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "이 대화를 더 이상 팔로우하지 않습니다"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

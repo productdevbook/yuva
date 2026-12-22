@@ -4279,6 +4279,10 @@ msgstr "使用该宏发送消息时应用于对话；客服可以先移除任何
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "按你的选择应用；仅保存在此浏览器中。"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "立即生效；之前的对话保持不变。"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "适用于你所有的工作区和所有设备，以及登录和通知邮件。"
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "返回"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "推迟结束，已返回"
@@ -9084,6 +9088,15 @@ msgstr "未选择或从未读取的文件夹"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml 文件的文件夹、Maildir 或 Proton Mail 的导出:把文件夹放进 .zip 并上传。其文件夹会变成标签。"
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "关注"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "自动关注对话"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "跟随重定向"
@@ -9096,8 +9109,17 @@ msgstr "跟随系统外观"
 msgid "Followed conversations"
 msgstr "关注的对话"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "关注者"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "关注中"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "关注中"
 
@@ -13975,6 +13997,10 @@ msgstr "没有其他人阅读此邮箱。"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "其他人看不到它。"
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "还没有人关注此对话"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "用户从你的应用和页面发送反馈时可以选择的分类"
 msgid "What people wrote"
 msgstr "人们写了什么"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "你会收到哪些通知，在“{label}”中设置。"
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "读者搜索的内容"
@@ -25815,6 +25845,10 @@ msgstr "他们是什么时候同意的?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "讨论重新开放后，你可以用同一个按钮连接。"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "我回复或写备注时"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "变为必需后，受影响的成员需要重新登录，并重新批准其已连接的应用。"
@@ -25867,6 +25901,10 @@ msgstr "当其他人把它分配给你时。"
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "有人在备注中提及我时"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "是，在文档中"
 msgid "Yesterday"
 msgstr "昨天"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "不会再询问你这些"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "你还不在任何工作区中"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "因为你关注了此对话，所以这里的消息、回复和备注都会通知你。"
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "你之前已从此浏览器连接到此站点；窗口稍后会自动关
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "你没有关注任何讨论。你会关注自己发起或回复过的讨论。"
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "你已关注此对话"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "你只会获得一次新密钥。24 小时内,每次投递都带有两个签名,一个用新密钥、一个用旧密钥,这样你可以在不丢失事件的情况下更新接收端。"
@@ -26627,6 +26674,10 @@ msgstr "你已离开{name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "你将立即失去对其对话的访问权限，你在那里的私人草稿会被删除。只有再次受邀才能回来。"
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "你已不再关注此对话"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

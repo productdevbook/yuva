@@ -4279,6 +4279,10 @@ msgstr "मॅक्रोने संदेश पाठवल्यावर 
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "तुम्ही निवडल्याप्रमाणे लागू होते; फक्त या ब्राउझरमध्ये ठेवले जाते."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "लगेच लागू होते; आधीची संभाषणे आहेत तशीच राहतात."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "तुमच्या सर्व वर्कस्पेसमध्ये आणि सर्व डिव्हाइसवर, तसेच साइन-इन आणि सूचना ईमेलवर लागू होते."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "मागे"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "स्नूझ संपला"
@@ -9084,6 +9088,15 @@ msgstr "निवडलेले नसलेले किंवा कधीह
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml फाइल्सचे फोल्डर, Maildir किंवा Proton Mail चा एक्सपोर्ट: फोल्डर .zip मध्ये ठेवा आणि अपलोड करा. त्याचे फोल्डर लेबल बनतात."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "फॉलो करा"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "संभाषणे आपोआप फॉलो करा"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "रीडायरेक्टचे अनुसरण करा"
@@ -9096,10 +9109,19 @@ msgstr "सिस्टमचे स्वरूप पाळा"
 msgid "Followed conversations"
 msgstr "फॉलो केलेली संभाषणे"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "फॉलोअर"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "फॉलो करत आहे"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Following"
+msgstr "फॉलो करत आहात"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -13975,6 +13997,10 @@ msgstr "हा मेलबॉक्स दुसरे कोणीही व�
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "इतर कोणालाही ते दिसत नाही."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "हे संभाषण कोणीही फॉलो करत नाही"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "तुमच्या ॲप्स आणि पेजवरून फ�
 msgid "What people wrote"
 msgstr "लोकांनी काय लिहिले"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "त्यांतून तुमच्यापर्यंत काय पोहोचावे हे “{label}” खाली ठरवले जाते."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "वाचक काय शोधतात"
@@ -25815,6 +25845,10 @@ msgstr "ते केव्हा सहमत झाले?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "चर्चा पुन्हा उघडल्यावर तुम्ही त्याच बटणाने कनेक्ट करू शकता."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "मी उत्तर देतो किंवा नोट लिहितो तेव्हा"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "ते आवश्यक झाल्यावर संबंधित सदस्य पुन्हा साइन इन करतात आणि त्यांची कनेक्ट केलेली अ‍ॅप्स पुन्हा मंजूर करतात."
@@ -25867,6 +25901,10 @@ msgstr "जेव्हा इतर कोणी हे तुम्हाल�
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "कोणी नोटमध्ये माझा उल्लेख करते तेव्हा"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "होय, दस्तऐवजांमध्ये"
 msgid "Yesterday"
 msgstr "काल"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "त्यांबद्दल तुम्हाला पुन्ह�
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "तुम्ही अजून कोणत्याही वर्कस्पेसमध्ये नाही"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "तुम्ही हे संभाषण फॉलो करत असल्याने तुम्हाला इथे संदेश, उत्तरे आणि नोट्सची सूचना मिळते."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "तुम्ही याआधी या ब्राउझरवरू
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "तुम्ही कोणत्याही चर्चा फॉलो करत नाही. तुम्ही सुरू केलेल्या किंवा उत्तर दिलेल्या फॉलो करता."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "तुम्ही हे संभाषण फॉलो करत आहात"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "तुम्हाला नवीन सीक्रेट एकदा मिळते. 24 तास प्रत्येक डिलिव्हरी दोन सिग्नेचरसह येते, एक नवीन आणि एक जुन्या सीक्रेटने, म्हणजे इव्हेंट न गमावता तुम्ही तुमचा रिसीव्हर अपडेट करू शकता."
@@ -26627,6 +26674,10 @@ msgstr "तुम्ही {name} सोडले"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "तेथील संभाषणांचा प्रवेश लगेच जातो आणि तेथील तुमचे खाजगी मसुदे हटवले जातात. कोणी पुन्हा आमंत्रित केल्यावरच तुम्ही परत येऊ शकता."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "तुम्ही आता हे संभाषण फॉलो करत नाही"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

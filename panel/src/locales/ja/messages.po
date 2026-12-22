@@ -4279,6 +4279,10 @@ msgstr "マクロで送信するときに会話へ適用されます。エージ
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "選んだとおりに適用されます。このブラウザーにのみ保存されます。"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "すぐに適用されます。以前の会話はそのままです。"
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "すべてのワークスペースとすべての端末に適用され、サインインや通知のメールにも反映されます。"
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "戻る"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "スヌーズ終了"
@@ -9084,6 +9088,15 @@ msgstr "選択されていない、または読み込まれていないフォル
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr ".eml ファイルのフォルダー、Maildir、または Proton Mail のエクスポート: フォルダーを .zip にしてアップロードしてください。フォルダーはラベルになります。"
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "フォロー"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "会話を自動でフォロー"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "リダイレクトに従う"
@@ -9096,8 +9109,17 @@ msgstr "システムの外観に合わせる"
 msgid "Followed conversations"
 msgstr "フォロー中の会話"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "フォロワー"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "フォロー中"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "フォロー中"
 
@@ -13975,6 +13997,10 @@ msgstr "このメールボックスを読む人は他にいません。"
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "ほかの誰にも表示されません。"
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "この会話をフォローしている人はいません"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "アプリやページからフィードバックを送るときに選べ
 msgid "What people wrote"
 msgstr "届いた内容"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "届く通知は「{label}」で設定します。"
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "読者が検索する内容"
@@ -25815,6 +25845,10 @@ msgstr "いつ同意しましたか?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "ディスカッションが再び開くと、同じボタンで接続できます。"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "自分が返信またはメモを書いたとき"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "必須になると、対象のメンバーは再度サインインし、連携アプリを再度承認します。"
@@ -25867,6 +25901,10 @@ msgstr "他の人があなたに割り当てたとき。"
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "メモで自分がメンションされたとき"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "はい、ドキュメント内"
 msgid "Yesterday"
 msgstr "昨日"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "今後は確認されません"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "まだワークスペースに所属していません"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "この会話をフォローしているため、メッセージ、返信、メモが通知されます。"
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "このブラウザーからすでにこのサイトに接続していま
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "フォローしているディスカッションはありません。自分が開始または返信したものをフォローします。"
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "この会話をフォローしました"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "新しいシークレットは一度だけ発行されます。24 時間は、すべての配信に新旧 2 つのシークレットによる署名が付くため、イベントを失わずに受信側を更新できます。"
@@ -26627,6 +26674,10 @@ msgstr "{name} から退出しました"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "会話へのアクセスはただちに失われ、そこにある非公開の下書きは削除されます。再び招待されない限り戻れません。"
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "この会話のフォローをやめました"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

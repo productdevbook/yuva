@@ -416,14 +416,20 @@ dialog has loading, empty and error states and works at 390 px, by keyboard, in 
   no access to the inbox". As built: Team is a menu of the bar, no longer under More, and lists every team of the
   workspace, not only those with access to all the chosen inboxes. When part of a selection fails, the refused
   conversations stay selected; before, the bar and its failure list closed with the rest.
-- Conversation: Follow / Following in the action menu, followers in the details panel; "Back from
-  snooze" mark on row and header; "Split from here" on customer messages (dialog: this message or
+- [Exists] Conversation: Follow / Following in the action menu, followers in the details panel; "Back from
+  snooze" mark on row and header. As built (#283): "Following" carries a check mark and choosing it ends the
+  follow; both are also in the command menu and on the key `+`, not in the trash. The toggle shows at once, a
+  refused one goes back with the reason in a toast. On a phone the row shows the mark as an icon.
+- [Exists] Feed: an item of the five kinds opens its conversation, `reply_failed` at the message, from the feed
+  and from the push (`message_id` becomes the panel's `m`).
+- Conversation: "Split from here" on customer messages (dialog: this message or
   this and later ones, subject; errors inline); "E-mail transcript" (dialog with the contact's
   addresses; disabled with the reason when there is no address or channel).
-- Settings: the five kinds and the two follow switches under Notifications; contact e-mail in the rule
-  editor; "Notify when unassigned" on an SLA policy; "Closed days" beside business hours (list, add,
-  edit, delete, empty state "No closed days"); files on saved reply and macro editors with upload
-  progress and errors; composer shows inserted files as removable chips.
+- [Exists] Settings: the five kinds, with their per-inbox override, and the two follow switches under
+  Notifications. As built (#283): the switches are a card of their own that saves each choice at once.
+- Settings: contact e-mail in the rule editor; "Notify when unassigned" on an SLA policy; "Closed days"
+  beside business hours (list, add, edit, delete, empty state "No closed days"); files on saved reply and
+  macro editors with upload progress and errors; composer shows inserted files as removable chips.
 - Channel list and page: "Sending fails since …" with the last error. Webhook list shows disabled and
   why [Exists].
 - Workspace settings: "Export conversations" for owners and admins: form, list with state, download,

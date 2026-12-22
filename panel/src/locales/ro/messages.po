@@ -4279,6 +4279,10 @@ msgstr "Se aplică conversației când un mesaj este trimis cu macroul; agentul 
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Se aplică așa cum alegi; se păstrează doar în acest browser."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "Se aplică imediat; conversațiile anterioare rămân cum sunt."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Se aplică în toate spațiile tale de lucru și pe toate dispozitivele tale, precum și e-mailurilor de conectare și de notificare."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Înapoi"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Revenită din amânare"
@@ -9084,6 +9088,15 @@ msgstr "Dosare nealese sau niciodată citite"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Dosare cu fișiere .eml, un Maildir sau exportul Proton Mail: pune dosarul într-un .zip și încarcă-l. Dosarele lui devin etichete."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "Urmărește"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "Urmărește conversațiile automat"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Urmează redirecționările"
@@ -9096,8 +9109,17 @@ msgstr "Urmează aspectul sistemului"
 msgid "Followed conversations"
 msgstr "Conversații urmărite"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "Urmăritori"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "Urmărești"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "Urmărești"
 
@@ -13975,6 +13997,10 @@ msgstr "Nimeni altcineva nu citește această căsuță."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Nimeni altcineva nu o vede."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "Nimeni nu urmărește această conversație"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "Ce pot alege oamenii când trimit feedback din aplicațiile și paginile
 msgid "What people wrote"
 msgstr "Ce au scris oamenii"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "Ce primești din ele se setează la „{label}”."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Ce caută cititorii"
@@ -25815,6 +25845,10 @@ msgstr "Când au fost de acord?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Când discuțiile se redeschid, te poți conecta cu același buton."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "Când răspund sau scriu o notă"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Când devine obligatoriu, membrii vizați se conectează din nou și își aprobă din nou aplicațiile conectate."
@@ -25867,6 +25901,10 @@ msgstr "Când ți-l atribuie altcineva."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "Când cineva mă menționează într-o notă"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "da, în documentație"
 msgid "Yesterday"
 msgstr "Ieri"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "Nu vei mai fi întrebat despre ele"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Încă nu ești într-un spațiu de lucru"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "Ești notificat aici de mesaje, răspunsuri și note, pentru că urmărești această conversație."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "Te-ai mai conectat la acest site din acest browser; fereastra se închid
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Nu urmărești nicio discuție. Le urmărești pe cele pe care le începi sau la care răspunzi."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "Urmărești această conversație"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Primești un secret nou o singură dată. Timp de 24 de ore fiecare livrare poartă două semnături, una cu secretul nou și una cu cel vechi, ca să îți poți actualiza receptorul fără să pierzi evenimente."
@@ -26627,6 +26674,10 @@ msgstr "Ai plecat din {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Pierzi imediat accesul la conversațiile lui, iar ciornele tale private de acolo se șterg. Poți reveni doar dacă cineva te invită din nou."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "Nu mai urmărești această conversație"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

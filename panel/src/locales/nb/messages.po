@@ -4279,6 +4279,10 @@ msgstr "Brukes på samtalen når en melding sendes med makroen; agenten kan ta u
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Brukes slik du velger det; lagres bare i denne nettleseren."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "Gjelder med en gang; tidligere samtaler forblir som de er."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Gjelder i alle arbeidsområdene dine og på alle enhetene dine, og for e-poster om innlogging og varsler."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Tilbake"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Tilbake fra utsettelse"
@@ -9084,6 +9088,15 @@ msgstr "Mapper som ikke er valgt eller aldri lest"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Mapper med .eml-filer, en Maildir eller eksporten fra Proton Mail: legg mappen i en .zip og last den opp. Mappene blir etiketter."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "Følg"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "Følg samtaler automatisk"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Følg omdirigeringer"
@@ -9096,8 +9109,17 @@ msgstr "Følg systemets utseende"
 msgid "Followed conversations"
 msgstr "Samtaler du følger"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "Følgere"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "Følger"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "Følger"
 
@@ -13975,6 +13997,10 @@ msgstr "Ingen andre leser denne postboksen."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Ingen andre ser den."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "Ingen følger denne samtalen"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "Hva folk kan velge når de sender tilbakemelding fra appene og sidene di
 msgid "What people wrote"
 msgstr "Hva folk skrev"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "Hva du varsles om fra dem, velges under «{label}»."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Hva lesere søker etter"
@@ -25815,6 +25845,10 @@ msgstr "Når sa de ja?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Når diskusjoner åpnes igjen, kan du koble til med samme knapp."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "Når jeg svarer eller skriver et notat"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Når det blir påkrevd, logger de berørte medlemmene inn på nytt og godkjenner de tilkoblede appene sine på nytt."
@@ -25867,6 +25901,10 @@ msgstr "Når noen andre tildeler den til deg."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "Når noen nevner meg i et notat"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "ja, i dokumentasjon"
 msgid "Yesterday"
 msgstr "I går"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "Du blir ikke spurt om dem igjen"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Du er ikke i et arbeidsområde ennå"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "Du varsles om meldinger, svar og notater her fordi du følger denne samtalen."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "Du har koblet til dette nettstedet fra denne nettleseren før; vinduet l
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Du følger ingen diskusjoner. Du følger dem du starter eller svarer i."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "Du følger denne samtalen"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Du får en ny hemmelighet én gang. I 24 timer har hver levering to signaturer, én med den nye og én med den gamle hemmeligheten, så du kan oppdatere mottakeren uten å miste hendelser."
@@ -26627,6 +26674,10 @@ msgstr "Du forlot {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Du mister tilgangen til samtalene der med en gang, og de private utkastene dine der slettes. Du kan bare komme tilbake hvis noen inviterer deg igjen."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "Du følger ikke lenger denne samtalen"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

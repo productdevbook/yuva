@@ -176,6 +176,15 @@ export function useActions({
     ...entry("print", t`Print…`, () => onOpen("print"), true),
     ...entry("unread", t`Mark as unread`, onUnread, !trashed),
     ...entry("pin", changes.pinned ? t`Unpin` : t`Pin to the top`, changes.pin, !trashed),
+    ...entry(
+      "follow",
+      changes.following
+        ? t({ message: "Following", context: "a conversation" })
+        : t({ message: "Follow", context: "a conversation" }),
+      changes.follow,
+      !trashed,
+      { checked: changes.following }
+    ),
     ...entry("star", changes.starred ? t`Remove the star` : t`Star`, changes.star, !trashed),
     ...entry("expand", t`Open or fold all messages`, onExpand, letters, quiet),
     ...entry("quoted", t`Show or hide quoted text`, onQuoted, letters, quiet),

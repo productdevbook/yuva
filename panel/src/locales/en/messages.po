@@ -4273,6 +4273,10 @@ msgstr "Applied to the conversation when a message is sent with the macro; the a
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Applies as you choose it; kept in this browser only."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "Applies at once; earlier conversations stay as they are."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
@@ -4841,7 +4845,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Back"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Back from snooze"
@@ -9078,6 +9082,15 @@ msgstr "Folders not chosen or never read"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "Follow"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "Follow conversations automatically"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Follow redirects"
@@ -9090,8 +9103,17 @@ msgstr "Follow the system appearance"
 msgid "Followed conversations"
 msgstr "Followed conversations"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "Followers"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "Following"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "Following"
 
@@ -13969,6 +13991,10 @@ msgstr "Nobody else reads this mailbox."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Nobody else sees it."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "Nobody follows this conversation"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25656,6 +25682,10 @@ msgstr "What people can pick when they send feedback from your apps and pages"
 msgid "What people wrote"
 msgstr "What people wrote"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "What reaches you from them is set under “{label}”."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "What readers search for"
@@ -25809,6 +25839,10 @@ msgstr "When did they agree?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "When discussions open again, you can connect with the same button."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "When I reply or write a note"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "When it becomes required, covered members sign in again and approve their connected apps again."
@@ -25861,6 +25895,10 @@ msgstr "When someone else assigns it to you."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "When someone mentions me in a note"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26404,6 +26442,7 @@ msgstr "yes, in docs"
 msgid "Yesterday"
 msgstr "Yesterday"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26457,6 +26496,10 @@ msgstr "You are not asked about them again"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "You are not in a workspace yet"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "You are notified here of messages, replies and notes because you follow this conversation."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26562,6 +26605,10 @@ msgstr "You connected to this site from this browser before; the window closes b
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "You follow no discussions. You follow the ones you start or reply to."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "You follow this conversation"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
@@ -26621,6 +26668,10 @@ msgstr "You left {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "You no longer follow this conversation"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

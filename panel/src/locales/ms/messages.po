@@ -4279,6 +4279,10 @@ msgstr "Digunakan pada perbualan apabila mesej dihantar dengan makro; ejen boleh
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Digunakan mengikut pilihan anda; disimpan dalam pelayar ini sahaja."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "Berkuat kuasa serta-merta; perbualan terdahulu kekal seperti sedia ada."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Digunakan dalam semua ruang kerja dan pada semua peranti anda, serta pada e-mel log masuk dan pemberitahuan."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Kembali"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Kembali daripada tangguh"
@@ -9084,6 +9088,15 @@ msgstr "Folder tidak dipilih atau tidak pernah dibaca"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Folder fail .eml, Maildir atau eksport Proton Mail: letakkan folder dalam .zip dan muat naik. Foldernya menjadi label."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "Ikuti"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "Ikuti perbualan secara automatik"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Ikut ubah hala"
@@ -9096,8 +9109,17 @@ msgstr "Ikut penampilan sistem"
 msgid "Followed conversations"
 msgstr "Perbualan yang diikuti"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "Pengikut"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
+msgid "Following"
+msgstr "Mengikuti"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
 msgid "Following"
 msgstr "Mengikuti"
 
@@ -13975,6 +13997,10 @@ msgstr "Tiada orang lain membaca peti mel ini."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Tiada orang lain melihatnya."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "Tiada sesiapa mengikuti perbualan ini"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "Pilihan yang boleh dibuat orang apabila menghantar maklum balas daripada
 msgid "What people wrote"
 msgstr "Apa yang orang tulis"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "Perkara yang sampai kepada anda ditetapkan di bawah “{label}”."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Apa yang dicari pembaca"
@@ -25815,6 +25845,10 @@ msgstr "Bila mereka bersetuju?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Apabila perbincangan dibuka semula, anda boleh menyambung dengan butang yang sama."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "Apabila saya membalas atau menulis nota"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Apabila ia menjadi wajib, ahli yang terlibat log masuk semula dan meluluskan semula apl yang disambungkan."
@@ -25867,6 +25901,10 @@ msgstr "Apabila orang lain menugaskannya kepada anda."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "Apabila seseorang menyebut saya dalam nota"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "ya, dalam dokumen"
 msgid "Yesterday"
 msgstr "Semalam"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "Anda tidak ditanya lagi tentangnya"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Anda belum berada dalam ruang kerja"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "Anda dimaklumkan tentang mesej, balasan dan nota di sini kerana anda mengikuti perbualan ini."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "Anda pernah bersambung ke tapak ini daripada pelayar ini; tetingkap akan
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Anda tidak mengikuti perbincangan. Anda mengikuti yang anda mulakan atau balas."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "Anda mengikuti perbualan ini"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Anda mendapat rahsia baharu sekali. Selama 24 jam setiap penghantaran membawa dua tandatangan, satu dengan rahsia baharu dan satu dengan yang lama, supaya anda boleh mengemas kini penerima tanpa kehilangan peristiwa."
@@ -26627,6 +26674,10 @@ msgstr "Anda meninggalkan {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Anda kehilangan akses kepada perbualannya serta-merta dan draf peribadi anda di sana dipadam. Anda boleh kembali hanya apabila seseorang menjemput anda lagi."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "Anda tidak lagi mengikuti perbualan ini"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"

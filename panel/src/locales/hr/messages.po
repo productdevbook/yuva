@@ -4279,6 +4279,10 @@ msgstr "Primjenjuje se na razgovor kad se poruka pošalje s makroom; agent može
 msgid "Applies as you choose it; kept in this browser only."
 msgstr "Primjenjuje se čim odaberete; sprema se samo u ovom pregledniku."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "Applies at once; earlier conversations stay as they are."
+msgstr "Primjenjuje se odmah; raniji razgovori ostaju kakvi jesu."
+
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Applies in all your workspaces and on all your devices, and to sign-in and notification e-mails."
 msgstr "Primjenjuje se u svim vašim radnim prostorima i na svim uređajima te na e-poruke za prijavu i obavijesti."
@@ -4847,7 +4851,7 @@ msgstr "Ayşe"
 msgid "Back"
 msgstr "Natrag"
 
-#: src/features/notifications/FeedRows.tsx
+#: src/components/ReturnedMark.tsx
 #: src/features/notifications/feedText.ts
 msgid "Back from snooze"
 msgstr "Vraćeno iz odgode"
@@ -9084,6 +9088,15 @@ msgstr "Mape koje nisu odabrane ili nikad pročitane"
 msgid "Folders of .eml files, a Maildir or Proton Mail's export: put the folder in a .zip and upload it. Its folders become labels."
 msgstr "Mape .eml datoteka, Maildir ili izvoz iz Proton Maila: stavite mapu u .zip i učitajte je. Njezine mape postaju oznake."
 
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Follow"
+msgstr "Prati"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "Follow conversations automatically"
+msgstr "Automatski prati razgovore"
+
 #: src/features/status/HttpFields.tsx
 msgid "Follow redirects"
 msgstr "Slijedi preusmjeravanja"
@@ -9096,10 +9109,19 @@ msgstr "Prati izgled sustava"
 msgid "Followed conversations"
 msgstr "Praćeni razgovori"
 
+#: src/features/conversation/details/Followers.tsx
+msgid "Followers"
+msgstr "Pratitelji"
+
 #: src/features/account/AccountPage.tsx
 #: src/features/account/MemberAccount.tsx
 msgid "Following"
 msgstr "Praćeno"
+
+#: src/features/conversation/useActions.ts
+msgctxt "a conversation"
+msgid "Following"
+msgstr "Pratite"
 
 #: src/features/broadcasts/sending/SendersPage.tsx
 msgid "Footer"
@@ -13975,6 +13997,10 @@ msgstr "Nitko drugi ne čita ovaj sandučić."
 #: src/features/settings/inbox/MacrosPage.tsx
 msgid "Nobody else sees it."
 msgstr "Nitko drugi ga ne vidi."
+
+#: src/features/conversation/details/Followers.tsx
+msgid "Nobody follows this conversation"
+msgstr "Nitko ne prati ovaj razgovor"
 
 #: src/features/broadcasts/TestForm.tsx
 #: src/features/contact/ContactsPage.tsx
@@ -25662,6 +25688,10 @@ msgstr "Što ljudi mogu odabrati kad šalju povratne informacije iz vaših aplik
 msgid "What people wrote"
 msgstr "Što su ljudi napisali"
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "What reaches you from them is set under “{label}”."
+msgstr "Što iz njih dobivate postavlja se pod „{label}”."
+
 #: src/features/public/SummaryReaders.tsx
 msgid "What readers search for"
 msgstr "Što čitatelji traže"
@@ -25815,6 +25845,10 @@ msgstr "Kada su pristali?"
 msgid "When discussions open again, you can connect with the same button."
 msgstr "Kad se rasprave ponovno otvore, možete se povezati istim gumbom."
 
+#: src/features/settings/you/FollowCard.tsx
+msgid "When I reply or write a note"
+msgstr "Kad odgovorim ili napišem bilješku"
+
 #: src/features/settings/workspace/SsoPage.tsx
 msgid "When it becomes required, covered members sign in again and approve their connected apps again."
 msgstr "Kad postane obavezno, obuhvaćeni članovi ponovno se prijavljuju i ponovno odobravaju svoje povezane aplikacije."
@@ -25867,6 +25901,10 @@ msgstr "Kad vam je netko drugi dodijeli."
 #: src/features/broadcasts/trigger.ts
 msgid "when someone first signs in to {inbox}"
 msgstr "when someone first signs in to {inbox}"
+
+#: src/features/settings/you/FollowCard.tsx
+msgid "When someone mentions me in a note"
+msgstr "Kad me netko spomene u bilješci"
 
 #: src/features/broadcasts/TriggeredListPage.tsx
 msgid "When someone signs in for the first time, joins a list or starts to match a condition, one e-mail goes to them after the delay you pick."
@@ -26410,6 +26448,7 @@ msgstr "da, u dokumentaciji"
 msgid "Yesterday"
 msgstr "Jučer"
 
+#: src/features/conversation/details/Followers.tsx
 #: src/features/conversation/details/Settings.tsx
 #: src/features/conversation/messages/Events.tsx
 #: src/features/conversation/messages/parts.tsx
@@ -26463,6 +26502,10 @@ msgstr "Više vas nećemo pitati o njima"
 #: src/features/auth/Entry.tsx
 msgid "You are not in a workspace yet"
 msgstr "Još niste u radnom prostoru"
+
+#: src/features/conversation/details/Notifications.tsx
+msgid "You are notified here of messages, replies and notes because you follow this conversation."
+msgstr "Ovdje ste obaviješteni o porukama, odgovorima i bilješkama jer pratite ovaj razgovor."
 
 #: src/features/conversation/details/Notifications.tsx
 msgid "You are notified here when someone mentions you or assigns it to you."
@@ -26568,6 +26611,10 @@ msgstr "Već ste se povezali s ovim web-mjestom iz ovog preglednika; prozor će 
 msgid "You follow no discussions. You follow the ones you start or reply to."
 msgstr "Ne pratite nijednu raspravu. Pratite one koje započnete ili u kojima odgovorite."
 
+#: src/features/conversation/follow.ts
+msgid "You follow this conversation"
+msgstr "Pratite ovaj razgovor"
+
 #: src/features/settings/connections/WebhookPage.tsx
 msgid "You get a new secret once. For 24 hours every delivery carries two signatures, one with the new and one with the old secret, so you can update your receiver without losing events."
 msgstr "Novu tajnu dobivate jednom. 24 sata svaka isporuka nosi dva potpisa, jedan novom, a jedan starom tajnom, pa možete ažurirati primatelja bez gubitka događaja."
@@ -26627,6 +26674,10 @@ msgstr "Napustili ste {name}"
 #: src/features/account/Workspaces.tsx
 msgid "You lose access to its conversations at once and your private drafts there are deleted. You can come back only when someone invites you again."
 msgstr "Odmah gubite pristup njegovim razgovorima, a vaše privatne skice ondje se brišu. Vratiti se možete samo ako vas netko ponovno pozove."
+
+#: src/features/conversation/follow.ts
+msgid "You no longer follow this conversation"
+msgstr "Više ne pratite ovaj razgovor"
 
 #: src/app/CommandMenu.tsx
 msgid "you opened it {when}"
