@@ -148,7 +148,7 @@ func (s *Server) TestMyDevice(ctx context.Context, req oas.TestMyDeviceRequestOb
 	if err != nil {
 		return nil, err
 	}
-	if !s.pushesToApp(client) {
+	if !s.pushesToApp(client.ClientKey, client.Scopes) {
 		return nil, errDevicePushDisabled
 	}
 	person, err := s.st.GetPerson(ctx, p.personID)

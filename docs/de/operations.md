@@ -397,6 +397,7 @@ Befehle, die eine ID oder ein Secret ausgeben, schreiben nur das auf stdout.
 | `ingest-email --to <address> [--from <address>]` | Stellt eine Rohnachricht von stdin zu ([E-Mail](email.md#beliebiger-mta-yuva-ingest-email)). |
 | `master-key rotate\|check [--batch <n>]` | Versiegelt gespeicherte Geheimnisse unter dem neuen Master-Key neu oder meldet, was noch nicht darunter liegt ([Master-Key rotieren](#master-key-rotieren)). |
 | `vapid-keys` | Gibt ein neues Web-Push-Schlüsselpaar aus. Braucht keine Datenbank. |
+| `push-relay` | Betreibt ein Push-Relay für Mitglieds-Apps ([Ein Relay betreiben](member-apps.md#ein-relay-betreiben)). Braucht keine Datenbank. |
 
 Alles andere (Chat- und App-Kanäle, Mitglieder, Webhooks, Identitäts-Secrets) verwalten Sie im Panel
 oder über `/v1`.

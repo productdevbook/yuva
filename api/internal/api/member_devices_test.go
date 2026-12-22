@@ -47,7 +47,16 @@ type fakeRelay struct {
 	servers  int
 	key      string
 	serverUp bool
-	got      []relayDelivery
+	// wait is the Retry-After of refusals; giving runs while a server waits for its key.
+	wait   string
+	giving func()
+	got    []relayDelivery
+}
+
+var relayCodes = map[int]string{
+	http.StatusBadRequest: "validation_failed", http.StatusUnauthorized: "invalid_key", http.StatusForbidden: "server_blocked",
+	http.StatusGone: "token_gone", http.StatusRequestEntityTooLarge: "payload_too_large", http.StatusUnprocessableEntity: "app_not_served",
+	http.StatusTooManyRequests: "rate_limited", http.StatusBadGateway: "upstream_unavailable", http.StatusServiceUnavailable: "a code of its own",
 }
 
 func newFakeRelay(t *testing.T) *fakeRelay {
@@ -69,7 +78,10 @@ func (f *fakeRelay) serve(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(v)
 	}
 	refuse := func(status int, code string) {
-		answer(status, map[string]any{"code": code, "detail": "said the relay"})
+		if f.wait != "" {
+			w.Header().Set("Retry-After", f.wait)
+		}
+		answer(status, map[string]any{"code": code, "detail": "you sent " + r.Header.Get("Authorization") + " " + string(body)})
 	}
 	if r.Method != http.MethodPost {
 		f.t.Errorf("%s %s", r.Method, r.URL.Path)
@@ -79,6 +91,9 @@ func (f *fakeRelay) serve(w http.ResponseWriter, r *http.Request) {
 		if !f.serverUp {
 			refuse(http.StatusBadGateway, "upstream_unavailable")
 			return
+		}
+		if f.giving != nil {
+			f.giving()
 		}
 		f.servers++
 		f.key = fmt.Sprintf("key-%d-%s", f.servers, unique("k"))
@@ -112,7 +127,7 @@ func (f *fakeRelay) serve(w http.ResponseWriter, r *http.Request) {
 		}
 		f.got = append(f.got, d)
 		if s := f.status[token]; s != 0 {
-			refuse(s, "refused")
+			refuse(s, relayCodes[s])
 			return
 		}
 		answer(http.StatusOK, map[string]any{})
@@ -233,7 +248,7 @@ func (h *harness) runDevicePushes(ws string) (retries int) {
 		if err := json.Unmarshal(j.args, &a); err != nil {
 			h.t.Fatal(err)
 		}
-		retry, err := h.srv.SendDevicePush(context.Background(), a)
+		retry, _, err := h.srv.SendDevicePush(context.Background(), a)
 		if err != nil {
 			h.t.Fatal(err)
 		}
@@ -363,7 +378,8 @@ func TestMemberDeviceTestPush(t *testing.T) {
 	h, f := relayHarness(t)
 	nt := newNotifyTeam(t, h)
 	p := f.register(nt.owner, nt.ws, "Phone")
-	nt.open(h, nt.live, "unread")
+	conv := nt.open(h, nt.live, "unread")
+	nt.agent.expect(http.StatusOK, "PATCH", "/v1/conversations/"+conv, map[string]any{"assignee_id": nt.ownerID})
 	h.runNotifyOnly(nt.ws)
 	h.runDevicePushes(nt.ws)
 	f.take()
@@ -372,7 +388,7 @@ func TestMemberDeviceTestPush(t *testing.T) {
 	h.runDevicePushes(nt.ws)
 	d := f.told(p, f.take(), "test")[0]
 	unread := p.app.expect(http.StatusOK, "GET", "/v1/me/feed/counts", nil).body["unread"]
-	if d.payload["badge"] != unread || unread == float64(0) || d.payload["title"] != sent.str("title") || d.payload["url"] != "/" {
+	if d.payload["badge"] != unread || unread != float64(1) || d.payload["title"] != sent.str("title") || d.payload["url"] != "/" {
 		t.Fatalf("payload %v, %v unread", d.payload, unread)
 	}
 	want := map[string]any{"platform": "ios", "environment": "production", "app_id": "app.example.support", "device_id": p.id, "urgency": "normal", "collapse_id": "test"}
@@ -651,7 +667,7 @@ func TestDevicePushStopsWithAccess(t *testing.T) {
 		if err := json.Unmarshal(j.args, &a); err != nil {
 			t.Fatal(err)
 		}
-		if retry, err := off.srv.SendDevicePush(context.Background(), a); retry || err != nil || len(f.take()) != 0 {
+		if retry, _, err := off.srv.SendDevicePush(context.Background(), a); retry || err != nil || len(f.take()) != 0 {
 			t.Fatalf("member apps are off: %v %v", retry, err)
 		}
 	}
@@ -721,11 +737,18 @@ func TestDevicePushFollowsTheRelay(t *testing.T) {
 	f.told(p, f.take(), "test")
 
 	for status, again := range map[int]int{
-		http.StatusTooManyRequests: 1, http.StatusBadGateway: 1, http.StatusForbidden: 0, http.StatusUnprocessableEntity: 0, http.StatusRequestEntityTooLarge: 0,
+		http.StatusServiceUnavailable: 1, http.StatusTooManyRequests: 1, http.StatusBadGateway: 1, http.StatusForbidden: 0, http.StatusUnprocessableEntity: 0, http.StatusRequestEntityTooLarge: 0,
 	} {
 		f.answers(p, status)
-		if retries := push(); retries != again || !strings.Contains(lastError(), fmt.Sprint(status)) {
-			t.Errorf("%d: %d retries, %q", status, retries, lastError())
+		retries, e := push(), lastError()
+		if retries != again || !strings.HasPrefix(e, fmt.Sprintf("the push relay answered %d", status)) {
+			t.Errorf("%d: %d retries, %q", status, retries, e)
+		}
+		if known := status != http.StatusServiceUnavailable; known != strings.Contains(e, relayCodes[status]) {
+			t.Errorf("%d: %q", status, e)
+		}
+		if strings.Contains(e, "you sent") || strings.Contains(e, p.token) || strings.Contains(e, "Bearer") {
+			t.Errorf("%d: the relay's words are kept: %q", status, e)
 		}
 	}
 	if dev := myDevices(nt.owner)[0]; dev["last_failure_at"] == nil {
@@ -744,6 +767,188 @@ func TestDevicePushFollowsTheRelay(t *testing.T) {
 	}
 }
 
+// takeDevicePushes empties the queue of device pushes, as if the jobs were running.
+func (h *harness) takeDevicePushes(ws string) []api.DevicePushArgs {
+	h.t.Helper()
+	var out []api.DevicePushArgs
+	for _, j := range h.jobs("push_device_send", ws) {
+		var a api.DevicePushArgs
+		if err := json.Unmarshal(j.args, &a); err != nil {
+			h.t.Fatal(err)
+		}
+		out = append(out, a)
+		h.dropJob(j.id)
+	}
+	return out
+}
+
+func TestDevicePushWaitsAsTheRelayAsks(t *testing.T) {
+	t.Parallel()
+	h, f := relayHarness(t)
+	nt := newNotifyTeam(t, h)
+	p := f.register(nt.owner, nt.ws, "Phone")
+	f.answers(p, http.StatusTooManyRequests)
+	for header, want := range map[string]time.Duration{"90": 90 * time.Second, "": 0, "-5": 0, "soon": 0} {
+		f.set(func() { f.wait = header })
+		nt.owner.expect(http.StatusAccepted, "POST", "/v1/me/devices/"+p.id+"/test", nil)
+		for _, a := range h.takeDevicePushes(nt.ws) {
+			if retry, wait, err := h.srv.SendDevicePush(context.Background(), a); err != nil || !retry || wait != want {
+				t.Errorf("Retry-After %q: %v %v %v", header, retry, wait, err)
+			}
+		}
+	}
+}
+
+func TestDevicePushNeedsConversationsRead(t *testing.T) {
+	t.Parallel()
+	h, f := relayHarness(t)
+	nt := newNotifyTeam(t, h)
+	p := f.register(nt.owner, nt.ws, "Phone")
+	nt.open(h, nt.live, "hello")
+	h.runNotifyOnly(nt.ws)
+	if n := len(h.jobs("push_device_send", nt.ws)); n != 1 {
+		t.Fatalf("%d jobs", n)
+	}
+	h.exec("UPDATE oauth_grants SET scopes = '{contacts:read}' WHERE id = (SELECT grant_id FROM member_devices WHERE id = $1)", p.id)
+	if retries := h.runDevicePushes(nt.ws); retries != 0 || len(f.take()) != 0 {
+		t.Fatal("an app that may not read conversations was pushed one")
+	}
+	nt.open(h, nt.live, "hello again")
+	h.runNotifyOnly(nt.ws)
+	if n := len(h.jobs("push_device_send", nt.ws)); n != 0 {
+		t.Fatalf("%d jobs for an app that may not read conversations", n)
+	}
+	nt.owner.expectProblem(http.StatusNotFound, "push_disabled", "POST", "/v1/me/devices/"+p.id+"/test", nil)
+}
+
+func TestListedAppNeedsStatusReadForMonitors(t *testing.T) {
+	t.Parallel()
+	h, f := relayHarness(t)
+	tm := newTeam(t, h)
+	h.oauthToken(tm.owner, tm.ws, "Our app", testOrigin+"/mcp", []string{"conversations:read"})
+	var clientID string
+	if err := h.st.Pool.QueryRow(context.Background(),
+		"SELECT c.client_id FROM oauth_grants g JOIN oauth_clients c ON c.id = g.client_id WHERE g.workspace_id = $1", tm.ws).Scan(&clientID); err != nil {
+		t.Fatal(err)
+	}
+	h.firstParty.Store(clientID, true)
+	app, _ := h.memberListedApp(tm.owner, tm.ws, clientID)
+	p := f.phone(app)
+	p.id = app.expect(http.StatusCreated, "POST", "/v1/me/devices", p.body()).str("id")
+	raw, _ := json.Marshal(map[string]any{"event": "new_async_conversation", "title": "API is down", "body": "Lag", "url": "/", "tag": "status-monitor-1", "inbox_id": tm.inbox})
+	args := api.DevicePushArgs{WorkspaceID: uuid.MustParse(tm.ws), DeviceID: uuid.MustParse(p.id), Payload: raw, TTL: 60, Urgency: "high", Scope: "status:read"}
+	send := func() []relayDelivery {
+		t.Helper()
+		if retry, _, err := h.srv.SendDevicePush(context.Background(), args); err != nil || retry {
+			t.Fatalf("send: %v %v", retry, err)
+		}
+		return f.take()
+	}
+	if len(send()) != 0 {
+		t.Fatal("a listed app without status:read heard of a monitor")
+	}
+	h.exec("UPDATE oauth_grants SET scopes = '{conversations:read,status:read}' WHERE id = (SELECT grant_id FROM member_devices WHERE id = $1)", p.id)
+	f.told(p, send(), "new_async_conversation")
+}
+
+func TestPushesReadAgainWhatTheyShow(t *testing.T) {
+	t.Parallel()
+	keys := testVAPIDKeys(t)
+	fake := newFakePushService(t, keys.PublicKey)
+	h, f := relayHarness(t, func(d *api.Deps) {
+		d.Webhooks.AllowPrivate = true
+		d.Push.Keys, d.Push.HTTPClient = keys, fake.srv.Client()
+	})
+	nt := newNotifyTeam(t, h)
+	b := fake.subscribe(nt.agent)
+	f.register(nt.agent, nt.ws, "Phone")
+	second := nt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second"), "mode": "live"}).body["inbox"].(map[string]any)["id"].(string)
+	target := nt.open(h, nt.live, "the target")
+	h.runNotifyOnly(nt.ws)
+	h.runPushes(nt.ws)
+	h.runDevicePushes(nt.ws)
+	fake.take()
+	f.take()
+	trash := func(conv string) { nt.owner.expect(http.StatusOK, "DELETE", "/v1/conversations/"+conv, nil) }
+	for _, tc := range []struct {
+		name string
+		then func(conv string)
+		want int
+	}{
+		{"nothing", func(string) {}, 1},
+		{"redaction", func(conv string) {
+			id := lastOf(messages(nt.owner, conv), "message")["id"].(string)
+			nt.owner.expect(http.StatusOK, "POST", "/v1/messages/"+id+"/redact", nil)
+		}, 0},
+		{"trash", trash, 0},
+		{"deletion", func(conv string) {
+			trash(conv)
+			nt.owner.expect(http.StatusOK, "POST", "/v1/conversations/delete", map[string]any{"ids": []string{conv}})
+		}, 0},
+		{"merge", func(conv string) {
+			nt.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+target+"/merge", map[string]any{"source_ids": []string{conv}})
+		}, 0},
+		{"move out of sight", func(conv string) {
+			nt.owner.expect(http.StatusOK, "POST", "/v1/conversations/"+conv+"/move", map[string]any{"inbox_id": second})
+		}, 0},
+	} {
+		conv := nt.open(h, nt.live, "hello")
+		h.runNotifyOnly(nt.ws)
+		var browsers []api.PushArgs
+		for _, j := range h.jobs("push_send", nt.ws) {
+			var a api.PushArgs
+			if err := json.Unmarshal(j.args, &a); err != nil {
+				t.Fatal(err)
+			}
+			browsers = append(browsers, a)
+			h.dropJob(j.id)
+		}
+		devices := h.takeDevicePushes(nt.ws)
+		if len(browsers) != 1 || len(devices) != 1 {
+			t.Fatalf("%s: %d browser and %d device pushes", tc.name, len(browsers), len(devices))
+		}
+		tc.then(conv)
+		for _, j := range h.jobs("notify", nt.ws) {
+			h.dropJob(j.id)
+		}
+		if retry, err := h.srv.SendPush(context.Background(), browsers[0]); err != nil || retry {
+			t.Fatalf("%s: %v %v", tc.name, retry, err)
+		}
+		if retry, _, err := h.srv.SendDevicePush(context.Background(), devices[0]); err != nil || retry {
+			t.Fatalf("%s: %v %v", tc.name, retry, err)
+		}
+		if toBrowser, toDevice := fake.to(fake.take(), b), f.take(); len(toBrowser) != tc.want || len(toDevice) != tc.want {
+			t.Errorf("after %s: %d browser and %d device pushes, want %d", tc.name, len(toBrowser), len(toDevice), tc.want)
+		}
+	}
+}
+
+func TestDevicePushChecksAccessAfterTheKey(t *testing.T) {
+	t.Parallel()
+	h, f := relayHarness(t)
+	nt := newNotifyTeam(t, h)
+	p := f.register(nt.agent, nt.ws, "Phone")
+	hide := func() {
+		if _, err := h.st.Pool.Exec(context.Background(), "UPDATE conversations SET trashed_at = now() WHERE workspace_id = $1", nt.ws); err != nil {
+			t.Error(err)
+		}
+	}
+	for _, name := range []string{"first key", "key after a 401"} {
+		nt.open(h, nt.live, "hello")
+		h.runNotifyOnly(nt.ws)
+		asked := f.asked()
+		f.set(func() { f.key, f.giving = "forgotten", hide })
+		if retries := h.runDevicePushes(nt.ws); retries != 0 || len(f.take()) != 0 || f.asked() != asked+1 {
+			t.Fatalf("%s: a push went out for a conversation trashed meanwhile (%d retries, %d keys)", name, retries, f.asked()-asked)
+		}
+	}
+	f.set(func() { f.giving = nil })
+	nt.open(h, nt.live, "hello")
+	h.runNotifyOnly(nt.ws)
+	h.runDevicePushes(nt.ws)
+	f.told(p, f.take(), "new_live_conversation")
+}
+
 func TestDevicePushFitsWhatPhonesTake(t *testing.T) {
 	t.Parallel()
 	h, f := relayHarness(t)
@@ -752,7 +957,7 @@ func TestDevicePushFitsWhatPhonesTake(t *testing.T) {
 	send := func(title, body string) relayDelivery {
 		t.Helper()
 		raw, _ := json.Marshal(map[string]any{"event": "test", "title": title, "body": body, "url": "/", "tag": "test"})
-		retry, err := h.srv.SendDevicePush(context.Background(), api.DevicePushArgs{
+		retry, _, err := h.srv.SendDevicePush(context.Background(), api.DevicePushArgs{
 			WorkspaceID: uuid.MustParse(nt.ws), DeviceID: uuid.MustParse(p.id), Payload: raw, TTL: 60, Urgency: "normal",
 		})
 		if err != nil || retry {

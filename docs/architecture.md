@@ -3015,9 +3015,13 @@ caller, because the phone changed hands. `pushTargetsFor` answers the browsers a
 to, so every source (messages, SLA, scheduled and failed sends, forwarded mail, broadcast replies, status
 monitors) follows the same settings, viewing, away, pause and quiet hours for both, and either works without the
 other: a server without VAPID keys still pushes to apps. One `push_device_send` job sends each, with the same
-TTL, urgency and collapse id. Before every attempt it asks what the app's own request would be asked: a grant
-that is not revoked, with an unexpired refresh token and for the whole API, single sign-on, `YUVA_MEMBER_APPS`,
-and the member's access to the inbox. Redaction deletes the jobs that quote the message. Whatever revokes a
+TTL, urgency and collapse id. On every attempt, after it has the relay's key and again after a `401`, it asks what the app's own request
+would be asked: a grant that is not revoked, with an unexpired refresh token, for the whole API and with
+`conversations:read` (a monitor's push to a listed client also needs `status:read`), single sign-on and
+`YUVA_MEMBER_APPS`. Last before the text is sent, to browsers and devices alike (`pushStillShown`), it reads the
+message and the conversation again, without a lock, and drops the push when the message is redacted, deleted or in
+another conversation, the conversation is trashed, deleted or merged away, or the member cannot read the inbox it
+is in now. Redaction deletes the jobs that quote the message. Whatever revokes a
 grant deletes its device in the same transaction; a registration locks the member's grants first, so neither
 misses the other. Settings, Notifications in the panel lists the member's devices beside their browsers, to test
 or remove; a removed one is back when its app next registers.
@@ -3030,7 +3034,10 @@ with the text of the device id as additional data, from at most 2,500 bytes (the
 title), since APNs takes 4 KB. The first send asks the relay for this server's key (`POST /v1/servers`), kept
 sealed in `push_relay_keys`, one for each relay URL. That column is not re-sealed on a master key rotation: a
 key that no longer opens, or that the relay answers `401`, is dropped and asked for once more. `410` deletes the
-device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device.
+device, `429`, 5xx and network errors are retried (5 attempts), other answers are recorded on the device. A
+`Retry-After` postpones the job without costing an attempt, and a push whose TTL ends before then is given up.
+What a relay writes in an answer is never stored or logged, only our own words for its status and known code. The
+server waits 30 seconds for an answer, longer than the relay waits for APNs and FCM.
 Registration never waits for the relay.
 
 While the panel is open, each browser can also alert in the tab itself (Settings ›
@@ -3069,6 +3076,24 @@ UTC), through the server mailer in the member's language. It holds counts, media
 the targets against the actuals for the inboxes the member still sees at send time; never a subject, a
 name, an address or text of any conversation. Member sessions only; nobody reads another member's
 subscription; no audit row and no MCP tool.
+
+### Push relay (M54)
+
+APNs and FCM take a push only from the holder of an app's credentials, so a server reaches the store apps
+through a relay (#367). It is `yuva push-relay`, a command of the server binary
+(`api/internal/pushrelay`, `api/internal/apppush`), without a database: a server's key is
+`yuva_rk_<server id>.<HMAC-SHA256 of the id under YUVA_RELAY_SECRET>`, given to anyone who asks
+(`POST /v1/servers`, 10 a day per address, IPv6 per /64, ports ignored, unreadable forwarded addresses as one), and blocking is a list of ids in
+`YUVA_RELAY_BLOCKED`. `POST /v1/push` takes ciphertext in base64 and no text to show: iOS gets the
+app's own `push_fallback` string with `mutable-content`, Android a data message, both with `y` (the
+payload) and `d` (the device id). The collapse id they get is a hash of the server id and the one given, so
+servers do not replace each other's notifications. Limits (600 a minute and 100,000 a day per server, 60 a minute per server
+and device token, 240 a minute per device token from all servers, so one server cannot silence the others on a phone) are counted in the process, at most 100,000 windows of each kind; a flood beyond that drops
+windows instead of refusing everyone. An iOS push is refused unless `app_id` is the relay's bundle id; for
+Android, Firebase says whether the token is of its project. APNs' `BadDeviceToken` and
+`DeviceTokenNotForTopic` count as `410 token_gone` only once a push has succeeded in that environment since the
+start, as before that the relay's own settings may be wrong. The log has the server id and APNs' or FCM's
+reason, never a token, payload or key. Contract and errors: `docs/member-apps.md`.
 
 ### Slack (M32)
 

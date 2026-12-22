@@ -549,7 +549,9 @@ func (s *Server) NotifyScheduledFailed(ctx context.Context, a ScheduledFailedArg
 				Event: oas.ScheduledSendFailed, Title: m.Subject, Body: strings.TrimSpace(m.Text), Url: conversationPath(ws, c.ID),
 				Tag: "scheduled-" + msg.ID.String(), ConversationId: &conv, WorkspaceId: &ws, InboxId: &inbox,
 			}
-			if _, err := s.jobs.InsertMany(ctx, pushJobs(targets, s.pushArgs(&ws, payload, in, c))); err != nil {
+			args := s.pushArgs(&ws, payload, in, c)
+			args.MessageID = &msg.ID
+			if _, err := s.jobs.InsertMany(ctx, pushJobs(targets, args)); err != nil {
 				return err
 			}
 		}

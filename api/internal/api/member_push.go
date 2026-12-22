@@ -12,8 +12,12 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"net"
 	"net/http"
+	"slices"
 	"sort"
+	"strconv"
+	"strings"
 	"time"
 	"uuid"
 
@@ -30,6 +34,12 @@ const (
 	maxPushPlaintext  = 2500
 	maxRelayAnswer    = 64 << 10
 	maxRelayKeyLength = 1000
+	maxRelayWait      = 7 * 24 * 60 * 60
+
+	// The relay gives APNs and FCM 20 seconds; giving up before it answers would send a delivered push again.
+	relayTimeout = 30 * time.Second
+	// A key and a push, both once more after a 401.
+	devicePushTimeout = 4*relayTimeout + 10*time.Second
 )
 
 // pushTarget is one browser or one member app device a notification goes to.
@@ -41,10 +51,10 @@ type pushTarget struct {
 // pushOn reports whether this server can push to members at all, to browsers or to member apps.
 func (s *Server) pushOn() bool { return s.push != nil || s.relay != nil }
 
-// pushesToApp reports whether devices of this OAuth client get pushes: a relay is set, and the client is a
-// member app the operator has not turned off.
-func (s *Server) pushesToApp(clientKey string) bool {
-	return s.relay != nil && s.firstParty(clientKey) && !s.memberAppRefused(clientKey)
+// pushesToApp reports whether devices of a grant get pushes: a relay is set, the client is a member app the
+// operator has not turned off, and the grant may read conversations, which every push quotes or counts.
+func (s *Server) pushesToApp(clientKey string, scopes []string) bool {
+	return s.relay != nil && s.firstParty(clientKey) && !s.memberAppRefused(clientKey) && slices.Contains(scopes, string(oas.ConversationsRead))
 }
 
 // pushTargetsFor lists where a notification in the workspace goes to now: nowhere while the person
@@ -70,7 +80,7 @@ func (s *Server) pushTargetsFor(ctx context.Context, memberID, personID, ws uuid
 			return nil, err
 		}
 		for _, d := range devices {
-			if s.pushesToApp(d.ClientKey) {
+			if s.pushesToApp(d.ClientKey, d.Scopes) {
 				out = append(out, pushTarget{device: d.ID})
 			}
 		}
@@ -85,7 +95,7 @@ func pushJobs(targets []pushTarget, a PushArgs) []river.InsertManyParams {
 		var args river.JobArgs
 		if t.device != uuid.Nil() {
 			args = DevicePushArgs{
-				WorkspaceID: *a.WorkspaceID, DeviceID: t.device, Payload: a.Payload, TTL: a.TTL, Urgency: a.Urgency, CollapseID: a.Topic, MessageID: a.MessageID,
+				WorkspaceID: *a.WorkspaceID, DeviceID: t.device, Payload: a.Payload, TTL: a.TTL, Urgency: a.Urgency, CollapseID: a.Topic, MessageID: a.MessageID, Scope: a.Scope,
 			}
 		} else {
 			a.SubscriptionID = t.subscription
@@ -104,6 +114,7 @@ type DevicePushArgs struct {
 	Urgency     string          `json:"urgency"`
 	CollapseID  string          `json:"collapse_id,omitempty"`
 	MessageID   *uuid.UUID      `json:"message_id,omitempty"`
+	Scope       oas.ApiKeyScope `json:"scope,omitempty"`
 }
 
 func (DevicePushArgs) Kind() string { return "push_device_send" }
@@ -118,86 +129,118 @@ type devicePushWorker struct {
 }
 
 func (w *devicePushWorker) Work(ctx context.Context, job *river.Job[DevicePushArgs]) error {
-	retry, err := w.s.SendDevicePush(ctx, job.Args)
+	retry, wait, err := w.s.SendDevicePush(ctx, job.Args)
 	if err != nil {
 		return err
 	}
-	if retry {
+	return devicePushAgain(retry, wait, job.CreatedAt.Add(time.Duration(job.Args.TTL)*time.Second), w.s.now())
+}
+
+// devicePushAgain is what a job returns after an attempt: a wait the relay asked for costs no attempt, and a
+// push that would be out of date by then is given up.
+func devicePushAgain(retry bool, wait time.Duration, expires, now time.Time) error {
+	switch {
+	case !retry:
+		return nil
+	case wait <= 0:
 		return errPushRetry
+	case now.Add(wait).After(expires):
+		return nil
 	}
-	return nil
+	return river.JobSnooze(wait)
 }
 
 func (w *devicePushWorker) Timeout(*river.Job[DevicePushArgs]) time.Duration {
-	return pushAttemptTimeout
+	return devicePushTimeout
 }
 
-// SendDevicePush makes one attempt to deliver a push to a member app through the relay, when the app
-// could still read what it quotes. It reports whether to try again.
-func (s *Server) SendDevicePush(ctx context.Context, a DevicePushArgs) (bool, error) {
+// SendDevicePush makes one attempt to deliver a push to a member app through the relay. It reports whether to
+// try again, and how long the relay asked to wait before that.
+func (s *Server) SendDevicePush(ctx context.Context, a DevicePushArgs) (bool, time.Duration, error) {
 	if s.relay == nil {
-		return false, nil
+		return false, 0, nil
 	}
+	for renewed := false; ; renewed = true {
+		// Asking for the key can take long, so what the app may read is checked after it.
+		k, r, err := s.relayKey(ctx)
+		if err != nil {
+			return false, 0, err
+		}
+		d, badge, ok, err := s.deviceToPush(ctx, a)
+		if err != nil || !ok {
+			return false, 0, err
+		}
+		if r.err == nil {
+			key, err := s.secrets.Open(d.Key, deviceKeyContext(a.WorkspaceID, d.ID))
+			if err != nil {
+				return false, 0, s.devicePushFailed(ctx, a.WorkspaceID, d, "the device's key does not open with the master key; the app must register again")
+			}
+			var n oas.PushNotification
+			if err := json.Unmarshal(a.Payload, &n); err != nil {
+				return false, 0, err
+			}
+			payload, err := sealPush(key, d.ID, pushPlaintext(n, badge))
+			if err != nil {
+				return false, 0, err
+			}
+			r = s.relay.post(ctx, "/v1/push", k.Key, s.relayAgent(), relayMessage{
+				Platform: d.Platform, Environment: d.Environment, AppID: d.AppID, Token: d.Token, DeviceID: d.ID.String(),
+				Payload: payload, CollapseID: a.CollapseID, Urgency: a.Urgency, TTL: a.TTL,
+			}, nil)
+			if r.status == http.StatusUnauthorized && !renewed {
+				if err := s.dropRelayKey(ctx, k.ServerID); err != nil {
+					return false, 0, err
+				}
+				continue
+			}
+		}
+		switch {
+		case r.err == nil:
+			return false, 0, s.st.DevicePushSucceeded(ctx, store.DevicePushSucceededParams{WorkspaceID: a.WorkspaceID, ID: d.ID, Token: d.Token, Now: s.now()})
+		case r.status == http.StatusGone:
+			s.log.InfoContext(ctx, "member device removed", slog.String("device_id", d.ID.String()), slog.Any("reason", r.err))
+			_, err := s.st.DropMemberDevice(ctx, store.DropMemberDeviceParams{WorkspaceID: a.WorkspaceID, ID: d.ID, Token: d.Token})
+			return false, 0, err
+		}
+		return r.retry, r.wait, s.devicePushFailed(ctx, a.WorkspaceID, d, r.err.Error())
+	}
+}
+
+func (s *Server) devicePushFailed(ctx context.Context, ws uuid.UUID, d store.GetLiveMemberDeviceRow, reason string) error {
+	return s.st.DevicePushFailed(ctx, store.DevicePushFailedParams{WorkspaceID: ws, ID: d.ID, Token: d.Token, Now: s.now(), Error: reason})
+}
+
+// deviceToPush is the device a push goes to and its unread count, when its app could still read what the
+// push shows.
+func (s *Server) deviceToPush(ctx context.Context, a DevicePushArgs) (d store.GetLiveMemberDeviceRow, badge int64, ok bool, err error) {
 	if live, err := s.workspaceLive(ctx, a.WorkspaceID); err != nil || !live {
-		return false, err
+		return d, 0, false, err
 	}
-	d, err := s.st.GetLiveMemberDevice(ctx, store.GetLiveMemberDeviceParams{WorkspaceID: a.WorkspaceID, ID: a.DeviceID, Now: s.now()})
+	d, err = s.st.GetLiveMemberDevice(ctx, store.GetLiveMemberDeviceParams{WorkspaceID: a.WorkspaceID, ID: a.DeviceID, Now: s.now()})
 	if store.IsNotFound(err) {
-		return false, nil
+		return d, 0, false, nil
 	}
 	if err != nil {
-		return false, err
+		return d, 0, false, err
 	}
-	if !s.pushesToApp(d.ClientKey) || d.Resource != s.apiResource() || d.DraftsOnly || d.InboxLimited {
-		return false, nil
+	if !s.pushesToApp(d.ClientKey, d.Scopes) || d.Resource != s.apiResource() || d.DraftsOnly || d.InboxLimited {
+		return d, 0, false, nil
+	}
+	// The built-in apps ask for no scope of a manager's page; what the member chose to hear of reaches them.
+	if a.Scope != "" && !builtinClient(d.ClientKey) && !slices.Contains(d.Scopes, string(a.Scope)) {
+		return d, 0, false, nil
 	}
 	var refused *apiError
 	if err := s.ssoGate(ctx, a.WorkspaceID, d.PersonID, d.Role, d.SsoSettingsID); errors.As(err, &refused) {
-		return false, nil
+		return d, 0, false, nil
 	} else if err != nil {
-		return false, err
+		return d, 0, false, err
 	}
-	if ok, err := s.pushStillAllowed(ctx, &a.WorkspaceID, a.Payload, d.PersonID); err != nil || !ok {
-		return false, err
+	if badge, err = s.unreadFeed(ctx, principal{workspaceID: a.WorkspaceID, memberID: d.MemberID, role: d.Role}); err != nil {
+		return d, 0, false, err
 	}
-	badge, err := s.unreadFeed(ctx, principal{workspaceID: a.WorkspaceID, memberID: d.MemberID, role: d.Role})
-	if err != nil {
-		return false, err
-	}
-	failed := func(reason string) error {
-		return s.st.DevicePushFailed(ctx, store.DevicePushFailedParams{WorkspaceID: a.WorkspaceID, ID: d.ID, Token: d.Token, Now: s.now(), Error: truncateRunes(reason, 1000)})
-	}
-	key, err := s.secrets.Open(d.Key, deviceKeyContext(a.WorkspaceID, d.ID))
-	if err != nil {
-		return false, failed("the device's key does not open with the master key; the app must register again")
-	}
-	var n oas.PushNotification
-	if err := json.Unmarshal(a.Payload, &n); err != nil {
-		return false, err
-	}
-	payload, err := sealPush(key, d.ID, pushPlaintext(n, badge))
-	if err != nil {
-		return false, err
-	}
-	r, err := s.relayPush(ctx, relayMessage{
-		Platform: d.Platform, Environment: d.Environment, AppID: d.AppID, Token: d.Token, DeviceID: d.ID.String(),
-		Payload: payload, CollapseID: a.CollapseID, Urgency: a.Urgency, TTL: a.TTL,
-	})
-	if err != nil {
-		return false, err
-	}
-	switch {
-	case r.err == nil:
-		return false, s.st.DevicePushSucceeded(ctx, store.DevicePushSucceededParams{WorkspaceID: a.WorkspaceID, ID: d.ID, Token: d.Token, Now: s.now()})
-	case r.status == http.StatusGone:
-		s.log.InfoContext(ctx, "member device removed", slog.String("device_id", d.ID.String()), slog.Any("reason", r.err))
-		_, err := s.st.DropMemberDevice(ctx, store.DropMemberDeviceParams{WorkspaceID: a.WorkspaceID, ID: d.ID, Token: d.Token})
-		return false, err
-	}
-	if err := failed(r.err.Error()); err != nil {
-		return false, err
-	}
-	return r.retry, nil
+	ok, err = s.pushStillShown(ctx, &a.WorkspaceID, a.MessageID, a.Payload, d.PersonID)
+	return d, badge, ok, err
 }
 
 type devicePush struct {
@@ -280,7 +323,52 @@ type relayServer struct {
 type relayResult struct {
 	status int
 	retry  bool
-	err    error
+	// wait is the Retry-After of an answer worth trying again.
+	wait time.Duration
+	err  error
+}
+
+// relayProblems are the answers this server knows. What a relay writes is never kept or logged: it could
+// repeat the device token or the key it was sent.
+var relayProblems = map[int]struct{ code, meaning string }{
+	http.StatusBadRequest:            {"validation_failed", "it did not accept the message"},
+	http.StatusUnauthorized:          {"invalid_key", "it does not know this server's key"},
+	http.StatusForbidden:             {"server_blocked", "it blocks this server"},
+	http.StatusGone:                  {"token_gone", "the device token is no longer valid"},
+	http.StatusRequestEntityTooLarge: {"payload_too_large", "the message is too large"},
+	http.StatusUnprocessableEntity:   {"app_not_served", "it does not send to this app"},
+	http.StatusTooManyRequests:       {"rate_limited", "too many messages"},
+	http.StatusBadGateway:            {"upstream_unavailable", "APNs or FCM did not accept the message"},
+}
+
+func relayProblem(status int, body []byte) error {
+	var p struct {
+		Code string `json:"code"`
+	}
+	_ = json.Unmarshal(body, &p)
+	if known, ok := relayProblems[status]; ok && p.Code == known.code {
+		return fmt.Errorf("the push relay answered %d %s: %s", status, known.code, known.meaning)
+	}
+	return fmt.Errorf("the push relay answered %d", status)
+}
+
+func relayUnreachable(err error) relayResult {
+	var slow net.Error
+	switch {
+	case errors.Is(err, webhook.ErrRefusedAddress):
+		return relayResult{err: errors.New("the push relay is on an address this server does not connect to")}
+	case errors.As(err, &slow) && slow.Timeout():
+		return relayResult{retry: true, err: errors.New("the push relay did not answer in time")}
+	}
+	return relayResult{retry: true, err: errors.New("the push relay could not be reached")}
+}
+
+func relayWait(h http.Header) time.Duration {
+	secs, err := strconv.Atoi(strings.TrimSpace(h.Get("Retry-After")))
+	if err != nil || secs < 1 {
+		return 0
+	}
+	return time.Duration(min(secs, maxRelayWait)) * time.Second
 }
 
 func (r *pushRelay) post(ctx context.Context, path, key, agent string, body, into any) relayResult {
@@ -301,21 +389,15 @@ func (r *pushRelay) post(ctx context.Context, path, key, agent string, body, int
 	req.Header.Set("User-Agent", agent)
 	res, err := r.client.Do(req)
 	if err != nil {
-		return relayResult{retry: !errors.Is(err, webhook.ErrRefusedAddress), err: fmt.Errorf("the push relay did not answer: %w", err)}
+		return relayUnreachable(err)
 	}
 	defer res.Body.Close()
 	raw, err := io.ReadAll(io.LimitReader(res.Body, maxRelayAnswer))
 	out := relayResult{status: res.StatusCode}
 	if res.StatusCode/100 != 2 {
-		var p struct {
-			Code   string `json:"code"`
-			Detail string `json:"detail"`
-		}
-		_ = json.Unmarshal(raw, &p)
-		out.retry = res.StatusCode == http.StatusTooManyRequests || res.StatusCode >= 500
-		out.err = fmt.Errorf("the push relay answered %d", res.StatusCode)
-		if p.Code != "" {
-			out.err = fmt.Errorf("the push relay answered %d %s: %s", res.StatusCode, p.Code, p.Detail)
+		out.err = relayProblem(res.StatusCode, raw)
+		if out.retry = res.StatusCode == http.StatusTooManyRequests || res.StatusCode >= 500; out.retry {
+			out.wait = relayWait(res.Header)
 		}
 		return out
 	}
@@ -326,7 +408,7 @@ func (r *pushRelay) post(ctx context.Context, path, key, agent string, body, int
 		err = json.Unmarshal(raw, into)
 	}
 	if err != nil {
-		return relayResult{status: res.StatusCode, retry: true, err: fmt.Errorf("the push relay's answer cannot be read: %w", err)}
+		return relayResult{status: res.StatusCode, retry: true, err: errors.New("the push relay's answer cannot be read")}
 	}
 	return out
 }
@@ -336,26 +418,6 @@ func relayKeyContext(url, serverID string) []byte {
 }
 
 func (s *Server) relayAgent() string { return "Yuva-Push/" + s.version }
-
-// relayPush sends m with this server's key, and once more with a new key when the relay no longer
-// knows the old one. The error is this server's own, not the relay's.
-func (s *Server) relayPush(ctx context.Context, m relayMessage) (relayResult, error) {
-	k, r, err := s.relayKey(ctx)
-	if err != nil || r.err != nil {
-		return r, err
-	}
-	r = s.relay.post(ctx, "/v1/push", k.Key, s.relayAgent(), m, nil)
-	if r.status != http.StatusUnauthorized {
-		return r, nil
-	}
-	if err := s.dropRelayKey(ctx, k.ServerID); err != nil {
-		return r, err
-	}
-	if k, r, err = s.relayKey(ctx); err != nil || r.err != nil {
-		return r, err
-	}
-	return s.relay.post(ctx, "/v1/push", k.Key, s.relayAgent(), m, nil), nil
-}
 
 func (s *Server) dropRelayKey(ctx context.Context, serverID string) error {
 	return s.st.DropPushRelayKey(ctx, store.DropPushRelayKeyParams{RelayUrl: s.relay.url, ServerID: serverID})
@@ -375,6 +437,11 @@ func (s *Server) savedRelayKey(ctx context.Context) (relayServer, bool, error) {
 		return relayServer{}, false, s.dropRelayKey(ctx, row.ServerID)
 	}
 	return relayServer{ServerID: row.ServerID, Key: string(key)}, true, nil
+}
+
+// relayToken says whether v can be kept and sent in a header.
+func relayToken(v string) bool {
+	return v != "" && len(v) <= maxRelayKeyLength && !strings.ContainsFunc(v, func(c rune) bool { return c <= ' ' || c > '~' })
 }
 
 // relayKey is this server's key at the relay, fetched by the first send that needs it.
@@ -398,7 +465,7 @@ func (s *Server) relayKey(ctx context.Context) (relayServer, relayResult, error)
 		r.status = 0
 		return relayServer{}, r, nil
 	}
-	if got.ServerID == "" || got.Key == "" || len(got.ServerID) > maxRelayKeyLength || len(got.Key) > maxRelayKeyLength {
+	if !relayToken(got.ServerID) || !relayToken(got.Key) {
 		return relayServer{}, relayResult{err: errors.New("the push relay gave no usable key")}, nil
 	}
 	row, err := s.st.SavePushRelayKey(ctx, store.SavePushRelayKeyParams{

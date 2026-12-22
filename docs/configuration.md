@@ -277,6 +277,20 @@ The commands, run as in [Operator commands](operations.md#operator-commands):
 | `YUVA_VAPID_PRIVATE_KEY` | unset | VAPID private key. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + address of `YUVA_SMTP_FROM`, else `YUVA_PUBLIC_URL` if `https` | Contact for push services: `mailto:…` or `https://…`. |
 
+## Push relay
+
+Read only by `yuva push-relay`, which needs none of the variables above except `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` and `YUVA_TRUSTED_PROXIES`. See [Run a relay](member-apps.md#run-a-relay).
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | required | At least 32 random characters (`openssl rand -base64 32`). Signs the keys the relay gives to servers; changing it makes them unknown. |
+| `YUVA_RELAY_BLOCKED` | unset | Server ids, comma-separated, whose pushes are refused with `403 server_blocked`. |
+| `YUVA_RELAY_APNS_KEY` | unset | The text of the APNs key file (`.p8`). Set all four APNs variables or none; the relay needs APNs, FCM or both. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | unset | The key's ID and your Apple team ID, 10 characters each. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | unset | The bundle ID of the iOS app. Pushes to another iOS app are refused. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | unset | The text of a service account's JSON key file from the Android app's Firebase project. |
+
 ## Tracing
 
 Tracing is off unless an endpoint is set. Yuva adds no variables of its own: it reads the standard

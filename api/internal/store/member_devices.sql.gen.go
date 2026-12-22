@@ -165,7 +165,7 @@ func (q *Queries) GetGrantDeviceID(ctx context.Context, arg GetGrantDeviceIDPara
 
 const getLiveMemberDevice = `-- name: GetLiveMemberDevice :one
 SELECT d.id, d.platform, d.environment, d.token, d.app_id, d.key, d.member_id, m.person_id, m.role,
-       g.resource, g.sso_settings_id, g.drafts_only, g.inbox_limited, cl.client_id AS client_key
+       g.resource, g.scopes, g.sso_settings_id, g.drafts_only, g.inbox_limited, cl.client_id AS client_key
 FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id AND g.revoked_at IS NULL
 JOIN oauth_clients cl ON cl.id = g.client_id
@@ -194,6 +194,7 @@ type GetLiveMemberDeviceRow struct {
 	PersonID      uuid.UUID
 	Role          string
 	Resource      string
+	Scopes        []string
 	SsoSettingsID *uuid.UUID
 	DraftsOnly    bool
 	InboxLimited  bool
@@ -215,6 +216,7 @@ func (q *Queries) GetLiveMemberDevice(ctx context.Context, arg GetLiveMemberDevi
 		&i.PersonID,
 		&i.Role,
 		&i.Resource,
+		&i.Scopes,
 		&i.SsoSettingsID,
 		&i.DraftsOnly,
 		&i.InboxLimited,
@@ -224,7 +226,7 @@ func (q *Queries) GetLiveMemberDevice(ctx context.Context, arg GetLiveMemberDevi
 }
 
 const getMemberDeviceClient = `-- name: GetMemberDeviceClient :one
-SELECT cl.client_id FROM member_devices d
+SELECT cl.client_id AS client_key, g.scopes FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id
 JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE d.workspace_id = $1 AND d.member_id = $2 AND d.id = $3
@@ -236,11 +238,16 @@ type GetMemberDeviceClientParams struct {
 	ID          uuid.UUID
 }
 
-func (q *Queries) GetMemberDeviceClient(ctx context.Context, arg GetMemberDeviceClientParams) (string, error) {
+type GetMemberDeviceClientRow struct {
+	ClientKey string
+	Scopes    []string
+}
+
+func (q *Queries) GetMemberDeviceClient(ctx context.Context, arg GetMemberDeviceClientParams) (GetMemberDeviceClientRow, error) {
 	row := q.db.QueryRow(ctx, getMemberDeviceClient, arg.WorkspaceID, arg.MemberID, arg.ID)
-	var client_id string
-	err := row.Scan(&client_id)
-	return client_id, err
+	var i GetMemberDeviceClientRow
+	err := row.Scan(&i.ClientKey, &i.Scopes)
+	return i, err
 }
 
 const getPushRelayKey = `-- name: GetPushRelayKey :one
@@ -305,7 +312,7 @@ func (q *Queries) ListMemberDevices(ctx context.Context, arg ListMemberDevicesPa
 }
 
 const listPushableDevices = `-- name: ListPushableDevices :many
-SELECT d.id, cl.client_id AS client_key FROM member_devices d
+SELECT d.id, cl.client_id AS client_key, g.scopes FROM member_devices d
 JOIN oauth_grants g ON g.workspace_id = d.workspace_id AND g.id = d.grant_id AND g.revoked_at IS NULL
 JOIN oauth_clients cl ON cl.id = g.client_id
 WHERE d.workspace_id = $1 AND d.member_id = $2
@@ -320,6 +327,7 @@ type ListPushableDevicesParams struct {
 type ListPushableDevicesRow struct {
 	ID        uuid.UUID
 	ClientKey string
+	Scopes    []string
 }
 
 func (q *Queries) ListPushableDevices(ctx context.Context, arg ListPushableDevicesParams) ([]ListPushableDevicesRow, error) {
@@ -331,7 +339,7 @@ func (q *Queries) ListPushableDevices(ctx context.Context, arg ListPushableDevic
 	var items []ListPushableDevicesRow
 	for rows.Next() {
 		var i ListPushableDevicesRow
-		if err := rows.Scan(&i.ID, &i.ClientKey); err != nil {
+		if err := rows.Scan(&i.ID, &i.ClientKey, &i.Scopes); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
