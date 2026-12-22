@@ -259,7 +259,7 @@ The commands, run as in [Operator commands](operations.md#operator-commands):
 |---|---|---|
 | `YUVA_AI` | `on` | `off` removes the AI agent: its endpoints answer `404` and nothing is sent to Claude or OpenAI. When on, it does nothing until a workspace connects its own key. |
 | `YUVA_AI_STUB` | `false` | Replaces Claude and OpenAI with built-in fixed answers, so the AI agent can be tried without a key or cost. Development and CI only; the server does not start when it is on together with `YUVA_SIGNUP=open`. |
-| `YUVA_AI_MAX_DOCUMENTS` | `50` when `YUVA_SIGNUP=open`, else `200` | Most texts one inbox may add for its AI agent, beside the help center. Beyond it, adding one answers `422 hosted_limit`. |
+| `YUVA_AI_MAX_DOCUMENTS` | `50` when `YUVA_SIGNUP=open`, else `200` | Most texts and files one inbox may add for its AI agent, beside the help center. Beyond it, adding one answers `422 hosted_limit`. |
 
 ## Slack
 

@@ -24474,7 +24474,7 @@ paths:
       operationId: listAiDocuments
       summary: List an inbox's AI documents
       description: |
-        The texts added for the AI agent beside the help center, newest first, without their `body`.
+        The texts and files added for the AI agent beside the help center, newest first, without their `body`.
         `409 purpose_mismatch` for a mail inbox. Scopes: `inboxes:read` and `help:read`.
       tags: [ai]
       parameters:
@@ -24501,12 +24501,25 @@ paths:
           $ref: "#/components/responses/Problem"
     post:
       operationId: createAiDocument
-      summary: Add a text for the AI agent
+      summary: Add a text or a file for the AI agent
       description: |
-        Stores a typed Markdown text the AI agent may use; files are not accepted yet. It sets the
-        inbox's agent up when it is not. The text is cut into passages in the background: `state` goes
-        from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents (`422
-        hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+        Stores a text the AI agent may use: typed Markdown as JSON, or a file as `multipart/form-data`.
+        It sets the inbox's agent up when it is not. The text is cut into passages in the background:
+        `state` goes from `waiting` to `ready`. An inbox has at most `YUVA_AI_MAX_DOCUMENTS` documents
+        (`422 hosted_limit`). `409 purpose_mismatch` for a mail inbox.
+
+        A file is a PDF, a Word document (.docx), Markdown, plain text or HTML, found from its bytes, of at
+        most 10 MiB (`413 file_too_large`), 100 PDF pages and 400,000 characters of text. One that is
+        encrypted, empty or unreadable answers `422 document_unreadable` and is not kept. Scripts are not
+        run and nothing a file links to is fetched. Pictures and comments are skipped.
+
+        A PDF is read by the workspace's own model provider, to which its pages are sent, three at a time,
+        in the background: `state` is `reading` until its text is there, or `failed` with `error`. That
+        costs up to $0.002 a page of the workspace's budget, so `confirm_cost_usd` must be at least that:
+        without it, or with less, nothing is stored and `409 confirm_cost_mismatch` says `pages` and
+        `estimated_cost_usd`. `409 ai_not_connected` without a key, `409 ai_paused` when the budget is
+        spent or the provider refuses the key. A PDF with `audience: customers` becomes `to_review`: until
+        `confirmAiDocument` its text serves drafts for the team only.
 
         Owners, admins and API keys. Scope: `inboxes:manage`. A document with `audience: customers`
         needs an owner or admin signed in to the panel or an API key that also has `help:publish`;
@@ -24522,6 +24535,9 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/AiDocumentCreate"
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/AiDocumentUpload"
       responses:
         "201":
           description: The document.
@@ -24538,6 +24554,8 @@ paths:
         "404":
           $ref: "#/components/responses/Problem"
         "409":
+          $ref: "#/components/responses/Problem"
+        "413":
           $ref: "#/components/responses/Problem"
         "422":
           $ref: "#/components/responses/Problem"
@@ -25048,6 +25066,10 @@ paths:
         `audience` from `team` to `customers` needs it (`400 validation_failed` without), so nobody opens a
         text they have not seen. Without it other changes are saved over whatever is there.
 
+        The text of a file can be corrected once it is read; a new `body` while the document is `reading` or
+        `failed` answers `409 document_not_read`. A PDF opened to `customers` that nobody confirmed becomes
+        `to_review`.
+
         Owners, admins and API keys. Scope: `inboxes:manage`. Changing a `customers` document, or any
         document's `audience`, needs an owner or admin signed in to the panel or an API key that also
         has `help:publish`; OAuth tokens get `403 member_session_required`. A changed audience is
@@ -25083,7 +25105,7 @@ paths:
       operationId: deleteAiDocument
       summary: Delete an AI document
       description: |
-        The agent stops using it at once. Owners, admins and API keys, a `customers` document as in
+        The agent stops using it at once, and its file is deleted. Owners, admins and API keys, a `customers` document as in
         `updateAiDocument`. Scope: `inboxes:manage`. Recorded as `ai.document_deleted`.
       tags: [ai]
       parameters:
@@ -25097,6 +25119,161 @@ paths:
         "403":
           $ref: "#/components/responses/Problem"
         "404":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/documents/{documentId}/file:
+    get:
+      operationId: downloadAiDocumentFile
+      summary: Download the file of an AI document
+      description: |
+        The file as it was uploaded, for people with access to the inbox. Customers never get it. Always
+        served as a download (`Content-Disposition: attachment`). Links cannot carry headers, so the
+        workspace can also be named with the `workspace_id` query parameter instead of `Yuva-Workspace`.
+        `404 not_found` for a typed text. Scopes: `inboxes:read` and `help:read`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The file.
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+            X-Content-Type-Options:
+              schema:
+                type: string
+                enum: [nosniff]
+          content:
+            "*/*":
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: replaceAiDocumentFile
+      summary: Replace the file of an AI document
+      description: |
+        Makes the text again from another file, under the rules of `createAiDocument`; title, language and
+        audience stay. The agent stops using the old text at once, and the old file is deleted. A PDF for
+        customers has to be confirmed again. `404 not_found` for a typed text.
+
+        Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+        `inboxes:manage`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/AiDocumentFileUpload"
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+        "413":
+          $ref: "#/components/responses/Problem"
+        "422":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/documents/{documentId}/retry:
+    post:
+      operationId: retryAiDocument
+      summary: Read a failed PDF again
+      description: |
+        Goes on with a `failed` document. The pages that were read are kept and not paid for again.
+        `409 document_not_failed` in any other state, `409 ai_not_connected` without a key, `409 ai_paused`
+        when the budget is spent or the provider refuses the key.
+
+        Owners, admins and API keys, a `customers` document as in `updateAiDocument`. Scope:
+        `inboxes:manage`.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      responses:
+        "200":
+          description: The document, `reading` again.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
+  /v1/ai/documents/{documentId}/confirm:
+    post:
+      operationId: confirmAiDocument
+      summary: Confirm the text of a PDF for customers
+      description: |
+        Says that somebody compared the text a model read from a PDF with the original. From then on the
+        agent may tell customers what it says. `base_version` is the `version` of the text that was checked;
+        `409 version_conflict` with the document in `document` when it was changed since. `409
+        document_not_to_review` when there is nothing to confirm. Owners and admins with a member session.
+      tags: [ai]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/AiDocumentId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AiDocumentConfirm"
+      responses:
+        "200":
+          description: The document.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AiDocument"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
           $ref: "#/components/responses/Problem"
   /v1/slack:
     get:
@@ -55334,6 +55511,14 @@ components:
             type: string
             format: uuid
           description: "`personal_mailbox` on removing a member: the member's personal mailboxes."
+        pages:
+          type: integer
+          format: int32
+          description: "`confirm_cost_mismatch` on a PDF for the AI agent: how many pages it has."
+        estimated_cost_usd:
+          type: number
+          format: double
+          description: "`confirm_cost_mismatch` on a PDF for the AI agent: what reading it costs at most."
         count:
           type: integer
           format: int64
@@ -55688,18 +55873,38 @@ components:
       x-enum-varnames: [AiAudienceCustomers, AiAudienceTeam]
     AiDocumentKind:
       type: string
-      description: "`text`: typed in. More kinds are added over time."
-      enum: [text]
-      x-enum-varnames: [AiDocumentText]
+      description: |
+        `text`: typed in. The others are files: `markdown` is a Markdown or plain text file. More kinds are
+        added over time.
+      enum: [text, pdf, docx, markdown, html]
+      x-enum-varnames: [AiDocumentText, AiDocumentPdf, AiDocumentDocx, AiDocumentMarkdown, AiDocumentHtml]
     AiDocumentState:
       type: string
       description: |
+        - `reading`: a model is writing out the text of a PDF.
         - `waiting`: the present text is not read yet.
+        - `to_review`: a PDF for customers whose text nobody confirmed; it serves drafts for the team only.
         - `ready`: the agent uses the present text.
+        - `failed`: the PDF could not be read; see `error`.
 
         More states are added over time.
-      enum: [waiting, ready]
-      x-enum-varnames: [AiDocumentWaiting, AiDocumentReady]
+      enum: [reading, waiting, to_review, ready, failed]
+      x-enum-varnames: [AiDocumentReading, AiDocumentWaiting, AiDocumentToReview, AiDocumentReady, AiDocumentFailed]
+    AiDocumentError:
+      type: string
+      description: |
+        Why a PDF could not be read:
+        - `budget`: the monthly budget is spent.
+        - `not_connected`: there is no key any more.
+        - `provider`: the provider refuses the key, or did not answer twice.
+        - `page_too_long`: one page holds more text than a model writes in one answer.
+        - `unreadable`: some pages could not be read twice.
+        - `no_text`: the pages hold no text.
+        - `too_long`: the text has more than 400,000 characters.
+
+        More reasons are added over time.
+      enum: [budget, not_connected, provider, page_too_long, unreadable, no_text, too_long]
+      x-enum-varnames: [AiDocumentErrorBudget, AiDocumentErrorNotConnected, AiDocumentErrorProvider, AiDocumentErrorPageTooLong, AiDocumentErrorUnreadable, AiDocumentErrorNoText, AiDocumentErrorTooLong]
     AiDocument:
       type: object
       required: [id, inbox_id, title, locale, kind, audience, state, characters, created_at, updated_at]
@@ -55722,7 +55927,7 @@ components:
           $ref: "#/components/schemas/AiDocumentState"
         body:
           type: string
-          description: The text as Markdown. Absent in lists.
+          description: The text as Markdown, empty until a PDF is read. Absent in lists.
         version:
           type: string
           description: |
@@ -55732,6 +55937,30 @@ components:
           type: integer
           format: int32
           description: The length of the text.
+        filename:
+          type: string
+          description: Absent for a typed text, as are `size_bytes` and `pages`.
+        size_bytes:
+          type: integer
+          format: int64
+        pages:
+          type: integer
+          format: int32
+          description: Only for a PDF.
+        error:
+          $ref: "#/components/schemas/AiDocumentError"
+          description: Only for `failed`.
+        cost_usd:
+          type: number
+          format: double
+          description: What reading the present PDF cost so far. Only for owners and admins in the panel.
+        reviewed_by_member_id:
+          type: string
+          format: uuid
+          description: Who confirmed the text of a PDF; absent once the member left.
+        reviewed_at:
+          type: string
+          format: date-time
         created_by_member_id:
           type: string
           format: uuid
@@ -55771,6 +56000,46 @@ components:
           description: The language of the text; the inbox's default language when absent.
         audience:
           $ref: "#/components/schemas/AiAudience"
+    AiDocumentUpload:
+      type: object
+      required: [file, title, audience]
+      properties:
+        file:
+          type: string
+          format: binary
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        locale:
+          $ref: "#/components/schemas/LanguageTag"
+          description: The language of the file; the inbox's default language when absent.
+        audience:
+          $ref: "#/components/schemas/AiAudience"
+        confirm_cost_usd:
+          type: number
+          format: double
+          minimum: 0
+          description: What reading the PDF may cost. Ignored for other files, which cost nothing.
+    AiDocumentFileUpload:
+      type: object
+      required: [file]
+      properties:
+        file:
+          type: string
+          format: binary
+        confirm_cost_usd:
+          type: number
+          format: double
+          minimum: 0
+          description: What reading the PDF may cost. Ignored for other files, which cost nothing.
+    AiDocumentConfirm:
+      type: object
+      required: [base_version]
+      properties:
+        base_version:
+          type: string
+          description: The `version` of the text that was checked.
     AiDocumentUpdate:
       type: object
       properties:
@@ -55784,8 +56053,8 @@ components:
         body:
           type: string
           minLength: 1
-          maxLength: 100000
-          description: Markdown.
+          maxLength: 400000
+          description: Markdown, at most 100,000 characters for a typed text and 400,000 for a file.
         locale:
           $ref: "#/components/schemas/LanguageTag"
         audience:

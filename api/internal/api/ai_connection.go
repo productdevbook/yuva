@@ -44,7 +44,8 @@ type AISettings struct {
 var aiOperations = map[string]bool{
 	"GetAi": true, "UpdateAi": true, "SetAiConnection": true, "DeleteAiConnection": true, "TestAiConnection": true,
 	"GetInboxAi": true, "UpdateInboxAi": true, "ListAiDocuments": true, "CreateAiDocument": true, "GetAiDocument": true,
-	"UpdateAiDocument": true, "DeleteAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
+	"UpdateAiDocument": true, "DeleteAiDocument": true, "DownloadAiDocumentFile": true, "ReplaceAiDocumentFile": true,
+	"RetryAiDocument": true, "ConfirmAiDocument": true, "SearchAiKnowledge": true, "TryAi": true,
 	"SetChannelAi": true, "RequestAiDraft": true, "ListAiRuns": true, "SetAiRunVerdict": true,
 	"ListAiQuestions": true, "CreateAiQuestion": true, "GetAiQuestion": true, "UpdateAiQuestion": true, "DeleteAiQuestion": true,
 	"GetAiQuestionRun": true, "RunAiQuestions": true,

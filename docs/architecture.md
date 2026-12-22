@@ -779,7 +779,8 @@ panel (embedded SPA) ─────────► /v1 + WS ──────�
   (10: member Web Push, app push, Slack posts and events, issue-tracker sync), `email` (10: sending
   through a channel's SMTP: replies, list mail, deliverability and migration probes) and `imports`
   (2: help-center imports). `ai_index` (2) cuts articles and documents into passages for the AI agent, so a
-  large import never delays replies. Each job kind sets its queue in its own insert options.
+  large import never delays replies; a PDF for it is read by a model on the queue of the answers, a few pages at a
+  time. Each job kind sets its queue in its own insert options.
 - Rate limits count in Postgres so every replica shares them (#134): `rate_limits` (UNLOGGED, one
   row per key) holds a fixed window that starts with the key's first request; one upsert per check
   counts and answers, and several keys go in one statement when a batch is checked (analytics server
@@ -6316,8 +6317,8 @@ they belong to no channel. (#136, migration 00095)
   workspace's content: workspace deletion takes them, and retention days do not apply.
 - Nothing is sent to third parties except what a channel is configured to send (SMTP, webhooks) and
   what the AI agent (M55) sends to the workspace's chosen model provider, Claude or OpenAI, under the
-  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered; for
-  the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
+  workspace's own account: for inboxes with the AI agent on, what a question needs to be answered and the pages of
+  the PDFs added for it; for the test of a key, nothing of the workspace or its customers. The monthly GeoIP download from DB-IP
   fetches a file and sends nothing about anyone.
 - The provider key is sealed in `ai_connections` under a context of its own (`ai-key:` and the workspace
   id) and re-sealed by `master-key rotate`. No answer, log line, error, job argument or audit entry holds
@@ -6333,7 +6334,7 @@ they belong to no channel. (#136, migration 00095)
   counted in full. The key test before a first connection is counted without a limit. Owners and admins
   get one mail a month at 80% and one when a day's share is spent. `ai_usage_daily` keeps calls, tokens
   and cost by day, inbox, purpose and model, without people or text.
-- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in for it) and
+- What an inbox's AI agent knows is stored apart from its sources: `ai_documents` (texts typed in and files added for it) and
   `ai_passages` (parts of these and of the published articles, each with `audience` `customers` or `team`). An
   internal article's are `team`, so they serve drafts only, unless somebody with the publish right set its `ai_use` to
   `answers`; `never` keeps any article from the agent. OAuth tokens and MCP cannot set it.
@@ -6344,6 +6345,13 @@ they belong to no channel. (#136, migration 00095)
   key with `inboxes:manage` and `help:publish`, never by an OAuth token. All of it goes with the inbox.
   Whoever writes passages or built texts holds the inbox's `ai_inboxes` row, locked after the help center and
   the article and before a document.
+- A file added for the AI agent is hostile input. Its kind comes from its bytes; at most 10 MiB, 100 PDF pages and
+  400,000 characters of text; a Word file under limits on entries, unpacked size and ratio, HTML on depth, nodes and
+  table size; two files at a time per process, 30 seconds each. Nothing in it is run and nothing it links to is fetched.
+  The original lies in object storage, is served only as a download to people with access to the inbox, and is deleted
+  with the document, the inbox or the workspace, or when it is replaced. The text a model wrote out from a PDF serves
+  drafts only until an owner or admin in the panel confirmed it. `ai_document_parts` holds the pages of a PDF while it is
+  read.
 - A prompt of the AI agent holds the inbox's name, description and instructions, the passages, the last 12
   public messages up to the customer's last one with e-mail addresses, card numbers and IBANs masked, the
   channel kind, the platform, the title of the help article the customer came from, whether the team is open and

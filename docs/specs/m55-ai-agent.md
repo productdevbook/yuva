@@ -195,19 +195,19 @@ finds a failure. A sweep each minute queues `ai_test` for connections last teste
 | Published help articles of the inbox's center, every published language | [Exists] | answers and drafts |
 | Team-only articles (M53 `visibility: internal`) | [Exists] | drafts; answers when marked |
 | Typed texts | [Exists] | as chosen when added |
-| Uploaded files | [New] | as chosen when added |
+| Uploaded files | [Exists] | as chosen when added; a PDF for customers in drafts only until it is confirmed |
 
 Never sources: unpublished article text, notes, other conversations, saved replies, contacts, website crawls. An
 article can be excluded (`ai_use: never`). The center need not be public; without one, documents alone are
 enough. There is no minimum number of articles; the panel says when there is nothing to answer from.
 
-### 3.2 Documents, typed text **[Exists]**, files **[New]**
+### 3.2 Documents: typed text and files **[Exists]**
 
 - **Typed text** **[Exists]**: title (3 to 200 characters) and Markdown (up to 100,000 characters). The quickest way to teach
   one answer; also what "Write the missing answer" opens.
-- **Files** **[New]**: PDF, DOCX, Markdown, plain text, HTML. At most 10 MiB, 100 PDF pages and 400,000 characters of text
+- **Files** **[Exists]**: PDF, DOCX, Markdown, plain text, HTML. At most 10 MiB, 100 PDF pages and 400,000 characters of text
   per file, 200 documents per inbox (`YUVA_AI_MAX_DOCUMENTS`, 50 with open sign-up). Type is sniffed from the
-  bytes **[Exists]**. Encrypted, empty and unreadable files fail with a reason. No spreadsheets, slides or
+  bytes **[Exists]**. Encrypted, empty and unreadable files are refused with a reason. No spreadsheets, slides or
   images.
 - **Language** of each document: detected by nobody, chosen in the dialog, default the inbox's language.
 - **Who may be told** is asked for every document with no preselected value: "Customers may be told what it
@@ -220,14 +220,26 @@ enough. There is no minimum number of articles; the panel says when there is not
 - The stored text can be read and corrected in the panel. Replacing the file makes the text again. The original
   stays in object storage and is served to members with access to the inbox only, as a download.
 
-As built (Y-399): `api/internal/api/ai_documents.go`. Only typed text is accepted, so `kind` is `text` and `state`
-`waiting` or `ready`; the columns and states of files come with Y-416. Adding the first document sets the agent up.
+As built (Y-399): `api/internal/api/ai_documents.go`. A typed text has the `kind` `text` and the `state`
+`waiting` or `ready`. Adding the first document sets the agent up.
 A changed text, title or language keeps the old passages until the job has read the new ones, except when the
 audience changes with it: then they go at once, since nobody opened the old text to the new audience.
 `AiDocument.version` is a hash of title, text, language and audience, and `PATCH` takes it as `base_version`, compared with the
 row locked: `409 version_conflict` when somebody changed the document since. Opening one to customers requires it.
 
-### 3.3 Reading files **[New]**
+As built (Y-416), files:
+
+- The kind of a file is `pdf`, `docx`, `html` or `markdown`; Markdown and plain text cannot be told apart and are both kept
+  as they are. A file that is not accepted answers `422 document_unreadable` and is not stored; one over 10 MiB
+  `413 file_too_large`. Text has to be UTF-8, or UTF-16 with its mark; HTML also in the encoding it names.
+- Files are sent to `POST /v1/inboxes/{inboxId}/ai/documents` as a form and replaced with `POST /v1/ai/documents/{id}/file`.
+  Replacing takes the passages of the old file out at once and discards drafts made from it, unlike a corrected text: the
+  old text is gone, so nobody could look up what the agent still says.
+- The dialog cannot count the pages of a PDF, so the server does: without a `confirm_cost_usd` of at least $0.002 a page
+  the upload answers `409 confirm_cost_mismatch` with `pages` and `estimated_cost_usd`, and stores nothing.
+- The text of a file can be corrected up to its 400,000 characters, a typed one up to 100,000.
+
+### 3.3 Reading files **[Exists]**
 
 - Markdown and text as they are; HTML through the existing converter to Markdown (`HTMLToMarkdown`,
   `migrate/helpdesk/htmlmd.go`) **[Exists]**; DOCX with `archive/zip` under limits of entries, size and packing
@@ -248,6 +260,24 @@ row locked: `409 version_conflict` when somebody changed the document since. Ope
   Typed text, DOCX and HTML are not read by a model and need no check.
 - Not built: comparing the numbers with the PDF's own text layer. `pdfcpu` gives page content, not decoded text, so
   it would need the parser D11 avoids.
+
+As built (Y-416): `ai_read.go`, migration 00231.
+
+- Everything but the model's work is done while the file is uploaded, so the answer tells what is wrong with it. A PDF is
+  also cut into its parts once then: a page that is missing is found before anything is paid for.
+- `ai_document_parts` holds a row for each call: first page, pages, attempts and, once it is there, the text. A cut part is
+  replaced by its halves. The rows go when the text is complete; a `failed` document keeps them for `retry`, which gives
+  the others their attempts again.
+- The job reads one part and comes back at once for the next, as saved questions do, so every part takes the shared slot
+  anew. A busy or silent provider is asked again after a minute, or after the time it names up to ten; the second failure
+  ends the reading like any other.
+- `error` says why: `budget`, `not_connected`, `provider`, `page_too_long`, `unreadable`, `no_text`, `too_long`.
+- `confirm` takes the `version` that was checked, so nobody confirms a text somebody changed meanwhile. A correction does
+  not confirm the text by itself, and a team PDF opened to customers becomes `to_review` too. Until then its passages
+  are stored with the audience `team`; confirming re-marks them.
+- Encrypted means any encryption, also a PDF that opens without a password but forbids copying.
+- DOCX: heading levels come from the styles, those they are based on and their outline level, since Word translates
+  the names; hidden text and what a tracked change deleted are left out. HTML: pictures are left out, links stay.
 
 ### 3.4 Team-only content **[Exists]**
 
@@ -808,7 +838,7 @@ As built (Y-398):
 - **[Exists]** Every query for passages filters by `workspace_id`, `inbox_id` and audience, in one function used by
   answers, drafts, tries and MCP. OpenAI cache keys are a hash of workspace and inbox; Claude caches belong to
   the key's workspace.
-- **[New]** Documents are treated as data too, also while reading a PDF. HTML is never rendered from model
+- **[Exists]** Documents are treated as data too, also while reading a PDF. HTML is never rendered from model
   output.
 - **[New]** Job arguments, logs, traces and metrics hold ids, model, counts and error kinds, never text.
   Provider error texts are reduced to the kinds of 2.4, since some repeat the request.
@@ -841,7 +871,7 @@ As built (Y-398):
   key, and so with contact deletion, retention and trash. Deleting a document deletes its file, text and passages at once.
   Files need code in two places, since foreign keys remove only rows: the keys of `ai_documents` are collected in
   inbox deletion (`deleteInboxTx`, `inboxes.go`) and in `PurgeWorkspace` (`deletion.go`) and queued for
-  `storage_delete` in the same transaction **[Exists]**; the deletion of one document follows with files (Y-416). What the provider kept follows its own terms.
+  `storage_delete` in the same transaction **[Exists]**; the deletion of one document and the replacement of its file queue theirs too **[Exists]**. What the provider kept follows its own terms.
 - **Redaction** **[Exists]** of a public message, the customer's or the team's, (`redact.go`) treats every AI draft and AI summary written after it in that
   conversation as redacted too, in the same transaction: their copies in events, webhook deliveries and stored
   idempotent replies are rewritten (`rewriteCopies`, `redact_copies.go`), Slack posts are scrubbed
@@ -865,7 +895,8 @@ All have `workspace_id` with cascade, and composite foreign keys as elsewhere.
 | `ai_budgets` (key `workspace_id`, month) **[Exists]** | spent_micros (reservations included), day, day_customer_micros, warned_at, stopped_at, day_stopped_at |
 | `ai_inboxes` (key inbox) **[Exists]** | name, instructions, model, handover_text, handover_translations, privacy_url, ask_consent, other_languages, use_help_center, title_ids, titles_picked_at, times |
 | `ai_channels` (key channel) **[Exists]** | mode, closed_mode, updated_at; the inbox is the channel's |
-| `ai_documents` **[Exists]** | inbox_id, title, locale, kind, audience, body, state (`waiting`, `ready`), created_by_member_id, times. storage_key **[Exists]**, empty until there are files. **[New]** with files: filename, size_bytes, pages, hash, states `reading`, `to_review` and `failed`, reviewed_by_member_id, reviewed_at, error, cost_micros |
+| `ai_documents` **[Exists]** | inbox_id, title, locale, kind, audience, body, state (`reading`, `waiting`, `to_review`, `ready`, `failed`), created_by_member_id, times. For files: storage_key, filename, size_bytes, pages, reviewed_by_member_id, reviewed_at, error, cost_micros, read_id (the reading under way, so a job of a replaced file stops) |
+| `ai_document_parts` (key document, first_page) **[Exists]** | inbox_id, pages, attempts, body; only while a PDF is read or failed |
 | `ai_passages` **[Exists]** | inbox_id, article_id or document_id, locale, position, audience, title, heading, keywords, body, hash, tokens, search_config, search (GIN) |
 | `ai_contexts` (key inbox, audience, kind) **[Exists]** | kind (`titles`, `whole`), body, hash, tokens, provider, ref_ids, built_at |
 | `ai_runs` **[Exists]** | conversation_id, message_id, inbox_id, purpose (`answer`, `draft`, `summary`), requested (kept when the member is gone), requested_by_member_id, mode, outcome, reason, language, reply_message_id, passage_ids and given_ids (what the model was given), article_ids and document_ids (what the text names), team_content, model, prompt_version, input, cache_read, cache_write and output tokens, cost_micros, ms, draft_edited_at, source_withdrawn_at, verdict, verdict_by_member_id, created_at; unique (workspace_id, message_id, purpose) where no member requested it |
@@ -892,9 +923,9 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | `PATCH /v1/ai` **[Exists]** `{monthly_budget_usd}` | panel | `200 Ai` |
 | `GET`, `PATCH /v1/inboxes/{inboxId}/ai` **[Exists]** | read, manage | `AiInbox` with knowledge counts and channels; `name`, `model` and `use_help_center` by manage; all that customers get to see or that steers answers (`instructions`, `handover_text`, `handover_translations`, `privacy_url`, `ask_consent`, `other_languages`) panel only |
 | `PUT /v1/channels/{channelId}/ai` **[Exists]** `{mode, closed_mode?}` | panel | `200` |
-| `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text **[Exists]**, multipart file **[New]**) | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
-| `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}` **[Exists]**; `GET .../file`; `POST .../retry` **[New]** | read, manage; for `customers` see 3.2 | |
-| `POST /v1/ai/documents/{id}/confirm` | panel | `to_review` becomes `ready` |
+| `GET`, `POST /v1/inboxes/{inboxId}/ai/documents` (JSON text or multipart file) **[Exists]** | read, manage; for `customers` see 3.2 | page; `201 AiDocument` |
+| `GET`, `PATCH`, `DELETE /v1/ai/documents/{id}`; `GET`, `POST .../file` (download, replace); `POST .../retry` **[Exists]** | read, manage; for `customers` see 3.2 | |
+| `POST /v1/ai/documents/{id}/confirm` **[Exists]** `{base_version}` | panel | `to_review` becomes `ready` |
 | `GET /v1/inboxes/{inboxId}/ai/search?q=&locale=&limit=` **[Exists]** | read | the passages the words find, each with its `audience`; no model |
 | `POST /v1/inboxes/{inboxId}/ai/try` **[Exists]** `{question or conversation_id, model?}` | panel | text, outcome, sources, steps, cost; nothing stored or sent; the conversation passes the gate of 9.1 |
 | `POST /v1/conversations/{id}/ai-draft` **[Exists]** | members who may reply | `202 {run_id}`; the draft arrives as `draft.created` |
@@ -917,12 +948,16 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 409 `ai_no_knowledge` **[Exists]** | `publish an article or add a document before the AI can answer` |
 | 409 `ai_consent_missing` **[Exists]** | `the customer has not agreed to the AI agent yet` |
 | 409 `ai_draft_edited` **[Exists]** | `a draft of the AI agent that somebody edited waits to be sent` |
-| 409 `confirm_cost_mismatch` **[Exists]** | `the run is expected to cost more than confirm_cost_usd` |
+| 409 `confirm_cost_mismatch` **[Exists]** | `the run is expected to cost more than confirm_cost_usd`; `reading the PDF may cost more than confirm_cost_usd` |
+| 409 `document_not_read` **[Exists]** | `the document has no text yet` |
+| 409 `document_not_failed` **[Exists]** | `only a document that could not be read is read again` |
+| 409 `document_not_to_review` **[Exists]** | `the document has no text that waits to be confirmed` |
+| 413 `file_too_large` **[Exists]** | `a file can have at most 10 MiB` |
 | 409 `ai_question_answered_again` **[Exists]** | `a newer run answered the question; look at its text first` |
 | 409 `limit_reached` **[Exists]** | `an inbox has at most 200 saved questions` |
 | 409 `ai_paused` | `the monthly budget is spent`; `the provider refuses the key` |
 | 409 `purpose_mismatch` **[Exists]** | `the AI agent works in support inboxes only` |
-| 422 `document_unreadable` | `the file is encrypted`; `the file has no text`; `a PDF can have at most 100 pages` |
+| 422 `document_unreadable` **[Exists]** | `the file is encrypted`; `the file has no text`; `a PDF can have at most 100 pages`; `a file can have at most 400000 characters of text`; `the file is damaged or cannot be read`; `the file must be a PDF, a Word document (.docx), Markdown, text or HTML` |
 | 422 `hosted_limit` | `an inbox can have at most {n} documents` |
 | 502 `ai_provider_error` | `the provider did not answer; try again` |
 

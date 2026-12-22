@@ -509,11 +509,14 @@ func (s *Server) IndexAIDocument(ctx context.Context, args AIIndexDocumentArgs) 
 		if err != nil {
 			return err
 		}
-		if err := s.storeAIPassages(ctx, q, a, aiSource{documentID: &d.ID}, d.Audience,
+		if !aiDocumentHasText(d) {
+			return nil
+		}
+		if err := s.storeAIPassages(ctx, q, a, aiSource{documentID: &d.ID}, aiDocumentAudience(d),
 			[]aiText{{locale: d.Locale, title: d.Title, body: d.Body, config: helpSearchConfig(d.Locale)}}); err != nil {
 			return err
 		}
-		return q.SetAiDocumentReady(ctx, store.SetAiDocumentReadyParams{WorkspaceID: d.WorkspaceID, ID: d.ID})
+		return q.SetAiDocumentState(ctx, store.SetAiDocumentStateParams{WorkspaceID: d.WorkspaceID, ID: d.ID, State: aiDocumentRead(d)})
 	})
 }
 
