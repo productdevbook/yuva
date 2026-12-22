@@ -896,7 +896,7 @@ event); a member's own unsent new mail (`draft_of` set) also takes `to`, `cc`, `
 `409 not_a_private_draft`). A new first To becomes the conversation's contact, the subject the
 conversation's, which emits `conversation.updated`; the contact it replaces is deleted in the same
 transaction when it was created after the draft and has nothing else (name, attributes, other
-addresses, conversations, messages, notes, subscriptions, sessions, deliveries). A draft's
+addresses, conversations, messages, notes, tags, subscriptions, sessions, deliveries). A draft's
 recipients are contacts like any others and are seen workspace-wide, as contacts are (Team mail);
 the draft itself, its subject, body and that it exists stay its author's. Its stored lists
 come back as `recipients` on the message in `/v1` answers only, never in events, with `bcc` empty
@@ -4139,7 +4139,7 @@ incident before a customer writes, and the conversations an outage brings are an
     `YUVA_STATUS_MAX_SUBSCRIBERS` caps subscribed addresses per page (unset: 10,000 with
     `YUVA_SIGNUP=open`, else no cap; at the cap the form says the page takes no more subscribers).
     Pending ones go after 30 days like any list's, and the sweep also deletes the unconfirmed contacts
-    those requests created when nothing else refers to them (no address, identity, conversation or other
+    those requests created when nothing else refers to them (no address, identity, conversation, tag or other
     subscription), so a flood of fake addresses leaves nothing in the contacts directory.
     `YUVA_STATUS_NOTICES=off` hides the form (404) and sends nothing; owners may switch a page's e-mail
     off in its settings. The confirmation puts only the page name (at most 100 characters, plain text) in

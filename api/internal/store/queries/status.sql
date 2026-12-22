@@ -363,5 +363,6 @@ WHERE c.workspace_id = @workspace_id AND c.id = ANY(@ids::uuid[]) AND c.person_i
   AND NOT EXISTS (SELECT 1 FROM conversations x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM list_subscriptions x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM contact_notes x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
+  AND NOT EXISTS (SELECT 1 FROM contact_tag_assignments x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM chat_visitors x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id)
   AND NOT EXISTS (SELECT 1 FROM broadcast_deliveries x WHERE x.workspace_id = c.workspace_id AND x.contact_id = c.id);
