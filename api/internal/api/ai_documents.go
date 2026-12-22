@@ -251,8 +251,8 @@ func (s *Server) UpdateAiDocument(ctx context.Context, req oas.UpdateAiDocumentR
 		}); err != nil || !moved {
 			return err
 		}
-		if reread {
-			// The passages still hold the old text, which nobody opened to the new audience.
+		if doc.State == aiDocumentWaiting {
+			// The passages still hold an older text, which nobody opened to the new audience.
 			_, err = q.DeleteAiSourcePassages(ctx, store.DeleteAiSourcePassagesParams{WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID, DocumentID: &cur.ID})
 		} else {
 			err = q.SetAiDocumentAudience(ctx, store.SetAiDocumentAudienceParams{WorkspaceID: cur.WorkspaceID, InboxID: cur.InboxID, DocumentID: cur.ID, Audience: next.Audience})

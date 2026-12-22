@@ -396,6 +396,18 @@ func TestAIDocuments(t *testing.T) {
 		t.Error("the changed text is not read")
 	}
 
+	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"body": "SECRET-TEXT", "audience": "team"})
+	h.runAIIndex(tm.ws)
+	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"body": "Closed on Sunday."})
+	o.expect(http.StatusOK, "PATCH", "/v1/ai/documents/"+id, map[string]any{"audience": "customers"})
+	if tm.passages("audience = 'customers'") != 0 {
+		t.Error("a text nobody opened to customers is told to them until the new one is read")
+	}
+	h.runAIIndex(tm.ws)
+	if tm.passages("body = 'Closed on Sunday.' AND audience = 'customers'") != 1 {
+		t.Error("the text opened to customers is not read")
+	}
+
 	second, third := tm.aiDocument(o, "Second", "team", "Two."), tm.aiDocument(o, "Third", "team", "Three.")
 	full := o.expect(http.StatusUnprocessableEntity, "POST", tm.aiPath("/documents"), map[string]any{"title": "Fourth", "audience": "team", "body": "Four."})
 	if full.str("code") != "hosted_limit" || full.str("limit") != "YUVA_AI_MAX_DOCUMENTS" || full.str("detail") != "an inbox can have at most 3 documents" {
@@ -421,7 +433,7 @@ func TestAIDocuments(t *testing.T) {
 	if n := len(auditOf(entries, "ai.document_added")); n != 3 {
 		t.Errorf("%d documents added in the audit log", n)
 	}
-	if n := len(auditOf(entries, "ai.document_audience_changed")); n != 2 {
+	if n := len(auditOf(entries, "ai.document_audience_changed")); n != 4 {
 		t.Errorf("%d audience changes in the audit log", n)
 	}
 	if e := oneAudit(t, entries, "ai.document_deleted"); targetOf(e)["id"] != tm.inbox || detailsOf(e)["document_id"] != id || detailsOf(e)["audience"] != "customers" {
