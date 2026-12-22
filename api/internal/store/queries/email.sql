@@ -300,7 +300,8 @@ WHERE workspace_id = @workspace_id AND channel_id = @channel_id;
 
 -- name: ClaimChannelFailingNotice :execrows
 UPDATE email_channels SET failing_notified_at = @now::timestamptz
-WHERE workspace_id = @workspace_id AND channel_id = @channel_id AND send_failures > 0 AND failing_notified_at IS NULL;
+WHERE workspace_id = @workspace_id AND channel_id = @channel_id AND failing_since = @failing_since::timestamptz
+  AND failing_notified_at IS NULL;
 
 -- name: StartEmailVerificationCode :one
 UPDATE email_channels SET verify_code_hash = @code_hash, verify_code_expires_at = @expires_at, verify_attempts = 0,

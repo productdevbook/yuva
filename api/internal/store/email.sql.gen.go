@@ -43,17 +43,24 @@ func (q *Queries) ClaimAutoReply(ctx context.Context, arg ClaimAutoReplyParams) 
 
 const claimChannelFailingNotice = `-- name: ClaimChannelFailingNotice :execrows
 UPDATE email_channels SET failing_notified_at = $1::timestamptz
-WHERE workspace_id = $2 AND channel_id = $3 AND send_failures > 0 AND failing_notified_at IS NULL
+WHERE workspace_id = $2 AND channel_id = $3 AND failing_since = $4::timestamptz
+  AND failing_notified_at IS NULL
 `
 
 type ClaimChannelFailingNoticeParams struct {
-	Now         time.Time
-	WorkspaceID uuid.UUID
-	ChannelID   uuid.UUID
+	Now          time.Time
+	WorkspaceID  uuid.UUID
+	ChannelID    uuid.UUID
+	FailingSince time.Time
 }
 
 func (q *Queries) ClaimChannelFailingNotice(ctx context.Context, arg ClaimChannelFailingNoticeParams) (int64, error) {
-	result, err := q.db.Exec(ctx, claimChannelFailingNotice, arg.Now, arg.WorkspaceID, arg.ChannelID)
+	result, err := q.db.Exec(ctx, claimChannelFailingNotice,
+		arg.Now,
+		arg.WorkspaceID,
+		arg.ChannelID,
+		arg.FailingSince,
+	)
 	if err != nil {
 		return 0, err
 	}

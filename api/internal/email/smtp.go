@@ -11,6 +11,7 @@ import (
 	"net/textproto"
 	"regexp"
 	"strings"
+	"unicode"
 
 	"github.com/productdevbook/yuva/api/internal/webhook"
 )
@@ -75,7 +76,16 @@ func senderRefused(err error, from string) bool {
 	return code == 530 || code == 535 || enhanced == "5.1.7" || enhanced == "5.1.8" ||
 		enhanced == "5.7.60" || enhanced == "5.2.252" || strings.Contains(text, "sendasdenied") ||
 		strings.Contains(text, "sender address rejected") ||
-		(strings.Contains(text, "not verified") && strings.Contains(text, strings.ToLower(from)))
+		(strings.Contains(text, "not verified") && namesAddress(text, from))
+}
+
+func namesAddress(text, addr string) bool {
+	for _, w := range strings.FieldsFunc(text, func(r rune) bool { return unicode.IsSpace(r) || strings.ContainsRune("<>()[],;:", r) }) {
+		if strings.EqualFold(strings.TrimRight(w, "."), addr) {
+			return true
+		}
+	}
+	return false
 }
 
 func classify(err error) error {
