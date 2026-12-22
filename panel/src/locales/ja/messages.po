@@ -18001,6 +18001,10 @@ msgstr "mbox ファイルとして読み取ります。"
 msgid "Read automation rules and their run log"
 msgstr "オートメーションルールと実行ログの閲覧"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "問い合わせ前に読んだ記事"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "一斉配信とメールデザインを読み取り"

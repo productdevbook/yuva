@@ -13,6 +13,7 @@ import { Notes } from "@/features/conversation/details/Notes"
 import { Participants } from "@/features/conversation/details/Participants"
 import { People } from "@/features/conversation/details/People"
 import { Person } from "@/features/conversation/details/Person"
+import { ReadArticle } from "@/features/conversation/details/ReadArticle"
 import { Notifications } from "@/features/conversation/details/Notifications"
 import { Product } from "@/features/conversation/details/Product"
 import { Assignee, Priority } from "@/features/conversation/details/Settings"
@@ -53,6 +54,7 @@ export function Details({ messages, onOpen }: { messages: Message[]; onOpen: (op
       <Product onMove={editable && movable ? () => onOpen("move") : undefined} />
       <Priority onOpen={onOpen} />
       <Person onOpen={onOpen} />
+      <ReadArticle />
       <Device />
       <Earlier />
       <Notes />

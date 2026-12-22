@@ -18001,6 +18001,10 @@ msgstr "Lu comme un fichier mbox."
 msgid "Read automation rules and their run log"
 msgstr "Lire les règles d'automatisation et leur journal d'exécution"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Lu avant d’écrire"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Lire les envois en masse et les designs d’e-mail"

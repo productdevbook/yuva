@@ -18001,6 +18001,10 @@ msgstr "Prebrano kot datoteka mbox."
 msgid "Read automation rules and their run log"
 msgstr "Branje pravil avtomatizacije in njihovega dnevnika zagonov"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Prebrano pred pisanjem"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Beri množična sporočila in oblike e-pošte"

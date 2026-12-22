@@ -18001,6 +18001,10 @@ msgstr "mbox ఫైల్‌గా చదవబడింది."
 msgid "Read automation rules and their run log"
 msgstr "ఆటోమేషన్ నియమాలను మరియు వాటి రన్ లాగ్‌ను చదవండి"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "రాసే ముందు చదివినది"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "బ్రాడ్‌కాస్ట్‌లను మరియు ఇమెయిల్ డిజైన్‌లను చదవండి"

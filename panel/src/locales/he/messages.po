@@ -18001,6 +18001,10 @@ msgstr "נקרא כקובץ mbox."
 msgid "Read automation rules and their run log"
 msgstr "קריאת כללי אוטומציה ויומן ההרצות שלהם"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "נקרא לפני הכתיבה"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "קריאת שליחות המוניות ועיצובי אימייל"

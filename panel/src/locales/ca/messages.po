@@ -18001,6 +18001,10 @@ msgstr "Es llegeix com a fitxer mbox."
 msgid "Read automation rules and their run log"
 msgstr "Llegir les regles d'automatització i el seu registre d'execucions"
 
+#: src/features/conversation/details/ReadArticle.tsx
+msgid "Read before writing"
+msgstr "Llegit abans d'escriure"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read broadcasts and e-mail designs"
 msgstr "Llegeix enviaments massius i dissenys de correu"
