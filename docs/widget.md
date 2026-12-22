@@ -329,7 +329,7 @@ The widget speaks 47 languages: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | `unread`, `yuva-unread` event | Replies not yet seen; the event has `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Signed-in users, as above. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Rates a closed conversation; `409 already_rated` or `rating_unavailable` when it cannot. |
-| `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
+| `openApp(kind, params?)` | Opens the panel on an app: `"help"` (`{ article }` or `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` opens that idea) or `"whats-new"` (`{ entry }` opens that entry). |
 
 Events never carry message text. All of them bubble, so you can listen on `document`, except `yuva-unread`: listen
 for that one on the element.

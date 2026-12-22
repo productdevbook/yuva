@@ -351,7 +351,7 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | `unread`, Ereignis `yuva-unread` | Noch nicht gesehene Antworten; das Ereignis hat `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Angemeldete Nutzer, wie oben. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Bewertet eine geschlossene Unterhaltung; `409 already_rated` oder `rating_unavailable`, wenn das nicht geht. |
-| `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
+| `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
 
 Ereignisse enthalten nie den Nachrichtentext. Alle außer `yuva-unread` steigen auf, Sie können also auf `document`
 lauschen; auf `yuva-unread` lauschen Sie am Element selbst.

@@ -336,7 +336,7 @@ Pencere 47 dil konuşur: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, `pt-BR`
 | `unread`, `yuva-unread` olayı | Henüz görülmemiş yanıtlar; olayda `detail.count` bulunur. |
 | `setIdentityToken(fn)`, `signOut()` | Oturum açmış kullanıcılar, yukarıdaki gibi. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Kapalı bir konuşmayı değerlendirir; yapamadığında `409 already_rated` ya da `rating_unavailable`. |
-| `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
+| `openApp(kind, params?)` | Paneli bir uygulamada açar: `"help"` (`{ article }` ya da `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` o fikri açar) ya da `"whats-new"` (`{ entry }` o kaydı açar). |
 
 Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yukarı doğru yayılır, yani `document`
 üzerinde dinleyebilirsiniz; `yuva-unread` olayını öğenin kendisinde dinleyin.
