@@ -2190,6 +2190,8 @@ const (
 	RuleInLastDays    BroadcastAudienceRuleOp = "in_last_days"
 	RuleNotInLastDays BroadcastAudienceRuleOp = "not_in_last_days"
 	RuleOpClicked     BroadcastAudienceRuleOp = "clicked"
+	RuleOpHas         BroadcastAudienceRuleOp = "has"
+	RuleOpHasNot      BroadcastAudienceRuleOp = "has_not"
 	RuleOpNotClicked  BroadcastAudienceRuleOp = "not_clicked"
 )
 
@@ -2206,6 +2208,10 @@ func (e BroadcastAudienceRuleOp) Valid() bool {
 		return true
 	case RuleOpClicked:
 		return true
+	case RuleOpHas:
+		return true
+	case RuleOpHasNot:
+		return true
 	case RuleOpNotClicked:
 		return true
 	default:
@@ -2218,6 +2224,7 @@ const (
 	RuleClicked    BroadcastAudienceRuleType = "clicked"
 	RuleFirstSeen  BroadcastAudienceRuleType = "first_seen"
 	RuleLastActive BroadcastAudienceRuleType = "last_active"
+	RuleTag        BroadcastAudienceRuleType = "tag"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastAudienceRuleType enum.
@@ -2228,6 +2235,8 @@ func (e BroadcastAudienceRuleType) Valid() bool {
 	case RuleFirstSeen:
 		return true
 	case RuleLastActive:
+		return true
+	case RuleTag:
 		return true
 	default:
 		return false
@@ -13094,8 +13103,8 @@ type Broadcast struct {
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-	// the rule.
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	PauseReason *BroadcastPauseReason `json:"pause_reason,omitempty"`
 
 	// Preheader The preview text after the subject; the design's own when empty.
@@ -13236,8 +13245,8 @@ type BroadcastActivityDetail struct {
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-	// the rule.
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
 	Recipients *int64                `json:"recipients,omitempty"`
 	SendAt     *time.Time            `json:"send_at,omitempty"`
@@ -13342,11 +13351,17 @@ type BroadcastAudienceRule struct {
 	// Op `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
 	// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
 	// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
-	// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+	// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+	// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
 	Op BroadcastAudienceRuleOp `json:"op"`
 
+	// TagIds `tag` only: 1 to 10 of the workspace's contact tags (`GET /v1/contact-tags`). When one of
+	// them is deleted later, the rule can no longer be answered.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
+
 	// Type `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
-	// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+	// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+	// contact's tags.
 	Type BroadcastAudienceRuleType `json:"type"`
 
 	// Value `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650.
@@ -13356,11 +13371,13 @@ type BroadcastAudienceRule struct {
 // BroadcastAudienceRuleOp `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
 // `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
 // `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
-// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
 type BroadcastAudienceRuleOp string
 
 // BroadcastAudienceRuleType `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
-// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+// contact's tags.
 type BroadcastAudienceRuleType string
 
 // BroadcastBasis Why the person may get the mail, chosen when the triggered e-mail is created and fixed after
@@ -13740,8 +13757,8 @@ type BroadcastPage struct {
 // workspace was suspended from sending. `operator`: the server's operator paused it.
 // `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 // `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-// the rule.
+// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+// names was deleted; `state_detail` names the rule.
 type BroadcastPauseReason string
 
 // BroadcastProblem defines model for BroadcastProblem.
@@ -13995,7 +14012,7 @@ type BroadcastReviewItem struct {
 
 	// Key `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
 	// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
-	// are no longer kept.
+	// are no longer kept, or when a tag a `tag` rule names was deleted.
 	// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
@@ -14016,7 +14033,7 @@ type BroadcastReviewItem struct {
 
 // BroadcastReviewKey `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
 // `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
-// are no longer kept.
+// are no longer kept, or when a tag a `tag` rule names was deleted.
 // `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 // listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 // Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
@@ -27647,6 +27664,34 @@ type RoadmapSuggestions string
 // Role defines model for Role.
 type Role string
 
+// SavedAudience defines model for SavedAudience.
+type SavedAudience struct {
+	Audience  BroadcastAudience `json:"audience"`
+	CreatedAt time.Time         `json:"created_at"`
+	Id        uuid.UUID         `json:"id"`
+	InboxId   uuid.UUID         `json:"inbox_id"`
+	Name      string            `json:"name"`
+	UpdatedAt time.Time         `json:"updated_at"`
+}
+
+// SavedAudienceCreate defines model for SavedAudienceCreate.
+type SavedAudienceCreate struct {
+	Audience BroadcastAudienceInput `json:"audience"`
+	InboxId  uuid.UUID              `json:"inbox_id"`
+	Name     string                 `json:"name"`
+}
+
+// SavedAudienceList defines model for SavedAudienceList.
+type SavedAudienceList struct {
+	Items []SavedAudience `json:"items"`
+}
+
+// SavedAudienceUpdate defines model for SavedAudienceUpdate.
+type SavedAudienceUpdate struct {
+	Audience *BroadcastAudienceInput `json:"audience,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+}
+
 // SavedView defines model for SavedView.
 type SavedView struct {
 	// Count Open conversations (contacts, for a contact view) under the filters that the caller
@@ -31429,6 +31474,9 @@ type ReportTo = openapi_types.Date
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
 
+// SavedAudienceId defines model for SavedAudienceId.
+type SavedAudienceId = uuid.UUID
+
 // Search defines model for Search.
 type Search = string
 
@@ -32215,6 +32263,41 @@ type ListAutomationRunsParams struct {
 	// Limit Page size, 1 to 100; 25 by default.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListBroadcastAudiencesParams defines parameters for ListBroadcastAudiences.
+type ListBroadcastAudiencesParams struct {
+	InboxId uuid.UUID `form:"inbox_id" json:"inbox_id"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastAudienceParams defines parameters for CreateBroadcastAudience.
+type CreateBroadcastAudienceParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastAudienceParams defines parameters for DeleteBroadcastAudience.
+type DeleteBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastAudienceParams defines parameters for GetBroadcastAudience.
+type GetBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateBroadcastAudienceParams defines parameters for UpdateBroadcastAudience.
+type UpdateBroadcastAudienceParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37291,6 +37374,12 @@ type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
 
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
+
+// CreateBroadcastAudienceJSONRequestBody defines body for CreateBroadcastAudience for application/json ContentType.
+type CreateBroadcastAudienceJSONRequestBody = SavedAudienceCreate
+
+// UpdateBroadcastAudienceJSONRequestBody defines body for UpdateBroadcastAudience for application/json ContentType.
+type UpdateBroadcastAudienceJSONRequestBody = SavedAudienceUpdate
 
 // CreateBroadcastJSONRequestBody defines body for CreateBroadcast for application/json ContentType.
 type CreateBroadcastJSONRequestBody = BroadcastCreate
@@ -42634,6 +42723,21 @@ type ServerInterface interface {
 	// ListAutomationRuns A rule's log
 	// (GET /v1/automation-rules/{automationRuleId}/runs)
 	ListAutomationRuns(w http.ResponseWriter, r *http.Request, automationRuleId AutomationRuleId, params ListAutomationRunsParams)
+	// ListBroadcastAudiences List saved audiences
+	// (GET /v1/broadcast-audiences)
+	ListBroadcastAudiences(w http.ResponseWriter, r *http.Request, params ListBroadcastAudiencesParams)
+	// CreateBroadcastAudience Save an audience
+	// (POST /v1/broadcast-audiences)
+	CreateBroadcastAudience(w http.ResponseWriter, r *http.Request, params CreateBroadcastAudienceParams)
+	// DeleteBroadcastAudience Delete a saved audience
+	// (DELETE /v1/broadcast-audiences/{audienceId})
+	DeleteBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params DeleteBroadcastAudienceParams)
+	// GetBroadcastAudience A saved audience
+	// (GET /v1/broadcast-audiences/{audienceId})
+	GetBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params GetBroadcastAudienceParams)
+	// UpdateBroadcastAudience Change a saved audience
+	// (PATCH /v1/broadcast-audiences/{audienceId})
+	UpdateBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params UpdateBroadcastAudienceParams)
 	// ListBroadcasts List broadcasts
 	// (GET /v1/broadcasts)
 	ListBroadcasts(w http.ResponseWriter, r *http.Request, params ListBroadcastsParams)
@@ -50180,6 +50284,270 @@ func (siw *ServerInterfaceWrapper) ListAutomationRuns(w http.ResponseWriter, r *
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ListAutomationRuns(w, r, automationRuleId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListBroadcastAudiences operation middleware
+func (siw *ServerInterfaceWrapper) ListBroadcastAudiences(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListBroadcastAudiencesParams
+
+	// ------------- Required query parameter "inbox_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "inbox_id", r.URL.Query(), &params.InboxId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "inbox_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "inbox_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListBroadcastAudiences(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateBroadcastAudience operation middleware
+func (siw *ServerInterfaceWrapper) CreateBroadcastAudience(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateBroadcastAudienceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateBroadcastAudience(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteBroadcastAudience operation middleware
+func (siw *ServerInterfaceWrapper) DeleteBroadcastAudience(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "audienceId" -------------
+	var audienceId SavedAudienceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "audienceId", r.PathValue("audienceId"), &audienceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "audienceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteBroadcastAudienceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteBroadcastAudience(w, r, audienceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetBroadcastAudience operation middleware
+func (siw *ServerInterfaceWrapper) GetBroadcastAudience(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "audienceId" -------------
+	var audienceId SavedAudienceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "audienceId", r.PathValue("audienceId"), &audienceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "audienceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetBroadcastAudienceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetBroadcastAudience(w, r, audienceId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateBroadcastAudience operation middleware
+func (siw *ServerInterfaceWrapper) UpdateBroadcastAudience(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "audienceId" -------------
+	var audienceId SavedAudienceId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "audienceId", r.PathValue("audienceId"), &audienceId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "audienceId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateBroadcastAudienceParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateBroadcastAudience(w, r, audienceId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -81252,6 +81620,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/email-images/{imageId}", wrapper.DeleteEmailImage)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts", wrapper.ListBroadcasts)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts", wrapper.CreateBroadcast)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcast-audiences", wrapper.ListBroadcastAudiences)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcast-audiences", wrapper.CreateBroadcastAudience)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcast-audiences/{audienceId}", wrapper.DeleteBroadcastAudience)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcast-audiences/{audienceId}", wrapper.GetBroadcastAudience)
+	m.HandleFunc(http.MethodPatch+" "+options.BaseURL+"/v1/broadcast-audiences/{audienceId}", wrapper.UpdateBroadcastAudience)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/broadcasts/bulk", wrapper.BulkChangeBroadcasts)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/broadcasts/triggered-report", wrapper.GetTriggeredReport)
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/broadcasts/{broadcastId}", wrapper.DeleteBroadcast)
@@ -96012,6 +96385,405 @@ func (response ListAutomationRuns404ApplicationProblemPlusJSONResponse) VisitLis
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastAudiencesRequestObject struct {
+	Params ListBroadcastAudiencesParams
+}
+
+type ListBroadcastAudiencesResponseObject interface {
+	VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error
+}
+
+type ListBroadcastAudiences200JSONResponse SavedAudienceList
+
+func (response ListBroadcastAudiences200JSONResponse) VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastAudiences400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListBroadcastAudiences400ApplicationProblemPlusJSONResponse) VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastAudiences401ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastAudiences401ApplicationProblemPlusJSONResponse) VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastAudiences403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastAudiences403ApplicationProblemPlusJSONResponse) VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListBroadcastAudiences404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListBroadcastAudiences404ApplicationProblemPlusJSONResponse) VisitListBroadcastAudiencesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudienceRequestObject struct {
+	Params CreateBroadcastAudienceParams
+	Body   *CreateBroadcastAudienceJSONRequestBody
+}
+
+type CreateBroadcastAudienceResponseObject interface {
+	VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error
+}
+
+type CreateBroadcastAudience201JSONResponse SavedAudience
+
+func (response CreateBroadcastAudience201JSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudience400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateBroadcastAudience400ApplicationProblemPlusJSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudience401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastAudience401ApplicationProblemPlusJSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudience403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastAudience403ApplicationProblemPlusJSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudience404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastAudience404ApplicationProblemPlusJSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateBroadcastAudience409ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateBroadcastAudience409ApplicationProblemPlusJSONResponse) VisitCreateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastAudienceRequestObject struct {
+	AudienceId SavedAudienceId `json:"audienceId"`
+	Params     DeleteBroadcastAudienceParams
+}
+
+type DeleteBroadcastAudienceResponseObject interface {
+	VisitDeleteBroadcastAudienceResponse(w http.ResponseWriter) error
+}
+
+type DeleteBroadcastAudience204Response struct {
+}
+
+func (response DeleteBroadcastAudience204Response) VisitDeleteBroadcastAudienceResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteBroadcastAudience401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteBroadcastAudience401ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastAudience403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastAudience403ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteBroadcastAudience404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteBroadcastAudience404ApplicationProblemPlusJSONResponse) VisitDeleteBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastAudienceRequestObject struct {
+	AudienceId SavedAudienceId `json:"audienceId"`
+	Params     GetBroadcastAudienceParams
+}
+
+type GetBroadcastAudienceResponseObject interface {
+	VisitGetBroadcastAudienceResponse(w http.ResponseWriter) error
+}
+
+type GetBroadcastAudience200JSONResponse SavedAudience
+
+func (response GetBroadcastAudience200JSONResponse) VisitGetBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastAudience401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetBroadcastAudience401ApplicationProblemPlusJSONResponse) VisitGetBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastAudience403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastAudience403ApplicationProblemPlusJSONResponse) VisitGetBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetBroadcastAudience404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetBroadcastAudience404ApplicationProblemPlusJSONResponse) VisitGetBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudienceRequestObject struct {
+	AudienceId SavedAudienceId `json:"audienceId"`
+	Params     UpdateBroadcastAudienceParams
+	Body       *UpdateBroadcastAudienceJSONRequestBody
+}
+
+type UpdateBroadcastAudienceResponseObject interface {
+	VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error
+}
+
+type UpdateBroadcastAudience200JSONResponse SavedAudience
+
+func (response UpdateBroadcastAudience200JSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudience400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response UpdateBroadcastAudience400ApplicationProblemPlusJSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudience401ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateBroadcastAudience401ApplicationProblemPlusJSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudience403ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateBroadcastAudience403ApplicationProblemPlusJSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudience404ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateBroadcastAudience404ApplicationProblemPlusJSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateBroadcastAudience409ApplicationProblemPlusJSONResponse Problem
+
+func (response UpdateBroadcastAudience409ApplicationProblemPlusJSONResponse) VisitUpdateBroadcastAudienceResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -136363,6 +137135,21 @@ type StrictServerInterface interface {
 	// ListAutomationRuns A rule's log
 	// (GET /v1/automation-rules/{automationRuleId}/runs)
 	ListAutomationRuns(ctx context.Context, request ListAutomationRunsRequestObject) (ListAutomationRunsResponseObject, error)
+	// ListBroadcastAudiences List saved audiences
+	// (GET /v1/broadcast-audiences)
+	ListBroadcastAudiences(ctx context.Context, request ListBroadcastAudiencesRequestObject) (ListBroadcastAudiencesResponseObject, error)
+	// CreateBroadcastAudience Save an audience
+	// (POST /v1/broadcast-audiences)
+	CreateBroadcastAudience(ctx context.Context, request CreateBroadcastAudienceRequestObject) (CreateBroadcastAudienceResponseObject, error)
+	// DeleteBroadcastAudience Delete a saved audience
+	// (DELETE /v1/broadcast-audiences/{audienceId})
+	DeleteBroadcastAudience(ctx context.Context, request DeleteBroadcastAudienceRequestObject) (DeleteBroadcastAudienceResponseObject, error)
+	// GetBroadcastAudience A saved audience
+	// (GET /v1/broadcast-audiences/{audienceId})
+	GetBroadcastAudience(ctx context.Context, request GetBroadcastAudienceRequestObject) (GetBroadcastAudienceResponseObject, error)
+	// UpdateBroadcastAudience Change a saved audience
+	// (PATCH /v1/broadcast-audiences/{audienceId})
+	UpdateBroadcastAudience(ctx context.Context, request UpdateBroadcastAudienceRequestObject) (UpdateBroadcastAudienceResponseObject, error)
 	// ListBroadcasts List broadcasts
 	// (GET /v1/broadcasts)
 	ListBroadcasts(ctx context.Context, request ListBroadcastsRequestObject) (ListBroadcastsResponseObject, error)
@@ -141820,6 +142607,153 @@ func (sh *strictHandler) ListAutomationRuns(w http.ResponseWriter, r *http.Reque
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ListAutomationRunsResponseObject); ok {
 		if err := validResponse.VisitListAutomationRunsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListBroadcastAudiences operation middleware
+func (sh *strictHandler) ListBroadcastAudiences(w http.ResponseWriter, r *http.Request, params ListBroadcastAudiencesParams) {
+	var request ListBroadcastAudiencesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListBroadcastAudiences(ctx, request.(ListBroadcastAudiencesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListBroadcastAudiences")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListBroadcastAudiencesResponseObject); ok {
+		if err := validResponse.VisitListBroadcastAudiencesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateBroadcastAudience operation middleware
+func (sh *strictHandler) CreateBroadcastAudience(w http.ResponseWriter, r *http.Request, params CreateBroadcastAudienceParams) {
+	var request CreateBroadcastAudienceRequestObject
+
+	request.Params = params
+
+	var body CreateBroadcastAudienceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateBroadcastAudience(ctx, request.(CreateBroadcastAudienceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateBroadcastAudience")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateBroadcastAudienceResponseObject); ok {
+		if err := validResponse.VisitCreateBroadcastAudienceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteBroadcastAudience operation middleware
+func (sh *strictHandler) DeleteBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params DeleteBroadcastAudienceParams) {
+	var request DeleteBroadcastAudienceRequestObject
+
+	request.AudienceId = audienceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteBroadcastAudience(ctx, request.(DeleteBroadcastAudienceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteBroadcastAudience")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteBroadcastAudienceResponseObject); ok {
+		if err := validResponse.VisitDeleteBroadcastAudienceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetBroadcastAudience operation middleware
+func (sh *strictHandler) GetBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params GetBroadcastAudienceParams) {
+	var request GetBroadcastAudienceRequestObject
+
+	request.AudienceId = audienceId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetBroadcastAudience(ctx, request.(GetBroadcastAudienceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetBroadcastAudience")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetBroadcastAudienceResponseObject); ok {
+		if err := validResponse.VisitGetBroadcastAudienceResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateBroadcastAudience operation middleware
+func (sh *strictHandler) UpdateBroadcastAudience(w http.ResponseWriter, r *http.Request, audienceId SavedAudienceId, params UpdateBroadcastAudienceParams) {
+	var request UpdateBroadcastAudienceRequestObject
+
+	request.AudienceId = audienceId
+	request.Params = params
+
+	var body UpdateBroadcastAudienceJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.UpdateBroadcastAudience(ctx, request.(UpdateBroadcastAudienceRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateBroadcastAudience")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateBroadcastAudienceResponseObject); ok {
+		if err := validResponse.VisitUpdateBroadcastAudienceResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

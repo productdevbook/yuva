@@ -3177,7 +3177,8 @@ export interface paths {
         /**
          * Delete a contact tag
          * @description Takes it off every contact, without a `contact.updated` for each, and out of every saved
-         *     view's filters. Recorded in the audit log as `contact_tag.deleted`.
+         *     view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+         *     sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
          *
          *     Owners, admins and API keys. Scope: `contacts:write`.
          */
@@ -7990,8 +7991,8 @@ export interface paths {
          * @description A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
          *     an SMTP account and an address to send from (`409 email_channel_required`). The audience
          *     names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-         *     languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-         *     on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+         *     languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+         *     clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
          *     of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
          *     its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
          *     sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -8013,6 +8014,75 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcast-audiences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List saved audiences
+         * @description The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+         *     link to one: to use it, send its `audience` as the `audience` of `POST` or
+         *     `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+         *     then refuses it as it refuses any other audience.
+         *
+         *     Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+         *     `broadcasts:read`.
+         */
+        get: operations["listBroadcastAudiences"];
+        put?: never;
+        /**
+         * Save an audience
+         * @description Saves an audience of the inbox under a name, checked as a broadcast's audience is
+         *     (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+         *     their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+         *     changing and deleting answer `403 broadcasts_disabled`.
+         */
+        post: operations["createBroadcastAudience"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/broadcast-audiences/{audienceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * A saved audience
+         * @description Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+         *     Scope: `broadcasts:read`.
+         */
+        get: operations["getBroadcastAudience"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a saved audience
+         * @description Broadcasts and triggered e-mails that took a copy of it stay as they are.
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        delete: operations["deleteBroadcastAudience"];
+        options?: never;
+        head?: never;
+        /**
+         * Change a saved audience
+         * @description Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+         *     stay as they are. Errors as for saving one.
+         *
+         *     Owners, admins and API keys. Scope: `broadcasts:write`.
+         */
+        patch: operations["updateBroadcastAudience"];
         trace?: never;
     };
     "/v1/broadcasts/bulk": {
@@ -8233,7 +8303,7 @@ export interface paths {
          *     `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
          *     which schedules the broadcast. `audience_rules` (listed only when the audience has
          *     `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
-         *     than 400 days ago.
+         *     than 400 days ago, or a tag a `tag` rule names was deleted.
          *
          *     Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
          */
@@ -25390,8 +25460,8 @@ export interface components {
          *     workspace was suspended from sending. `operator`: the server's operator paused it.
          *     `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
          *     `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-         *     `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-         *     the rule.
+         *     `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+         *     names was deleted; `state_detail` names the rule.
          * @enum {string}
          */
         BroadcastPauseReason: "member" | "bounce_rate" | "complaint_rate" | "sender_error" | "workspace_suspended" | "operator" | "ses_tenant" | "audience_rules";
@@ -25419,18 +25489,20 @@ export interface components {
         };
         /**
          * @description `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
-         *     seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+         *     seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+         *     contact's tags.
          * @enum {string}
          */
-        BroadcastAudienceRuleType: "first_seen" | "last_active" | "clicked";
+        BroadcastAudienceRuleType: "first_seen" | "last_active" | "clicked" | "tag";
         /**
          * @description `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
          *     `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
          *     `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
-         *     clicked nothing; who was not sent it does not match), with `broadcast_id`.
+         *     clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+         *     (carries at least one of `tag_ids`) and `has_not` (carries none of them).
          * @enum {string}
          */
-        BroadcastAudienceRuleOp: "before" | "after" | "in_last_days" | "not_in_last_days" | "clicked" | "not_clicked";
+        BroadcastAudienceRuleOp: "before" | "after" | "in_last_days" | "not_in_last_days" | "clicked" | "not_clicked" | "has" | "has_not";
         BroadcastAudienceRule: {
             type: components["schemas"]["BroadcastAudienceRuleType"];
             op: components["schemas"]["BroadcastAudienceRuleOp"];
@@ -25442,6 +25514,11 @@ export interface components {
              *     tracking (`400 click_rule_invalid` otherwise). Who clicked is known for 400 days.
              */
             broadcast_id?: string;
+            /**
+             * @description `tag` only: 1 to 10 of the workspace's contact tags (`GET /v1/contact-tags`). When one of
+             *     them is deleted later, the rule can no longer be answered.
+             */
+            tag_ids?: string[];
         };
         BroadcastAudience: {
             /** @description Lists of the broadcast's inbox, in order of preference for a contact on several. */
@@ -25460,6 +25537,31 @@ export interface components {
             /** @description Every rule must match, beside the conditions; none when absent. */
             rules?: components["schemas"]["BroadcastAudienceRule"][];
             locales?: components["schemas"]["LanguageTag"][];
+        };
+        SavedAudience: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            inbox_id: string;
+            name: string;
+            audience: components["schemas"]["BroadcastAudience"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        SavedAudienceList: {
+            items: components["schemas"]["SavedAudience"][];
+        };
+        SavedAudienceCreate: {
+            /** Format: uuid */
+            inbox_id: string;
+            name: string;
+            audience: components["schemas"]["BroadcastAudienceInput"];
+        };
+        SavedAudienceUpdate: {
+            name?: string;
+            audience?: components["schemas"]["BroadcastAudienceInput"];
         };
         /**
          * @description Recipients left out: when the audience was taken (`suppressed`, `opted_out`) or later,
@@ -25863,7 +25965,7 @@ export interface components {
         /**
          * @description `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
          *     `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
-         *     are no longer kept.
+         *     are no longer kept, or when a tag a `tag` rule names was deleted.
          *     `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
          *     listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
          *     Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
@@ -34217,6 +34319,7 @@ export interface components {
          *     several separated by commas.
          */
         ContactTagFilter: string[];
+        SavedAudienceId: string;
         ContactTagId: string;
         /**
          * @description Only this product: this support inbox and the mail inboxes that belong to it
@@ -45525,6 +45628,157 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Broadcast"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    listBroadcastAudiences: {
+        parameters: {
+            query: {
+                inbox_id: string;
+            };
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The saved audiences of the inbox. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudienceList"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    createBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Makes a retried request return the first response; see "Idempotency". */
+                "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedAudienceCreate"];
+            };
+        };
+        responses: {
+            /** @description The saved audience. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
+                };
+            };
+            400: components["responses"]["Problem"];
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+            409: components["responses"]["Problem"];
+        };
+    };
+    getBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The saved audience. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
+                };
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    deleteBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            401: components["responses"]["Problem"];
+            403: components["responses"]["Problem"];
+            404: components["responses"]["Problem"];
+        };
+    };
+    updateBroadcastAudience: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description The workspace to act on; see "Workspace selection". */
+                "Yuva-Workspace"?: components["parameters"]["WorkspaceHeader"];
+            };
+            path: {
+                audienceId: components["parameters"]["SavedAudienceId"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavedAudienceUpdate"];
+            };
+        };
+        responses: {
+            /** @description The changed audience. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SavedAudience"];
                 };
             };
             400: components["responses"]["Problem"];

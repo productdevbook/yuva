@@ -2188,6 +2188,8 @@ const (
 	RuleInLastDays    BroadcastAudienceRuleOp = "in_last_days"
 	RuleNotInLastDays BroadcastAudienceRuleOp = "not_in_last_days"
 	RuleOpClicked     BroadcastAudienceRuleOp = "clicked"
+	RuleOpHas         BroadcastAudienceRuleOp = "has"
+	RuleOpHasNot      BroadcastAudienceRuleOp = "has_not"
 	RuleOpNotClicked  BroadcastAudienceRuleOp = "not_clicked"
 )
 
@@ -2204,6 +2206,10 @@ func (e BroadcastAudienceRuleOp) Valid() bool {
 		return true
 	case RuleOpClicked:
 		return true
+	case RuleOpHas:
+		return true
+	case RuleOpHasNot:
+		return true
 	case RuleOpNotClicked:
 		return true
 	default:
@@ -2216,6 +2222,7 @@ const (
 	RuleClicked    BroadcastAudienceRuleType = "clicked"
 	RuleFirstSeen  BroadcastAudienceRuleType = "first_seen"
 	RuleLastActive BroadcastAudienceRuleType = "last_active"
+	RuleTag        BroadcastAudienceRuleType = "tag"
 )
 
 // Valid indicates whether the value is a known member of the BroadcastAudienceRuleType enum.
@@ -2226,6 +2233,8 @@ func (e BroadcastAudienceRuleType) Valid() bool {
 	case RuleFirstSeen:
 		return true
 	case RuleLastActive:
+		return true
+	case RuleTag:
 		return true
 	default:
 		return false
@@ -13140,8 +13149,8 @@ type Broadcast struct {
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-	// the rule.
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	PauseReason *BroadcastPauseReason `json:"pause_reason,omitempty"`
 
 	// Preheader The preview text after the subject; the design's own when empty.
@@ -13282,8 +13291,8 @@ type BroadcastActivityDetail struct {
 	// workspace was suspended from sending. `operator`: the server's operator paused it.
 	// `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 	// `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-	// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-	// the rule.
+	// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+	// names was deleted; `state_detail` names the rule.
 	Reason     *BroadcastPauseReason `json:"reason,omitempty"`
 	Recipients *int64                `json:"recipients,omitempty"`
 	SendAt     *time.Time            `json:"send_at,omitempty"`
@@ -13388,11 +13397,17 @@ type BroadcastAudienceRule struct {
 	// Op `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
 	// `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
 	// `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
-	// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+	// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+	// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
 	Op BroadcastAudienceRuleOp `json:"op"`
 
+	// TagIds `tag` only: 1 to 10 of the workspace's contact tags (`GET /v1/contact-tags`). When one of
+	// them is deleted later, the rule can no longer be answered.
+	TagIds *[]uuid.UUID `json:"tag_ids,omitempty"`
+
 	// Type `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
-	// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+	// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+	// contact's tags.
 	Type BroadcastAudienceRuleType `json:"type"`
 
 	// Value `before`, `after`: a date, `YYYY-MM-DD`. `in_last_days`, `not_in_last_days`: 1 to 3650.
@@ -13402,11 +13417,13 @@ type BroadcastAudienceRule struct {
 // BroadcastAudienceRuleOp `first_seen` and `last_active` take `before`, `after`, `in_last_days` and
 // `not_in_last_days` with `value`, as `BroadcastConditionOp` describes them. `clicked` takes
 // `clicked` (clicked a link in the mail) and `not_clicked` (the mail was sent to them and they
-// clicked nothing; who was not sent it does not match), with `broadcast_id`.
+// clicked nothing; who was not sent it does not match), with `broadcast_id`. `tag` takes `has`
+// (carries at least one of `tag_ids`) and `has_not` (carries none of them).
 type BroadcastAudienceRuleOp string
 
 // BroadcastAudienceRuleType `first_seen`: when the contact was created. `last_active`: when the contact last wrote or was
-// seen, else when it was created. `clicked`: clicks on an earlier broadcast.
+// seen, else when it was created. `clicked`: clicks on an earlier broadcast. `tag`: the
+// contact's tags.
 type BroadcastAudienceRuleType string
 
 // BroadcastBasis Why the person may get the mail, chosen when the triggered e-mail is created and fixed after
@@ -13786,8 +13803,8 @@ type BroadcastPage struct {
 // workspace was suspended from sending. `operator`: the server's operator paused it.
 // `ses_tenant`: Amazon SES paused the inbox's tenant, or the channel lost its tenant isolation;
 // `state_detail` says which. `audience_rules`: when the audience was taken, the broadcast a
-// `clicked` rule names was deleted or its recipients were no longer kept; `state_detail` names
-// the rule.
+// `clicked` rule names was deleted or its recipients were no longer kept, or a tag a `tag` rule
+// names was deleted; `state_detail` names the rule.
 type BroadcastPauseReason string
 
 // BroadcastProblem defines model for BroadcastProblem.
@@ -14041,7 +14058,7 @@ type BroadcastReviewItem struct {
 
 	// Key `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
 	// `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
-	// are no longer kept.
+	// are no longer kept, or when a tag a `tag` rule names was deleted.
 	// `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 	// listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 	// Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
@@ -14062,7 +14079,7 @@ type BroadcastReviewItem struct {
 
 // BroadcastReviewKey `audience_rules`: listed only when the audience has `rules`; `blocking` when the broadcast a
 // `clicked` rule names was deleted or finished more than 400 days ago, when its recipients
-// are no longer kept.
+// are no longer kept, or when a tag a `tag` rule names was deleted.
 // `signoff`: one-off broadcasts while the workspace's `broadcasts.require_signoff` is on,
 // listed only then; `blocking` until a reviewer approves, which schedules the broadcast.
 // Triggered e-mails: `trigger` (`ok`, with what starts it and the delay; `blocking` without
@@ -27693,6 +27710,34 @@ type RoadmapSuggestions string
 // Role defines model for Role.
 type Role string
 
+// SavedAudience defines model for SavedAudience.
+type SavedAudience struct {
+	Audience  BroadcastAudience `json:"audience"`
+	CreatedAt time.Time         `json:"created_at"`
+	Id        uuid.UUID         `json:"id"`
+	InboxId   uuid.UUID         `json:"inbox_id"`
+	Name      string            `json:"name"`
+	UpdatedAt time.Time         `json:"updated_at"`
+}
+
+// SavedAudienceCreate defines model for SavedAudienceCreate.
+type SavedAudienceCreate struct {
+	Audience BroadcastAudienceInput `json:"audience"`
+	InboxId  uuid.UUID              `json:"inbox_id"`
+	Name     string                 `json:"name"`
+}
+
+// SavedAudienceList defines model for SavedAudienceList.
+type SavedAudienceList struct {
+	Items []SavedAudience `json:"items"`
+}
+
+// SavedAudienceUpdate defines model for SavedAudienceUpdate.
+type SavedAudienceUpdate struct {
+	Audience *BroadcastAudienceInput `json:"audience,omitempty"`
+	Name     *string                 `json:"name,omitempty"`
+}
+
 // SavedView defines model for SavedView.
 type SavedView struct {
 	// Count Open conversations (contacts, for a contact view) under the filters that the caller
@@ -31475,6 +31520,9 @@ type ReportTo = openapi_types.Date
 // RoadmapBoardId defines model for RoadmapBoardId.
 type RoadmapBoardId = uuid.UUID
 
+// SavedAudienceId defines model for SavedAudienceId.
+type SavedAudienceId = uuid.UUID
+
 // Search defines model for Search.
 type Search = string
 
@@ -32315,6 +32363,41 @@ type ListAutomationRunsParams struct {
 	// Limit Page size, 1 to 100; 25 by default.
 	Limit *Limit `form:"limit,omitempty" json:"limit,omitempty"`
 
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// ListBroadcastAudiencesParams defines parameters for ListBroadcastAudiences.
+type ListBroadcastAudiencesParams struct {
+	InboxId uuid.UUID `form:"inbox_id" json:"inbox_id"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateBroadcastAudienceParams defines parameters for CreateBroadcastAudience.
+type CreateBroadcastAudienceParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteBroadcastAudienceParams defines parameters for DeleteBroadcastAudience.
+type DeleteBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetBroadcastAudienceParams defines parameters for GetBroadcastAudience.
+type GetBroadcastAudienceParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// UpdateBroadcastAudienceParams defines parameters for UpdateBroadcastAudience.
+type UpdateBroadcastAudienceParams struct {
 	// YuvaWorkspace The workspace to act on; see "Workspace selection".
 	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
 }
@@ -37406,6 +37489,12 @@ type PreviewAutomationRuleJSONRequestBody = AutomationRulePreview
 
 // UpdateAutomationRuleJSONRequestBody defines body for UpdateAutomationRule for application/json ContentType.
 type UpdateAutomationRuleJSONRequestBody = AutomationRuleUpdate
+
+// CreateBroadcastAudienceJSONRequestBody defines body for CreateBroadcastAudience for application/json ContentType.
+type CreateBroadcastAudienceJSONRequestBody = SavedAudienceCreate
+
+// UpdateBroadcastAudienceJSONRequestBody defines body for UpdateBroadcastAudience for application/json ContentType.
+type UpdateBroadcastAudienceJSONRequestBody = SavedAudienceUpdate
 
 // CreateBroadcastJSONRequestBody defines body for CreateBroadcast for application/json ContentType.
 type CreateBroadcastJSONRequestBody = BroadcastCreate
@@ -45638,6 +45727,88 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/automation-rules/{automationRuleId}/runs (the `ListAutomationRuns` operationId).
 	ListAutomationRuns(ctx context.Context, automationRuleId AutomationRuleId, params *ListAutomationRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListBroadcastAudiences List saved audiences
+	//
+	// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+	// link to one: to use it, send its `audience` as the `audience` of `POST` or
+	// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+	// then refuses it as it refuses any other audience.
+	//
+	// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+	// `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+	ListBroadcastAudiences(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastAudienceWithBody Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithBody(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateBroadcastAudience Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudience(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteBroadcastAudience Delete a saved audience
+	//
+	// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+	DeleteBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetBroadcastAudience A saved audience
+	//
+	// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+	// Scope: `broadcasts:read`.
+	//
+	// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+	GetBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateBroadcastAudienceWithBody Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithBody(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateBroadcastAudience Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListBroadcasts List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -45656,8 +45827,8 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -45684,8 +45855,8 @@ type ClientInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -46125,7 +46296,7 @@ type ClientInterface interface {
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
 	// which schedules the broadcast. `audience_rules` (listed only when the audience has
 	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
-	// than 400 days ago.
+	// than 400 days ago, or a tag a `tag` rule names was deleted.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -47329,7 +47500,8 @@ type ClientInterface interface {
 	// DeleteContactTag Delete a contact tag
 	//
 	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
-	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+	// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 	//
 	// Owners, admins and API keys. Scope: `contacts:write`.
 	//
@@ -61967,6 +62139,158 @@ func (c *Client) ListAutomationRuns(ctx context.Context, automationRuleId Automa
 	return c.Client.Do(req)
 }
 
+// ListBroadcastAudiences List saved audiences
+//
+// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+// link to one: to use it, send its `audience` as the `audience` of `POST` or
+// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+// then refuses it as it refuses any other audience.
+//
+// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+// `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+func (c *Client) ListBroadcastAudiences(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListBroadcastAudiencesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastAudienceWithBody Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *Client) CreateBroadcastAudienceWithBody(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastAudienceRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateBroadcastAudience Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *Client) CreateBroadcastAudience(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateBroadcastAudienceRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteBroadcastAudience Delete a saved audience
+//
+// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+func (c *Client) DeleteBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteBroadcastAudienceRequest(c.Server, audienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetBroadcastAudience A saved audience
+//
+// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+// Scope: `broadcasts:read`.
+//
+// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+func (c *Client) GetBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetBroadcastAudienceRequest(c.Server, audienceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateBroadcastAudienceWithBody Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *Client) UpdateBroadcastAudienceWithBody(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateBroadcastAudienceRequestWithBody(c.Server, audienceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateBroadcastAudience Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *Client) UpdateBroadcastAudience(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateBroadcastAudienceRequest(c.Server, audienceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListBroadcasts List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -61995,8 +62319,8 @@ func (c *Client) ListBroadcasts(ctx context.Context, params *ListBroadcastsParam
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 // of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 // its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 // sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -62033,8 +62357,8 @@ func (c *Client) CreateBroadcastWithBody(ctx context.Context, params *CreateBroa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 // of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 // its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 // sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -62704,7 +63028,7 @@ func (c *Client) ResumeBroadcast(ctx context.Context, broadcastId BroadcastId, p
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
 // which schedules the broadcast. `audience_rules` (listed only when the audience has
 // `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
-// than 400 days ago.
+// than 400 days ago, or a tag a `tag` rule names was deleted.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -64718,7 +65042,8 @@ func (c *Client) CreateContactTag(ctx context.Context, params *CreateContactTagP
 // DeleteContactTag Delete a contact tag
 //
 // Takes it off every contact, without a `contact.updated` for each, and out of every saved
-// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 //
 // Owners, admins and API keys. Scope: `contacts:write`.
 //
@@ -87907,6 +88232,297 @@ func NewListAutomationRunsRequest(server string, automationRuleId AutomationRule
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListBroadcastAudiencesRequest constructs an http.Request for the ListBroadcastAudiences method
+func NewListBroadcastAudiencesRequest(server string, params *ListBroadcastAudiencesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "inbox_id", params.InboxId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateBroadcastAudienceRequest calls the generic CreateBroadcastAudience builder with application/json body
+func NewCreateBroadcastAudienceRequest(server string, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateBroadcastAudienceRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateBroadcastAudienceRequestWithBody constructs an http.Request for the CreateBroadcastAudience method, with any body, and a specified content type
+func NewCreateBroadcastAudienceRequestWithBody(server string, params *CreateBroadcastAudienceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+		if params.YuvaWorkspace != nil {
+			var headerParam1 string
+
+			headerParam1, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam1)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteBroadcastAudienceRequest constructs an http.Request for the DeleteBroadcastAudience method
+func NewDeleteBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetBroadcastAudienceRequest constructs an http.Request for the GetBroadcastAudience method
+func NewGetBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *GetBroadcastAudienceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.YuvaWorkspace != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Yuva-Workspace", *params.YuvaWorkspace, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: "uuid"})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Yuva-Workspace", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateBroadcastAudienceRequest calls the generic UpdateBroadcastAudience builder with application/json body
+func NewUpdateBroadcastAudienceRequest(server string, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateBroadcastAudienceRequestWithBody(server, audienceId, params, "application/json", bodyReader)
+}
+
+// NewUpdateBroadcastAudienceRequestWithBody constructs an http.Request for the UpdateBroadcastAudience method, with any body, and a specified content type
+func NewUpdateBroadcastAudienceRequestWithBody(server string, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audienceId", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/broadcast-audiences/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -123976,6 +124592,94 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/automation-rules/{automationRuleId}/runs (the `ListAutomationRuns` operationId).
 	ListAutomationRunsWithResponse(ctx context.Context, automationRuleId AutomationRuleId, params *ListAutomationRunsParams, reqEditors ...RequestEditorFn) (*ListAutomationRunsResponse, error)
 
+	// ListBroadcastAudiencesWithResponse List saved audiences
+	//
+	// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+	// link to one: to use it, send its `audience` as the `audience` of `POST` or
+	// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+	// then refuses it as it refuses any other audience.
+	//
+	// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+	// `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+	ListBroadcastAudiencesWithResponse(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*ListBroadcastAudiencesResponse, error)
+
+	// CreateBroadcastAudienceWithBodyWithResponse Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithBodyWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error)
+
+	// CreateBroadcastAudienceWithResponse Save an audience
+	//
+	// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+	// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+	// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+	// changing and deleting answer `403 broadcasts_disabled`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+	CreateBroadcastAudienceWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error)
+
+	// DeleteBroadcastAudienceWithResponse Delete a saved audience
+	//
+	// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+	DeleteBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastAudienceResponse, error)
+
+	// GetBroadcastAudienceWithResponse A saved audience
+	//
+	// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+	// Scope: `broadcasts:read`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+	GetBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*GetBroadcastAudienceResponse, error)
+
+	// UpdateBroadcastAudienceWithBodyWithResponse Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithBodyWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error)
+
+	// UpdateBroadcastAudienceWithResponse Change a saved audience
+	//
+	// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+	// stay as they are. Errors as for saving one.
+	//
+	// Owners, admins and API keys. Scope: `broadcasts:write`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+	UpdateBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error)
+
 	// ListBroadcastsWithResponse List broadcasts
 	//
 	// Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -123996,8 +124700,8 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -124024,8 +124728,8 @@ type ClientWithResponsesInterface interface {
 	// A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 	// an SMTP account and an address to send from (`409 email_channel_required`). The audience
 	// names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-	// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+	// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+	// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 	// of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 	// its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 	// sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -124493,7 +125197,7 @@ type ClientWithResponsesInterface interface {
 	// `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
 	// which schedules the broadcast. `audience_rules` (listed only when the audience has
 	// `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
-	// than 400 days ago.
+	// than 400 days ago, or a tag a `tag` rule names was deleted.
 	//
 	// Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 	//
@@ -125763,7 +126467,8 @@ type ClientWithResponsesInterface interface {
 	// DeleteContactTagWithResponse Delete a contact tag
 	//
 	// Takes it off every contact, without a `contact.updated` for each, and out of every saved
-	// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+	// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+	// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 	//
 	// Owners, admins and API keys. Scope: `contacts:write`.
 	//
@@ -145082,6 +145787,344 @@ func (r ListAutomationRunsResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListAutomationRunsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListBroadcastAudiencesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudienceList
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListBroadcastAudiencesResponse) GetJSON200() *SavedAudienceList {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListBroadcastAudiencesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r ListBroadcastAudiencesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListBroadcastAudiencesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListBroadcastAudiencesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListBroadcastAudiencesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *SavedAudience
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateBroadcastAudienceResponse) GetJSON201() *SavedAudience {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateBroadcastAudienceResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudience
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetBroadcastAudienceResponse) GetJSON200() *SavedAudience {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r GetBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetBroadcastAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateBroadcastAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *SavedAudience
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateBroadcastAudienceResponse) GetJSON200() *SavedAudience {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateBroadcastAudienceResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateBroadcastAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateBroadcastAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateBroadcastAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateBroadcastAudienceResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -183301,6 +184344,136 @@ func (c *ClientWithResponses) ListAutomationRunsWithResponse(ctx context.Context
 	return ParseListAutomationRunsResponse(rsp)
 }
 
+// ListBroadcastAudiencesWithResponse List saved audiences
+//
+// The audiences saved for an inbox, by name; at most 100, without pages. A broadcast does not
+// link to one: to use it, send its `audience` as the `audience` of `POST` or
+// `PATCH /v1/broadcasts`. What it names may have been deleted since it was saved; the broadcast
+// then refuses it as it refuses any other audience.
+//
+// Owners, admins and API keys; an inbox the caller cannot see is `404 not_found`. Scope:
+// `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcast-audiences (the `ListBroadcastAudiences` operationId).
+func (c *ClientWithResponses) ListBroadcastAudiencesWithResponse(ctx context.Context, params *ListBroadcastAudiencesParams, reqEditors ...RequestEditorFn) (*ListBroadcastAudiencesResponse, error) {
+	rsp, err := c.ListBroadcastAudiences(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListBroadcastAudiencesResponse(rsp)
+}
+
+// CreateBroadcastAudienceWithBodyWithResponse Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *ClientWithResponses) CreateBroadcastAudienceWithBodyWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error) {
+	rsp, err := c.CreateBroadcastAudienceWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastAudienceResponse(rsp)
+}
+
+// CreateBroadcastAudienceWithResponse Save an audience
+//
+// Saves an audience of the inbox under a name, checked as a broadcast's audience is
+// (`400 validation_failed`, `400 click_rule_invalid`). Names are unique in the inbox whatever
+// their case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`. With `YUVA_BROADCASTS=off` this,
+// changing and deleting answer `403 broadcasts_disabled`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/broadcast-audiences (the `CreateBroadcastAudience` operationId).
+func (c *ClientWithResponses) CreateBroadcastAudienceWithResponse(ctx context.Context, params *CreateBroadcastAudienceParams, body CreateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateBroadcastAudienceResponse, error) {
+	rsp, err := c.CreateBroadcastAudience(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateBroadcastAudienceResponse(rsp)
+}
+
+// DeleteBroadcastAudienceWithResponse Delete a saved audience
+//
+// Broadcasts and triggered e-mails that took a copy of it stay as they are.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/broadcast-audiences/{audienceId} (the `DeleteBroadcastAudience` operationId).
+func (c *ClientWithResponses) DeleteBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *DeleteBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*DeleteBroadcastAudienceResponse, error) {
+	rsp, err := c.DeleteBroadcastAudience(ctx, audienceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteBroadcastAudienceResponse(rsp)
+}
+
+// GetBroadcastAudienceWithResponse A saved audience
+//
+// Owners, admins and API keys; one of an inbox the caller cannot see is `404 not_found`.
+// Scope: `broadcasts:read`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/broadcast-audiences/{audienceId} (the `GetBroadcastAudience` operationId).
+func (c *ClientWithResponses) GetBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *GetBroadcastAudienceParams, reqEditors ...RequestEditorFn) (*GetBroadcastAudienceResponse, error) {
+	rsp, err := c.GetBroadcastAudience(ctx, audienceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetBroadcastAudienceResponse(rsp)
+}
+
+// UpdateBroadcastAudienceWithBodyWithResponse Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *ClientWithResponses) UpdateBroadcastAudienceWithBodyWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error) {
+	rsp, err := c.UpdateBroadcastAudienceWithBody(ctx, audienceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateBroadcastAudienceResponse(rsp)
+}
+
+// UpdateBroadcastAudienceWithResponse Change a saved audience
+//
+// Renames it or replaces its audience. Broadcasts and triggered e-mails that took a copy of it
+// stay as they are. Errors as for saving one.
+//
+// Owners, admins and API keys. Scope: `broadcasts:write`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/broadcast-audiences/{audienceId} (the `UpdateBroadcastAudience` operationId).
+func (c *ClientWithResponses) UpdateBroadcastAudienceWithResponse(ctx context.Context, audienceId SavedAudienceId, params *UpdateBroadcastAudienceParams, body UpdateBroadcastAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateBroadcastAudienceResponse, error) {
+	rsp, err := c.UpdateBroadcastAudience(ctx, audienceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateBroadcastAudienceResponse(rsp)
+}
+
 // ListBroadcastsWithResponse List broadcasts
 //
 // Newest first, in the inboxes the caller can see. `state` may be repeated; `kind` keeps
@@ -183327,8 +184500,8 @@ func (c *ClientWithResponses) ListBroadcastsWithResponse(ctx context.Context, pa
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 // of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 // its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 // sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -183361,8 +184534,8 @@ func (c *ClientWithResponses) CreateBroadcastWithBodyWithResponse(ctx context.Co
 // A draft of an inbox. `channel_id` names the inbox's e-mail channel that sends it: one with
 // an SMTP account and an address to send from (`409 email_channel_required`). The audience
 // names up to 10 lists of the same inbox, up to 10 attribute conditions and the contact
-// languages to keep, and up to 10 `rules` on when contacts were first seen and last active and
-// on clicks on an earlier broadcast; a `clicked` rule whose `broadcast_id` is not a broadcast
+// languages to keep, and up to 10 `rules` on when contacts were first seen and last active, on
+// clicks on an earlier broadcast and on their tags; a `clicked` rule whose `broadcast_id` is not a broadcast
 // of this inbox that was sent with click tracking is `400 click_rule_invalid`. `pace` sets
 // its own pace (`BroadcastPace`). `timezone` is the inbox's when absent; `send_window` limits
 // sending to hours of the day in that zone. Everything can be changed while the broadcast is a draft; the review (`GET .../review`) says what is still
@@ -183968,7 +185141,7 @@ func (c *ClientWithResponses) ResumeBroadcastWithResponse(ctx context.Context, b
 // `broadcasts.require_signoff` is on, listed only then): `blocking` until a reviewer approves,
 // which schedules the broadcast. `audience_rules` (listed only when the audience has
 // `rules`): `blocking` when the broadcast a `clicked` rule names was deleted or finished more
-// than 400 days ago.
+// than 400 days ago, or a tag a `tag` rule names was deleted.
 //
 // Owners, admins, agents of its inbox and API keys. Scope: `broadcasts:read`.
 //
@@ -185724,7 +186897,8 @@ func (c *ClientWithResponses) CreateContactTagWithResponse(ctx context.Context, 
 // DeleteContactTagWithResponse Delete a contact tag
 //
 // Takes it off every contact, without a `contact.updated` for each, and out of every saved
-// view's filters. Recorded in the audit log as `contact_tag.deleted`.
+// view's filters. Broadcast audiences whose rules name it keep it, and those broadcasts are not
+// sent until the rule changes (review item `audience_rules`). Recorded in the audit log as `contact_tag.deleted`.
 //
 // Owners, admins and API keys. Scope: `contacts:write`.
 //
@@ -206554,6 +207728,272 @@ func ParseListAutomationRunsResponse(rsp *http.Response) (*ListAutomationRunsRes
 			return nil, err
 		}
 		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListBroadcastAudiencesResponse parses an HTTP response from a ListBroadcastAudiencesWithResponse call
+func ParseListBroadcastAudiencesResponse(rsp *http.Response) (*ListBroadcastAudiencesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListBroadcastAudiencesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudienceList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateBroadcastAudienceResponse parses an HTTP response from a CreateBroadcastAudienceWithResponse call
+func ParseCreateBroadcastAudienceResponse(rsp *http.Response) (*CreateBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteBroadcastAudienceResponse parses an HTTP response from a DeleteBroadcastAudienceWithResponse call
+func ParseDeleteBroadcastAudienceResponse(rsp *http.Response) (*DeleteBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetBroadcastAudienceResponse parses an HTTP response from a GetBroadcastAudienceWithResponse call
+func ParseGetBroadcastAudienceResponse(rsp *http.Response) (*GetBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateBroadcastAudienceResponse parses an HTTP response from a UpdateBroadcastAudienceWithResponse call
+func ParseUpdateBroadcastAudienceResponse(rsp *http.Response) (*UpdateBroadcastAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateBroadcastAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest SavedAudience
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
 
 	}
 

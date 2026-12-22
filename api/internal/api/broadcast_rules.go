@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -16,17 +17,20 @@ import (
 const (
 	maxAudienceRules = 10
 	maxRuleDays      = 3650
+	maxRuleTags      = 10
 
 	ruleClicked = string(oas.RuleClicked)
+	ruleTag     = string(oas.RuleTag)
 )
 
 var errClickRule = problem(http.StatusBadRequest, "click_rule_invalid", "a click rule needs a broadcast of this inbox that was sent with click tracking")
 
 type bcRule struct {
-	Type        string     `json:"type"`
-	Op          string     `json:"op"`
-	Value       *string    `json:"value,omitempty"`
-	BroadcastID *uuid.UUID `json:"broadcast_id,omitempty"`
+	Type        string      `json:"type"`
+	Op          string      `json:"op"`
+	Value       *string     `json:"value,omitempty"`
+	BroadcastID *uuid.UUID  `json:"broadcast_id,omitempty"`
+	TagIDs      []uuid.UUID `json:"tag_ids,omitempty"`
 }
 
 func rulesJSON(a bcAudience) []byte {
@@ -37,7 +41,22 @@ func rulesJSON(a bcAudience) []byte {
 }
 
 func ruleBody(r bcRule) oas.BroadcastAudienceRule {
-	return oas.BroadcastAudienceRule{Type: oas.BroadcastAudienceRuleType(r.Type), Op: oas.BroadcastAudienceRuleOp(r.Op), Value: r.Value, BroadcastId: r.BroadcastID}
+	out := oas.BroadcastAudienceRule{Type: oas.BroadcastAudienceRuleType(r.Type), Op: oas.BroadcastAudienceRuleOp(r.Op), Value: r.Value, BroadcastId: r.BroadcastID}
+	if r.TagIDs != nil {
+		out.TagIds = new(slices.Clone(r.TagIDs))
+	}
+	return out
+}
+
+func ruleTypeOf(op oas.BroadcastAudienceRuleOp) string {
+	switch op {
+	case oas.RuleOpClicked, oas.RuleOpNotClicked:
+		return ruleClicked
+	case oas.RuleOpHas, oas.RuleOpHasNot:
+		return ruleTag
+	default:
+		return ""
+	}
 }
 
 func checkDayValue(field, op string, value *string) (*string, error) {
@@ -64,19 +83,28 @@ func checkAudienceRules(ctx context.Context, q *store.Queries, ws, inboxID uuid.
 	out := make([]bcRule, 0, len(in))
 	for _, r := range in {
 		if !r.Type.Valid() {
-			return nil, errValidation("audience.rules: type must be first_seen, last_active or clicked")
-		}
-		clickOp := r.Op == oas.RuleOpClicked || r.Op == oas.RuleOpNotClicked
-		if !r.Op.Valid() || clickOp != (r.Type == oas.RuleClicked) {
-			return nil, errValidation("audience.rules: " + string(r.Type) + " does not take " + string(r.Op))
+			return nil, errValidation("audience.rules: type must be first_seen, last_active, clicked or tag")
 		}
 		br := bcRule{Type: string(r.Type), Op: string(r.Op)}
-		if clickOp {
+		special := ""
+		if r.Type == oas.RuleClicked || r.Type == oas.RuleTag {
+			special = br.Type
+		}
+		if !r.Op.Valid() || ruleTypeOf(r.Op) != special {
+			return nil, errValidation("audience.rules: " + string(r.Type) + " does not take " + string(r.Op))
+		}
+		switch special {
+		case ruleClicked:
 			if r.BroadcastId == nil {
 				return nil, errClickRule
 			}
 			br.BroadcastID = new(*r.BroadcastId)
-		} else {
+		case ruleTag:
+			if r.TagIds == nil || len(*r.TagIds) == 0 || len(*r.TagIds) > maxRuleTags {
+				return nil, errValidation("audience.rules: tag_ids must name 1 to 10 tags")
+			}
+			br.TagIDs = uniqueIDs(*r.TagIds)
+		default:
 			v, err := checkDayValue("audience.rules", br.Op, r.Value)
 			if err != nil {
 				return nil, err
@@ -85,57 +113,86 @@ func checkAudienceRules(ctx context.Context, q *store.Queries, ws, inboxID uuid.
 		}
 		out = append(out, br)
 	}
-	found, err := ruleBroadcasts(ctx, q, ws, out)
+	found, err := ruleSourcesOf(ctx, q, ws, out)
 	if err != nil {
 		return nil, err
 	}
 	for _, r := range out {
-		if r.Type != ruleClicked {
-			continue
-		}
-		if b, ok := found[*r.BroadcastID]; !ok || b.InboxID != inboxID || b.StartedAt == nil || !b.Clicks {
-			return nil, errClickRule
+		switch r.Type {
+		case ruleClicked:
+			if b, ok := found.broadcasts[*r.BroadcastID]; !ok || b.InboxID != inboxID || b.StartedAt == nil || !b.Clicks {
+				return nil, errClickRule
+			}
+		case ruleTag:
+			if found.lacksTag(r) {
+				return nil, errValidation("audience.rules names a tag that does not exist")
+			}
 		}
 	}
 	return out, nil
 }
 
-func ruleBroadcasts(ctx context.Context, q *store.Queries, ws uuid.UUID, rules []bcRule) (map[uuid.UUID]store.ListRuleBroadcastsRow, error) {
-	var ids []uuid.UUID
+// ruleSources are the broadcasts and tags the rules name that still exist.
+type ruleSources struct {
+	broadcasts map[uuid.UUID]store.ListRuleBroadcastsRow
+	tags       map[uuid.UUID]string
+}
+
+func (f ruleSources) lacksTag(r bcRule) bool {
+	return slices.ContainsFunc(r.TagIDs, func(id uuid.UUID) bool {
+		_, ok := f.tags[id]
+		return !ok
+	})
+}
+
+func ruleSourcesOf(ctx context.Context, q *store.Queries, ws uuid.UUID, rules []bcRule) (ruleSources, error) {
+	out := ruleSources{broadcasts: map[uuid.UUID]store.ListRuleBroadcastsRow{}, tags: map[uuid.UUID]string{}}
+	var broadcasts, tags []uuid.UUID
 	for _, r := range rules {
 		if r.BroadcastID != nil {
-			ids = append(ids, *r.BroadcastID)
+			broadcasts = append(broadcasts, *r.BroadcastID)
+		}
+		tags = append(tags, r.TagIDs...)
+	}
+	if len(broadcasts) > 0 {
+		rows, err := q.ListRuleBroadcasts(ctx, store.ListRuleBroadcastsParams{WorkspaceID: ws, Ids: broadcasts})
+		if err != nil {
+			return out, err
+		}
+		for _, r := range rows {
+			out.broadcasts[r.ID] = r
 		}
 	}
-	if len(ids) == 0 {
-		return nil, nil
-	}
-	rows, err := q.ListRuleBroadcasts(ctx, store.ListRuleBroadcastsParams{WorkspaceID: ws, Ids: ids})
-	if err != nil {
-		return nil, err
-	}
-	out := make(map[uuid.UUID]store.ListRuleBroadcastsRow, len(rows))
-	for _, r := range rows {
-		out[r.ID] = r
+	if len(tags) > 0 {
+		rows, err := q.ListContactTagNames(ctx, store.ListContactTagNamesParams{WorkspaceID: ws, Ids: tags})
+		if err != nil {
+			return out, err
+		}
+		for _, r := range rows {
+			out.tags[r.ID] = r.Name
+		}
 	}
 	return out, nil
 }
 
-// audienceRuleProblem says which clicked rule can no longer be answered because its broadcast is
-// gone or CleanBroadcasts removed its deliveries. Taking an audience asks after reading a page: a
-// broadcast that is still there then had its deliveries when the page was read.
+// audienceRuleProblem says which rule can no longer be answered because a tag it names is gone, or
+// its broadcast is or CleanBroadcasts removed its deliveries. Taking an audience asks after reading a
+// page: what is still there then had its deliveries or its people when the page was read.
 func (s *Server) audienceRuleProblem(ctx context.Context, q *store.Queries, b store.Broadcast) (string, error) {
 	rules := parseAudience(b.Audience).Rules
-	found, err := ruleBroadcasts(ctx, q, b.WorkspaceID, rules)
+	found, err := ruleSourcesOf(ctx, q, b.WorkspaceID, rules)
 	if err != nil {
 		return "", err
 	}
 	kept := s.now().Add(-deliveriesKept)
 	for i, r := range rules {
+		if r.Type == ruleTag && found.lacksTag(r) {
+			return fmt.Sprintf("rule %d (%s) names a tag that was deleted", i+1, r.Op), nil
+		}
 		if r.Type != ruleClicked {
 			continue
 		}
-		src, ok := found[*r.BroadcastID]
+		src, ok := found.broadcasts[*r.BroadcastID]
 		if !ok {
 			return fmt.Sprintf("rule %d (%s) names a broadcast that was deleted", i+1, r.Op), nil
 		}
@@ -170,13 +227,24 @@ func (s *Server) reviewAudienceRules(ctx context.Context, q *store.Queries, l *r
 	return err
 }
 
-func ruleText(r bcRule, found map[uuid.UUID]store.ListRuleBroadcastsRow) string {
-	if r.Type != ruleClicked {
+func ruleText(r bcRule, found ruleSources) string {
+	switch r.Type {
+	case ruleClicked:
+		name := "a deleted broadcast"
+		if b, ok := found.broadcasts[*r.BroadcastID]; ok {
+			name = strconv.Quote(b.Name)
+		}
+		return r.Op + " " + name
+	case ruleTag:
+		names := make([]string, len(r.TagIDs))
+		for i, id := range r.TagIDs {
+			names[i] = "a deleted tag"
+			if name, ok := found.tags[id]; ok {
+				names[i] = strconv.Quote(name)
+			}
+		}
+		return "tag " + r.Op + " " + strings.Join(names, ", ")
+	default:
 		return strings.TrimSpace(r.Type + " " + r.Op + " " + deref(r.Value))
 	}
-	name := "a deleted broadcast"
-	if b, ok := found[*r.BroadcastID]; ok {
-		name = strconv.Quote(b.Name)
-	}
-	return r.Op + " " + name
 }

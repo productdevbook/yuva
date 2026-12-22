@@ -7,6 +7,9 @@ SELECT count(*) FROM contact_tags WHERE workspace_id = @workspace_id;
 -- name: ListContactTags :many
 SELECT * FROM contact_tags WHERE workspace_id = @workspace_id ORDER BY lower(name), id;
 
+-- name: ListContactTagNames :many
+SELECT id, name FROM contact_tags WHERE workspace_id = @workspace_id AND id = ANY(@ids::uuid[]);
+
 -- name: CreateContactTag :one
 INSERT INTO contact_tags (id, workspace_id, name, color, created_at) VALUES (@id, @workspace_id, @name, @color, @now)
 RETURNING *;

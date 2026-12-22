@@ -96,9 +96,12 @@ okuyabilir. İzin vermedikçe abonelerinize gönderemez: zamanlama ayrı bir ad�
   metin, kanal, listeler, tıklama takibi, UTM etiketleri, hız) `update_broadcast` ile düzeltir; bu araç
   kontrolü yeniden döndürür. Onay ve kanalın alan adı kontrolleri sizde kalır.
 - `create_broadcast_draft`, `update_broadcast` ve `create_triggered_email`, kişi öznitelikleri için tarihe göre de
-  `conditions` ve kişilerin ilk görülmesi, son etkinliği ve eski bir bültende tıklayıp tıklamadığı için `rules` alır
+  `conditions` ve kişilerin ilk görülmesi, son etkinliği, eski bir bültende tıklayıp tıklamadığı ve taşıdığı etiketler için `rules` alır
   ([Etkinlik kuralları](broadcasts.md#etkinlik-kuralları)). `update_broadcast` bunlarla alıcıları `list_ids` ile birlikte
   baştan yazar; verilmeyen koşul, kural ve diller kaldırılır.
+- `list_broadcast_audiences` bir gelen kutusunun [kayıtlı alıcı gruplarını](broadcasts.md#kayıtlı-alıcı-grupları) listeler.
+  Asistan birinin `list_ids`, `conditions`, `rules` ve `locales` alanlarını bu araçlara verir, onlar da kopyasını alır;
+  kaydetmek ve değiştirmek API ile yapılır.
 - Bağlı bir asistanla gönderilen deneme yalnızca size gider. API anahtarı, denemeyi alacak üyeleri adıyla belirtir.
 - `schedule_broadcast` yalnızca anahtar ya da belirteçte `broadcasts:send` varsa **ve** bir sahip veya
   yönetici "Anahtarlar ve asistanlar bülten gönderebilir" seçeneğini açtıysa listelenir ([Anahtarlar ve
@@ -238,7 +241,7 @@ Araçlar `/v1` ile aynı kontrollerden geçer. Kullanamayacağınız araçlar li
 | `draft_whats_new_entry`, `update_whats_new_draft` (yalnızca taslak, `base_version` ile; `locale` bir çeviri yazar) | `changelog:write` |
 | `list_mailing_lists` | `lists:read` |
 | `list_broadcasts`, `get_broadcast` (gözden geçirme ve taslak için kitle sayısıyla), `get_broadcast_report` | `broadcasts:read` |
-| `list_email_templates`, `preview_design` (sahipler ve yöneticiler) | `broadcasts:read` |
+| `list_email_templates`, `preview_design`, `list_broadcast_audiences` (sahipler ve yöneticiler) | `broadcasts:read` |
 | `create_design`, `update_design`, `create_broadcast_draft`, `update_broadcast`, `send_test_broadcast` (sahipler ve yöneticiler) | `broadcasts:write` |
 | `create_triggered_email`, `remove_triggered_contact` (sahipler, yöneticiler, anahtarlar) | `broadcasts:write` |
 | `list_triggered_waiting` | `broadcasts:read` ve `contacts:read` |

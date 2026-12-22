@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 	"uuid"
@@ -19,6 +20,10 @@ func rule(kind, op, value string) map[string]any {
 
 func clickRule(op string, id any) map[string]any {
 	return map[string]any{"type": "clicked", "op": op, "broadcast_id": id}
+}
+
+func tagRule(op string, ids ...string) map[string]any {
+	return map[string]any{"type": "tag", "op": op, "tag_ids": ids}
 }
 
 func cond(attribute, op, value string) map[string]any {
@@ -176,6 +181,7 @@ func TestBroadcastRulesValidation(t *testing.T) {
 	secondInbox := bt.owner.expect(http.StatusCreated, "POST", "/v1/inboxes", map[string]any{"name": "Second", "slug": unique("second")}).body["inbox"].(map[string]any)["id"].(string)
 	id := bt.draft(t, nil)
 	path := "/v1/broadcasts/" + id
+	otherTag := other.newTag("theirs")
 
 	many := make([]map[string]any, 11)
 	for i := range many {
@@ -186,7 +192,13 @@ func TestBroadcastRulesValidation(t *testing.T) {
 		want              string
 	}{
 		{nil, many, "audience.rules holds at most 10 rules"},
-		{nil, []map[string]any{rule("opened", "before", "2026-01-01")}, "audience.rules: type must be first_seen, last_active or clicked"},
+		{nil, []map[string]any{rule("opened", "before", "2026-01-01")}, "audience.rules: type must be first_seen, last_active, clicked or tag"},
+		{nil, []map[string]any{tagRule("clicked", bt.list)}, "audience.rules: tag does not take clicked"},
+		{nil, []map[string]any{rule("last_active", "has", "1")}, "audience.rules: last_active does not take has"},
+		{nil, []map[string]any{tagRule("has")}, "audience.rules: tag_ids must name 1 to 10 tags"},
+		{nil, []map[string]any{{"type": "tag", "op": "has_not"}}, "audience.rules: tag_ids must name 1 to 10 tags"},
+		{nil, []map[string]any{tagRule("has", slices.Repeat([]string{bt.list}, 11)...)}, "audience.rules: tag_ids must name 1 to 10 tags"},
+		{nil, []map[string]any{tagRule("has", bt.newTag("known"), otherTag)}, "audience.rules names a tag that does not exist"},
 		{nil, []map[string]any{clickRule("before", source)}, "audience.rules: clicked does not take before"},
 		{nil, []map[string]any{rule("first_seen", "clicked", "1")}, "audience.rules: first_seen does not take clicked"},
 		{nil, []map[string]any{rule("last_active", "near", "1")}, "audience.rules: last_active does not take near"},
@@ -414,6 +426,230 @@ func TestTriggeredEmailRules(t *testing.T) {
 	if e := enrollmentOf(t, bt.owner, clicked, cem); e["state"] != "queued" {
 		t.Fatalf("after the rule changed: %v", e)
 	}
+}
+
+func (bt broadcastTeam) contactID(t *testing.T, email string) string {
+	t.Helper()
+	var id string
+	if err := bt.h.st.Pool.QueryRow(t.Context(), "SELECT contact_id::text FROM contact_emails WHERE workspace_id = $1 AND email = $2", bt.ws, email).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	return id
+}
+
+func TestBroadcastTagRules(t *testing.T) {
+	t.Parallel()
+	h, bs := newBroadcastHarness(t, nil)
+	bt := newBroadcastTeam(t, h, bs)
+	bt.subscribe(t, "ada@example.org", "bob@example.org", "cem@example.org", "dan@example.org")
+	vip, lead, unused := bt.newTag("vip"), bt.newTag("lead"), bt.newTag("unused")
+	tagContacts(t, bt.owner, []string{bt.contactID(t, "ada@example.org"), bt.contactID(t, "bob@example.org")}, []string{vip}, nil)
+	tagContacts(t, bt.owner, []string{bt.contactID(t, "bob@example.org"), bt.contactID(t, "cem@example.org")}, []string{lead}, nil)
+
+	id := bt.draft(t, nil)
+	for _, tc := range []struct {
+		rules []map[string]any
+		want  [2]float64
+	}{
+		{[]map[string]any{tagRule("has", vip)}, [2]float64{2, 2}},
+		{[]map[string]any{tagRule("has", vip, lead)}, [2]float64{3, 1}},
+		{[]map[string]any{tagRule("has", vip), tagRule("has", lead)}, [2]float64{1, 3}},
+		{[]map[string]any{tagRule("has_not", vip)}, [2]float64{2, 2}},
+		{[]map[string]any{tagRule("has_not", vip, lead)}, [2]float64{1, 3}},
+		{[]map[string]any{tagRule("has", unused)}, [2]float64{0, 4}},
+		{[]map[string]any{tagRule("has_not", unused)}, [2]float64{4, 0}},
+	} {
+		if got := bt.matched(t, id, nil, tc.rules); got != tc.want {
+			t.Errorf("%v: %v, want %v", tc.rules, got, tc.want)
+		}
+	}
+	bt.matched(t, id, nil, []map[string]any{tagRule("has", vip), tagRule("has_not", lead, lead)})
+	if got := bt.get(t, id)["audience"].(map[string]any)["rules"].([]any)[1].(map[string]any)["tag_ids"].([]any); len(got) != 1 || got[0] != lead {
+		t.Fatalf("stored tags: %v", got)
+	}
+	if got := bt.review(t, id, "audience_rules"); got["status"] != "ok" {
+		t.Fatalf("review: %v", got)
+	}
+	bt.schedule(t, id)
+	bt.run(t)
+	if got := recipientsOf(t, bt, id); !slices.Equal(got, []string{"ada@example.org"}) {
+		t.Fatalf("sent to %v", got)
+	}
+
+	draft := bt.draft(t, map[string]any{"audience": bt.audience(nil, []map[string]any{tagRule("has_not", vip, lead)})})
+	later := bt.draft(t, map[string]any{"audience": bt.audience(nil, []map[string]any{rule("first_seen", "in_last_days", "30"), tagRule("has_not", lead)})})
+	live := bt.triggered(t, "service", 0, map[string]any{"audience": map[string]any{"list_ids": []string{}, "rules": []map[string]any{tagRule("has_not", lead)}}})
+	bt.start(t, live, map[string]any{"confirm_service": true})
+	bt.owner.expect(http.StatusOK, "POST", "/v1/broadcasts/"+later+"/schedule", map[string]any{"send_at": h.clock.Now().Add(time.Hour)})
+	bt.owner.expect(http.StatusNoContent, "DELETE", "/v1/contact-tags/"+lead, nil)
+
+	if it := bt.review(t, draft, "audience_rules"); it["status"] != "blocking" || it["detail"] != "rule 1 (has_not) names a tag that was deleted: change or remove the rule" {
+		t.Fatalf("a deleted tag: %v", it)
+	}
+	if r := bt.owner.expect(http.StatusConflict, "POST", "/v1/broadcasts/"+draft+"/schedule", nil); r.str("code") != "review_failed" || !strings.Contains(string(r.raw), "audience_rules") {
+		t.Fatalf("scheduling with a deleted tag: %s", r.raw)
+	}
+	setClock(h.clock, h.clock.Now().Add(2*time.Hour))
+	bt.run(t)
+	b := bt.get(t, later)
+	if b["state"] != "paused" || b["pause_reason"] != "audience_rules" || b["state_detail"] != "rule 2 (has_not) names a tag that was deleted" || len(deliveriesOf(t, bt.owner, later, "")) != 0 {
+		t.Fatalf("scheduled when its tag was deleted: %v %v %v", b["state"], b["pause_reason"], b["state_detail"])
+	}
+	eve := bt.identify(t, "eve", "eve@example.org", "")
+	bt.due(t, live)
+	if b := bt.get(t, live); b["state"] != "paused" || b["pause_reason"] != "audience_rules" || enrollmentOf(t, bt.owner, live, eve)["state"] != "waiting" {
+		t.Fatalf("a live triggered e-mail whose tag was deleted: %v %v", b["state"], b["pause_reason"])
+	}
+}
+
+func TestSavedAudiences(t *testing.T) {
+	t.Parallel()
+	const path = "/v1/broadcast-audiences"
+	h, bs := newBroadcastHarness(t, nil)
+	bt := newBroadcastTeam(t, h, bs)
+	bt.subscribe(t, "ada@example.org", "bob@example.org")
+	other := newTeam(t, h)
+	vip, lead := bt.newTag("vip"), bt.newTag("lead")
+	tagContacts(t, bt.owner, []string{bt.contactID(t, "ada@example.org")}, []string{vip}, nil)
+	save := func(name string, audience any) map[string]any {
+		return map[string]any{"inbox_id": bt.chatInbox, "name": name, "audience": audience}
+	}
+	names := func(c *client, inbox string) []string {
+		out := []string{}
+		for _, a := range c.expect(http.StatusOK, "GET", path+"?inbox_id="+inbox, nil).body["items"].([]any) {
+			out = append(out, a.(map[string]any)["name"].(string))
+		}
+		return out
+	}
+
+	aud := map[string]any{"list_ids": []string{bt.list}, "conditions": []map[string]any{cond("plan", "neq", "pro")}, "rules": []map[string]any{tagRule("has", vip)}, "locales": []string{}}
+	made := bt.owner.expect(http.StatusCreated, "POST", path, save("  VIP readers ", aud)).body
+	id := made["id"].(string)
+	if made["name"] != "VIP readers" || made["inbox_id"] != bt.chatInbox || made["created_at"] != made["updated_at"] {
+		t.Fatalf("saved: %v", made)
+	}
+	sameFields(t, map[string]any{"audience": aud}, made, "audience")
+	sameFields(t, made, bt.owner.expect(http.StatusOK, "GET", path+"/"+id, nil).body, "id", "inbox_id", "name", "audience", "created_at", "updated_at")
+	everyone := bt.owner.expect(http.StatusCreated, "POST", path, save("everyone", map[string]any{"list_ids": []string{bt.list}})).str("id")
+	if got := names(bt.owner, bt.chatInbox); !slices.Equal(got, []string{"everyone", "VIP readers"}) {
+		t.Fatalf("listed %v", got)
+	}
+	if got := names(bt.owner, bt.inbox); len(got) != 0 {
+		t.Fatalf("another inbox lists %v", got)
+	}
+
+	taken := "another saved audience of this inbox has this name"
+	expectRefusal(t, bt.owner.do("POST", path, save("vip READERS", aud)), http.StatusConflict, "audience_taken", taken)
+	expectRefusal(t, bt.owner.do("PATCH", path+"/"+everyone, map[string]any{"name": "Vip readers"}), http.StatusConflict, "audience_taken", taken)
+	bt.owner.expect(http.StatusCreated, "POST", path, map[string]any{"inbox_id": bt.inbox, "name": "VIP readers", "audience": map[string]any{"list_ids": []string{}}})
+	for _, name := range []string{" ", strings.Repeat("x", 101)} {
+		bt.owner.expectProblem(http.StatusBadRequest, "validation_failed", "POST", path, save(name, aud))
+	}
+	expectRefusal(t, bt.owner.do("POST", path, save("Unknown tag", bt.audience(nil, []map[string]any{tagRule("has", noSuchID)}))), http.StatusBadRequest, "validation_failed", "audience.rules names a tag that does not exist")
+	bt.owner.expectProblem(http.StatusBadRequest, "click_rule_invalid", "PATCH", path+"/"+id, map[string]any{"audience": bt.audience(nil, []map[string]any{clickRule("clicked", noSuchID)})})
+	expectRefusal(t, bt.owner.do("POST", path, map[string]any{"inbox_id": bt.inbox, "name": "List of another inbox", "audience": aud}), http.StatusBadRequest, "validation_failed", "audience.list_ids names a list of another inbox")
+
+	b := bt.draft(t, map[string]any{"audience": made["audience"]})
+	changed := bt.owner.expect(http.StatusOK, "PATCH", path+"/"+id, map[string]any{"audience": bt.audience(nil, []map[string]any{tagRule("has_not", lead)})}).body
+	if changed["name"] != "VIP readers" || changed["audience"].(map[string]any)["rules"].([]any)[0].(map[string]any)["op"] != "has_not" {
+		t.Fatalf("changed: %v", changed)
+	}
+	if got := bt.owner.expect(http.StatusOK, "PATCH", path+"/"+id, map[string]any{"name": "vip readers"}).body; got["name"] != "vip readers" {
+		t.Fatalf("renamed: %v", got)
+	}
+	sameFields(t, made, bt.get(t, b), "audience")
+
+	bt.owner.expect(http.StatusNoContent, "PUT", "/v1/inboxes/"+bt.chatInbox+"/members/"+bt.agentID, nil)
+	limited, reader, writer := h.client(), h.client(), h.client()
+	limited.bearer = bt.owner.expect(http.StatusCreated, "POST", "/v1/api-keys", map[string]any{"name": "limited", "inbox_ids": []string{bt.inbox}, "scopes": []string{"broadcasts:read", "broadcasts:write"}}).str("secret")
+	reader.bearer = apiKey(bt.owner, "Reader", "broadcasts:read")
+	writer.bearer = apiKey(bt.owner, "Writer", "broadcasts:write")
+	for _, tc := range []struct {
+		method, path string
+		body         any
+		write        bool
+	}{
+		{"GET", path + "?inbox_id=" + bt.chatInbox, nil, false},
+		{"GET", path + "/" + id, nil, false},
+		{"POST", path, save("Theirs", map[string]any{"list_ids": []string{}}), true},
+		{"PATCH", path + "/" + id, map[string]any{"name": "Theirs"}, true},
+		{"DELETE", path + "/" + id, nil, true},
+	} {
+		gone := "no such audience"
+		if tc.path == path || strings.Contains(tc.path, "?") {
+			gone = "no such inbox"
+		}
+		expectRefusal(t, bt.agent.do(tc.method, tc.path, tc.body), http.StatusForbidden, "forbidden", "your role does not allow this")
+		expectRefusal(t, other.owner.do(tc.method, tc.path, tc.body), http.StatusNotFound, "not_found", gone)
+		expectRefusal(t, limited.do(tc.method, tc.path, tc.body), http.StatusNotFound, "not_found", gone)
+		if tc.write {
+			reader.expectProblem(http.StatusForbidden, "insufficient_scope", tc.method, tc.path, tc.body)
+		} else {
+			writer.expectProblem(http.StatusForbidden, "insufficient_scope", tc.method, tc.path, tc.body)
+		}
+	}
+
+	cs := h.mcpSession(h.oauthToken(bt.owner, bt.ws, "Claude Code", testOrigin+"/mcp", []string{"broadcasts:read", "broadcasts:write"}))
+	got, errText := callTool(t, cs, "list_broadcast_audiences", map[string]any{"inbox_id": bt.chatInbox})
+	if items, _ := got["items"].([]any); errText != "" || len(items) != 2 || items[1].(map[string]any)["name"] != "vip readers" {
+		t.Fatalf("list_broadcast_audiences: %v %q", got, errText)
+	}
+	saved := got["items"].([]any)[1].(map[string]any)
+	draft, errText := callTool(t, cs, "create_broadcast_draft", map[string]any{
+		"inbox_id": bt.chatInbox, "name": "By assistant", "subject": "Hi", "list_ids": saved["list_ids"], "conditions": saved["conditions"], "rules": saved["rules"], "locales": saved["locales"],
+	})
+	if errText != "" {
+		t.Fatalf("create_broadcast_draft from a saved audience: %q", errText)
+	}
+	sameFields(t, changed, bt.get(t, draft["id"].(string)), "audience")
+	if slices.Contains(toolNames(t, h.mcpSession(h.oauthToken(bt.agent, bt.ws, "Claude Code", testOrigin+"/mcp", []string{"broadcasts:read"}))), "list_broadcast_audiences") {
+		t.Fatal("agent lists list_broadcast_audiences")
+	}
+
+	bt.owner.expect(http.StatusNoContent, "DELETE", path+"/"+id, nil)
+	for _, method := range []string{"GET", "DELETE"} {
+		expectRefusal(t, bt.owner.do(method, path+"/"+id, nil), http.StatusNotFound, "not_found", "no such audience")
+	}
+	sameFields(t, made, bt.get(t, b), "audience")
+
+	bt.exec(t, `INSERT INTO broadcast_audiences (id, workspace_id, inbox_id, name, audience, created_at, updated_at)
+		SELECT gen_random_uuid(), $1, $2, 'Filler ' || n, '{}', now(), now() FROM generate_series(1, 98) n`, bt.ws, bt.chatInbox)
+	var wg sync.WaitGroup
+	results := make([]response, 4)
+	for i := range results {
+		wg.Go(func() {
+			results[i] = bt.owner.do("POST", path, save("Last "+string(rune('a'+i)), map[string]any{"list_ids": []string{}}))
+		})
+	}
+	wg.Wait()
+	created := 0
+	for _, r := range results {
+		if r.status == http.StatusCreated {
+			created++
+			continue
+		}
+		expectRefusal(t, r, http.StatusConflict, "limit_reached", "an inbox has at most 100 saved audiences")
+	}
+	if created != 1 {
+		t.Fatalf("%d saved past 99", created)
+	}
+}
+
+func TestSavedAudiencesWithBroadcastsOff(t *testing.T) {
+	t.Parallel()
+	const path = "/v1/broadcast-audiences"
+	h, _ := newBroadcastHarness(t, func(d *api.Deps) { d.Broadcasts.Mode = "off" })
+	tm := newTeam(t, h)
+	var id string
+	if err := h.st.Pool.QueryRow(t.Context(), `INSERT INTO broadcast_audiences (id, workspace_id, inbox_id, name, audience, created_at, updated_at)
+		VALUES (gen_random_uuid(), $1, $2, 'Old', '{"list_ids": []}', now(), now()) RETURNING id::text`, tm.ws, tm.inbox).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	tm.owner.expect(http.StatusOK, "GET", path+"/"+id, nil)
+	tm.owner.expect(http.StatusOK, "GET", path+"?inbox_id="+tm.inbox, nil)
+	tm.owner.expectProblem(http.StatusForbidden, "broadcasts_disabled", "POST", path, map[string]any{"inbox_id": tm.inbox, "name": "x", "audience": map[string]any{"list_ids": []string{}}})
+	tm.owner.expectProblem(http.StatusForbidden, "broadcasts_disabled", "PATCH", path+"/"+id, map[string]any{"name": "x"})
+	tm.owner.expectProblem(http.StatusForbidden, "broadcasts_disabled", "DELETE", path+"/"+id, nil)
 }
 
 func TestAttributeTriggerWithDateOp(t *testing.T) {

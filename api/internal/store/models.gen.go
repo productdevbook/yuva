@@ -669,6 +669,16 @@ type BroadcastActivity struct {
 	CreatedAt   time.Time
 }
 
+type BroadcastAudience struct {
+	ID          uuid.UUID
+	WorkspaceID uuid.UUID
+	InboxID     uuid.UUID
+	Name        string
+	Audience    []byte
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
 type BroadcastClick struct {
 	WorkspaceID uuid.UUID
 	DeliveryID  uuid.UUID

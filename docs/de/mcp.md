@@ -99,9 +99,12 @@ Planen ist ein eigener Schritt, den Sie steuern.
   (Betreff, Vorschautext, Kanal, Listen, Klick-Tracking, UTM-Parameter, Tempo) mit `update_broadcast`,
   das die Prüfung erneut zurückgibt. Freigabe und die Domain-Prüfungen des Kanals bleiben bei Ihnen.
 - `create_broadcast_draft`, `update_broadcast` und `create_triggered_email` nehmen `conditions` zu Kontaktattributen,
-  auch nach Datum, und `rules` dazu, wann Kontakte zuerst gesehen und zuletzt aktiv waren und ob sie in einem früheren
-  Broadcast geklickt haben ([Aktivitätsregeln](broadcasts.md#aktivitätsregeln)). In `update_broadcast` ersetzen sie die
+  auch nach Datum, und `rules` dazu, wann Kontakte zuerst gesehen und zuletzt aktiv waren, ob sie in einem früheren
+  Broadcast geklickt haben und welche Tags sie tragen ([Aktivitätsregeln](broadcasts.md#aktivitätsregeln)). In `update_broadcast` ersetzen sie die
   Zielgruppe zusammen mit `list_ids`; weggelassene Bedingungen, Regeln und Sprachen fallen weg.
+- `list_broadcast_audiences` listet die [gespeicherten Zielgruppen](broadcasts.md#gespeicherte-zielgruppen) eines
+  Posteingangs auf. Der Assistent gibt `list_ids`, `conditions`, `rules` und `locales` einer davon an diese Werkzeuge, die sie
+  kopieren; gespeichert und geändert wird über die API.
 - Ein Test über einen verbundenen Assistenten geht nur an Sie. Ein API-Key nennt die Mitglieder, die ihn bekommen.
 - `schedule_broadcast` wird nur aufgelistet, wenn der Key oder das Token `broadcasts:send` hat **und** ein
   Inhaber oder Admin „Keys and assistants may send broadcasts“ eingeschaltet hat ([Keys und
@@ -242,7 +245,7 @@ aufgelistet; ein Aufruf dennoch antwortet mit `insufficient_scope` und dem zu er
 | `draft_whats_new_entry`, `update_whats_new_draft` (nur Entwürfe, mit `base_version`; eine `locale` schreibt eine Übersetzung) | `changelog:write` |
 | `list_mailing_lists` | `lists:read` |
 | `list_broadcasts`, `get_broadcast` (mit Prüfung und, bei einem Entwurf, der Zielgruppenzahl), `get_broadcast_report` | `broadcasts:read` |
-| `list_email_templates`, `preview_design` (Inhaber und Admins) | `broadcasts:read` |
+| `list_email_templates`, `preview_design`, `list_broadcast_audiences` (Inhaber und Admins) | `broadcasts:read` |
 | `create_design`, `update_design`, `create_broadcast_draft`, `update_broadcast`, `send_test_broadcast` (Inhaber und Admins) | `broadcasts:write` |
 | `create_triggered_email`, `remove_triggered_contact` (Inhaber, Admins, Keys) | `broadcasts:write` |
 | `list_triggered_waiting` | `broadcasts:read` und `contacts:read` |

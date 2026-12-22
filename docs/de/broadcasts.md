@@ -98,6 +98,8 @@ anderen nichts bekommen:
 | `last_active` | Dieselben. | Nach dem Tag, an dem der Kontakt zuletzt schrieb oder gesehen wurde; wurde er es nie, nach dem Tag der Anlage. |
 | `clicked` | `clicked` | Wer in der Mail dieses Broadcasts einen Link geklickt hat. |
 | `clicked` | `not_clicked` | Wem dieser Broadcast gesendet wurde und wer nichts geklickt hat. Wem er nicht gesendet wurde, fällt heraus. |
+| `tag` | `has` | Wer mindestens eines der [Tags](contacts.md) in `tag_ids` (1 bis 10) trägt. |
+| `tag` | `has_not` | Wer keines davon trägt. |
 
 Tage sind ganze Tage in der Zeitzone des Broadcasts. `in_last_days` mit 7 behält heute und die 7 Tage davor;
 `not_in_last_days` behält jedes andere Datum, auch spätere. Heute ist der Tag, an dem die Zielgruppe ermittelt wird:
@@ -109,6 +111,24 @@ Eine `clicked`-Regel nennt einen Broadcast oder eine ausgelöste E-Mail desselbe
 keine Regel. Wer geklickt hat, ist 400 Tage nach dem Ende jenes Broadcasts bekannt. Ist er älter oder gelöscht, hält die
 Prüfung Sie auf, und ein schon geplanter Broadcast pausiert beim Start: Er geht nie an mehr Personen, als Sie gewählt
 haben.
+
+Eine `tag`-Regel sieht so aus: `{ "type": "tag", "op": "has_not", "tag_ids": ["TAG-ID"] }`; zwei `has`-Regeln zusammen
+behalten nur, wer zu beiden passt. Ein Tag, das es nicht gibt, ergibt `400 validation_failed`. Wird eines ihrer Tags später
+gelöscht, hält die Prüfung Sie auf und ein geplanter Broadcast pausiert, wie bei einem gelöschten Broadcast.
+
+#### Gespeicherte Zielgruppen
+
+Speichern Sie eine Zielgruppe, die Sie oft brauchen, über die API unter einem Namen: `POST /v1/broadcast-audiences` mit
+`inbox_id`, `name` und der `audience` wie in einem Broadcast. `GET /v1/broadcast-audiences?inbox_id=INBOX-ID` listet die
+Zielgruppen eines Posteingangs nach Namen auf.
+
+Um eine zu verwenden, senden Sie ihre `audience` als `audience` eines Broadcasts oder einer ausgelösten E-Mail. Der Broadcast
+bekommt eine Kopie: Wird die gespeicherte Zielgruppe später geändert oder gelöscht, ändert das keinen Broadcast. Sie kann eine
+Liste, ein Tag oder einen Broadcast nennen, die inzwischen gelöscht wurden; ein Broadcast lehnt sie dann mit `400` ab, bis
+Sie das herausnehmen.
+
+Namen sind in einem Posteingang eindeutig, ohne Beachtung der Groß-/Kleinschreibung (`409 audience_taken`), und ein
+Posteingang hat höchstens 100 (`409 limit_reached`). Nur für Inhaber, Admins und Keys; Agenten bekommen `403 forbidden`.
 
 ### Der Inhalt
 
@@ -178,7 +198,7 @@ den Versand; Warnungen nicht.
 | Permission to send | Broadcasts sind auf dem Server aus, der Workspace wartet auf [Freigabe](#freigabe-auf-gehosteten-servern) oder ist gesperrt. |
 | Design | Keines gewählt, oder es ergibt mehr als 500 KB HTML. |
 | Recipients | Keine Liste gewählt, oder niemand bekäme die Mail. |
-| Activity rules | Erscheint, wenn die Zielgruppe [Regeln](#aktivitätsregeln) hat. Der Broadcast, den eine `clicked`-Regel nennt, wurde gelöscht oder endete vor mehr als 400 Tagen. |
+| Activity rules | Erscheint, wenn die Zielgruppe [Regeln](#aktivitätsregeln) hat. Der Broadcast, den eine `clicked`-Regel nennt, wurde gelöscht oder endete vor mehr als 400 Tagen, oder ein Tag einer `tag`-Regel wurde gelöscht. |
 | Merge fields | Ein Feld ohne Fallback wäre bei jemandem leer. |
 | Mail size | Über 102 KB HTML, wo Gmail die Mail abschneidet (samt Fußzeile und Abmeldelink). Ab 90 KB eine Warnung. |
 | Image descriptions | Warnung: einem Bild fehlt der Alternativtext. |
@@ -304,7 +324,7 @@ Ein Broadcast pausiert von selbst, mit dem Grund auf der Seite, wenn:
 | Absenderfehler | Der SMTP-Server lehnt das Konto oder sein TLS ab, lehnt 20 Mails hintereinander ab oder ist 30 Minuten nicht erreichbar. Seine Antwort wird angezeigt. |
 | Workspace gesperrt | Siehe unten. |
 | Amazon-SES-Tenant | Amazon SES hat den [Tenant](email.md#amazon-ses-tenants) des Posteingangs pausiert, oder der Kanal hat seine Tenant-Isolation verloren. Die Seite sagt, was von beidem. Andere Posteingänge senden weiter. |
-| Aktivitätsregeln | Der Broadcast, den eine `clicked`-[Regel](#aktivitätsregeln) nennt, wurde gelöscht oder endete vor mehr als 400 Tagen, bevor die Zielgruppe ganz ermittelt war. Die Seite sagt, welche Regel. |
+| Aktivitätsregeln | Der Broadcast, den eine `clicked`-[Regel](#aktivitätsregeln) nennt, wurde gelöscht oder endete vor mehr als 400 Tagen, oder ein Tag einer `tag`-Regel wurde gelöscht, bevor die Zielgruppe ganz ermittelt war. Die Seite sagt, welche Regel. |
 | Mitglied, Operator | Jemand hat pausiert. |
 
 Beheben Sie die Ursache und setzen Sie dann fort. Nach dem Fortsetzen zählen die Raten ab diesem
@@ -713,6 +733,8 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Lesen, einen Entwurf ändern (oder nur das Tempo eines geplanten oder laufenden), einen Entwurf oder beendeten Broadcast löschen. |
 | `POST /v1/broadcasts/{broadcastId}/duplicate` | Einen beliebigen Broadcast oder eine ausgelöste E-Mail in einen neuen Entwurf [kopieren](#einen-broadcast-duplizieren) (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Die Zielgruppe zählen: Empfänger, wer warum ausgelassen wird, Merge-Felder, die leer wären. |
+| `GET`, `POST /v1/broadcast-audiences` | [Gespeicherte Zielgruppen](#gespeicherte-zielgruppen) auflisten (`inbox_id`) und anlegen. |
+| `GET`, `PATCH`, `DELETE /v1/broadcast-audiences/{audienceId}` | Eine lesen, umbenennen oder ändern und löschen. |
 | `GET /v1/broadcasts/{broadcastId}/review` | Die Checkliste. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Einen Test an Mitglieder senden (`member_ids`, `contact_id`). |
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Planen oder sofort senden (`send_at`, `confirm_recipients`). |
@@ -746,8 +768,8 @@ den blockierenden `items`), `409 audience_changed`, `409 not_draft`, `409 invali
 
 | Scope | Bedeutung |
 |---|---|
-| `broadcasts:read` | Broadcasts, Zielgruppenzahlen, Prüfungen und Berichte lesen; die Empfängerliste und die erfassten Kontakte einer ausgelösten E-Mail brauchen zusätzlich `contacts:read`. |
-| `broadcasts:write` | Entwürfe anlegen, ändern und löschen; Tests senden; einen Kontakt aus einer ausgelösten E-Mail nehmen. |
+| `broadcasts:read` | Broadcasts, gespeicherte Zielgruppen, Zielgruppenzahlen, Prüfungen und Berichte lesen; die Empfängerliste und die erfassten Kontakte einer ausgelösten E-Mail brauchen zusätzlich `contacts:read`. |
+| `broadcasts:write` | Entwürfe und gespeicherte Zielgruppen anlegen, ändern und löschen; Tests senden; einen Kontakt aus einer ausgelösten E-Mail nehmen. |
 | `broadcasts:send` | Planen, Planung zurücknehmen, pausieren, fortsetzen und abbrechen. Nie impliziert. |
 
 Keys, die vor diesen Scopes angelegt wurden, bekommen sie nicht.
@@ -768,6 +790,8 @@ Antworten fügen der Zeitleiste der Unterhaltung einen Eintrag `broadcast_reply`
 |---|---|
 | Listen pro Broadcast | 10 |
 | Bedingungen, Aktivitätsregeln, Sprachen | 10, 10, 20 |
+| Tags in einer Tag-Regel | 10 |
+| Gespeicherte Zielgruppen pro Posteingang | 100, mit einem Namen von bis zu 100 Zeichen |
 | Name, Betreff, Vorschautext | 200, 300, 300 Zeichen |
 | Vorausplanen | 90 Tage |
 | Testversand | 20 pro Stunde und Workspace; je 1 bis 5 Mitglieder |

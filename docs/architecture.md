@@ -1245,7 +1245,7 @@ re-checks its token every 30 seconds and ends when the token stops working. The 
 - Broadcast tools: `list_mailing_lists`, `list_broadcasts`, `get_broadcast` (with the review and the
   audience for a draft) and `get_broadcast_report` are listed by scope (`lists:read`,
   `broadcasts:read`); `list_email_templates` and `preview_design` (the HTML as an embedded resource)
-  with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
+  and `list_broadcast_audiences` with `broadcasts:read`, and `create_design`, `update_design` (with `base_version`),
   `create_broadcast_draft`, `update_broadcast` (the draft's fields or a running broadcast's pace; it
   answers with the review again) and `send_test_broadcast` with `broadcasts:write`, are listed only to
   owners, admins and keys. A test through an OAuth token goes to the caller only; keys name members. `schedule_broadcast` is listed only to principals
@@ -3602,6 +3602,13 @@ Decisions:
   rules, blocks otherwise; taking the audience checks again after reading each page, in its transaction and without
   locking the source, and pauses with `audience_rules` before anyone is added, so the audience never widens. Misses count
   as `excluded.filtered` and `not_matching`. No open tracking.
+  A `tag` rule (`has` any of 1 to 10 contact tags, `has_not` none) follows the same path: deleting a tag does not touch
+  audiences, and a rule that names a deleted one blocks and pauses, since `has_not` would otherwise match more people.
+- **Saved audiences (M52).** `/v1/broadcast-audiences` keeps up to 100 named audiences per inbox
+  (`broadcast_audiences`, names unique ignoring case, counted under an advisory lock of the inbox), checked as a
+  broadcast's audience. A broadcast gets a copy, never a link, so its review and sign-off stay about what was reviewed;
+  there is no "use" endpoint, the caller sends the `audience` back. Owners, admins and keys, reading too: agents get
+  `403`. No events and no audit entry. MCP `list_broadcast_audiences` lists them.
 - **Recipients as CSV (M52).** `GET /v1/broadcasts/{id}/deliveries/export` streams the deliveries the list's filters
   keep, in the list's order, by keyset pages with formula-safe cells. Owners, admins and keys or grants not limited to
   inboxes, `broadcasts:read` and `contacts:read`; not an MCP tool. `clicked_at` is a column only when click tracking is

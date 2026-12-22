@@ -329,8 +329,7 @@ func conditionBody(c bcCondition) oas.BroadcastCondition {
 	return out
 }
 
-func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
-	a := parseAudience(b.Audience)
+func audienceBody(a bcAudience) oas.BroadcastAudience {
 	aud := oas.BroadcastAudience{
 		ListIds: a.ListIDs, Conditions: make([]oas.BroadcastCondition, len(a.Conditions)), Rules: make([]oas.BroadcastAudienceRule, len(a.Rules)),
 		Locales: make([]oas.LanguageTag, len(a.Locales)),
@@ -344,9 +343,13 @@ func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
 	for i, l := range a.Locales {
 		aud.Locales[i] = oas.LanguageTag(l)
 	}
+	return aud
+}
+
+func (s *Server) broadcastBody(b store.Broadcast) oas.Broadcast {
 	out := oas.Broadcast{
 		Id: b.ID, InboxId: b.InboxID, ChannelId: b.ChannelID, Name: b.Name, Subject: b.Subject, Preheader: b.Preheader,
-		Translations: translationsBody(b.Translations), DesignId: b.DesignID, DesignVersion: b.DesignVersion, Audience: aud, ClickTracking: b.ClickTracking, Utm: b.Utm, UtmCampaign: b.UtmCampaign,
+		Translations: translationsBody(b.Translations), DesignId: b.DesignID, DesignVersion: b.DesignVersion, Audience: audienceBody(parseAudience(b.Audience)), ClickTracking: b.ClickTracking, Utm: b.Utm, UtmCampaign: b.UtmCampaign,
 		State: oas.BroadcastState(b.State), StateDetail: b.StateDetail, ScheduledAt: b.ScheduledAt, WaitingUntil: b.WaitingUntil,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Counts: parseCounts(b.Counts).body(b.State, b.Kind == bcTriggered),
 		CreatedBy: b.CreatedBy, ScheduledBy: b.ScheduledBy, ScheduledByApiKey: b.ScheduledByKey, ChangelogEntryId: b.ChangelogEntryID, GoalId: b.GoalID, CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,

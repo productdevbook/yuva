@@ -30,8 +30,8 @@ var (
 	delayUnits             = []any{"minutes", "hours", "days"}
 	enrollmentStates       = []any{"waiting", "queued", "skipped", "cancelled"}
 	conditionOps           = []any{"eq", "neq", "contains", "in", "exists", "not_exists", "gt", "lt", "before", "after", "in_last_days", "not_in_last_days"}
-	ruleTypes              = []any{"first_seen", "last_active", "clicked"}
-	ruleOps                = []any{"before", "after", "in_last_days", "not_in_last_days", "clicked", "not_clicked"}
+	ruleTypes              = []any{"first_seen", "last_active", "clicked", "tag"}
+	ruleOps                = []any{"before", "after", "in_last_days", "not_in_last_days", "clicked", "not_clicked", "has", "has_not"}
 )
 
 type mcpExtraContent interface {
@@ -309,10 +309,11 @@ type mcpBroadcastCondition struct {
 }
 
 type mcpAudienceRule struct {
-	Type        string     `json:"type" jsonschema:"first_seen: when the contact was created; last_active: when it last wrote or was seen; clicked: clicks on an earlier broadcast"`
-	Op          string     `json:"op" jsonschema:"before, after, in_last_days or not_in_last_days for first_seen and last_active; clicked or not_clicked (was sent the mail and clicked nothing) for clicked"`
-	Value       string     `json:"value,omitempty" jsonschema:"for before and after a date YYYY-MM-DD, for in_last_days and not_in_last_days a number of days from 1 to 3650, counted in the broadcast's timezone"`
-	BroadcastID *uuid.UUID `json:"broadcast_id,omitempty" jsonschema:"for clicked: a broadcast of the same inbox that was sent with click tracking"`
+	Type        string      `json:"type" jsonschema:"first_seen: when the contact was created; last_active: when it last wrote or was seen; clicked: clicks on an earlier broadcast; tag: the contact's tags"`
+	Op          string      `json:"op" jsonschema:"before, after, in_last_days or not_in_last_days for first_seen and last_active; clicked or not_clicked (was sent the mail and clicked nothing) for clicked; has (at least one of tag_ids) or has_not (none of them) for tag"`
+	Value       string      `json:"value,omitempty" jsonschema:"for before and after a date YYYY-MM-DD, for in_last_days and not_in_last_days a number of days from 1 to 3650, counted in the broadcast's timezone"`
+	BroadcastID *uuid.UUID  `json:"broadcast_id,omitempty" jsonschema:"for clicked: a broadcast of the same inbox that was sent with click tracking"`
+	TagIDs      []uuid.UUID `json:"tag_ids,omitempty" jsonschema:"for tag: 1 to 10 tags from list_contact_tags"`
 }
 
 type mcpBroadcastCounts struct {
@@ -382,7 +383,7 @@ type mcpBroadcast struct {
 	DesignID         *uuid.UUID                `json:"design_id,omitempty"`
 	ListIDs          []uuid.UUID               `json:"list_ids"`
 	Conditions       []mcpBroadcastCondition   `json:"conditions" jsonschema:"contact attribute conditions every recipient meets"`
-	Rules            []mcpAudienceRule         `json:"rules" jsonschema:"rules on first and last activity and on clicks that every recipient meets"`
+	Rules            []mcpAudienceRule         `json:"rules" jsonschema:"rules on first and last activity, clicks and tags that every recipient meets"`
 	Locales          []string                  `json:"locales" jsonschema:"only contacts with these languages; everyone when empty"`
 	ClickTracking    bool                      `json:"click_tracking"`
 	GoalID           *uuid.UUID                `json:"goal_id,omitempty" jsonschema:"the Analytics goal its report measures"`
@@ -409,10 +410,33 @@ type mcpBroadcast struct {
 	PanelURL         string                    `json:"panel_url,omitempty" jsonschema:"where a member reviews it in Yuva; its workspace parameter opens it in this workspace even when another one is open in the panel"`
 }
 
+func audienceOut(a oas.BroadcastAudience) ([]uuid.UUID, []mcpBroadcastCondition, []mcpAudienceRule, []string) {
+	lists, conditions, rules, locales := []uuid.UUID{}, []mcpBroadcastCondition{}, []mcpAudienceRule{}, []string{}
+	lists = append(lists, a.ListIds...)
+	for _, cd := range a.Conditions {
+		mc := mcpBroadcastCondition{Attribute: cd.Attribute, Op: string(cd.Op), Value: deref(cd.Value)}
+		if cd.Values != nil {
+			mc.Values = *cd.Values
+		}
+		conditions = append(conditions, mc)
+	}
+	for _, r := range a.Rules {
+		mr := mcpAudienceRule{Type: string(r.Type), Op: string(r.Op), Value: deref(r.Value), BroadcastID: r.BroadcastId}
+		if r.TagIds != nil {
+			mr.TagIDs = *r.TagIds
+		}
+		rules = append(rules, mr)
+	}
+	for _, l := range a.Locales {
+		locales = append(locales, string(l))
+	}
+	return lists, conditions, rules, locales
+}
+
 func (c *mcpCall) broadcastOut(b oas.Broadcast) mcpBroadcast {
 	out := mcpBroadcast{
 		ID: b.Id, InboxID: b.InboxId, ChannelID: b.ChannelId, Name: b.Name, Subject: b.Subject, Preheader: b.Preheader,
-		DesignID: b.DesignId, ListIDs: b.Audience.ListIds, Conditions: []mcpBroadcastCondition{}, Rules: []mcpAudienceRule{}, Locales: []string{},
+		DesignID:      b.DesignId,
 		ClickTracking: b.ClickTracking, State: string(b.State), StateDetail: deref(b.StateDetail), ScheduledAt: b.ScheduledAt,
 		StartedAt: b.StartedAt, FinishedAt: b.FinishedAt, LastTestAt: b.LastTestAt, Pace: b.Pace, PaceNextAt: b.PaceNextAt,
 		Counts: broadcastCountsOut(b.Counts), CreatedAt: b.CreatedAt, UpdatedAt: b.UpdatedAt,
@@ -427,26 +451,11 @@ func (c *mcpCall) broadcastOut(b oas.Broadcast) mcpBroadcast {
 			out.ScheduledAtLocal, out.ScheduledOffset = at.Format("2006-01-02T15:04"), gmtOffset(at)
 		}
 	}
-	if out.ListIDs == nil {
-		out.ListIDs = []uuid.UUID{}
-	}
+	out.ListIDs, out.Conditions, out.Rules, out.Locales = audienceOut(b.Audience)
 	out.Translations = []mcpBroadcastTranslation{}
 	for _, tag := range slices.Sorted(maps.Keys(b.Translations)) {
 		t := b.Translations[tag]
 		out.Translations = append(out.Translations, mcpBroadcastTranslation{Locale: tag, Subject: deref(t.Subject), Preheader: deref(t.Preheader)})
-	}
-	for _, cd := range b.Audience.Conditions {
-		mc := mcpBroadcastCondition{Attribute: cd.Attribute, Op: string(cd.Op), Value: deref(cd.Value)}
-		if cd.Values != nil {
-			mc.Values = *cd.Values
-		}
-		out.Conditions = append(out.Conditions, mc)
-	}
-	for _, r := range b.Audience.Rules {
-		out.Rules = append(out.Rules, mcpAudienceRule{Type: string(r.Type), Op: string(r.Op), Value: deref(r.Value), BroadcastID: r.BroadcastId})
-	}
-	for _, l := range b.Audience.Locales {
-		out.Locales = append(out.Locales, string(l))
 	}
 	if b.PauseReason != nil {
 		out.PauseReason = string(*b.PauseReason)
@@ -463,6 +472,22 @@ type listBroadcastsIn struct {
 	States  []string   `json:"states,omitempty" jsonschema:"only broadcasts in these states"`
 	Cursor  string     `json:"cursor,omitempty"`
 	Limit   int32      `json:"limit,omitempty" jsonschema:"1 to 100, default 25"`
+}
+
+type listAudiencesIn struct {
+	InboxID uuid.UUID `json:"inbox_id"`
+}
+
+type mcpSavedAudience struct {
+	ID         uuid.UUID               `json:"id"`
+	InboxID    uuid.UUID               `json:"inbox_id"`
+	Name       string                  `json:"name"`
+	ListIDs    []uuid.UUID             `json:"list_ids"`
+	Conditions []mcpBroadcastCondition `json:"conditions"`
+	Rules      []mcpAudienceRule       `json:"rules"`
+	Locales    []string                `json:"locales" jsonschema:"only contacts with these languages; everyone when empty"`
+	CreatedAt  time.Time               `json:"created_at"`
+	UpdatedAt  time.Time               `json:"updated_at"`
 }
 
 type duplicateBroadcastIn struct {
@@ -580,7 +605,7 @@ type createBroadcastIn struct {
 	ListIDs       []uuid.UUID               `json:"list_ids" jsonschema:"1 to 10 lists of the inbox"`
 	Locales       []string                  `json:"locales,omitempty" jsonschema:"only contacts with these languages, BCP 47 tags"`
 	Conditions    []mcpBroadcastCondition   `json:"conditions,omitempty" jsonschema:"contact attribute conditions every recipient must meet"`
-	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"at most 10 rules on first and last activity and on clicks that every recipient must meet"`
+	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"at most 10 rules on first and last activity, clicks and tags that every recipient must meet"`
 	ClickTracking bool                      `json:"click_tracking,omitempty" jsonschema:"count unique clicks on links; links then point at this server"`
 	PacePerHour   *int32                    `json:"pace_per_hour,omitempty" jsonschema:"at most this many mails in any 60 minutes, 1 to 10,000,000; optional"`
 	PacePerDay    *int32                    `json:"pace_per_day,omitempty" jsonschema:"at most this many mails in any 24 hours, 1 to 10,000,000; optional"`
@@ -628,6 +653,9 @@ func audienceIn(listIDs []uuid.UUID, locales []string, conditions []mcpBroadcast
 			list[i] = oas.BroadcastAudienceRule{
 				Type: oas.BroadcastAudienceRuleType(r.Type), Op: oas.BroadcastAudienceRuleOp(r.Op), Value: optString[string](r.Value), BroadcastId: r.BroadcastID,
 			}
+			if r.TagIDs != nil {
+				list[i].TagIds = &r.TagIDs
+			}
 		}
 		aud.Rules = &list
 	}
@@ -652,7 +680,7 @@ type updateBroadcastIn struct {
 	ListIDs       []uuid.UUID               `json:"list_ids,omitempty" jsonschema:"1 to 10 lists of the inbox; replaces the whole audience together with locales, conditions and rules"`
 	Locales       []string                  `json:"locales,omitempty" jsonschema:"with list_ids: only contacts with these languages, BCP 47 tags"`
 	Conditions    []mcpBroadcastCondition   `json:"conditions,omitempty" jsonschema:"with list_ids: contact attribute conditions every recipient must meet"`
-	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"with list_ids: at most 10 rules on first and last activity and on clicks that every recipient must meet; without it the rules are removed"`
+	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"with list_ids: at most 10 rules on first and last activity, clicks and tags that every recipient must meet; without it the rules are removed"`
 	ClickTracking *bool                     `json:"click_tracking,omitempty" jsonschema:"count unique clicks on links; links then point at this server"`
 	UTM           *bool                     `json:"utm,omitempty" jsonschema:"add utm_source, utm_medium and utm_campaign to links"`
 	UTMCampaign   string                    `json:"utm_campaign,omitempty" jsonschema:"lowercase letters, digits, -, _ and ."`
@@ -771,7 +799,7 @@ type createTriggeredIn struct {
 	ListIDs       []uuid.UUID               `json:"list_ids,omitempty" jsonschema:"marketing only: 1 to 10 lists of the inbox"`
 	Locales       []string                  `json:"locales,omitempty" jsonschema:"only contacts with these languages, BCP 47 tags"`
 	Conditions    []mcpBroadcastCondition   `json:"conditions,omitempty" jsonschema:"contact attribute conditions a contact must meet at its due time"`
-	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"at most 10 rules on first and last activity and on clicks a contact must meet at its due time"`
+	Rules         []mcpAudienceRule         `json:"rules,omitempty" jsonschema:"at most 10 rules on first and last activity, clicks and tags a contact must meet at its due time"`
 	ClickTracking bool                      `json:"click_tracking,omitempty" jsonschema:"count unique clicks on links; links then point at this server"`
 	Timezone      string                    `json:"timezone,omitempty" jsonschema:"an IANA time zone for the sending hours; the inbox's when absent"`
 	WindowStart   string                    `json:"send_window_start,omitempty" jsonschema:"HH:MM, 24-hour, in the time zone; mails go out only between send_window_start and send_window_end"`
@@ -1241,6 +1269,22 @@ var mcpBroadcastTools = []mcpTool{
 			}
 			if page.NextCursor != nil {
 				out.NextCursor = *page.NextCursor
+			}
+			return out, nil
+		}),
+	defineTool("list_broadcast_audiences", "List saved audiences",
+		"Lists the audiences saved for an inbox, by name. To use one, pass its list_ids, conditions, rules and locales together to create_broadcast_draft, update_broadcast or create_triggered_email; they are copied, so changing the saved audience later changes no broadcast. Owners, admins and keys only. Maps to GET /v1/broadcast-audiences.",
+		readOnly, nil, mcpTool{ops: []string{"ListBroadcastAudiences"}, allow: mayManageBroadcasts, denied: errNotBroadcastManager},
+		func(ctx context.Context, c *mcpCall, in listAudiencesIn) (mcpPage[mcpSavedAudience], error) {
+			res, err := c.s.ListBroadcastAudiences(ctx, oas.ListBroadcastAudiencesRequestObject{Params: oas.ListBroadcastAudiencesParams{InboxId: in.InboxID}})
+			if err != nil {
+				return mcpPage[mcpSavedAudience]{}, err
+			}
+			out := mcpPage[mcpSavedAudience]{Items: []mcpSavedAudience{}}
+			for _, a := range res.(oas.ListBroadcastAudiences200JSONResponse).Items {
+				item := mcpSavedAudience{ID: a.Id, InboxID: a.InboxId, Name: a.Name, CreatedAt: a.CreatedAt, UpdatedAt: a.UpdatedAt}
+				item.ListIDs, item.Conditions, item.Rules, item.Locales = audienceOut(a.Audience)
+				out.Items = append(out.Items, item)
 			}
 			return out, nil
 		}),

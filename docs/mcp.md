@@ -93,9 +93,11 @@ step that you control.
   preheader, channel, lists, click tracking, UTM tags, pace) with `update_broadcast`, which answers with
   the review again. Approval and the channel's domain checks stay with you.
 - `create_broadcast_draft`, `update_broadcast` and `create_triggered_email` take `conditions` on contact attributes, also
-  by date, and `rules` on when contacts were first seen, last active and whether they clicked an earlier broadcast
-  ([Activity rules](broadcasts.md#activity-rules)). In `update_broadcast` they replace the audience together with
+  by date, and `rules` on when contacts were first seen, last active, whether they clicked an earlier broadcast and which
+  tags they carry ([Activity rules](broadcasts.md#activity-rules)). In `update_broadcast` they replace the audience together with
   `list_ids`, so conditions, rules and languages left out are removed.
+- `list_broadcast_audiences` lists an inbox's [saved audiences](broadcasts.md#saved-audiences). The assistant passes one's
+  `list_ids`, `conditions`, `rules` and `locales` to those tools, which copy it; saving and changing one is done through the API.
 - A test sent through a connected assistant goes only to you. An API key names the members who get it.
 - `schedule_broadcast` is listed only when the key or token has `broadcasts:send` **and** an owner or
   admin has switched on "Keys and assistants may send broadcasts" ([Keys and
@@ -273,7 +275,7 @@ answers `insufficient_scope` with the scope to grant.
 | `draft_whats_new_entry`, `update_whats_new_draft` (drafts only, with `base_version`; a `locale` writes a translation) | `changelog:write` |
 | `list_mailing_lists` | `lists:read` |
 | `list_broadcasts`, `get_broadcast` (with the review and, for a draft, the audience count), `get_broadcast_report` | `broadcasts:read` |
-| `list_email_templates`, `preview_design` (owners and admins) | `broadcasts:read` |
+| `list_email_templates`, `preview_design`, `list_broadcast_audiences` (owners and admins) | `broadcasts:read` |
 | `create_design`, `update_design`, `create_broadcast_draft`, `update_broadcast`, `send_test_broadcast` (owners and admins) | `broadcasts:write` |
 | `create_triggered_email`, `remove_triggered_contact` (owners, admins, keys) | `broadcasts:write` |
 | `list_triggered_waiting` | `broadcasts:read` and `contacts:read` |

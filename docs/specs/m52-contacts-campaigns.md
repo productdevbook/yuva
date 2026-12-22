@@ -175,7 +175,7 @@ Tags: [New], [Change] (with the reason), [Exists].
   automation actions naming it to report it (below). Creating and deleting a tag is audited
   (`contact_tag.created`, `contact_tag.deleted`, detail `name`; target type `contact_tag`).
   - As built: a view of several tags loses only the deleted one. Webhooks have their own contact schema
-    (`WebhookContact`), which got `tag_ids` too. The audience part comes with Y-348.
+    (`WebhookContact`), which got `tag_ids` too.
 - [Exists] Merge keeps the union of both sets (the 20 limit applies to writes only). Contact deletion cascades.
   - As built: a visitor's tags also move when an identity token merges them into a known contact.
 - [Exists] Tables `contact_tags`, `contact_tag_assignments` (PK `workspace_id, contact_id, tag_id`, index by tag),
@@ -214,7 +214,7 @@ Tags: [New], [Change] (with the reason), [Exists].
   - As built: `before` and `after` leave out the named day. `in_last_days` N keeps today and the N days before it,
     `not_in_last_days` every other readable date, later ones too. An `attribute_changed` trigger takes these ops as well,
     checked at the write only. The new function is `broadcast_audience_matches_at`.
-- [Exists, but for type `tag`: Y-348] `BroadcastAudience.rules`: up to 10, all must match, beside `conditions`. A separate array, so
+- [Exists] `BroadcastAudience.rules`: up to 10, all must match, beside `conditions`. A separate array, so
   `BroadcastCondition.attribute` stays required for current clients.
   - `{type: first_seen|last_active, op: before|after|in_last_days|not_in_last_days, value}`: `contacts.created_at`
     and `contacts.last_active_at` (null counts as `created_at`, as the list's sort).
@@ -225,23 +225,25 @@ Tags: [New], [Change] (with the reason), [Exists].
   triggered e-mail: the contact's due time).
   - As built: `not_clicked` needs `sent_at`. An audience taken across midnight keeps the day of its first page. Activity
     after a late processed due time still counts as within the last days.
-- [Exists, but for tags] Errors on write: `400 validation_failed` "audience.rules holds at most 10 rules", "audience.rules: type
+- [Exists] Errors on write: `400 validation_failed` "audience.rules holds at most 10 rules", "audience.rules: type
   must be first_seen, last_active, clicked or tag", "audience.rules: <type> does not take <op>";
   `400 click_rule_invalid` "a click rule needs a broadcast of this inbox that was sent with click tracking"
   (unknown, foreign, other inbox, draft, scheduled, no tracking); unknown tag as in section 5.
-  - As built: until Y-348 the type message is "audience.rules: type must be first_seen, last_active or clicked".
-- [Exists, but for tags] Review key `audience_rules`, `blocking` when a rule's broadcast was deleted, its tag deleted, or
+  - As built: `400 validation_failed` "audience.rules: tag_ids must name 1 to 10 tags" and "audience.rules names a tag that
+    does not exist".
+- [Exists] Review key `audience_rules`, `blocking` when a rule's broadcast was deleted, its tag deleted, or
   its broadcast finished more than 400 days ago (deliveries are purged then, so the rule would silently match
   nobody). Scheduling and resuming answer the usual review refusal; a send already scheduled when the source
   disappears pauses with `state_detail` naming the rule, never sends to a wider audience.
   - As built: finished, not started, since deliveries are purged by finish and a send may take a year. The item is
     listed only when the audience has rules. The pause has its own `pause_reason` `audience_rules`; a live triggered
     e-mail pauses the same way and its contacts keep waiting. A one-off's audience cannot change while paused, so the
-    refusal says to cancel, duplicate and change the rule in the copy.
+    refusal says to cancel, duplicate and change the rule in the copy. A tag rule counts as broken when any of its tags is
+    gone.
 - [Exists] Counts: rule misses add to the existing `excluded.filtered` and triggered `not_matching`. Consent,
   suppression, opt-out and blocked checks are unchanged. SQL function `broadcast_rules_match`; indexes on
   `broadcast_deliveries (workspace_id, broadcast_id, contact_id)` [Exists].
-- [New] Saved audiences: `GET/POST /v1/broadcast-audiences?inbox_id=`, `GET/PATCH/DELETE .../{id}`:
+- [Exists] Saved audiences: `GET/POST /v1/broadcast-audiences?inbox_id=`, `GET/PATCH/DELETE .../{id}`:
   `{id, inbox_id, name (1-100, unique per inbox), audience, created_at, updated_at}`. Scopes `broadcasts:read` /
   `broadcasts:write`; owners, admins and keys as broadcasts; `YUVA_BROADCASTS=off`: writes `403
   broadcasts_disabled`. At most 100 per inbox: `409 limit_reached` "an inbox has at most 100 saved audiences";
@@ -250,6 +252,9 @@ Tags: [New], [Change] (with the reason), [Exists].
   no broadcast. Table `broadcast_audiences`, FK to inbox, cascade. No events. MCP `list_broadcast_audiences`;
   `create_broadcast` and `update_broadcast` accept `rules` [Exists].
   - As built: the first tool is named `create_broadcast_draft`; `create_triggered_email` takes `rules` too.
+  - As built: agents get `403 forbidden` for reading too, though they read the broadcasts of their inboxes. Names are unique
+    ignoring case. The list has no pages. A list, tag or broadcast deleted later stays in the saved audience, and a
+    broadcast refuses the copy until it is taken out; renaming does not check the audience again.
 - [New] Panel, audience fields: condition ops for dates with a date or "days" input; "Activity" rows (First seen,
   Last active, Clicked a broadcast, Tag) with pickers; the broadcast picker lists sent broadcasts of the inbox
   with click tracking (empty state says why none); "Use a saved audience" and "Save this audience"; the review

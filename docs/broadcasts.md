@@ -93,6 +93,8 @@ get nothing:
 | `last_active` | The same. | By the day the contact last wrote or was seen; the day it was created when it never was. |
 | `clicked` | `clicked` | Who clicked a link in that broadcast's mail. |
 | `clicked` | `not_clicked` | Who was sent that broadcast and clicked nothing. Someone who was not sent it is left out. |
+| `tag` | `has` | Who carries at least one of the [tags](contacts.md) in `tag_ids` (1 to 10). |
+| `tag` | `has_not` | Who carries none of them. |
 
 Days are whole days in the broadcast's time zone. `in_last_days` with 7 keeps today and the 7 days before it;
 `not_in_last_days` keeps every other date, later ones too. Today is the day the audience is taken: the day the
@@ -103,6 +105,22 @@ A `clicked` rule names a broadcast or triggered e-mail of the same inbox that wa
 [click tracking](#click-tracking), else `400 click_rule_invalid`. Yuva does not track opens, so there is no rule
 for them. Who clicked is known for 400 days after that broadcast finished. When it is older or deleted, the review
 stops you, and a broadcast already scheduled pauses at its start: it never goes to more people than you chose.
+
+A `tag` rule looks like `{ "type": "tag", "op": "has_not", "tag_ids": ["TAG-ID"] }`; two `has` rules together keep only
+who matches both. A tag that does not exist is `400 validation_failed`. When one of its tags is deleted later, the
+review stops you and a scheduled broadcast pauses, as for a deleted broadcast.
+
+#### Saved audiences
+
+Save an audience you use often under a name, through the API: `POST /v1/broadcast-audiences` with `inbox_id`, `name` and
+the `audience` as in a broadcast. `GET /v1/broadcast-audiences?inbox_id=INBOX-ID` lists an inbox's audiences by name.
+
+To use one, send its `audience` as the `audience` of a broadcast or triggered e-mail. The broadcast gets a copy: changing
+or deleting the saved audience later changes no broadcast. A saved audience may name a list, tag or broadcast that was
+deleted since; a broadcast then refuses it with `400` until you take that out.
+
+Names are unique in an inbox, ignoring case (`409 audience_taken`), and an inbox has at most 100 (`409 limit_reached`).
+Owners, admins and keys only; agents get `403 forbidden`.
 
 ### The content
 
@@ -168,7 +186,7 @@ the send; warnings do not.
 | Permission to send | The server has broadcasts off, the workspace awaits [approval](#approval-on-hosted-servers) or is suspended. |
 | Design | None is chosen, or it renders to more than 500 KB of HTML. |
 | Recipients | No list is chosen, or nobody would get the mail. |
-| Activity rules | Listed when the audience has [rules](#activity-rules). The broadcast a `clicked` rule names was deleted or finished more than 400 days ago. |
+| Activity rules | Listed when the audience has [rules](#activity-rules). The broadcast a `clicked` rule names was deleted or finished more than 400 days ago, or a tag of a `tag` rule was deleted. |
 | Merge fields | A field without a fallback would be empty for some recipient. |
 | Mail size | Over 102 KB of HTML, where Gmail cuts the mail off (footer and unsubscribe link with it). A warning above 90 KB. |
 | Image descriptions | Warning: an image has no alt text. |
@@ -290,7 +308,7 @@ A broadcast pauses itself, with the reason on the page, when:
 | Sender error | The SMTP server refuses the account or its TLS, refuses 20 mails in a row, or cannot be reached for 30 minutes. The server's answer is shown. |
 | Workspace suspended | See below. |
 | Amazon SES tenant | Amazon SES paused the inbox's [tenant](email.md#amazon-ses-tenants), or the channel lost its tenant isolation. The page says which. Other inboxes keep sending. |
-| Activity rules | The broadcast a `clicked` [rule](#activity-rules) names was deleted or finished more than 400 days ago before the audience was fully taken. The page says which rule. |
+| Activity rules | The broadcast a `clicked` [rule](#activity-rules) names was deleted or finished more than 400 days ago, or a tag of a `tag` rule was deleted, before the audience was fully taken. The page says which rule. |
 | Member, operator | Someone paused it. |
 
 Fix the cause, then resume. After a resume the rates count from that moment.
@@ -681,6 +699,8 @@ curl -X POST https://support.example.com/v1/broadcasts/BROADCAST-ID/schedule \
 | `GET`, `PATCH`, `DELETE /v1/broadcasts/{broadcastId}` | Read, change a draft (or only the pace of a scheduled or running one), delete a draft or finished broadcast. |
 | `POST /v1/broadcasts/{broadcastId}/duplicate` | [Copy](#duplicate-a-broadcast) any broadcast or triggered e-mail into a new draft (`name`). |
 | `POST /v1/broadcasts/{broadcastId}/audience` | Count the audience: recipients, who is left out and why, merge fields that would be empty. |
+| `GET`, `POST /v1/broadcast-audiences` | List (`inbox_id`) and create [saved audiences](#saved-audiences). |
+| `GET`, `PATCH`, `DELETE /v1/broadcast-audiences/{audienceId}` | Read, rename or change, and delete one. |
 | `GET /v1/broadcasts/{broadcastId}/review` | The checklist. |
 | `POST /v1/broadcasts/{broadcastId}/test` | Send a test to members (`member_ids`, `contact_id`). |
 | `POST /v1/broadcasts/{broadcastId}/schedule` | Schedule or send now (`send_at`, `confirm_recipients`). |
@@ -713,8 +733,8 @@ Full shapes are in the [API contract](../openapi/openapi.yaml). Errors worth han
 
 | Scope | Meaning |
 |---|---|
-| `broadcasts:read` | Read broadcasts, audience counts, reviews and reports; deliveries and the enrollments of a triggered e-mail also need `contacts:read`. |
-| `broadcasts:write` | Create, change and delete drafts; send tests; take a contact off a triggered e-mail. |
+| `broadcasts:read` | Read broadcasts, saved audiences, audience counts, reviews and reports; deliveries and the enrollments of a triggered e-mail also need `contacts:read`. |
+| `broadcasts:write` | Create, change and delete drafts and saved audiences; send tests; take a contact off a triggered e-mail. |
 | `broadcasts:send` | Schedule, unschedule, pause, resume and cancel. Never implied. |
 
 Keys made before these scopes existed do not get them.
@@ -735,6 +755,8 @@ Both reach callers with `broadcasts:read` who can see the broadcast's inbox. Rep
 |---|---|
 | Lists per broadcast | 10 |
 | Conditions, activity rules, languages | 10, 10, 20 |
+| Tags in a tag rule | 10 |
+| Saved audiences per inbox | 100, with a name of up to 100 characters |
 | Name, subject, preview text | 200, 300, 300 characters |
 | Scheduling ahead | 90 days |
 | Test sends | 20 an hour per workspace; 1 to 5 members each |

@@ -146,6 +146,40 @@ func (q *Queries) DeleteContactTag(ctx context.Context, arg DeleteContactTagPara
 	return name, err
 }
 
+const listContactTagNames = `-- name: ListContactTagNames :many
+SELECT id, name FROM contact_tags WHERE workspace_id = $1 AND id = ANY($2::uuid[])
+`
+
+type ListContactTagNamesParams struct {
+	WorkspaceID uuid.UUID
+	Ids         []uuid.UUID
+}
+
+type ListContactTagNamesRow struct {
+	ID   uuid.UUID
+	Name string
+}
+
+func (q *Queries) ListContactTagNames(ctx context.Context, arg ListContactTagNamesParams) ([]ListContactTagNamesRow, error) {
+	rows, err := q.db.Query(ctx, listContactTagNames, arg.WorkspaceID, arg.Ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListContactTagNamesRow
+	for rows.Next() {
+		var i ListContactTagNamesRow
+		if err := rows.Scan(&i.ID, &i.Name); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listContactTags = `-- name: ListContactTags :many
 SELECT id, workspace_id, name, color, created_at FROM contact_tags WHERE workspace_id = $1 ORDER BY lower(name), id
 `
