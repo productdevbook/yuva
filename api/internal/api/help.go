@@ -23,6 +23,7 @@ const (
 	helpEventDeleted    = string(oas.HelpArticleDeletedEvent)
 	helpSignalUpdated   = string(oas.HelpArticleUpdated)
 	helpPublic          = string(oas.HelpVisibilityPublic)
+	helpInternal        = string(oas.HelpVisibilityInternal)
 	helpPathPrefix      = "/help/"
 	helpFormerSlugsKept = 10
 	helpFormerSlugDays  = 90

@@ -253,7 +253,8 @@ curl -X POST https://support.example.com/v1/conversations/$ID/transcript \
 - The timeline shows who sent it and to which address; the audit log records it without the address.
 - At most 3 for a conversation in an hour.
 
-The panel has no button for it yet. Visitors of a chat can ask for one themselves: see
+In the panel, choose **E-mail transcript…** in the conversation's menu
+([Support workflow](support-workflow.md#send-a-transcript)). Visitors of a chat can ask for one themselves: see
 [Transcripts](widget.md#transcripts).
 
 ## When a channel cannot send

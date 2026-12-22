@@ -34515,6 +34515,11 @@ export interface components {
              * @description Articles or collections that could not be written (a body the center refuses, or the 200 collections a center holds).
              */
             failed: number;
+            /**
+             * Format: int32
+             * @description Articles this run created with visibility internal, because a Zendesk user segment or a private Help Scout collection restricts who reads them at the source. An article imported before keeps the visibility it has.
+             */
+            internal: number;
         };
         HelpImport: {
             /** Format: uuid */

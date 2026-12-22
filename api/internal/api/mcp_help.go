@@ -388,7 +388,7 @@ var mcpHelpTools = []mcpTool{
 			return c.helpTranslationDraft(ctx, in.CenterID, in.ArticleID, put)
 		}),
 	defineTool("import_help_articles", "Import a Zendesk Guide as drafts",
-		"Starts reading the Guide of a signed-in Zendesk migration (read-only; needs owner or admin rights and migrations:manage, since it uses the migration's sign-in) into a help center: categories and sections become collections, articles come with every translation the center offers, images are stored, links between articles are rewritten. Everything stays a draft; a member publishes in Yuva. Idempotent: run again to update. Follow it with get_help_import. A Help Scout Docs import needs a Docs API key and is started in the panel. Maps to POST /v1/help-centers/{id}/imports.",
+		"Starts reading the Guide of a signed-in Zendesk migration (read-only; needs owner or admin rights and migrations:manage, since it uses the migration's sign-in) into a help center: categories and sections become collections, articles come with every translation the center offers, images are stored, links between articles are rewritten. Everything stays a draft; a member publishes in Yuva. Articles that only a user segment may read become internal. Idempotent: run again to update. Follow it with get_help_import. A Help Scout Docs import needs a Docs API key and is started in the panel. Maps to POST /v1/help-centers/{id}/imports.",
 		additive, nil, mcpTool{ops: []string{"StartHelpImport"}},
 		func(ctx context.Context, c *mcpCall, in importHelpIn) (mcpHelpImport, error) {
 			res, err := c.s.StartHelpImport(ctx, oas.StartHelpImportRequestObject{CenterId: in.CenterID, Body: &oas.HelpImportCreate{

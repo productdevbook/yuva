@@ -174,6 +174,8 @@ Bunların arkasındaki uç noktalar `GET /client/v1/channels/{channel_key}/whats
 `.../whats-new/{entryId}`: oturum yok, kişi oluşturulmaz, adres başına dakikada 120 okuma, bir dakika
 önbelleğe alınabilir. Yayınlanmış değişiklik günlüğü yoksa `404 whats_new_off` verirler.
 
+[iOS ve Android SDK'ları](mobile.md#görünümler) Yenilikler'i uygulamanızda da okunmamış sayısıyla gösterir.
+
 ## 5. Bir kaydı abonelere e-postayla gönderin
 
 Yayındaki bir kayıtta sahipler ve yöneticiler Bunu abonelere e-postayla gönder'i seçer: gelen kutusunun en

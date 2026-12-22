@@ -351,7 +351,7 @@ Das Widget spricht 47 Sprachen: `en`, `tr`, `de`, `fr`, `fr-CA`, `es`, `es-MX`, 
 | `unread`, Ereignis `yuva-unread` | Noch nicht gesehene Antworten; das Ereignis hat `detail.count`. |
 | `setIdentityToken(fn)`, `signOut()` | Angemeldete Nutzer, wie oben. |
 | `rate(conversationId, "good" \| "bad", comment?)` | Bewertet eine geschlossene Unterhaltung; `409 already_rated` oder `rating_unavailable`, wenn das nicht geht. |
-| `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"` `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
+| `openApp(kind, params?)` | Öffnet das Panel in einer App: `"help"` (`{ article }` oder `{ query }`), `"feedback"`, `"status"`, `"subscribe"`, `"roadmap"` (`{ idea }` öffnet diese Idee) oder `"whats-new"` (`{ entry }` öffnet diesen Eintrag). |
 
 Ereignisse enthalten nie den Nachrichtentext. Alle außer `yuva-unread` steigen auf, Sie können also auf `document`
 lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
@@ -369,7 +369,7 @@ lauschen; auf `yuva-unread` lauschen Sie am Element selbst.
 | Updates ankündigen (`announce_updates`) | Standardmäßig aus. Der Launcher zeigt die Zahl ungelesener [Neuigkeiten](whats-new.md#4-im-widget)-Einträge, solange keine Nachrichten ungelesen sind. |
 | Vorschau neuer Antworten anzeigen (`reply_preview`) | Standardmäßig an. Zeigt eine [Vorschau](#antworten-bei-geschlossenem-chat) neuer Antworten über dem geschlossenen Launcher. |
 | Ton bei neuen Antworten abspielen (`reply_sound`) | Standardmäßig aus. Spielt bei einer neuen Antwort einen kurzen [Ton](#antworten-bei-geschlossenem-chat), den der Besucher stummschalten kann. |
-| Protokoll per E-Mail (`transcript`) | Standardmäßig an. Besucher können sich eine Kopie einer Unterhaltung [schicken lassen](#protokolle), nur an eine bestätigte Adresse. Braucht einen E-Mail-Kanal im Posteingang. Einstellbar über die API oder [MCP](mcp.md). |
+| Protokoll per E-Mail (`transcript`) | Standardmäßig an. Besucher können sich eine Kopie einer Unterhaltung [schicken lassen](#protokolle), nur an eine bestätigte Adresse. Braucht einen E-Mail-Kanal im Posteingang. Im Panel mit **Besucher können sich die Unterhaltung per E-Mail schicken**, sonst über die API oder [MCP](mcp.md). |
 | Nach Namen fragen, Nach E-Mail fragen, Wann gefragt wird (`pre_chat`) | Das Formular vor dem Chat, standardmäßig aus. `name` und `email` sind jeweils `off`, `optional` oder `required`; `timing` ist `before_first_message` oder `after_first_message`. Fragt nur anonyme Besucher. Antworten erreichen eine eingegebene Adresse nur, wenn der Posteingang einen E-Mail-Kanal hat. Der Server lehnt eine Nachricht ohne diese Angaben nie ab. Siehe [was Besucher sehen](#was-besucher-sehen). |
 
 Im Panel ändern Inhaber und Admins diese Einstellungen auf der Seite des Kanals, unter Kanäle in den Einstellungen

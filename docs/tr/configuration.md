@@ -280,6 +280,21 @@ Komutlar, [Operatör komutları](operations.md#operatör-komutları) bölümünd
 | `YUVA_VAPID_PRIVATE_KEY` | atanmamış | VAPID özel anahtarı. |
 | `YUVA_VAPID_SUBJECT` | `mailto:` + `YUVA_SMTP_FROM` adresi, yoksa `https` ise `YUVA_PUBLIC_URL` | Push servisleri için iletişim adresi: `mailto:…` ya da `https://…`. |
 
+## Push aktarıcısı
+
+Yalnızca `yuva push-relay` okur; yukarıdaki değişkenlerden sadece `YUVA_LISTEN_ADDR`,
+`YUVA_CLIENT_IP_HEADER` ve `YUVA_TRUSTED_PROXIES` onun için de geçerlidir. Bkz.
+[Aktarıcı çalıştırma](member-apps.md#aktarıcı-çalıştırma).
+
+| Değişken | Varsayılan | Anlamı |
+|---|---|---|
+| `YUVA_RELAY_SECRET` | zorunlu | En az 32 rastgele karakter (`openssl rand -base64 32`). Aktarıcının sunuculara verdiği anahtarları imzalar; değiştirmek onları geçersiz kılar. |
+| `YUVA_RELAY_BLOCKED` | atanmamış | Bildirimleri `403 server_blocked` ile reddedilen sunucu kimlikleri, virgülle ayrılır. |
+| `YUVA_RELAY_APNS_KEY` | atanmamış | APNs anahtar dosyasının (`.p8`) metni. Dört APNs değişkenini birlikte atayın ya da hiçbirini; aktarıcı APNs, FCM ya da ikisini gerektirir. |
+| `YUVA_RELAY_APNS_KEY_ID`, `YUVA_RELAY_APNS_TEAM_ID` | atanmamış | Anahtarın kimliği ve Apple ekip kimliğiniz, her biri 10 karakter. |
+| `YUVA_RELAY_APNS_BUNDLE_ID` | atanmamış | iOS uygulamasının paket kimliği. Başka bir iOS uygulamasına bildirim reddedilir. |
+| `YUVA_RELAY_FCM_SERVICE_ACCOUNT` | atanmamış | Android uygulamasının Firebase projesindeki bir hizmet hesabının JSON anahtar dosyasının metni. |
+
 ## Dağıtık izleme
 
 İzleme, bir uç nokta atanmadıkça kapalıdır. Yuva kendine ait değişken eklemez; standart
