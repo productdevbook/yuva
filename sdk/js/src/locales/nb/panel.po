@@ -54,6 +54,7 @@ msgstr "Legg ved filer"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Vedlegg"
 
@@ -118,6 +119,10 @@ msgstr "Samtalen er avsluttet"
 msgid "Could not load this. Try again."
 msgstr "Kunne ikke lastes. Prøv igjen."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "Opplysningene dine kunne ikke lagres. Prøv igjen."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "E-postadressen din kunne ikke lagres. Prøv igjen."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "Redusert ytelse"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Lukk"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Slipp filene for å legge dem ved"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "E-postadresse"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "E-postadresse (valgfritt)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Skriv inn en gyldig e-postadresse."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Skriv inn navnet ditt."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "Mer fra teamet"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Slå av lyd for svar"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Ny samtale"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nytt svar"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "Veikart"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Lagre"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Logg inn for å chatte med oss."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Hopp over"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "for å sende"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "For mange forsøk. Vent litt og prøv igjen."
 
@@ -460,6 +487,14 @@ msgstr "Du:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Navnet ditt"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Navnet ditt (valgfritt)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

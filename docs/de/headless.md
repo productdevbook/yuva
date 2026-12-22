@@ -98,7 +98,9 @@ Senden Sie die Sprache des Besuchers als `Accept-Language` mit den Anfragen an `
 und `inbox.branding.greeting` enthalten dann die Begrüßung in dieser Sprache (`de-AT` nimmt auch einen Text für
 `de`), sonst die Standardbegrüßung. Ein Browser kann bei einem WebSocket keine Header setzen; geben Sie
 `GET /client/v1/realtime` deshalb denselben Tag als `?locale=` mit: Die `inbox.updated`-Ereignisse verwenden ihn.
-Ein Wert, der kein Sprach-Tag ist, ergibt `400`.
+Ein Wert, der kein Sprach-Tag ist, ergibt `400`. `createYuvaClient({ locale })` erledigt beides. `setLocale(locale)`
+ändert die Sprache später und verbindet neu; rufen Sie `refresh()` oder `channelSettings()` auf, um die Einstellungen
+in der neuen Sprache zu bekommen. Das Widget sendet sein eigenes `locale`.
 
 Die Texte setzen Sie mit `greeting_translations` neben `greeting`, in `chat` eines Chat-Kanals oder in `branding`
 eines Posteingangs: ein Objekt von Sprach-Tag zu Text, höchstens 50 mit je bis zu 500 Zeichen. Die Begrüßung des
@@ -118,6 +120,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -H "Content-Type: application/json" \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
+
+Mit `createYuvaClient()` ist das `yuva.updateContact({ name, email })`.
 
 - Die Antwort ist der Kontakt. Der Name gilt nur, solange der Kontakt keinen hat oder noch den, den der Besucher
   zuvor eingegeben hat: Ein von Ihrem Team vergebener Name bleibt und steht in der Antwort.
@@ -191,7 +195,10 @@ Mitglieder lesen die Seite der neuesten Nachricht des Besuchers, die eine trug, 
 `seen_at`) an der Konversation, neben `page`, wo sie begann. Nur die letzte Seite wird gespeichert, kein Verlauf, und
 sie wird mit der Konversation gelöscht; beim Zusammenführen bleibt die neuere. `conversation.updated` wird gesendet,
 wenn sich die Adresse ändert, nicht bei einer weiteren Nachricht von derselben Seite. `/client/v1` liefert sie nie. Das
-Widget und `createYuvaClient()` senden die Seite beim Start einer Konversation, noch nicht mit späteren Nachrichten.
+Widget und `createYuvaClient()` senden die Seite in einem Browser mit jeder Nachricht. `clientInfo: false` oder
+`client-info="off"` hält sie aus späteren Nachrichten heraus, nicht aber aus dem Start einer Konversation;
+`page_url: null` in `startConversation()` oder `sendMessage()` lässt sie bei dieser einen weg, und eine eigene
+`page_url` ersetzt sie.
 
 ### Wann das Team zurück ist
 

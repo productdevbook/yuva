@@ -54,6 +54,7 @@ msgstr "Allega file"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Allegato"
 
@@ -118,6 +119,10 @@ msgstr "Conversazione chiusa"
 msgid "Could not load this. Try again."
 msgstr "Impossibile caricare. Riprova."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "Non è stato possibile salvare i tuoi dati. Riprova."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Non è stato possibile salvare il tuo indirizzo e-mail. Riprova."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "Prestazioni ridotte"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Ignora"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "Rilascia i file per allegarli"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "Indirizzo e-mail"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "Indirizzo e-mail (facoltativo)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Invio"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Inserisci un indirizzo e-mail valido."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "Inserisci il tuo nome."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "Altro dal team"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "Disattiva il suono delle risposte"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Nuova conversazione"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "Nuova risposta"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "Roadmap"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "Salva"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "Accedi per chattare con noi."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "Salta"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "per inviare"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Troppi tentativi. Attendi un attimo e riprova."
 
@@ -460,6 +487,14 @@ msgstr "Tu:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "Il tuo nome"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "Il tuo nome (facoltativo)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

@@ -95,6 +95,8 @@ HTTP üzerinden yeniden yükleyin.
 `inbox.branding.greeting` o zaman karşılamayı o dilde taşır (`de-AT` için `de` metni de kullanılır), yoksa varsayılan
 karşılamayı. Tarayıcı bir WebSocket'e başlık ekleyemez; bu yüzden aynı etiketi `GET /client/v1/realtime` isteğine
 `?locale=` olarak verin: `inbox.updated` olayları onu kullanır. Dil etiketi olmayan bir değer `400` yanıtını alır.
+`createYuvaClient({ locale })` ikisini de yapar. `setLocale(locale)` dili sonradan değiştirir ve yeniden bağlanır;
+ayarları yeni dilde almak için `refresh()` ya da `channelSettings()` çağırın. Widget kendi `locale` değerini gönderir.
 
 Metinleri `greeting` alanının yanındaki `greeting_translations` ile ayarlayın; sohbet kanalında `chat`, gelen
 kutusunda `branding` içinde: dil etiketinden metne bir nesne, her biri en çok 500 karakterlik en çok 50 metin.
@@ -115,6 +117,8 @@ curl -X PUT https://support.example.com/client/v1/contact \
   -H "Content-Type: application/json" \
   -d '{"name": "Ada Lovelace", "email": "ada@example.com"}'
 ```
+
+`createYuvaClient()` ile bu `yuva.updateContact({ name, email })` çağrısıdır.
 
 - Yanıt kişidir. Ad yalnızca kişinin adı yokken ya da hâlâ ziyaretçinin daha önce yazdığı adken kullanılır:
   ekibinizin verdiği ad kalır ve yanıtta o görünür.
@@ -185,8 +189,10 @@ kalan her şey, 300 karakterden uzun bir başlık da, atılır: sayfa bir mesaj�
 sayfa taşıyan en son mesajının sayfasını konuşmada `latest_page` (`url`, `title`, `seen_at`) olarak okur; konuşmanın
 başladığı sayfa yanındaki `page` alanındadır. Yalnızca son sayfa saklanır, geçmiş tutulmaz ve konuşmayla birlikte
 silinir; birleştirme daha yeni olanı tutar. `conversation.updated` adres değiştiğinde gönderilir, aynı sayfadan gelen
-başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` sayfayı konuşma
-başlarken gönderir, sonraki mesajlarla henüz göndermez.
+başka bir mesajda gönderilmez. `/client/v1` onu hiçbir zaman döndürmez. Widget ve `createYuvaClient()` tarayıcıda sayfayı
+her mesajla gönderir. `clientInfo: false` ya da `client-info="off"` onu sonraki mesajlardan çıkarır, konuşmanın
+başlangıcından çıkarmaz; `startConversation()` ya da `sendMessage()` içindeki `page_url: null` yalnızca o mesajda
+göndermez, kendi `page_url` değeriniz ise onun yerine geçer.
 
 ### Ekip ne zaman dönüyor
 

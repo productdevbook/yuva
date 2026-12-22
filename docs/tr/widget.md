@@ -137,9 +137,20 @@ bir yardım merkezi yoksa hiçbir şey aranmaz.
 Bir üyenin kaldırdığı mesaj, konuşmada ve konuşma listesindeki önizlemesinde "Bu mesaj kaldırıldı" olarak görünür;
 panel açıkken canlı güncellenir.
 
-Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma bir adres ister. Ziyaretçi adresi
+[Sohbet öncesi form](#kanal-ayarları) açıksa widget anonim ziyaretçilere adlarını, e-posta adreslerini ya da ikisini
+sorar:
+
+- **İlk mesajdan önce**, yeni konuşmanın mesaj alanının üstünde. Zorunlu alanlar doldurulana kadar mesaj gönderilemez.
+  Bilgiler mesajdan hemen önce kaydedilir; yazmadan ayrılan ziyaretçi için kişi oluşturulmaz.
+- **İlk mesajdan sonra**, konuşmanın sonunda; Kaydet ile, zorunlu alan yoksa Geç ile. Zorunlu bir alan kaydedilene
+  kadar yeni mesajlar bekler.
+
+Oturum açmış kullanıcılara ve kişide zaten olan bilgiler için hiç sorulmaz. Bilgiler kaydedilemezse mesaj, nedeniyle
+birlikte alanında kalır.
+
+Kimse çevrimiçi değilse ve kanal e-posta adresi istiyorsa konuşma, ziyaretçi daha önce vermediyse bir adres ister. Ziyaretçi adresi
 kaydedince konuşma onay bağlantısının gönderildiğini söyler (Adresi değiştir ve Tekrar gönder ile),
-adres geri döndüğünde ya da bağlantı 24 saat sonra geçersiz olduğunda yeniden adres ister, onaylanınca
+adres geri döndüğünde ya da sayfa açıkken bağlantının 24 saatlik süresi dolduğunda yeniden adres ister, onaylanınca
 sessiz bir satır gösterir. Panel, [`theme`](#5-tema-ve-konum) vermediyseniz
 `prefers-color-scheme` değerini izler, vurgu rengi olarak kanalın
 başlatıcı rengini kullanır; sayfada Geist yazı tipi varsa onu, yoksa sistem yazı tipini kullanır.
@@ -157,8 +168,28 @@ ekranda yeniden açılır, yazılıp gönderilmemiş metin de kendi konuşmasın
 bulunmayan bir konuşma ya da uygulama yerine ana ekran açılır. Oturum açmış kullanıcılarda bu, sayfa kimlik
 token'ını verene kadar bekler. `embedded` düzeni ekranı ve metni geri getirir.
 
+## Sohbet kapalıyken gelen yanıtlar
+
+Bir üyenin ya da botun yeni yanıtı, o sırada sohbete bakmayan ziyaretçiye de ulaşır:
+
+- **Önizleme.** Kapalı düğmenin üstündeki küçük balon, kimin yazdığını ve metnin iki satırını gösterir (metin yoksa
+  "Ek"); yalnızca en yeni yanıt görünür. Tıklayınca o konuşma açılır; ziyaretçi balonu kapatabilir. Yanıt okununca,
+  kapatılınca ya da kaldırılınca balon gider, bunlar başka bir sekmede olsa da. Sayfa yüklendikten sonra, okunmamış
+  yanıtı henüz önizlenmemiş ya da kapatılmamış tek bir konuşma gösterilir. `launcher="hidden"` ile ve `embedded`
+  düzeninde önizleme yoktur.
+- **Sayfa başlığı.** Sekme arka plandayken başlığın başında okunmamış konuşma sayısı durur: `(2) Fiyatlar`. Ziyaretçi
+  dönünce ya da konuşmaları okuyunca eski haline gelir; bu arada sayfanızın verdiği başlık korunur.
+- **Ses.** [Yanıt sesi](#kanal-ayarları) ayarını açana kadar kapalıdır. Sohbet kapalıyken ya da sekme arka plandayken
+  kısa bir ses çalar; kaç sekme açık olursa olsun yanıt başına bir kez. Tarayıcılar buna ancak ziyaretçi sayfada bir
+  yere tıkladıktan ya da tuşa bastıktan sonra izin verir. Sohbetin ana ekranının başlığındaki düğme sesi kapatır ve
+  tarayıcı bunu hatırlar.
+
+Widget, tarayıcının bildirim iznini hiçbir zaman istemez.
+
 ## Klavye ve ekran okuyucular
 
+- Yanıt önizlemesi sekme sırasında başlatıcıdan önce gelir, ekran okuyucuya bir kez ve araya girmeden duyurulur, odağı
+  hiçbir zaman almaz. Üzerindeyken `Escape` onu kapatır.
 - Paneli başlatıcıyla, `open()` ya da `openApp()` ile açmak odağı panele taşır: bir konuşmada mesaj alanına,
   diğer ekranlarda ekranın başlığına ya da ilk denetimine. Her yeni ekran aynısını yapar; yeni bir mesaj ya da
   değişen bir ayar odağı yerinde bırakır.
@@ -179,7 +210,8 @@ tutar. Her şey sayfanızın origin'ine bağlıdır.
 | Anahtar | İçerik |
 |---|---|
 | `yuva:<channel>` | Oturum token'ı ve süresi, anonim ziyaretçi kimliği ve düğmenin durumu. |
-| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
+| `yuva:<channel>:tab` (`sessionStorage`) | Panelin açık olup olmadığı, ekranı, her konuşmanın gönderilmemiş metni (her biri en fazla 65.536 karakter), makale önerilerinin kapatılıp kapatılmadığı, sohbet öncesi formun kaydedilip kaydedilmediği ya da geçilip geçilmediği (forma yazılanlar asla) ve kimlik token'ının `sub` değeri. `sessionStorage` yoksa hiçbir şey geri gelmez. |
+| `yuva:<channel>:replies` | En fazla 50 konuşma için önizlenen, kapatılan ya da okunan son yanıtın zamanı, ses çalan son yanıtın zamanı ve ziyaretçinin sesi kapatıp kapatmadığı. Mesaj metni yoktur. |
 | `yuva:reader:<server> <channel>` | Bir okuyucu dokümantasyon sayfasında oturum açtıktan sonra okuyucu token'ı. |
 
 Token'lar rastgele metinlerdir; Yuva onları yalnızca özetlenmiş olarak saklar ve istediği an
@@ -187,8 +219,8 @@ sonlandırabilir. Depolama sizin origin'inize ait olduğundan sayfanıza enjekte
 onları okuyabilir ve token'ın süresi dolana ya da sonlandırılana kadar o ziyaretçi gibi davranabilir.
 Yapabilecekleriniz:
 
-- **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği
-  ile düğme durumu kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
+- **Oturumu kapatın.** `signOut()` oturumu sunucuda sonlandırır ve depolamadan siler; ziyaretçi kimliği,
+  düğme durumu ve kapatılmış ses ayarı kalır. Açık ekranı, gönderilmemiş metni ve eklenen dosyaları da temizler; başka bir
   kullanıcının kimlik token'ı da aynısını yapar. `readerSignOut()` okuyucu token'ını sonlandırır ve anahtarını temizler.
   Kullanıcınız uygulamanızdan çıkarken ikisini de çağırın.
 - **Oturum açmış kullanıcılar için kimlik token'ı kullanın.** Backend'inizin imzaladığı
@@ -233,12 +265,12 @@ olarak gösterir ve reddedilen bir origin'i izin verilene çevirmeyi önerir.
 | `layout` | `launcher` (varsayılan) ya da sayfanızın içinde bir akış için `embedded`; ona bir yükseklik verin. |
 | `launcher` | `hidden`: yüzen düğme yoktur; sohbeti aşağıdaki metotlarla açın. |
 | `theme` | `light`, `dark` ya da `auto` (varsayılan, ziyaretçinin ayarı). Canlı değişir. |
-| `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. |
+| `locale` | [47 dilden](#diller) biri; örneğin `en`, `tr`, `de`, `pt-BR` ya da `ar`. Varsayılan tarayıcının dili; Yuva'da olmayan bir dil İngilizceye döner. Kanalın karşılaması da bu dili izler, sayfa açıkken değiştirdiğinizde de. |
 | `dir` | `ltr` ya da `rtl`. Varsayılan, dilin yazım yönü. |
 | `identity-token` | Bir token metni; genellikle `setIdentityToken` daha iyidir. |
 | `open` | Varsa panel açıktır. Odağı almadan açılır. |
 | `app-version`, `build` | Sitenizin ya da uygulamanızın sürümü; [uygulama ve cihaz bilgileriyle](headless.md) gönderilir. |
-| `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez. |
+| `client-info` | `off`: uygulama ve cihaz bilgisi gönderilmez, sonraki mesajlarla sayfa da gönderilmez; yeni bir konuşma başladığı sayfayı yine belirtir. |
 
 ### Diller
 
@@ -269,12 +301,12 @@ Olaylar mesaj metnini hiçbir zaman taşımaz. `yuva-unread` dışında hepsi yu
 | Anonim ziyaretçiler (`allow_anonymous`) | Kimlik token'ı olmayan ziyaretçiler sohbet edebilir. |
 | Çevrimdışıyken e-posta adresi iste (`ask_email_offline`) | Kimse müsait değilken adres ister. Okunmamış yanıtlar `YUVA_CHAT_EMAIL_DELAY` (varsayılan 5 dakika) sonra e-postayla gönderilir. Gelen kutusunda bir e-posta kanalı gerekir. |
 | Karşılama mesajı (`greeting`) | İlk mesajdan önce gösterilir. |
-| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Tarayıcının dilleri sırasıyla belirler: varsayılan karşılamanın dilinde de bir metin ekleyin, yoksa listesinde `tr` de olan bir ziyaretçi onu görür. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
+| Dile göre karşılama (`greeting_translations`) | Dil etiketine göre en çok 50 metin, örneğin `{"tr": "Merhaba", "pt-BR": "Olá"}`; diğer her dil `greeting` metnini görür, bu yüzden o da zorunlu olur. Widget'ın `locale` değeri, yoksa tarayıcının dili belirler: `pt-BR` için ayrı bir metin yoksa `pt` metni kullanılır. API ya da [MCP](mcp.md) üzerinden ayarlanır. |
 | Düğme (`launcher`) | `position` ve `color` (`#rrggbb`). |
 | Güncellemeleri duyur (`announce_updates`) | Varsayılan olarak kapalı. Okunmamış mesaj yokken başlatıcı, okunmamış [Yenilikler](whats-new.md#4-widget-içinde) kayıtlarının sayısını gösterir. |
-| Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın önizlemesine izin verir. Widget ayarı alır ama henüz önizleme göstermez. |
-| Yeni yanıtlarda ses çal (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta kısa bir sese izin verir. Widget ayarı alır ama henüz ses çalmaz. |
-| Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Widget ayarı alır ama formu henüz göstermez. |
+| Yeni yanıtların önizlemesini göster (`reply_preview`) | Varsayılan olarak açık. Kapalı düğmenin üstünde yeni yanıtın [önizlemesini](#sohbet-kapalıyken-gelen-yanıtlar) gösterir. |
+| Yeni yanıtlarda ses çal (`reply_sound`) | Varsayılan olarak kapalı. Yeni yanıtta ziyaretçinin kapatabildiği kısa bir [ses](#sohbet-kapalıyken-gelen-yanıtlar) çalar. |
+| Ad iste, E-posta iste, Ne zaman sorulsun (`pre_chat`) | Sohbet öncesi form; varsayılan olarak kapalı. `name` ve `email` ayrı ayrı `off`, `optional` ya da `required` olur; `timing` ise `before_first_message` ya da `after_first_message`. Yalnızca anonim ziyaretçilere sorulur. Yazılan adrese yanıt ulaşması için gelen kutusunda bir e-posta kanalı gerekir. Sunucu bu bilgiler olmadan gelen mesajı asla reddetmez. Bkz. [ziyaretçi neler görür](#ziyaretçi-neler-görür). |
 
 Panelde sahipler ve yöneticiler bu ayarları kanalın sayfasından, ürün ayarlarındaki Kanallar bölümünden
 değiştirir; dile göre karşılama henüz orada yoktur. Gelen kutusuna erişimi olan temsilciler aynı sayfayı salt okunur görür.

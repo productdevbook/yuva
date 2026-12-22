@@ -11,10 +11,10 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 1. **[Exists]** Contact scope stays: a contact session sees only its own conversations of one inbox;
    no channel gives the widget a new cookie or tracks a visitor. New browser state lives in the
    widget's own `localStorage` and `sessionStorage` keys.
-2. **[Exists]** (the settings; the widget side is 4.3) Reply preview is on by default, reply sound off by default, both per chat channel. A
+2. **[Exists]** Reply preview is on by default, reply sound off by default, both per chat channel. A
    sound that starts on existing sites after an upgrade would surprise the site's owner. The visitor
    can mute. No browser Notification permission is requested.
-3. **[Exists]** (the server side; the widget side is 4.4) Pre-chat fields are asked and enforced by the widget. The server does not refuse a
+3. **[Exists]** Pre-chat fields are asked and enforced by the widget. The server does not refuse a
    message without them: older widgets, headless clients and the mobile SDKs keep working, as a
    page URL never refuses a conversation today.
 4. **[Exists]** A name typed by a visitor fills the contact's name only while it is empty or still the
@@ -22,8 +22,8 @@ Tags: **[New]**, **[Change]** (with the reason), **[Exists]** (read in the code,
 5. **[Exists]** (the server side; the widget side is 4.5) The next opening time is computed by the server (`opens_at`),
    once, for every client, so daylight saving is handled in one place. It skips the closed days of M49
    (`BusinessHours.closures`).
-6. **[Exists]** (the server side; the widget and the SDKs do not send their own locale yet) The greeting is per
-   language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
+6. **[Exists]** (the server side, the widget and the headless client; the mobile SDKs do not send their locale yet) The
+   greeting is per language. Reason: the widget speaks 47 languages and the greeting was one string. The existing string stays the
    default.
 7. **[Exists]** (the settings, their API and what the client API sends; the widget side is 4.7) A proactive message is a channel setting evaluated in the browser. Nothing is sent to
    the server when it is shown or dismissed, so there are no view counts; the panel shows only how
@@ -137,8 +137,8 @@ On `/client/v1`, `chat.greeting` and `branding.greeting` carry the text for the 
 `Accept-Language` walked tag, then parents, else the default string (no English fallback, the default
 is the team's choice). The channel's greeting and its translations win over the inbox's; the maps are
 never sent to clients. `GET /client/v1/realtime` takes `locale` (language tag), since a browser cannot
-set headers on a WebSocket; `inbox.updated` frames use it. The widget, headless client and SDKs send
-`Accept-Language` with their own locale on session and channel requests **[New]**.
+set headers on a WebSocket; `inbox.updated` frames use it. The widget and the headless client send
+`Accept-Language` with their own locale on session and channel requests **[Exists]**; the mobile SDKs will **[New]**.
 
 As built: migration 00186 (`chat_channels.greeting_translations`); the inbox's texts are in its `branding` JSON.
 Keys are stored and returned in lower case. Two more messages: `<field>.greeting_translations keys must be unique: <tag>`
@@ -150,7 +150,10 @@ that lists several languages takes the first one that has a text, before the def
 `en, tr;q=0.5` gets the Turkish text unless `en` has one too. `locale` on the WebSocket stands in for the
 handshake's `Accept-Language` in every localized text of the frames, and a value that is no language tag answers
 `400 validation_failed` (`locale must be a language tag such as en or tr`). A change that leaves a connection's own
-text as it was sends it no `inbox.updated`.
+text as it was sends it no `inbox.updated`. In `sdk/js` the client sends the header with all its session, channel and
+conversation requests, lower case; a `locale` that is no language tag is left out, since other characters would make
+browsers preflight the header. The widget sends its catalog's tag, so `es-AR` goes as `es-mx` and an unsupported
+language as `en`. When `locale` changes, the client reconnects the WebSocket from its last event and the widget fetches the channel settings again.
 
 ### 2.5 Latest page **[Exists]**
 
@@ -169,7 +172,8 @@ too long or holds a NUL character is dropped alone and the URL stays, at the sta
 start does. A message into a trashed conversation: the new conversation keeps the trashed one's start `page`, and its
 `latest_page` is the message's page, else the trashed one's latest with its own `seen_at`. List items carry it as
 well. `conversation.updated` for the page is separate from the one a reopened conversation or a changed
-`client_info` sends for the same message. The widget and the headless client do not send the page with later messages yet.
+`client_info` sends for the same message. The widget and the headless client send the page with every
+message; a retry sends the page of that moment.
 
 ### 2.6 Proactive messages **[Exists]**
 
@@ -267,7 +271,7 @@ also when it is set after the page load. `Escape` clears a filled search field b
 
 ### 4.2 Staying open across pages **[Exists]**
 
-`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts, prefill, suggest_off}`, drafts by conversation id or
+`sessionStorage` key `yuva:<channel>:tab`: `{sub, open, view, drafts, prefill, suggest_off, pre_chat_off}`, drafts by conversation id or
 `new`, text only, at most 65,536 characters each; `prefill` is a `compose` text the visitor has not touched. Restored after a load: open state and view
 (a missing conversation or app goes to Home) and the draft of that thread. Cleared by `signOut()` or a
 different identity subject. Without storage nothing is restored. The embedded
@@ -284,7 +288,7 @@ restored from the back/forward cache reads the state again and drops its attache
 sets `open`, so it does not open the launcher on the next page. An app reopens on its first screen. When a conversation is removed while it is
 open, its text moves to the new conversation if that has none.
 
-### 4.3 Replies while away **[New]**
+### 4.3 Replies while away **[Exists]**
 
 A new reply is a `message.created` from a `member` or `bot`.
 
@@ -301,7 +305,15 @@ A new reply is a `message.created` from a `member` or `bot`.
 - **Mute**: a toggle in the Home header when `reply_sound` is on, `aria-pressed`, remembered in
   `localStorage`.
 
-### 4.4 Pre-chat **[New]**
+As built: one key, `yuva:<channel>:replies`, holds the mute, the last tone's message time and, for up to 50
+conversations, the newest message previewed, dismissed or read. A reply counts as previewed only once the page was
+visible with its bubble; opening the panel ends the preview, and it does not come back on closing. After a page load
+the message is fetched, because the conversation list has no author name. Reading in one tab also clears the badge
+and the title's count in the others. A tab whose open chat is on screen takes the reply, so no other tab
+rings for it. The title counts in every layout. `Escape` on the bubble dismisses it. The mute stays after
+`signOut()`. The tone also works for the `embedded` layout while its page is hidden.
+
+### 4.4 Pre-chat **[Exists]**
 
 Never for identified contacts or for a field the contact already has (name; `email` or `typed_email`).
 
@@ -315,6 +327,17 @@ Never for identified contacts or for a field the contact already has (name; `ema
   again.`), saved (the card goes; the confirmation card **[Exists]** takes over for an address).
 - `403 forbidden` (setting turned off meanwhile) drops the card and sends the message.
 - `ask_email_offline` keeps working; it does not ask when the address is already known.
+
+As built: `sdk/js/src/panel/details.ts`. Typed values are kept in memory only and a page load drops them, since they
+are personal data. The message stays in the composer while the details are saved, and with the reason when that fails.
+`Enter` with something missing shows what, as send is disabled; an invalid optional address holds the message too.
+Before the browser has a session the widget cannot know what the contact already has, so it asks. The
+`after_first_message` card is the last thing in the thread, where the confirmation card is, in every conversation with a
+message of the visitor except feedback. Save and Skip hide what is optional until the tab ends (`pre_chat_off` in
+4.2); a required field is asked regardless. While the card asks for an address, the `ask_email_offline` card does not.
+An address that was typed but never confirmed counts as known, so after its link ran out and the page was loaded again
+no card asks for it. Any other error than `403 forbidden` keeps the card; `400` with an address shows
+`Enter a valid e-mail address.`
 
 ### 4.5 Away line **[Change]** (only "We're away right now" today)
 
@@ -359,7 +382,7 @@ As built: both are CSS only, so a theme change redraws nothing and keeps focus a
 value acts as `auto`. `--yuva-offset-x` counts from the launcher's side, and the panel's width shrinks as well as its
 height (`100dvh`, so a mobile browser's toolbar is left out). The offsets need a unit, also `0px`. The embedded
 layout and the full-screen panel at 480 px and narrower ignore them; the full-screen panel pads its top and bottom by
-the safe area. The bubbles of 4.3 and 4.7 do not exist yet: placed inside the element, they take both from it.
+the safe area. The bubble of 4.3 takes both from the element it sits in, as the one of 4.7 will.
 
 ### 4.9 Drag and drop **[Exists]**
 
@@ -382,7 +405,7 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
 - **[Exists]** attribute `launcher="hidden"`: no launcher, preview or proactive bubble; `open()` and the
   rest work. Title and sound still follow the settings. As built: it changes live, the panel takes the launcher's
   place at the bottom, and closing gives focus back to the element that had it when a method opened the panel.
-  4.3 and 4.7 read the attribute for the bubbles they add.
+  4.3 reads the attribute for its bubble, 4.7 will for its own.
 - **[Exists]** `yuva-open`, `yuva-unread`, `yuva-close`, `yuva-conversation-started` `{conversationId}`,
   `yuva-message-sent` `{conversationId}`; no message content, all bubbling and composed except `yuva-unread`,
   which stays on the element. As built: `yuva-close` follows only a `yuva-open`, and neither fires for the embedded
@@ -393,9 +416,12 @@ note, "You can attach up to 10 files.", is new and also shows for picked and pas
   undefined removes its attribute, and a `channel` set after the element is on the page starts the chat as one present from the beginning does.
   An `identityToken` function is read through its latest value, so a new one does not restart the chat; one that
   becomes null signs out. Another user without that step needs a new `key`.
-- **[New]** headless: `client.updateContact({name?, email?})`, `sendMessage` sends the current page
-  unless `clientInfo: false` or `page_url: null`, `startConversation` takes `proactive_message_id`,
-  `createYuvaClient({locale})`.
+- **[Exists]** headless: `client.updateContact({name?, email?})`.
+- **[Exists]** headless: `sendMessage` sends the current page
+  unless `clientInfo: false` or `page_url: null`, `createYuvaClient({locale})`. As built: `sendMessage` also takes its
+  own `page_url` and `page_title`, sent also with `clientInfo: false`; the start of a conversation sends the page
+  regardless of `clientInfo`. `setLocale(locale)` changes the language of a running client.
+- **[New]** headless: `startConversation` takes `proactive_message_id`.
 - **[New]** shadcn blocks: pre-chat form, away line; file drop **[Exists]** (4.9). No preview, sound or proactive bubble
   there: the host owns its page.
 - **[Change]** Swift and Kotlin send their locale (greeting language). They get no pre-chat form.

@@ -100,6 +100,8 @@ record of their browsing, and it goes with the row. `conversation.updated` (real
 changes, not for a new title or time. A conversation merge keeps the newer of the two; a split moves
 it with the message that brought it, and the original goes back to the page it started on; the conversation that replaces
 a trashed one takes the message's page, else the trashed one's latest. `/client/v1` never returns it.
+The widget and the headless client send the page with every message; `client-info="off"` (`clientInfo: false`)
+stops it on later messages, while a conversation's start still names its page.
 
 Feedback has its own place (M18). It stays a conversation, so replies, notes, assignment, e-mail
 fallback, events and webhooks are the ones every conversation has; only where it is shown and what it
@@ -2088,13 +2090,25 @@ inline thread inside a product's own panel.
   load. At 480 px and narrower the open panel is modal and holds `Tab`.
 - The open state, screen and unsent text live in `sessionStorage` (`yuva:<channel>:tab`) with the identity
   subject, so the chat survives a page load in the same tab; `signOut()` or another subject clears them.
+- A member's or bot's reply while the chat is closed shows as one preview bubble above the launcher (`reply_preview`,
+  its own chunk `/widget/yuva-chat-bubble-<hash>.js`), counts in the page title while the document is hidden, and plays
+  a generated tone (`reply_sound`) after a pointer or key event, once per message across tabs (Web Locks where the
+  browser has them). What was previewed, dismissed or read, the last tone and the visitor's mute live in
+  `localStorage` (`yuva:<channel>:replies`); its `storage` event is how another tab learns that a conversation was
+  read, since the server sends a contact no event for its own reads. No Notification permission is asked for.
 - While the first message of a new conversation is typed (12 characters, 600 ms pause), the widget sends its first
   200 characters to the help search without `final`, so drafts stay out of the search report, and shows up to three
   articles above the composer. It needs no session; an opened article is sent as `help_article_id`.
+- With `pre_chat` the widget asks an anonymous visitor for the name and address the contact does not have yet, on a card
+  above the composer (the values go with `PUT /client/v1/contact` just before the first message, so an abandoned form
+  creates no contact) or at the end of the thread after the first message, where a missing required field holds
+  further messages. `403 forbidden` means the setting was turned off: the card goes and the message is sent.
 - The host page can use its own button: `launcher="hidden"` removes the launcher, `compose({ text })` opens a new
   conversation with editable text that only the visitor sends, and the element's events (`yuva-open`, `yuva-close`,
   `yuva-unread`, `yuva-conversation-started`, `yuva-message-sent`) carry ids or a count, never message content.
   `<YuvaChat>` in `useyuva/react` and `useyuva/nuxt` wraps all of it.
+- The widget sends its own language, not the browser's list, as `Accept-Language` and as the WebSocket's `locale`, so the
+  greeting matches the rest of the panel; a changed `locale` attribute reconnects and fetches the settings again.
 - The page places the chat with the CSS custom properties `--yuva-offset-x` and `--yuva-offset-y` (`20px`), not a
   channel setting: what else sits in that corner is known only to the page. Safe-area insets are added and the panel
   shrinks to stay in the viewport.

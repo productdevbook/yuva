@@ -54,6 +54,7 @@ msgstr "צירוף קבצים"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
+#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "קובץ מצורף"
 
@@ -118,6 +119,10 @@ msgstr "השיחה נסגרה"
 msgid "Could not load this. Try again."
 msgstr "לא ניתן לטעון. נסו שוב."
 
+#: src/panel/details.ts
+msgid "Could not save your details. Try again."
+msgstr "לא ניתן היה לשמור את הפרטים שלכם. נסו שוב."
+
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "לא ניתן היה לשמור את כתובת האימייל שלכם. נסו שוב."
@@ -131,6 +136,7 @@ msgid "Degraded performance"
 msgstr "ביצועים ירודים"
 
 #: src/panel/chat.ts
+#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "סגירה"
 
@@ -139,16 +145,26 @@ msgid "Drop files to attach"
 msgstr "יש לשחרר קבצים כאן כדי לצרף אותם"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "כתובת אימייל"
+
+#: src/panel/details.ts
+msgid "E-mail address (optional)"
+msgstr "כתובת אימייל (אופציונלי)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "הזינו כתובת אימייל תקינה."
+
+#: src/panel/details.ts
+msgid "Enter your name."
+msgstr "הזינו את שמכם."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -223,8 +239,16 @@ msgid "More from the team"
 msgstr "עוד מהצוות"
 
 #: src/panel/chat.ts
+msgid "Mute reply sound"
+msgstr "השתקת צליל התשובות"
+
+#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "שיחה חדשה"
+
+#: src/panel/replies.ts
+msgid "New reply"
+msgstr "תשובה חדשה"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -280,6 +304,7 @@ msgid "Roadmap"
 msgstr "מפת דרכים"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Save"
 msgstr "שמירה"
 
@@ -328,6 +353,7 @@ msgid "Sign in to chat with us."
 msgstr "התחברו כדי לשוחח איתנו."
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Skip"
 msgstr "דילוג"
 
@@ -389,6 +415,7 @@ msgid "to send"
 msgstr "לשליחה"
 
 #: src/panel/chat.ts
+#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "יותר מדי ניסיונות. המתינו רגע ונסו שוב."
 
@@ -460,6 +487,14 @@ msgstr "את/ה:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
+
+#: src/panel/details.ts
+msgid "Your name"
+msgstr "השם שלכם"
+
+#: src/panel/details.ts
+msgid "Your name (optional)"
+msgstr "השם שלכם (אופציונלי)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."
