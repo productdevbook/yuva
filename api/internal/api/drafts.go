@@ -484,7 +484,8 @@ func (s *Server) DeleteMessage(ctx context.Context, req oas.DeleteMessageRequest
 
 func (s *Server) deleteDraftConversation(ctx context.Context, q *store.Queries, events *eventBatch, c store.Conversation) ([]string, error) {
 	ids := []uuid.UUID{c.ID}
-	if err := forgetConversations(ctx, q, c.WorkspaceID, ids); err != nil {
+	exports, err := forgetConversations(ctx, q, c.WorkspaceID, ids)
+	if err != nil {
 		return nil, err
 	}
 	keys, err := q.ListConversationsStorageKeys(ctx, store.ListConversationsStorageKeysParams{WorkspaceID: c.WorkspaceID, Ids: ids})
@@ -499,7 +500,7 @@ func (s *Server) deleteDraftConversation(ctx context.Context, q *store.Queries, 
 		return nil, err
 	}
 	events.addFor(realtime.ConversationDeleted, &c.InboxID, &c.ID, c.DraftOf, oas.ConversationDeleted{Id: c.ID, InboxId: c.InboxID, ContactId: c.ContactID})
-	return append(keys, raw...), nil
+	return append(append(keys, raw...), exports...), nil
 }
 
 func (s *Server) SendMessage(ctx context.Context, req oas.SendMessageRequestObject) (oas.SendMessageResponseObject, error) {

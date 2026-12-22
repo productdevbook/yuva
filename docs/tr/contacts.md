@@ -2,8 +2,8 @@
 
 Kişi; size yazan, sohbet eden ya da uygulamanız veya bir dosya aracılığıyla eklenen birisidir. Panelin Kişiler bölümü
 onları listeler ve yaptığı her şey `/v1/contacts` altında API'ye açıktır. Bu rehber kişileri bulmayı, kopyaları ve
-birleştirmeyi, bir kişinin zaman çizelgesini, kayıtlı kişi görünümlerini, bir CSV dosyasından kişi içe aktarmayı
-ve kişileri CSV olarak dışa aktarmayı anlatır. Müşteri mesajları ve notlar [Headless](headless.md) içinde, listeler ve rıza [Posta listeleri](lists.md)
+birleştirmeyi, bir kişinin zaman çizelgesini, kayıtlı kişi görünümlerini, bir CSV dosyasından kişi içe aktarmayı,
+kişileri CSV olarak dışa aktarmayı ve bir kişi hakkında tutulan her şeyi dışa aktarmayı anlatır. Müşteri mesajları ve notlar [Headless](headless.md) içinde, listeler ve rıza [Posta listeleri](lists.md)
 içinde anlatılır.
 
 ## 1. Kişileri bulma
@@ -150,3 +150,44 @@ Sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar dışa
 `403 forbidden` alır. Tamamlanan her dışa aktarma [denetim günlüğünde](operations.md#denetim-günlüğü)
 `contacts.exported` olarak, kişi sayısı ve kullanılan filtrelerin adlarıyla yer alır, değerleriyle asla. Asistanlar
 [MCP](mcp.md) üzerinden kişileri dışa aktaramaz.
+
+## 8. Bir kişinin verilerini dışa aktarma
+
+Biri hakkında tuttuklarınızın bir kopyasını isterse bunun bir arşivini oluşturun. Sunucu arka planda bir ZIP yazar:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"include_internal_notes": false, "include_attachments": true}' \
+  "https://yuva.example.com/v1/contacts/$CONTACT_ID/data-exports"
+```
+
+Yanıt `202` ile dışa aktarmanın `id` ve `status` değeridir: `queued`, `running`, `done` ya da `failed`. `done` olana
+kadar `GET /v1/contacts/{contactId}/data-exports/{exportId}` okuyun, sonra `download_url` adresinden indirin.
+`GET /v1/contacts/{contactId}/data-exports` son 20 tanesini listeler; birine `DELETE` onu dosyasıyla siler.
+
+| Dosya | İçeriği |
+|---|---|
+| `manifest.json` | Ne zaman oluşturulduğu, seçenekler, her şeyden kaç tane olduğu, nelerin neden dışarıda bırakıldığı. |
+| `contact.json` | Ad, adresler, harici kimlikler, öznitelikler, dil, cihaz, engelli olup olmadığı. |
+| `conversations/<id>.json` | Spam ve çöp dahil her konuşma için bir dosya: konu, gelen kutusu, durum, zamanlar, puan, geri bildirim, özel alanlar ve mesajlar. |
+| `attachments/<mesaj id>/<ad>` | O mesajların dosyaları; `include_attachments` `false` ise yoktur. |
+| `participations.json` | Bu kişinin başkalarının konuşmalarında yazdığı mesajlar. |
+| `subscriptions.json`, `consent.json`, `suppressions.json` | Posta listeleri, rıza kaydı ve posta gönderilmeyen adresler. |
+| `mailings.json` | Bültenler ve tetiklenen e-postalar: gönderildi, tıklandı, yanıtlandı, abonelikten çıkıldı. |
+| `discussions.json`, `visits.json`, `devices.json` | Gönderiler ve oylar, kimliği belli Analytics ziyaretleri, tarihleriyle uygulamalar ve sohbet oturumları. |
+| `notes.json` | Kişi notları ve konuşma notları. Yalnızca `include_internal_notes` ile. |
+
+Arşivde olmayanlar: başkalarının ve üyelerin adres alanları, başkalarına yapılan iletmeler, ham e-postalar, taslaklar,
+bildirim ve oturum belirteçleri ve bir üyenin kişisel posta kutusundaki konuşmalar; manifest bu konuşmaları ve iletmeleri
+sayar. Mesaj metni yazıldığı gibi kopyalanır; bir mesajın içinde alıntılanan adres ya da ad kalır: teslim etmeden önce
+arşivi okuyun.
+
+Dışa aktarma 7 gün tutulur, sonra dosyasıyla silinir. Kişi silinirse ya da başka biriyle birleştirilirse, mesajlarından
+birinin içeriği kaldırılırsa ya da konuşmalarından biri kalıcı olarak silinirse daha erken gider; o zaman yenisini oluşturun. Bir
+çalışma alanı aynı anda üç tane çalıştırır: dördüncüsü `Retry-After` ile `429 rate_limited` alır. Bitmeden indirmek
+`409 export_not_ready` verir. 2 GiB'ı aşan arşiv `error` `too_large` ile başarısız olur; ekler olmadan yeniden dışa aktarın.
+
+Bunu sahipler, yöneticiler ve gelen kutularıyla sınırlanmamış anahtarlar, `contacts:read` ve `conversations:read` ile
+yapabilir; temsilciler `403 forbidden` alır. [Denetim günlüğü](operations.md#denetim-günlüğü)
+`contact.data_export_created` ve her indirme için `contact.data_downloaded` kaydeder. Asistanlar bunu [MCP](mcp.md)
+üzerinden yapamaz.

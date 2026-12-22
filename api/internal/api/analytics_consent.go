@@ -402,6 +402,19 @@ func decodeVisitCursor(s string) (*analytics.VisitCursor, error) {
 	return &analytics.VisitCursor{Started: time.UnixMicro(us).UTC(), Visit: v}, nil
 }
 
+func contactVisitBody(v analytics.ContactVisit) oas.AnalyticsContactVisit {
+	item := oas.AnalyticsContactVisit{
+		PropertyId: v.PropertyID, PropertyName: v.PropertyName, StartedAt: v.Started, EndedAt: v.Ended, Hostname: v.Hostname,
+		EntryPage: v.Entry, ExitPage: v.Exit, Pageviews: int(v.Views), Events: int(v.Events), Channel: v.Channel, Source: v.Source,
+		UtmCampaign: v.Campaign, Country: v.Country, City: v.City, Device: v.Device, Browser: v.Browser, Os: v.OS, Platform: v.Platform,
+		AppVersion: v.AppVersion, VisitorType: v.VisitorType, Pages: make([]oas.AnalyticsVisitPage, len(v.Pages)),
+	}
+	for i, pg := range v.Pages {
+		item.Pages[i] = oas.AnalyticsVisitPage{Path: pg.Path, Views: int(pg.Views)}
+	}
+	return item
+}
+
 func (s *Server) ListContactVisits(ctx context.Context, req oas.ListContactVisitsRequestObject) (oas.ListContactVisitsResponseObject, error) {
 	if err := s.analyticsOn(); err != nil {
 		return nil, err
@@ -448,16 +461,7 @@ func (s *Server) ListContactVisits(ctx context.Context, req oas.ListContactVisit
 		out.NextCursor = &next
 	}
 	for _, v := range list {
-		item := oas.AnalyticsContactVisit{
-			PropertyId: v.PropertyID, PropertyName: v.PropertyName, StartedAt: v.Started, EndedAt: v.Ended, Hostname: v.Hostname,
-			EntryPage: v.Entry, ExitPage: v.Exit, Pageviews: int(v.Views), Events: int(v.Events), Channel: v.Channel, Source: v.Source,
-			UtmCampaign: v.Campaign, Country: v.Country, City: v.City, Device: v.Device, Browser: v.Browser, Os: v.OS, Platform: v.Platform,
-			AppVersion: v.AppVersion, VisitorType: v.VisitorType, Pages: make([]oas.AnalyticsVisitPage, len(v.Pages)),
-		}
-		for i, pg := range v.Pages {
-			item.Pages[i] = oas.AnalyticsVisitPage{Path: pg.Path, Views: int(pg.Views)}
-		}
-		out.Items = append(out.Items, item)
+		out.Items = append(out.Items, contactVisitBody(v))
 	}
 	return oas.ListContactVisits200JSONResponse(out), nil
 }

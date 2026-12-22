@@ -250,6 +250,9 @@ func (w *retentionWorker) Work(ctx context.Context, _ *river.Job[jobs.RetentionA
 	if err := w.s.CleanTrashEmpties(ctx); err != nil {
 		return err
 	}
+	if err := w.s.CleanContactDataExports(ctx); err != nil {
+		return err
+	}
 	if err := w.s.CorrectAutomatic(ctx); err != nil {
 		w.s.log.ErrorContext(ctx, "automatic mail correction", slog.Any("error", err))
 	}

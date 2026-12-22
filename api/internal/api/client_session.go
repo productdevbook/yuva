@@ -474,6 +474,9 @@ func (s *Server) mergeContact(ctx context.Context, q *store.Queries, events *eve
 	if err := mergeContactCopies(ctx, q, ws, from, to); err != nil {
 		return err
 	}
+	if err := dropContactDataExports(ctx, q, events, ws, from); err != nil {
+		return err
+	}
 	if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: ws, FromContact: from, ToContact: to}); err != nil {
 		return err
 	}

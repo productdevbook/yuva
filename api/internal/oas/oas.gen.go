@@ -1215,6 +1215,8 @@ const (
 	AuditChannelKeyRotated                       AuditAction = "channel.key_rotated"
 	AuditChannelMinimumVersionChanged            AuditAction = "channel.minimum_version_changed"
 	AuditContactConsentExported                  AuditAction = "contact.consent_exported"
+	AuditContactDataDownloaded                   AuditAction = "contact.data_downloaded"
+	AuditContactDataExportCreated                AuditAction = "contact.data_export_created"
 	AuditContactDeleted                          AuditAction = "contact.deleted"
 	AuditContactMerged                           AuditAction = "contact.merged"
 	AuditContactsExported                        AuditAction = "contacts.exported"
@@ -1340,6 +1342,10 @@ func (e AuditAction) Valid() bool {
 	case AuditChannelMinimumVersionChanged:
 		return true
 	case AuditContactConsentExported:
+		return true
+	case AuditContactDataDownloaded:
+		return true
+	case AuditContactDataExportCreated:
 		return true
 	case AuditContactDeleted:
 		return true
@@ -2933,6 +2939,48 @@ func (e ConsentEventKind) Valid() bool {
 	case ConsentEventKindSubscribed:
 		return true
 	case ConsentEventKindUnsubscribed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactDataExportError.
+const (
+	ContactDataExportInternal ContactDataExportError = "internal"
+	ContactDataExportTooLarge ContactDataExportError = "too_large"
+)
+
+// Valid indicates whether the value is a known member of the ContactDataExportError enum.
+func (e ContactDataExportError) Valid() bool {
+	switch e {
+	case ContactDataExportInternal:
+		return true
+	case ContactDataExportTooLarge:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContactDataExportStatus.
+const (
+	ContactDataExportDone    ContactDataExportStatus = "done"
+	ContactDataExportFailed  ContactDataExportStatus = "failed"
+	ContactDataExportQueued  ContactDataExportStatus = "queued"
+	ContactDataExportRunning ContactDataExportStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the ContactDataExportStatus enum.
+func (e ContactDataExportStatus) Valid() bool {
+	switch e {
+	case ContactDataExportDone:
+		return true
+	case ContactDataExportFailed:
+		return true
+	case ContactDataExportQueued:
+		return true
+	case ContactDataExportRunning:
 		return true
 	default:
 		return false
@@ -11773,6 +11821,8 @@ type Attributes map[string]interface{}
 //   - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 //     (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 //     `started` (the entry is written when the export starts streaming).
+//   - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+//     `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
 //   - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 //     contacts the file holds, and `filters`, the names of the parameters used, never their
 //     values. The target is the workspace.
@@ -11937,6 +11987,8 @@ type AuditEntry struct {
 	// - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
 	//   (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
 	//   `started` (the entry is written when the export starts streaming).
+	// - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+	//   `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
 	// - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
 	//   contacts the file holds, and `filters`, the names of the parameters used, never their
 	//   values. The target is the workspace.
@@ -16166,6 +16218,52 @@ type ContactCreate struct {
 	// condition (`attribute_changed`). For a host backend that copies in users the product
 	// already had.
 	SkipTriggers *bool `json:"skip_triggers,omitempty"`
+}
+
+// ContactDataExport defines model for ContactDataExport.
+type ContactDataExport struct {
+	ContactId uuid.UUID `json:"contact_id"`
+	CreatedAt time.Time `json:"created_at"`
+
+	// CreatedBy The member who asked for it; absent for API keys and removed members.
+	CreatedBy *uuid.UUID `json:"created_by,omitempty"`
+
+	// DownloadUrl Where the ZIP is downloaded, on this server, when it is `done`.
+	DownloadUrl *string `json:"download_url,omitempty"`
+
+	// Error Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+	Error *ContactDataExportError `json:"error,omitempty"`
+
+	// ExpiresAt When the export and its file are deleted, seven days after it was asked for or finished.
+	ExpiresAt            time.Time  `json:"expires_at"`
+	FinishedAt           *time.Time `json:"finished_at,omitempty"`
+	Id                   uuid.UUID  `json:"id"`
+	IncludeAttachments   bool       `json:"include_attachments"`
+	IncludeInternalNotes bool       `json:"include_internal_notes"`
+
+	// SizeBytes The ZIP's size, when it is `done`.
+	SizeBytes *int64                  `json:"size_bytes,omitempty"`
+	Status    ContactDataExportStatus `json:"status"`
+}
+
+// ContactDataExportError Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+type ContactDataExportError string
+
+// ContactDataExportStatus defines model for ContactDataExport.Status.
+type ContactDataExportStatus string
+
+// ContactDataExportCreate defines model for ContactDataExportCreate.
+type ContactDataExportCreate struct {
+	// IncludeAttachments Add the files of the messages; without them the messages still name their files.
+	IncludeAttachments *bool `json:"include_attachments,omitempty"`
+
+	// IncludeInternalNotes Add `notes.json`, the team's notes on the contact and in their conversations.
+	IncludeInternalNotes *bool `json:"include_internal_notes,omitempty"`
+}
+
+// ContactDataExportList defines model for ContactDataExportList.
+type ContactDataExportList struct {
+	Items []ContactDataExport `json:"items"`
 }
 
 // ContactDelete defines model for ContactDelete.
@@ -29954,6 +30052,9 @@ type ConsentFormat string
 // ContactBlocked defines model for ContactBlocked.
 type ContactBlocked = bool
 
+// ContactDataExportId defines model for ContactDataExportId.
+type ContactDataExportId = uuid.UUID
+
 // ContactId defines model for ContactId.
 type ContactId = uuid.UUID
 
@@ -31695,6 +31796,42 @@ type ExportContactConsentParams struct {
 
 // ExportContactConsentParamsFormat defines parameters for ExportContactConsent.
 type ExportContactConsentParamsFormat string
+
+// ListContactDataExportsParams defines parameters for ListContactDataExports.
+type ListContactDataExportsParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// CreateContactDataExportParams defines parameters for CreateContactDataExport.
+type CreateContactDataExportParams struct {
+	// IdempotencyKey Makes a retried request return the first response; see "Idempotency".
+	IdempotencyKey *IdempotencyKey `json:"Idempotency-Key,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DeleteContactDataExportParams defines parameters for DeleteContactDataExport.
+type DeleteContactDataExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// GetContactDataExportParams defines parameters for GetContactDataExport.
+type GetContactDataExportParams struct {
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
+
+// DownloadContactDataExportParams defines parameters for DownloadContactDataExport.
+type DownloadContactDataExportParams struct {
+	// WorkspaceId The workspace to act on, for links that cannot send `Yuva-Workspace`.
+	WorkspaceId *uuid.UUID `form:"workspace_id,omitempty" json:"workspace_id,omitempty"`
+
+	// YuvaWorkspace The workspace to act on; see "Workspace selection".
+	YuvaWorkspace *WorkspaceHeader `json:"Yuva-Workspace,omitempty"`
+}
 
 // GetContactDeletionPreviewParams defines parameters for GetContactDeletionPreview.
 type GetContactDeletionPreviewParams struct {
@@ -35835,6 +35972,9 @@ type DismissContactDuplicateJSONRequestBody = ContactDuplicateDismissal
 
 // UpdateContactJSONRequestBody defines body for UpdateContact for application/json ContentType.
 type UpdateContactJSONRequestBody = ContactUpdate
+
+// CreateContactDataExportJSONRequestBody defines body for CreateContactDataExport for application/json ContentType.
+type CreateContactDataExportJSONRequestBody = ContactDataExportCreate
 
 // MergeContactJSONRequestBody defines body for MergeContact for application/json ContentType.
 type MergeContactJSONRequestBody = ContactMerge
@@ -41301,6 +41441,21 @@ type ServerInterface interface {
 	// ExportContactConsent Export a contact's consent records
 	// (GET /v1/contacts/{contactId}/consent)
 	ExportContactConsent(w http.ResponseWriter, r *http.Request, contactId ContactId, params ExportContactConsentParams)
+	// ListContactDataExports List a contact's data exports
+	// (GET /v1/contacts/{contactId}/data-exports)
+	ListContactDataExports(w http.ResponseWriter, r *http.Request, contactId ContactId, params ListContactDataExportsParams)
+	// CreateContactDataExport Export everything held about a contact
+	// (POST /v1/contacts/{contactId}/data-exports)
+	CreateContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, params CreateContactDataExportParams)
+	// DeleteContactDataExport Delete a contact's data export
+	// (DELETE /v1/contacts/{contactId}/data-exports/{exportId})
+	DeleteContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params DeleteContactDataExportParams)
+	// GetContactDataExport A contact's data export and its status
+	// (GET /v1/contacts/{contactId}/data-exports/{exportId})
+	GetContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params GetContactDataExportParams)
+	// DownloadContactDataExport Download a contact's data export
+	// (GET /v1/contacts/{contactId}/data-exports/{exportId}/download)
+	DownloadContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params DownloadContactDataExportParams)
 	// GetContactDeletionPreview What deleting a contact takes with it
 	// (GET /v1/contacts/{contactId}/deletion-preview)
 	GetContactDeletionPreview(w http.ResponseWriter, r *http.Request, contactId ContactId, params GetContactDeletionPreviewParams)
@@ -53948,6 +54103,315 @@ func (siw *ServerInterfaceWrapper) ExportContactConsent(w http.ResponseWriter, r
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.ExportContactConsent(w, r, contactId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ListContactDataExports operation middleware
+func (siw *ServerInterfaceWrapper) ListContactDataExports(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ListContactDataExportsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ListContactDataExports(w, r, contactId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateContactDataExport operation middleware
+func (siw *ServerInterfaceWrapper) CreateContactDataExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CreateContactDataExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Idempotency-Key" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Idempotency-Key")]; found {
+		var IdempotencyKey IdempotencyKey
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Idempotency-Key", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Idempotency-Key", valueList[0], &IdempotencyKey, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Idempotency-Key", Err: err})
+			return
+		}
+
+		params.IdempotencyKey = &IdempotencyKey
+
+	}
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateContactDataExport(w, r, contactId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteContactDataExport operation middleware
+func (siw *ServerInterfaceWrapper) DeleteContactDataExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ContactDataExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteContactDataExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteContactDataExport(w, r, contactId, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetContactDataExport operation middleware
+func (siw *ServerInterfaceWrapper) GetContactDataExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ContactDataExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetContactDataExportParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetContactDataExport(w, r, contactId, exportId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DownloadContactDataExport operation middleware
+func (siw *ServerInterfaceWrapper) DownloadContactDataExport(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "contactId" -------------
+	var contactId ContactId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "contactId", r.PathValue("contactId"), &contactId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "contactId", Err: err})
+		return
+	}
+
+	// ------------- Path parameter "exportId" -------------
+	var exportId ContactDataExportId
+
+	err = runtime.BindStyledParameterWithOptions("simple", "exportId", r.PathValue("exportId"), &exportId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "string", Format: "uuid", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "exportId", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DownloadContactDataExportParams
+
+	// ------------- Optional query parameter "workspace_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "workspace_id", r.URL.Query(), &params.WorkspaceId, runtime.BindQueryParameterOptions{Type: "string", Format: "uuid"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "workspace_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "workspace_id", Err: err})
+		}
+		return
+	}
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Yuva-Workspace" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Yuva-Workspace")]; found {
+		var YuvaWorkspace WorkspaceHeader
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Yuva-Workspace", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Yuva-Workspace", valueList[0], &YuvaWorkspace, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: "uuid"})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Yuva-Workspace", Err: err})
+			return
+		}
+
+		params.YuvaWorkspace = &YuvaWorkspace
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DownloadContactDataExport(w, r, contactId, exportId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -77903,6 +78367,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/summary", wrapper.GetContactSummary)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/timeline", wrapper.GetContactTimeline)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/participations", wrapper.ListContactParticipations)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/data-exports", wrapper.ListContactDataExports)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/v1/contacts/{contactId}/data-exports", wrapper.CreateContactDataExport)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/v1/contacts/{contactId}/data-exports/{exportId}", wrapper.DeleteContactDataExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/data-exports/{exportId}", wrapper.GetContactDataExport)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/data-exports/{exportId}/download", wrapper.DownloadContactDataExport)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/presence", wrapper.GetContactPresence)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/visits", wrapper.ListContactVisits)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/v1/contacts/{contactId}/subscriptions", wrapper.ListContactSubscriptions)
@@ -99374,6 +99843,413 @@ func (response ExportContactConsent404ApplicationProblemPlusJSONResponse) VisitE
 	}
 	w.Header().Set("Content-Type", "application/problem+json")
 	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDataExportsRequestObject struct {
+	ContactId ContactId `json:"contactId"`
+	Params    ListContactDataExportsParams
+}
+
+type ListContactDataExportsResponseObject interface {
+	VisitListContactDataExportsResponse(w http.ResponseWriter) error
+}
+
+type ListContactDataExports200JSONResponse ContactDataExportList
+
+func (response ListContactDataExports200JSONResponse) VisitListContactDataExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDataExports401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response ListContactDataExports401ApplicationProblemPlusJSONResponse) VisitListContactDataExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDataExports403ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactDataExports403ApplicationProblemPlusJSONResponse) VisitListContactDataExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ListContactDataExports404ApplicationProblemPlusJSONResponse Problem
+
+func (response ListContactDataExports404ApplicationProblemPlusJSONResponse) VisitListContactDataExportsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExportRequestObject struct {
+	ContactId ContactId `json:"contactId"`
+	Params    CreateContactDataExportParams
+	Body      *CreateContactDataExportJSONRequestBody
+}
+
+type CreateContactDataExportResponseObject interface {
+	VisitCreateContactDataExportResponse(w http.ResponseWriter) error
+}
+
+type CreateContactDataExport202JSONResponse ContactDataExport
+
+func (response CreateContactDataExport202JSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(202)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response CreateContactDataExport400ApplicationProblemPlusJSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactDataExport401ApplicationProblemPlusJSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactDataExport403ApplicationProblemPlusJSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactDataExport404ApplicationProblemPlusJSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateContactDataExport429ApplicationProblemPlusJSONResponse Problem
+
+func (response CreateContactDataExport429ApplicationProblemPlusJSONResponse) VisitCreateContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(429)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactDataExportRequestObject struct {
+	ContactId ContactId           `json:"contactId"`
+	ExportId  ContactDataExportId `json:"exportId"`
+	Params    DeleteContactDataExportParams
+}
+
+type DeleteContactDataExportResponseObject interface {
+	VisitDeleteContactDataExportResponse(w http.ResponseWriter) error
+}
+
+type DeleteContactDataExport204Response struct {
+}
+
+func (response DeleteContactDataExport204Response) VisitDeleteContactDataExportResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteContactDataExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DeleteContactDataExport401ApplicationProblemPlusJSONResponse) VisitDeleteContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactDataExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteContactDataExport403ApplicationProblemPlusJSONResponse) VisitDeleteContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteContactDataExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DeleteContactDataExport404ApplicationProblemPlusJSONResponse) VisitDeleteContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactDataExportRequestObject struct {
+	ContactId ContactId           `json:"contactId"`
+	ExportId  ContactDataExportId `json:"exportId"`
+	Params    GetContactDataExportParams
+}
+
+type GetContactDataExportResponseObject interface {
+	VisitGetContactDataExportResponse(w http.ResponseWriter) error
+}
+
+type GetContactDataExport200JSONResponse ContactDataExport
+
+func (response GetContactDataExport200JSONResponse) VisitGetContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactDataExport401ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response GetContactDataExport401ApplicationProblemPlusJSONResponse) VisitGetContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactDataExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactDataExport403ApplicationProblemPlusJSONResponse) VisitGetContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetContactDataExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response GetContactDataExport404ApplicationProblemPlusJSONResponse) VisitGetContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadContactDataExportRequestObject struct {
+	ContactId ContactId           `json:"contactId"`
+	ExportId  ContactDataExportId `json:"exportId"`
+	Params    DownloadContactDataExportParams
+}
+
+type DownloadContactDataExportResponseObject interface {
+	VisitDownloadContactDataExportResponse(w http.ResponseWriter) error
+}
+
+type DownloadContactDataExport200ResponseHeaders struct {
+	CacheControl       *string
+	ContentDisposition *string
+}
+
+type DownloadContactDataExport200ApplicationzipResponse struct {
+	Body          io.Reader
+	Headers       DownloadContactDataExport200ResponseHeaders
+	ContentLength int64
+}
+
+func (response DownloadContactDataExport200ApplicationzipResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "application/zip")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.CacheControl != nil {
+		w.Header().Set("Cache-Control", fmt.Sprint(*response.Headers.CacheControl))
+	}
+	if response.Headers.ContentDisposition != nil {
+		w.Header().Set("Content-Disposition", fmt.Sprint(*response.Headers.ContentDisposition))
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type DownloadContactDataExport400ApplicationProblemPlusJSONResponse struct {
+	ProblemApplicationProblemPlusJSONResponse
+}
+
+func (response DownloadContactDataExport400ApplicationProblemPlusJSONResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadContactDataExport401ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadContactDataExport401ApplicationProblemPlusJSONResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(401)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadContactDataExport403ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadContactDataExport403ApplicationProblemPlusJSONResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(403)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadContactDataExport404ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadContactDataExport404ApplicationProblemPlusJSONResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DownloadContactDataExport409ApplicationProblemPlusJSONResponse Problem
+
+func (response DownloadContactDataExport409ApplicationProblemPlusJSONResponse) VisitDownloadContactDataExportResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := json.NewEncoder(&buf).Encode(response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/problem+json")
+	w.WriteHeader(409)
 	_, err := buf.WriteTo(w)
 	return err
 }
@@ -131382,6 +132258,21 @@ type StrictServerInterface interface {
 	// ExportContactConsent Export a contact's consent records
 	// (GET /v1/contacts/{contactId}/consent)
 	ExportContactConsent(ctx context.Context, request ExportContactConsentRequestObject) (ExportContactConsentResponseObject, error)
+	// ListContactDataExports List a contact's data exports
+	// (GET /v1/contacts/{contactId}/data-exports)
+	ListContactDataExports(ctx context.Context, request ListContactDataExportsRequestObject) (ListContactDataExportsResponseObject, error)
+	// CreateContactDataExport Export everything held about a contact
+	// (POST /v1/contacts/{contactId}/data-exports)
+	CreateContactDataExport(ctx context.Context, request CreateContactDataExportRequestObject) (CreateContactDataExportResponseObject, error)
+	// DeleteContactDataExport Delete a contact's data export
+	// (DELETE /v1/contacts/{contactId}/data-exports/{exportId})
+	DeleteContactDataExport(ctx context.Context, request DeleteContactDataExportRequestObject) (DeleteContactDataExportResponseObject, error)
+	// GetContactDataExport A contact's data export and its status
+	// (GET /v1/contacts/{contactId}/data-exports/{exportId})
+	GetContactDataExport(ctx context.Context, request GetContactDataExportRequestObject) (GetContactDataExportResponseObject, error)
+	// DownloadContactDataExport Download a contact's data export
+	// (GET /v1/contacts/{contactId}/data-exports/{exportId}/download)
+	DownloadContactDataExport(ctx context.Context, request DownloadContactDataExportRequestObject) (DownloadContactDataExportResponseObject, error)
 	// GetContactDeletionPreview What deleting a contact takes with it
 	// (GET /v1/contacts/{contactId}/deletion-preview)
 	GetContactDeletionPreview(ctx context.Context, request GetContactDeletionPreviewRequestObject) (GetContactDeletionPreviewResponseObject, error)
@@ -138871,6 +139762,154 @@ func (sh *strictHandler) ExportContactConsent(w http.ResponseWriter, r *http.Req
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(ExportContactConsentResponseObject); ok {
 		if err := validResponse.VisitExportContactConsentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ListContactDataExports operation middleware
+func (sh *strictHandler) ListContactDataExports(w http.ResponseWriter, r *http.Request, contactId ContactId, params ListContactDataExportsParams) {
+	var request ListContactDataExportsRequestObject
+
+	request.ContactId = contactId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ListContactDataExports(ctx, request.(ListContactDataExportsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ListContactDataExports")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ListContactDataExportsResponseObject); ok {
+		if err := validResponse.VisitListContactDataExportsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateContactDataExport operation middleware
+func (sh *strictHandler) CreateContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, params CreateContactDataExportParams) {
+	var request CreateContactDataExportRequestObject
+
+	request.ContactId = contactId
+	request.Params = params
+
+	var body CreateContactDataExportJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.CreateContactDataExport(ctx, request.(CreateContactDataExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateContactDataExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateContactDataExportResponseObject); ok {
+		if err := validResponse.VisitCreateContactDataExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteContactDataExport operation middleware
+func (sh *strictHandler) DeleteContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params DeleteContactDataExportParams) {
+	var request DeleteContactDataExportRequestObject
+
+	request.ContactId = contactId
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DeleteContactDataExport(ctx, request.(DeleteContactDataExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteContactDataExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteContactDataExportResponseObject); ok {
+		if err := validResponse.VisitDeleteContactDataExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetContactDataExport operation middleware
+func (sh *strictHandler) GetContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params GetContactDataExportParams) {
+	var request GetContactDataExportRequestObject
+
+	request.ContactId = contactId
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetContactDataExport(ctx, request.(GetContactDataExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetContactDataExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetContactDataExportResponseObject); ok {
+		if err := validResponse.VisitGetContactDataExportResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DownloadContactDataExport operation middleware
+func (sh *strictHandler) DownloadContactDataExport(w http.ResponseWriter, r *http.Request, contactId ContactId, exportId ContactDataExportId, params DownloadContactDataExportParams) {
+	var request DownloadContactDataExportRequestObject
+
+	request.ContactId = contactId
+	request.ExportId = exportId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DownloadContactDataExport(ctx, request.(DownloadContactDataExportRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DownloadContactDataExport")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DownloadContactDataExportResponseObject); ok {
+		if err := validResponse.VisitDownloadContactDataExportResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

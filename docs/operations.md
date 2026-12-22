@@ -679,7 +679,9 @@ and `sso_domain.join_changed`, and an export as `audit_log.exported` with the nu
 
 A downloaded contact list is recorded as `contacts.exported` and a broadcast's recipients as
 `broadcast.recipients_exported`, each with `count` (the rows in the file) and `filters` (the names of the filters
-used, never their values), once the file is complete.
+used, never their values), once the file is complete. An archive of one person's data is recorded as
+`contact.data_export_created` when it is asked for (`include_internal_notes`) and as `contact.data_downloaded` on each
+download.
 
 Team changes are recorded as `team.created`, `team.deleted`, `team.member_added`, `team.member_removed`,
 `team.inbox_access_granted` and `team.inbox_access_revoked`.

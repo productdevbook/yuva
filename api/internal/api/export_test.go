@@ -47,6 +47,12 @@ func SetMaxIncidentLinks(n int) (restore func()) {
 	return func() { maxIncidentLinks = old }
 }
 
+func SetMaxContactDataExportBytes(n int64) (restore func()) {
+	old := maxContactDataExportBytes
+	maxContactDataExportBytes = n
+	return func() { maxContactDataExportBytes = old }
+}
+
 func SetStatusReplyBatchSize(n int) (restore func()) {
 	old := statusReplyBatchSize
 	statusReplyBatchSize = n

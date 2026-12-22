@@ -882,6 +882,22 @@ type Contact struct {
 	ClientInfoAt         *time.Time
 }
 
+type ContactDataExport struct {
+	ID                   uuid.UUID
+	WorkspaceID          uuid.UUID
+	ContactID            *uuid.UUID
+	IncludeInternalNotes bool
+	IncludeAttachments   bool
+	Status               string
+	SizeBytes            int64
+	StorageKey           string
+	Error                *string
+	CreatedBy            *uuid.UUID
+	CreatedAt            time.Time
+	FinishedAt           *time.Time
+	ExpiresAt            time.Time
+}
+
 type ContactDuplicateDismissal struct {
 	WorkspaceID uuid.UUID
 	ContactA    uuid.UUID

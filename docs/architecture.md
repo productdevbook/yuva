@@ -5721,7 +5721,8 @@ they belong to no channel. (#136, migration 00095)
   `channel.key_rotated`, `channel.forwarding_address_rotated`, `channel.dkim_key_created`,
   `channel.dkim_key_deleted`, `inbox.identity_secret_rotated`, `inbox.deleted`, `contact.deleted`,
   `contact.consent_exported` and `list.consent_exported` (written when the export starts streaming,
-  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `analytics_export.created`, `workspace.retention_changed`,
+  `started: true`), `contacts.exported` (target type `contacts`) and `broadcast.recipients_exported` (both written after the last row), `contact.data_export_created` (`include_internal_notes`) and
+  `contact.data_downloaded` (each download; both target type `contact`), `analytics_export.created`, `workspace.retention_changed`,
   `workspace.bots_may_send_changed` and `workspace.broadcasts_by_keys_changed` (`from`, `to`,
   written only when the value changes), `channel.address_verified` (`address`, `method`),
   `channel.address_proven` (actor `operator`) and `channel.address_lost` (actor `system`, `via`
@@ -5784,6 +5785,20 @@ they belong to no channel. (#136, migration 00095)
   `GET /v1/contacts/{id}/participations` lists the other contacts' conversations that hold one of
   the contact's addresses as a participant or in a stored recipient list; someone only copied gets
   a contact with their address first.
+- One person's data as an archive (#339): `POST /v1/contacts/{id}/data-exports` queues the job
+  `contact_data_export` (import queue, three unfinished per workspace), which writes a ZIP of JSON files
+  and attachments to `contact-exports/<workspace>/<id>.zip`, at most 2 GiB. Owners, admins and full keys
+  only, with `contacts:read` and `conversations:read`; not in MCP. Left out: other people's and members'
+  address fields, forwards, raw sources, drafts, tokens and conversations in personal mailboxes (counted in
+  `manifest.json`, since the mailbox belongs to its member); internal notes only when asked for. Text is
+  copied as written. Table `contact_data_exports`, kept 7 days, then the retention job deletes row and
+  file. Contact deletion, a merge (the source's), redacting a message and deleting a conversation for good
+  delete the exports of the conversation's contact and of everyone who wrote in it, in the same
+  transaction; workspace deletion deletes all. The row is the export's right to exist: a job that
+  finishes after its row went deletes the file it wrote, and a job starts reading only after the
+  redactions and deletions in progress commit (advisory lock per workspace, shared by those, exclusive
+  for the job's start). `contact_id` is set to null, not cascaded, when some other path deletes the
+  contact, so the retention job still finds the file.
 - Deleting contacts in bulk (#199): `POST /v1/contacts/delete` takes up to 100 `ids` and
   `confirm_count`, the number of different ids the person confirmed; another number answers `409
   count_changed` with `count`. Each contact is deleted as `DELETE /v1/contacts/{id}` does, in its

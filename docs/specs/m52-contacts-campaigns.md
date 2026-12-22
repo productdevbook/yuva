@@ -85,19 +85,19 @@ Tags: [New], [Change] (with the reason), [Exists].
 
 ## 4. Data export for one person
 
-- [New] `POST /v1/contacts/{id}/data-exports` `{include_internal_notes?: false, include_attachments?: true}` →
+- [Exists] `POST /v1/contacts/{id}/data-exports` `{include_internal_notes?: false, include_attachments?: true}` →
   `202 ContactDataExport`; `GET` the same path (newest first, not paged, at most 20);
   `GET .../{exportId}`; `GET .../{exportId}/download` (`application/zip`, workspace query parameter allowed, as
   analytics downloads); `DELETE .../{exportId}` → `204`.
-- [New] `ContactDataExport`: `id`, `contact_id`, `status` (`queued`, `running`, `done`, `failed`),
+- [Exists] `ContactDataExport`: `id`, `contact_id`, `status` (`queued`, `running`, `done`, `failed`),
   `include_internal_notes`, `include_attachments`, `size_bytes?`, `error?` (`too_large`, `internal`),
   `created_by?`, `created_at`, `finished_at?`, `expires_at`, `download_url?` (only `done`).
-- [New] Errors: `404 not_found` "no such contact" / "no such export"; `409 export_not_ready` "the export has not
+- [Exists] Errors: `404 not_found` "no such contact" / "no such export"; `409 export_not_ready` "the export has not
   finished"; `429 rate_limited` "this workspace already runs three exports; wait for one to finish" with
   `Retry-After: 30`. An expired or deleted export is `404`.
-- [New] Who: owners, admins and unlimited keys or grants, scopes `contacts:read` and `conversations:read`; agents
+- [Exists] Who: owners, admins and unlimited keys or grants, scopes `contacts:read` and `conversations:read`; agents
   `403 forbidden`. Not in MCP.
-- [New] ZIP: `manifest.json` (format version 1, created_at, what was left out and why, counts), `contact.json`
+- [Exists] ZIP: `manifest.json` (format version 1, created_at, what was left out and why, counts), `contact.json`
   (profile, addresses, external ids, attributes, tags, language, device info, blocked), `conversations/<id>.json`
   (subject, inbox, status, times, rating, feedback category and details, custom fields, messages with time,
   direction, author kind, text, HTML, attachment names, redaction mark), `attachments/<message id>/<name>`,
@@ -106,23 +106,32 @@ Tags: [New], [Change] (with the reason), [Exists].
   unsubscribed; triggered enrollments), `discussions.json` (their posts and votes), `visits.json` (identified
   Analytics visits), `devices.json` (platform and dates, never tokens or sessions' secrets), and with
   `include_internal_notes` `notes.json` (contact notes and conversation notes).
-- [New] Left out: other people's addresses and recipient lists (only this person's address is kept), members'
+- [Exists] Left out: other people's addresses and recipient lists (only this person's address is kept), members'
   e-mail addresses, raw e-mail sources, conversations in personal mailboxes (counted in the manifest; see
   decisions), redacted content (already gone). Spam and trashed conversations are included: they are held.
-- [New] Table `contact_data_exports` (`workspace_id`, `id`, `contact_id` FK cascade, flags, status, size,
+- [Exists] Table `contact_data_exports` (`workspace_id`, `id`, `contact_id` FK set null, flags, status, size,
   storage key, error, created_by, times, `expires_at`). Job `contact_data_export` (unique by args, 3 attempts,
   1 h timeout), file written to a temp file, capped at 2 GiB (`too_large`), stored under
   `contact-exports/<workspace>/<id>.zip`. Kept 7 days; the retention job deletes row and file. Deleting the
   contact, redacting one of their messages, deleting one of their conversations for good, merging it
   away (source) or deleting the workspace deletes its exports and files.
-- [New] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
+- [Exists] Audit: `contact.data_export_created` (details `include_internal_notes`), `contact.data_downloaded` on each
   download. No realtime event or webhook; the panel polls every 3 s while queued or running.
 - [New] Panel, person page action "Export data" (hidden from agents): dialog with the two checkboxes; states:
   none, preparing (spinner, "You can close this; the file stays for 7 days"), ready (Download, size, expiry
   date, Delete), failed (`too_large`: "The files are too large. Export without attachments.", with that button),
   `429` shown in the dialog.
-- [Change] architecture, "Contact deletion and export through the API": adds this archive. Reason: the text
-  promises export for access requests; only participations exist today.
+- [Exists] architecture, "Contact deletion and export through the API": adds this archive. Reason: the text
+  promises export for access requests.
+- As built (#339):
+  - `contact_id` is set to null instead of cascading: a cascade from a path that does not know of exports would
+    lose the storage key and leave the file. The retention job deletes rows without a contact.
+  - Redaction and deleting a conversation for good also delete the exports of everyone else who wrote in it, since
+    `participations.json` holds their messages. Moving to the trash deletes nothing.
+  - `contact.json` has no tags until section 5 is built (#344 adds them).
+  - Forwards to other people and drafts are left out too; the manifest counts the forwards. Message text is copied as
+    written, so an address quoted inside it stays.
+  - The job runs on the import queue, not the default one, so a long export does not hold up mail.
 
 ## 5. Tags on people
 

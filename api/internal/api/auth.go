@@ -329,7 +329,7 @@ var (
 	errForbidden             = problem(http.StatusForbidden, "forbidden", "your role does not allow this")
 )
 
-var workspaceQueryOperations = map[string]bool{"DownloadAttachment": true, "DownloadAnalyticsExport": true}
+var workspaceQueryOperations = map[string]bool{"DownloadAttachment": true, "DownloadAnalyticsExport": true, "DownloadContactDataExport": true}
 
 // workspaceFromQuery lets clients that cannot set headers (WebSocket, links) name the workspace
 // with ?workspace_id=.

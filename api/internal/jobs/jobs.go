@@ -112,7 +112,8 @@ const OutboundQueue = "outbound"
 // unreachable.
 const EmailQueue = "email"
 
-// ImportQueue holds the help center imports, which read another help desk for minutes.
+// ImportQueue holds the help center imports, which read another help desk for minutes, and the
+// exports of a contact's data, which copy every file of theirs.
 const ImportQueue = "imports"
 
 const (

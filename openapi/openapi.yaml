@@ -6120,6 +6120,187 @@ paths:
           $ref: "#/components/responses/Problem"
         "404":
           $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports:
+    get:
+      operationId: listContactDataExports
+      summary: List a contact's data exports
+      description: |
+        The exports of everything held about the contact that were asked for, newest first, at most
+        20, until each expires.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+      responses:
+        "200":
+          description: The exports.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExportList"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    post:
+      operationId: createContactDataExport
+      summary: Export everything held about a contact
+      description: |
+        For access requests (GDPR, KVKK). A background job writes one ZIP to the server's storage;
+        poll `getContactDataExport` until `status` is `done`, then download it with
+        `downloadContactDataExport`. Files are kept seven days (`expires_at`) and then deleted.
+
+        The ZIP holds JSON files: `manifest.json` (format version, counts, and what was left out and
+        why), `contact.json`, `conversations/<id>.json` with their messages, `participations.json` (what
+        the person wrote in other people's conversations), `subscriptions.json`, `consent.json`,
+        `suppressions.json`, `mailings.json`, `discussions.json`, `visits.json`, `devices.json` and, with
+        `include_internal_notes`, `notes.json`; and the files of messages under
+        `attachments/<message id>/`. Conversations in spam and in the trash are included.
+
+        Left out: other people's e-mail addresses and recipient lists, members' e-mail addresses,
+        raw e-mail sources, forwards to other people, drafts, push tokens, and conversations in
+        personal mailboxes, which the manifest counts. Text people wrote is exported as it is.
+
+        The export and its file are deleted at once when the contact is deleted or merged into
+        another, when a message in one of the conversations it covers is redacted, and when one of
+        those conversations is deleted for good. A ZIP larger than 2 GiB fails with `error`
+        `too_large`; ask again without attachments. A workspace runs at most three exports at a time
+        (`429 rate_limited`). Recorded in the audit log as `contact.data_export_created`. Not offered
+        through MCP.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactDataExportCreate"
+      responses:
+        "202":
+          description: The export, queued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExport"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "429":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports/{exportId}:
+    get:
+      operationId: getContactDataExport
+      summary: A contact's data export and its status
+      description: |
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+      responses:
+        "200":
+          description: The export.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactDataExport"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+    delete:
+      operationId: deleteContactDataExport
+      summary: Delete a contact's data export
+      description: |
+        Deletes the export and its file before it expires; one still running leaves no file.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+      responses:
+        "204":
+          description: Deleted.
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+  /v1/contacts/{contactId}/data-exports/{exportId}/download:
+    get:
+      operationId: downloadContactDataExport
+      summary: Download a contact's data export
+      description: |
+        The ZIP, always as a download (`Content-Disposition: attachment`). An export that is not
+        `done` answers `409 export_not_ready`; an expired or deleted one `404`. Links cannot carry
+        headers, so the workspace can also be named with the `workspace_id` query parameter instead
+        of `Yuva-Workspace`. Each download is recorded in the audit log as
+        `contact.data_downloaded`.
+
+        Owners, admins and API keys not limited to inboxes. Scopes: `contacts:read` and
+        `conversations:read`.
+      tags: [contacts]
+      parameters:
+        - $ref: "#/components/parameters/WorkspaceHeader"
+        - $ref: "#/components/parameters/ContactId"
+        - $ref: "#/components/parameters/ContactDataExportId"
+        - name: workspace_id
+          in: query
+          description: The workspace to act on, for links that cannot send `Yuva-Workspace`.
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: The ZIP file.
+          headers:
+            Content-Disposition:
+              description: An attachment named `contact-<contact id>-YYYY-MM-DD.zip`, the day in UTC.
+              schema:
+                type: string
+            Cache-Control:
+              description: "`no-store`."
+              schema:
+                type: string
+          content:
+            application/zip:
+              schema:
+                type: string
+                format: binary
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+        "404":
+          $ref: "#/components/responses/Problem"
+        "409":
+          $ref: "#/components/responses/Problem"
   /v1/contacts/{contactId}/presence:
     get:
       operationId: getContactPresence
@@ -24866,6 +25047,13 @@ components:
       schema:
         type: string
         format: uuid
+    ContactDataExportId:
+      name: exportId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     AnalyticsExportId:
       name: exportId
       in: path
@@ -25734,6 +25922,8 @@ components:
         - `contact.deleted`: none (no name or address is kept). `contact.merged`: `conversations`
           (how many moved); the target is the contact that remains. `contact.consent_exported`: `format`,
           `started` (the entry is written when the export starts streaming).
+        - `contact.data_export_created` (`POST /v1/contacts/{contactId}/data-exports`):
+          `include_internal_notes`. `contact.data_downloaded`: none; one entry for each download.
         - `contacts.exported` (`GET /v1/contacts/export`, written when it is complete): `count`, the
           contacts the file holds, and `filters`, the names of the parameters used, never their
           values. The target is the workspace.
@@ -25855,6 +26045,8 @@ components:
         - contact.deleted
         - contact.merged
         - contact.consent_exported
+        - contact.data_export_created
+        - contact.data_downloaded
         - contacts.exported
         - list.consent_exported
         - analytics_export.created
@@ -25909,7 +26101,7 @@ components:
         - broadcast.signoff_withdrawn
         - workspace.broadcasts_signoff_policy_changed
         - broadcast.recipients_exported
-      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactsExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
+      x-enum-varnames: [AuditMemberJoined, AuditMemberRoleChanged, AuditMemberRemoved, AuditMemberInboxAccessGranted, AuditMemberInboxAccessRevoked, AuditInviteCreated, AuditInviteDeleted, AuditInviteDeclined, AuditApiKeyCreated, AuditApiKeyRevoked, AuditOAuthGrantCreated, AuditOAuthGrantRevoked, AuditWebhookCreated, AuditWebhookUpdated, AuditWebhookDeleted, AuditWebhookSecretRotated, AuditChannelCredentialsChanged, AuditChannelMinimumVersionChanged, AuditChannelKeyRotated, AuditChannelForwardingAddressRotated, AuditChannelAddressVerified, AuditChannelAddressLost, AuditChannelAddressProven, AuditChannelDkimKeyCreated, AuditChannelDkimKeyDeleted, AuditInboxIdentitySecretRotated, AuditInboxCreated, AuditInboxDeleted, AuditInboxPurposeChanged, AuditMailboxDelegateGranted, AuditMailboxDelegateRevoked, AuditMailboxHandedOver, AuditMailboxDeletedOnLeave, AuditMailboxOrphaned, AuditConversationTrashed, AuditConversationRestored, AuditConversationDeleted, AuditConversationsDeleted, AuditConversationMerged, AuditTrashEmptied, AuditMessageRedacted, AuditContactDeleted, AuditContactMerged, AuditContactConsentExported, AuditContactDataExportCreated, AuditContactDataDownloaded, AuditContactsExported, AuditListConsentExported, AuditAnalyticsExportCreated, AuditWorkspaceRetentionChanged, AuditWorkspaceBotsMaySendChanged, AuditWorkspaceBroadcastsByKeysChanged, AuditWorkspaceFocusChanged, AuditWorkspaceBroadcastApprovalRequested, AuditWorkspaceBroadcastsApproved, AuditWorkspaceBroadcastsDenied, AuditWorkspaceBroadcastsSuspended, AuditWorkspaceBroadcastLimitChanged, AuditTeamCreated, AuditTeamDeleted, AuditTeamMemberAdded, AuditTeamMemberRemoved, AuditTeamInboxAccessGranted, AuditTeamInboxAccessRevoked, AuditWorkspaceSlackConnected, AuditWorkspaceSlackDisconnected, AuditMemberSlackLinked, AuditMemberSlackUnlinked, AuditSsoProviderCreated, AuditSsoProviderUpdated, AuditSsoProviderDeleted, AuditSsoSettingsChanged, AuditSsoSignedIn, AuditSsoSignInRefused, AuditSsoDomainAdded, AuditSsoDomainVerified, AuditSsoDomainDeleted, AuditSsoDomainLapsed, AuditSsoDomainJoinChanged, AuditIssueIntegrationConnected, AuditIssueIntegrationUpdated, AuditIssueIntegrationDisconnected, AuditIssueIntegrationSecretRotated, AuditAutomationRuleCreated, AuditAutomationRuleUpdated, AuditAutomationRuleDeleted, AuditMemberAddressAdded, AuditMemberAddressVerified, AuditMemberAddressRemoved, AuditEmailDesignUpdated, AuditBroadcastScheduled, AuditWorkspaceRenamed, AuditWorkspaceJoinRoleChanged, AuditAuditLogExported, AuditBroadcastSignoffRequested, AuditBroadcastSignoffApproved, AuditBroadcastSignoffChangesRequested, AuditBroadcastSignoffWithdrawn, AuditWorkspaceBroadcastsSignoffPolicyChanged, AuditBroadcastRecipientsExported]
     AuditTargetType:
       type: string
       description: "`conversations`, `contacts`, `trash` and `audit_log` name the workspace's conversations, its contacts, its trash and its audit log; their id is the workspace's."
@@ -47167,6 +47359,69 @@ components:
             $ref: "#/components/schemas/AnalyticsGoal"
         geoip:
           $ref: "#/components/schemas/AnalyticsGeoIP"
+    ContactDataExportCreate:
+      type: object
+      properties:
+        include_internal_notes:
+          type: boolean
+          default: false
+          description: Add `notes.json`, the team's notes on the contact and in their conversations.
+        include_attachments:
+          type: boolean
+          default: true
+          description: Add the files of the messages; without them the messages still name their files.
+    ContactDataExport:
+      type: object
+      required: [id, contact_id, status, include_internal_notes, include_attachments, created_at, expires_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        contact_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [queued, running, done, failed]
+          x-enum-varnames: [ContactDataExportQueued, ContactDataExportRunning, ContactDataExportDone, ContactDataExportFailed]
+        include_internal_notes:
+          type: boolean
+        include_attachments:
+          type: boolean
+        size_bytes:
+          type: integer
+          format: int64
+          description: The ZIP's size, when it is `done`.
+        error:
+          type: string
+          enum: [too_large, internal]
+          x-enum-varnames: [ContactDataExportTooLarge, ContactDataExportInternal]
+          description: Why a `failed` export failed. `too_large`, the ZIP would be larger than 2 GiB.
+        created_by:
+          type: string
+          format: uuid
+          description: The member who asked for it; absent for API keys and removed members.
+        created_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+          description: When the export and its file are deleted, seven days after it was asked for or finished.
+        download_url:
+          type: string
+          description: Where the ZIP is downloaded, on this server, when it is `done`.
+    ContactDataExportList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContactDataExport"
     AnalyticsExportKind:
       type: string
       enum: [view, daily, raw]

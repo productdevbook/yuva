@@ -1043,7 +1043,12 @@ func (s *Server) deleteContact(ctx context.Context, p principal, id uuid.UUID) e
 		if err != nil {
 			return err
 		}
-		if err := forgetConversations(ctx, q, p.workspaceID, convs); err != nil {
+		exports, err := forgetConversations(ctx, q, p.workspaceID, convs)
+		if err != nil {
+			return err
+		}
+		keys = append(keys, exports...)
+		if err := dropContactDataExports(ctx, q, events, p.workspaceID, id); err != nil {
 			return err
 		}
 		if err := forgetContact(ctx, q, p.workspaceID, id, false); err != nil {
@@ -1185,6 +1190,9 @@ func (s *Server) MergeContact(ctx context.Context, req oas.MergeContactRequestOb
 			return err
 		}
 		if err := mergeContactCopies(ctx, q, p.workspaceID, from, to); err != nil {
+			return err
+		}
+		if err := dropContactDataExports(ctx, q, events, p.workspaceID, from); err != nil {
 			return err
 		}
 		if err := q.MoveOutOfOfficeReplies(ctx, store.MoveOutOfOfficeRepliesParams{WorkspaceID: p.workspaceID, FromContact: from, ToContact: to}); err != nil {

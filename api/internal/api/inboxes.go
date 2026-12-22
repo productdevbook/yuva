@@ -779,9 +779,11 @@ func (s *Server) deleteInboxTx(ctx context.Context, q *store.Queries, events *ev
 	if err != nil {
 		return nil, err
 	}
-	if err := forgetConversations(ctx, q, p.workspaceID, convs); err != nil {
+	exports, err := forgetConversations(ctx, q, p.workspaceID, convs)
+	if err != nil {
 		return nil, err
 	}
+	keys = append(keys, exports...)
 	if err := s.scrubSlackInbox(ctx, q, events, p.workspaceID, in.ID); err != nil {
 		return nil, err
 	}

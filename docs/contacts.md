@@ -2,8 +2,8 @@
 
 A contact is a person who wrote to you, chatted, or was added by your app or a file. The panel's Contacts
 section lists them, and everything it does is open to the API under `/v1/contacts`. This guide covers finding
-contacts, duplicates and merging, a contact's timeline, saved contact views, and importing contacts from and
-exporting them to a CSV file. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
+contacts, duplicates and merging, a contact's timeline, saved contact views, importing contacts from and
+exporting them to a CSV file, and exporting everything held about one person. Customers' messages and notes are described in [Headless](headless.md); lists and consent in
 [Mailing lists](lists.md).
 
 ## 1. Find contacts
@@ -149,3 +149,44 @@ cannot read a later page, the connection is cut: check that the download finishe
 Owners, admins and keys not limited to inboxes may export (`contacts:read`); others get `403 forbidden`. Each
 finished export is in the [audit log](operations.md#audit-log) as `contacts.exported`, with the number of contacts and
 the names of the filters used, never their values. Assistants cannot export contacts through [MCP](mcp.md).
+
+## 8. Export one person's data
+
+When someone asks for a copy of what you hold about them, make an archive of it. The server writes a ZIP in the
+background:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"include_internal_notes": false, "include_attachments": true}' \
+  "https://yuva.example.com/v1/contacts/$CONTACT_ID/data-exports"
+```
+
+The answer is `202` with the export's `id` and `status`: `queued`, `running`, `done` or `failed`. Read
+`GET /v1/contacts/{contactId}/data-exports/{exportId}` until it is `done`, then download from `download_url`.
+`GET /v1/contacts/{contactId}/data-exports` lists the latest 20, and `DELETE` on one removes it with its file.
+
+| File | Holds |
+|---|---|
+| `manifest.json` | When it was made, the options, how many of each thing, and what was left out and why. |
+| `contact.json` | Name, addresses, external ids, attributes, language, device, whether blocked. |
+| `conversations/<id>.json` | One file for each conversation, spam and trash included: subject, inbox, status, times, rating, feedback, custom fields and messages. |
+| `attachments/<message id>/<name>` | The files of those messages, unless `include_attachments` is `false`. |
+| `participations.json` | Messages this person wrote in other people's conversations. |
+| `subscriptions.json`, `consent.json`, `suppressions.json` | Mailing lists, the consent record, and addresses that get no mail. |
+| `mailings.json` | Broadcasts and triggered e-mails: sent, clicked, replied, unsubscribed. |
+| `discussions.json`, `visits.json`, `devices.json` | Posts and votes, identified Analytics visits, and apps and chat sessions with their dates. |
+| `notes.json` | Contact notes and conversation notes. Only with `include_internal_notes`. |
+
+Not in the archive: the address fields of other people and of members, forwards to other people, raw e-mails, drafts,
+push and session tokens, and conversations in a member's personal mailbox; the manifest counts those conversations and
+forwards. Message text is copied as it was written, so an address or a name quoted inside a message stays: read the
+archive before you hand it over.
+
+An export is kept for 7 days, then deleted with its file. It goes earlier when the contact is deleted or merged into
+another, when one of their messages is redacted, or when one of their conversations is deleted for good; make a new
+one then. A workspace runs three at a time: a fourth gets `429 rate_limited` with `Retry-After`. Downloading before it is done
+is `409 export_not_ready`. An archive over 2 GiB fails with `error` `too_large`; export again without attachments.
+
+Owners, admins and keys not limited to inboxes may do this, with `contacts:read` and `conversations:read`; agents get
+`403 forbidden`. The [audit log](operations.md#audit-log) records `contact.data_export_created` and, for each download,
+`contact.data_downloaded`. Assistants cannot do it through [MCP](mcp.md).

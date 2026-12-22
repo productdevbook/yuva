@@ -3,7 +3,8 @@
 Ein Kontakt ist eine Person, die Ihnen geschrieben, gechattet hat oder von Ihrer App oder einer Datei hinzugefügt
 wurde. Der Bereich Kontakte im Panel listet sie, und alles, was er tut, steht der API unter `/v1/contacts` offen.
 Diese Anleitung behandelt das Finden von Kontakten, Duplikate und Zusammenführen, die Zeitleiste eines Kontakts,
-gespeicherte Kontaktansichten sowie den Import von Kontakten aus einer CSV-Datei und den Export als CSV. Kundennachrichten und Notizen
+gespeicherte Kontaktansichten, den Import von Kontakten aus einer CSV-Datei, den Export als CSV und den Export aller
+Daten einer Person. Kundennachrichten und Notizen
 stehen in [Headless](headless.md), Listen und Einwilligung in [Mailinglisten](lists.md).
 
 ## 1. Kontakte finden
@@ -156,3 +157,45 @@ Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen exportieren 
 `403 forbidden`. Jeder abgeschlossene Export steht im [Audit-Log](operations.md#audit-log) als `contacts.exported`, mit
 der Zahl der Kontakte und den Namen der benutzten Filter, nie mit deren Werten. Assistenten können Kontakte nicht über
 [MCP](mcp.md) exportieren.
+
+## 8. Die Daten einer Person exportieren
+
+Verlangt jemand eine Kopie dessen, was Sie über ihn speichern, erstellen Sie ein Archiv davon. Der Server schreibt im
+Hintergrund ein ZIP:
+
+```bash
+curl -X POST -H "Authorization: Bearer $YUVA_API_KEY" -H "Content-Type: application/json" \
+  -d '{"include_internal_notes": false, "include_attachments": true}' \
+  "https://yuva.example.com/v1/contacts/$CONTACT_ID/data-exports"
+```
+
+Die Antwort ist `202` mit `id` und `status` des Exports: `queued`, `running`, `done` oder `failed`. Lesen Sie
+`GET /v1/contacts/{contactId}/data-exports/{exportId}`, bis er `done` ist, und laden Sie ihn dann von `download_url`.
+`GET /v1/contacts/{contactId}/data-exports` listet die letzten 20; `DELETE` auf einen löscht ihn mit seiner Datei.
+
+| Datei | Inhalt |
+|---|---|
+| `manifest.json` | Wann es erstellt wurde, die Optionen, wie viel von allem, und was warum fehlt. |
+| `contact.json` | Name, Adressen, externe IDs, Attribute, Sprache, Gerät, ob blockiert. |
+| `conversations/<id>.json` | Eine Datei je Unterhaltung, Spam und Papierkorb eingeschlossen: Betreff, Posteingang, Status, Zeiten, Bewertung, Feedback, eigene Felder und Nachrichten. |
+| `attachments/<Nachrichten-ID>/<Name>` | Die Dateien dieser Nachrichten, außer bei `include_attachments` `false`. |
+| `participations.json` | Nachrichten, die diese Person in Unterhaltungen anderer geschrieben hat. |
+| `subscriptions.json`, `consent.json`, `suppressions.json` | Mailinglisten, der Einwilligungsnachweis und Adressen, die keine E-Mails bekommen. |
+| `mailings.json` | Broadcasts und ausgelöste E-Mails: gesendet, geklickt, beantwortet, abgemeldet. |
+| `discussions.json`, `visits.json`, `devices.json` | Beiträge und Stimmen, zugeordnete Analytics-Besuche, Apps und Chat-Sitzungen mit ihren Daten. |
+| `notes.json` | Kontaktnotizen und Unterhaltungsnotizen. Nur mit `include_internal_notes`. |
+
+Nicht im Archiv: die Adressfelder anderer Personen und der Mitglieder, Weiterleitungen an andere, rohe E-Mails, Entwürfe,
+Push- und Sitzungstoken sowie Unterhaltungen im persönlichen Postfach eines Mitglieds; das Manifest zählt diese
+Unterhaltungen und Weiterleitungen. Nachrichtentext wird so kopiert, wie er geschrieben wurde; eine darin zitierte Adresse
+oder ein Name bleibt also stehen: Lesen Sie das Archiv, bevor Sie es herausgeben.
+
+Ein Export bleibt 7 Tage und wird dann mit seiner Datei gelöscht. Er verschwindet früher, wenn der Kontakt gelöscht oder
+in einen anderen zusammengeführt wird, wenn der Inhalt einer seiner Nachrichten entfernt oder eine seiner Unterhaltungen
+endgültig gelöscht wird; erstellen Sie dann einen neuen. Ein Workspace führt drei zugleich aus: Der vierte erhält
+`429 rate_limited` mit `Retry-After`. Ein Download vor dem Ende ergibt `409 export_not_ready`. Ein Archiv über 2 GiB
+schlägt mit `error` `too_large` fehl; exportieren Sie dann ohne Anhänge.
+
+Owner, Admins und Schlüssel ohne Posteingangsbeschränkung dürfen das, mit `contacts:read` und `conversations:read`;
+Agenten erhalten `403 forbidden`. Das [Audit-Log](operations.md#audit-log) erfasst `contact.data_export_created` und für
+jeden Download `contact.data_downloaded`. Assistenten können es nicht über [MCP](mcp.md).

@@ -284,7 +284,11 @@ func (s *Server) PurgeWorkspace(ctx context.Context, workspaceID uuid.UUID, budg
 		if err != nil {
 			return err
 		}
-		keys := append(uploads, parts...)
+		exports, err := q.ListWorkspaceContactDataExportKeys(ctx, workspaceID)
+		if err != nil {
+			return err
+		}
+		keys := append(append(uploads, parts...), exports...)
 		w, err := q.GetWorkspace(ctx, workspaceID)
 		if err != nil {
 			return err
@@ -332,8 +336,9 @@ func (s *Server) deleteConversationBatch(ctx context.Context, workspaceID uuid.U
 			return err
 		}
 		n = len(ids)
+		var exports []string
 		if forget {
-			if err := forgetConversations(ctx, q, workspaceID, ids); err != nil {
+			if exports, err = forgetConversations(ctx, q, workspaceID, ids); err != nil {
 				return err
 			}
 		}
@@ -347,7 +352,7 @@ func (s *Server) deleteConversationBatch(ctx context.Context, workspaceID uuid.U
 		if err != nil {
 			return err
 		}
-		keys = append(keys, raw...)
+		keys = append(append(keys, raw...), exports...)
 		if _, err = q.DeleteConversations(ctx, store.DeleteConversationsParams{WorkspaceID: workspaceID, Ids: ids}); err != nil {
 			return err
 		}
@@ -365,7 +370,8 @@ func (s *Server) deleteMemberDrafts(ctx context.Context, tx pgx.Tx, q *store.Que
 	if err != nil || len(ids) == 0 {
 		return err
 	}
-	if err := forgetConversations(ctx, q, workspaceID, ids); err != nil {
+	exports, err := forgetConversations(ctx, q, workspaceID, ids)
+	if err != nil {
 		return err
 	}
 	keys, err := q.ListConversationsStorageKeys(ctx, store.ListConversationsStorageKeysParams{WorkspaceID: workspaceID, Ids: ids})
@@ -379,7 +385,7 @@ func (s *Server) deleteMemberDrafts(ctx context.Context, tx pgx.Tx, q *store.Que
 	if _, err := q.DeleteConversations(ctx, store.DeleteConversationsParams{WorkspaceID: workspaceID, Ids: ids}); err != nil {
 		return err
 	}
-	return s.deleteStoredTx(ctx, tx, workspaceID, append(keys, raw...))
+	return s.deleteStoredTx(ctx, tx, workspaceID, append(append(keys, raw...), exports...))
 }
 
 // forgetConversations deletes, before the conversations themselves, their stored events and
@@ -387,18 +393,22 @@ func (s *Server) deleteMemberDrafts(ctx context.Context, tx pgx.Tx, q *store.Que
 // again. The conversations are locked first, in id order and after the contact or inbox that owns
 // them: a write that adds to one holds it, so its events are committed before they are deleted
 // here, or it fails on the deleted conversation. Fan-out reads its event under a shared lock, so
-// the deliveries it writes are committed before the deliveries are deleted, or never written.
-func forgetConversations(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, ids []uuid.UUID) error {
+// the deliveries it writes are committed before the deliveries are deleted, or never written. The
+// contact data exports that hold them go too; their files are returned for the caller to delete.
+func forgetConversations(ctx context.Context, q *store.Queries, workspaceID uuid.UUID, ids []uuid.UUID) ([]string, error) {
 	if len(ids) == 0 {
-		return nil
+		return nil, nil
 	}
 	if _, err := q.LockConversationIDs(ctx, store.LockConversationIDsParams{WorkspaceID: workspaceID, Ids: ids}); err != nil {
-		return err
+		return nil, err
 	}
 	if err := q.DeleteConversationEvents(ctx, store.DeleteConversationEventsParams{WorkspaceID: workspaceID, ConversationIds: ids}); err != nil {
-		return err
+		return nil, err
 	}
-	return q.DeleteConversationDeliveries(ctx, store.DeleteConversationDeliveriesParams{WorkspaceID: workspaceID, ConversationIds: ids})
+	if err := q.DeleteConversationDeliveries(ctx, store.DeleteConversationDeliveriesParams{WorkspaceID: workspaceID, ConversationIds: ids}); err != nil {
+		return nil, err
+	}
+	return dropConversationDataExports(ctx, q, workspaceID, ids)
 }
 
 // forgetContact deletes the stored events and webhook deliveries about a contact: all of them
