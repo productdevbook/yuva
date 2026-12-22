@@ -159,6 +159,24 @@ func (q *Queries) ContactUnidentified(ctx context.Context, arg ContactUnidentifi
 	return column_1, err
 }
 
+const copyInboxMailOptOuts = `-- name: CopyInboxMailOptOuts :exec
+INSERT INTO inbox_mail_optouts (workspace_id, inbox_id, contact_id, source, created_at)
+SELECT o.workspace_id, o.inbox_id, $1, o.source, o.created_at FROM inbox_mail_optouts o
+WHERE o.workspace_id = $2 AND o.contact_id = $3
+ON CONFLICT (workspace_id, inbox_id, contact_id) DO NOTHING
+`
+
+type CopyInboxMailOptOutsParams struct {
+	ToContact   uuid.UUID
+	WorkspaceID uuid.UUID
+	FromContact uuid.UUID
+}
+
+func (q *Queries) CopyInboxMailOptOuts(ctx context.Context, arg CopyInboxMailOptOutsParams) error {
+	_, err := q.db.Exec(ctx, copyInboxMailOptOuts, arg.ToContact, arg.WorkspaceID, arg.FromContact)
+	return err
+}
+
 const countSubscriptions = `-- name: CountSubscriptions :many
 SELECT list_id,
        count(*) FILTER (WHERE state = 'subscribed')::bigint AS subscribed,
