@@ -126,6 +126,10 @@ msgstr "Afegir les paraules que fan servir els lectors a les paraules de cerca d
 msgid "Address"
 msgstr "Adreça"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Agent d’IA"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Crea un centre d’ajuda"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Un cop publicat, els clients el troben a la pàgina pública, al giny i a la teva aplicació."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Es pot dir als clients què hi diu, sense cap enllaç."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Es pot dir als clients què hi diu."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Els clients ja no veuran aquest article."
@@ -379,6 +391,10 @@ msgstr "Descripció"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Diferències"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "No l’utilitzis"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "S’eliminen totes les traduccions, les seves revisions i els seus compt
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Tothom"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "A tothom qui us escrigui se li pot dir què diu aquest article."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Només {0} dels lectors ho van trobar útil. Els lectors et van escriure
 msgid "Only for your team?"
 msgstr "Només per al teu equip?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Només els membres que poden publicar poden canviar això."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Només el llegeixen els companys que veuen aquesta safata. No es pot enviar a un client."
@@ -1003,6 +1027,14 @@ msgstr "Equip"
 msgid "Team only"
 msgstr "Només l’equip"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Digues-ho als clients"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "L’agent no coneix aquest article."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "L’esborrany és igual a la còpia publicada."
@@ -1088,6 +1120,14 @@ msgstr "Sense títol"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Actualitzat"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Utilitza’l"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Només s’utilitza en esborranys que un membre llegeix primer."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

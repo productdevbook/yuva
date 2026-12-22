@@ -126,6 +126,10 @@ msgstr "Myös lukijoiden käyttämien sanojen lisääminen artikkelin hakusanoih
 msgid "Address"
 msgstr "Osoite"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Tekoälyagentti"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Luo ohjekeskus"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Julkaisun jälkeen asiakkaat löytävät sen julkiselta sivulta, widgetistä ja sovelluksestasi."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Asiakkaille saa kertoa, mitä siinä sanotaan, ilman linkkiä."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Asiakkaille saa kertoa, mitä siinä sanotaan."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Asiakkaat eivät enää näe tätä artikkelia."
@@ -379,6 +391,10 @@ msgstr "Kuvaus"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Erot"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Älä käytä"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Kaikki käännökset, niiden versiot ja laskurit poistetaan."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Kaikki"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Kaikille teille kirjoittaville saa kertoa, mitä tässä artikkelissa sanotaan."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Vain {0} lukijoista piti sitä hyödyllisenä. Lukijat kirjoittivat sinu
 msgid "Only for your team?"
 msgstr "Vain tiimillesi?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Vain jäsenet, jotka saavat julkaista, voivat muuttaa tätä."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Sen lukevat vain tiimin jäsenet, jotka näkevät tämän postilaatikon. Sitä ei voi lähettää asiakkaalle."
@@ -1003,6 +1027,14 @@ msgstr "Tiimi"
 msgid "Team only"
 msgstr "Vain tiimi"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Kerro asiakkaille"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Agentti ei tunne tätä artikkelia."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Luonnos on sama kuin julkaistu kopio."
@@ -1088,6 +1120,14 @@ msgstr "Nimetön"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Päivitetty"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Käytä"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Käytetään vain luonnoksissa, jotka jäsen lukee ensin."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

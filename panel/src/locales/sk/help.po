@@ -126,6 +126,10 @@ msgstr "Pomáha aj pridať slová, ktoré čitatelia používajú, do vyhľadáv
 msgid "Address"
 msgstr "Adresa"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI agent"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Vytvoriť centrum pomoci"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Po zverejnení ho zákazníci nájdu na verejnej stránke, vo widgete a vo vašej aplikácii."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Zákazníkom sa smie povedať, čo v ňom stojí, bez odkazu naň."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Zákazníkom sa smie povedať, čo v ňom stojí."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Zákazníci už tento článok neuvidia."
@@ -379,6 +391,10 @@ msgstr "Popis"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Rozdiely"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Nepoužívať"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Všetky preklady, ich revízie a počítadlá sa odstránia."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Všetci"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Každému, kto vám napíše, sa smie povedať, čo stojí v tomto článku."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Len {0} čitateľov považovalo článok za užitočný. Čitatelia vám
 msgid "Only for your team?"
 msgstr "Iba pre váš tím?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Zmeniť to môžu len členovia, ktorí smú publikovať."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Čítajú ho iba kolegovia, ktorí vidia túto schránku. Zákazníkovi ho nemožno poslať."
@@ -1003,6 +1027,14 @@ msgstr "Tím"
 msgid "Team only"
 msgstr "Iba tím"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Hovoriť zákazníkom"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Agent tento článok nepozná."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Koncept je rovnaký ako zverejnená kópia."
@@ -1088,6 +1120,14 @@ msgstr "Bez názvu"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Aktualizované"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Používať"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Používa sa len v konceptoch, ktoré najprv číta člen."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

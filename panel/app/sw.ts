@@ -10,7 +10,7 @@ const PRECACHE = [
   "/index.html",
   PAYLOADS,
   "/manifest.webmanifest",
-  ...[...immutable, ...publicFiles].map(({ url }) => url).filter((url) => !url.startsWith("/emojibase/")),
+  ...[...immutable, ...publicFiles].map(({ url }) => url).filter((url) => !/^\/(?:emojibase|pdfjs)\//.test(url)),
 ]
 const NETWORK_ONLY = ["/v1/", "/client/v1/", "/ingress/", "/healthz", "/readyz", "/yuva.js", "/yuva-chat.js"]
 

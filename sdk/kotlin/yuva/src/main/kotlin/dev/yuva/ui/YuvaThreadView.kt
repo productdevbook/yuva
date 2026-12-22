@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -77,15 +78,19 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalUriHandler
@@ -100,6 +105,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import dev.yuva.AiChoice
 import dev.yuva.AttachSource
 import dev.yuva.OutboxDelivery
 import dev.yuva.R
@@ -114,7 +120,9 @@ import dev.yuva.withFeedbackProgress
 import dev.yuva.isFeedback
 import dev.yuva.YuvaException
 import dev.yuva.YuvaInbox
+import dev.yuva.YuvaInboxAi
 import dev.yuva.YuvaMessage
+import dev.yuva.YuvaMessageAuthor
 import dev.yuva.YuvaMessageCard
 import dev.yuva.YuvaOrder
 import dev.yuva.YuvaOutboxMessage
@@ -146,6 +154,7 @@ internal data class ThreadItem(
     val state: DeliveryState,
     val createdAt: Instant,
     val failure: Int? = null,
+    val askPerson: Boolean = false,
 ) {
     val mine: Boolean get() = message?.author?.type?.let { it == YuvaAuthorType.CONTACT } ?: true
 
@@ -165,6 +174,7 @@ internal data class ThreadItem(
             },
             message.createdAt,
             message.error?.let(::errorMessage),
+            message.askPerson,
         )
     }
 }
@@ -174,6 +184,7 @@ internal class ThreadState(
     conversationId: String?,
     private val scope: CoroutineScope,
     private var helpArticleId: String? = null,
+    private val chosen: MutableState<Pair<AiChoice, String>?> = mutableStateOf(null),
 ) {
     val email = EmailCapture(client, scope)
     var conversationId by mutableStateOf(conversationId)
@@ -181,7 +192,10 @@ internal class ThreadState(
     var conversation by mutableStateOf<YuvaConversation?>(null)
     var inbox by mutableStateOf<YuvaInbox?>(null)
     var memberReadAt by mutableStateOf<Instant?>(null)
-    var typingName by mutableStateOf<String?>(null)
+    var typingAuthor by mutableStateOf<YuvaMessageAuthor?>(null)
+    val aiChoice: AiChoice?
+        get() = chosen.value?.takeIf { it.second == client.outboxQueue.userKey }?.first
+    private var askingPerson by mutableStateOf(false)
     var connected by mutableStateOf(true)
     var loading by mutableStateOf(conversationId != null)
     var failed by mutableStateOf(false)
@@ -269,12 +283,13 @@ internal class ThreadState(
                     conversation = null
                     olderCursor = null
                     memberReadAt = null
-                    typingName = null
+                    typingAuthor = null
                     ratingChoice = null
                     items.clear()
                     removed = true
                 }
                 is YuvaEvent.ConversationUpdated -> if (event.conversationId == conversationId) {
+                    event.aiHandling?.let { conversation = conversation?.copy(aiHandling = it) }
                     conversation = runCatching { client.conversation(event.conversationId) }.getOrNull()
                         ?.withFeedbackProgress(event.feedbackProgress) ?: conversation
                 }
@@ -283,10 +298,10 @@ internal class ThreadState(
                 }
                 is YuvaEvent.Typing -> if (event.conversationId == conversationId) {
                     typingClear?.cancel()
-                    typingName = if (event.typing) event.author.name.orEmpty() else null
+                    typingAuthor = if (event.typing) event.author else null
                     if (event.typing) typingClear = scope.launch {
                         delay(8000)
-                        typingName = null
+                        typingAuthor = null
                     }
                 }
                 is YuvaEvent.Presence -> runCatching {
@@ -313,6 +328,7 @@ internal class ThreadState(
                 }
                 is YuvaEvent.OutboxChanged -> {
                     withdrawDraft()
+                    if (aiChoice == null) chosen.value = null
                     if (event.conversationId == conversationId) syncOutbox()
                 }
                 is YuvaEvent.ResyncRequired -> load(refresh = true)
@@ -325,7 +341,7 @@ internal class ThreadState(
         if (message.conversationId != conversationId) return
         upsert(message)
         if (message.author.type.isTeam) {
-            typingName = null
+            typingAuthor = null
             markRead()
         }
     }
@@ -336,6 +352,26 @@ internal class ThreadState(
             if (current.isFeedback) return false
             return current.status == YuvaConversationStatus.CLOSED && (current.canRate || current.rating != null)
         }
+
+    val aiIntro: YuvaInboxAi?
+        get() = inbox?.ai?.takeIf { it.now && conversationId == null && items.isEmpty() }
+
+    val canAskPerson: Boolean
+        get() = conversation?.aiHandling == true && !askingPerson && items.none { it.askPerson }
+
+    fun choose(choice: AiChoice) {
+        chosen.value = choice to client.outboxQueue.userKey
+    }
+
+    suspend fun askPerson(body: String): Exception? {
+        if (!canAskPerson) return null
+        askingPerson = true
+        return try {
+            enqueue(body, emptyList(), askPerson = true)
+        } finally {
+            askingPerson = false
+        }
+    }
 
     val emailState: EmailCardState?
         get() = email.state(items.any { it.mine && it.state != DeliveryState.FAILED }, inbox)
@@ -378,12 +414,22 @@ internal class ThreadState(
         val body = text.trim()
         if (body.isEmpty() && uploads.isEmpty()) return null
         stopTyping()
+        val choice = if (aiIntro?.askConsent == true) aiChoice else null
+        return enqueue(body, uploads, askPerson = choice == AiChoice.PERSON, aiConsent = choice == AiChoice.AGENT)
+    }
+
+    private suspend fun enqueue(
+        body: String,
+        uploads: List<YuvaUpload>,
+        askPerson: Boolean,
+        aiConsent: Boolean = false,
+    ): Exception? {
         val id = conversationId
         val follows = if (id == null) items.lastOrNull()?.id else null
         val article = if (id == null) helpArticleId else null
         val queued = try {
             withContext(NonCancellable + client.outboxQueue.serial) {
-                client.outboxQueue.enqueue(id, body, uploads, helpArticleId = article, follows = follows)
+                client.outboxQueue.enqueue(id, body, uploads, article, follows, askPerson, aiConsent)
             }
         } catch (error: CancellationException) {
             throw error
@@ -444,6 +490,7 @@ internal class ThreadState(
         val id = delivery.message.conversationId
         if (id == conversationId) return
         conversationId = id
+        chosen.value = null
         helpArticleId = null
         items.removeAll { it.message != null && it.message.conversationId != id }
         olderCursor = null
@@ -492,7 +539,12 @@ internal class ThreadState(
 
     private fun upsert(message: YuvaMessage) {
         val index = items.indexOfFirst { it.id == message.id || (message.clientId != null && it.id == message.clientId) }
-        if (index >= 0) items[index] = ThreadItem.of(message) else items.add(ThreadItem.of(message))
+        if (index < 0) {
+            items.add(ThreadItem.of(message))
+            return
+        }
+        if (items[index].askPerson) conversation = conversation?.copy(aiHandling = false)
+        items[index] = ThreadItem.of(message)
     }
 
     suspend fun markRead() {
@@ -595,11 +647,13 @@ private fun ThreadContent(
     YuvaUpdatePrompt(client)
     val scope = rememberCoroutineScope()
     val links = LocalUriHandler.current
-    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId) }
+    val chosen = rememberSaveable(client, conversationId) { mutableStateOf<Pair<AiChoice, String>?>(null) }
+    val state = remember(client, conversationId) { ThreadState(client, conversationId, scope, helpArticleId, chosen) }
     val context = LocalContext.current
     val uploads = remember { mutableStateListOf<YuvaUpload>() }
     val listState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
+    val writing = remember { FocusRequester() }
     var viewing by remember { mutableStateOf<String?>(null) }
     var unseen by remember { mutableStateOf(false) }
     val awayFromBottom by remember {
@@ -634,7 +688,14 @@ private fun ThreadContent(
     val lastItem = state.items.lastOrNull()
     var settled by remember(state) { mutableStateOf(false) }
     var reached by remember(state) { mutableStateOf<String?>(null) }
-    LaunchedEffect(lastItem?.id, state.typingName, state.showsRating, state.feedbackState, state.emailState) {
+    LaunchedEffect(
+        lastItem?.id,
+        state.typingAuthor,
+        state.showsRating,
+        state.feedbackState,
+        state.emailState,
+        state.aiIntro != null,
+    ) {
         val info = listState.layoutInfo
         val count = info.totalItemsCount
         if (count == 0) return@LaunchedEffect
@@ -750,6 +811,14 @@ private fun ThreadContent(
                     if (state.items.isEmpty() && !state.loading && !state.failed) {
                         item(key = "greeting") { Greeting(state.inbox) }
                     }
+                    state.aiIntro?.let { ai ->
+                        item(key = "ai") {
+                            AiIntro(ai, state.aiChoice) {
+                                state.choose(it)
+                                writing.requestFocus()
+                            }
+                        }
+                    }
                     val lastMine = state.items.lastOrNull { it.mine }?.id
                     val seen = state.seenMessageId
                     val rows = threadRows(state.items)
@@ -820,8 +889,9 @@ private fun ThreadContent(
                     state.emailState?.let { emailState ->
                         item(key = "email") { EmailCard(state.email, emailState) }
                     }
-                    state.typingName?.let { name ->
+                    state.typingAuthor?.let { author ->
                         item(key = "typing") {
+                            val name = spokenName(author)
                             val label = if (name.isEmpty()) stringResource(R.string.yuva_thread_typing_someone)
                             else stringResource(R.string.yuva_thread_typing, name)
                             Row(
@@ -831,13 +901,14 @@ private fun ThreadContent(
                                     .animateItem(fadeInSpec = spring(stiffness = Spring.StiffnessMediumLow)),
                                 verticalAlignment = Alignment.Bottom,
                             ) {
-                                Avatar(name.take(1).uppercase(), ThreadAvatar)
+                                Avatar(author.name.orEmpty().take(1).uppercase(), ThreadAvatar)
                                 Spacer(Modifier.size(8.dp))
                                 Box(
                                     Modifier.clip(RoundedCornerShape(BubbleRadius))
                                         .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                                         .padding(horizontal = 18.dp, vertical = 16.dp),
                                 ) { TypingDots(MaterialTheme.colorScheme.onSurfaceVariant) }
+                                if (author.ai) AiLabel(Modifier.padding(start = 8.dp, bottom = 12.dp).clearAndSetSemantics {})
                             }
                         }
                     }
@@ -887,6 +958,7 @@ private fun ThreadContent(
                 text = state.text,
                 uploads = uploads,
                 sources = AttachSource.offered(limits),
+                focus = writing,
                 onText = {
                     state.text = it
                     state.typing(it)
@@ -910,6 +982,17 @@ private fun ThreadContent(
                     }
                 },
             )
+            AnimatedVisibility(state.canAskPerson, Modifier.align(Alignment.CenterHorizontally)) {
+                val message = stringResource(R.string.yuva_ai_person_message)
+                TextButton(
+                    onClick = {
+                        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+                            attachNotice = state.askPerson(message)?.let { attachMessage(context, it) }
+                        }
+                    },
+                    modifier = Modifier.padding(bottom = 4.dp).testTag("yuva.thread.askPerson"),
+                ) { Text(stringResource(R.string.yuva_ai_person), textAlign = TextAlign.Center) }
+            }
         }
     }
 }
@@ -919,6 +1002,7 @@ private fun Composer(
     text: String,
     uploads: MutableList<YuvaUpload>,
     sources: List<AttachSource>,
+    focus: FocusRequester,
     onText: (String) -> Unit,
     onAttach: (AttachSource) -> Unit,
     onSend: () -> Unit,
@@ -985,7 +1069,7 @@ private fun Composer(
                             disabledIndicatorColor = Color.Transparent,
                             errorIndicatorColor = Color.Transparent,
                         ),
-                        modifier = Modifier.weight(1f).testTag("yuva.thread.input"),
+                        modifier = Modifier.weight(1f).focusRequester(focus).testTag("yuva.thread.input"),
                     )
                     val scale by animateFloatAsState(
                         if (canSend) 1f else 0.6f,
@@ -1128,7 +1212,7 @@ private const val GROUP_GAP_MS = 5 * 60 * 1000L
 private fun senderKey(item: ThreadItem): String {
     if (item.mine) return "me"
     val author = item.message?.author ?: return ""
-    return author.type.wire + ":" + author.name.orEmpty()
+    return author.type.wire + (if (author.ai) ":ai:" else ":") + author.name.orEmpty()
 }
 
 private fun joined(a: ThreadItem, b: ThreadItem): Boolean =
@@ -1191,15 +1275,7 @@ private fun MessageRow(
             horizontalAlignment = if (mine) Alignment.End else Alignment.Start,
             modifier = Modifier.widthIn(max = 300.dp),
         ) {
-            val authorName = author?.name
-            if (first && !mine && !authorName.isNullOrEmpty()) {
-                Text(
-                    authorName,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(start = 12.dp, bottom = 4.dp),
-                )
-            }
+            if (first && !mine && author != null) AuthorLine(author)
             val message = item.message
             val shape = bubbleShape(mine, first, last)
             if (message?.redacted == true) {

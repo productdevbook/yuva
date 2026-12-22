@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">اسأل وكيل الذكاء الاصطناعي</string>
+    <string name="yuva_ai_label">ذكاء اصطناعي</string>
+    <string name="yuva_ai_line">يجيب وكيل ذكاء اصطناعي أولاً.</string>
+    <string name="yuva_ai_person">التحدث إلى شخص</string>
+    <string name="yuva_ai_person_message">أود التحدث إلى شخص.</string>
+    <string name="yuva_ai_privacy">سياسة الخصوصية</string>
     <string name="yuva_connection_connecting">جارٍ الاتصال…</string>
     <string name="yuva_conversations_empty">لا توجد محادثات بعد</string>
     <string name="yuva_conversations_empty_hint">أرسل لنا رسالة وسنرد عليك.</string>

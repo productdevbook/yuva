@@ -126,6 +126,10 @@ msgstr "വായനക്കാർ ഉപയോഗിക്കുന്ന വ�
 msgid "Address"
 msgstr "വിലാസം"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "AI ഏജന്റ്"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "സഹായ കേന്ദ്രം സൃഷ്ടിക്കുക"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "പ്രസിദ്ധീകരിച്ച ശേഷം ഉപഭോക്താക്കൾ ഇത് പൊതു പേജിലും വിജറ്റിലും നിങ്ങളുടെ ആപ്പിലും കണ്ടെത്തും."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "അതിൽ പറയുന്നത് ഉപഭോക്താക്കളോട് പറയാം, ലിങ്ക് ഇല്ലാതെ."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "അതിൽ പറയുന്നത് ഉപഭോക്താക്കളോട് പറയാം."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "ഉപഭോക്താക്കൾക്ക് ഇനി ഈ ലേഖനം കാണാനാകില്ല."
@@ -379,6 +391,10 @@ msgstr "വിവരണം"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "വ്യത്യാസങ്ങൾ"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "ഉപയോഗിക്കരുത്"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "എല്ലാ വിവർത്തനങ്ങളും അവയു�
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "എല്ലാവരും"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "നിങ്ങൾക്ക് എഴുതുന്ന ആരോടും ഈ ലേഖനത്തിൽ പറയുന്നത് പറഞ്ഞേക്കാം."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "വായനക്കാരിൽ {0} പേർ മാത്രമാണ
 msgid "Only for your team?"
 msgstr "നിങ്ങളുടെ ടീമിന് മാത്രമോ?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "പ്രസിദ്ധീകരിക്കാൻ കഴിയുന്ന അംഗങ്ങൾക്ക് മാത്രമേ ഇത് മാറ്റാനാകൂ."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "ഈ ഇൻബോക്സ് കാണുന്ന ടീമംഗങ്ങൾ മാത്രമേ ഇത് വായിക്കൂ. ഇത് ഉപഭോക്താവിന് അയയ്ക്കാനാകില്ല."
@@ -1003,6 +1027,14 @@ msgstr "ടീം"
 msgid "Team only"
 msgstr "ടീം മാത്രം"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "ഉപഭോക്താക്കളോട് പറയുക"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "ഏജന്റിന് ഈ ലേഖനം അറിയില്ല."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "ഡ്രാഫ്റ്റ് പ്രസിദ്ധീകരിച്ച പകർപ്പിന് സമാനമാണ്."
@@ -1088,6 +1120,14 @@ msgstr "പേരില്ലാത്തത്"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "അപ്ഡേറ്റ് ചെയ്തു"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "ഉപയോഗിക്കുക"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "ഒരു അംഗം ആദ്യം വായിക്കുന്ന ഡ്രാഫ്റ്റുകളിൽ മാത്രം ഉപയോഗിക്കുന്നു."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

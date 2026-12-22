@@ -3,7 +3,6 @@ package api
 import (
 	"context"
 	"net/http"
-	"slices"
 	"time"
 	"uuid"
 
@@ -202,7 +201,7 @@ var mcpAITools = []mcpTool{
 			out := mcpAIPassages{Items: []mcpAIPassage{}}
 			for _, r := range res.(oas.SearchAiKnowledge200JSONResponse).Items {
 				out.Items = append(out.Items, mcpAIPassage{
-					ArticleID: r.ArticleId, DocumentID: r.DocumentId, Title: r.Title, Headings: slices.Concat([]string{}, r.Headings), Text: r.Text,
+					ArticleID: r.ArticleId, DocumentID: r.DocumentId, Title: r.Title, Headings: append([]string{}, r.Headings...), Text: r.Text,
 					Locale: r.Locale, Audience: string(r.Audience),
 				})
 			}

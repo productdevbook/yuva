@@ -6,13 +6,21 @@ import "./browser.ts"
 const {
   afterSave,
   agentChanges,
+  canRetry,
   changedDocument,
   changedFields,
   changedSince,
   keepMine,
+  keepsPages,
+  mayConfirm,
   NO_EDIT,
   openText,
+  readingCost,
   textUpdate,
+  titleOf,
+  toldOf,
+  toldOfArticle,
+  uploadFields,
 } = await import("@/features/settings/ai/changes")
 const { ApiError } = await import("@/lib/api")
 
@@ -87,4 +95,54 @@ test("what is typed while a save runs stays as an unsaved change", () => {
   assert.deepEqual(afterSave(base, sent, sent, saved).draft, {})
   assert.deepEqual(afterSave(base, sent, NO_EDIT, saved).draft, { body: "Five days." })
   assert.deepEqual(changedSince({ mode: "off", closed_mode: "off" }, { mode: "drafts" }, { mode: "drafts" }), {})
+})
+
+test("the list says who may be told of an article and of a PDF nobody checked", () => {
+  assert.equal(toldOfArticle({ visibility: "public", ai_use: "default" }), "customers")
+  assert.equal(toldOfArticle({ visibility: "internal", ai_use: "default" }), "team")
+  assert.equal(toldOfArticle({ visibility: "internal", ai_use: "answers" }), "customers")
+  assert.equal(toldOfArticle({ visibility: "public", ai_use: "never" }), "never")
+  const pdf = { kind: "pdf", audience: "customers", state: "to_review" }
+  assert.equal(toldOf(pdf as never), "checked")
+  assert.equal(toldOf({ ...pdf, reviewed_at: "2026-12-22T10:00:00Z" } as never), "customers")
+  assert.equal(toldOf({ ...pdf, audience: "team" } as never), "team")
+  assert.equal(toldOf({ ...pdf, kind: "docx" } as never), "customers")
+})
+
+test("a PDF asks for its cost, and only then", () => {
+  const asked = { code: "confirm_cost_mismatch", pages: 12, estimated_cost_usd: 0.024 } as never
+  assert.deepEqual(readingCost(new ApiError(409, asked)), { pages: 12, usd: 0.024 })
+  assert.equal(readingCost(new ApiError(409, { code: "ai_paused" })), undefined)
+  assert.equal(readingCost(undefined), undefined)
+})
+
+test("a stopped reading can go on, one with too much text cannot", () => {
+  const failed = (error: string) => ({ kind: "pdf", state: "failed", error }) as never
+  assert.equal(canRetry(failed("cost_limit")), true)
+  assert.equal(canRetry(failed("too_long")), false)
+  assert.equal(canRetry({ kind: "pdf", state: "reading" } as never), false)
+  assert.equal(keepsPages(failed("cost_limit")), true)
+  assert.equal(keepsPages(failed("no_text")), false)
+})
+
+test("a file's name becomes its title", () => {
+  assert.equal(titleOf("Price_list  2026.v2.pdf"), "Price list 2026.v2")
+  assert.equal(titleOf("README"), "README")
+})
+
+test("only the version of the text that was on screen can be confirmed", () => {
+  const pdf = { kind: "pdf", audience: "customers", state: "to_review", version: "2" }
+  assert.equal(mayConfirm(pdf as never, "2"), true)
+  assert.equal(mayConfirm(pdf as never, "1"), false)
+  assert.equal(mayConfirm({ ...pdf, version: undefined } as never, undefined), false)
+  assert.equal(mayConfirm({ ...pdf, reviewed_at: "2026-12-22T10:00:00Z" } as never, "2"), false)
+})
+
+test("a replacing file carries the version that was on screen, a new one its title and audience", () => {
+  const added = { title: "Prices", audience: "team", locale: "" } as const
+  assert.deepEqual(uploadFields({ version: "7" } as never, added, 0.02), {
+    base_version: "7",
+    confirm_cost_usd: "0.02",
+  })
+  assert.deepEqual(uploadFields(undefined, added), { title: "Prices", audience: "team" })
 })

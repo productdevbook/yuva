@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Запитати ШІ-агента</string>
+    <string name="yuva_ai_label">ШІ</string>
+    <string name="yuva_ai_line">Спочатку відповідає ШІ-агент.</string>
+    <string name="yuva_ai_person">Поговорити з людиною</string>
+    <string name="yuva_ai_person_message">Я хочу поговорити з людиною.</string>
+    <string name="yuva_ai_privacy">Політика конфіденційності</string>
     <string name="yuva_connection_connecting">Підключення…</string>
     <string name="yuva_conversations_empty">Ще немає розмов</string>
     <string name="yuva_conversations_empty_hint">Напишіть нам, і ми відповімо.</string>

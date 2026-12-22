@@ -2559,6 +2559,10 @@ msgstr "Pesan ditambahkan"
 msgid "A message was removed from a thread"
 msgstr "Sebuah pesan dihapus dari percakapan"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Model bisa salah membaca harga, tanggal, atau nomor telepon. Sampai seseorang memeriksa teksnya, teks itu hanya dipakai dalam draf."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Monitor mengetahui masalah sebelum pelanggan Anda dan mengubah halaman untuk Anda."
@@ -2630,6 +2634,10 @@ msgstr "Bagian dari produk Anda yang diandalkan pelanggan."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "passkey"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF dapat memiliki paling banyak 100 halaman."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3242,6 +3250,12 @@ msgstr "Tambah domain"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Tambah endpoint"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Tambah file"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4104,8 +4118,8 @@ msgid "An inbox can have at most {most} saved questions. Delete one first."
 msgstr "Satu kotak masuk dapat memiliki paling banyak {most} pertanyaan tersimpan. Hapus satu dulu."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Satu kotak masuk dapat memiliki paling banyak {most} teks."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Satu kotak masuk dapat memiliki paling banyak {most} teks dan file."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5265,7 +5279,7 @@ msgstr "Sebelum Anda menghubungkan"
 msgid "Before you send"
 msgstr "Sebelum mengirim"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Sedang dibaca"
 
@@ -6099,6 +6113,11 @@ msgstr "Periksa pemasangan"
 msgid "Check the records"
 msgstr "Periksa rekaman"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Periksa teks"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Periksa apa yang ditulis dan diubahnya di percakapan ini. Tidak ada yang dikirim sampai Anda mengirim."
@@ -6120,6 +6139,7 @@ msgid "Checkboxes always show."
 msgstr "Kotak centang selalu ditampilkan."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Diperiksa"
 
@@ -6341,7 +6361,7 @@ msgstr "Jam berubah pada {date}; jam tetap {start}–{end} waktu setempat."
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6673,6 +6693,8 @@ msgstr "Hubungkan Claude atau OpenAI"
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -7059,7 +7081,10 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Penyalinan dilanjutkan dari tempat berhenti setelah terhubung lagi."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/Questions.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Biaya"
@@ -7370,6 +7395,7 @@ msgstr "Pelanggan"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Pelanggan"
@@ -7386,7 +7412,7 @@ msgstr "Pelanggan belum dapat melihat ini."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Pelanggan menerima apa yang mereka tulis, tanpa ditinjau siapa pun lebih dulu."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Boleh diberitahukan ke pelanggan"
 
@@ -7422,6 +7448,10 @@ msgstr "Pelanggan yang bahasanya tidak tercantum membaca teks di atas."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Pelanggan menulis lewat chat, aplikasi, atau email; penilaian, penugasan, dan SLA berjalan di sini."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Pelanggan, setelah diperiksa"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8355,6 +8385,7 @@ msgid "Down since {since}"
 msgstr "Mati sejak {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Unduh"
@@ -8945,6 +8976,7 @@ msgstr "Masukkan nama."
 msgid "Enter a size in MB, such as 10."
 msgstr "Masukkan ukuran dalam MB, misalnya 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Masukkan judul minimal 3 karakter."
@@ -9347,6 +9379,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9466,6 +9499,10 @@ msgstr "Angka per milis"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "File"
 
@@ -10201,6 +10238,10 @@ msgstr "Terkirim ke {people} orang."
 #: src/features/settings/slack/SlackPage.tsx
 msgid "Goes to the customer"
 msgstr "Dikirim ke pelanggan"
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Going on could cost more than was confirmed."
+msgstr "Melanjutkan bisa menghabiskan biaya lebih dari yang dikonfirmasi."
 
 #: src/features/reports/ratings/Comments.tsx
 #: src/features/reports/ratings/RatingsTable.tsx
@@ -11792,7 +11833,7 @@ msgid "Keep everything"
 msgstr "Simpan semuanya"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Pertahankan milik saya"
 
@@ -11981,7 +12022,9 @@ msgstr "Label mengelompokkan percakapan menurut topik; aturan, waktu balasan, da
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12666,7 +12709,7 @@ msgstr "Terlama:"
 msgid "Look"
 msgstr "Tampilan"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Lihat versi mereka"
 
@@ -15314,6 +15357,10 @@ msgstr "Belum sampai setelah semenit? Periksa folder spam atau sampah, atau kiri
 msgid "Not tracked"
 msgstr "Tidak dipantau"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Tidak dipakai"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15695,6 +15742,10 @@ msgstr "Nomor {place} dalam daftar aturan · diubah {when}"
 msgid "Numbered list"
 msgstr "Daftar bernomor"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Angka, tanggal, dan alamat ditandai. Bandingkan dengan aslinya."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15940,6 +15991,10 @@ msgstr "Satu email setiap {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Salah satunya ada di Sampah atau spam, adalah e-mail baru yang belum terkirim, atau berjenis lain. Masukan hanya dapat digabungkan dengan masukan."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Satu halaman berisi lebih banyak teks daripada yang bisa dibaca sekaligus."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16671,6 +16726,7 @@ msgid "Origin"
 msgstr "Asal"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Asli"
@@ -16861,6 +16917,14 @@ msgstr "Paket untuk React, Next.js, dan Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Halaman"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Halaman {number}"
+
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number} could not be shown."
+msgstr "Halaman {number} tidak dapat ditampilkan."
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Halaman tempat mereka setuju (opsional)"
@@ -16870,13 +16934,23 @@ msgstr "Halaman tempat mereka setuju (opsional)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Halaman"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Pages left to read"
+msgstr "Halaman yang belum dibaca"
+
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Halaman yang menyematkan kunci lama tidak dapat lagi memulai obrolan sampai Anda memperbarui cuplikan. Pengunjung yang sedang mengobrol tetap memiliki sesinya."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Halaman yang sudah dibaca disimpan dan tidak dibayar lagi."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -17068,6 +17142,10 @@ msgstr "Dijeda sampai {when}. Umpan Anda tetap terisi; tidak ada yang dikirim le
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Dijeda. Tidak ada yang dibaca dari {from} sampai Anda melanjutkan."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, teks, atau HTML, hingga {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17467,6 +17545,7 @@ msgid "Pick the file to import."
 msgstr "Pilih file yang akan diimpor."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Pilih file, atau letakkan di sini"
 
@@ -18248,6 +18327,10 @@ msgstr "Baca percakapan, pesan, label, dan balasan siap pakai"
 msgid "Read help centers, collections and articles"
 msgstr "Baca pusat bantuan, koleksi, dan artikel"
 
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read it for up to {most}"
+msgstr "Baca dengan biaya hingga {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Baca milis, pelanggan, dan catatan persetujuan"
@@ -18297,6 +18380,10 @@ msgstr "Baca panduan"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Baca ruang kerja, anggota, kotak masuk, dan saluran"
+
+#: src/features/settings/ai/CostForm.tsx
+msgid "Read this PDF?"
+msgstr "Baca PDF ini?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18353,7 +18440,7 @@ msgstr "Dibaca, 30 hari"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Siap"
 
@@ -18911,6 +18998,11 @@ msgstr "Dibuka kembali"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Ganti"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Ganti file"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21688,6 +21780,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Situs yang memuat jendela chat dalam 90 hari terakhir, yang terbaru dulu. Diperbarui langsung."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Ukuran"
@@ -21904,6 +21997,10 @@ msgstr "Beberapa tautan memakai http: bukan https:."
 msgid "Some of the values are not valid."
 msgstr "Beberapa nilai tidak valid."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Beberapa halaman tidak dapat dibaca."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Beberapa bagian file tidak tiba. Pilih file yang sama lagi untuk mengirimnya."
@@ -21923,6 +22020,11 @@ msgstr "Seseorang sudah berhenti berlangganan milis ini dari sini."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Seseorang membalas penerusan"
+
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Seseorang mengubah teks ini. Periksa lagi."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21949,6 +22051,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Seseorang menyimpan teks ini sementara itu."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Seseorang menyimpan teks ini saat Anda mengedit."
@@ -22843,8 +22946,8 @@ msgstr "Anggota tim untuk {sender}"
 msgid "Team note"
 msgstr "Catatan tim"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Hanya tim"
 
@@ -22927,6 +23030,7 @@ msgstr "Uji hanya dikirim ke anggota ruang kerja, paling banyak lima sekaligus, 
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -23042,13 +23146,21 @@ msgstr "Agen tidak menjawab sendiri dalam bahasa ini."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agen sedang mengerjakannya. Ini bisa memakan waktu satu menit."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agen boleh mengulanginya kepada siapa pun yang menulis kepada Anda."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agen boleh memakai teksnya. File itu sendiri tidak pernah dikirim ke pelanggan."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agen langsung berhenti memakainya."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agen langsung berhenti memakai teks lama."
 
 #: src/features/settings/ai/AutomaticDialog.tsx
 msgid "The agent then answers customers by itself, without a member reading the text first."
@@ -23572,6 +23684,20 @@ msgstr "Kolom tampil, dan menghalangi penutupan, hanya di percakapan kotak masuk
 msgid "The file"
 msgstr "File"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "File tidak dapat dibaca"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "File berisi lebih dari 400.000 karakter teks."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "File tidak berisi teks."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "File tidak berisi pesan."
@@ -23587,6 +23713,15 @@ msgstr "File berukuran {size}; server ini menerima file ekspor hingga {max}. Bag
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "File adalah file mboxo lama"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "File sedang dibaca."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "File rusak atau tidak dapat dibaca."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23605,7 +23740,13 @@ msgstr "File lebih besar dari 20 MB. Bagi menjadi file yang lebih kecil."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "File lebih besar dari yang diterima server ini untuk satu file ekspor. Bagi ekspor, atau tanyakan operator server."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "File dilindungi. Hapus perlindungannya, lalu tambahkan lagi."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "File terlalu besar."
@@ -24085,6 +24226,10 @@ msgstr "Yang terlama menunggu sejak {0}: “{1}”."
 msgid "The original changed after this translation was written."
 msgstr "Aslinya berubah setelah terjemahan ini ditulis."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "File asli tidak dapat ditampilkan. Unduh saja."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "Kotak masuk lain tidak punya saluran email, sehingga percakapan email ini tidak dapat dipindahkan ke sana. Tambahkan saluran email dulu."
@@ -24128,6 +24273,11 @@ msgstr "Halaman atau insiden ini tidak publik"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Halaman tidak lagi menjawab di domain ini. Alamatnya di server ini tetap berfungsi."
+
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Halaman PDF dikirim ke {provider}, yang menuliskan teksnya."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -24244,6 +24394,7 @@ msgstr "Penyedia meminta untuk memperlambat"
 msgid "The provider declined to answer"
 msgstr "Penyedia menolak menjawab"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/reasons.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Penyedia tidak menjawab atau melaporkan masalah pada kunci atau akun."
@@ -24620,6 +24771,10 @@ msgstr "Uji tetap hanya dikirim ke anggota yang Anda pilih, tidak pernah ke kont
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Uji berhenti di satu langkah."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Teksnya benar"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft or answer costs money on your account there."
@@ -25235,6 +25390,7 @@ msgstr "Alamat email ini terpental atau mengeluh, sehingga balasan tidak terkiri
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Entri ini dijadwalkan. Anggota yang boleh memublikasikan yang melakukannya."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Jenis file ini tidak diizinkan."
@@ -25498,6 +25654,7 @@ msgid "This month’s budget is spent"
 msgstr "Anggaran bulan ini habis"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Anggaran bulan ini habis. Naikkan untuk melanjutkan."
@@ -25837,6 +25994,7 @@ msgstr "Batas waktu"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25871,6 +26029,10 @@ msgstr "ke anggota dengan <0>kurang dari {cap}</0> percakapan terbuka."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Untuk memasukkan daftar pelanggan tanpa menjadikan siapa pun pelanggan."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Perlu diperiksa"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -26030,6 +26192,7 @@ msgstr "Percayai sertifikat ini untuk server ini. Lakukan hanya jika itu server 
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Coba lagi"
@@ -26573,6 +26736,11 @@ msgstr "Aktif"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Hingga {max} dan 100.000 baris, dengan baris header. File Excel dalam enkode Turki atau Barat dan kolom yang dipisahkan koma, titik koma, atau tab dibaca apa adanya."
 
+#: src/features/settings/ai/CostForm.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "up to {most}"
+msgstr "hingga {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Hingga 100 karakter."
@@ -26664,6 +26832,7 @@ msgid "Upload logo"
 msgstr "Unggah logo"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Unggahan {name}"
@@ -26860,7 +27029,7 @@ msgid "Use the usual choice"
 msgstr "Gunakan pilihan yang biasa"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Gunakan versi mereka"
 
@@ -26880,7 +27049,7 @@ msgstr "Dipakai untuk percakapan yang diberikan ke tim ini tanpa anggota. Hanya 
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Dipakai pada penugasan dan filter; deskripsi tampil di bawah nama dalam daftar tim."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Hanya dipakai dalam draf yang dibaca anggota terlebih dahulu."
 
@@ -27951,8 +28120,10 @@ msgstr "Siapa yang diberi tahu bahwa target hampir jatuh tempo atau terlewat saa
 msgid "Who is it for?"
 msgstr "Untuk siapa?"
 
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Siapa yang boleh diberi tahu"
 

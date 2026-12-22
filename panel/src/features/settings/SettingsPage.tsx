@@ -96,6 +96,7 @@ function SettingsBody({
   nav,
   side,
   list,
+  wide,
   children,
 }: {
   part: string
@@ -109,6 +110,7 @@ function SettingsBody({
   nav?: React.ReactNode
   side?: React.ReactNode
   list?: boolean
+  wide?: boolean
   children: React.ReactNode
 }) {
   const { t } = useLingui()
@@ -153,7 +155,7 @@ function SettingsBody({
         <main
           className={cn(
             "flex w-full min-w-0 flex-col gap-3 px-4 pt-5 pb-16 md:px-8 md:pt-8 lg:px-12",
-            list ? "max-w-[calc(56rem+6rem)]" : "max-w-[calc(688px+6rem)]"
+            wide ? undefined : list ? "max-w-[calc(56rem+6rem)]" : "max-w-[calc(688px+6rem)]"
           )}
         >
           {narrow && side && <div className="mb-2">{side}</div>}

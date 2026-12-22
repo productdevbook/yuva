@@ -126,6 +126,10 @@ msgstr "Ajută și să adaugi cuvintele folosite de cititori la cuvintele de că
 msgid "Address"
 msgstr "Adresă"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Agent AI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Creează centru de ajutor"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "După publicare, clienții îl găsesc pe pagina publică, în widget și în aplicația ta."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Clienților li se poate spune ce scrie în el, fără un link."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Clienților li se poate spune ce scrie în el."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Clienții nu vor mai vedea acest articol."
@@ -379,6 +391,10 @@ msgstr "Descriere"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Diferențe"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Nu folosi"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Toate traducerile, reviziile și contoarele lor se șterg."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Toată lumea"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Oricui îți scrie i se poate spune ce scrie în acest articol."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Doar {0} dintre cititori l-au găsit util. Cititorii ți-au scris imedia
 msgid "Only for your team?"
 msgstr "Doar pentru echipa ta?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Doar membrii care pot publica pot schimba acest lucru."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Îl citesc doar colegii care văd această căsuță. Nu poate fi trimis unui client."
@@ -1003,6 +1027,14 @@ msgstr "Echipă"
 msgid "Team only"
 msgstr "Doar echipa"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Spune clienților"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Agentul nu cunoaște acest articol."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Ciorna este la fel cu copia publicată."
@@ -1088,6 +1120,14 @@ msgstr "Fără titlu"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Actualizat"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Folosește"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Folosit doar în ciorne pe care le citește mai întâi un membru."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

@@ -126,6 +126,10 @@ msgstr "تساعد أيضًا إضافة الكلمات التي يستخدمه�
 msgid "Address"
 msgstr "العنوان"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "وكيل الذكاء الاصطناعي"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "إنشاء مركز مساعدة"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "يجده العملاء في الصفحة العامة وفي الأداة وفي تطبيقك بعد نشره."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "يمكن إخبار العملاء بما ورد فيها، دون رابط إليها."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "يمكن إخبار العملاء بما ورد فيها."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "لن يرى العملاء هذا المقال بعد الآن."
@@ -379,6 +391,10 @@ msgstr "الوصف"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "الفروق"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "عدم الاستخدام"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "تُحذف كل الترجمات ومراجعاتها وعداداتها
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "الجميع"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "يمكن إخبار كل من يراسلك بما ورد في هذه المقالة."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "وجده {0} فقط من القرّاء مفيدًا. كتب لك الق
 msgid "Only for your team?"
 msgstr "لفريقك فقط؟"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "لا يمكن تغيير هذا إلا للأعضاء المسموح لهم بالنشر."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "لا يقرؤه إلا أعضاء الفريق الذين يرون صندوق الوارد هذا. لا يمكن إرساله إلى عميل."
@@ -1003,6 +1027,14 @@ msgstr "الفريق"
 msgid "Team only"
 msgstr "الفريق فقط"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "إخبار العملاء"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "لا يعرف الوكيل هذه المقالة."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "المسودة مطابقة للنسخة المنشورة."
@@ -1088,6 +1120,14 @@ msgstr "بلا عنوان"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "تم التحديث"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "استخدام"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "يُستخدم فقط في المسودات التي يقرؤها عضو أولًا."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Pitaj AI agenta</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">Prvo odgovara AI agent.</string>
+    <string name="yuva_ai_person">Razgovaraj s osobom</string>
+    <string name="yuva_ai_person_message">Želim razgovarati s osobom.</string>
+    <string name="yuva_ai_privacy">Pravila privatnosti</string>
     <string name="yuva_connection_connecting">Povezivanje…</string>
     <string name="yuva_conversations_empty">Još nema razgovora</string>
     <string name="yuva_conversations_empty_hint">Pošaljite nam poruku, javit ćemo vam se.</string>

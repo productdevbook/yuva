@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Ρωτήστε τον πράκτορα ΤΝ</string>
+    <string name="yuva_ai_label">ΤΝ</string>
+    <string name="yuva_ai_line">Πρώτα απαντά ένας πράκτορας ΤΝ.</string>
+    <string name="yuva_ai_person">Μιλήστε με άνθρωπο</string>
+    <string name="yuva_ai_person_message">Θα ήθελα να μιλήσω με άνθρωπο.</string>
+    <string name="yuva_ai_privacy">Πολιτική απορρήτου</string>
     <string name="yuva_connection_connecting">Σύνδεση…</string>
     <string name="yuva_conversations_empty">Δεν υπάρχουν ακόμη συνομιλίες</string>
     <string name="yuva_conversations_empty_hint">Στείλτε μας ένα μήνυμα και θα σας απαντήσουμε.</string>

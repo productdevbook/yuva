@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">KI-Agenten fragen</string>
+    <string name="yuva_ai_label">KI</string>
+    <string name="yuva_ai_line">Zuerst antwortet ein KI-Agent.</string>
+    <string name="yuva_ai_person">Mit einer Person sprechen</string>
+    <string name="yuva_ai_person_message">Ich möchte mit einer Person sprechen.</string>
+    <string name="yuva_ai_privacy">Datenschutzerklärung</string>
     <string name="yuva_connection_connecting">Verbindung wird hergestellt…</string>
     <string name="yuva_conversations_empty">Noch keine Unterhaltungen</string>
     <string name="yuva_conversations_empty_hint">Schreiben Sie uns, wir melden uns bei Ihnen.</string>

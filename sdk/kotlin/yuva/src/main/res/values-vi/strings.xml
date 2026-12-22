@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yuva_ai_ask">Hỏi trợ lý AI</string>
+    <string name="yuva_ai_label">AI</string>
+    <string name="yuva_ai_line">Trợ lý AI trả lời trước.</string>
+    <string name="yuva_ai_person">Nói chuyện với một người</string>
+    <string name="yuva_ai_person_message">Tôi muốn nói chuyện với một người.</string>
+    <string name="yuva_ai_privacy">Chính sách quyền riêng tư</string>
     <string name="yuva_connection_connecting">Đang kết nối…</string>
     <string name="yuva_conversations_empty">Chưa có cuộc trò chuyện nào</string>
     <string name="yuva_conversations_empty_hint">Hãy gửi tin nhắn cho chúng tôi, chúng tôi sẽ phản hồi.</string>
