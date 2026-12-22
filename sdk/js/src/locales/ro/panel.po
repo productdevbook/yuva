@@ -54,7 +54,6 @@ msgstr "Atașează fișiere"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "Atașament"
 
@@ -119,10 +118,6 @@ msgstr "Conversația a fost închisă"
 msgid "Could not load this. Try again."
 msgstr "Nu s-a putut încărca. Încearcă din nou."
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "Datele tale nu au putut fi salvate. Încearcă din nou."
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "Adresa ta de e-mail nu a putut fi salvată. Încearcă din nou."
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "Performanță redusă"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "Închide"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "Plasați fișierele pentru a le atașa"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "Adresa de e-mail"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "Adresa de e-mail (opțional)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "Introdu o adresă de e-mail validă."
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "Introdu numele tău."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "Mai multe de la echipă"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "Dezactivează sunetul răspunsurilor"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "Conversație nouă"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "Răspuns nou"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "Foaie de parcurs"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "Salvează"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "Autentifică-te ca să vorbești cu noi."
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "Omite"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "pentru a trimite"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Prea multe încercări. Așteaptă puțin și încearcă din nou."
 
@@ -487,14 +460,6 @@ msgstr "Tu:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "Numele tău"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "Numele tău (opțional)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

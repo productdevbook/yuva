@@ -2,7 +2,6 @@ import type { ClientRealtimeMessage } from "./api"
 
 export interface RealtimeHandlers {
   token(): string | null
-  locale(): string | null
   event(message: ClientRealtimeMessage): void
   sessionEnded(): void
   reconnecting(attempt: number): void
@@ -59,12 +58,6 @@ export class Realtime {
     this.#lastEventId = 0
   }
 
-  restart(): void {
-    if (!this.#socket) return
-    this.stop()
-    this.start()
-  }
-
   nudge(): void {
     if (this.#stopped || this.#socket) return
     if (this.#timer && Date.now() < this.#notBefore) return
@@ -94,8 +87,6 @@ export class Realtime {
     if (!token || this.#stopped) return
     const url = new URL(`${this.server}/client/v1/realtime`, globalThis.location?.href)
     url.protocol = url.protocol === "https:" ? "wss:" : "ws:"
-    const locale = this.handlers.locale()
-    if (locale) url.searchParams.set("locale", locale)
     if (this.#lastEventId > 0) url.searchParams.set("last_event_id", String(this.#lastEventId))
     let socket: WebSocket
     try {

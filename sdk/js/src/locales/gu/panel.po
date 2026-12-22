@@ -54,7 +54,6 @@ msgstr "ફાઇલો જોડો"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "જોડાણ"
 
@@ -119,10 +118,6 @@ msgstr "વાતચીત બંધ થઈ"
 msgid "Could not load this. Try again."
 msgstr "લોડ થઈ શક્યું નથી. ફરી પ્રયત્ન કરો."
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "તમારી વિગતો સાચવી શકાઈ નથી. ફરી પ્રયાસ કરો."
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "તમારું ઈમેલ સરનામું સાચવી શકાયું નથી. ફરી પ્રયાસ કરો."
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "પ્રદર્શન ઘટ્યું છે"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "બંધ કરો"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "જોડવા માટે ફાઇલો અહીં છોડો"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "ઈમેલ સરનામું"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "ઈમેલ સરનામું (વૈકલ્પિક)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "માન્ય ઈમેલ સરનામું દાખલ કરો."
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "તમારું નામ દાખલ કરો."
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "ટીમ તરફથી વધુ"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "જવાબનો અવાજ મ્યૂટ કરો"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "નવી વાતચીત"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "નવો જવાબ"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "રોડમેપ"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "સાચવો"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "અમારી સાથે ચેટ કરવા સાઇન ઇન કરો."
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "છોડી દો"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "મોકલવા માટે"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "ઘણા પ્રયાસો થયા. થોડી વાર રાહ જુઓ અને ફરી પ્રયાસ કરો."
 
@@ -487,14 +460,6 @@ msgstr "તમે:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "તમારું નામ"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "તમારું નામ (વૈકલ્પિક)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."

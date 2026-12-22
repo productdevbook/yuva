@@ -7,3 +7,4 @@ reviews:
     - "!docs/de/**"
     - "!docs/tr/**"
     - "!docs/specs/**"
+    - "!api/internal/mail/templates/**"

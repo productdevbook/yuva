@@ -54,7 +54,6 @@ msgstr "แนบไฟล์"
 
 #: src/panel/chat.ts
 #: src/panel/home.ts
-#: src/panel/replies.ts
 msgid "Attachment"
 msgstr "ไฟล์แนบ"
 
@@ -119,10 +118,6 @@ msgstr "ปิดการสนทนาแล้ว"
 msgid "Could not load this. Try again."
 msgstr "โหลดไม่สำเร็จ ลองอีกครั้ง"
 
-#: src/panel/details.ts
-msgid "Could not save your details. Try again."
-msgstr "ไม่สามารถบันทึกข้อมูลของคุณได้ โปรดลองอีกครั้ง"
-
 #: src/panel/chat.ts
 msgid "Could not save your e-mail address. Try again."
 msgstr "ไม่สามารถบันทึกอีเมลของคุณได้ โปรดลองอีกครั้ง"
@@ -136,7 +131,6 @@ msgid "Degraded performance"
 msgstr "ประสิทธิภาพลดลง"
 
 #: src/panel/chat.ts
-#: src/panel/replies.ts
 msgid "Dismiss"
 msgstr "ปิด"
 
@@ -145,26 +139,16 @@ msgid "Drop files to attach"
 msgstr "วางไฟล์เพื่อแนบ"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "E-mail address"
 msgstr "อีเมล"
-
-#: src/panel/details.ts
-msgid "E-mail address (optional)"
-msgstr "อีเมล (ไม่บังคับ)"
 
 #: src/panel/chat.ts
 msgid "Enter"
 msgstr "Enter"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Enter a valid e-mail address."
 msgstr "กรุณากรอกอีเมลที่ถูกต้อง"
-
-#: src/panel/details.ts
-msgid "Enter your name."
-msgstr "กรอกชื่อของคุณ"
 
 #: src/panel/home.ts
 msgid "Feedback"
@@ -239,16 +223,8 @@ msgid "More from the team"
 msgstr "เพิ่มเติมจากทีมงาน"
 
 #: src/panel/chat.ts
-msgid "Mute reply sound"
-msgstr "ปิดเสียงการตอบกลับ"
-
-#: src/panel/chat.ts
 msgid "New conversation"
 msgstr "การสนทนาใหม่"
-
-#: src/panel/replies.ts
-msgid "New reply"
-msgstr "การตอบกลับใหม่"
 
 #: src/panel/home.ts
 msgid "News by e-mail"
@@ -304,7 +280,6 @@ msgid "Roadmap"
 msgstr "โรดแมป"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Save"
 msgstr "บันทึก"
 
@@ -353,7 +328,6 @@ msgid "Sign in to chat with us."
 msgstr "ลงชื่อเข้าใช้เพื่อแชตกับเรา"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Skip"
 msgstr "ข้าม"
 
@@ -415,7 +389,6 @@ msgid "to send"
 msgstr "เพื่อส่ง"
 
 #: src/panel/chat.ts
-#: src/panel/details.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง"
 
@@ -487,14 +460,6 @@ msgstr "คุณ:"
 #: src/panel/chat.ts
 msgid "you@example.com"
 msgstr "you@example.com"
-
-#: src/panel/details.ts
-msgid "Your name"
-msgstr "ชื่อของคุณ"
-
-#: src/panel/details.ts
-msgid "Your name (optional)"
-msgstr "ชื่อของคุณ (ไม่บังคับ)"
 
 #: src/panel/chat.ts
 msgid "Your sign-in has expired. Reload the page and try again."
