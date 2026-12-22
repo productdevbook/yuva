@@ -905,6 +905,7 @@ drafts. Cost fields are absent for agents. Another workspace's or an unseen inbo
 | 409 `ai_draft_edited` **[Exists]** | `a draft of the AI agent that somebody edited waits to be sent` |
 | 409 `confirm_cost_mismatch` **[Exists]** | `the run is expected to cost more than confirm_cost_usd` |
 | 409 `ai_question_answered_again` **[Exists]** | `a newer run answered the question; look at its text first` |
+| 409 `ai_question_source_gone` **[Exists]** | `the message was redacted or is no longer in the conversation` |
 | 409 `limit_reached` **[Exists]** | `an inbox has at most 200 saved questions` |
 | 409 `ai_paused` | `the monthly budget is spent`; `the provider refuses the key` |
 | 409 `purpose_mismatch` **[Exists]** | `the AI agent works in support inboxes only` |
@@ -927,7 +928,10 @@ the reason `budget`; a provider that fails is the reason `provider`, not `502`.
 As built (Y-408), `ai_questions.go`:
 
 - `POST .../questions` takes `question`, `conversation_id` (the customer's last message) or `run_id` (a run with the
-  verdict `wrong`; the message it answered). With one of the two, `question` is the text as the member edited it. Texts
+  verdict `wrong`; the message it answered). With one of the two, `question` is the text as the member edited it.
+  `message_id` beside `conversation_id` names the message the member saw instead of the last one; a source that was
+  redacted since, or is no longer in the conversation, is `409 ai_question_source_gone`, so its text is never stored
+  against another message. Texts
   from a conversation are masked before they are stored; the conversation passes the gate of 9.1, when the question is
   saved and before each call of a run.
 - A question goes with its message. One whose text a member wrote also goes when an earlier message of that conversation is
@@ -1037,7 +1041,10 @@ As built (Y-409): "Saved questions" is a fourth tab of the agent's page. Agents 
 judge, delete and run. A row shows what is expected, what came out now and the time before, the sources and the
 verdict; opened, it shows both texts and whether an expected source was used. "Save question" stands under the result
 of a try and, for owners and admins, in "Why this answer" once an answer is marked wrong (shortcut `4`). The dialog
-shows the customer's text; only an edited one is sent, so an untouched one is taken from the message by the API. The
+shows the customer's text and stays with the message it opened with, whose id it sends; only an edited text is sent, so
+an untouched one is taken from the message by the API. When that message is removed or moved meanwhile, the dialog drops
+the text and says so. Nothing in it can be changed while it saves. A removed message, or a conversation that is moved or
+deleted, takes its questions out of the open list at once, and the list is read again. The
 sources offered are published articles and texts for customers. A source that is no longer available is left out when
 the sources are changed. "Run again" asks with the estimate and sends that amount; when the estimate went up, the
 dialog shows the new one and asks again. No realtime event tells of a run, so the open list asks every 3 seconds while

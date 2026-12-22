@@ -86,6 +86,8 @@ export function useAiError() {
           : t`The AI agent has stopped: the provider reports a problem with the key or the account.`
       case "ai_question_answered_again":
         return t`A newer run answered this question. Look at the new answer first.`
+      case "ai_question_source_gone":
+        return t`The customer’s message was removed or moved, so this question can no longer be saved.`
       case "confirm_cost_mismatch":
         return t`The expected cost went up since you looked. Check it and confirm again.`
       case "limit_reached": {

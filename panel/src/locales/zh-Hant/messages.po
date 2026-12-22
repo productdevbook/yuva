@@ -23314,6 +23314,10 @@ msgstr "客戶只傳送了檔案。"
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "對話關閉時，客戶點按贊或踩。"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "客戶的訊息已被移除或移動，因此無法再儲存此問題。"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "虛線部分尚不完整,用於比較的日期是完整的。"

@@ -23314,6 +23314,10 @@ msgstr "ग्राहकाने फक्त फाइल्स पाठव
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "संभाषण बंद झाल्यावर ग्राहक थम्ब्स अप किंवा डाउन दाबतो."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ग्राहकाचा संदेश काढून टाकला किंवा हलवला गेला आहे, त्यामुळे हा प्रश्न आता जतन करता येणार नाही."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ठिपक्यांचा भाग अजून पूर्ण नाही, तुलना केलेले दिवस पूर्ण आहेत."

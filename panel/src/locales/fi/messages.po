@@ -23314,6 +23314,10 @@ msgstr "Asiakas lähetti vain tiedostoja."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Asiakas napauttaa peukkua ylös tai alas, kun keskustelu suljetaan."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Asiakkaan viesti on poistettu tai siirretty, joten tätä kysymystä ei voi enää tallentaa."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Katkoviivalla merkitty osa ei ole vielä täydellinen, vertailupäivät ovat."

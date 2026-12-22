@@ -13,36 +13,41 @@ import { useHelpCenters } from "@/features/help/centerQueries"
 import { articleTitle } from "@/features/help/text"
 import { useAiDocuments, useAiQuestionMutations, useInboxAi, usePublicArticles } from "@/features/settings/ai/queries"
 import {
-  customerText,
   isArticle,
   newQuestion,
   QUESTION_MAX,
   questionFields,
   questionUpdate,
   sourceKey,
+  sourceMessage,
   SOURCES_MAX,
   type Origin,
   type QuestionFields,
 } from "@/features/settings/ai/savedQuestions"
 import { useAiError, useExpectText } from "@/features/settings/ai/text"
 import { AreaField } from "@/features/settings/inputs"
-import type { AiQuestion, AiQuestionExpect, AiRunSource } from "@/lib/api"
+import { ApiError, type AiQuestion, type AiQuestionExpect, type AiRunSource } from "@/lib/api"
 import { toast } from "@/lib/toast"
 
 const SEARCH_FROM = 6
 
-function useCustomerText(origin: Origin | undefined) {
-  const messages = useMessages(origin?.conversationId)
-  const { data, error, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = messages
-  const text = customerText(data?.pages.flatMap((p) => p.items) ?? [], origin?.run?.messageId)
-  const hunting = !!origin && text === undefined && !error && (!data || hasNextPage)
+const SOURCE_GONE = new ApiError(409, { code: "ai_question_source_gone" })
+
+function useCustomerMessage(origin: Origin | undefined) {
+  const { data, error, hasNextPage, isFetchingNextPage, fetchNextPage, refetch } = useMessages(origin?.conversationId)
+  const [pinned, setPinned] = useState(origin?.run?.messageId)
+  const all = data?.pages.flatMap((p) => p.items) ?? []
+  const { message, gone } = sourceMessage(all, pinned, !data || hasNextPage)
+  if (message && !pinned) setPinned(message.id)
+  const hunting = !!origin && !message && !gone && !error
   useEffect(() => {
     if (hunting && data && !isFetchingNextPage) void fetchNextPage()
   }, [hunting, data, isFetchingNextPage, fetchNextPage])
   return {
-    text,
+    message,
+    gone: !!origin && gone,
     hunting,
-    error: origin && text === undefined ? error : null,
+    error: origin && !message && !gone ? error : null,
     retry: () => void (data ? fetchNextPage() : refetch()),
   }
 }
@@ -51,11 +56,13 @@ function Sources({
   inboxId,
   known,
   value,
+  disabled,
   onChange,
 }: {
   inboxId: string
   known: AiRunSource[]
   value: string[]
+  disabled: boolean
   onChange: (value: string[]) => void
 }) {
   const { t } = useLingui()
@@ -104,6 +111,7 @@ function Sources({
           id="question-sources"
           label={t`Expected sources`}
           value={value}
+          disabled={disabled}
           options={[...titles]
             .filter(([, title]) => title.toLocaleLowerCase().includes(q))
             .map(([key, title]) => ({
@@ -115,6 +123,69 @@ function Sources({
         />
       </div>
     </div>
+  )
+}
+
+export function QuestionInputs({
+  inboxId,
+  known = [],
+  masked,
+  values,
+  text,
+  busy,
+  onChange,
+}: {
+  inboxId: string
+  known?: AiRunSource[]
+  masked: boolean
+  values: QuestionFields
+  text: "shown" | "loading" | "none"
+  busy: boolean
+  onChange: (change: Partial<QuestionFields>) => void
+}) {
+  const { t } = useLingui()
+  const expectText = useExpectText()
+  return (
+    <>
+      {text === "loading" && <Skeleton className="h-24 w-full" />}
+      {text === "shown" && (
+        <AreaField
+          id="question-text"
+          label={<Trans>Question</Trans>}
+          hint={masked && <Trans>E-mail addresses, card numbers and IBANs are replaced when it is saved.</Trans>}
+          rows={4}
+          className="max-h-60"
+          dir="auto"
+          autoFocus
+          maxLength={QUESTION_MAX}
+          readOnly={busy}
+          value={values.question}
+          onChange={(question) => onChange({ question })}
+        />
+      )}
+      <div className="flex flex-col gap-1.5">
+        <p className="text-sm font-medium">
+          <Trans>Expected result</Trans>
+        </p>
+        <RadioList
+          id="question-expect"
+          label={t`Expected result`}
+          value={values.expect}
+          disabled={busy}
+          options={(["answer", "hand_over"] as const).map((v) => ({ value: v, title: expectText[v] }))}
+          onChange={(expect) => onChange({ expect })}
+        />
+      </div>
+      {values.expect === "answer" && (
+        <Sources
+          inboxId={inboxId}
+          known={known}
+          value={values.sources}
+          disabled={busy}
+          onChange={(sources) => onChange({ sources })}
+        />
+      )}
+    </>
   )
 }
 
@@ -137,15 +208,14 @@ export function QuestionDialog({
 }) {
   const { t } = useLingui()
   const errorText = useAiError()
-  const expectText = useExpectText()
   const { create, update } = useAiQuestionMutations(inboxId)
-  const said = useCustomerText(origin)
+  const said = useCustomerMessage(origin)
   const [draft, setDraft] = useState<Partial<QuestionFields>>({})
-  const base = saved ? questionFields(saved) : { question: said.text ?? question, expect, sources: [] }
+  const base = saved ? questionFields(saved) : { question: said.message?.text ?? question, expect, sources: [] }
   const values = { ...base, ...draft }
-  const set = (change: Partial<QuestionFields>) => setDraft((d) => ({ ...d, ...change }))
   const run = saved ? update : create
-  const ready = !!values.question.trim() && !said.hunting
+  const gone = said.gone || (run.error instanceof ApiError && run.error.code === SOURCE_GONE.code)
+  const ready = !!values.question.trim() && !gone && (!origin || !!said.message)
   const submit = () => {
     if (!ready || run.isPending) return
     const onSuccess = () => {
@@ -153,7 +223,7 @@ export function QuestionDialog({
       onClose()
     }
     if (saved) update.mutate({ id: saved.id, body: questionUpdate(saved, values) }, { onSuccess })
-    else create.mutate(newQuestion(values, { origin, given: said.text, locale }), { onSuccess })
+    else create.mutate(newQuestion(values, { origin, given: said.message, locale }), { onSuccess })
   }
   return (
     <PanelDialog
@@ -169,48 +239,17 @@ export function QuestionDialog({
         }}
         onKeyDown={(e) => onSaveKeys(e, { save: submit })}
       >
-        {said.hunting ? (
-          <Skeleton className="h-24 w-full" />
-        ) : (
-          <AreaField
-            id="question-text"
-            label={<Trans>Question</Trans>}
-            hint={
-              (origin || saved?.message_id) && (
-                <Trans>E-mail addresses, card numbers and IBANs are replaced when it is saved.</Trans>
-              )
-            }
-            rows={4}
-            className="max-h-60"
-            dir="auto"
-            autoFocus
-            maxLength={QUESTION_MAX}
-            value={values.question}
-            onChange={(v) => set({ question: v })}
-          />
-        )}
         <ErrorAlert error={said.error} onRetry={said.retry} />
-        <div className="flex flex-col gap-1.5">
-          <p className="text-sm font-medium">
-            <Trans>Expected result</Trans>
-          </p>
-          <RadioList
-            id="question-expect"
-            label={t`Expected result`}
-            value={values.expect}
-            options={(["answer", "hand_over"] as const).map((v) => ({ value: v, title: expectText[v] }))}
-            onChange={(v) => set({ expect: v })}
-          />
-        </div>
-        {values.expect === "answer" && (
-          <Sources
-            inboxId={inboxId}
-            known={saved?.expected_sources ?? []}
-            value={values.sources}
-            onChange={(sources) => set({ sources })}
-          />
-        )}
-        <ErrorAlert error={errorText(run.error)} />
+        <QuestionInputs
+          inboxId={inboxId}
+          known={saved?.expected_sources}
+          masked={!!(origin || saved?.message_id)}
+          values={values}
+          text={said.hunting ? "loading" : gone || said.error ? "none" : "shown"}
+          busy={run.isPending}
+          onChange={(change) => setDraft((d) => ({ ...d, ...change }))}
+        />
+        <ErrorAlert error={errorText(gone ? SOURCE_GONE : run.error)} />
         <SubmitRow submit={<Trans>Save</Trans>} busy={run.isPending} ready={ready} onCancel={onClose} />
       </form>
     </PanelDialog>

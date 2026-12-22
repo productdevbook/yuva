@@ -23314,6 +23314,10 @@ msgstr "Stranka je poslala samo datoteke."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Stranka tapne palec gor ali dol, ko je pogovor zaprt."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Sporočilo stranke je bilo odstranjeno ali premaknjeno, zato tega vprašanja ni več mogoče shraniti."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Črtkani del še ni popoln, primerjani dnevi so."

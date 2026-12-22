@@ -23314,6 +23314,10 @@ msgstr "Клієнт надіслав лише файли."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Клієнт натискає «палець угору» або «вниз», коли розмову закрито."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Повідомлення клієнта видалено або переміщено, тому це запитання більше не можна зберегти."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Штрихова частина ще не повна, порівнювані дні повні."

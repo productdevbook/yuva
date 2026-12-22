@@ -23314,6 +23314,10 @@ msgstr "گاہک نے صرف فائلیں بھیجیں۔"
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "گفتگو بند ہونے پر صارف تھمبز اپ یا ڈاؤن دباتا ہے۔"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "گاہک کا پیغام ہٹا دیا گیا یا منتقل کر دیا گیا ہے، اس لیے یہ سوال اب محفوظ نہیں ہو سکتا۔"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "نقطہ دار حصہ ابھی مکمل نہیں، موازنے والے دن مکمل ہیں۔"

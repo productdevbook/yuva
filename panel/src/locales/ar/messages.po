@@ -23314,6 +23314,10 @@ msgstr "أرسل العميل ملفات فقط."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "يضغط العميل إبهامًا لأعلى أو لأسفل عند إغلاق المحادثة."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "أُزيلت رسالة العميل أو نُقلت، لذلك لم يعد من الممكن حفظ هذا السؤال."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "الجزء المتقطع لم يكتمل بعد، أما الأيام المقارَن بها فكاملة."

@@ -23314,6 +23314,10 @@ msgstr "Pelanggan hanya mengirim file."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Pelanggan mengetuk jempol naik atau turun saat percakapan ditutup."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Pesan pelanggan telah dihapus atau dipindahkan, jadi pertanyaan ini tidak bisa disimpan lagi."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Bagian putus-putus belum lengkap, hari pembandingnya lengkap."

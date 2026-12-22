@@ -1,9 +1,19 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
+import { renderComponent } from "hamur/test"
+
 import "./browser.ts"
 
-const { customerText, isOff, newQuestion, questionFields, questionUpdate } =
+const { createElement: h } = await import("react")
+const { setupI18n } = await import("@lingui/core")
+const { I18nProvider } = await import("@lingui/react")
+const { QueryClient, QueryClientProvider } = await import("@tanstack/react-query")
+const { SessionProvider } = await import("@/lib/session")
+const { keys } = await import("@/lib/keys")
+const { QuestionInputs } = await import("@/features/settings/ai/QuestionDialog")
+
+const { customerMessage, isOff, newQuestion, questionFields, questionUpdate, sourceMessage } =
   await import("@/features/settings/ai/savedQuestions")
 
 const fields = {
@@ -16,22 +26,24 @@ const said = { kind: "message", direction: "in", draft: false } as const
 test("the customer's own text is taken by the server unless somebody edited it", () => {
   const values = { ...fields, sources: [] }
   const origin = { conversationId: "c1", run: { id: "r1", messageId: "m1" } }
+  const given = { id: "m1", text: values.question }
   const sources = { article_ids: [], document_ids: [] }
-  assert.deepEqual(newQuestion(values, { origin, given: values.question, locale: "en" }), {
+  assert.deepEqual(newQuestion(values, { origin, given, locale: "en" }), {
     expect: "answer",
     locale: "en",
     run_id: "r1",
     ...sources,
   })
-  assert.deepEqual(newQuestion({ ...values, question: "Refunds? " }, { origin, given: values.question }), {
+  assert.deepEqual(newQuestion({ ...values, question: "Refunds? " }, { origin, given }), {
     expect: "answer",
     run_id: "r1",
     question: "Refunds?",
     ...sources,
   })
-  assert.deepEqual(newQuestion(values, { origin: { conversationId: "c1" }, given: values.question }), {
+  assert.deepEqual(newQuestion(values, { origin: { conversationId: "c1" }, given }), {
     expect: "answer",
     conversation_id: "c1",
+    message_id: "m1",
     ...sources,
   })
 })
@@ -77,9 +89,55 @@ test("the message a run answered is found, else the customer's last one with a t
     { ...said, id: "x", direction: "out", body: "Five days." },
     { ...said, id: "m1", body: "How long?" },
   ] as never
-  assert.equal(customerText(newestFirst), "And now?")
-  assert.equal(customerText(newestFirst, "m1"), "How long?")
-  assert.equal(customerText(newestFirst, "m9"), undefined)
+  assert.deepEqual(customerMessage(newestFirst), { id: "m2", text: "And now?" })
+  assert.deepEqual(customerMessage(newestFirst, "m1"), { id: "m1", text: "How long?" })
+  assert.equal(customerMessage(newestFirst, "m9"), undefined)
+})
+
+test("the message a dialog opened with is never replaced by another one", () => {
+  const older = { ...said, id: "m1", body: "How long?" }
+  const shown = { ...said, id: "m2", body: "My number is 4711" }
+  const newer = { ...said, id: "m3", body: "Hello?" }
+  const redacted = { ...shown, body: "", redacted_at: "2026-12-01T10:00:00Z" }
+  const pinned = { id: "m2", text: "My number is 4711" }
+  assert.deepEqual(sourceMessage([shown, older] as never, undefined, false), { message: pinned, gone: false })
+  assert.deepEqual(sourceMessage([newer, shown, older] as never, "m2", false), { message: pinned, gone: false })
+  assert.deepEqual(sourceMessage([redacted, older] as never, "m2", true), { message: undefined, gone: true })
+  assert.deepEqual(sourceMessage([newer] as never, "m2", true), { message: undefined, gone: false })
+  assert.deepEqual(sourceMessage([newer, older] as never, "m2", false), { message: undefined, gone: true })
+})
+
+test("nothing can be changed while a question is saved", async () => {
+  const ws = "ws_1"
+  const membership = { member_id: "mb_1", role: "owner", workspace: { id: ws, name: "Test" } }
+  const qc = new QueryClient({ defaultOptions: { queries: { staleTime: Infinity, retry: false } } })
+  qc.setQueryData(keys.aiInbox(ws, "ib_1"), { use_help_center: false })
+  qc.setQueryData(keys.helpCenters(ws), [])
+  qc.setQueryData(keys.aiDocuments(ws, "ib_1"), [{ id: "d1", title: "Prices", audience: "customers" }])
+  const inputs = async (busy: boolean) => {
+    const values = { ...fields, sources: ["document:d1"] }
+    const form = h(QuestionInputs, { inboxId: "ib_1", masked: false, values, text: "shown", busy, onChange: () => {} })
+    const { error, html } = await renderComponent(() =>
+      h(
+        I18nProvider,
+        { i18n: setupI18n({ locale: "en", messages: { en: {} } }) },
+        h(
+          QueryClientProvider,
+          { client: qc },
+          h(SessionProvider as never, { me: { memberships: [membership] }, membership, onSwitch: () => {} }, form)
+        )
+      )
+    )
+    assert.equal(error, undefined)
+    return {
+      text: /<textarea[^>]* readonly/i.test(html),
+      choices: html.match(/<[^>]*role="(radio|checkbox)"[^>]*>/g)?.map((x) => x.includes("data-disabled")),
+    }
+  }
+  const [open, saving] = [await inputs(false), await inputs(true)]
+  qc.clear()
+  assert.deepEqual(open, { text: false, choices: [false, false, false] })
+  assert.deepEqual(saving, { text: true, choices: [true, true, true] })
 })
 
 test("an outcome is off when a rule or a member says so", () => {

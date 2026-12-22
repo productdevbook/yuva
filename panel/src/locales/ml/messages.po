@@ -23314,6 +23314,10 @@ msgstr "ഉപഭോക്താവ് ഫയലുകൾ മാത്രം അ
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "സംഭാഷണം അടയ്ക്കുമ്പോൾ ഉപഭോക്താവ് തംബ്സ് അപ്പ് അല്ലെങ്കിൽ ഡൗൺ അമർത്തുന്നു."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ഉപഭോക്താവിന്റെ സന്ദേശം നീക്കം ചെയ്യുകയോ മാറ്റുകയോ ചെയ്തതിനാൽ ഈ ചോദ്യം ഇനി സംരക്ഷിക്കാനാവില്ല."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ഡാഷ് ഇട്ട ഭാഗം ഇതുവരെ പൂർണ്ണമല്ല, താരതമ്യം ചെയ്യുന്ന ദിവസങ്ങൾ പൂർണ്ണമാണ്."

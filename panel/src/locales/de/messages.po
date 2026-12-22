@@ -23314,6 +23314,10 @@ msgstr "Der Kunde hat nur Dateien geschickt."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Der Kunde tippt auf „Daumen hoch“ oder „Daumen runter“, wenn eine Unterhaltung geschlossen wird."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Die Nachricht des Kunden wurde entfernt oder verschoben, daher kann diese Frage nicht mehr gespeichert werden."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Der gestrichelte Teil ist noch nicht vollständig, die verglichenen Tage sind es."

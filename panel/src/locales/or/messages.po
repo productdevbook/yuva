@@ -23314,6 +23314,10 @@ msgstr "ଗ୍ରାହକ କେବଳ ଫାଇଲ ପଠାଇଲେ।"
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "ବାର୍ତ୍ତାଳାପ ବନ୍ଦ ହେଲେ ଗ୍ରାହକ ଥମ୍ବ୍ସ୍ ଅପ୍ କିମ୍ବା ଡାଉନ୍ ଦବାନ୍ତି।"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ଗ୍ରାହକଙ୍କ ବାର୍ତ୍ତା ହଟାଯାଇଛି କିମ୍ବା ସ୍ଥାନାନ୍ତରିତ ହୋଇଛି, ତେଣୁ ଏହି ପ୍ରଶ୍ନ ଆଉ ସଞ୍ଚୟ କରାଯାଇପାରିବ ନାହିଁ।"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ଡ୍ୟାସ୍ ଅଂଶ ଏପର୍ଯ୍ୟନ୍ତ ସମ୍ପୂର୍ଣ୍ଣ ନୁହେଁ, ତୁଳନା ହେଉଥିବା ଦିନ ସମ୍ପୂର୍ଣ୍ଣ।"

@@ -10798,7 +10798,7 @@ type AiQuestionCreate struct {
 	// ArticleIds Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
-	// ConversationId Takes the customer's last message.
+	// ConversationId Takes the customer's last message, or the one `message_id` names.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// DocumentIds Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`.
@@ -10811,8 +10811,11 @@ type AiQuestionCreate struct {
 	// Locale The language of the question; the inbox's default when absent.
 	//
 	// Examples: en, tr
-	Locale   *LanguageTag `json:"locale,omitempty"`
-	Question *string      `json:"question,omitempty"`
+	Locale *LanguageTag `json:"locale,omitempty"`
+
+	// MessageId The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Question  *string    `json:"question,omitempty"`
 
 	// RunId A run with the verdict `wrong`; takes the message it answered.
 	RunId *uuid.UUID `json:"run_id,omitempty"`
@@ -54241,6 +54244,9 @@ type ClientInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -54261,6 +54267,9 @@ type ClientInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -75191,6 +75200,9 @@ func (c *Client) ListAiQuestions(ctx context.Context, inboxId InboxId, params *L
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -75221,6 +75233,9 @@ func (c *Client) CreateAiQuestionWithBody(ctx context.Context, inboxId InboxId, 
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -137811,6 +137826,9 @@ type ClientWithResponsesInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -137831,6 +137849,9 @@ type ClientWithResponsesInterface interface {
 	// Saves a question with what should come of it. It is typed (`question`), or comes from a
 	// conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 	// (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+	// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+	// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+	// (`409 ai_question_source_gone`).
 	// E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 	// and the question is deleted when a message it was made from is redacted or deleted or its
 	// conversation moves to another inbox.
@@ -203211,6 +203232,9 @@ func (c *ClientWithResponses) ListAiQuestionsWithResponse(ctx context.Context, i
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.
@@ -203237,6 +203261,9 @@ func (c *ClientWithResponses) CreateAiQuestionWithBodyWithResponse(ctx context.C
 // Saves a question with what should come of it. It is typed (`question`), or comes from a
 // conversation (`conversation_id`: the customer's last message) or from a run somebody marked wrong
 // (`run_id`: the message it answered). With one of the two, `question` replaces the message's text.
+// `message_id` names the message of the conversation that was shown, so that a newer or older one is
+// never taken for it. A message that was redacted, or is no longer in the conversation, is refused
+// (`409 ai_question_source_gone`).
 // E-mail addresses, card numbers and IBANs in a customer's text are replaced before it is stored,
 // and the question is deleted when a message it was made from is redacted or deleted or its
 // conversation moves to another inbox.

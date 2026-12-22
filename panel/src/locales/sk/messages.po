@@ -23314,6 +23314,10 @@ msgstr "Zákazník poslal iba súbory."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Zákazník klepne na palec hore alebo dole, keď je konverzácia uzavretá."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Správa zákazníka bola odstránená alebo presunutá, takže túto otázku už nemožno uložiť."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Čiarkovaná časť ešte nie je úplná, porovnávané dni sú."

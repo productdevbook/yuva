@@ -23314,6 +23314,10 @@ msgstr "Clientul a trimis doar fișiere."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Clientul atinge degetul în sus sau în jos când o conversație este închisă."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Mesajul clientului a fost eliminat sau mutat, așa că această întrebare nu mai poate fi salvată."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Partea punctată nu este încă completă, zilele comparate sunt."

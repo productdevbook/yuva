@@ -23314,6 +23314,10 @@ msgstr "ਗਾਹਕ ਨੇ ਸਿਰਫ਼ ਫਾਈਲਾਂ ਭੇਜੀਆ�
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "ਗੱਲਬਾਤ ਬੰਦ ਹੋਣ ’ਤੇ ਗਾਹਕ ਥੰਬਸ ਅੱਪ ਜਾਂ ਡਾਊਨ ਦਬਾਉਂਦਾ ਹੈ।"
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ਗਾਹਕ ਦਾ ਸੁਨੇਹਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਜਾਂ ਕਿਤੇ ਹੋਰ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ, ਇਸ ਲਈ ਇਹ ਸਵਾਲ ਹੁਣ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।"
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ਬਿੰਦੀਆਂ ਵਾਲਾ ਹਿੱਸਾ ਹਾਲੇ ਪੂਰਾ ਨਹੀਂ, ਤੁਲਨਾ ਵਾਲੇ ਦਿਨ ਪੂਰੇ ਹਨ।"

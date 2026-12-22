@@ -23314,6 +23314,10 @@ msgstr "வாடிக்கையாளர் கோப்புகளை ம�
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "உரையாடல் மூடப்படும்போது வாடிக்கையாளர் பெருவிரல் மேல் அல்லது கீழ் தட்டுகிறார்."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "வாடிக்கையாளரின் செய்தி அகற்றப்பட்டது அல்லது நகர்த்தப்பட்டது, எனவே இந்தக் கேள்வியை இனி சேமிக்க முடியாது."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "கோடிட்ட பகுதி இன்னும் முழுமையடையவில்லை, ஒப்பிடப்படும் நாட்கள் முழுமையானவை."

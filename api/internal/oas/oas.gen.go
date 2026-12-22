@@ -10752,7 +10752,7 @@ type AiQuestionCreate struct {
 	// ArticleIds Articles of this inbox's help center, of which one should be a source of the answer. Not with `hand_over`.
 	ArticleIds *[]uuid.UUID `json:"article_ids,omitempty"`
 
-	// ConversationId Takes the customer's last message.
+	// ConversationId Takes the customer's last message, or the one `message_id` names.
 	ConversationId *uuid.UUID `json:"conversation_id,omitempty"`
 
 	// DocumentIds Documents of this inbox, of which one should be a source of the answer. Not with `hand_over`.
@@ -10765,8 +10765,11 @@ type AiQuestionCreate struct {
 	// Locale The language of the question; the inbox's default when absent.
 	//
 	// Examples: en, tr
-	Locale   *LanguageTag `json:"locale,omitempty"`
-	Question *string      `json:"question,omitempty"`
+	Locale *LanguageTag `json:"locale,omitempty"`
+
+	// MessageId The customer's message in `conversation_id` that the text comes from. Only with `conversation_id`.
+	MessageId *uuid.UUID `json:"message_id,omitempty"`
+	Question  *string    `json:"question,omitempty"`
 
 	// RunId A run with the verdict `wrong`; takes the message it answered.
 	RunId *uuid.UUID `json:"run_id,omitempty"`

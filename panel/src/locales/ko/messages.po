@@ -23314,6 +23314,10 @@ msgstr "고객이 파일만 보냈습니다."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "대화가 종료되면 고객이 좋아요 또는 싫어요를 누릅니다."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "고객의 메시지가 삭제되었거나 이동되어 이 질문을 더 이상 저장할 수 없습니다."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "점선 부분은 아직 완전하지 않습니다. 비교 대상 날짜는 완전합니다."

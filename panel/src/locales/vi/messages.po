@@ -23314,6 +23314,10 @@ msgstr "Khách hàng chỉ gửi tệp."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Khách hàng nhấn thích hoặc không thích khi cuộc trò chuyện được đóng."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Tin nhắn của khách hàng đã bị gỡ hoặc chuyển đi, nên không thể lưu câu hỏi này nữa."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Phần nét đứt chưa hoàn chỉnh, còn các ngày so sánh thì đã đủ."

@@ -23314,6 +23314,10 @@ msgstr "Kunden sendte bare filer."
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "Kunden trykker tommel opp eller ned når en samtale lukkes."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "Kundens melding er fjernet eller flyttet, så dette spørsmålet kan ikke lenger lagres."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "Den stiplede delen er ikke komplett ennå, men dagene den sammenlignes med er det."

@@ -23314,6 +23314,10 @@ msgstr "కస్టమర్ ఫైళ్లు మాత్రమే పంప
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "సంభాషణ మూసివేసినప్పుడు కస్టమర్ థంబ్స్ అప్ లేదా డౌన్ నొక్కుతారు."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "కస్టమర్ సందేశం తీసివేయబడింది లేదా తరలించబడింది, కాబట్టి ఈ ప్రశ్నను ఇకపై సేవ్ చేయలేరు."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "చుక్కల భాగం ఇంకా పూర్తి కాలేదు, పోల్చిన రోజులు పూర్తయ్యాయి."

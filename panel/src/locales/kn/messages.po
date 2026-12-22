@@ -23314,6 +23314,10 @@ msgstr "ಗ್ರಾಹಕರು ಫೈಲ್‌ಗಳನ್ನು ಮಾತ್�
 msgid "The customer taps thumbs up or down when a conversation is closed."
 msgstr "ಸಂಭಾಷಣೆ ಮುಚ್ಚಿದಾಗ ಗ್ರಾಹಕ ಥಂಬ್ಸ್ ಅಪ್ ಅಥವಾ ಡೌನ್ ಒತ್ತುತ್ತಾರೆ."
 
+#: src/features/settings/ai/text.ts
+msgid "The customer’s message was removed or moved, so this question can no longer be saved."
+msgstr "ಗ್ರಾಹಕರ ಸಂದೇಶವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ ಅಥವಾ ಸ್ಥಳಾಂತರಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಈ ಪ್ರಶ್ನೆಯನ್ನು ಇನ್ನು ಉಳಿಸಲಾಗುವುದಿಲ್ಲ."
+
 #: src/components/ChartBlock.tsx
 msgid "The dashed part is not complete yet, the compared days are."
 msgstr "ಚುಕ್ಕೆ ಗೆರೆಯ ಭಾಗ ಇನ್ನೂ ಪೂರ್ಣವಾಗಿಲ್ಲ, ಹೋಲಿಸಿದ ದಿನಗಳು ಪೂರ್ಣವಾಗಿವೆ."
