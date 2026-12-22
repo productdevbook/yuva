@@ -1,6 +1,6 @@
 import { useInfiniteQuery, useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query"
 
-import { changedDocument } from "@/features/settings/ai/changes"
+import { beingRead, changedDocument } from "@/features/settings/ai/changes"
 import {
   api,
   unwrap,
@@ -15,6 +15,7 @@ import {
 } from "@/lib/api"
 import { keys } from "@/lib/keys"
 import { useSession } from "@/lib/session"
+import { uploadFile } from "@/lib/uploadFile"
 import { isSupport, useInboxes } from "@/lib/workspace"
 
 export function useAi(poll = false, enabled = true) {
@@ -115,7 +116,7 @@ export function useAiDocuments(inboxId: string) {
       } while (cursor)
       return items
     },
-    refetchInterval: (q) => (q.state.data?.some((d) => d.state === "waiting") ? 3_000 : false),
+    refetchInterval: (q) => (q.state.data?.some(beingRead) ? 3_000 : false),
   })
 }
 
@@ -124,7 +125,7 @@ export function useAiDocument(documentId: string, enabled: boolean) {
   return useQuery({
     queryKey: keys.aiDocument(ws, documentId),
     queryFn: () => unwrap(api.GET("/v1/ai/documents/{documentId}", { params: { path: { documentId } } })),
-    refetchInterval: (q) => (q.state.data?.state === "waiting" ? 3_000 : false),
+    refetchInterval: (q) => (q.state.data && beingRead(q.state.data) ? 3_000 : false),
     enabled,
   })
 }
@@ -137,7 +138,36 @@ export function useAiDocumentMutations(inboxId: string, documentId: string) {
     void qc.invalidateQueries({ queryKey: keys.aiDocuments(ws, inboxId) })
     void qc.invalidateQueries({ queryKey: keys.aiInbox(ws, inboxId) })
   }
+  const put = (data: AiDocument) => {
+    qc.setQueryData(keys.aiDocument(ws, data.id), data)
+    refresh()
+  }
+  const showTheirs = (err: unknown) => {
+    const theirs = changedDocument(err)
+    if (theirs) qc.setQueryData(keys.aiDocument(ws, documentId), theirs)
+  }
   return {
+    upload: useMutation({
+      mutationFn: ({ file, ...options }: { file: File } & Parameters<typeof uploadFile>[2]) =>
+        uploadFile<AiDocument>(
+          documentId
+            ? `/v1/ai/documents/${encodeURIComponent(documentId)}/file`
+            : `/v1/inboxes/${encodeURIComponent(inboxId)}/ai/documents`,
+          file,
+          options
+        ),
+      onSuccess: put,
+    }),
+    retry: useMutation({
+      mutationFn: () => unwrap(api.POST("/v1/ai/documents/{documentId}/retry", { params: { path } })),
+      onSuccess: put,
+    }),
+    confirm: useMutation({
+      mutationFn: (base_version: string) =>
+        unwrap(api.POST("/v1/ai/documents/{documentId}/confirm", { params: { path }, body: { base_version } })),
+      onSuccess: put,
+      onError: showTheirs,
+    }),
     create: useMutation({
       mutationFn: (body: AiDocumentCreate) =>
         unwrap(api.POST("/v1/inboxes/{inboxId}/ai/documents", { params: { path: { inboxId } }, body })),
@@ -146,14 +176,8 @@ export function useAiDocumentMutations(inboxId: string, documentId: string) {
     update: useMutation({
       mutationFn: (body: AiDocumentUpdate) =>
         unwrap(api.PATCH("/v1/ai/documents/{documentId}", { params: { path }, body })),
-      onSuccess: (data) => {
-        qc.setQueryData(keys.aiDocument(ws, documentId), data)
-        refresh()
-      },
-      onError: (err) => {
-        const theirs = changedDocument(err)
-        if (theirs) qc.setQueryData(keys.aiDocument(ws, documentId), theirs)
-      },
+      onSuccess: put,
+      onError: showTheirs,
     }),
     remove: useMutation({
       mutationFn: () => unwrap(api.DELETE("/v1/ai/documents/{documentId}", { params: { path } })),
@@ -162,14 +186,14 @@ export function useAiDocumentMutations(inboxId: string, documentId: string) {
   }
 }
 
-export function usePublicArticles(centerId: string, enabled: boolean) {
+export function useCenterArticles(centerId: string, enabled: boolean) {
   const { workspaceId: ws } = useSession()
   return useInfiniteQuery({
     queryKey: keys.aiArticles(ws, centerId),
     queryFn: ({ pageParam }) =>
       unwrap(
         api.GET("/v1/help-centers/{centerId}/articles", {
-          params: { path: { centerId }, query: { visibility: "public", cursor: pageParam, limit: 100 } },
+          params: { path: { centerId }, query: { cursor: pageParam, limit: 100 } },
         })
       ),
     initialPageParam: undefined as string | undefined,

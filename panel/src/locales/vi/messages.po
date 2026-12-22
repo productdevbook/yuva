@@ -2542,6 +2542,10 @@ msgstr "Một tin nhắn đã được thêm"
 msgid "A message was removed from a thread"
 msgstr "Một tin nhắn đã bị gỡ khỏi cuộc trò chuyện"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Mô hình có thể đọc sai giá, ngày tháng hoặc số điện thoại. Cho đến khi có người kiểm tra, văn bản chỉ được dùng trong bản nháp."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Trình giám sát phát hiện sự cố trước khách hàng của bạn và thay đổi trang giúp bạn."
@@ -2609,6 +2613,10 @@ msgstr "Một phần sản phẩm của bạn mà khách hàng phụ thuộc và
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "một khóa truy cập"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "Một tệp PDF có tối đa 100 trang."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3217,6 +3225,12 @@ msgstr "Thêm tên miền"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Thêm endpoint"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Thêm tệp"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4058,8 +4072,8 @@ msgid "An import is already running in this help center."
 msgstr "Một lần nhập đang chạy trong trung tâm trợ giúp này."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Một hộp thư có tối đa {most} văn bản."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Một hộp thư có tối đa {most} văn bản và tệp."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5208,7 +5222,7 @@ msgstr "Trước khi bạn kết nối"
 msgid "Before you send"
 msgstr "Trước khi gửi"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Đang đọc"
 
@@ -6034,6 +6048,11 @@ msgstr "Kiểm tra cài đặt"
 msgid "Check the records"
 msgstr "Kiểm tra các bản ghi"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Kiểm tra văn bản"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Kiểm tra những gì nó viết và thay đổi trong cuộc trò chuyện này. Không có gì được gửi cho đến khi bạn gửi."
@@ -6055,6 +6074,7 @@ msgid "Checkboxes always show."
 msgstr "Hộp kiểm luôn hiển thị."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Đã kiểm tra"
 
@@ -6276,7 +6296,7 @@ msgstr "Đồng hồ đổi vào {date}; giờ gửi vẫn là {start}–{end} t
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6607,6 +6627,8 @@ msgid "Connect Claude or OpenAI"
 msgstr "Kết nối Claude hoặc OpenAI"
 
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6993,6 +7015,9 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Việc sao chép tiếp tục từ chỗ đã dừng khi kết nối lại."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Chi phí"
@@ -7299,6 +7324,7 @@ msgstr "Khách hàng"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Khách hàng"
@@ -7311,7 +7337,7 @@ msgstr "Khách hàng chưa thể thấy mục này."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Khách hàng nhận đúng những gì được viết, không ai xem lại trước."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Được nói với khách hàng"
 
@@ -7347,6 +7373,10 @@ msgstr "Khách hàng có ngôn ngữ không nằm trong danh sách sẽ đọc v
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Khách hàng viết qua chat, ứng dụng hoặc e-mail; đánh giá, phân công và SLA hoạt động ở đây."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Khách hàng, sau khi kiểm tra"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8277,6 +8307,7 @@ msgid "Down since {since}"
 msgstr "Ngừng hoạt động từ {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Tải xuống"
@@ -8862,6 +8893,7 @@ msgstr "Nhập tên."
 msgid "Enter a size in MB, such as 10."
 msgstr "Nhập kích thước theo MB, ví dụ 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Nhập tiêu đề có ít nhất 3 ký tự."
@@ -9254,6 +9286,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9406,9 @@ msgstr "Số liệu theo danh sách"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Tệp"
 
@@ -11675,7 +11711,7 @@ msgid "Keep everything"
 msgstr "Giữ tất cả"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Giữ của tôi"
 
@@ -11864,7 +11900,9 @@ msgstr "Nhãn phân loại cuộc trò chuyện theo chủ đề; quy tắc, th�
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12543,7 +12581,7 @@ msgstr "Lâu nhất:"
 msgid "Look"
 msgstr "Giao diện"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Xem phiên bản của họ"
 
@@ -15152,6 +15190,10 @@ msgstr "Sau một phút vẫn chưa thấy? Hãy xem trong thư mục thư rác,
 msgid "Not tracked"
 msgstr "Không theo dõi"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Không dùng"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15533,6 +15575,10 @@ msgstr "Số {place} trong danh sách quy tắc · đổi {when}"
 msgid "Numbered list"
 msgstr "Danh sách đánh số"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Các con số, ngày tháng và địa chỉ được đánh dấu. Hãy so sánh với bản gốc."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15774,6 +15820,10 @@ msgstr "Cứ {every} một thư"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Một trong số đó nằm trong Thùng rác hoặc thư rác, là e-mail mới chưa gửi, hoặc thuộc loại khác. Phản hồi chỉ gộp với phản hồi."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Một trang có nhiều chữ hơn mức có thể đọc trong một lần."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16505,6 +16555,7 @@ msgid "Origin"
 msgstr "Nguồn gốc"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Bản gốc"
@@ -16695,6 +16746,10 @@ msgstr "Gói cho React, Next.js và Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Trang"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Trang {number}"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Trang họ đã đồng ý (không bắt buộc)"
@@ -16704,6 +16759,8 @@ msgstr "Trang họ đã đồng ý (không bắt buộc)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Trang"
@@ -16711,6 +16768,10 @@ msgstr "Trang"
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Các trang nhúng khóa cũ không thể bắt đầu chat cho đến khi bạn cập nhật đoạn mã. Khách đang chat vẫn giữ phiên của họ."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Các trang đã đọc được giữ lại và không phải trả tiền lần nữa."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16898,6 +16959,10 @@ msgstr "Tạm dừng đến {when}. Nguồn cấp của bạn vẫn đầy lên;
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Đã tạm dừng. Không đọc gì từ {from} cho đến khi bạn tiếp tục."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, văn bản hoặc HTML, tối đa {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17297,6 +17362,7 @@ msgid "Pick the file to import."
 msgstr "Chọn tệp cần nhập."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Chọn tệp, hoặc thả vào đây"
 
@@ -18077,6 +18143,10 @@ msgstr "Đọc cuộc trò chuyện, tin nhắn, nhãn và phản hồi mẫu"
 msgid "Read help centers, collections and articles"
 msgstr "Đọc trung tâm trợ giúp, bộ sưu tập và bài viết"
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read it for up to {most}"
+msgstr "Đọc với chi phí tối đa {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Đọc danh sách gửi thư, người đăng ký và bản ghi đồng ý"
@@ -18126,6 +18196,10 @@ msgstr "Đọc hướng dẫn"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Đọc không gian làm việc, thành viên, hộp thư và kênh"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read this PDF?"
+msgstr "Đọc tệp PDF này?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18256,7 @@ msgstr "Lượt đọc, 30 ngày"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Sẵn sàng"
 
@@ -18740,6 +18814,11 @@ msgstr "Đã mở lại"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Thay thế"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Thay tệp"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21478,6 +21557,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Các trang web đã tải cửa sổ chat trong 90 ngày qua, mới nhất trước. Cập nhật trực tiếp."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Kích thước"
@@ -21694,6 +21774,10 @@ msgstr "Một số liên kết dùng http: thay vì https:."
 msgid "Some of the values are not valid."
 msgstr "Một số giá trị không hợp lệ."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Không đọc được một số trang."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Một số phần của tệp chưa đến. Hãy chọn lại cùng tệp để gửi chúng."
@@ -21709,6 +21793,10 @@ msgstr "Đã có người hủy đăng ký danh sách gửi thư này từ đây
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Ai đó trả lời một thư chuyển tiếp"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Có người đã thay đổi văn bản này. Hãy kiểm tra lại."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21823,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Trong lúc đó có người đã lưu văn bản này."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Có người đã lưu văn bản này khi bạn đang chỉnh sửa."
@@ -22623,8 +22712,8 @@ msgstr "Thành viên nhóm cho {sender}"
 msgid "Team note"
 msgstr "Ghi chú của nhóm"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Chỉ nhóm"
 
@@ -22707,6 +22796,7 @@ msgstr "Thử nghiệm chỉ gửi đến thành viên của không gian làm vi
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22822,13 +22912,21 @@ msgstr "Trợ lý không tự trả lời bằng ngôn ngữ này."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Trợ lý đang xử lý. Có thể mất một phút."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Trợ lý có thể lặp lại điều này với bất kỳ ai viết cho bạn."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Trợ lý có thể dùng nội dung của tệp. Bản thân tệp không bao giờ được gửi cho khách hàng."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Trợ lý ngừng dùng văn bản này ngay lập tức."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Trợ lý ngừng dùng văn bản cũ ngay lập tức."
 
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
@@ -23331,6 +23429,20 @@ msgstr "Trường chỉ hiện, và chặn việc đóng, trong các cuộc trò
 msgid "The file"
 msgstr "Tệp"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Không đọc được tệp"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Tệp có hơn 400.000 ký tự văn bản."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Tệp không có văn bản."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Tệp không chứa tin nhắn nào."
@@ -23346,6 +23458,15 @@ msgstr "Tệp nặng {size}; máy chủ này nhận tệp xuất tối đa {max}
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Tệp là mboxo cũ hơn"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Đang đọc tệp."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Tệp bị hỏng hoặc không đọc được."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23485,13 @@ msgstr "Tệp lớn hơn 20 MB. Hãy chia thành các tệp nhỏ hơn."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Tệp lớn hơn mức máy chủ này nhận cho một tệp xuất. Hãy chia nhỏ bản xuất, hoặc hỏi người vận hành máy chủ."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Tệp được bảo vệ. Hãy gỡ bảo vệ rồi thêm lại."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Tệp quá lớn."
@@ -23840,6 +23967,10 @@ msgstr "Mục cũ nhất đã chờ từ {0}: “{1}”."
 msgid "The original changed after this translation was written."
 msgstr "Bản gốc đã thay đổi sau khi bản dịch này được viết."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Không hiển thị được bản gốc. Hãy tải xuống."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "Hộp thư kia không có kênh email, nên cuộc trò chuyện email này không thể chuyển đến đó. Hãy thêm kênh email cho nó trước."
@@ -23883,6 +24014,10 @@ msgstr "Trang hoặc sự cố này không công khai"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Trang sẽ không còn trả lời trên tên miền này. Địa chỉ của nó trên máy chủ này vẫn hoạt động."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Các trang của tệp PDF được gửi đến {provider} để chép lại nội dung."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,6 +24134,7 @@ msgstr "Nhà cung cấp yêu cầu chậm lại"
 msgid "The provider declined to answer"
 msgstr "Nhà cung cấp từ chối trả lời"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Nhà cung cấp không trả lời, hoặc báo có vấn đề với khóa hay tài khoản."
@@ -24375,6 +24511,10 @@ msgstr "Thử nghiệm vẫn chỉ gửi đến các thành viên bạn chọn, 
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Phép thử dừng ở một bước."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Văn bản đúng"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
@@ -24973,6 +25113,7 @@ msgstr "Địa chỉ email này đã bị trả lại hoặc khiếu nại, nên
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Mục này đã được lên lịch. Một thành viên có quyền xuất bản sẽ thực hiện."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Loại tệp này không được phép."
@@ -25232,6 +25373,7 @@ msgid "This month’s budget is spent"
 msgstr "Đã hết ngân sách tháng này"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Đã hết ngân sách tháng này. Tăng ngân sách để tiếp tục."
@@ -25562,6 +25704,7 @@ msgstr "Thời gian chờ"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25739,10 @@ msgstr "cho thành viên có <0>ít hơn {cap}</0> cuộc trò chuyện đang m�
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Để đưa danh sách khách hàng vào mà không đăng ký cho ai."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Cần kiểm tra"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25902,7 @@ msgstr "Tin cậy chứng chỉ này cho máy chủ này. Chỉ làm vậy nếu
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Thử lại"
@@ -26291,6 +26439,10 @@ msgstr "Hoạt động"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Tối đa {max} và 100.000 dòng, có dòng tiêu đề. Tệp Excel mã hóa Thổ Nhĩ Kỳ hoặc phương Tây và các cột phân tách bằng dấu phẩy, dấu chấm phẩy hoặc tab được đọc nguyên trạng."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "up to {most}"
+msgstr "tối đa {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Tối đa 100 ký tự."
@@ -26382,6 +26534,7 @@ msgid "Upload logo"
 msgstr "Tải logo lên"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Tải lên {name}"
@@ -26578,7 +26731,7 @@ msgid "Use the usual choice"
 msgstr "Dùng lựa chọn thông thường"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Dùng phiên bản của họ"
 
@@ -26598,7 +26751,7 @@ msgstr "Dùng cho các cuộc trò chuyện giao cho đội này mà không có 
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Dùng trong việc giao và bộ lọc; mô tả hiện dưới tên trong danh sách nhóm."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Chỉ dùng trong bản nháp mà một thành viên đọc trước."
 
@@ -27660,8 +27813,9 @@ msgstr "Ai được báo rằng một mục tiêu sắp đến hạn hoặc đã
 msgid "Who is it for?"
 msgstr "Dành cho ai?"
 
+#: src/features/settings/ai/AudienceField.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Được nói với ai"
 

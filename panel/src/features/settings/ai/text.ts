@@ -21,15 +21,23 @@ export const PROVIDERS: Record<AiProvider, { name: string; keys: string; terms: 
 
 export const textLink = (inboxId: string, documentId: string) => `/settings/ai/${inboxId}/texts/${documentId}`
 
+export const checkLink = (inboxId: string, documentId: string) => `${textLink(inboxId, documentId)}/check`
+
+export const knowledgeLink = (inboxId: string) => `/settings/ai/${inboxId}?tab=knowledge`
+
+export const roundedUp = (usd: number) => (usd < 0.1 ? usd : Math.ceil(Number((usd * 100).toFixed(4))) / 100)
+
 export function useMoney() {
   const { i18n } = useLingui()
   const format = (n: number, options: Intl.NumberFormatOptions) =>
     new Intl.NumberFormat(i18n.locale, { style: "currency", currency: "USD", ...options }).format(n)
+  const exact = (n: number) =>
+    n > 0 && n < 0.1
+      ? format(n, { maximumSignificantDigits: 2 })
+      : format(n, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })
   return {
-    exact: (n: number) =>
-      n > 0 && n < 0.1
-        ? format(n, { maximumSignificantDigits: 2 })
-        : format(n, { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }),
+    exact,
+    most: (n: number) => exact(roundedUp(n)),
     range: ({ low, high }: { low: number; high: number }) =>
       low >= 2
         ? ([
@@ -80,8 +88,19 @@ export function useAiError() {
         return t`The provider did not answer. Try again.`
       case "hosted_limit": {
         const most = /\d+/.exec(detail)?.[0]
-        return most ? t`An inbox can have at most ${most} texts.` : text(error)
+        return most ? t`An inbox can have at most ${most} texts and files.` : text(error)
       }
+      case "file_too_large":
+        return t`The file is too large.`
+      case "document_not_read":
+        return t`The file is being read.`
+      case "document_unreadable":
+        if (detail.includes("encrypted")) return t`The file is protected. Remove the protection, then add it again.`
+        if (detail.includes("no text")) return t`The file has no text.`
+        if (detail.includes("100 pages")) return t`A PDF can have at most 100 pages.`
+        if (detail.includes("400000")) return t`The file has more than 400,000 characters of text.`
+        if (detail.includes("must be")) return t`This file type is not allowed.`
+        return t`The file is damaged or cannot be read.`
     }
     return text(error)
   }

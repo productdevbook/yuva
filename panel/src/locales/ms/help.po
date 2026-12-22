@@ -126,6 +126,10 @@ msgstr "Menambah perkataan yang digunakan pembaca pada kata carian artikel juga 
 msgid "Address"
 msgstr "Alamat"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "Ejen AI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "Cipta pusat bantuan"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "Selepas diterbitkan, pelanggan menemuinya di halaman awam, dalam widget dan dalam aplikasi anda."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "Kandungannya boleh diberitahu kepada pelanggan, tanpa pautan kepadanya."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "Kandungannya boleh diberitahu kepada pelanggan."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "Pelanggan tidak akan melihat artikel ini lagi."
@@ -379,6 +391,10 @@ msgstr "Penerangan"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "Perbezaan"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "Jangan guna"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "Semua terjemahan, semakannya dan pengiranya dipadam."
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "Semua orang"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "Sesiapa yang menulis kepada anda boleh diberitahu kandungan artikel ini."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "Hanya {0} pembaca mendapatinya membantu. Pembaca menulis kepada anda sej
 msgid "Only for your team?"
 msgstr "Untuk pasukan anda sahaja?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "Hanya ahli yang boleh menerbitkan boleh mengubah ini."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "Hanya rakan sepasukan yang melihat peti masuk ini membacanya. Artikel ini tidak boleh dihantar kepada pelanggan."
@@ -1003,6 +1027,14 @@ msgstr "Pasukan"
 msgid "Team only"
 msgstr "Pasukan sahaja"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "Beritahu pelanggan"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "Ejen tidak mengetahui artikel ini."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "Draf sama dengan salinan yang diterbitkan."
@@ -1088,6 +1120,14 @@ msgstr "Tanpa tajuk"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "Dikemas kini"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "Guna"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "Hanya digunakan dalam draf yang dibaca ahli dahulu."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

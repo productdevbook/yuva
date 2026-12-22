@@ -115,9 +115,10 @@ send `visibility` when you create the article or with
 - **Your own site.** `GET /articles` and `GET /search` under `/v1/help-centers/{centerId}` return both kinds to
   members and API keys. A site built on them asks for `visibility=public`.
 - **The AI agent.** Where the inbox has an AI agent set up, it uses a published internal article only for drafts that a
-  member reads first, and the draft says that it used team-only content. `PATCH` the article with
-  `{"ai_use": "answers"}` to let the agent also tell customers what it says, never with a link to it, or with
-  `{"ai_use": "never"}` to keep any article, public or internal, from the agent. That needs the right to publish,
+  member reads first, and the draft says that it used team-only content. The article's details in the panel have the
+  choice under "AI agent": "Use", "Do not use" and, for a team-only article, "Tell customers". Over the API, `PATCH`
+  the article with `{"ai_use": "answers"}` to let the agent also tell customers what it says, never with a link to
+  it, or with `{"ai_use": "never"}` to keep any article, public or internal, from the agent. That needs the right to publish,
   also for a draft; an assistant or OAuth token cannot do it. An article that becomes internal loses the mark
   `answers`. The audit log records `help.article_ai_use_changed`.
 - **Images** of an internal article have addresses nobody can guess, but whoever has the address can open the

@@ -2542,6 +2542,10 @@ msgstr "Ένα μήνυμα προστέθηκε"
 msgid "A message was removed from a thread"
 msgstr "Ένα μήνυμα αφαιρέθηκε από τη συζήτηση"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Ένα μοντέλο μπορεί να διαβάσει λάθος μια τιμή, μια ημερομηνία ή έναν αριθμό τηλεφώνου. Μέχρι να ελέγξει κάποιος το κείμενο, χρησιμοποιείται μόνο σε πρόχειρα."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Μια παρακολούθηση εντοπίζει ένα πρόβλημα πριν από τους πελάτες σας και αλλάζει τη σελίδα για εσάς."
@@ -2609,6 +2613,10 @@ msgstr "Ένα μέρος του προϊόντος σας από το οποί�
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "κλειδί πρόσβασης"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "Ένα PDF μπορεί να έχει έως 100 σελίδες."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3217,6 +3225,12 @@ msgstr "Προσθήκη domain"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Προσθήκη endpoint"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Προσθήκη αρχείου"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4058,8 +4072,8 @@ msgid "An import is already running in this help center."
 msgstr "Μια εισαγωγή εκτελείται ήδη σε αυτό το κέντρο βοήθειας."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Τα εισερχόμενα μπορούν να έχουν έως {most} κείμενα."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Τα εισερχόμενα μπορούν να έχουν έως {most} κείμενα και αρχεία."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5208,7 +5222,7 @@ msgstr "Πριν συνδέσετε"
 msgid "Before you send"
 msgstr "Πριν στείλετε"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Διαβάζεται"
 
@@ -6034,6 +6048,11 @@ msgstr "Έλεγχος της εγκατάστασης"
 msgid "Check the records"
 msgstr "Έλεγχος των εγγραφών"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Έλεγχος κειμένου"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Ελέγξτε τι γράφει και αλλάζει σε αυτή τη συνομιλία. Τίποτα δεν στέλνεται μέχρι να το στείλετε εσείς."
@@ -6055,6 +6074,7 @@ msgid "Checkboxes always show."
 msgstr "Τα πλαίσια επιλογής εμφανίζονται πάντα."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Ελέγχθηκε"
 
@@ -6276,7 +6296,7 @@ msgstr "Η ώρα αλλάζει στις {date}· οι ώρες παραμέν�
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6607,6 +6627,8 @@ msgid "Connect Claude or OpenAI"
 msgstr "Σύνδεση Claude ή OpenAI"
 
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6993,6 +7015,9 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Η αντιγραφή συνεχίζεται από εκεί που σταμάτησε μόλις συνδεθεί ξανά."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Κόστος"
@@ -7299,6 +7324,7 @@ msgstr "Πελάτης"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Πελάτες"
@@ -7311,7 +7337,7 @@ msgstr "Οι πελάτες δεν μπορούν να το δουν ακόμη.
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Οι πελάτες λαμβάνουν ό,τι γράφουν, χωρίς να το ελέγξει κανείς πρώτα."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Μπορεί να ειπωθεί σε πελάτες"
 
@@ -7347,6 +7373,10 @@ msgstr "Οι πελάτες που η γλώσσα τους δεν είναι σ
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Οι πελάτες γράφουν μέσω chat, εφαρμογής ή e-mail· αξιολογήσεις, ανάθεση και SLA λειτουργούν εδώ."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Πελάτες, μετά τον έλεγχο"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8277,6 +8307,7 @@ msgid "Down since {since}"
 msgstr "Εκτός λειτουργίας από {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Λήψη"
@@ -8862,6 +8893,7 @@ msgstr "Εισαγάγετε όνομα."
 msgid "Enter a size in MB, such as 10."
 msgstr "Εισαγάγετε μέγεθος σε MB, για παράδειγμα 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Εισαγάγετε τίτλο με τουλάχιστον 3 χαρακτήρες."
@@ -9254,6 +9286,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9406,9 @@ msgstr "Στοιχεία ανά λίστα"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Αρχείο"
 
@@ -11675,7 +11711,7 @@ msgid "Keep everything"
 msgstr "Διατήρηση όλων"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Κράτηση του δικού μου"
 
@@ -11864,7 +11900,9 @@ msgstr "Οι ετικέτες ταξινομούν τις συνομιλίες �
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12543,7 +12581,7 @@ msgstr "Μεγαλύτερη:"
 msgid "Look"
 msgstr "Εμφάνιση"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Προβολή της δικής τους έκδοσης"
 
@@ -15152,6 +15190,10 @@ msgstr "Δεν έφτασε μετά από ένα λεπτό; Κοιτάξτε 
 msgid "Not tracked"
 msgstr "Χωρίς παρακολούθηση"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Δεν χρησιμοποιείται"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15533,6 +15575,10 @@ msgstr "Αριθμός {place} στη λίστα κανόνων · άλλαξε 
 msgid "Numbered list"
 msgstr "Αριθμημένη λίστα"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Οι αριθμοί, οι ημερομηνίες και οι διευθύνσεις είναι επισημασμένα. Συγκρίνετέ τα με το πρωτότυπο."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15774,6 +15820,10 @@ msgstr "Ένα e-mail κάθε {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Κάποιο από αυτά βρίσκεται στον Κάδο ή στα spam, είναι ένα μη απεσταλμένο νέο e-mail ή είναι άλλου είδους. Τα σχόλια συγχωνεύονται μόνο με σχόλια."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Μία σελίδα έχει περισσότερο κείμενο από όσο μπορεί να διαβαστεί με τη μία."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16505,6 +16555,7 @@ msgid "Origin"
 msgstr "Προέλευση"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Πρωτότυπο"
@@ -16695,6 +16746,10 @@ msgstr "Πακέτο για React, Next.js και Nuxt: <0>npm install useyuva</
 msgid "Page"
 msgstr "Σελίδα"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Σελίδα {number}"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Σελίδα όπου συναίνεσαν (προαιρετικά)"
@@ -16704,6 +16759,8 @@ msgstr "Σελίδα όπου συναίνεσαν (προαιρετικά)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Σελίδες"
@@ -16711,6 +16768,10 @@ msgstr "Σελίδες"
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Οι σελίδες που ενσωματώνουν το παλιό κλειδί δεν μπορούν πια να ξεκινούν συνομιλίες μέχρι να ενημερώσετε το απόσπασμα. Οι επισκέπτες που ήδη συνομιλούν κρατούν τη συνεδρία τους."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Οι σελίδες που διαβάστηκαν διατηρούνται και δεν πληρώνονται ξανά."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16898,6 +16959,10 @@ msgstr "Σε παύση έως {when}. Η ροή σας εξακολουθεί �
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Σε παύση. Τίποτα δεν διαβάζεται από το {from} μέχρι να συνεχίσετε."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, κείμενο ή HTML, έως {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17297,6 +17362,7 @@ msgid "Pick the file to import."
 msgstr "Επιλέξτε το αρχείο προς εισαγωγή."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Επιλέξτε το αρχείο ή αφήστε το εδώ"
 
@@ -18077,6 +18143,10 @@ msgstr "Ανάγνωση συνομιλιών, μηνυμάτων, ετικετ�
 msgid "Read help centers, collections and articles"
 msgstr "Ανάγνωση κέντρων βοήθειας, συλλογών και άρθρων"
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read it for up to {most}"
+msgstr "Ανάγνωση με έως {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Ανάγνωση λιστών αλληλογραφίας, συνδρομητών και καταγραφών συναίνεσης"
@@ -18126,6 +18196,10 @@ msgstr "Διαβάστε τον οδηγό"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Ανάγνωση του χώρου εργασίας, των μελών, των εισερχομένων και των καναλιών"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read this PDF?"
+msgstr "Ανάγνωση αυτού του PDF;"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18256,7 @@ msgstr "Αναγνώσεις, 30 ημέρες"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Έτοιμο"
 
@@ -18740,6 +18814,11 @@ msgstr "Άνοιξε ξανά"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Αντικατάσταση"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Αντικατάσταση αρχείου"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21478,6 +21557,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Ιστότοποι που φόρτωσαν το παράθυρο συνομιλίας τις τελευταίες 90 ημέρες, με τον νεότερο πρώτο. Ενημερώνεται ζωντανά."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Μέγεθος"
@@ -21694,6 +21774,10 @@ msgstr "Ορισμένοι σύνδεσμοι χρησιμοποιούν http: �
 msgid "Some of the values are not valid."
 msgstr "Ορισμένες από τις τιμές δεν είναι έγκυρες."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Ορισμένες σελίδες δεν ήταν δυνατό να διαβαστούν."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Ορισμένα μέρη του αρχείου δεν έφτασαν. Επιλέξτε ξανά το ίδιο αρχείο για να σταλούν."
@@ -21709,6 +21793,10 @@ msgstr "Κάποιος έχει ήδη διαγραφεί από αυτή τη �
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Κάποιος απαντά σε μια προώθηση"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Κάποιος άλλαξε αυτό το κείμενο. Ελέγξτε το ξανά."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21823,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Κάποιος αποθήκευσε αυτό το κείμενο στο μεταξύ."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Κάποιος αποθήκευσε αυτό το κείμενο ενώ το επεξεργαζόσασταν."
@@ -22623,8 +22712,8 @@ msgstr "Μέλος της ομάδας για {sender}"
 msgid "Team note"
 msgstr "Σημείωση ομάδας"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Μόνο η ομάδα"
 
@@ -22707,6 +22796,7 @@ msgstr "Οι δοκιμές πηγαίνουν μόνο σε μέλη του χ�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22822,13 +22912,21 @@ msgstr "Ο πράκτορας δεν απαντά μόνος του σε αυτ�
 msgid "The agent is working on it. This can take a minute."
 msgstr "Ο πράκτορας το επεξεργάζεται. Μπορεί να διαρκέσει ένα λεπτό."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Ο πράκτορας μπορεί να το επαναλάβει σε όποιον σας γράψει."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Ο πράκτορας μπορεί να χρησιμοποιεί το κείμενό του. Το ίδιο το αρχείο δεν στέλνεται ποτέ σε πελάτες."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Ο πράκτορας σταματά αμέσως να το χρησιμοποιεί."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Ο πράκτορας σταματά αμέσως να χρησιμοποιεί το παλιό κείμενο."
 
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
@@ -23331,6 +23429,20 @@ msgstr "Το πεδίο εμφανίζεται και εμποδίζει το κ
 msgid "The file"
 msgstr "Το αρχείο"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Δεν ήταν δυνατή η ανάγνωση του αρχείου"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Το αρχείο έχει πάνω από 400.000 χαρακτήρες κειμένου."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Το αρχείο δεν έχει κείμενο."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Το αρχείο δεν περιέχει μηνύματα."
@@ -23346,6 +23458,15 @@ msgstr "Το αρχείο είναι {size}· αυτός ο διακομιστή
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Το αρχείο είναι παλαιότερο αρχείο mboxo"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Το αρχείο διαβάζεται."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Το αρχείο είναι κατεστραμμένο ή δεν διαβάζεται."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23485,13 @@ msgstr "Το αρχείο είναι μεγαλύτερο από 20 MB. Χωρί
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Το αρχείο είναι μεγαλύτερο από όσο δέχεται αυτός ο διακομιστής για ένα αρχείο εξαγωγής. Χωρίστε την εξαγωγή ή ρωτήστε τον διαχειριστή του διακομιστή."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Το αρχείο είναι προστατευμένο. Αφαιρέστε την προστασία και προσθέστε το ξανά."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Το αρχείο είναι πολύ μεγάλο."
@@ -23840,6 +23967,10 @@ msgstr "Το παλαιότερο περιμένει από {0}: «{1}»."
 msgid "The original changed after this translation was written."
 msgstr "Το πρωτότυπο άλλαξε αφού γράφτηκε αυτή η μετάφραση."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Δεν ήταν δυνατή η εμφάνιση του πρωτοτύπου. Κατεβάστε το."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "Τα άλλα εισερχόμενα δεν έχουν κανάλι e-mail, οπότε αυτή η συνομιλία e-mail δεν μπορεί να μετακινηθεί εκεί. Προσθέστε πρώτα ένα κανάλι e-mail."
@@ -23883,6 +24014,10 @@ msgstr "Η σελίδα ή το περιστατικό δεν είναι δημ�
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Η σελίδα δεν θα απαντά πλέον σε αυτό το domain. Η διεύθυνσή της σε αυτόν τον διακομιστή συνεχίζει να λειτουργεί."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Οι σελίδες ενός PDF στέλνονται στον πάροχο {provider}, που γράφει το κείμενό τους."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,6 +24134,7 @@ msgstr "Ο πάροχος ζήτησε να επιβραδύνετε"
 msgid "The provider declined to answer"
 msgstr "Ο πάροχος αρνήθηκε να απαντήσει"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Ο πάροχος δεν απάντησε ή αναφέρει πρόβλημα με το κλειδί ή τον λογαριασμό."
@@ -24375,6 +24511,10 @@ msgstr "Η δοκιμή πηγαίνει και πάλι μόνο στα μέλ�
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Η δοκιμή σταμάτησε σε ένα βήμα."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Το κείμενο είναι σωστό"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
@@ -24973,6 +25113,7 @@ msgstr "Αυτή η διεύθυνση e-mail επέστρεψε ή παραπο
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Αυτή η καταχώριση είναι προγραμματισμένη. Την εκτελεί ένα μέλος που μπορεί να δημοσιεύει."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Αυτός ο τύπος αρχείου δεν επιτρέπεται."
@@ -25232,6 +25373,7 @@ msgid "This month’s budget is spent"
 msgstr "Ο προϋπολογισμός του μήνα εξαντλήθηκε"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Ο προϋπολογισμός του μήνα εξαντλήθηκε. Αυξήστε τον για να συνεχίσετε."
@@ -25562,6 +25704,7 @@ msgstr "Χρονικό όριο"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25739,10 @@ msgstr "σε μέλος με <0>λιγότερες από {cap}</0> ανοιχτ
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Για να φέρετε μια λίστα πελατών χωρίς να εγγράψετε κανέναν."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Για έλεγχο"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25902,7 @@ msgstr "Εμπιστευτείτε αυτό το πιστοποιητικό γι
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Δοκιμή ξανά"
@@ -26291,6 +26439,10 @@ msgstr "Σε λειτουργία"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Έως {max} και 100.000 γραμμές, με γραμμή κεφαλίδας. Τα αρχεία Excel σε τουρκική ή δυτική κωδικοποίηση και οι στήλες που χωρίζονται με κόμματα, ερωτηματικά ή tab διαβάζονται ως έχουν."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "up to {most}"
+msgstr "έως {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Έως 100 χαρακτήρες."
@@ -26382,6 +26534,7 @@ msgid "Upload logo"
 msgstr "Μεταφόρτωση λογοτύπου"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Μεταφόρτωση του {name}"
@@ -26578,7 +26731,7 @@ msgid "Use the usual choice"
 msgstr "Χρήση της συνήθους επιλογής"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Χρήση της δικής τους έκδοσης"
 
@@ -26598,7 +26751,7 @@ msgstr "Χρησιμοποιείται για συνομιλίες που δόθ
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Χρησιμοποιείται στην ανάθεση και στα φίλτρα· η περιγραφή εμφανίζεται κάτω από το όνομα στη λίστα ομάδων."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Χρησιμοποιείται μόνο σε πρόχειρα που διαβάζει πρώτα ένα μέλος."
 
@@ -27660,8 +27813,9 @@ msgstr "Ποιοι μαθαίνουν ότι ένας στόχος λήγει σ
 msgid "Who is it for?"
 msgstr "Για ποιον είναι;"
 
+#: src/features/settings/ai/AudienceField.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Σε ποιον μπορεί να ειπωθεί"
 

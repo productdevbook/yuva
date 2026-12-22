@@ -116,8 +116,10 @@ yalnızca onları gösterebilir. API ile makaleyi oluştururken `visibility` gö
 - **Kendi siteniz.** `/v1/help-centers/{centerId}` altındaki `GET /articles` ve `GET /search`, üyelere ve API
   anahtarlarına iki türü de döndürür. Bunlarla kurulan bir site `visibility=public` ister.
 - **Yapay zekâ temsilcisi.** Gelen kutusunda yapay zekâ temsilcisi kuruluysa, yayındaki ekip içi makaleyi yalnızca bir
-  üyenin önce okuduğu taslaklarda kullanır; taslak, ekip içi içerik kullandığını söyler. Makalenin söylediklerini
-  müşterilere de anlatabilmesi için makaleyi `PATCH` ile `{"ai_use": "answers"}` yapın (bağlantısı hiç verilmez);
+  üyenin önce okuduğu taslaklarda kullanır; taslak, ekip içi içerik kullandığını söyler. Panelde makalenin
+  ayrıntılarında, "Yapay zekâ temsilcisi" altında seçilir: "Kullan", "Kullanma" ve ekip içi makalede "Müşterilere
+  söyle". API ile, makalenin söylediklerini müşterilere de anlatabilmesi için makaleyi `PATCH` ile
+  `{"ai_use": "answers"}` yapın (bağlantısı hiç verilmez);
   herkese açık ya da ekip içi bir makaleyi temsilciden uzak tutmak için `{"ai_use": "never"}` gönderin. Bunun için
   taslakta da yayınlama yetkisi gerekir; asistan ya da OAuth belirteci yapamaz. Ekip içi olan makale `answers`
   işaretini kaybeder. Denetim günlüğü `help.article_ai_use_changed` kaydeder.

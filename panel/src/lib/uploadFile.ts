@@ -11,12 +11,17 @@ function parsed(text: string) {
 export function uploadFile<T>(
   path: string,
   file: File,
-  { signal, onProgress }: { signal: AbortSignal; onProgress: (sent: number) => void }
+  {
+    signal,
+    onProgress,
+    fields = {},
+  }: { signal: AbortSignal; onProgress: (sent: number) => void; fields?: Record<string, string> }
 ) {
   return new Promise<T>((resolve, reject) => {
     // fetch reports no upload progress.
     const xhr = new XMLHttpRequest()
     const form = new FormData()
+    for (const [name, value] of Object.entries(fields)) form.append(name, value)
     form.append("file", file, file.name)
     xhr.open("POST", path)
     const ws = currentWorkspace()

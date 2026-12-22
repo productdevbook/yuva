@@ -2542,6 +2542,10 @@ msgstr "Sporočilo je bilo dodano"
 msgid "A message was removed from a thread"
 msgstr "Sporočilo je bilo odstranjeno iz pogovora"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "Model lahko napačno prebere ceno, datum ali telefonsko številko. Dokler nekdo ne preveri besedila, se uporablja samo v osnutkih."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "Nadzornik opazi težavo, preden jo opazijo vaše stranke, in namesto vas spremeni stran."
@@ -2609,6 +2613,10 @@ msgstr "Del vašega izdelka, od katerega so stranke odvisne."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "passkey"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "PDF ima lahko največ 100 strani."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3217,6 +3225,12 @@ msgstr "Dodaj domeno"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "Dodaj končno točko"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "Dodaj datoteko"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4058,8 +4072,8 @@ msgid "An import is already running in this help center."
 msgstr "Uvoz v tem centru za pomoč že poteka."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "Nabiralnik ima lahko največ {most} besedil."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "Nabiralnik ima lahko največ {most} besedil in datotek."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5208,7 +5222,7 @@ msgstr "Preden se povežete"
 msgid "Before you send"
 msgstr "Pred pošiljanjem"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "Se bere"
 
@@ -6034,6 +6048,11 @@ msgstr "Preveri namestitev"
 msgid "Check the records"
 msgstr "Preveri zapise"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "Preveri besedilo"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "Preverite, kaj piše in spreminja v tem pogovoru. Nič se ne pošlje, dokler ne pošljete vi."
@@ -6055,6 +6074,7 @@ msgid "Checkboxes always show."
 msgstr "Potrditvena polja so vedno prikazana."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "Preverjeno"
 
@@ -6276,7 +6296,7 @@ msgstr "Ure se spremenijo {date}; ure ostanejo {start}–{end} po lokalnem času
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6607,6 +6627,8 @@ msgid "Connect Claude or OpenAI"
 msgstr "Poveži Claude ali OpenAI"
 
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6993,6 +7015,9 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "Kopiranje se nadaljuje tam, kjer se je ustavilo, ko je spet povezano."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "Cena"
@@ -7299,6 +7324,7 @@ msgstr "Stranka"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "Stranke"
@@ -7311,7 +7337,7 @@ msgstr "Stranke tega še ne vidijo."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "Stranke dobijo, kar napišejo, brez predhodnega pregleda."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "Se sme povedati strankam"
 
@@ -7347,6 +7373,10 @@ msgstr "Stranke, katerih jezika ni na seznamu, berejo zgornje besedilo."
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "Stranke pišejo prek klepeta, aplikacije ali e-pošte; ocene, dodeljevanje in SLA delujejo tukaj."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "Stranke, ko je preverjeno"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8277,6 +8307,7 @@ msgid "Down since {since}"
 msgstr "Nedosegljivo od {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "Prenesi"
@@ -8862,6 +8893,7 @@ msgstr "Vnesite ime."
 msgid "Enter a size in MB, such as 10."
 msgstr "Vnesite velikost v MB, na primer 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "Vnesite naslov z vsaj 3 znaki."
@@ -9254,6 +9286,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9406,9 @@ msgstr "Številke po seznamu"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "Datoteka"
 
@@ -11675,7 +11711,7 @@ msgid "Keep everything"
 msgstr "Ohrani vse"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "Obdrži moje"
 
@@ -11864,7 +11900,9 @@ msgstr "Oznake razvrščajo pogovore po temah; pravila, časi odgovora in poroč
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12543,7 +12581,7 @@ msgstr "Najdlje:"
 msgid "Look"
 msgstr "Videz"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "Ogled njihove različice"
 
@@ -15152,6 +15190,10 @@ msgstr "Po minuti še ni tam? Poglejte v mapo z vsiljeno pošto ali spodaj zahte
 msgid "Not tracked"
 msgstr "Se ne spremlja"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "Se ne uporablja"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15533,6 +15575,10 @@ msgstr "Številka {place} na seznamu pravil · spremenjeno {when}"
 msgid "Numbered list"
 msgstr "Oštevilčen seznam"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "Številke, datumi in naslovi so označeni. Primerjajte jih z izvirnikom."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15774,6 +15820,10 @@ msgstr "Eno sporočilo vsakih {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "Eden izmed njih je v smeteh ali neželeni pošti, je neposlano novo e-sporočilo ali je druge vrste. Povratne informacije se združujejo samo s povratnimi informacijami."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "Ena stran ima več besedila, kot ga je mogoče prebrati naenkrat."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16505,6 +16555,7 @@ msgid "Origin"
 msgstr "Izvor"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "Izvirnik"
@@ -16695,6 +16746,10 @@ msgstr "Paket za React, Next.js in Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "Stran"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "Stran {number}"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "Stran, kjer so privolili (neobvezno)"
@@ -16704,6 +16759,8 @@ msgstr "Stran, kjer so privolili (neobvezno)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "Strani"
@@ -16711,6 +16768,10 @@ msgstr "Strani"
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "Strani, ki vdelajo stari ključ, ne morejo več začenjati klepetov, dokler ne posodobite delčka kode. Obiskovalci, ki že klepetajo, obdržijo sejo."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "Prebrane strani ostanejo shranjene in se ne plačajo znova."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16898,6 +16959,10 @@ msgstr "Ustavljeno do {when}. Vaš tok se še vedno polni; do takrat se nič ne 
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "Zaustavljeno. Iz {from} se nič ne bere, dokler ne nadaljujete."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, besedilo ali HTML, do {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17297,6 +17362,7 @@ msgid "Pick the file to import."
 msgstr "Izberite datoteko za uvoz."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "Izberite datoteko ali jo spustite sem"
 
@@ -18077,6 +18143,10 @@ msgstr "Beri pogovore, sporočila, oznake in pripravljene odgovore"
 msgid "Read help centers, collections and articles"
 msgstr "Branje centrov za pomoč, zbirk in člankov"
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read it for up to {most}"
+msgstr "Preberi za največ {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "Beri poštne sezname, naročnike in zapise o soglasju"
@@ -18126,6 +18196,10 @@ msgstr "Preberi vodnik"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "Beri delovni prostor, člane, nabiralnike in kanale"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read this PDF?"
+msgstr "Preberem ta PDF?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18256,7 @@ msgstr "Branja, 30 dni"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "Pripravljeno"
 
@@ -18740,6 +18814,11 @@ msgstr "Znova odprt"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "Zamenjaj"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "Zamenjaj datoteko"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21478,6 +21557,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "Spletna mesta, ki so naložila okno klepeta v zadnjih 90 dneh, najnovejša najprej. Posodablja se sproti."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "Velikost"
@@ -21694,6 +21774,10 @@ msgstr "Nekatere povezave uporabljajo http: namesto https:."
 msgid "Some of the values are not valid."
 msgstr "Nekatere vrednosti niso veljavne."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "Nekaterih strani ni bilo mogoče prebrati."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "Nekateri deli datoteke niso prispeli. Znova izberite isto datoteko, da jih pošljete."
@@ -21709,6 +21793,10 @@ msgstr "Nekdo se je od tukaj že odjavil s tega poštnega seznama."
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "Nekdo odgovori na posredovano sporočilo"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "Nekdo je spremenil to besedilo. Preverite ga znova."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21823,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "Medtem je nekdo shranil to besedilo."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "Nekdo je shranil to besedilo, medtem ko ste ga urejali."
@@ -22623,8 +22712,8 @@ msgstr "Član ekipe za {sender}"
 msgid "Team note"
 msgstr "Opomba ekipe"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "Samo ekipa"
 
@@ -22707,6 +22796,7 @@ msgstr "Preizkusi gredo samo članom delovnega prostora, največ petim naenkrat,
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22822,13 +22912,21 @@ msgstr "Agent v tem jeziku ne odgovarja sam."
 msgid "The agent is working on it. This can take a minute."
 msgstr "Agent dela na tem. To lahko traja minuto."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "Agent sme to ponoviti vsakomur, ki vam piše."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "Agent lahko uporablja njeno besedilo. Sama datoteka se strankam nikoli ne pošlje."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "Agent ga takoj preneha uporabljati."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "Agent takoj preneha uporabljati staro besedilo."
 
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
@@ -23331,6 +23429,20 @@ msgstr "Polje se prikaže in blokira zaprtje samo v pogovorih teh nabiralnikov; 
 msgid "The file"
 msgstr "Datoteka"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "Datoteke ni bilo mogoče prebrati"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "Datoteka ima več kot 400.000 znakov besedila."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "Datoteka nima besedila."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "Datoteka ne vsebuje sporočil."
@@ -23346,6 +23458,15 @@ msgstr "Datoteka je {size}; ta strežnik sprejema izvozne datoteke do {max}. Raz
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "Datoteka je starejša datoteka mboxo"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "Datoteka se bere."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "Datoteka je poškodovana ali je ni mogoče prebrati."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23485,13 @@ msgstr "Datoteka je večja od 20 MB. Razdelite jo na manjše datoteke."
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "Datoteka je večja, kot ta strežnik sprejme za eno izvozno datoteko. Razdelite izvoz ali vprašajte upravljavca strežnika."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "Datoteka je zaščitena. Odstranite zaščito in jo dodajte znova."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "Datoteka je prevelika."
@@ -23840,6 +23967,10 @@ msgstr "Najstarejši čaka od {0}: „{1}“."
 msgid "The original changed after this translation was written."
 msgstr "Izvirnik se je spremenil, potem ko je bil ta prevod napisan."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "Izvirnika ni bilo mogoče prikazati. Prenesite ga."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "Drugi nabiralnik nima e-poštnega kanala, zato tega e-poštnega pogovora ni mogoče premakniti tja. Najprej mu dodajte e-poštni kanal."
@@ -23883,6 +24014,10 @@ msgstr "Stran ali incident ni javen"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "Stran na tej domeni ne bo več odgovarjala. Njen naslov na tem strežniku še naprej deluje."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "Strani PDF-ja se pošljejo storitvi {provider}, ki izpiše njihovo besedilo."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,6 +24134,7 @@ msgstr "Ponudnik je prosil za upočasnitev"
 msgid "The provider declined to answer"
 msgstr "Ponudnik je zavrnil odgovor"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "Ponudnik ni odgovoril ali sporoča težavo s ključem oziroma računom."
@@ -24375,6 +24511,10 @@ msgstr "Preizkus še vedno gre samo članom, ki ste jih izbrali, nikoli stiku."
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "Preizkus se je ustavil pri koraku."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "Besedilo je pravilno"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
@@ -24973,6 +25113,7 @@ msgstr "Ta e-poštni naslov je bil vrnjen ali se je pritožil, zato odgovor ni b
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "Ta vnos je načrtovan. Objavi ga član z dovoljenjem za objavo."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "Ta vrsta datoteke ni dovoljena."
@@ -25232,6 +25373,7 @@ msgid "This month’s budget is spent"
 msgstr "Proračun za ta mesec je porabljen"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "Proračun za ta mesec je porabljen. Povečajte ga za nadaljevanje."
@@ -25562,6 +25704,7 @@ msgstr "Časovna omejitev"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25739,10 @@ msgstr "članu z <0>manj kot {cap}</0> odprtimi pogovori."
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "Za uvoz seznama strank brez naročanja koga koli."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "Za preverjanje"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25902,7 @@ msgstr "Zaupajte temu potrdilu za ta strežnik. Storite to samo, če je to vaš 
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "Poskusi znova"
@@ -26291,6 +26439,10 @@ msgstr "Deluje"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "Do {max} in 100.000 vrstic, z vrstico glave. Datoteke Excel v turških ali zahodnih kodiranjih in stolpci, ločeni z vejicami, podpičji ali tabulatorji, se berejo, kot so."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "up to {most}"
+msgstr "do {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "Do 100 znakov."
@@ -26382,6 +26534,7 @@ msgid "Upload logo"
 msgstr "Naloži logotip"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "Nalaganje {name}"
@@ -26578,7 +26731,7 @@ msgid "Use the usual choice"
 msgstr "Uporabi običajno izbiro"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "Uporabi njihovo različico"
 
@@ -26598,7 +26751,7 @@ msgstr "Uporabljeno za pogovore, dodeljene tej ekipi brez člana. Upoštevani so
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "Uporablja se pri dodeljevanju in filtrih; opis se prikaže pod imenom na seznamu ekip."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "Uporablja se samo v osnutkih, ki jih najprej prebere član."
 
@@ -27660,8 +27813,9 @@ msgstr "Kdo izve, da se rok cilja bliža ali je zamujen, ko pogovor nima ne dode
 msgid "Who is it for?"
 msgstr "Za koga je?"
 
+#: src/features/settings/ai/AudienceField.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "Komu se sme povedati"
 

@@ -126,6 +126,10 @@ msgstr "גם הוספת המילים שקוראים משתמשים בהן למי
 msgid "Address"
 msgstr "כתובת"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "סוכן AI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "יצירת מרכז עזרה"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "לאחר הפרסום לקוחות מוצאים אותו בעמוד הציבורי, בווידג׳ט ובאפליקציה שלך."
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "מותר לספר ללקוחות מה כתוב בו, בלי קישור אליו."
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "מותר לספר ללקוחות מה כתוב בו."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "לקוחות לא יראו יותר את המאמר הזה."
@@ -379,6 +391,10 @@ msgstr "תיאור"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "הבדלים"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "לא להשתמש"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "כל התרגומים, הגרסאות והמונים שלהם נמחקי
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "כולם"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "לכל מי שכותב לכם מותר לספר מה כתוב במאמר הזה."
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "רק {0} מהקוראים מצאו אותו מועיל. קוראים כ�
 msgid "Only for your team?"
 msgstr "רק לצוות שלך?"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "רק חברי צוות שרשאים לפרסם יכולים לשנות את זה."
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "רק חברי צוות שרואים את תיבת הדואר הזו קוראים אותו. אי אפשר לשלוח אותו ללקוח."
@@ -1003,6 +1027,14 @@ msgstr "צוות"
 msgid "Team only"
 msgstr "הצוות בלבד"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "לספר ללקוחות"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "הסוכן לא מכיר את המאמר הזה."
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "הטיוטה זהה לעותק המפורסם."
@@ -1088,6 +1120,14 @@ msgstr "ללא כותרת"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "עודכן"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "להשתמש"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "בשימוש רק בטיוטות שחבר צוות קורא קודם."
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

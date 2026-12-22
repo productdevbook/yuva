@@ -2542,6 +2542,10 @@ msgstr "הודעה נוספה"
 msgid "A message was removed from a thread"
 msgstr "הודעה הוסרה משיחה"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "A model can misread a price, a date or a phone number. Until someone has checked the text, it is used only in drafts."
+msgstr "מודל עלול לקרוא לא נכון מחיר, תאריך או מספר טלפון. עד שמישהו יבדוק את הטקסט, הוא בשימוש רק בטיוטות."
+
 #: src/features/status/Monitors.tsx
 msgid "A monitor notices a problem before your customers do and changes the page for you."
 msgstr "מוניטור מזהה בעיה לפני הלקוחות שלך ומשנה את הדף בשבילך."
@@ -2609,6 +2613,10 @@ msgstr "חלק במוצר שלך שהלקוחות תלויים בו."
 #: src/features/settings/you/Sessions.tsx
 msgid "a passkey"
 msgstr "מפתח גישה"
+
+#: src/features/settings/ai/text.ts
+msgid "A PDF can have at most 100 pages."
+msgstr "בקובץ PDF יכולים להיות לכל היותר 100 עמודים."
 
 #: src/features/broadcasts/RuleRow.tsx
 #: src/features/settings/rules/ActionRow.tsx
@@ -3217,6 +3225,12 @@ msgstr "הוספת דומיין"
 #: src/features/settings/connections/WebhooksPage.tsx
 msgid "Add endpoint"
 msgstr "הוספת נקודת קצה"
+
+#: src/features/settings/ai/AgentPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+msgid "Add file"
+msgstr "הוספת קובץ"
 
 #: src/features/status/ComponentForms.tsx
 #: src/features/status/StatusPage.tsx
@@ -4058,8 +4072,8 @@ msgid "An import is already running in this help center."
 msgstr "ייבוא כבר פועל במרכז העזרה הזה."
 
 #: src/features/settings/ai/text.ts
-msgid "An inbox can have at most {most} texts."
-msgstr "בתיבת דואר יכולים להיות לכל היותר {most} טקסטים."
+msgid "An inbox can have at most {most} texts and files."
+msgstr "בתיבת דואר יכולים להיות לכל היותר {most} טקסטים וקבצים."
 
 #: src/features/broadcasts/SavedAudiences.tsx
 msgid "An inbox has at most {MAX_SAVED} saved audiences. Delete one first."
@@ -5208,7 +5222,7 @@ msgstr "לפני שמתחברים"
 msgid "Before you send"
 msgstr "לפני השליחה"
 
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Being read"
 msgstr "בקריאה"
 
@@ -6034,6 +6048,11 @@ msgstr "בדיקת ההתקנה"
 msgid "Check the records"
 msgstr "בדיקת הרשומות"
 
+#: src/features/settings/ai/CheckPage.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Check the text"
+msgstr "בדיקת הטקסט"
+
 #: src/features/conversation/composer/MacroPreview.tsx
 msgid "Check what it writes and changes in this conversation. Nothing is sent until you send."
 msgstr "בדקו מה הוא כותב ומשנה בשיחה הזו. שום דבר לא נשלח עד שתשלחו."
@@ -6055,6 +6074,7 @@ msgid "Checkboxes always show."
 msgstr "תיבות הסימון מוצגות תמיד."
 
 #: src/features/broadcasts/sending/DomainTable.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "Checked"
 msgstr "נבדק"
 
@@ -6276,7 +6296,7 @@ msgstr "השעון משתנה ב-{date}; השעות נשארות {start}–{end}
 #: src/features/inbox/bulk/BulkFailures.tsx
 #: src/features/linked/LinkPicker.tsx
 #: src/features/linking/IssueDialog.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/connections/ApiKeysPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 #: src/features/status/NoticePreview.tsx
@@ -6607,6 +6627,8 @@ msgid "Connect Claude or OpenAI"
 msgstr "חיבור Claude או OpenAI"
 
 #: src/features/settings/ai/ChannelsCard.tsx
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/text.ts
 #: src/features/settings/ai/TryIt.tsx
 msgid "Connect Claude or OpenAI first."
@@ -6993,6 +7015,9 @@ msgid "Copying continues where it stopped once it is connected again."
 msgstr "ההעתקה תמשיך מהמקום שבו נעצרה כשהחיבור יחזור."
 
 #: src/features/conversation/ai/WhyAnswer.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 msgid "Cost"
 msgstr "עלות"
@@ -7299,6 +7324,7 @@ msgstr "לקוח"
 
 #: src/features/contact/PeopleHead.tsx
 #: src/features/contact/PeopleNav.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/Knowledge.tsx
 msgid "Customers"
 msgstr "לקוחות"
@@ -7311,7 +7337,7 @@ msgstr "הלקוחות עדיין לא רואים זאת."
 msgid "Customers get what they write, with nobody reviewing it first."
 msgstr "הלקוחות מקבלים את מה שהם כותבים, בלי שמישהו בודק זאת קודם."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Customers may be told"
 msgstr "מותר לספר ללקוחות"
 
@@ -7347,6 +7373,10 @@ msgstr "לקוחות ששפתם אינה ברשימה קוראים את הטקס
 #: src/features/settings/products/GeneralCards.tsx
 msgid "Customers write by chat, app or e-mail; ratings, assignment and SLA work here."
 msgstr "לקוחות כותבים בצ׳אט, באפליקציה או במייל; דירוגים, שיוך ו-SLA פועלים כאן."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Customers, once checked"
+msgstr "לקוחות, לאחר בדיקה"
 
 #: src/features/settings/ai/BudgetCard.tsx
 msgid "Customers’ messages may use a fifth of it, {share}, in one day; {today} is used today."
@@ -8277,6 +8307,7 @@ msgid "Down since {since}"
 msgstr "מושבת מאז {since}"
 
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/workspace/ExportsPage.tsx
 msgid "Download"
 msgstr "הורדה"
@@ -8862,6 +8893,7 @@ msgstr "הזינו שם."
 msgid "Enter a size in MB, such as 10."
 msgstr "הזינו גודל ב-MB, למשל 10."
 
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Enter a title of at least 3 characters."
 msgstr "הזינו כותרת של 3 תווים לפחות."
@@ -9254,6 +9286,7 @@ msgstr "Extra scopes"
 #: src/features/broadcasts/lists/import/importText.ts
 #: src/features/contact/DataExportDialog.tsx
 #: src/features/migrations/ConnectParts.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/rules/text.ts
 #: src/features/status/Checks.tsx
 #: src/lib/enums.ts
@@ -9373,6 +9406,9 @@ msgstr "נתונים לפי רשימה"
 
 #: src/features/broadcasts/lists/import/Imports.tsx
 #: src/features/contact/import/ContactImports.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/TextPage.tsx
 msgid "File"
 msgstr "קובץ"
 
@@ -11675,7 +11711,7 @@ msgid "Keep everything"
 msgstr "לשמור הכול"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Keep mine"
 msgstr "להשאיר את שלי"
 
@@ -11864,7 +11900,9 @@ msgstr "תוויות ממיינות שיחות לפי נושא; כללים, זמ
 #: src/features/conversation/details/Person.tsx
 #: src/features/public/SettingsForm.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/textEdit.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/ai/TryIt.tsx
 #: src/features/settings/products/GeneralCards.tsx
@@ -12543,7 +12581,7 @@ msgstr "הארוך ביותר:"
 msgid "Look"
 msgstr "מראה"
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Look at their version"
 msgstr "הצגת הגרסה שלהם"
 
@@ -15152,6 +15190,10 @@ msgstr "לא הגיע אחרי דקה? בדוק בתיקיית הספאם או �
 msgid "Not tracked"
 msgstr "לא במעקב"
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Not used"
+msgstr "לא בשימוש"
+
 #: src/features/settings/ai/Connected.tsx
 #: src/features/status/Components.tsx
 msgid "Not working"
@@ -15533,6 +15575,10 @@ msgstr "מספר {place} ברשימת הכללים · שונה {when}"
 msgid "Numbered list"
 msgstr "רשימה ממוספרת"
 
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Numbers, dates and addresses are marked. Compare them with the original."
+msgstr "מספרים, תאריכים וכתובות מסומנים. השוו אותם למקור."
+
 #: src/features/broadcasts/audience.ts
 #: src/lib/enums.ts
 msgid "Objected to all mail"
@@ -15774,6 +15820,10 @@ msgstr "הודעה אחת כל {every}"
 #: src/features/conversation/merge/refusal.ts
 msgid "One of them is in the Trash or spam, is an unsent new e-mail, or is of another kind. Feedback merges only with feedback."
 msgstr "אחד מהם בפח האשפה או בספאם, הוא דוא״ל חדש שלא נשלח, או מסוג אחר. משוב ממוזג רק עם משוב."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "One page holds more text than can be read at once."
+msgstr "בעמוד אחד יש יותר טקסט ממה שאפשר לקרוא בבת אחת."
 
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "One path per line, up to 10, such as /pricing or /billing/*. The * stands for any characters."
@@ -16505,6 +16555,7 @@ msgid "Origin"
 msgstr "מקור"
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/you/AppearancePage.tsx
 msgid "Original"
 msgstr "מקורי"
@@ -16695,6 +16746,10 @@ msgstr "חבילה ל-React, Next.js ו-Nuxt: <0>npm install useyuva</0>"
 msgid "Page"
 msgstr "דף"
 
+#: src/features/settings/ai/Original.tsx
+msgid "Page {number}"
+msgstr "עמוד {number}"
+
 #: src/features/broadcasts/lists/AddSubscriber.tsx
 msgid "Page where they agreed (optional)"
 msgstr "הדף שבו הסכימו (אופציונלי)"
@@ -16704,6 +16759,8 @@ msgstr "הדף שבו הסכימו (אופציונלי)"
 #: src/features/docs/DocsTop.tsx
 #: src/features/docs/Pages.tsx
 #: src/features/reports/summary/Changes.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/ProactiveDialog.tsx
 msgid "Pages"
 msgstr "דפים"
@@ -16711,6 +16768,10 @@ msgstr "דפים"
 #: src/features/settings/products/Install.tsx
 msgid "Pages that embed the old key can no longer start chats until you update the snippet. Visitors already chatting keep their session."
 msgstr "דפים שמטמיעים את המפתח הישן לא יוכלו עוד להתחיל צ׳אטים עד שתעדכן את הקטע. מבקרים ששוחחים כבר שומרים על הסשן שלהם."
+
+#: src/features/settings/ai/TextPage.tsx
+msgid "Pages that were read are kept and not paid for again."
+msgstr "עמודים שנקראו נשמרים, ואין משלמים עליהם שוב."
 
 #: src/features/broadcasts/ReportParts.tsx
 msgid "Pageviews"
@@ -16898,6 +16959,10 @@ msgstr "מושהה עד {when}. הפיד שלכם ממשיך להתמלא; שו�
 #: src/features/migrations/CopyStep.tsx
 msgid "Paused. Nothing is read from {from} until you resume."
 msgstr "מושהה. שום דבר לא נקרא מ-{from} עד שתמשיכו."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "PDF, Word (.docx), Markdown, text or HTML, up to {max}."
+msgstr "PDF, Word (.docx), Markdown, טקסט או HTML, עד {max}."
 
 #: src/features/public/OwnDomain.tsx
 #: src/lib/enums.ts
@@ -17297,6 +17362,7 @@ msgid "Pick the file to import."
 msgstr "בחר את הקובץ לייבוא."
 
 #: src/features/migrations/UploadStep.tsx
+#: src/features/settings/ai/FileDialog.tsx
 msgid "Pick the file, or drop it here"
 msgstr "בחר את הקובץ, או שחרר אותו כאן"
 
@@ -18077,6 +18143,10 @@ msgstr "קריאת שיחות, הודעות, תוויות ותשובות מוכ�
 msgid "Read help centers, collections and articles"
 msgstr "קריאת מרכזי עזרה, אוספים ומאמרים"
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read it for up to {most}"
+msgstr "קריאה בעלות של עד {most}"
+
 #: src/features/settings/connections/apiText.ts
 msgid "Read mailing lists, subscribers and consent records"
 msgstr "קריאת רשימות תפוצה, מנויים ורשומות הסכמה"
@@ -18126,6 +18196,10 @@ msgstr "קרא את המדריך"
 #: src/features/settings/connections/apiText.ts
 msgid "Read the workspace, members, inboxes and channels"
 msgstr "קריאת סביבת העבודה, חברי הצוות, תיבות הדואר והערוצים"
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "Read this PDF?"
+msgstr "לקרוא את קובץ ה-PDF הזה?"
 
 #: src/features/migrations/ChooseStep.tsx
 msgid "Read to suggest your team's addresses: its mail comes from All mail."
@@ -18182,7 +18256,7 @@ msgstr "קריאות, 30 ימים"
 #: src/features/contact/ContactImportPage.tsx
 #: src/features/migrations/text.ts
 #: src/features/settings/ai/AiPage.tsx
-#: src/features/settings/ai/Knowledge.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Ready"
 msgstr "מוכן"
 
@@ -18740,6 +18814,11 @@ msgstr "נפתחה מחדש"
 #: src/features/status/HttpFields.tsx
 msgid "Replace"
 msgstr "החלפה"
+
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/TextPage.tsx
+msgid "Replace file"
+msgstr "החלפת הקובץ"
 
 #: src/features/settings/ai/Connected.tsx
 #: src/features/settings/ai/KeyForm.tsx
@@ -21478,6 +21557,7 @@ msgid "Sites that loaded the chat window in the last 90 days, newest first. Upda
 msgstr "אתרים שטענו את חלון הצ׳אט ב-90 הימים האחרונים, החדשים קודם. מתעדכן בזמן אמת."
 
 #: src/features/broadcasts/lists/import/Imports.tsx
+#: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/products/LockedMailbox.tsx
 msgid "Size"
 msgstr "גודל"
@@ -21694,6 +21774,10 @@ msgstr "חלק מהקישורים משתמשים ב-http: במקום https:."
 msgid "Some of the values are not valid."
 msgstr "חלק מהערכים אינם תקינים."
 
+#: src/features/settings/ai/DocumentState.tsx
+msgid "Some pages could not be read."
+msgstr "לא ניתן היה לקרוא חלק מהעמודים."
+
 #: src/lib/errors.ts
 msgid "Some parts of the file did not arrive. Pick the same file again to send them."
 msgstr "חלק מחלקי הקובץ לא הגיעו. בחר שוב את אותו קובץ כדי לשלוח אותם."
@@ -21709,6 +21793,10 @@ msgstr "מישהו כבר הסיר מכאן את ההרשמה לרשימת הת�
 #: src/features/settings/you/events.ts
 msgid "Someone answers a forward"
 msgstr "מישהו עונה להעברה"
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "Someone changed this text. Check it again."
+msgstr "מישהו שינה את הטקסט הזה. בדקו אותו שוב."
 
 #: src/features/broadcasts/trigger.ts
 msgid "Someone confirms a subscription to a list"
@@ -21735,6 +21823,7 @@ msgid "Someone saved this text in the meantime."
 msgstr "מישהו שמר את הטקסט הזה בינתיים."
 
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/TextPage.tsx
 msgid "Someone saved this text while you were editing."
 msgstr "מישהו שמר את הטקסט הזה בזמן שערכתם."
@@ -22623,8 +22712,8 @@ msgstr "חבר צוות עבור {sender}"
 msgid "Team note"
 msgstr "הערת צוות"
 
-#: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
+#: src/features/settings/ai/DocumentState.tsx
 msgid "Team only"
 msgstr "לצוות בלבד"
 
@@ -22707,6 +22796,7 @@ msgstr "בדיקות הולכות רק לחברי סביבת העבודה, לכ�
 #: src/features/fields/value.ts
 #: src/features/public/writing/WritingPage.tsx
 #: src/features/settings/ai/AgentCards.tsx
+#: src/features/settings/ai/CheckPage.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -22822,13 +22912,21 @@ msgstr "הסוכן לא עונה מעצמו בשפה הזאת."
 msgid "The agent is working on it. This can take a minute."
 msgstr "הסוכן עובד על זה. זה עשוי לקחת דקה."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "The agent may repeat it to anyone who writes to you."
 msgstr "הסוכן עשוי לחזור על כך לכל מי שכותב לכם."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent may use its text. The file itself is never sent to customers."
+msgstr "הסוכן יכול להשתמש בטקסט שלו. הקובץ עצמו לעולם לא נשלח ללקוחות."
 
 #: src/features/settings/ai/TextPage.tsx
 msgid "The agent stops using it at once."
 msgstr "הסוכן מפסיק להשתמש בו מיד."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The agent stops using the old text at once."
+msgstr "הסוכן מפסיק מיד להשתמש בטקסט הישן."
 
 #: src/features/settings/ai/text.ts
 msgid "The agent was turned off."
@@ -23331,6 +23429,20 @@ msgstr "השדה מוצג וחוסם סגירה רק בשיחות של תיבו�
 msgid "The file"
 msgstr "הקובץ"
 
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file could not be read"
+msgstr "לא ניתן היה לקרוא את הקובץ"
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has more than 400,000 characters of text."
+msgstr "בקובץ יש יותר מ-400,000 תווים של טקסט."
+
+#: src/features/settings/ai/DocumentState.tsx
+#: src/features/settings/ai/text.ts
+msgid "The file has no text."
+msgstr "אין טקסט בקובץ."
+
 #: src/lib/errors.ts
 msgid "The file holds no messages."
 msgstr "הקובץ לא מכיל הודעות."
@@ -23346,6 +23458,15 @@ msgstr "הקובץ הוא {size}; השרת הזה מקבל קובצי ייצוא
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is an older mboxo file"
 msgstr "הקובץ הוא mboxo ישן יותר"
+
+#: src/features/settings/ai/text.ts
+#: src/features/settings/ai/TextPage.tsx
+msgid "The file is being read."
+msgstr "הקובץ בקריאה."
+
+#: src/features/settings/ai/text.ts
+msgid "The file is damaged or cannot be read."
+msgstr "הקובץ פגום או שלא ניתן לקרוא אותו."
 
 #: src/features/migrations/UploadStep.tsx
 msgid "The file is empty."
@@ -23364,7 +23485,13 @@ msgstr "הקובץ גדול מ-20 MB. פצל אותו לקבצים קטנים י
 msgid "The file is larger than this server takes for one export file. Split the export, or ask the server's operator."
 msgstr "הקובץ גדול ממה שהשרת הזה מקבל לקובץ ייצוא אחד. פצל את הייצוא, או שאל את מפעיל השרת."
 
+#: src/features/settings/ai/text.ts
+msgid "The file is protected. Remove the protection, then add it again."
+msgstr "הקובץ מוגן. הסירו את ההגנה והוסיפו אותו שוב."
+
 #: src/features/contact/DataExportDialog.tsx
+#: src/features/settings/ai/FileDialog.tsx
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "The file is too large."
 msgstr "הקובץ גדול מדי."
@@ -23840,6 +23967,10 @@ msgstr "הוותיק ביותר ממתין מאז {0}: “{1}”."
 msgid "The original changed after this translation was written."
 msgstr "המקור השתנה אחרי שהתרגום הזה נכתב."
 
+#: src/features/settings/ai/Original.tsx
+msgid "The original could not be shown. Download it instead."
+msgstr "לא ניתן היה להציג את המקור. הורידו אותו במקום זאת."
+
 #: src/lib/errors.ts
 msgid "The other inbox has no e-mail channel, so this e-mail conversation cannot move there. Add an e-mail channel to it first."
 msgstr "לתיבת הדואר האחרת אין ערוץ אימייל, ולכן אי אפשר להעביר אליה את שיחת האימייל הזאת. הוסף לה קודם ערוץ אימייל."
@@ -23883,6 +24014,10 @@ msgstr "הדף או האירוע אינם ציבוריים"
 #: src/features/public/OwnDomain.tsx
 msgid "The page stops answering on this domain. Its address on this server keeps working."
 msgstr "העמוד יפסיק לענות בדומיין הזה. הכתובת שלו בשרת הזה ממשיכה לעבוד."
+
+#: src/features/settings/ai/FileDialog.tsx
+msgid "The pages of a PDF are sent to {provider}, which writes out their text."
+msgstr "העמודים של קובץ PDF נשלחים אל {provider}, שכותב את הטקסט שלהם."
 
 #: src/features/settings/you/AppearancePage.tsx
 msgid "The panel's theme, density, how e-mails open, and its language."
@@ -23999,6 +24134,7 @@ msgstr "הספק ביקש להאט"
 msgid "The provider declined to answer"
 msgstr "הספק סירב לענות"
 
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "The provider did not answer, or reports a problem with the key or the account."
 msgstr "הספק לא ענה, או שהוא מדווח על בעיה במפתח או בחשבון."
@@ -24375,6 +24511,10 @@ msgstr "הבדיקה עדיין הולכת רק לחברי הצוות שבחרת
 #: src/features/migrations/ConnectParts.tsx
 msgid "The test stopped at a step."
 msgstr "הבדיקה נעצרה בשלב."
+
+#: src/features/settings/ai/CheckPage.tsx
+msgid "The text is right"
+msgstr "הטקסט נכון"
 
 #: src/features/settings/ai/ChannelsCard.tsx
 msgid "The text of the conversation goes to the provider you connected, and each draft costs money on your account there."
@@ -24973,6 +25113,7 @@ msgstr "כתובת האימייל הזאת הוחזרה או התלוננה, ו�
 msgid "This entry is scheduled. A member who may publish does it."
 msgstr "הרשומה הזו מתוזמנת. חבר צוות שרשאי לפרסם עושה זאת."
 
+#: src/features/settings/ai/text.ts
 #: src/lib/errors.ts
 msgid "This file type is not allowed."
 msgstr "סוג הקובץ הזה אינו מותר."
@@ -25232,6 +25373,7 @@ msgid "This month’s budget is spent"
 msgstr "תקציב החודש נוצל"
 
 #: src/features/conversation/ai/AiStatus.tsx
+#: src/features/settings/ai/DocumentState.tsx
 #: src/features/settings/ai/text.ts
 msgid "This month’s budget is spent. Raise it to go on."
 msgstr "תקציב החודש נוצל. הגדילו אותו כדי להמשיך."
@@ -25562,6 +25704,7 @@ msgstr "זמן קצוב"
 #: src/features/linking/IdeaDialog.tsx
 #: src/features/linking/IssueDialog.tsx
 #: src/features/public/writing/WritingPage.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/ai/Knowledge.tsx
 #: src/features/settings/ai/TextPage.tsx
 #: src/features/settings/inbox/SavedRepliesPage.tsx
@@ -25596,6 +25739,10 @@ msgstr "לחבר צוות עם <0>פחות מ-{cap}</0> שיחות פתוחות.
 #: src/features/contact/ContactImportPage.tsx
 msgid "To bring a customer list in without subscribing anyone."
 msgstr "כדי להכניס רשימת לקוחות בלי לרשום אף אחד כמנוי."
+
+#: src/features/settings/ai/DocumentState.tsx
+msgid "To check"
+msgstr "לבדיקה"
 
 #: src/features/inbox/viewNames.ts
 msgid "To do"
@@ -25755,6 +25902,7 @@ msgstr "סמוך על האישור הזה עבור השרת הזה. עשה זא�
 #: src/components/ErrorAlert.tsx
 #: src/features/account/PersonGate.tsx
 #: src/features/contact/Duplicates.tsx
+#: src/features/settings/ai/RetryButton.tsx
 #: src/features/settings/rules/TryPast.tsx
 msgid "Try again"
 msgstr "נסה שוב"
@@ -26291,6 +26439,10 @@ msgstr "פעיל"
 msgid "Up to {max} and 100,000 rows, with a header row. Excel files in Turkish or Western encodings and columns separated by commas, semicolons or tabs are read as they are."
 msgstr "עד {max} ו-100,000 שורות, עם שורת כותרת. קובצי Excel בקידוד טורקי או מערבי ועמודות המופרדות בפסיקים, נקודה-פסיק או טאבים נקראים כפי שהם."
 
+#: src/features/settings/ai/FileDialog.tsx
+msgid "up to {most}"
+msgstr "עד {most}"
+
 #: src/features/settings/team/MemberPage.tsx
 msgid "Up to 100 characters."
 msgstr "עד 100 תווים."
@@ -26382,6 +26534,7 @@ msgid "Upload logo"
 msgstr "העלאת לוגו"
 
 #: src/features/migrations/UploadProgress.tsx
+#: src/features/settings/ai/FileDialog.tsx
 #: src/features/settings/inbox/SavedFiles.tsx
 msgid "Upload of {name}"
 msgstr "העלאת {name}"
@@ -26578,7 +26731,7 @@ msgid "Use the usual choice"
 msgstr "שימוש בבחירה הרגילה"
 
 #: src/features/public/writing/WritingPage.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Use their version"
 msgstr "שימוש בגרסה שלהם"
 
@@ -26598,7 +26751,7 @@ msgstr "משמש לשיחות שהוקצו לצוות הזה ללא חבר. רק
 msgid "Used in assignment and filters; the description shows under the name in the team list."
 msgstr "משמש בהקצאה ובמסננים; התיאור מוצג מתחת לשם ברשימת הצוותים."
 
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/AudienceField.tsx
 msgid "Used only in drafts that a member reads first."
 msgstr "בשימוש רק בטיוטות שחבר צוות קורא קודם."
 
@@ -27660,8 +27813,9 @@ msgstr "מי מקבל הודעה שמועד היעד מתקרב או הוחמץ 
 msgid "Who is it for?"
 msgstr "למי זה?"
 
+#: src/features/settings/ai/AudienceField.tsx
 #: src/features/settings/ai/Knowledge.tsx
-#: src/features/settings/ai/TextPage.tsx
+#: src/features/settings/ai/textEdit.tsx
 msgid "Who may be told"
 msgstr "למי מותר לספר"
 

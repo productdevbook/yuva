@@ -1053,7 +1053,7 @@ As built (Y-405): the Channels card offers Off and Drafts for each channel and s
 cannot be changed. It says that the text goes to the connected provider and that each draft costs money there. An inbox without business hours and closed days is told that it counts as always open. Agents read
 the modes.
 
-### 11.3 Knowledge **[Exists]** for articles and typed text, the rest **[New]**
+### 11.3 Knowledge **[Exists]**, last read, filters and where a text was used **[New]**
 
 A list of articles and documents in one table: title, language, who may be told, state, last read, cost for
 files; filters; add text, add file (with the audience question and the PDF estimate). A line on top: "Everything
@@ -1068,6 +1068,17 @@ Published and a line counts them. The page asks again every few seconds while so
 nothing moved for five minutes. A save sends only what was changed, and a text someone else saved meanwhile is not
 overwritten before the member chose. The switch "Use the help center" stands above the table. A text has its own
 page to read, change and delete it.
+
+As built (Y-418): "Add file" is a dialog. The first request carries no confirmed cost, so the server answers with the pages
+and the estimate and stores nothing; the dialog then asks "Read this PDF?" with "up to" that cost, and only that step
+starts the reading. A failed file shows its reason and "Try again" in the table and on its page; its page also has the
+size, pages, cost, who checked it, Download and "Replace file". The check page has the text and the original side by side,
+one at a time below 1024 px. The panel's content policy allows neither a PDF in a frame nor WebAssembly, and files are only
+served as attachments, so the panel draws the original itself with pdf.js and its decoders in JavaScript, loaded with that
+page alone. "The text is right" saves a changed text first, then confirms that version. Marks are found by rules in the
+panel, per line, and are a help for the eye, not a check. The article editor asks before "Tell customers", and shows the
+choice only where the inbox has an agent. The table lists team-only articles too, and says "Not used" for an article
+kept from the agent.
 
 ### 11.4 Try it and saved questions
 

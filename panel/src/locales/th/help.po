@@ -126,6 +126,10 @@ msgstr "การเพิ่มคำที่ผู้อ่านใช้ล
 msgid "Address"
 msgstr "ที่อยู่"
 
+#: src/features/help/ArticleAi.tsx
+msgid "AI agent"
+msgstr "เอเจนต์ AI"
+
 #: src/features/help/ArticleDetails.tsx
 #: src/features/help/Articles.tsx
 msgid "All"
@@ -319,6 +323,14 @@ msgstr "สร้างศูนย์ช่วยเหลือ"
 msgid "Customers find it on the public page, in the widget and in your app once it is published."
 msgstr "เมื่อเผยแพร่แล้ว ลูกค้าจะพบบทความนี้ในหน้าสาธารณะ ในวิดเจ็ต และในแอปของคุณ"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says, without a link to it."
+msgstr "บอกลูกค้าได้ว่าเนื้อหาว่าอย่างไร โดยไม่ให้ลิงก์"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Customers may be told what it says."
+msgstr "บอกลูกค้าได้ว่าเนื้อหาว่าอย่างไร"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Customers will no longer see this article."
 msgstr "ลูกค้าจะไม่เห็นบทความนี้อีกต่อไป"
@@ -379,6 +391,10 @@ msgstr "คำอธิบาย"
 #: src/features/help/Compare.tsx
 msgid "Differences"
 msgstr "ความแตกต่าง"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Do not use"
+msgstr "ไม่ใช้"
 
 #: src/features/help/StartImport.tsx
 msgid "Docs API key"
@@ -449,6 +465,10 @@ msgstr "คำแปลทั้งหมด การแก้ไข และ�
 #: src/features/help/ArticleReaders.tsx
 msgid "Everyone"
 msgstr "ทุกคน"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Everyone who writes to you may be told what this article says."
+msgstr "ทุกคนที่เขียนถึงคุณอาจได้รับการบอกเนื้อหาของบทความนี้"
 
 #: src/features/help/importText.ts
 msgid "Failed"
@@ -737,6 +757,10 @@ msgstr "ผู้อ่านเพียง {0} ที่พบว่ามี�
 msgid "Only for your team?"
 msgstr "เฉพาะทีมของคุณใช่ไหม"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Only members who may publish can change this."
+msgstr "เฉพาะสมาชิกที่เผยแพร่ได้เท่านั้นที่เปลี่ยนสิ่งนี้ได้"
+
 #: src/features/help/ArticleReaders.tsx
 msgid "Only teammates who see this inbox read it. It cannot be sent to a customer."
 msgstr "เฉพาะเพื่อนร่วมทีมที่เห็นกล่องข้อความนี้เท่านั้นที่อ่านได้ ส่งให้ลูกค้าไม่ได้"
@@ -1003,6 +1027,14 @@ msgstr "ทีม"
 msgid "Team only"
 msgstr "เฉพาะทีม"
 
+#: src/features/help/ArticleAi.tsx
+msgid "Tell customers"
+msgstr "บอกลูกค้า"
+
+#: src/features/help/ArticleAi.tsx
+msgid "The agent does not know this article."
+msgstr "เอเจนต์ไม่รู้จักบทความนี้"
+
 #: src/features/help/Compare.tsx
 msgid "The draft is the same as the published copy."
 msgstr "ฉบับร่างเหมือนกับฉบับที่เผยแพร่"
@@ -1088,6 +1120,14 @@ msgstr "ไม่มีชื่อ"
 #: src/features/help/ArticleTable.tsx
 msgid "Updated"
 msgstr "อัปเดตแล้ว"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Use"
+msgstr "ใช้"
+
+#: src/features/help/ArticleAi.tsx
+msgid "Used only in drafts that a member reads first."
+msgstr "ใช้เฉพาะในฉบับร่างที่สมาชิกอ่านก่อน"
 
 #: src/features/help/ArticlePage.tsx
 msgid "Version restored to the draft"

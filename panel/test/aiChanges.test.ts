@@ -12,8 +12,13 @@ const {
   keepMine,
   NO_EDIT,
   openText,
+  readingCost,
   textUpdate,
+  titleOf,
+  toldOf,
+  toldOfArticle,
 } = await import("@/features/settings/ai/changes")
+const { roundedUp } = await import("@/features/settings/ai/text")
 const { ApiError } = await import("@/lib/api")
 
 const text = { title: "Refunds", locale: "en", audience: "customers", body: "Five days." }
@@ -87,4 +92,35 @@ test("what is typed while a save runs stays as an unsaved change", () => {
   assert.deepEqual(afterSave(base, sent, sent, saved).draft, {})
   assert.deepEqual(afterSave(base, sent, NO_EDIT, saved).draft, { body: "Five days." })
   assert.deepEqual(changedSince({ mode: "off", closed_mode: "off" }, { mode: "drafts" }, { mode: "drafts" }), {})
+})
+
+test("the list says who may be told of an article and of a PDF nobody checked", () => {
+  assert.equal(toldOfArticle({ visibility: "public", ai_use: "default" }), "customers")
+  assert.equal(toldOfArticle({ visibility: "internal", ai_use: "default" }), "team")
+  assert.equal(toldOfArticle({ visibility: "internal", ai_use: "answers" }), "customers")
+  assert.equal(toldOfArticle({ visibility: "public", ai_use: "never" }), "never")
+  const pdf = { kind: "pdf", audience: "customers", state: "to_review" }
+  assert.equal(toldOf(pdf as never), "checked")
+  assert.equal(toldOf({ ...pdf, reviewed_at: "2026-12-22T10:00:00Z" } as never), "customers")
+  assert.equal(toldOf({ ...pdf, audience: "team" } as never), "team")
+  assert.equal(toldOf({ ...pdf, kind: "docx" } as never), "customers")
+})
+
+test("a PDF asks for its cost, and only then", () => {
+  const asked = { code: "confirm_cost_mismatch", pages: 12, estimated_cost_usd: 0.024 } as never
+  assert.deepEqual(readingCost(new ApiError(409, asked)), { pages: 12, usd: 0.024 })
+  assert.equal(readingCost(new ApiError(409, { code: "ai_paused" })), undefined)
+  assert.equal(readingCost(undefined), undefined)
+})
+
+test("a cost shown as the most it can be is never rounded down", () => {
+  assert.equal(roundedUp(0.026), 0.026)
+  assert.equal(roundedUp(0.102), 0.11)
+  assert.equal(roundedUp(0.14), 0.14)
+  assert.equal(roundedUp(0.2), 0.2)
+})
+
+test("a file's name becomes its title", () => {
+  assert.equal(titleOf("Price_list  2026.v2.pdf"), "Price list 2026.v2")
+  assert.equal(titleOf("README"), "README")
 })
