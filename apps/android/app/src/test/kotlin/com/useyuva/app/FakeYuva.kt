@@ -16,7 +16,7 @@ import java.net.UnknownHostException
 import java.time.Instant
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
-import kotlin.time.Duration
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.getOrElse
@@ -65,8 +65,10 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
     @Volatile var appsOff = false
     @Volatile var person = person()
     @Volatile var meProblem: Pair<Int, String>? = null
-    @Volatile var refreshDelay = Duration.ZERO
-    @Volatile var meDelay = Duration.ZERO
+    private val gates = ConcurrentHashMap<String, Gate>()
+
+    /** Holds the next request to a path until the gate opens: a refresh before the server acts, others with their answer ready. */
+    fun hold(path: String) = Gate().also { gates[path] = it }
 
     @Synchronized fun sent(call: String): List<Request> = requests.filter { "${it.method} ${it.url.encodedPath}" == call }
 
@@ -109,20 +111,19 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
             // As it was sent: the files in it may be gone later.
             requests += request.newBuilder().method(request.method, request.body?.let { request.text.toRequestBody() }).build()
         }
+        val gate = gates.remove(path)
+        if (path == "/oauth/token") gate?.pass()
         return when (path) {
             "/v1/version" -> Answer(200, versionBody)
             "/.well-known/oauth-authorization-server" -> Answer(200, """{"issuer":"$metadataIssuer"}""")
-            "/oauth/token" -> {
-                delay(refreshDelay)
-                token(values)
-            }
+            "/oauth/token" -> token(values)
             "/oauth/revoke" -> {
                 synchronized(this) { grants.removeAll { it.refresh == values["token"] || values["token"] in it.used } }
                 Answer(200, "")
             }
-            "/v1/me" -> (if (request.method == "GET") me(request) else workspace(request)).also { delay(meDelay) }
+            "/v1/me" -> if (request.method == "GET") me(request) else workspace(request)
             else -> workspace(request)
-        }
+        }.also { if (path != "/oauth/token") gate?.pass() }
     }
 
     @Synchronized private fun workspace(request: Request): Answer {
@@ -205,10 +206,30 @@ class FakeYuva(private val issuer: String = "https://support.example.com") : Tra
 
 val Request.text: String get() = Buffer().also { body?.writeTo(it) }.readUtf8()
 
+class Gate {
+    private val arrived = CompletableDeferred<Unit>()
+    private val opened = CompletableDeferred<Unit>()
+
+    suspend fun pass() {
+        arrived.complete(Unit)
+        opened.await()
+    }
+
+    /** Waits for the request. */
+    suspend fun reached() = arrived.await()
+
+    fun open() {
+        opened.complete(Unit)
+    }
+}
+
 /** The server's end of a live connection. */
 class FakeSocket : Socket {
     private val frames = Channel<String>(Channel.UNLIMITED)
     val sent = CopyOnWriteArrayList<String>()
+
+    /** The app has the connection and listens. */
+    val heard = CompletableDeferred<Unit>()
 
     fun push(frame: String) {
         frames.trySend(frame)
@@ -218,7 +239,10 @@ class FakeSocket : Socket {
         frames.close()
     }
 
-    override suspend fun receive(): String = frames.receiveCatching().getOrElse { throw SocketException("connection reset") }
+    override suspend fun receive(): String {
+        heard.complete(Unit)
+        return frames.receiveCatching().getOrElse { throw SocketException("connection reset") }
+    }
 
     override fun send(text: String) {
         sent += text

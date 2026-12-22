@@ -214,7 +214,12 @@ class MemberSettings(private val workspace: Workspace) {
         get() = workspace.account.server.endpoint("/settings/profile", mapOf("workspace" to workspace.account.workspaceId))
 
     companion object {
+        const val LONGEST_NAME = 200
         const val LONGEST_SIGNATURE = 4000
+
+        /** As the server counts: an emoji is one character, not two. */
+        fun length(text: String) = text.codePointCount(0, text.length)
+
         val emailDelays = listOf(5, 15, 30, 60, 120, 240, 1440)
 
         /** The languages the panel and the server's e-mails have. */

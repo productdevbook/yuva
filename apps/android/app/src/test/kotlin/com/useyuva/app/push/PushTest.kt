@@ -18,10 +18,9 @@ import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
-import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.json.JsonObject
@@ -153,14 +152,15 @@ class PushTest {
     private fun test(clock: TestClock? = null, body: suspend Desk.() -> Unit) =
         Desk(folder.root, (clock ?: TestClock()).run { if (clock == null) session else still }).run(body)
 
-    private fun Desk.pushes() = Pushes(accounts, Pushes.Dependencies(service, system, devices, File(folder.root, "asked"), scope, 400.milliseconds))
+    private fun Desk.pushes(patience: Duration = Duration.INFINITE) =
+        Pushes(accounts, Pushes.Dependencies(service, system, devices, File(folder.root, "asked"), scope, patience))
 
     private suspend fun Desk.signIn(member: String) {
         val request = accounts.begin("support.example.com", null, "Pixel")
         accounts.complete(request, yuva.approve(request.url, member))
     }
 
-    private suspend fun Desk.registered(): Pushes = pushes().also { pushes ->
+    private suspend fun Desk.registered(patience: Duration = Duration.INFINITE): Pushes = pushes(patience).also { pushes ->
         pushes.update()
         until { accounts.items.all { pushes.registrations[it.id] == Registration.Registered } }
     }
@@ -229,8 +229,7 @@ class PushTest {
         until { pushes.registrations.values.singleOrNull() == Registration.Failed }
         service.token = null
         yuva.answers.clear()
-        pushes.update()
-        delay(20)
+        assertFalse(pushes.renew())
         assertEquals(Registration.Failed, pushes.registrations.values.single())
     }
 
@@ -246,6 +245,21 @@ class PushTest {
         assertEquals(mapOf(first to Registration.Elsewhere, second to Registration.Registered), pushes.registrations)
         assertEquals(1, bodies.size)
         accounts.signOut(second)
+        until { pushes.registrations == mapOf(first to Registration.Registered) }
+        assertEquals(devices.key(first), bodies.last().text("key"))
+    }
+
+    @Test
+    fun aSignOutWhileRegisteringLeavesThePushesToTheOther() = test {
+        yuva.members += FakeYuva.Member("w1", "m3", "Acme")
+        val first = accounts.items.single().id
+        signIn("m3")
+        val pushes = pushes()
+        val answer = yuva.hold("/v1/me/devices")
+        pushes.update()
+        answer.reached()
+        accounts.signOut(accounts.items.last().id)
+        answer.open()
         until { pushes.registrations == mapOf(first to Registration.Registered) }
         assertEquals(devices.key(first), bodies.last().text("key"))
     }
@@ -305,8 +319,7 @@ class PushTest {
         assertFalse(pushes().hasToExplain)
         system.isAllowed = true
         val pushes = pushes()
-        pushes.update()
-        delay(20)
+        pushes.renew()
         assertTrue(bodies.isEmpty() && !service.isRegistered)
     }
 
@@ -435,7 +448,7 @@ class PushTest {
 
     @Test
     fun aQuickReplyThatCannotLeaveKeepsItsText() = test(TestClock()) {
-        val pushes = registered()
+        val pushes = registered(patience = Duration.ZERO)
         yuva.answer(SEND, Fixture.message("r", "c"), 201)
         pushes.receive(push())
         yuva.offline = true
@@ -446,6 +459,7 @@ class PushTest {
         assertEquals("Support · Grace", notice.about)
         assertEquals(Route(workspace.account.id, "c"), notice.route)
         assertEquals("On its way", workspace.outbox.items.single().reply.text)
+        until { workspace.outbox.isInterrupted }
         yuva.offline = false
         workspace.outbox.start()
         until { workspace.outbox.items.isEmpty() }

@@ -157,6 +157,7 @@ fun EditorDialog(
     changes: Changes,
     onSave: suspend () -> Unit,
     onClose: () -> Unit,
+    canSave: Boolean = true,
     content: @Composable ColumnScope.(isEnabled: Boolean) -> Unit,
 ) {
     var isSaving by remember { mutableStateOf(false) }
@@ -185,7 +186,7 @@ fun EditorDialog(
                             }
                         }
                     },
-                    ButtonDefaults.shapes(), Modifier.padding(end = 8.dp), enabled = hasChanges && !isSaving,
+                    ButtonDefaults.shapes(), Modifier.padding(end = 8.dp), enabled = hasChanges && canSave && !isSaving,
                 ) { Text(stringResource(R.string.save)) }
             },
         ) { insets ->

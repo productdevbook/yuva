@@ -135,7 +135,8 @@ class Pushes(private val accounts: Accounts, private val dependencies: Dependenc
         registrations -= id
         notifications.cancel { it.startsWith("$id ") }
         replying.values.filter { it.account == id }.forEach(::close)
-        if (signedIn().isEmpty() || Registration.Elsewhere in registrations.values) registerAll()
+        // While registering it is not known yet whose pushes went to this one.
+        if (signedIn().isEmpty() || work != null || Registration.Elsewhere in registrations.values) registerAll()
     }
 
     /** The member removed this device. It is registered again when the app comes to the front. */

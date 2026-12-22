@@ -53,12 +53,15 @@ import java.time.Instant
 import java.util.Locale
 import kotlinx.coroutines.launch
 
-private enum class Page(val depth: Int) {
+internal enum class Page(val depth: Int) {
     Main(0), Profile(1), Status(1), Notifications(1), Events(2), Inboxes(2), InboxEvents(3), Signatures(1), Devices(1), Device(2),
 }
 
 /** A page of the settings, of one inbox or device when it has an [id]. */
-private data class Place(val page: Page, val id: String = "")
+internal data class Place(val page: Page, val id: String = "")
+
+/** Leaves [place] if it is still shown: what it waited for may end after the member went on. The first page stays. */
+internal fun List<Place>.leaving(place: Place) = if (size > 1 && last() == place) dropLast(1) else this
 
 private val pathSaver = listSaver<List<Place>, String>(
     save = { path -> path.flatMap { listOf(it.page.name, it.id) } },
@@ -72,12 +75,12 @@ fun SettingsScreen(account: Account, workspace: Workspace, pushes: Pushes, onBac
     val changes = rememberChanges(workspace)
     var path by rememberSaveable(stateSaver = pathSaver) { mutableStateOf(listOf(Place(Page.Main))) }
     val pages = rememberSaveableStateHolder()
-    val back = { path = path.dropLast(1) }
     val open = { page: Page, id: String -> path = path + Place(page, id) }
 
     LaunchedEffect(settings) { settings.loadPerson() }
     LaunchedEffect(settings.person.saved?.avatarUrl) { settings.loadPicture() }
-    PageStack(path, { it.page.depth }, back) { place ->
+    PageStack(path, { it.page.depth }, onBack = { path = path.leaving(path.last()) }) { place ->
+        val back = { path = path.leaving(place) }
         pages.SaveableStateProvider(place.toString()) {
             when (place.page) {
                 Page.Main -> MainPage(account, settings, pushes, changes, onBack, onSignOut) { open(it, "") }

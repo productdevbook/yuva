@@ -110,6 +110,7 @@ fun ProfilePage(settings: MemberSettings, changes: Changes, onBack: () -> Unit) 
 @Composable
 private fun NameDialog(name: String, settings: MemberSettings, changes: Changes, onClose: () -> Unit) {
     var text by rememberSaveable { mutableStateOf(name) }
+    val tooLong = tooLong(text.trim(), MemberSettings.LONGEST_NAME)
     var isSaving by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onClose,
@@ -126,16 +127,19 @@ private fun NameDialog(name: String, settings: MemberSettings, changes: Changes,
                         }
                     }
                 },
-                shapes = ButtonDefaults.shapes(), enabled = !isSaving && text.isNotBlank() && text.trim() != name,
+                shapes = ButtonDefaults.shapes(), enabled = !isSaving && tooLong == null && text.isNotBlank() && text.trim() != name,
             ) { Text(stringResource(R.string.save)) }
         },
         dismissButton = { TextButton(onClose, shapes = ButtonDefaults.shapes()) { Text(stringResource(R.string.cancel)) } },
         title = { Text(stringResource(R.string.name)) },
-        text = { OutlinedTextField(text, { text = it.take(LONGEST_NAME) }, Modifier.fillMaxWidth(), enabled = !isSaving, singleLine = true) },
+        text = {
+            OutlinedTextField(
+                text, { text = it }, Modifier.fillMaxWidth(), enabled = !isSaving, supportingText = tooLong, isError = tooLong != null, singleLine = true,
+            )
+        },
     )
 }
 
-private const val LONGEST_NAME = 200
 private const val SIDE = 512
 
 /** A photo as the server takes it: the middle of it as a square JPEG, small enough at any quality. */

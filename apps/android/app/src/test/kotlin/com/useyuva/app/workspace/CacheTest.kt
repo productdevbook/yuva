@@ -185,6 +185,7 @@ class CacheTest {
         reopened()
         val again = scope.launch { workspace.stayLive() }
         until { yuva.sockets.size == 2 }
+        yuva.sockets[1].heard.await()
         assertEquals("last_event_id=41", yuva.sent("GET /v1/realtime").last().url.query)
         again.cancelAndJoin()
     }

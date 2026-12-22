@@ -34,9 +34,16 @@ import com.useyuva.app.ui.CookieShape
 import com.useyuva.app.ui.Explanation
 import com.useyuva.app.ui.ListDialog
 import com.useyuva.app.workspace.Failure
+import com.useyuva.app.workspace.MemberSettings
 import okhttp3.HttpUrl
 
 class Choice(val id: String, val title: String, val text: String? = null)
+
+/** Under a field with more than the server takes. Nothing is cut off, as that may be what was written long ago. */
+fun tooLong(text: String, limit: Int): (@Composable () -> Unit)? {
+    val length = MemberSettings.length(text)
+    return if (length > limit) ({ Text("$length / $limit") }) else null
+}
 
 /** One of [choices], saved with the tap. */
 @Composable

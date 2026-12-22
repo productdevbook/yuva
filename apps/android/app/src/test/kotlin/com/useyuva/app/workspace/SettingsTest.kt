@@ -11,12 +11,10 @@ import com.useyuva.app.api.NotificationEvent
 import com.useyuva.app.api.QuietHours
 import com.useyuva.app.api.Requests
 import com.useyuva.app.text
-import com.useyuva.app.until
 import com.useyuva.app.writing.Draft
 import com.useyuva.app.writing.Reply
 import java.time.Instant
 import java.time.ZoneId
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.async
 import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertEquals
@@ -77,9 +75,11 @@ class SettingsTest {
     @Test
     fun aRefusedChangeGoesBackWithTheReason() = opened {
         refuse(ME)
-        yuva.meDelay = 100.milliseconds
+        val answer = yuva.hold("/v1/me")
         val change = scope.async { refused { settings.setName("Grace") } }
-        until { settings.person.value?.name == "Grace" }
+        answer.reached()
+        assertEquals("Grace", settings.person.value?.name)
+        answer.open()
         assertEquals(Failure.Refused("Not like this."), change.await())
         assertEquals("Ada", settings.person.value?.name)
         assertEquals("Ada", accounts.items.single().personName)
@@ -288,6 +288,11 @@ class SettingsTest {
         assertEquals(Failure.NotFound, refused { settings.setSignature("i1", null) })
         assertEquals(listOf("""{"body":"Ada"}""", """{"body":""}""").map(::json), yuva.bodies("PUT $SIGNATURE"))
         assertEquals(1, yuva.sent("DELETE $SIGNATURE").size)
+    }
+
+    @Test
+    fun lengthIsCountedAsTheServerDoes() {
+        assertEquals(MemberSettings.LONGEST_SIGNATURE, MemberSettings.length("a".repeat(3998) + "👋👋"))
     }
 
     // On this device

@@ -32,11 +32,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -202,10 +202,16 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, pushes: Pushes, onAdd
         onLeave = { if (saved.conversation == it) saved = saved.copy(conversation = null) },
     )
     val routes = rememberSaveableStateHolder()
+    // Saved state is found by where it was written in the composition. Movable content is in one place in both layouts.
+    val screen = remember(routes) {
+        movableContentOf { route: Route, shown: Screens, at: Place, isAlone: Boolean ->
+            routes.SaveableStateProvider(route.toString()) { shown.Show(route, at, isAlone) }
+        }
+    }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         if (maxWidth >= TwoPanes) {
-            TwoPanes((maxWidth * 0.4f).coerceIn(280.dp, 400.dp), selection, place, screens, routes)
+            TwoPanes((maxWidth * 0.4f).coerceIn(280.dp, 400.dp), selection, place, screens) { screen(it, screens, place, false) }
         } else {
             val stack = buildList {
                 add(Route.Workspaces)
@@ -223,16 +229,7 @@ private fun Workspaces(accounts: Accounts, signIn: SignIn, pushes: Pushes, onAdd
                         else -> accounts.selection = null
                     }
                 },
-            ) { route ->
-                routes.SaveableStateProvider(route.toString()) {
-                    when (route) {
-                        Route.Workspaces -> screens.List(showsSelection = false)
-                        is Route.Inbox -> screens.Main(route.workspace, place, onBack = { accounts.selection = null })
-                        is Route.Opened -> screens.Opened(route.workspace, route.page, place)
-                        is Route.Thread -> screens.Thread(route.workspace, route.conversation, place, isAlone = true)
-                    }
-                }
-            }
+            ) { screen(it, screens, place, true) }
         }
     }
 
@@ -277,6 +274,14 @@ private class Screens(
     }
 
     @Composable
+    fun Show(route: Route, place: Place, isAlone: Boolean) = when (route) {
+        Route.Workspaces -> List(showsSelection = !isAlone)
+        is Route.Inbox -> Main(route.workspace, place, onBack = if (isAlone) ::closeWorkspace else null)
+        is Route.Opened -> Opened(route.workspace, route.page, place)
+        is Route.Thread -> Thread(route.workspace, route.conversation, place, isAlone)
+    }
+
+    @Composable
     fun List(showsSelection: Boolean) =
         WorkspaceList(accounts, signIn, showsSelection = showsSelection, onAddServer = onAddServer, onSignOut = onSignOut)
 
@@ -296,7 +301,7 @@ private class Screens(
     }
 
     @Composable
-    fun Opened(id: String, page: Page, place: Place) = Account(id) { account, workspace ->
+    private fun Opened(id: String, page: Page, place: Place) = Account(id) { account, workspace ->
         val close = { closePage(place) }
         when (page) {
             Page.Activity -> workspace?.let { open -> ActivityScreen(open, close) { onPlace(place.copy(conversation = it)) } }
@@ -306,7 +311,7 @@ private class Screens(
     }
 
     @Composable
-    fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
+    private fun Thread(id: String, conversation: String, place: Place, isAlone: Boolean) = Account(id) { _, workspace ->
         if (workspace == null) return@Account
         LifecycleStartEffect(id, conversation) {
             val route = NoticeRoute(id, conversation)
@@ -334,7 +339,7 @@ private class Screens(
 }
 
 @Composable
-private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: Screens, routes: SaveableStateHolder) {
+private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: Screens, show: @Composable (Route) -> Unit) {
     val isActive = selection?.state == Account.State.Active
     Row(Modifier.fillMaxSize()) {
         Box(Modifier.width(listWidth).fillMaxHeight().consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.End))) {
@@ -343,11 +348,11 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
                 selection == null || !isActive -> screens.List(showsSelection = true)
                 page != null -> {
                     BackHandler { screens.closePage(place) }
-                    screens.Opened(selection.id, page, place)
+                    show(Route.Opened(selection.id, page))
                 }
                 else -> {
                     BackHandler { screens.closeWorkspace() }
-                    routes.SaveableStateProvider(Route.Inbox(selection.id).toString()) { screens.Main(selection.id, place, onBack = null) }
+                    show(Route.Inbox(selection.id))
                 }
             }
         }
@@ -357,9 +362,7 @@ private fun TwoPanes(listWidth: Dp, selection: Account?, place: Place, screens: 
                 selection == null -> StateMessage(Icons.Inbox, stringResource(R.string.choose_workspace))
                 !isActive -> screens.Main(selection.id, place, onBack = null)
                 conversation == null -> StateMessage(Icons.Bubble, stringResource(R.string.no_conversation))
-                else -> routes.SaveableStateProvider(Route.Thread(selection.id, conversation).toString()) {
-                    screens.Thread(selection.id, conversation, place, isAlone = false)
-                }
+                else -> show(Route.Thread(selection.id, conversation))
             }
         }
     }

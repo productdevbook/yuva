@@ -11,8 +11,8 @@ import com.useyuva.app.signin.Pkce
 import com.useyuva.app.until
 import java.io.IOException
 import java.net.UnknownHostException
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
@@ -70,8 +70,11 @@ class SessionTest {
     fun requestsAtOnceShareOneRefresh() = runBlocking {
         val session = signedIn()
         yuva.expireAccess()
-        yuva.refreshDelay = 50.milliseconds
-        List(8) { async(Dispatchers.Default) { session.send(Me.request) } }.awaitAll()
+        val answer = yuva.hold("/oauth/token")
+        val requests = List(8) { async(Dispatchers.Default) { session.send(Me.request) } }
+        until { yuva.count("/v1/me") == 8 }
+        answer.open()
+        requests.awaitAll()
         assertEquals(listOf("rt1"), refreshes())
         assertEquals("rt2", saved())
     }
@@ -136,10 +139,11 @@ class SessionTest {
     fun aScreenThatGoesAwayDoesNotStopTheRefresh() = runBlocking {
         val session = signedIn()
         yuva.expireAccess()
-        yuva.refreshDelay = 100.milliseconds
+        val answer = yuva.hold("/oauth/token")
         val screen = launch(Dispatchers.Default) { session.send(Me.request) }
-        until { refreshes().isNotEmpty() }
+        answer.reached()
         screen.cancelAndJoin()
+        answer.open()
         session.send(Me.request)
         assertEquals(listOf("rt1"), refreshes())
         assertEquals("rt2", saved())
@@ -211,10 +215,12 @@ class SessionTest {
     fun closingWaitsForTheRefreshAndReturnsItsToken() = runBlocking {
         val session = signedIn()
         yuva.expireAccess()
-        yuva.refreshDelay = 100.milliseconds
+        val answer = yuva.hold("/oauth/token")
         val request = async(Dispatchers.Default) { runCatching { session.send(Me.request) } }
-        until { refreshes().isNotEmpty() }
-        assertEquals("rt2", session.close(isNoted = false)?.revocation?.refresh)
+        answer.reached()
+        val closing = async(start = CoroutineStart.UNDISPATCHED) { session.close(isNoted = false) }
+        answer.open()
+        assertEquals("rt2", closing.await()?.revocation?.refresh)
         request.await()
         assertNull(saved())
     }

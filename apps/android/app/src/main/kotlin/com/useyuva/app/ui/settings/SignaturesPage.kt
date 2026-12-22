@@ -68,15 +68,18 @@ private fun SignatureEditor(inbox: Inbox, saved: String?, settings: MemberSettin
         Kind.Own -> text != saved && text.isNotBlank()
     }
     val save = suspend { settings.setSignature(inbox.id, if (kind == Kind.Default) null else if (kind == Kind.None) "" else text) }
-    EditorDialog(inbox.name, hasChanges, changes, save, onClose) { isEnabled ->
+    val tooLong = tooLong(text, MemberSettings.LONGEST_SIGNATURE)
+    EditorDialog(inbox.name, hasChanges, changes, save, onClose, canSave = kind != Kind.Own || tooLong == null) { isEnabled ->
         Kind.entries.forEachIndexed { index, choice ->
             ChoiceRow(stringResource(choice.choice), kind == choice, index, Kind.entries.size, isEnabled = isEnabled) { kind = choice }
         }
         if (kind == Kind.Own) {
             TextField(
-                text, { text = it.take(MemberSettings.LONGEST_SIGNATURE) }, Modifier.padding(top = 16.dp).fillMaxWidth().heightIn(min = 160.dp),
+                text, { text = it }, Modifier.padding(top = 16.dp).fillMaxWidth().heightIn(min = 160.dp),
                 enabled = isEnabled,
                 label = { Text(stringResource(R.string.signature)) },
+                supportingText = tooLong,
+                isError = tooLong != null,
                 shape = MaterialTheme.shapes.large,
                 colors = plainField(MaterialTheme.colorScheme.surfaceBright),
             )
